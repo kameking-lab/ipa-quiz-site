@@ -1,0 +1,201 @@
+{
+  "question_id": "dokugeki-tokyo-2026-tokutei-01",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.hokeniryo.metro.tokyo.lg.jp/documents/d/hokeniryo/r8tokutei",
+    "answer_url": "https://www.hokeniryo.metro.tokyo.lg.jp/documents/d/hokeniryo/r8seito",
+    "law_reference_date": "2026-07-12"
+  },
+  "original": {
+    "prompt": "次の毒物及び劇物取締法の条文について、空欄にあてはまる字句として、正しいものはどれか。\n\n（目的）第１条この法律は、毒物及び劇物について、保健衛生上の見地から必要な （　） を行うことを目的とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "規制"
+      },
+      {
+        "label_official": "2",
+        "text": "管理"
+      },
+      {
+        "label_official": "3",
+        "text": "指導"
+      },
+      {
+        "label_official": "4",
+        "text": "取締"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "毒物及び劇物取締法第1条の目的に関する空欄に入る字句はどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。法の目的。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の毒物及び劇物取締法の条文について、空欄にあてはまる字句として、正しいものはどれか。目的、第1条この法律は、毒物及び劇物について、保健衛生上の見地から必要な空欄を行うことを目的とする。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、規制。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、管理。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、指導。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、取締。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "毒物及び劇物取締法第1条の目的に関する空欄に入る字句はどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。取締です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-8",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "毒物及び劇物取締法第1条の目的には、保健衛生上の見地から必要な取締を行うと書かれています。ここで選ぶのは条文にある語です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "毒物及び劇物取締法第1条は保健衛生上の見地から必要な取締を行うことを目的とする。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "規制",
+      "error_span": "規制",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-8"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "管理",
+      "error_span": "管理",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-8"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "指導",
+      "error_span": "指導",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-8"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "取締",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-8"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "( )",
+      "meaning": "空欄のラベル",
+      "reading": "空欄"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "毒物及び劇物取締法第1条の目的には、保健衛生上の見地から必要な取締を行うと書かれています。ここで選ぶのは条文にある語です。",
+      "source": "https://laws.e-gov.go.jp/law/325AC0000000303"
+    },
+    {
+      "claim": "毒物及び劇物取締法第1条の目的には、保健衛生上の見地から必要な取締を行うと書かれています。ここで選ぶのは条文にある語です。",
+      "source": "https://laws.e-gov.go.jp/law/330CO0000000261"
+    },
+    {
+      "claim": "毒物及び劇物取締法第1条の目的には、保健衛生上の見地から必要な取締を行うと書かれています。ここで選ぶのは条文にある語です。",
+      "source": "https://laws.e-gov.go.jp/law/326M50000100004"
+    }
+  ]
+}

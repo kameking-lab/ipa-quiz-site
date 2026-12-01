@@ -1,0 +1,223 @@
+{
+  "question_id": "dokugeki-tokyo-2026-tokutei-42",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.hokeniryo.metro.tokyo.lg.jp/documents/d/hokeniryo/r8tokutei",
+    "answer_url": "https://www.hokeniryo.metro.tokyo.lg.jp/documents/d/hokeniryo/r8seito",
+    "law_reference_date": "2026-07-12"
+  },
+  "original": {
+    "prompt": "次の記述の（ ① ）～（ ③ ）にあてはまる字句として、正しい組合せはどれか。\n\nキシレンは、（ ① ）であり、水に（ ② ）。（ ③ ）種類の異性体がある。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "①：無色の液体 ／ ②：ほとんど溶けない ／ ③：３"
+      },
+      {
+        "label_official": "2",
+        "text": "①：無色の液体 ／ ②：極めて溶けやすい ／ ③：２"
+      },
+      {
+        "label_official": "3",
+        "text": "①：赤褐色の固体 ／ ②：極めて溶けやすい ／ ③：３"
+      },
+      {
+        "label_official": "4",
+        "text": "①：赤褐色の固体 ／ ②：ほとんど溶けない ／ ③：２"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "キシレンの外観、水への溶解性、異性体の数の正しい組合せはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問42。キシレンの性状と異性体。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述の空欄1から空欄3にあてはまる字句として、正しい組合せはどれか。キシレンは、空欄1であり、水に空欄2。空欄3種類の異性体がある。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、1番、無色の液体、2番、ほとんど溶けない、3番、3。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、1番、無色の液体、2番、極めて溶けやすい、3番、2。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、1番、赤褐色の固体、2番、極めて溶けやすい、3番、3。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、1番、赤褐色の固体、2番、ほとんど溶けない、3番、2。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "キシレンの外観、水への溶解性、異性体の数の正しい組合せはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。1番、無色の液体、2番、ほとんど溶けない、3番、3です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-8",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番、は外観は無色の液体である、2番、は水にはほとんど溶けない、3番、は位置異性体はオルト、メタ、パラの3種類。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "キシレンは無色で水に溶けにくい液体です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "①：無色の液体 ／ ②：ほとんど溶けない ／ ③：３",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-8"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "①：無色の液体 ／ ②：極めて溶けやすい ／ ③：２",
+      "error_span": "①：無色の液体 ／ ②：極めて溶けやすい ／ ③：２",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-8"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "①：赤褐色の固体 ／ ②：極めて溶けやすい ／ ③：３",
+      "error_span": "①：赤褐色の固体 ／ ②：極めて溶けやすい ／ ③：３",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-8"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "①：赤褐色の固体 ／ ②：ほとんど溶けない ／ ③：２",
+      "error_span": "①：赤褐色の固体 ／ ②：ほとんど溶けない ／ ③：２",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-8"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "( ① )",
+      "meaning": "空欄のラベル",
+      "reading": "空欄1"
+    },
+    {
+      "literal": "( ③ )",
+      "meaning": "空欄のラベル",
+      "reading": "空欄3"
+    },
+    {
+      "literal": "( ② )",
+      "meaning": "空欄のラベル",
+      "reading": "空欄2"
+    },
+    {
+      "literal": "~",
+      "meaning": "演算、前後関係又は範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "①",
+      "meaning": "丸数字の項目ラベル",
+      "reading": "1番、"
+    },
+    {
+      "literal": "②",
+      "meaning": "丸数字の項目ラベル",
+      "reading": "2番、"
+    },
+    {
+      "literal": "③",
+      "meaning": "丸数字の項目ラベル",
+      "reading": "3番、"
+    },
+    {
+      "literal": ":",
+      "meaning": "ラベル又は記述の区切り",
+      "reading": "、"
+    }
+  ]
+}

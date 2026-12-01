@@ -1,0 +1,233 @@
+{
+  "question_id": "dokugeki-tokyo-2026-tokutei-60",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.hokeniryo.metro.tokyo.lg.jp/documents/d/hokeniryo/r8tokutei",
+    "answer_url": "https://www.hokeniryo.metro.tokyo.lg.jp/documents/d/hokeniryo/r8seito",
+    "law_reference_date": "2026-07-12"
+  },
+  "original": {
+    "prompt": "あなたの店舗では、クロロホルムと 蓚酸（二水和物）を取り扱っています。次の（ 56 ）～（ 60 ）の問いに答えなさい。\n\n「 蓚酸（二水和物）の人体に対する影響及び応急措置について教えてください。」という質問を受けました。質問に対する回答の正誤について、正しい組合せはどれか。\n\nａ 眼に入った場合は、直ちに多量の水で洗い流してください。\n\nｂ 皮膚に付着した場合、発赤、痛み、熱傷などを生じることがあります。\n\nｃ 吸入した場合、咽頭痛、息苦しさ、頭痛を起こすことがあります。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ａ：正 ／ ｂ：正 ／ ｃ：正"
+      },
+      {
+        "label_official": "2",
+        "text": "ａ：正 ／ ｂ：正 ／ ｃ：誤"
+      },
+      {
+        "label_official": "3",
+        "text": "ａ：正 ／ ｂ：誤 ／ ｃ：正"
+      },
+      {
+        "label_official": "4",
+        "text": "ａ：誤 ／ ｂ：正 ／ ｃ：正"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "蓚酸二水和物の人体への影響について、正誤の正しい組合せはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問60。蓚酸二水和物の人体への影響。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "あなたの店舗では、クロロホルムと蓚酸、二水和物、を取り扱っています。蓚酸、二水和物、の人体に対する影響及び応急措置について教えてください。という質問を受けました。質問に対する回答の正誤について、正しい組合せはどれか。エー、眼に入った場合は、直ちに多量の水で洗い流してください。ビー、皮膚に付着した場合、発赤、痛み、熱傷などを生じることがあります。シー、吸入した場合、咽頭痛、息苦しさ、頭痛を起こすことがあります。",
+      "transform_codes": [
+        "oral_reference",
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、エーは正しい、ビーは正しい、シーは正しい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、エーは正しい、ビーは正しい、シーは誤り。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、エーは正しい、ビーは誤り、シーは正しい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、エーは誤り、ビーは正しい、シーは正しい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "蓚酸二水和物の人体への影響について、正誤の正しい組合せはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。エー、正、ビーは正しい、シーは正しいです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-8",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "エーの記述は正しいです。眼に入ったら速やかに多量の水で洗う。ビーの記述は正しいです。皮膚では発赤、痛み、熱傷などを起こすおそれがある。シーの記述は正しいです。吸入では咽頭痛や息苦しさ、頭痛を起こし得る。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "眼に付着した場合は直ちに水洗する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "ａ：正 ／ ｂ：正 ／ ｃ：正",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-8"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ａ：正 ／ ｂ：正 ／ ｃ：誤",
+      "error_span": "ａ：正 ／ ｂ：正 ／ ｃ：誤",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-8"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ａ：正 ／ ｂ：誤 ／ ｃ：正",
+      "error_span": "ａ：正 ／ ｂ：誤 ／ ｃ：正",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-8"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ａ：誤 ／ ｂ：正 ／ ｃ：正",
+      "error_span": "ａ：誤 ／ ｂ：正 ／ ｃ：正",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-8"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "a",
+      "meaning": "記述又は項目のラベル",
+      "reading": "エー、"
+    },
+    {
+      "literal": "b",
+      "meaning": "記述又は項目のラベル",
+      "reading": "ビー、"
+    },
+    {
+      "literal": "c",
+      "meaning": "記述又は項目のラベル",
+      "reading": "シー、"
+    },
+    {
+      "literal": "b",
+      "meaning": "判定する記述のラベル",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "判定する記述のラベル",
+      "reading": "シー"
+    },
+    {
+      "literal": "/",
+      "meaning": "並列する項目の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "a",
+      "meaning": "判定する記述のラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "a",
+      "meaning": "略語、元素記号又は項目の読み",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "略語、元素記号又は項目の読み",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "略語、元素記号又は項目の読み",
+      "reading": "シー"
+    }
+  ]
+}

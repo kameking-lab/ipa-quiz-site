@@ -1,0 +1,203 @@
+{
+  "question_id": "dokugeki-tokyo-2026-tokutei-23",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.hokeniryo.metro.tokyo.lg.jp/documents/d/hokeniryo/r8tokutei",
+    "answer_url": "https://www.hokeniryo.metro.tokyo.lg.jp/documents/d/hokeniryo/r8seito",
+    "law_reference_date": "2026-07-12"
+  },
+  "original": {
+    "prompt": "塩化アンモニウム、酢酸ナトリウム、水酸化カルシウム、硫酸それぞれの０．１０ mol/Ｌ 水溶液について、ｐＨ の小さいものから並べた順番として、正しいものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "硫酸 ＜ 酢酸ナトリウム ＜ 塩化アンモニウム ＜ 水酸化カルシウム"
+      },
+      {
+        "label_official": "2",
+        "text": "硫酸 ＜ 塩化アンモニウム ＜ 酢酸ナトリウム ＜ 水酸化カルシウム"
+      },
+      {
+        "label_official": "3",
+        "text": "水酸化カルシウム ＜ 塩化アンモニウム ＜ 酢酸ナトリウム ＜ 硫酸"
+      },
+      {
+        "label_official": "4",
+        "text": "水酸化カルシウム ＜ 酢酸ナトリウム ＜ 塩化アンモニウム ＜ 硫酸"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "四つの0点10モル毎リットル水溶液を、ピーエイチの小さい順に並べるとどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問23。水溶液の水素イオン指数。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "塩化アンモニウム、酢酸ナトリウム、水酸化カルシウム、硫酸それぞれの0点10モル毎リットル水溶液について、ピーエイチの小さいものから並べた順番として、正しいものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、小さい方から、硫酸、酢酸ナトリウム、塩化アンモニウム、水酸化カルシウムの順です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、小さい方から、硫酸、塩化アンモニウム、酢酸ナトリウム、水酸化カルシウムの順です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、小さい方から、水酸化カルシウム、塩化アンモニウム、酢酸ナトリウム、硫酸の順です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、小さい方から、水酸化カルシウム、酢酸ナトリウム、塩化アンモニウム、硫酸の順です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "四つの0点10モル毎リットル水溶液を、ピーエイチの小さい順に並べるとどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。小さい方から、硫酸、塩化アンモニウム、酢酸ナトリウム、水酸化カルシウムの順です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-8",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "硫酸は酸性です。塩化アンモニウムの水溶液はアンモニウムイオンで酸性を示します。酢酸ナトリウムの水溶液は酢酸イオンで塩基性を示し、水酸化カルシウムは水酸化物イオンを生じる強塩基です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "水溶液の酸性と塩基性には、溶けてできるイオンの性質が関係します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "硫酸 ＜ 酢酸ナトリウム ＜ 塩化アンモニウム ＜ 水酸化カルシウム",
+      "error_span": "硫酸 ＜ 酢酸ナトリウム ＜ 塩化アンモニウム ＜ 水酸化カルシウム",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-8"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "硫酸 ＜ 塩化アンモニウム ＜ 酢酸ナトリウム ＜ 水酸化カルシウム",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-8"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "水酸化カルシウム ＜ 塩化アンモニウム ＜ 酢酸ナトリウム ＜ 硫酸",
+      "error_span": "水酸化カルシウム ＜ 塩化アンモニウム ＜ 酢酸ナトリウム ＜ 硫酸",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-8"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "水酸化カルシウム ＜ 酢酸ナトリウム ＜ 塩化アンモニウム ＜ 硫酸",
+      "error_span": "水酸化カルシウム ＜ 酢酸ナトリウム ＜ 塩化アンモニウム ＜ 硫酸",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-8"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": ".",
+      "meaning": "小数点",
+      "reading": "点"
+    },
+    {
+      "literal": "mol/L",
+      "meaning": "計量単位",
+      "reading": "モル毎リットル"
+    },
+    {
+      "literal": "pH",
+      "meaning": "略語、元素記号又は項目の読み",
+      "reading": "ピーエイチ"
+    },
+    {
+      "literal": "＜",
+      "meaning": "ピーエイチの大小",
+      "reading": "小さい方からの順序"
+    }
+  ]
+}
