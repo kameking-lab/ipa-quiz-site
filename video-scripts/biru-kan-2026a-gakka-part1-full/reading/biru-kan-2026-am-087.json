@@ -1,0 +1,247 @@
+{
+  "question_id": "biru-kan-2026-am-087",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jahmec.or.jp/kokka/shiken_pdf/2026/2026shiken_am.pdf",
+    "answer_url": "https://www.jahmec.or.jp/kokka/shiken_pdf/2026/2026kizyun_seitou.pdf"
+  },
+  "original": {
+    "prompt": "光と照明に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "光色は、色温度が高くなるに従って、赤い色から青っぽい白色に変化する。"
+      },
+      {
+        "label_official": "2",
+        "text": "演色評価数は、基準光で照らした場合の色と比べて、どの程度忠実に再現できるかを判定する際に用いられる。"
+      },
+      {
+        "label_official": "3",
+        "text": "照明器具の不快グレアの程度を表すUGRは、値が大きいほどまぶしさの程度が大きいことを意味する。"
+      },
+      {
+        "label_official": "4",
+        "text": "点光源から発する光による照度は、光源からの距離に反比例する。"
+      },
+      {
+        "label_official": "5",
+        "text": "光源面を除く室内各面の輝度は、室内各面の反射率と照度でおおよそ決まる。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "光と照明に関する次の記述のうち、最も不適当なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問87。光と照明。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "光と照明に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番。光色は、色温度が高くなるに従って、赤い色から青っぽい白色に変化する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番。演色評価数は、基準光で照らした場合の色と比べて、どの程度忠実に再現できるかを判定する際に用いられる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番。照明器具の不快グレアの程度を表すユージーアールは、値が大きいほどまぶしさの程度が大きいことを意味する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番。点光源から発する光による照度は、光源からの距離に反比例する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "五番。光源面を除く室内各面の輝度は、室内各面の反射率と照度でおおよそ決まる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "光と照明に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は四番。「点光源から発する光による照度は、光源からの距離に反比例する」です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "点光源による照度は、同じ方向、入射条件なら距離の二乗に反比例します。距離への反比例ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "二番。演色評価数は、基準光と比べて物の色がどの程度忠実に見えるかを表します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "点光源からの距離が二倍になると、同じ入射条件での照度は四分の一です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "光色は、色温度が高くなるに従って、赤い色から青っぽい白色に変化する。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "演色評価数は、基準光で照らした場合の色と比べて、どの程度忠実に再現できるかを判定する際に用いられる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "照明器具の不快グレアの程度を表すUGRは、値が大きいほどまぶしさの程度が大きいことを意味する。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "点光源から発する光による照度は、光源からの距離に反比例する。",
+      "error_span": "点光源から発する光による照度は、光源からの距離に反比例する。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "光源面を除く室内各面の輝度は、室内各面の反射率と照度でおおよそ決まる。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "UGR",
+      "meaning": "英字表記の字読み",
+      "reading": "ユージーアール"
+    },
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "一番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "二番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "三番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "四番"
+    },
+    {
+      "literal": "5",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "五番"
+    }
+  ]
+}
