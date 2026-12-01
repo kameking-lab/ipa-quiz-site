@@ -195,7 +195,7 @@
       "id": "s16",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。ロ、ニです。",
+      "say": "正解は3番。測定点の置き方が誤っているのは、ロとニです。",
       "transform_codes": [
         "label"
       ],
@@ -205,7 +205,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ロは横の点線どうしの間隔がそろっていません。ニは、設備に重なる交点の代わりに、点線が交わっていない位置を測定点としています。設備に重なる一点を除いても八点残るので、補充は不要です。",
+      "say": "3番のロとニに、測定点の誤りがあります。エー測定では、まず等間隔の線を引き、交わる点で測ります。ロは、横の点線の間隔がそろっていません。ニは、設備で使えない点の代わりに、線が交わらない位置に点を置いています。設備の点を除いた後も8点あるので、点を補う必要はありません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -213,7 +213,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。イでは設備で測定できない二つの交点を除いた残り六つの交点を使っています。",
+      "say": "1番にはイが入りますが、イは設備に重なる2点を除いて、残る6つの交点を使っているので適切です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -221,7 +221,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ハは格子の交点が四つなので、対角線の交点を足して五点にしています。",
+      "say": "2番にあるハは、4つの交点に加えて、対角線の交点である中央を補い、5点にしているので適切です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -229,7 +229,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ホの二方向の点線は、それぞれ等間隔です。設備で測定できない交点を除いた七点を使っています。",
+      "say": "4番にあるホは、斜めの格子でも、それぞれの方向で線の間隔がそろいます。設備に重なる点を除き、7点で測ります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -237,7 +237,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。ニは誤りだが、ホは誤りではありません。ニは設備に重なる交点を除かず、黒丸を交点以外の位置へずらしている。ニは設備に重なる1交点を除いても交点が8つ残るので、5未満の場合の補充にも当たらない。ホは区域の形に沿った2方向の点線をそれぞれ等間隔に引き、設備に重なる2交点を除いた7つの交点すべてに黒丸を置いている。ホにはニのような誤りはない。",
+      "say": "5番のニには交点以外に点を置く誤りがありますが、ホは設備の点を除いた交点を使っているため適切です。",
       "transform_codes": [
         "label"
       ],
@@ -247,7 +247,7 @@
       "id": "s22",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "各方向の点線を等間隔に引き、測定点は原則としてその交点に置きます。",
+      "say": "エー測定は等間隔の線の交点を使い、設備で使えない点を除いた後で、点を補う必要があるか判断します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -257,7 +257,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "イ、ロ",
-      "error_span": "イ、ロ",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s18"
     },
@@ -265,7 +265,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "イ、ハ",
-      "error_span": "イ、ハ",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s19"
     },
@@ -281,16 +281,16 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ハ、ホ",
-      "error_span": "ハ、ホ",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s20"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ニ、ホ",
-      "error_span": "ニ、ホ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s21"
     }
   ],
@@ -361,6 +361,38 @@
     {
       "claim": "A測定の測定点は、6m以下の等間隔で引いた2方向の線の交点のうち、設備等で測定が著しく困難な位置を除いたすべてとし、5点以上とする。横の線の間隔がそろっていないロと、設備に重なる交点を除かずに●を交点以外へずらしたニが誤りである。",
       "source": "https://www.mhlw.go.jp/web/t_doc?dataId=00tb2157&dataType=1&pageNo=1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s17",
+        "s18",
+        "s19",
+        "s20",
+        "s21",
+        "s22"
+      ],
+      "kind": "compare",
+      "title": "A測定の点の置き方",
+      "rows": [
+        [
+          "ロ",
+          "横の線の間隔がそろわない"
+        ],
+        [
+          "ニ",
+          "格子の交点からずれた点を追加"
+        ],
+        [
+          "イ・ホ",
+          "設備に重なる交点を除く"
+        ],
+        [
+          "ハ",
+          "4交点に中央1点を追加"
+        ]
+      ]
     }
   ]
 }

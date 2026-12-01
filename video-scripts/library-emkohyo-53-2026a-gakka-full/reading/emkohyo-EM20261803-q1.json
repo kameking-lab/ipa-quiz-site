@@ -127,7 +127,7 @@
       "id": "s9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。100ピーピーエムです。",
+      "say": "正解は2番。約100ピーピーエムです。",
       "transform_codes": [
         "number_unit",
         "label"
@@ -138,7 +138,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "25度、1気圧で1モルの気体が占める体積は約24点45リットルで、メタノールのモル質量は1モルあたり約32点04グラムです。130に24点45を掛けて32点04で割ると、約99点2ピーピーエムです。最も近い値は100ピーピーエムです。",
+      "say": "2番は100ピーピーエムです。条件は25度、1気圧、空気1立方メートルにメタノール130ミリグラムです。ピーピーエムは体積の割合を百万分のいくつかで示します。まず130ミリグラムを0.13グラムに直します。1モルは粒の個数をそろえる単位です。メタノールは1モル約32.04グラムなので、0.13を32.04で割ります。その量に、1モル当たり24.45リットルを掛けます。約0.099リットルです。空気1000リットルに対して約99ピーピーエムなので、最も近いのは100です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -146,7 +146,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "気体の質量濃度を体積分率に直すには、温度と圧力に応じたモル体積を使います。",
+      "say": "質量濃度を体積の割合に直すには、質量をモル数に直し、その温度と圧力での体積を求めます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -156,7 +156,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "50 ppm",
-      "error_span": "50 ppm",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -172,7 +172,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "200 ppm",
-      "error_span": "200 ppm",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -180,7 +180,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "300 ppm",
-      "error_span": "300 ppm",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -188,7 +188,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "400 ppm",
-      "error_span": "400 ppm",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     }
@@ -228,6 +228,37 @@
     {
       "claim": "25℃・1気圧のモル体積24.45 L/molとメタノールのモル質量32.04 g/molで換算すると約99 ppmになり、最も近いのは100 ppmである。",
       "source": "https://anzeninfo.mhlw.go.jp/anzen/gmsds/67-56-1.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11"
+      ],
+      "kind": "calc",
+      "title": "メタノールの質量濃度をppmへ",
+      "rows": [
+        [
+          "質量から物質量",
+          "0.130 g ÷ 32.04 g/mol"
+        ],
+        [
+          "物質量から体積",
+          "× 24.45 L/mol ≈ 0.099 L"
+        ],
+        [
+          "割合をppmへ",
+          "0.099 L ÷ 1,000 L × 10⁶ ≈ 99 ppm"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "25 °C・1気圧",
+        "130 mg/m³",
+        "32.04 g/mol",
+        "24.45 L/mol"
+      ]
     }
   ]
 }

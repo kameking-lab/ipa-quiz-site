@@ -121,7 +121,7 @@
       "id": "s9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。ホルムアルデヒドです。",
+      "say": "正解は5番。25度で飽和蒸気圧が最も高いのは、ホルムアルデヒドです。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "ホルムアルデヒドのエスディーエスには20度で4378から4420ヘクトパスカル、約438から442キロパスカル、の蒸気圧と、マイナス20度の沸点が記されている。25度では沸点を超え、ほかの4物質より蒸気圧が高い。ホルマリン水溶液とは区別する。",
+      "say": "5番のホルムアルデヒドが最も高くなります。飽和蒸気圧は、物質から蒸発する量と戻る量がつり合うときの、蒸気の圧力です。同じ温度で比べると、圧力が高いほど気体になりやすい物質です。純粋なホルムアルデヒドは、25度では常圧での沸点を大きく超えています。",
       "transform_codes": [
         "number_unit",
         "label",
@@ -143,7 +143,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。アクリルアミドは25度で蒸気圧約0点9パスカルの固体です。厚労省エスディーエスの実測値はホルムアルデヒドの20度で約438から442キロパスカルより桁違いに低く、最大にならない。",
+      "say": "1番のアクリルアミドは、25度では固体で、蒸気圧が非常に小さい物質です。",
       "transform_codes": [
         "number_unit",
         "label"
@@ -154,7 +154,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。アセトンのエスディーエスにある20度の蒸気圧は239点5ヘクトパスカル、約24キロパスカル。25度では上がるが、沸点56度未満なので大気圧には達しない。20度ですでに約438から442キロパスカルのホルムアルデヒドが上回る。",
+      "say": "2番のアセトンは蒸発しやすい液体ですが、25度は常圧での沸点より低く、蒸気圧は大気圧を下回ります。",
       "transform_codes": [
         "number_unit",
         "label",
@@ -166,7 +166,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。クロロホルムはエスディーエスの25度の蒸気圧が197水銀柱ミリメートル、約26キロパスカルです。同じ25度でホルムアルデヒドは沸点マイナス20度を大きく超えており、この値を上回る。",
+      "say": "3番のクロロホルムも、25度で大気圧より低い蒸気圧なので、ホルムアルデヒドより小さくなります。",
       "transform_codes": [
         "number_unit",
         "label",
@@ -178,7 +178,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。テトラヒドロフランはエスディーエスで20度の蒸気圧が145水銀柱ミリメートル、約19キロパスカル、沸点は約65度です。25度でも沸点未満なので大気圧以下で、ホルムアルデヒドより低い。",
+      "say": "4番のテトラヒドロフランも、25度では常圧での沸点に達していません。",
       "transform_codes": [
         "number_unit",
         "label",
@@ -190,7 +190,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "厚労省エスディーエスは20度ですでに約438から442キロパスカルと記載し、25度より低い温度でもほかの選択肢を大きく上回る。",
+      "say": "同じ温度で蒸気圧を比べるときは、常圧での沸点より高いか低いかを手がかりにできます。",
       "transform_codes": [
         "number_unit",
         "label"
@@ -203,32 +203,32 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "アクリルアミド",
-      "error_span": "アクリルアミド",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "アセトン",
-      "error_span": "アセトン",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "クロロホルム",
-      "error_span": "クロロホルム",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "テトラヒドロフラン",
-      "error_span": "テトラヒドロフラン",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -312,6 +312,34 @@
     {
       "claim": "25℃の飽和蒸気圧が最大なのはホルムアルデヒド。厚労省SDSは20℃ですでに約438～442 kPaと記載し、25℃より低い温度でもほかの選択肢を大きく上回る。",
       "source": "https://anzeninfo.mhlw.go.jp/anzen/gmsds/50-00-0.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "25 °Cでの飽和蒸気圧",
+      "rows": [
+        [
+          "ホルムアルデヒド",
+          "常圧での沸点より高い温度"
+        ],
+        [
+          "アセトン・クロロホルム等",
+          "常圧での沸点より低い温度"
+        ],
+        [
+          "アクリルアミド",
+          "蒸気圧は非常に小さい"
+        ]
+      ]
     }
   ]
 }
