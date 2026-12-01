@@ -122,7 +122,7 @@
       "id": "radio21-general2-2026-09-hoki-q12-08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。海岸局、海岸地球局、船舶局及び船舶地球局は、緊急信号又は電波法第52条、目的外使用の禁止等、第3号の総務省令で定める方法により行われる無線通信を受信したときは、遭難通信を行う場合を除き、少なくとも5分間継続してその緊急通信を受信しなければならない、という記述です。",
+      "say": "正解は4番。条文の号と、少なくとも5分間受信するという時間が不適合です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -134,7 +134,7 @@
       "id": "radio21-general2-2026-09-hoki-q12-09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "モールス無線電信又は無線電話による緊急信号の場合、受信の継続時間を少なくとも5分とする4番は適合しません。通信が行われないこと、又は終了したことの確認は、通信を再開する条件です。",
+      "say": "4番は第52条第3号の通信を受け、少なくとも5分間聞くでした。緊急通信に対応するのは第2号です。モールス無線電信や無線電話による緊急信号では、所定の受信時間は少なくとも3分間です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -146,7 +146,7 @@
       "id": "radio21-general2-2026-09-hoki-q12-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。重大、急迫の危険に陥るおそれなどで緊急信号を前置する緊急通信の定義に合う。",
+      "say": "1番は緊急の事態で緊急信号を前に付けるなどして送る無線通信でした。重大で差し迫った危険のおそれがある場合などの定義に合っています。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -158,7 +158,7 @@
       "id": "radio21-general2-2026-09-hoki-q12-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。自局に関係する緊急通報を受けた局は責任者への通報等必要措置を執る。",
+      "say": "2番は自局に関係する緊急通報を受けたら責任者に知らせるなど必要な措置を取るでした。直ちに対処する規定に合います。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -170,7 +170,7 @@
       "id": "radio21-general2-2026-09-hoki-q12-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。緊急信号受信後は緊急通信が行われないか終了したことを確認してから通常通信を再開する。",
+      "say": "3番は緊急通信が行われないか、終了したと確かめてから通信を再開するでした。緊急のやり取りに割り込まないための条件です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -182,7 +182,7 @@
       "id": "radio21-general2-2026-09-hoki-q12-13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "緊急通信を受信する時間の条件と、通信を再開するための条件を区別します。",
+      "say": "緊急信号を聞いたときは自局との関係を確かめ、所定の場合には少なくとも3分間受信します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -196,7 +196,7 @@
       "verdict": "incorrect",
       "judgement_span": "緊急通信とは、船舶又は航空機が重大かつ急迫の危険に陥るおそれがある場合その他緊急の事態が発生した場合に緊急信号を前置する方法その他総務省令で定める方法により行う無線通信をいう。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "radio21-general2-2026-09-hoki-q12-10"
     },
     {
@@ -204,7 +204,7 @@
       "verdict": "incorrect",
       "judgement_span": "海岸局、海岸地球局又は船舶局若しくは船舶地球局は、自局に関係のある緊急通報を受信したときは、直ちにその海岸局、海岸地球局又は船舶の責任者に通報する等必要な措置をしなければならない。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "radio21-general2-2026-09-hoki-q12-11"
     },
     {
@@ -212,7 +212,7 @@
       "verdict": "incorrect",
       "judgement_span": "モールス無線電信又は無線電話による緊急信号を受信した海岸局、船舶局又は船舶地球局は、緊急通信が行われないか又は緊急通信が終了したことを確かめた上でなければ再び通信を開始してはならない。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "radio21-general2-2026-09-hoki-q12-12"
     },
     {
@@ -222,6 +222,32 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "radio21-general2-2026-09-hoki-q12-09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "radio21-general2-2026-09-hoki-q12-09",
+        "radio21-general2-2026-09-hoki-q12-11",
+        "radio21-general2-2026-09-hoki-q12-12"
+      ],
+      "kind": "timeline",
+      "title": "緊急信号を受けた後",
+      "rows": [
+        [
+          "所定の信号の場合",
+          "少なくとも3分間受信"
+        ],
+        [
+          "自局に関係する",
+          "責任者への通報など必要な措置"
+        ],
+        [
+          "通常の通信を再開",
+          "緊急通信が行われないか終了したと確認"
+        ]
+      ],
+      "caption": "緊急通信は電波法第52条第2号"
     }
   ]
 }

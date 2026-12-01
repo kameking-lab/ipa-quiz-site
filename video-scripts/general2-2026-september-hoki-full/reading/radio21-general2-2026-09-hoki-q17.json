@@ -123,7 +123,7 @@
       "id": "radio21-general2-2026-09-hoki-q17-08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。空欄エー、無線業務日誌。空欄ビー、同一の免許人等に属する。空欄シー、いずれかの無線局です。",
+      "say": "正解は1番。無線業務日誌、同一の免許人等に属する、いずれかの無線局です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -135,7 +135,7 @@
       "id": "radio21-general2-2026-09-hoki-q17-09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "備付けが難しい無線業務日誌などは、所定の場所に置けます。総務大臣が局ごとの備付けを必要と認めない場合は同じ免許人等の局で共用でき、同じ船舶又は航空機では、いずれか一つの無線局に備え付けたものを共用できます。",
+      "say": "1番は日誌、同じ免許人などに属する局、いずれかの局でした。無線業務日誌は局の運用などの記録です。各局に置く必要がないと認められれば、同じ免許人などの局で共用できます。同じ船や航空機に複数局がある場合はいずれかの局に置けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "radio21-general2-2026-09-hoki-q17-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。無線業務日誌は合うが、共用対象を事前指定局や主たる無線局に限定する点が異なります。",
+      "say": "2番は無線業務日誌でしたが、総務大臣が指定した局と、主たる局に限るとしました。規則が挙げるのは、同じ免許人などに属する局と、いずれかの局です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -158,7 +158,7 @@
       "id": "radio21-general2-2026-09-hoki-q17-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。シーのいずれかの無線局は合う。エーは無線局管理規程ではなく無線業務日誌、ビーは総務大臣があらかじめ指定した局ではなく同一の免許人等に属する局なので不適合。",
+      "say": "3番は無線局管理規程と、大臣があらかじめ指定した局でした。ここで備える記録は日誌であり、共用の条件は同じ免許人などに属していることです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -171,7 +171,7 @@
       "id": "radio21-general2-2026-09-hoki-q17-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。同一免許人等は合うが、エーが無線局管理規程へ替わり、シーもいずれかの局ではなく主たる局とします。",
+      "say": "4番は無線局管理規程と、主たる局でした。同じ免許人などの点は合っています。書類は日誌で、同じ船などではいずれかの局に備えられます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -184,7 +184,7 @@
       "id": "radio21-general2-2026-09-hoki-q17-13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "備付け場所を変えられる場合と、複数の局で共用できる場合を分けて考えます。",
+      "say": "時計や書類の共用は、誰の局か、同じ船や航空機にあるかなど、規定された条件の下で認められます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "空欄A、無線業務日誌。空欄B、総務大臣があらかじめ指定した。空欄C、主たる無線局",
       "error_span": "空欄A、無線業務日誌。空欄B、総務大臣があらかじめ指定した。空欄C、主たる無線局",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "radio21-general2-2026-09-hoki-q17-10"
     },
     {
@@ -214,7 +214,7 @@
       "verdict": "incorrect",
       "judgement_span": "空欄A、無線局管理規程。空欄B、総務大臣があらかじめ指定した。空欄C、いずれかの無線局",
       "error_span": "空欄A、無線局管理規程。空欄B、総務大臣があらかじめ指定した。空欄C、いずれかの無線局",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "radio21-general2-2026-09-hoki-q17-11"
     },
     {
@@ -281,6 +281,32 @@
       "literal": "C",
       "meaning": "単位、略語、または原文の変数・ラベル",
       "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "radio21-general2-2026-09-hoki-q17-09",
+        "radio21-general2-2026-09-hoki-q17-10",
+        "radio21-general2-2026-09-hoki-q17-11"
+      ],
+      "kind": "compare",
+      "title": "時計や書類を共用できる場合",
+      "rows": [
+        [
+          "共用の対象",
+          "時計・無線業務日誌など"
+        ],
+        [
+          "規定された別の場所で備付け",
+          "同じ免許人などに属する局で共用"
+        ],
+        [
+          "同じ船舶・航空機",
+          "いずれかの無線局に備えて共用"
+        ]
+      ],
+      "caption": "局ごとに備える必要がないと認められることが条件"
     }
   ]
 }
