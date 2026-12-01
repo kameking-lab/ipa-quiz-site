@@ -1,0 +1,192 @@
+{
+  "question_id": "jken-system-260913-js01-q2-7",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jken.sgec.or.jp/common/pdf/past_test/260913_mondaijs01.pdf#page=5",
+    "answer_url": "https://www.jken.sgec.or.jp/common/pdf/past_test/260913_kaitojs01.pdf"
+  },
+  "original": {
+    "prompt": "次のチェックディジットに関する記述中の                          に入れるべき適切な\n         字句を解答群から選べ。\n\n          チェックディジットは，データの値に基づいて計算され付加された検査数字のこと\n         で，データの入力ミスを検出するために用いられる。\n          ここでは，５桁の数値データに対して，次の方法でチェックディジットを付加する。\n         なお，各桁に対する重みは，左から順に 1，2，3，4，5 とする。\n\n          手順１ 左端の桁から順に，各桁の数字に重みを掛けた値を加算した合計値を求め\n                 る。データの値が 24351 の場合は次のようになる。\n                 2×1 ＋ 4×2 ＋ 3×3 ＋ 5×4 ＋ 1×5 ＝ 44\n          手順２ 得られた合計値を 10 で割った余りを求め，その余りを 10 から引いた値を\n                 チェックディジットとする。ただし，計算結果が 10 になった場合は 0 とす\n                 る。例えば，手順１の例のように合計値が 44 であれば，44 を 10 で割った余\n                 りは 4 になるので，10 － 4 を計算して 6 がチェックディジットになる。\n\n          データの値が 53221 のとき，手順１の結果は                     (7)        であり，手順２のうち，余\n         りは      (8)    になるので，チェックディジットは                 (9)       となる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "30"
+      },
+      {
+        "label_official": "イ",
+        "text": "31"
+      },
+      {
+        "label_official": "ウ",
+        "text": "32"
+      }
+    ],
+    "answer_official_label": "ア",
+    "question_label": "問題2 解答欄7"
+  },
+  "ask": {
+    "text": "空欄7に入れるべき適切な字句はどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。検査数字の計算。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のチェックディジットに関する記述中の空欄に入れるべき適切な字句を解答群から選べ。チェックディジットは、データの値に基づいて計算され付加された検査数字のことで、データの入力ミスを検出するために用いられる。ここでは、5桁の数値データに対して、次の方法でチェックディジットを付加する。なお、各桁に対する重みは、左から順に 1、2、3、4、5 とする。手順1 左端の桁から順に、各桁の数字に重みを掛けた値を加算した合計値を求める。データの値が 24351 の場合は次のようになる。2 掛ける 1 足す 4 掛ける 2 足す 3 掛ける 3 足す 5 掛ける 4 足す 1 掛ける 5 イコール 44。手順2 得られた合計値を 10 で割った余りを求め、その余りを 10 から引いた値をチェックディジットとする。ただし、計算結果が 10 になった場合は 0 とする。例えば、手順1の例のように合計値が 44 であれば、44 を 10 で割った余りは 4 になるので、10 引く 4 を計算して 6 がチェックディジットになる。データの値が 53221 のとき、手順1の結果は空欄7 であり、手順2のうち、余りは空欄8 になるので、チェックディジットは空欄9 となる。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。30。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。31。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。32。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "空欄7に入れるべき適切な字句はどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。30です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "5 掛ける 1 足す 3 掛ける 2 足す 2 掛ける 3 足す 2 掛ける 4 足す 1 掛ける 5 イコール 30です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[ア]",
+      "say": "5 掛ける 1 足す 3 掛ける 2 足す 2 掛ける 3 足す 2 掛ける 4 足す 1 掛ける 5 イコール 30です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "30",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "31",
+      "error_span": "31",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "32",
+      "error_span": "32",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "×",
+      "meaning": "原文の記号",
+      "reading": " 掛ける "
+    },
+    {
+      "literal": "=",
+      "meaning": "原文の記号",
+      "reading": " イコール "
+    },
+    {
+      "literal": "+",
+      "meaning": "原文の記号",
+      "reading": " 足す "
+    },
+    {
+      "literal": "-",
+      "meaning": "引き算",
+      "reading": " 引く "
+    }
+  ]
+}

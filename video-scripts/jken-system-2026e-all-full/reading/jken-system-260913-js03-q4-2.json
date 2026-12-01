@@ -1,0 +1,242 @@
+{
+  "question_id": "jken-system-260913-js03-q4-2",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jken.sgec.or.jp/common/pdf/past_test/260913_mondaijs03.pdf#page=10",
+    "answer_url": "https://www.jken.sgec.or.jp/common/pdf/past_test/260913_kaitojs03.pdf"
+  },
+  "original": {
+    "prompt": "問題４    次の関係データベースに関する記述を読み，各設問に答えよ。\n\n                    データを行と列を持つ表形式で管理し，互いに関連付けて扱うデータベースを関係\n                データベースという。優れた操作性を持ち，整合性を保つことができるため，基幹シ\n                ステムで広く利用されている。\n\n次の関係演算に関する記述中の              □       に入れるべき適切な字句を解答\n                群から選べ。\n\n                    関係演算は，表操作の基本となる演算である。下記の結果表１～３は，社員表およ\n                び部署表に対して関係演算を適用した結果表である。\n                    結果表１は，        （1）     を適用した表である。             （1）    は，表から特定の列を\n                取り出す演算である。\n                    結果表２は，        （2）     を適用した表である。             （2）    は，複数の表を特定の\n                列の値を基準に組み合わせ，新しい表を作成する演算である。\n                    結果表３は，        （3）     を適用した表である。             （3）    は，指定した条件を満\n                たす行を取り出して新しい表を作る演算である。\n\n               [社員表]                                   [部署表]\n                 社員 ID       氏名         部署 ID                部署 ID      部署名\n                2301       佐藤健一         S01                E01         営業部\n                2372       鈴木涼子         S01                J01         人事部\n                2380       山田勝美         E01                S01         システム部\n\n               [結果表１]                            [結果表２]\n                    氏名      部署 ID                     氏名             部署名\n                佐藤健一        S01                      佐藤健一        システム部\n                鈴木涼子        S01                      鈴木涼子        システム部\n                山田勝美        E01                      山田勝美        営業部\n\n               [結果表３]\n                 社員 ID       氏名         部署 ID\n                2301       佐藤健一         S01\n                2372       鈴木涼子         S01",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "結合"
+      },
+      {
+        "label_official": "イ",
+        "text": "射影"
+      },
+      {
+        "label_official": "ウ",
+        "text": "選択"
+      }
+    ],
+    "answer_official_label": "ア",
+    "question_label": "問題4 解答欄2"
+  },
+  "ask": {
+    "text": "空欄2に入れるべき適切な字句はどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問99。関係データベースの演算。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "問題4 次の関係データベースに関する記述を読み、各設問に答えよ。データを行と列を持つ表形式で管理し、互いに関連付けて扱うデータベースを関係データベースという。優れた操作性を持ち、整合性を保つことができるため、基幹システムで広く利用されている。次の関係演算に関する記述中の空欄に入れるべき適切な字句を解答群から選べ。関係演算は、表操作の基本となる演算である。下記の結果表1から3は、社員表および部署表に対して関係演算を適用した結果表である。結果表1は、 空欄1 を適用した表である。 空欄1 は、表から特定の列を取り出す演算である。結果表2は、 空欄2 を適用した表である。 空欄2 は、複数の表を特定の列の値を基準に組み合わせ、新しい表を作成する演算である。結果表3は、 空欄3 を適用した表である。 空欄3 は、指定した条件を満たす行を取り出して新しい表を作る演算である。社員表は社員アイディー、氏名、部署アイディーの順です。2301、佐藤健一、エス01。2372、鈴木涼子、エス01。2380、山田勝美、イー01。部署表ではイー01が営業部、ジェー01が人事部、エス01がシステム部です。結果表1は氏名と部署アイディーの列です。佐藤健一はエス01、鈴木涼子はエス01、山田勝美はイー01。結果表2は氏名と部署名の列です。佐藤健一はシステム部、鈴木涼子はシステム部、山田勝美は営業部。結果表3は社員アイディー、氏名、部署アイディーの順で2行です。2301、佐藤健一、エス01。2372、鈴木涼子、エス01です。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "関係演算の資料です。演算前の関係と、条件によって選ばれる行または列を順に確認します。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。結合。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。射影。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。選択。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "空欄2に入れるべき適切な字句はどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。結合です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "関連列を基準に複数表を組み合わせるのは結合です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。必要な列を取り出す関係演算。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。条件を満たす行を取り出す関係演算。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[ア]",
+      "say": "関連列を基準に複数表を組み合わせるのは結合です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "結合",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "射影",
+      "error_span": "射影",
+      "reason_mode": "brief",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "選択",
+      "error_span": "選択",
+      "reason_mode": "brief",
+      "covered_by": "reason-3"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "~",
+      "meaning": "原文の記号",
+      "reading": "から"
+    },
+    {
+      "literal": "ID",
+      "meaning": "略語の読み",
+      "reading": "アイディー"
+    },
+    {
+      "literal": "S",
+      "meaning": "文字のラベル",
+      "reading": "エス"
+    },
+    {
+      "literal": "E",
+      "meaning": "文字のラベル",
+      "reading": "イー"
+    },
+    {
+      "literal": "J",
+      "meaning": "文字のラベル",
+      "reading": "ジェー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": ""
+    }
+  ]
+}

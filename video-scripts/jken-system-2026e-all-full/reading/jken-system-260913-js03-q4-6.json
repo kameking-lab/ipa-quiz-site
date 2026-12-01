@@ -1,0 +1,221 @@
+{
+  "question_id": "jken-system-260913-js03-q4-6",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jken.sgec.or.jp/common/pdf/past_test/260913_mondaijs03.pdf#page=10",
+    "answer_url": "https://www.jken.sgec.or.jp/common/pdf/past_test/260913_kaitojs03.pdf"
+  },
+  "original": {
+    "prompt": "問題４    次の関係データベースに関する記述を読み，各設問に答えよ。\n\n                    データを行と列を持つ表形式で管理し，互いに関連付けて扱うデータベースを関係\n                データベースという。優れた操作性を持ち，整合性を保つことができるため，基幹シ\n                ステムで広く利用されている。\n\n次のデータベースの正規化に関する記述中の                   □   に入れるべき適切\n               な字句を解答群から選べ。\n\n                正規化とは，データの冗長性を排除して，関連性の高いデータ項目をまとめること\n               で，データベースの整合性を保ち，追加や削除といった保守性や拡張性を向上するこ\n               とを目的に行われる。\n\n                      第１正規化           繰り返し構造を分離する\n\n                           ↓\n\n                      第２正規化           キーへの部分的依存関係を分離する\n\n                           ↓\n\n                      第３正規化           キー以外の属性間の依存関係を分離する\n\n                           ↓\n                                      １ 事 実 １ 箇 所 (同 一 の 意 味 を 表 す デ ー タ\n                          最適化         は，データベース内で１箇所のみ保持する)\n                                      を実現する\n\n                                      図   正規化の流れ\n\n                以下の受注表に対して，図の正規化の流れを適用した場合，第３正規化が行われ最\n                適化された状態は        （6）   となる。なお，下線(実線)の項目は主キーであり，下\n                線(破線)の項目は外部キーである。\n\n               受注表( 受注番号, 商品コード, 商品名, 単価, 数量, メーカコード, メーカ名 )\n               (※)注意：受注表の１行には、１回の注文で受注した複数の商品の情報が含まれる。\n\n               ・受注番号は，注文が発生した際に連番で附番される。\n               ・１回の注文で複数の商品の注文が可能である。\n               ・商品名および単価は商品コードに，メーカ名はメーカコードに依存する。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "受注表( 受注番号, 商品コード, 数量, メーカコード, メーカ名 ) 商品表( 商品コード, 商品名, 単価 )"
+      },
+      {
+        "label_official": "イ",
+        "text": "受注表( 受注番号, 商品コード ) 商品表( 商品コード, 商品名, 単価, 数量 ) メーカ表( メーカコード, メーカ名 )"
+      },
+      {
+        "label_official": "ウ",
+        "text": "受注表( 受注番号, 商品コード, 数量 ) 商品表( 商品コード, 商品名, 単価, メーカコード ) メーカ表( メーカコード, メーカ名 )"
+      }
+    ],
+    "answer_official_label": "ウ",
+    "question_label": "問題4 解答欄6"
+  },
+  "ask": {
+    "text": "空欄6に入れるべき適切な字句はどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問103。関係データベースの正規化。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "問題4 次の関係データベースに関する記述を読み、各設問に答えよ。データを行と列を持つ表形式で管理し、互いに関連付けて扱うデータベースを関係データベースという。優れた操作性を持ち、整合性を保つことができるため、基幹システムで広く利用されている。次のデータベースの正規化に関する記述中の空欄に入れるべき適切な字句を解答群から選べ。正規化とは、データの冗長性を排除して、関連性の高いデータ項目をまとめることで、データベースの整合性を保ち、追加や削除といった保守性や拡張性を向上することを目的に行われる。正規化の流れです。第1正規化では繰り返し構造を分離し、第2正規化ではキーへの部分的依存関係を分離します。第3正規化ではキー以外の属性間の依存関係を分離します。最適化で1事実1箇所、つまり同一の意味を表すデータはデータベース内で1箇所のみ保持する状態を実現します。以下の受注表に対して、図の正規化の流れを適用した場合、第3正規化が行われ最適化された状態は空欄6 となる。なお、下線、実線、の項目は主キーであり、下線、破線、の項目は外部キーである。受注表の主キーは受注番号です。受注表、 受注番号、 商品コード、 商品名、 単価、 数量、 メーカコード、 メーカ名 、注記、注意、受注表の1行には、1回の注文で受注した複数の商品の情報が含まれる。受注番号は、注文が発生した際に連番で附番される。1回の注文で複数の商品の注文が可能である。商品名および単価は商品コードに、メーカ名はメーカコードに依存する。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "正規化の資料です。正規化前の受注表と、受注、商品、メーカの情報の分け方を示す各候補の表定義があります。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。受注表は受注番号と商品コードを主キーとし、数量、メーカコード、メーカ名を持ちます。商品表は商品コードを主キーとし、商品名、単価を持ちます。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。受注表は受注番号と商品コードを主キーとします。商品表は商品コードを主キーとし、商品名、単価、数量を持ちます。メーカ表はメーカコードを主キーとし、メーカ名を持ちます。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。受注表は受注番号と商品コードを主キーとし、数量を持ちます。商品表は商品コードを主キーとし、商品名、単価、外部キーのメーカコードを持ちます。メーカ表はメーカコードを主キーとし、メーカ名を持ちます。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "空欄6に入れるべき適切な字句はどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。受注表は受注番号と商品コードを主キーとしです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "数量は受注番号と商品コードの組に、商品属性は商品コードに、メーカ名はメーカコードに依存する。受注明細、商品、メーカの3表へ分ける。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "数量は受注番号と商品コードの組に、商品属性は商品コードに、メーカ名はメーカコードに依存する。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "受注表( 受注番号, 商品コード, 数量, メーカコード, メーカ名 ) 商品表( 商品コード, 商品名, 単価 )",
+      "error_span": "受注表( 受注番号, 商品コード, 数量, メーカコード, メーカ名 ) 商品表( 商品コード, 商品名, 単価 )",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "受注表( 受注番号, 商品コード ) 商品表( 商品コード, 商品名, 単価, 数量 ) メーカ表( メーカコード, メーカ名 )",
+      "error_span": "受注表( 受注番号, 商品コード ) 商品表( 商品コード, 商品名, 単価, 数量 ) メーカ表( メーカコード, メーカ名 )",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "受注表( 受注番号, 商品コード, 数量 ) 商品表( 商品コード, 商品名, 単価, メーカコード ) メーカ表( メーカコード, メーカ名 )",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": "reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "※",
+      "meaning": "原文の注記",
+      "reading": "注記、"
+    },
+    {
+      "literal": "(",
+      "meaning": "括弧による区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "括弧による区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ",",
+      "meaning": "列挙または節の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ":",
+      "meaning": "列挙または節の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "・",
+      "meaning": "列挙または節の区切り",
+      "reading": "、"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": ""
+    }
+  ]
+}
