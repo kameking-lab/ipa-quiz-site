@@ -1,0 +1,356 @@
+{
+  "question_id": "sokuryoshiho-2025-annual-gakka-q6",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.gsi.go.jp/common/000270177.pdf",
+    "answer_url": "https://www.gsi.go.jp/common/000270180.pdf"
+  },
+  "original": {
+    "prompt": "表6は，基準点成果などの情報の抜粋である。［ア］及び［イ］に入るべき符号と［ウ］に入るべき数値の組合せとして最も適当なものはどれか。次の 1 ～ 5 の中から選べ。\nただし，平面直角座標系（平成14年国土交通省告示第9号）の11系における座標系原点の緯度及び経度は，次のとおりである。",
+    "conditions": [
+      "北緯44°00′00″.0000　東経140°15′00″.0000",
+      "表6　基準点成果などの情報\n基準点コード：EL16440738001\n等級種別：電子基準点（付）\n基準点名：積丹2（付）\n20万分1地勢図名：岩内\n5万分1地形図名：余別\n北緯：43°19′14″.5626\n東経：140°22′41″.7957\n平面直角座標系（番号）：11\n平面直角座標（X）（m）：［ア］75,457.191\n平面直角座標（Y）（m）：［イ］10,404.191\n縮尺係数（計算値）：［ウ］"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ア −，イ ＋，ウ 0.999901"
+      },
+      {
+        "label_official": "2",
+        "text": "ア ＋，イ −，ウ 0.999901"
+      },
+      {
+        "label_official": "3",
+        "text": "ア −，イ ＋，ウ 1.000001"
+      },
+      {
+        "label_official": "4",
+        "text": "ア ＋，イ −，ウ 1.000001"
+      },
+      {
+        "label_official": "5",
+        "text": "ア ＋，イ ＋，ウ 1.000001"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "空欄ア及び空欄イに入るべき符号と空欄ウに入るべき数値の組合せとして最も適当なものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q6.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。平面直角座標系と縮尺係数。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "表6は、基準点成果などの情報の抜粋である。空欄ア及び空欄イに入るべき符号と空欄ウに入るべき数値の組合せとして最も適当なものはどれか。次の 1から5 の中から選べ。ただし、平面直角座標系、平成14年国土交通省告示第9号、の11系における座標系原点の緯度及び経度は、次のとおりである。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q6.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "北緯44度00分00分分.0000 東経140度15分00分分.0000。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q6.04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "表6 基準点成果などの情報。基準点コード、EL16440738001。等級種別、電子基準点、付。基準点名、積丹2、付。20万分1地勢図名、岩内。5万分1地形図名、余別。北緯、43度19分14分分.5626。東経、140度22分41分分.7957。平面直角座標系、番号、11。平面直角座標、エックス、エム、空欄ア75457.191。平面直角座標、ワイ、エム、空欄イ10404.191。縮尺係数、計算値、空欄ウ。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q6.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。記述ア。引く、イ 足す、ウ 0.999901。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q6.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。記述ア。足す、イ 引く、ウ 0.999901。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q6.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。記述ア。引く、イ 足す、ウ 1.000001。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q6.08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。記述ア。足す、イ 引く、ウ 1.000001。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q6.09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。記述ア。足す、イ 足す、ウ 1.000001。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q6.10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "空欄ア及び空欄イに入るべき符号と空欄ウに入るべき数値の組合せとして最も適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.11",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。「記述ア。引く、イ 足す、ウ 0.999901」です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q6.12",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "電子基準点は、衛星からの信号を連続して受け取り、位置の変化を調べる観測施設です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.13",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件を確認します。14年を使います。20万分。5万分。",
+      "transform_codes": [
+        "formula",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.14",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「記述ア。引く、イ 足す、ウ 0.999901」という内容でした。正答。点は原点、北緯44度、より南なのでエックスは負、原点、東経140度15分、より東なのでワイは正。原点からの東西距離が約10.4キロメートルと小さいので、縮尺係数は中央の0.9999をわずかに上回る0.999901となる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q6.15",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「記述ア。足す、イ 引く、ウ 0.999901」という内容でした。エックス・ワイの符号がともに逆です。エックスは北が正、ワイは東が正で、原点より南東にある点はエックス負・ワイ正となる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q6.16",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「記述ア。引く、イ 足す、ウ 1.000001」という内容でした。符号は正しいが、縮尺係数が1を超えるのは原点から東西に約90キロメートル以上離れた範囲であり、ワイ≒10.4キロメートルの点では1.000001にならない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q6.17",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「記述ア。足す、イ 引く、ウ 1.000001」という内容でした。符号が逆で、縮尺係数も原点近くの値、0.9999に近い値、と合わない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q6.18",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、「記述ア。足す、イ 足す、ウ 1.000001」という内容でした。ワイの符号は正しいが、原点より南の点のエックスは負になる。縮尺係数も1.000001ではない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q6.19",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "原点からの東西距離が約10.4キロメートルと小さいので、縮尺係数は中央の0.9999をわずかに上回る0.999901となる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "ア −，イ ＋，ウ 0.999901",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q6.14"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ア ＋，イ −，ウ 0.999901",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q6.15"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ア −，イ ＋，ウ 1.000001",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q6.16"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ア ＋，イ −，ウ 1.000001",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q6.17"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "ア ＋，イ ＋，ウ 1.000001",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q6.18"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q6.13",
+        "q6.14"
+      ],
+      "kind": "calc",
+      "title": "平面直角座標系と縮尺係数",
+      "rows": [
+        [
+          "条件",
+          "14年、20万分、5万分"
+        ],
+        [
+          "計算の考え方",
+          "原点からの東西距離が約10.4 kmと小さいので,縮尺係数は中央の0.9999をわずかに上回る0.999901となる"
+        ]
+      ],
+      "pinned_numbers": [
+        "14年",
+        "20万分",
+        "5万分"
+      ],
+      "progressive": true
+    }
+  ]
+}
