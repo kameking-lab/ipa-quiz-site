@@ -1,0 +1,318 @@
+{
+  "question_id": "kokka-ippan-dai-2026-annual-senmon-noson-q01",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018484.pdf#page=2",
+    "answer_url": "https://www.jinji.go.jp/content/000018484.pdf#page=38",
+    "attribution": "出典：人事院「2026年度 国家公務員採用一般職試験（大卒程度） 農業農村工学区分 専門試験（多肢選択式）」No. 1。解説は過去問AIの独自作成。"
+  },
+  "original": {
+    "prompt": "極限 lim（x→0）sin(1−cos x)/(2x²) の値として最も妥当なのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "0"
+      },
+      {
+        "label_official": "2",
+        "text": "1/12"
+      },
+      {
+        "label_official": "3",
+        "text": "1/4"
+      },
+      {
+        "label_official": "4",
+        "text": "5/12"
+      },
+      {
+        "label_official": "5",
+        "text": "1/2"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "エックスを0に近づけたときの分数の極限値として、最も妥当なのはどれか。一つ選びなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。極限。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エックスを0に近づける極限の問題です。分母が2かけるエックスの2乗、分子が、かっこ、1ひくコサインエックス、かっこ閉じ、のサインである分数の極限値として、最も妥当なのはどれか。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。0。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。12分の1。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。4分の1。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。12分の5。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。2分の1。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エックスを0に近づけたときの分数の極限値として、最も妥当なのはどれか。一つ選びなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。4分の1です。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "まず分子のサインを、その中身である1ひくコサインエックスで割った値は1に近づきます。次に1ひくコサインエックスをエックスの2乗で割った値は2分の1に近づきます。元の分母には係数2があるので、この二つを掛けてさらに2で割り、極限は4分の1です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について。分子は0に近づくが、分母も同じく0に近づく。2次の係数を比べると極限は0にならない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番について。エス、アイ、エヌワイ分のワイはワイから、次に0で1であり、エックス分のかっこ1マイナスシー、オー、エスエックス、かっこ閉じの2乗は2分の1に近づく。これらの係数から12分の1は得られない。",
+      "transform_codes": [
+        "formula",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番について。分子の最低次は2分のエックスの2乗です。これを2エックスの2乗で割るので12分の5にはならない。",
+      "transform_codes": [
+        "formula",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番について。2分の1はエックス分のかっこ1マイナスシー、オー、エスエックス、かっこ閉じの2乗の極限です。本問の分母にある2でさらに割る必要があります。",
+      "transform_codes": [
+        "formula",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "分子のサインとコサインを、それぞれ極限が分かる比に分けて求めます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "0",
+      "error_span": "0",
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "1/12",
+      "error_span": "1/12",
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "1/4",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "5/12",
+      "error_span": "5/12",
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "1/2",
+      "error_span": "1/2",
+      "reason_mode": "detailed",
+      "covered_by": "reason-5"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1/12",
+      "meaning": "分数",
+      "reading": "12分の1"
+    },
+    {
+      "literal": "1/4",
+      "meaning": "分数",
+      "reading": "4分の1"
+    },
+    {
+      "literal": "5/12",
+      "meaning": "分数",
+      "reading": "12分の5"
+    },
+    {
+      "literal": "1/2",
+      "meaning": "分数",
+      "reading": "2分の1"
+    },
+    {
+      "literal": "²",
+      "meaning": "累乗指数",
+      "reading": "の2乗"
+    },
+    {
+      "literal": "y/y",
+      "meaning": "分数",
+      "reading": "y分のy"
+    },
+    {
+      "literal": "(1−cos x)/x",
+      "meaning": "分数",
+      "reading": "x分のかっこ1−cos x、かっこ閉じ"
+    },
+    {
+      "literal": "sin",
+      "meaning": "英字または変数の読み",
+      "reading": "エス、アイ、エヌ"
+    },
+    {
+      "literal": "y",
+      "meaning": "英字または変数の読み",
+      "reading": "ワイ"
+    },
+    {
+      "literal": "x",
+      "meaning": "英字または変数の読み",
+      "reading": "エックス"
+    },
+    {
+      "literal": "cos",
+      "meaning": "英字または変数の読み",
+      "reading": "シー、オー、エス"
+    },
+    {
+      "literal": "−",
+      "meaning": "演算・関係の記号",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "→",
+      "meaning": "演算・関係の記号",
+      "reading": "から、次に"
+    },
+    {
+      "literal": "xの2乗/2",
+      "meaning": "分数",
+      "reading": "2分のxの2乗"
+    }
+  ]
+}

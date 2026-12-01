@@ -1,0 +1,163 @@
+{
+  "question_id": "shiho-tanto-2026-annual-constitution-q2-1",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.moj.go.jp/content/001466994.pdf",
+    "answer_url": "https://www.moj.go.jp/content/001468205.pdf",
+    "law_reference_date": "2026-07-19",
+    "attribution": "出典：法務省 令和8年司法試験 短答式試験問題（憲法）第2問・同正解及び配点。問題文は公式PDFから文字起こしし、解答欄ごとに設問を分けて表示。解説は過去問AIの独自作成。",
+    "official_question_label": "第2問［No.4］"
+  },
+  "original": {
+    "prompt": "私人間における人権保障に関する次のアからウまでの各記述について、ｂの見解がａの見解の批判となっている場合には１を、そうでない場合には２を選びなさい。\n\nア．ａ．基本的人権に関する憲法の規定は、国家と国民との関係だけではなく私人間の関係にも直接適用される。\nｂ．市民社会の原則である私的自治は、最大限に尊重されなければならない。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "批判となっている"
+      },
+      {
+        "label_official": "2",
+        "text": "批判となっていない"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "ビーの見解がエーの見解の批判となっている場合は1番、そうでない場合は2番を選びなさい。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2の1。私人間における人権保障。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "私人間における人権保障に関する次に読む記述について、ビーの見解がエーの見解の批判となっている場合には1を、そうでない場合には2を選びなさい。ア。エー。基本的人権に関する憲法の規定は、国家と国民との関係だけではなく私人間の関係にも直接適用される。ビー。市民社会の原則である私的自治は、最大限に尊重されなければならない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。批判となっている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。批判となっていない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ビーの見解がエーの見解の批判となっている場合は1番、そうでない場合は2番を選びなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。批判となっている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "批判となっている。エーは人権規定が私人間にも直接適用されるとする直接適用説です。この説に対しては、私人の行為にまで憲法上の義務を直接課すと、契約の自由など市民社会の原則である私的自治が害されるという批判が向けられており、ビーはまさにその批判を述べている。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "記述ア、批判となっている。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "批判となっている",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "批判となっていない",
+      "error_span": "批判となっていない",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ア",
+      "meaning": "記述のラベル",
+      "reading": "ア"
+    },
+    {
+      "literal": "b",
+      "meaning": "記述のラベル",
+      "reading": "ビー"
+    },
+    {
+      "literal": "b",
+      "meaning": "英字または変数の読み",
+      "reading": "ビー"
+    },
+    {
+      "literal": "a",
+      "meaning": "英字または変数の読み",
+      "reading": "エー"
+    },
+    {
+      "literal": "：",
+      "meaning": "音声での表記",
+      "reading": "、"
+    }
+  ]
+}
