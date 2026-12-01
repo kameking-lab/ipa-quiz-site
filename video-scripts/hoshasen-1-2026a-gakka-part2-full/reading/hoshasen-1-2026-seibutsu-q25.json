@@ -129,7 +129,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。ビーとシーです。",
+      "say": "正解は3番。時期と影響の組合せが設問に合うのは、ビーとシーです。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エー、誤り。着床前の胚死亡のしきい値の目安は約0.1グレイで、設問の0.25グレイではない。ビー、正しい。",
+      "say": "3番のビーとシーです。器官が作られる時期には器官の形への影響が問題になります。その後の脳の発達が活発な時期には、発達の遅れが問題になる場合があります。",
       "transform_codes": [
         "format",
         "label",
@@ -151,7 +151,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。誤った組合せ。正しいシーが不足します。",
+      "say": "1番のエーは着床前の胚に関わる組ですが、設問に示した目安が合いません。",
       "transform_codes": [
         "label"
       ],
@@ -161,7 +161,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。中枢神経系発達期の発達遅滞のしきい値の代表的目安。正しいビーが不足します。",
+      "say": "2番は脳の発達のシーは合います。着床前のエーの代わりに器官形成期のビーを選びます。",
       "transform_codes": [
         "label"
       ],
@@ -171,7 +171,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ディー、誤り。遺伝性影響は確率的影響として扱い、このようなしきい値は設定しません。",
+      "say": "4番のディーは遺伝性の影響に組織反応のようなしきい線量を設定している点が合いません。",
       "transform_codes": [
         "format",
         "label"
@@ -182,7 +182,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。シー、正しい。",
+      "say": "5番のシーは合いますが、ディーの遺伝性影響の扱いが違います。",
       "transform_codes": [
         "format",
         "label"
@@ -193,7 +193,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "器官形成期には約0.1グレイ以上で奇形のリスクが問題になります。",
+      "say": "時期によって発達する部位が違います。また、胎児に直接起きる組織の影響と、子孫へ伝わる遺伝性影響は区別します。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -207,7 +207,7 @@
       "verdict": "incorrect",
       "judgement_span": "AとB",
       "error_span": "AとB",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -231,7 +231,7 @@
       "verdict": "incorrect",
       "judgement_span": "BとD",
       "error_span": "BとD",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -293,6 +293,34 @@
       "literal": "D",
       "meaning": "英字・変数",
       "reading": "ディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "compare",
+      "title": "胎内被ばくで区別する影響",
+      "rows": [
+        [
+          "器官形成期",
+          "器官の形に関わる影響"
+        ],
+        [
+          "脳の発達期",
+          "発達への影響"
+        ],
+        [
+          "遺伝性影響",
+          "組織反応と同じしきい線量の扱いはしない"
+        ]
+      ]
     }
   ]
 }

@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。5.0かける10のマイナス4乗です。",
+      "say": "正解は2番。イットリウム90の質量は、およそ5.0かける10のマイナス4乗ミリグラムです。",
       "transform_codes": [
         "formula",
         "label"
@@ -135,7 +135,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "放射平衡ではラムダ添字エス、アールエヌ、添字エスアールイコールラムダ添字ワイエヌ、添字ワイ。",
+      "say": "2番の値です。ストロンチウムは2.0ミリグラムで半減期29年、イットリウムは半減期64時間です。放射平衡では、ここでの両方の放射能は同じです。イットリウムは1個当たり壊変しやすいので、同じ放射能に必要な原子数は少なくなります。29年を時間に直し、64時間との比を出して2.0に掛けます。",
       "transform_codes": [
         "format",
         "formula"
@@ -146,7 +146,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。放射能が等しくても短寿命のイットリウム90の原子数は少なく、この値は約20倍大きい。",
+      "say": "3番は1.0かける10のマイナス2乗ミリグラムなので、およそ20倍大きい値です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -157,7 +157,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。時間と年を同じ単位に換算する必要があり、質量は約5.0かける10のマイナス4乗エム、ジーとなります。",
+      "say": "4番は6.4かける10のマイナス2乗ミリグラムで、29年と64時間をそろえた半減期の比より大きすぎます。",
       "transform_codes": [
         "format",
         "formula",
@@ -169,7 +169,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "両核種の質量数は同じ90なので質量比は半減期比となり、年を時間に換算します。",
+      "say": "質量数が同じと近似して、原子数の比を質量の比に使います。半減期は時間にそろえます。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -196,7 +196,7 @@
       "verdict": "incorrect",
       "judgement_span": "1.0×10⁻²",
       "error_span": "1.0×10⁻²",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -204,7 +204,7 @@
       "verdict": "incorrect",
       "judgement_span": "6.4×10⁻²",
       "error_span": "6.4×10⁻²",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -281,6 +281,37 @@
       "literal": "=",
       "meaning": "式・化学式の記号",
       "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "kind": "calc",
+      "title": "放射平衡でのイットリウム90の質量",
+      "rows": [
+        [
+          "親の半減期",
+          "29年 ≈ 2.54 × 10⁵ h"
+        ],
+        [
+          "原子数の比",
+          "64 ÷ (2.54 × 10⁵) ≈ 2.52 × 10⁻⁴"
+        ],
+        [
+          "娘の質量",
+          "2.0 × 2.52 × 10⁻⁴ ≈ 5.0 × 10⁻⁴ mg"
+        ]
+      ],
+      "pinned_numbers": [
+        "Sr-90 2.0 mg、半減期29年",
+        "Y-90 半減期64 h、放射平衡"
+      ],
+      "progressive": true
     }
   ]
 }

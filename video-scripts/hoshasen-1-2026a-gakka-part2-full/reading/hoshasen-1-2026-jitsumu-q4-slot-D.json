@@ -227,7 +227,7 @@
       "id": "s18",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。制動放射線です。",
+      "say": "正解は4番。遮蔽材の中で電子が減速して出すのは、制動放射線です。",
       "transform_codes": [
         "label"
       ],
@@ -237,7 +237,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "電子が遮蔽材中で減速して出す制動放射線の発生を低ゼット材で抑える。",
+      "say": "4番の制動放射線です。運動する電子が原子核の電気の力で曲がったり減速したりすると、失ったエネルギーの一部が光子として出ます。",
       "transform_codes": [
         "label"
       ],
@@ -247,7 +247,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。空欄ディー、電子が遮蔽材中で減速して出す制動放射線の発生を低ゼット材で抑える。肢1コンプトン電子、光子のコンプトン散乱による電子。",
+      "say": "1番のコンプトン電子は、光子が電子に当たってはじき出した電子です。",
       "transform_codes": [
         "format",
         "label"
@@ -258,7 +258,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。肢2消滅ガンマ線、陽電子消滅に伴う光子でベータマイナス遮蔽の主問題ではありません。",
+      "say": "2番の消滅ガンマ線は、陽電子と電子が出会い、両方が消えるときなどに出る光子です。",
       "transform_codes": [
         "format",
         "formula",
@@ -271,7 +271,7 @@
       "id": "s22",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。肢3電子対生成、高エネルギー光子から電子・陽電子を作る現象。",
+      "say": "3番の電子対生成は、光子のエネルギーから電子と陽電子ができます。",
       "transform_codes": [
         "format",
         "label"
@@ -282,7 +282,7 @@
       "id": "s23",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。肢5光電効果、光子を吸収して束縛電子を出す現象。",
+      "say": "5番の光電効果は、光子を吸収した原子などから電子が出る現象です。",
       "transform_codes": [
         "format",
         "label"
@@ -293,7 +293,7 @@
       "id": "s24",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "空欄ディーは、制動放射線です。",
+      "say": "電子がすでに飛んでいて、その電子の動きが変わって光が出るのが制動放射です。",
       "transform_codes": [],
       "choice_label": "4"
     }
@@ -304,7 +304,7 @@
       "verdict": "incorrect",
       "judgement_span": "コンプトン電子",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s20"
     },
     {
@@ -312,7 +312,7 @@
       "verdict": "incorrect",
       "judgement_span": "消滅γ線",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s21"
     },
     {
@@ -320,7 +320,7 @@
       "verdict": "incorrect",
       "judgement_span": "電子対生成",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s22"
     },
     {
@@ -466,6 +466,34 @@
     {
       "claim": "電子が遮蔽材中で減速して出す制動放射線の発生を低ゼット材で抑える",
       "source": "https://www.nra.go.jp/data/000256459.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s19",
+        "s20",
+        "s21",
+        "s22",
+        "s23",
+        "s24"
+      ],
+      "kind": "compare",
+      "title": "放射線が物質と出会う現象",
+      "rows": [
+        [
+          "制動放射",
+          "電子の減速などで光子が出る"
+        ],
+        [
+          "光電効果",
+          "光子を吸収して電子が出る"
+        ],
+        [
+          "電子対生成",
+          "光子から電子と陽電子が生じる"
+        ]
+      ]
     }
   ]
 }

@@ -146,7 +146,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。イーの、括弧、ラムダティー、括弧閉じ、乗マイナス1です。",
+      "say": "正解は5番。娘と親の原子数の比は、指数関数で増える項から1を引く式です。",
       "transform_codes": [
         "formula",
         "label"
@@ -157,7 +157,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "エヌ、添字エーイコールエヌ、添字0、イーの、括弧、マイナスラムダティー、括弧閉じ、乗、エヌ、添字ビーイコールエヌ、添字0、マイナスエヌ、添字エーなので、エヌ、添字ビー割るエヌ、添字エーイコールイーの、括弧、ラムダティー、括弧閉じ、乗マイナス1。",
+      "say": "5番の、イーのラムダティー乗から1を引く式です。初めに娘はゼロです。安定な娘の数は、初めにあった親から、今残っている親を引いた数です。この差を、今残っている親の数で割ると答えの形になります。",
       "transform_codes": [
         "formula"
       ],
@@ -167,7 +167,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。これは親核種の残存割合エヌ添字アンペア毎ニュートン、添字0、です。",
+      "say": "1番は初めの親に対して今の親が残る割合です。娘を数えていません。",
       "transform_codes": [
         "formula",
         "label",
@@ -179,7 +179,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。時刻0で1となるため、娘核種が最初0という条件に合わない。",
+      "say": "2番は初めの親を今の親で割る式です。残っている親1個分に相当する1を引きます。",
       "transform_codes": [
         "label"
       ],
@@ -189,7 +189,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。これは初期親核種数に対する娘核種の割合エヌ添字ビー割るエヌ、添字0、です。",
+      "say": "3番は娘の数を初めの親で割った割合です。設問の分母はその時点の親です。",
       "transform_codes": [
         "formula",
         "label"
@@ -200,7 +200,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。正の時刻で負になり、原子数比として不適切。",
+      "say": "4番は減衰する割合から1を引きます。時間がたつと負になり、原子数の比になりません。",
       "transform_codes": [
         "label"
       ],
@@ -210,7 +210,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "時刻0で0となり、時間とともに増加します。",
+      "say": "娘は安定なので増えていきます。分子は親から減った分、分母は今残っている親です。",
       "transform_codes": [],
       "choice_label": "5"
     }
@@ -221,7 +221,7 @@
       "verdict": "incorrect",
       "judgement_span": "e^(−λt)",
       "error_span": "e^(−λt)",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s13"
     },
     {
@@ -229,7 +229,7 @@
       "verdict": "incorrect",
       "judgement_span": "e^(λt)",
       "error_span": "e^(λt)",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s14"
     },
     {
@@ -237,7 +237,7 @@
       "verdict": "incorrect",
       "judgement_span": "1−e^(−λt)",
       "error_span": "1−e^(−λt)",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s15"
     },
     {
@@ -245,7 +245,7 @@
       "verdict": "incorrect",
       "judgement_span": "e^(−λt)−1",
       "error_span": "e^(−λt)−1",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s16"
     },
     {
@@ -322,6 +322,39 @@
       "literal": "A/N",
       "meaning": "単位とその指数",
       "reading": "アンペア毎ニュートン"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16",
+        "s17"
+      ],
+      "kind": "calc",
+      "title": "安定な娘と放射性の親の原子数比",
+      "rows": [
+        [
+          "残る親",
+          "N_A = N₀e^(−λt)"
+        ],
+        [
+          "生じた娘",
+          "N_B = N₀ − N_A"
+        ],
+        [
+          "比",
+          "N_B/N_A = N₀/N_A − 1 = e^(λt) − 1"
+        ]
+      ],
+      "pinned_numbers": [
+        "初めの娘は0",
+        "娘は安定、親の壊変定数λ"
+      ],
+      "progressive": true
     }
   ]
 }

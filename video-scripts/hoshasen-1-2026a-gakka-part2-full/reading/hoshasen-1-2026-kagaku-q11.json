@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。ビーとシーです。",
+      "say": "正解は3番。正しいのは、安定なリン31のビーと、リン32のベータ線のシーです。",
       "transform_codes": [
         "label"
       ],
@@ -174,7 +174,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エー、誤り。リン30は主にベータプラス壊変する。ビー、正しい。",
+      "say": "3番のビーとシーです。ビーのリン31は安定同位体です。シーのリン32はベータマイナス線を出し、そのエネルギーは上限が約1.7メガ電子ボルトです。",
       "transform_codes": [
         "format",
         "label",
@@ -187,7 +187,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。誤った組合せ。正しいシーが不足します。",
+      "say": "1番のエーはリン30が主に電子捕獲をするとしています。主な経路はベータプラスです。",
       "transform_codes": [
         "label"
       ],
@@ -197,7 +197,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。リン32のベータマイナス線の最大エネルギーは約1.71メガ電子ボルト。正しいビーが不足します。",
+      "say": "2番はシーが合いますが、エーのリン30の主な経路が違います。",
       "transform_codes": [
         "format",
         "label",
@@ -210,7 +210,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ディー、誤り。ベータマイナス壊変では原子番号が1増え、安定な硫黄33を生じます。",
+      "say": "4番はビーが合います。ディーのリン33はベータマイナスで陽子数が増えるため、ケイ素でなく硫黄になります。",
       "transform_codes": [
         "format",
         "label",
@@ -223,7 +223,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。シー、正しい。",
+      "say": "5番はシーは合っていますが、ディーが原子番号の動く向きを逆にしています。",
       "transform_codes": [
         "format",
         "label"
@@ -234,7 +234,7 @@
       "id": "s19",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "天然のリンの安定同位体はリン31。",
+      "say": "リンの同位体ごとに安定かどうかを確かめ、ベータマイナスで元素が変わるときは、陽子数が1増えることを使います。",
       "transform_codes": [
         "number_unit"
       ],
@@ -255,7 +255,7 @@
       "verdict": "incorrect",
       "judgement_span": "AとC",
       "error_span": "AとC",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s16"
     },
     {
@@ -373,6 +373,38 @@
       "literal": "³³S",
       "meaning": "核種の元素と質量数",
       "reading": "硫黄33"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18",
+        "s19"
+      ],
+      "kind": "compare",
+      "title": "リンの同位体を見分ける",
+      "rows": [
+        [
+          "リン30",
+          "主にβ⁺壊変"
+        ],
+        [
+          "リン31",
+          "安定"
+        ],
+        [
+          "リン32",
+          "β⁻線、最大約1.7 MeV"
+        ],
+        [
+          "リン33",
+          "β⁻壊変で硫黄33へ"
+        ]
+      ]
     }
   ]
 }

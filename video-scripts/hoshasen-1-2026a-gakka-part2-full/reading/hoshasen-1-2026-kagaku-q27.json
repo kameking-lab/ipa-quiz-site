@@ -178,7 +178,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。シー、ディー、イーのみです。",
+      "say": "正解は5番。機器が利用する作用が合うのは、厚さ計のシー、検出器のディー、分光装置のイーです。",
       "transform_codes": [
         "label"
       ],
@@ -188,7 +188,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "エー、誤り。水素による速中性子の減速を利用する。ビー、誤り。",
+      "say": "5番のシー、ディー、イーです。厚さ計はベータ線が減ったり向きを変えたりする違いを読みます。ガス分析の検出器はベータ線が気体に電気を生じさせる作用を使います。分光法は核が決まったエネルギーのガンマ線を強く吸うことを使います。",
       "transform_codes": [
         "format",
         "label"
@@ -199,7 +199,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ベータ線で気体を電離し、電子捕獲による電流変化を測る。正しいシー・イーが不足します。",
+      "say": "1番のエーの水分計では、水素で速い中性子が遅くなることを利用します。ビーの硫黄計はアルファ線での励起ではありません。",
       "transform_codes": [
         "formula",
         "label"
@@ -210,7 +210,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。核による反跳のないガンマ線共鳴吸収を利用する。正しいシー・ディーが不足します。",
+      "say": "2番はイーが正しいですが、水分計と硫黄計が働く原理の説明が違います。",
       "transform_codes": [
         "formula",
         "label"
@@ -221,7 +221,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ディー、正しい。正しいイーが不足します。",
+      "say": "3番はシーとディーが合います。エーの代わりに共鳴吸収のイーが入ります。",
       "transform_codes": [
         "format",
         "label"
@@ -232,7 +232,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。イー、正しい。正しいディーが不足します。",
+      "say": "4番はシーとイーが合います。硫黄計のビーの代わりに気体を電離するディーを選びます。",
       "transform_codes": [
         "format",
         "label"
@@ -243,7 +243,7 @@
       "id": "s20",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "アメリシウム241硫黄計は光子の透過・吸収差を利用します。",
+      "say": "放射線の名前だけでなく、材料を通る強さ、気体の電離、決まったエネルギーの吸収のどれを測っているかを見ます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -264,7 +264,7 @@
       "verdict": "incorrect",
       "judgement_span": "ABEのみ",
       "error_span": "ABEのみ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s17"
     },
     {
@@ -428,6 +428,34 @@
     {
       "claim": "エー、誤り",
       "source": "https://atomica.jaea.go.jp/data/detail/dat_detail_08-04-03-03.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s15",
+        "s16",
+        "s17",
+        "s18",
+        "s19",
+        "s20"
+      ],
+      "kind": "compare",
+      "title": "機器が利用する放射線の作用",
+      "rows": [
+        [
+          "厚さ計",
+          "β⁻線の吸収・散乱"
+        ],
+        [
+          "ECD",
+          "β⁻線で気体を電離"
+        ],
+        [
+          "メスバウア分光装置",
+          "γ線の共鳴吸収"
+        ]
+      ]
     }
   ]
 }

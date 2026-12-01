@@ -227,7 +227,7 @@
       "id": "s18",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。チェレンコフ光です。",
+      "say": "正解は2番。水の中で速いベータ線が出す光は、チェレンコフ光です。",
       "transform_codes": [
         "label"
       ],
@@ -237,7 +237,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "水のチェレンコフしきい値は電子で約0.26メガ電子ボルト。",
+      "say": "2番のチェレンコフ光です。水の中では、光は真空より遅く進みます。放射線の電子が水の中の光より速く進むと、光が生じます。リン32のベータ線には、この条件を満たすものがあります。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -248,7 +248,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。空欄エイチ、水のチェレンコフしきい値は電子で約0.26メガ電子ボルト。肢1内部転換電子、核遷移から直接放出される電子。",
+      "say": "1番の内部転換電子は、原子核の余ったエネルギーを受け取って原子から出る電子です。",
       "transform_codes": [
         "format",
         "label",
@@ -260,7 +260,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。肢3オージェ電子、電子殻緩和に伴う電子。",
+      "say": "3番のオージェ電子は、原子の電子の空席が埋まるときに、別の電子が出る現象です。",
       "transform_codes": [
         "format",
         "label"
@@ -271,7 +271,7 @@
       "id": "s22",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。肢4即発ガンマ線、核反応直後などのガンマ線。",
+      "say": "4番の即発ガンマ線は、核反応などに続いてすぐに出る放射線です。水中の電子の速さで生じる光ではありません。",
       "transform_codes": [
         "format",
         "formula",
@@ -283,7 +283,7 @@
       "id": "s23",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。肢5量子効率、光電子検出効率の指標で計測光の名称ではありません。",
+      "say": "5番の量子効率は光を受けた装置の効率の値です。観測する光の名前ではありません。",
       "transform_codes": [
         "format",
         "label"
@@ -294,7 +294,7 @@
       "id": "s24",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "リン32は超えるが炭素14・硫黄35のベータ最大エネルギーは超えず分別可能。",
+      "say": "水中を走る電子の速さと、水中を光が進む速さの比較が、光が出る条件です。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -308,7 +308,7 @@
       "verdict": "incorrect",
       "judgement_span": "内部転換電子",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s20"
     },
     {
@@ -332,7 +332,7 @@
       "verdict": "incorrect",
       "judgement_span": "即発γ線",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s22"
     },
     {
@@ -465,6 +465,34 @@
     {
       "claim": "水のチェレンコフしきい値は電子で約0.26メガ電子ボルト",
       "source": "https://www.nra.go.jp/data/000256459.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s19",
+        "s20",
+        "s21",
+        "s22",
+        "s23",
+        "s24"
+      ],
+      "kind": "compare",
+      "title": "チェレンコフ光が出る条件",
+      "rows": [
+        [
+          "電子の速さ",
+          "水中での光の速さを超える"
+        ],
+        [
+          "起きること",
+          "チェレンコフ光が出る"
+        ],
+        [
+          "利用",
+          "β線を出す核種の測定"
+        ]
+      ]
     }
   ]
 }

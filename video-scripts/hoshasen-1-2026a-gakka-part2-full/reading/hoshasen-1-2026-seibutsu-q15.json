@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。エー、ビー、シー、ディーすべてです。",
+      "say": "正解は5番。医療被ばくに関する4つの記述は、すべて正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -169,7 +169,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "エー、従事者の被ばくは職業被ばくに分類する。ビー、検査部位等により異なるが、設問の範囲は報告の代表値に対応する。シー、日本では医療利用による平均被ばくが世界平均より高い。",
+      "say": "5番のエーからディーです。働く人の被ばくは職業被ばくです。患者のシーティーの線量の目安は、撮影する部位や方法で変わります。日本の1人当たりの医療被ばくは世界平均より高いとされています。治療や診断を受ける患者は、線量限度ではなく、必要性と線量の抑制を考えます。",
       "transform_codes": [
         "format",
         "label"
@@ -180,7 +180,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。誤った組合せ。正しいディーが不足します。",
+      "say": "1番には、患者へ線量限度の仕組みを適用しないというディーがありません。",
       "transform_codes": [
         "label"
       ],
@@ -190,7 +190,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。正しいシーが不足します。",
+      "say": "2番には、日本の医療被ばくの平均を世界と比べたシーがありません。",
       "transform_codes": [
         "label"
       ],
@@ -200,7 +200,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。正しいビーが不足します。",
+      "say": "3番はシーティーの国際報告の目安を示したビーが抜けています。",
       "transform_codes": [
         "label"
       ],
@@ -210,7 +210,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。正しいエーが不足します。",
+      "say": "4番は働く人と患者の区分を示したエーを含みません。",
       "transform_codes": [
         "label"
       ],
@@ -220,7 +220,7 @@
       "id": "s19",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "ディー、患者では診療の正当化と最適化を行い、一律の線量限度を適用しません。",
+      "say": "同じ医療施設でも、誰が何のために被ばくしたかで、職業被ばくと医療被ばくに分けます。",
       "transform_codes": [
         "format",
         "label"
@@ -234,7 +234,7 @@
       "verdict": "incorrect",
       "judgement_span": "ABCのみ",
       "error_span": "ABCのみ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s15"
     },
     {
@@ -360,6 +360,34 @@
       "literal": "D",
       "meaning": "英字・変数",
       "reading": "ディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18",
+        "s19"
+      ],
+      "kind": "compare",
+      "title": "医療被ばくの区分と管理",
+      "rows": [
+        [
+          "医療従事者",
+          "仕事で受ける線量は職業被ばく"
+        ],
+        [
+          "CTの報告値",
+          "設問では成人1回当たり約2〜13 mSv"
+        ],
+        [
+          "患者",
+          "診療の正当化と線量の最適化で管理"
+        ]
+      ]
     }
   ]
 }

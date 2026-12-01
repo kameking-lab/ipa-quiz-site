@@ -161,7 +161,7 @@
       "id": "s13",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エー、ビーのみです。",
+      "say": "正解は2番。輸血用の血液の照射について正しいのは、エーとビーです。",
       "transform_codes": [
         "label"
       ],
@@ -171,7 +171,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エー、正しい。リンパ球は放射線感受性が高く、増殖能を抑制できる。ビー、正しい。",
+      "say": "2番のエーとビーです。輸血する血液に含まれるリンパ球が、受け取る人の体で増え、組織を攻撃することがあります。リンパ球は放射線に弱いので、照射で増殖を抑えて、この合併症を防ぎます。",
       "transform_codes": [
         "format",
         "label"
@@ -182,7 +182,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。シー、誤り。代表的な照射線量は15から50グレイで、設問は10倍。",
+      "say": "1番にはシーが入り、血液製剤に用いる吸収線量を大きくしすぎています。",
       "transform_codes": [
         "format",
         "label",
@@ -194,7 +194,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。生きたリンパ球が問題となる赤血球・血小板等に用い、新鮮凍結血漿は対象としない。正しいビーが不足します。",
+      "say": "3番のディーは新鮮凍結血漿を対象にしています。生きたリンパ球の混入が問題となる赤血球や血小板などが対象です。",
       "transform_codes": [
         "label"
       ],
@@ -204,7 +204,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ディー、誤り。正しいエー・ビーが不足します。",
+      "say": "4番のシーとディーはどちらも、線量の範囲と対象製剤が合いません。",
       "transform_codes": [
         "format",
         "label"
@@ -215,7 +215,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。誤った組合せ。正しいエーが不足します。",
+      "say": "5番のビーは合いますが、線量と血漿についてのシーとディーが違います。",
       "transform_codes": [
         "label"
       ],
@@ -225,7 +225,7 @@
       "id": "s19",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "供血者由来ティーリンパ球の増殖を抑え、輸血後ジー、ブイ、エイチ、ディーを予防します。",
+      "say": "照射の目的は、輸血した血液に含まれる供血者のリンパ球が、受け取る人の体で増えるのを防ぐことです。",
       "transform_codes": [
         "formula",
         "label"
@@ -239,7 +239,7 @@
       "verdict": "incorrect",
       "judgement_span": "ABCのみ",
       "error_span": "ABCのみ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s15"
     },
     {
@@ -263,7 +263,7 @@
       "verdict": "incorrect",
       "judgement_span": "CDのみ",
       "error_span": "CDのみ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s17"
     },
     {
@@ -271,7 +271,7 @@
       "verdict": "incorrect",
       "judgement_span": "BCDのみ",
       "error_span": "BCDのみ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s18"
     }
   ],
@@ -360,6 +360,34 @@
       "literal": "T",
       "meaning": "英字・変数",
       "reading": "ティー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18",
+        "s19"
+      ],
+      "kind": "compare",
+      "title": "輸血用血液への照射の目的",
+      "rows": [
+        [
+          "抑えるもの",
+          "供血者のリンパ球の増殖"
+        ],
+        [
+          "予防する合併症",
+          "輸血後の移植片対宿主病"
+        ],
+        [
+          "主な対象",
+          "赤血球や血小板などの製剤"
+        ]
+      ]
     }
   ]
 }

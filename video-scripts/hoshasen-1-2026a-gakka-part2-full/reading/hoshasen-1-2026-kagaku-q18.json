@@ -169,7 +169,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エーとイーです。",
+      "say": "正解は2番。公式正答はエーとイーです。放射性の水素原子が気体に移る場合を問います。",
       "transform_codes": [
         "label"
       ],
@@ -179,7 +179,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エー、正しい。酸の水素イオンが亜鉛で還元され、トリチウムを含む水素が生じる。ビー、誤り。",
+      "say": "2番のエーとイーです。トリチウムは水素の放射性同位体です。化学反応で水素原子が別の分子に移る場合は、放射性の水素もその分子に入ることがあります。放射性気体としての管理が必要になる理由です。",
       "transform_codes": [
         "format",
         "label"
@@ -190,7 +190,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。誤った組合せ。正しいイーが不足します。",
+      "say": "1番のビーは生成する気体を塩化水素としていますが、この記述は化学種の同定が違います。",
       "transform_codes": [
         "label"
       ],
@@ -200,7 +200,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。炭化カルシウムと水の反応で生じるのはアセチレン。正しいエー・イーが不足します。",
+      "say": "3番はビーとディーです。どちらも記述が挙げる気体の名前が合いません。",
       "transform_codes": [
         "label"
       ],
@@ -210,7 +210,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。炭酸塩からシーオーツーを発生させるには酸を加える。ディー、誤り。",
+      "say": "4番のシーとディーは、指定された条件に対し、二酸化炭素やメタンを生成物とした点が合いません。",
       "transform_codes": [
         "format",
         "label",
@@ -222,7 +222,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。硫化物と酸の反応で、水素にトリチウムを含む硫化水素が生じる。正しいエーが不足します。",
+      "say": "5番のイーは公式正答に含まれますが、シーは指定された条件で二酸化炭素が生じるという記述が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -232,7 +232,7 @@
       "id": "s20",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "陰極で水素、陽極で塩素等を生じ、塩化水素を発生させる反応ではありません。",
+      "say": "どの元素が放射性かと、その元素がどの気体の分子に入るかを区別します。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -243,7 +243,7 @@
       "verdict": "incorrect",
       "judgement_span": "AとB",
       "error_span": "AとB",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s16"
     },
     {
@@ -267,7 +267,7 @@
       "verdict": "incorrect",
       "judgement_span": "CとD",
       "error_span": "CとD",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s18"
     },
     {
@@ -275,7 +275,7 @@
       "verdict": "incorrect",
       "judgement_span": "CとE",
       "error_span": "CとE",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s19"
     }
   ],
@@ -344,6 +344,34 @@
       "literal": "CO₂",
       "meaning": "読み方",
       "reading": "シーオーツー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s15",
+        "s16",
+        "s17",
+        "s18",
+        "s19",
+        "s20"
+      ],
+      "kind": "compare",
+      "title": "放射性気体の記述を読む",
+      "rows": [
+        [
+          "トリチウム",
+          "水素の放射性同位体"
+        ],
+        [
+          "化学反応",
+          "原子が別の物質に移ることがある"
+        ],
+        [
+          "問われる点",
+          "放射性の原子が入る気体の種類"
+        ]
+      ]
     }
   ]
 }

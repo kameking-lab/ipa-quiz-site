@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。エー、ビー、シーのみです。",
+      "say": "正解は1番。相対リスクの定義と年齢については、エー、ビー、シーが正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -169,7 +169,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "エー、正しい。被ばく群の率を対照群の率で割った指標。ビー、正しい。",
+      "say": "1番のエー、ビー、シーです。相対リスクは、被ばくした集団の発生率を対照の発生率で割ります。その比から基準の1を引いた余分な部分が過剰相対リスクです。被ばく時の年齢も、同じ年齢に達したときの評価に関わります。",
       "transform_codes": [
         "format",
         "label"
@@ -180,7 +180,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。約1.4から1.5は相対リスクの目安で、過剰相対リスクは約0.4から0.5。正しいシーが不足します。",
+      "say": "2番のディーは、相対リスクの目安を過剰相対リスクとしています。両者には1の差があります。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -191,7 +191,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ディー、誤り。正しいビーが不足します。",
+      "say": "3番はディーに加え、相対リスクから1を引くビーが抜けています。",
       "transform_codes": [
         "format",
         "label"
@@ -202,7 +202,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。若年時被爆ほど単位線量当たりのリスクが高い傾向がある。正しいエーが不足します。",
+      "say": "4番のシーは合いますが、基準に対する比を定義するエーも入ります。",
       "transform_codes": [
         "label"
       ],
@@ -212,7 +212,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。誤った組合せ。シー、正しい。",
+      "say": "5番はすべてとしていますが、ディーはリスクの指標を取り違えています。",
       "transform_codes": [
         "format",
         "label"
@@ -223,7 +223,7 @@
       "id": "s19",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "イー、アール、アールイコールアール、アールマイナス1であり、アール、アールとは基準の1だけ異なる。",
+      "say": "基準と同じなら相対リスクは1で、過剰相対リスクはゼロです。基準から増えた分を読むのが後者です。",
       "transform_codes": [
         "formula"
       ],
@@ -252,7 +252,7 @@
       "verdict": "incorrect",
       "judgement_span": "ACDのみ",
       "error_span": "ACDのみ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s16"
     },
     {
@@ -260,7 +260,7 @@
       "verdict": "incorrect",
       "judgement_span": "BCDのみ",
       "error_span": "BCDのみ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s17"
     },
     {
@@ -268,7 +268,7 @@
       "verdict": "incorrect",
       "judgement_span": "ABCDすべて",
       "error_span": "ABCDすべて",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s18"
     }
   ],
@@ -367,6 +367,34 @@
       "literal": "−",
       "meaning": "式・化学式の記号",
       "reading": "マイナス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18",
+        "s19"
+      ],
+      "kind": "compare",
+      "title": "相対リスクと過剰相対リスク",
+      "rows": [
+        [
+          "相対リスク RR",
+          "被ばく群の率 ÷ 対照群の率"
+        ],
+        [
+          "過剰相対リスク ERR",
+          "RR − 1"
+        ],
+        [
+          "例",
+          "RR 1.4ならERR 0.4"
+        ]
+      ]
     }
   ]
 }

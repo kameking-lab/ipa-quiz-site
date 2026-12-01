@@ -172,7 +172,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。エー、ビー、シーのみです。",
+      "say": "正解は1番。多標的1ヒットモデルに合うのは、エー、ビー、シーです。",
       "transform_codes": [
         "label"
       ],
@@ -182,7 +182,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "エー、正しい。全標的の不活性化を細胞死の条件とする。ビー、正しい。",
+      "say": "1番のエー、ビー、シーです。細胞にいくつかの標的を考え、その全部が1回以上傷つくと細胞が死ぬと仮定します。線量が大きい部分は対数の目盛で直線に近づきます。準しきい線量は、初めのゆるい部分の幅に関係し、小さいと傷を回復できる余地も小さいと考えます。",
       "transform_codes": [
         "format",
         "label"
@@ -193,7 +193,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ディー0は直線部で生存率を1割るイー倍にする線量。正しいシーが不足します。",
+      "say": "2番のディーは準しきい線量を生存率37パーセントの線量としています。曲線の低い線量の側の幅を示す量です。",
       "transform_codes": [
         "formula",
         "label"
@@ -204,7 +204,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ディー、キューは高線量域の直線を生存率1へ外挿した線量。正しいビーが不足します。",
+      "say": "3番はエーとシーは合います。高い線量で直線に近づくビーが必要です。",
       "transform_codes": [
         "formula",
         "label"
@@ -215,7 +215,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ディー、誤り。正しいエーが不足します。",
+      "say": "4番はビーとシーが合いますが、モデルの前提を述べたエーが抜けています。",
       "transform_codes": [
         "format",
         "label"
@@ -226,7 +226,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。シー、正しい。小さい肩は亜致死損傷を回復する余地が小さいことに対応します。",
+      "say": "5番の全てには、生存率37パーセントとするディーも含まれるので違います。",
       "transform_codes": [
         "format",
         "label"
@@ -237,7 +237,7 @@
       "id": "s20",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "高線量域で指数関数的となり片対数では直線に近づく。",
+      "say": "グラフの目盛が対数なので、右側の直線の部分と、左側で傾きが緩い部分を分けて読みます。",
       "transform_codes": [],
       "choice_label": "1"
     }
@@ -272,7 +272,7 @@
       "verdict": "incorrect",
       "judgement_span": "BCDのみ",
       "error_span": "BCDのみ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s18"
     },
     {
@@ -280,7 +280,7 @@
       "verdict": "incorrect",
       "judgement_span": "ABCDすべて",
       "error_span": "ABCDすべて",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s19"
     }
   ],
@@ -374,6 +374,38 @@
       "literal": "/",
       "meaning": "式・化学式の記号",
       "reading": "割る"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s15",
+        "s16",
+        "s17",
+        "s18",
+        "s19",
+        "s20"
+      ],
+      "kind": "compare",
+      "title": "多標的1ヒットモデルの生存曲線",
+      "rows": [
+        [
+          "A",
+          "すべての標的に1回以上当たると細胞死"
+        ],
+        [
+          "B",
+          "高線量側では片対数グラフが直線に近い"
+        ],
+        [
+          "C",
+          "Dqが小さいと損傷から回復しにくい"
+        ],
+        [
+          "Dq",
+          "曲線の肩の広さの目安"
+        ]
+      ]
     }
   ]
 }

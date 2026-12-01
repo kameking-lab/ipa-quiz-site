@@ -170,7 +170,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。エー、ビー、シー、ディーすべてです。",
+      "say": "正解は5番。がんの線量反応と喫煙について、エーからディーまで合っています。",
       "transform_codes": [
         "label"
       ],
@@ -180,7 +180,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "エー、正しい。全固形がんのリスク評価では直線モデルが用いられる。ビー、正しい。",
+      "say": "5番のすべてです。エーの固形がんでは、調査のデータに直線の式を当てはめます。ビーの白血病の範囲では、線量の2乗の項を加えた曲線がより合います。シーは防護の推定で、線量ゼロから直線とする考え方です。ディーの喫煙も、肺がんのリスクを比べるときに考える別の要因です。",
       "transform_codes": [
         "format",
         "label"
@@ -191,7 +191,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。正誤票に従い白血病を除くすべてのを除いた。正しいディーが不足します。",
+      "say": "1番は喫煙のディーが抜けています。肺がんの増加を放射線だけと考えずに比べます。",
       "transform_codes": [
         "format",
         "label"
@@ -202,7 +202,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。喫煙は肺がんリスクと関連し、その影響を区別して評価する必要がある。正しいシーが不足します。",
+      "say": "2番は、放射線防護で使う、直線でしきい値なしのシーを含みません。",
       "transform_codes": [
         "label"
       ],
@@ -212,7 +212,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ディー、正しい。正しいビーが不足します。",
+      "say": "3番には白血病の曲線の当てはめを述べたビーがありません。",
       "transform_codes": [
         "format",
         "label"
@@ -223,7 +223,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。防護のためのリスク推定ではエル、エヌ、ティーを採用する。正しいエーが不足します。",
+      "say": "4番には固形がんに直線が適合するエーが抜けています。",
       "transform_codes": [
         "formula",
         "label"
@@ -234,7 +234,7 @@
       "id": "s20",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "白血病では線形項と二次項を持つモデルが適合します。",
+      "say": "観測したデータに合う式と、放射線防護のためのリスク推定で使うモデルは、目的を分けて読みます。",
       "transform_codes": [],
       "choice_label": "5"
     }
@@ -253,7 +253,7 @@
       "verdict": "incorrect",
       "judgement_span": "ABDのみ",
       "error_span": "ABDのみ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s17"
     },
     {
@@ -261,7 +261,7 @@
       "verdict": "incorrect",
       "judgement_span": "ACDのみ",
       "error_span": "ACDのみ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s18"
     },
     {
@@ -269,7 +269,7 @@
       "verdict": "incorrect",
       "judgement_span": "BCDのみ",
       "error_span": "BCDのみ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s19"
     },
     {
@@ -376,6 +376,38 @@
       "literal": "C",
       "meaning": "英字・変数",
       "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s15",
+        "s16",
+        "s17",
+        "s18",
+        "s19",
+        "s20"
+      ],
+      "kind": "compare",
+      "title": "線量とがん発生率の関係",
+      "rows": [
+        [
+          "固形がん",
+          "直線モデルが適合"
+        ],
+        [
+          "白血病",
+          "設問の範囲では直線と2次の項を使うモデル"
+        ],
+        [
+          "ICRPの防護での推定",
+          "直線しきい値なしモデル"
+        ],
+        [
+          "肺がんの評価",
+          "喫煙の影響も考慮"
+        ]
+      ]
     }
   ]
 }

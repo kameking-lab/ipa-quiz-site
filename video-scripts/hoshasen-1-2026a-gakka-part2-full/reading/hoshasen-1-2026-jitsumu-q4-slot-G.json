@@ -231,7 +231,7 @@
       "id": "s18",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。ジーエム管式です。",
+      "say": "正解は3番。リン32の表面汚染の直接検査に適するのは、ジーエム管式です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -242,7 +242,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "リン32等のベータ線表面汚染の直接検査には薄窓のジーエム管式サーベイメータが適します。",
+      "say": "3番のジーエム管式です。薄い窓の計数管なら、表面から出るベータ線が中へ入りやすく、放電を数えて汚染を確認できます。",
       "transform_codes": [
         "formula",
         "number_unit",
@@ -254,7 +254,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。空欄ジー、リン32等のベータ線表面汚染の直接検査には薄窓のジーエム管式サーベイメータが適する。肢1電離箱式、主に外部線量率の測定向け。",
+      "say": "1番の電離箱式は、主に空間の線量率などを測ります。",
       "transform_codes": [
         "format",
         "formula",
@@ -268,7 +268,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。肢2ヨウ化ナトリウム括弧、ティー、エル、括弧閉じシンチレーション式、主にガンマ線の高感度測定向け。",
+      "say": "2番のヨウ化ナトリウムのシンチレーション式は、ガンマ線の検出に向きます。",
       "transform_codes": [
         "format",
         "formula",
@@ -281,7 +281,7 @@
       "id": "s22",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。肢4ビー、エフ、添字3、比例計数管式、熱中性子の測定向け。",
+      "say": "4番の三フッ化ホウ素の比例計数管式は、主に熱中性子を測ります。",
       "transform_codes": [
         "format",
         "formula",
@@ -293,7 +293,7 @@
       "id": "s23",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。肢5ゼット、エヌ、エス括弧、エー、ジー、括弧閉じシンチレーション式、主にアルファ汚染の測定向け。",
+      "say": "5番の硫化亜鉛に銀を加えたシンチレーション式は、主にアルファ線による表面汚染を測ります。",
       "transform_codes": [
         "format",
         "formula",
@@ -305,7 +305,7 @@
       "id": "s24",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "空欄ジーは、ジーエム管式です。",
+      "say": "表面汚染を直接測るときは、表面から出る放射線の種類と検出窓の特性を合わせます。",
       "transform_codes": [],
       "choice_label": "3"
     }
@@ -316,7 +316,7 @@
       "verdict": "incorrect",
       "judgement_span": "電離箱式",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s20"
     },
     {
@@ -324,7 +324,7 @@
       "verdict": "incorrect",
       "judgement_span": "NaI(Tl)シンチレーション式",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s21"
     },
     {
@@ -348,7 +348,7 @@
       "verdict": "incorrect",
       "judgement_span": "ZnS(Ag)シンチレーション式",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s23"
     }
   ],
@@ -503,6 +503,38 @@
     {
       "claim": "リン32等のベータ線表面汚染の直接検査には薄窓のジーエム管式サーベイメータが適する",
       "source": "https://www.nra.go.jp/data/000256459.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s19",
+        "s20",
+        "s21",
+        "s22",
+        "s23",
+        "s24"
+      ],
+      "kind": "compare",
+      "title": "放射線の種類と汚染検査器",
+      "rows": [
+        [
+          "β線",
+          "薄窓のGM管式"
+        ],
+        [
+          "γ線",
+          "NaI(Tl)シンチレーション式"
+        ],
+        [
+          "熱中性子",
+          "BF₃比例計数管式"
+        ],
+        [
+          "α線",
+          "ZnS(Ag)シンチレーション式"
+        ]
+      ]
     }
   ]
 }

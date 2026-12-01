@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。エー、シー、ディーのみです。",
+      "say": "正解は1番。正しいのは、エー、シー、ディーです。",
       "transform_codes": [
         "label"
       ],
@@ -166,7 +166,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "エー、正しい。放射線が活性種を生成するため常温・常圧で開始できる。ビー、誤り。",
+      "say": "1番のエー、シー、ディーです。重合は、小さな分子がつながり大きな分子になることです。放射線を当てると、反応しやすい分子ができ、常温や常圧でも、また単量体の溶液でも重合する場合があります。",
       "transform_codes": [
         "format",
         "label"
@@ -177,7 +177,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。誤った組合せ。正しいシー・ディーが不足します。",
+      "say": "2番のビーは開始剤や触媒が必要としています。放射線で反応が始まるので、いつも必要なわけではありません。",
       "transform_codes": [
         "label"
       ],
@@ -187,7 +187,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。二重結合等を持つ単量体の連鎖重合に利用できる。正しいエー・ディーが不足します。",
+      "say": "3番はシーが合いますが、ビーの開始剤が必須という条件が違います。",
       "transform_codes": [
         "label"
       ],
@@ -197,7 +197,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。溶液中で生じた活性種によって重合が進む。正しいエー・シーが不足します。",
+      "say": "4番のディーは合います。常温での反応や不飽和分子がつながるエーとシーも合います。",
       "transform_codes": [
         "label"
       ],
@@ -207,7 +207,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。シー、正しい。ディー、正しい。",
+      "say": "5番のすべてには、開始剤が必要とするビーが入るので違います。",
       "transform_codes": [
         "format",
         "label"
@@ -218,7 +218,7 @@
       "id": "s19",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "放射線自体が開始種を作るので化学的開始剤・触媒は必須ではありません。",
+      "say": "重合を始めるきっかけは、必ずしも開始剤を加えることではありません。放射線でもそのきっかけを作れます。",
       "transform_codes": [],
       "choice_label": "1"
     }
@@ -245,7 +245,7 @@
       "verdict": "incorrect",
       "judgement_span": "BCのみ",
       "error_span": "BCのみ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s16"
     },
     {
@@ -261,7 +261,7 @@
       "verdict": "incorrect",
       "judgement_span": "ABCDすべて",
       "error_span": "ABCDすべて",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s18"
     }
   ],
@@ -325,6 +325,34 @@
       "literal": "C",
       "meaning": "英字・変数",
       "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18",
+        "s19"
+      ],
+      "kind": "compare",
+      "title": "放射線で始まる重合",
+      "rows": [
+        [
+          "重合",
+          "小さな分子が多数つながる"
+        ],
+        [
+          "放射線の役割",
+          "反応のきっかけを作る"
+        ],
+        [
+          "条件",
+          "常温・常圧や溶液でも起きる場合がある"
+        ]
+      ]
     }
   ]
 }

@@ -228,7 +228,7 @@
       "id": "s18",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。摂取経路です。",
+      "say": "正解は3番。同じ核種、同じ化学形でも区別する条件は、体への摂取経路です。",
       "transform_codes": [
         "label"
       ],
@@ -238,7 +238,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "同じ核種・化学形でも吸入や経口等の摂取経路により実効線量係数が異なる。",
+      "say": "3番の摂取経路です。同じ物質でも、吸い込めば肺、飲み込めば消化器にまず届きます。どこへ吸収されてどれだけ残るかが違い、体に与える線量の計算も変わります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -246,7 +246,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。空欄エイチ、同じ核種・化学形でも吸入や経口等の摂取経路により実効線量係数が異なる。肢1摂取後の経過時間、経過時間は残留量の解釈に必要だが告示係数のこの分類項目ではありません。",
+      "say": "1番の経過時間も残量の評価に関わりますが、この表で係数を分ける入口の条件とは異なります。",
       "transform_codes": [
         "format",
         "label"
@@ -257,7 +257,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。肢2摂取後の処置、処置は摂取経路の代用ではありません。",
+      "say": "2番の摂取後の処置は体に入った後の対応です。どこから入ったかを表しません。",
       "transform_codes": [
         "format",
         "label"
@@ -268,7 +268,7 @@
       "id": "s22",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。肢4体重、体重は本空欄の告示の分類項目ではありません。",
+      "say": "4番の体重は体の個別条件です。この告示の区分では摂取方法を見ます。",
       "transform_codes": [
         "format",
         "label"
@@ -279,7 +279,7 @@
       "id": "s23",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。肢5性別、性別は本空欄の告示の分類項目ではありません。",
+      "say": "5番の性別は設問の係数の分類項目ではありません。",
       "transform_codes": [
         "format",
         "label"
@@ -290,7 +290,7 @@
       "id": "s24",
       "role": "reason",
       "source_ref": "choices[6]",
-      "say": "6番。肢6年齢、年齢による係数差もあるが本設問の告示別表第2での対比は摂取経路。",
+      "say": "6番の年齢で値を分ける場合もありますが、設問で同じ物質でも区別するのは吸うか飲み込むかです。",
       "transform_codes": [
         "format",
         "label"
@@ -301,7 +301,7 @@
       "id": "s25",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "空欄エイチは、摂取経路です。",
+      "say": "核種と化学形に加え、空気から入ったか、飲食などから入ったかを確認して係数を選びます。",
       "transform_codes": [],
       "choice_label": "3"
     }
@@ -312,7 +312,7 @@
       "verdict": "incorrect",
       "judgement_span": "摂取後の経過時間",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s20"
     },
     {
@@ -320,7 +320,7 @@
       "verdict": "incorrect",
       "judgement_span": "摂取後の処置",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s21"
     },
     {
@@ -336,7 +336,7 @@
       "verdict": "incorrect",
       "judgement_span": "体重",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s22"
     },
     {
@@ -352,7 +352,7 @@
       "verdict": "incorrect",
       "judgement_span": "年齢",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s24"
     }
   ],
@@ -441,6 +441,35 @@
       "literal": "H",
       "meaning": "英字・変数",
       "reading": "エイチ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s19",
+        "s20",
+        "s21",
+        "s22",
+        "s23",
+        "s24",
+        "s25"
+      ],
+      "kind": "compare",
+      "title": "線量係数を選ぶための摂取経路",
+      "rows": [
+        [
+          "吸入",
+          "呼吸によって体に入る"
+        ],
+        [
+          "経口",
+          "飲み込んで体に入る"
+        ],
+        [
+          "影響",
+          "経路によって臓器への移り方が異なる"
+        ]
+      ]
     }
   ]
 }

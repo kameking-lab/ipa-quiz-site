@@ -162,7 +162,7 @@
       "id": "s13",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。エーとビーです。",
+      "say": "正解は1番。血球の早い時期の変化として正しいのは、エーとビーです。",
       "transform_codes": [
         "label"
       ],
@@ -172,7 +172,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "エー、正しい。リンパ球は高感受性で早期に減少する。ビー、正しい。",
+      "say": "1番のエーとビーです。リンパ球は放射線の影響を受けやすく、早い時期に減ります。顆粒球は最初、血液の中に一時的に増える場合があります。",
       "transform_codes": [
         "format",
         "label"
@@ -183,7 +183,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。血小板の寿命を反映し最低値はもっと遅く、通常数週後となる。正しいビーが不足します。",
+      "say": "2番はリンパ球の減少は合いますが、血小板が3から5日で最低になるとしたシーが早すぎます。",
       "transform_codes": [
         "label"
       ],
@@ -193,7 +193,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。シー、誤り。正しいエーが不足します。",
+      "say": "3番も、顆粒球の一時的な増加は合いますが、血小板は通常、その後に減っていきます。",
       "transform_codes": [
         "format",
         "label"
@@ -204,7 +204,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ディー、誤り。赤血球の寿命は長く、減少は顆粒球より遅い。",
+      "say": "4番ではビーは合いますが、赤血球の減少が顆粒球より先に見えるとするディーが違います。",
       "transform_codes": [
         "format",
         "label"
@@ -215,7 +215,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。誤った組合せ。正しいエー・ビーが不足します。",
+      "say": "5番の血小板と赤血球の記述は、いずれも時間経過が違います。",
       "transform_codes": [
         "label"
       ],
@@ -225,7 +225,7 @@
       "id": "s19",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "初期には一過性の顆粒球増多が生じ得る。",
+      "say": "血球ごとに、放射線への弱さや、もとの細胞が血液の中に残る期間が違うため、減る時期も異なります。",
       "transform_codes": [],
       "choice_label": "1"
     }
@@ -244,7 +244,7 @@
       "verdict": "incorrect",
       "judgement_span": "AとC",
       "error_span": "AとC",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s15"
     },
     {
@@ -252,7 +252,7 @@
       "verdict": "incorrect",
       "judgement_span": "BとC",
       "error_span": "BとC",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s16"
     },
     {
@@ -260,7 +260,7 @@
       "verdict": "incorrect",
       "judgement_span": "BとD",
       "error_span": "BとD",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s17"
     },
     {
@@ -268,7 +268,7 @@
       "verdict": "incorrect",
       "judgement_span": "CとD",
       "error_span": "CとD",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s18"
     }
   ],
@@ -327,6 +327,34 @@
       "literal": "D",
       "meaning": "英字・変数",
       "reading": "ディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18",
+        "s19"
+      ],
+      "kind": "compare",
+      "title": "急性被ばく後の血球の変化",
+      "rows": [
+        [
+          "リンパ球",
+          "早期に減少"
+        ],
+        [
+          "顆粒球",
+          "初期に一時的な増加があり得る"
+        ],
+        [
+          "血小板・赤血球",
+          "初期の変化より遅れて減る"
+        ]
+      ]
     }
   ]
 }

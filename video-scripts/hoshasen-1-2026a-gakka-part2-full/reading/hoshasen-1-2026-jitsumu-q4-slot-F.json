@@ -236,7 +236,7 @@
       "id": "s18",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。7メートルです。",
+      "say": "正解は4番。設問のリン32のベータ線の空気中の最大飛程は、およそ7メートルです。",
       "transform_codes": [
         "format",
         "label",
@@ -248,7 +248,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "リン32の最大ベータエネルギー約1.71メガ電子ボルトに対する空気中最大飛程は約7メートル。",
+      "say": "4番の7メートルです。飛程は、放射線の粒が物質の中でエネルギーを失い、止まるまでの距離です。リン32では速い電子が出るので、空気中の飛程はメートルの桁になります。",
       "transform_codes": [
         "format",
         "formula",
@@ -260,7 +260,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。空欄エフ、リン32の最大ベータエネルギー約1.71メガ電子ボルトに対する空気中最大飛程は約7メートル。肢15センチメートル、リン32の最大ベータエネルギーは約1.71メガ電子ボルト、空気中最大飛程は約7メートルの規模。",
+      "say": "1番の5センチメートルは、この電子の最大飛程としては短すぎます。",
       "transform_codes": [
         "format",
         "formula",
@@ -273,7 +273,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。肢230センチメートル、リン32の最大ベータエネルギーは約1.71メガ電子ボルト、空気中最大飛程は約7メートルの規模。",
+      "say": "2番の30センチメートルも、リン32の速い電子が空気中を進み得る距離より小さい値です。",
       "transform_codes": [
         "format",
         "formula",
@@ -286,7 +286,7 @@
       "id": "s22",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。肢31メートル、リン32の最大ベータエネルギーは約1.71メガ電子ボルト、空気中最大飛程は約7メートルの規模。",
+      "say": "3番の1メートルは同じ桁ですが、設問の最大飛程の近似値を下回ります。",
       "transform_codes": [
         "format",
         "formula",
@@ -299,7 +299,7 @@
       "id": "s23",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。肢520メートル、リン32の最大ベータエネルギーは約1.71メガ電子ボルト、空気中最大飛程は約7メートルの規模。",
+      "say": "5番の20メートルは、設問のリン32では空気中の距離を大きく見積もりすぎます。",
       "transform_codes": [
         "format",
         "formula",
@@ -312,7 +312,7 @@
       "id": "s24",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "空欄エフは、7メートルです。",
+      "say": "リン32を扱うときは、手元だけでなく、目の水晶体を含む周囲の被ばくにも注意します。",
       "transform_codes": [],
       "choice_label": "4"
     }
@@ -323,7 +323,7 @@
       "verdict": "incorrect",
       "judgement_span": "5 cm",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s20"
     },
     {
@@ -331,7 +331,7 @@
       "verdict": "incorrect",
       "judgement_span": "30 cm",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s21"
     },
     {
@@ -339,7 +339,7 @@
       "verdict": "incorrect",
       "judgement_span": "1 m",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s22"
     },
     {
@@ -355,7 +355,7 @@
       "verdict": "incorrect",
       "judgement_span": "20 m",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s23"
     }
   ],
@@ -485,6 +485,34 @@
     {
       "claim": "リン32の最大ベータエネルギー約1.71メガ電子ボルトに対する空気中最大飛程は約7メートル",
       "source": "https://www.nra.go.jp/data/000256459.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s19",
+        "s20",
+        "s21",
+        "s22",
+        "s23",
+        "s24"
+      ],
+      "kind": "compare",
+      "title": "空気中のリン32のβ線",
+      "rows": [
+        [
+          "飛程",
+          "粒が止まるまでの距離"
+        ],
+        [
+          "設問の最大飛程の目安",
+          "約7 m"
+        ],
+        [
+          "防護で考える部位",
+          "手指、眼の水晶体など"
+        ]
+      ]
     }
   ]
 }

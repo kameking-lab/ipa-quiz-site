@@ -214,7 +214,7 @@
       "id": "s18",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ビー、シー、ディーのみです。",
+      "say": "正解は4番。ヒ素74の壊変で正しいのは、ビー、シー、ディーです。",
       "transform_codes": [
         "label"
       ],
@@ -224,7 +224,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "エー、誤り。エス、イーへの分岐は34パーセント、ジー、イーへは66パーセント。部分半減期ティー割る分岐比はエス、イー側の方が長い。",
+      "say": "4番のビー、シー、ディーです。陽電子が出る枝があるので、ビーの511キロ電子ボルトの消滅光が生じます。電子捕獲の枝では電子の殻に空席ができて、シーのゲルマニウムの特性エックス線が出ます。ディーは1204から596キロ電子ボルトを引いた差です。",
       "transform_codes": [
         "format",
         "formula",
@@ -236,7 +236,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ジー、イーへの電子捕獲に伴って原子殻の空孔が生じる。正しいディーが不足します。",
+      "say": "1番のエーは、セレンへ変わる部分半減期の方が短いとしています。分岐が小さい方は、その経路の部分半減期が長くなります。",
       "transform_codes": [
         "formula",
         "label"
@@ -247,7 +247,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ジー、イーの1204キロ電子ボルト準位から596キロ電子ボルト準位への遷移は608キロ電子ボルト。正しいシーが不足します。",
+      "say": "2番のビーとディーは正しいです。エーの代わりに、電子捕獲に伴う特性エックス線のシーを入れます。",
       "transform_codes": [
         "format",
         "formula",
@@ -260,7 +260,7 @@
       "id": "s22",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ディー、正しい。正しいビーが不足します。",
+      "say": "3番には、陽電子の消滅で生じるビーの線がありません。",
       "transform_codes": [
         "format",
         "label"
@@ -271,7 +271,7 @@
       "id": "s23",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。ベータプラス壊変で生じる陽電子の消滅による511キロ電子ボルト光子が観測される。シー、正しい。",
+      "say": "5番の全てにはエーも入りますが、セレンとゲルマニウムの部分半減期の向きは逆です。",
       "transform_codes": [
         "format",
         "label",
@@ -284,7 +284,7 @@
       "id": "s24",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "ビー、正しい。",
+      "say": "壊変の分かれ方、陽電子が消える光、電子の殻が変わる光、原子核の高い状態から下がる光を分けます。",
       "transform_codes": [
         "format",
         "label"
@@ -314,7 +314,7 @@
       "verdict": "incorrect",
       "judgement_span": "ACDのみ",
       "error_span": "ACDのみ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s22"
     },
     {
@@ -330,7 +330,7 @@
       "verdict": "incorrect",
       "judgement_span": "ABCDすべて",
       "error_span": "ABCDすべて",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s23"
     }
   ],
@@ -467,6 +467,43 @@
       "literal": "β⁺",
       "meaning": "読み方",
       "reading": "ベータプラス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s19",
+        "s20",
+        "s21",
+        "s22",
+        "s23",
+        "s24"
+      ],
+      "kind": "calc",
+      "title": "ヒ素74の壊変図式から読み取る線",
+      "rows": [
+        [
+          "陽電子の消滅",
+          "511 keV"
+        ],
+        [
+          "電子捕獲後の電子殻",
+          "ゲルマニウムの特性X線"
+        ],
+        [
+          "原子核の準位差",
+          "1,204 − 596 = 608 keV"
+        ],
+        [
+          "部分半減期",
+          "分岐34%のSe側が、66%のGe側より長い"
+        ]
+      ],
+      "pinned_numbers": [
+        "Geの準位1,204、596 keV",
+        "Seへの分岐34%、Geへ66%"
+      ],
+      "progressive": true
     }
   ]
 }

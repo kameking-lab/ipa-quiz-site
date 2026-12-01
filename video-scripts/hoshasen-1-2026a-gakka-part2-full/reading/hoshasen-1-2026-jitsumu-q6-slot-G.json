@@ -200,7 +200,7 @@
       "id": "s16",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。放射性物質の体内動態です。",
+      "say": "正解は4番。摂取した物質が移動して体から出るまでを表すのは、体内動態です。",
       "transform_codes": [
         "label"
       ],
@@ -210,7 +210,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "摂取後の臓器移行・残留・排泄を表す体内動態モデルで預託線量係数を求めます。",
+      "say": "4番の放射性物質の体内動態です。体に入った後、どの臓器へ移り、どのくらい残り、いつ体外へ出るかで、将来受ける放射線が変わります。その時間変化を模型にして線量を見積もります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -218,7 +218,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。空欄ジー、摂取後の臓器移行・残留・排泄を表す体内動態モデルで預託線量係数を求める。肢1標準人のボクセル、解剖学的ボクセルモデルは線量計算に用いるが摂取後移行の時間変化の名称ではありません。",
+      "say": "1番の標準人のボクセルは、人体を小さな区画に分けて形や臓器の位置を表す方法です。物質の移動の名前ではありません。",
       "transform_codes": [
         "format",
         "label"
@@ -229,7 +229,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。肢2標準人のメッシュ、メッシュは人体形状の表現法で体内動態そのものではありません。",
+      "say": "2番の標準人のメッシュも、人体の形を細かく表す方法です。",
       "transform_codes": [
         "format",
         "label"
@@ -240,7 +240,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。肢3放射性物質の永続的気道吸着、気道への永続吸着だけでは移行・排泄を表せない。",
+      "say": "3番の永続的な気道吸着だけでは、別の臓器へ移ったり体外へ出たりする変化を表せません。",
       "transform_codes": [
         "format",
         "label"
@@ -251,7 +251,7 @@
       "id": "s21",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "空欄ジーは、放射性物質の体内動態です。",
+      "say": "体内から放射線を受ける期間を見積もるには、物質がどこにどのくらい残るかを時間で追います。",
       "transform_codes": [],
       "choice_label": "4"
     }
@@ -270,7 +270,7 @@
       "verdict": "incorrect",
       "judgement_span": "標準人のメッシュ",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s19"
     },
     {
@@ -278,7 +278,7 @@
       "verdict": "incorrect",
       "judgement_span": "放射性物質の永続的気道吸着",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s20"
     },
     {
@@ -375,6 +375,33 @@
       "literal": "G",
       "meaning": "英字・変数",
       "reading": "ジー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s17",
+        "s18",
+        "s19",
+        "s20",
+        "s21"
+      ],
+      "kind": "compare",
+      "title": "放射性物質の体内動態",
+      "rows": [
+        [
+          "体に入った後",
+          "臓器へ移動"
+        ],
+        [
+          "臓器内",
+          "一定期間とどまる"
+        ],
+        [
+          "時間がたつと",
+          "壊変や排泄で減少"
+        ]
+      ]
     }
   ]
 }

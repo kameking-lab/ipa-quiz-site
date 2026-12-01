@@ -179,7 +179,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。均一にです。",
+      "say": "正解は1番。調べる範囲は、むらなく均一にふき取ります。",
       "transform_codes": [
         "label"
       ],
@@ -189,7 +189,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "既定の面積を代表するよう検査箇所を均一にふき取る。",
+      "say": "1番の均一に、です。ふいたろ紙から、決めた面積全体の汚染を評価します。一部だけを強くふくと、その範囲を代表する結果になりません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -197,7 +197,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。肢2中心を重点的に、一定面積を代表するため指定範囲を均一にふき取る。偏ったふき取りや事前除去では評価が変わる。",
+      "say": "2番の中心を重点的にふくと、外側の汚染が結果に表れにくくなります。",
       "transform_codes": [
         "format",
         "label"
@@ -208,7 +208,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。空欄アイ、既定の面積を代表するよう検査箇所を均一にふき取る。肢3周辺を重点的に、一定面積を代表するため指定範囲を均一にふき取る。",
+      "say": "3番の周辺を重点的にふく場合は、逆に中の状態が代表されません。",
       "transform_codes": [
         "format",
         "label"
@@ -219,7 +219,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。肢4ホコリを取り除いてから、一定面積を代表するため指定範囲を均一にふき取る。",
+      "say": "4番のほこりを除いてからでは、汚染も先に取り除き、元の状態を測れない場合があります。",
       "transform_codes": [
         "format",
         "label"
@@ -230,7 +230,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。肢5見える汚れが取れるまで、一定面積を代表するため指定範囲を均一にふき取る。",
+      "say": "5番は見える汚れが取れるまでふきますが、放射性の汚染は見えるとは限りません。",
       "transform_codes": [
         "format",
         "label"
@@ -241,7 +241,7 @@
       "id": "s20",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "空欄アイは、均一にです。",
+      "say": "一定の面積からどれだけ採れたかで判断するため、同じ範囲を均一にふき取ります。",
       "transform_codes": [],
       "choice_label": "1"
     }
@@ -260,7 +260,7 @@
       "verdict": "incorrect",
       "judgement_span": "中心を重点的に",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s16"
     },
     {
@@ -268,7 +268,7 @@
       "verdict": "incorrect",
       "judgement_span": "周辺を重点的に",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s17"
     },
     {
@@ -276,7 +276,7 @@
       "verdict": "incorrect",
       "judgement_span": "ホコリを取り除いてから",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s18"
     },
     {
@@ -284,7 +284,7 @@
       "verdict": "incorrect",
       "judgement_span": "見える汚れが取れるまで",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s19"
     }
   ],
@@ -353,6 +353,34 @@
       "literal": "cpm",
       "meaning": "物理量の単位",
       "reading": "毎分カウント"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s15",
+        "s16",
+        "s17",
+        "s18",
+        "s19",
+        "s20"
+      ],
+      "kind": "compare",
+      "title": "スミア試料の取り方",
+      "rows": [
+        [
+          "範囲",
+          "決めた面積"
+        ],
+        [
+          "ふき取り",
+          "中心も周辺も均一に"
+        ],
+        [
+          "評価",
+          "採った量がその面積を代表する"
+        ]
+      ]
     }
   ]
 }

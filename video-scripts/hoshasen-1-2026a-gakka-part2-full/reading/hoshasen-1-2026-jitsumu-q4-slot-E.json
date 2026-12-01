@@ -226,7 +226,7 @@
       "id": "s18",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。リング線量計です。",
+      "say": "正解は2番。手指に着けて局所の線量を測るのは、リング線量計です。",
       "transform_codes": [
         "label"
       ],
@@ -236,7 +236,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "手指の局所被ばく測定は指に装着するリング線量計で行う。",
+      "say": "2番のリング線量計です。手に持つ物の近くでは、指が体の他の部分より多く放射線を受ける場合があります。指輪の形の線量計を着けると、その場所の被ばくを調べられます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -244,7 +244,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。空欄イー、手指の局所被ばく測定は指に装着するリング線量計で行う。肢1アラームメータ、警報用線量計で手指の局所装着用ではありません。",
+      "say": "1番のアラームメータは、決めた値で警報を出す装置です。設問は指に着けて測る線量計です。",
       "transform_codes": [
         "format",
         "label"
@@ -255,7 +255,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。肢3半導体式ポケット線量計、ポケット用は手指局所線量を適切に代表しません。",
+      "say": "3番の半導体式ポケット線量計は、着けた体の位置で測ります。指の線量を直接代表しません。",
       "transform_codes": [
         "format",
         "label"
@@ -266,7 +266,7 @@
       "id": "s22",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。肢4直読式ポケット線量計、同じく体幹装着等のポケット線量計。",
+      "say": "4番の直読式ポケット線量計は、その場で値を読めますが、手指局所の測定を目的にした形ではありません。",
       "transform_codes": [
         "format",
         "label"
@@ -277,7 +277,7 @@
       "id": "s23",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。肢5固体飛跡線量計、主に高エルイーティー粒子や中性子等の測定に用いる。",
+      "say": "5番の固体飛跡線量計は、粒の通った跡を利用します。ここで問われる指に着ける形はリング型です。",
       "transform_codes": [
         "format",
         "label",
@@ -289,7 +289,7 @@
       "id": "s24",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "空欄イーは、リング線量計です。",
+      "say": "体の部分によって線量が違うときは、調べたい場所の近くに対応する線量計を着けます。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -324,7 +324,7 @@
       "verdict": "incorrect",
       "judgement_span": "直読式ポケット線量計",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s22"
     },
     {
@@ -452,6 +452,34 @@
     {
       "claim": "手指の局所被ばく測定は指に装着するリング線量計で行う",
       "source": "https://www.nra.go.jp/data/000256459.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s19",
+        "s20",
+        "s21",
+        "s22",
+        "s23",
+        "s24"
+      ],
+      "kind": "compare",
+      "title": "手指の局所被ばくを測る",
+      "rows": [
+        [
+          "測りたい場所",
+          "手指"
+        ],
+        [
+          "装着する機器",
+          "リング線量計"
+        ],
+        [
+          "区別",
+          "体幹のポケット線量計"
+        ]
+      ]
     }
   ]
 }

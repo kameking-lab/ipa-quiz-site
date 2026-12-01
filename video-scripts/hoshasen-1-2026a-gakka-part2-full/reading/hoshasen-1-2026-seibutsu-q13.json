@@ -157,7 +157,7 @@
       "id": "s13",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。ビーとシーです。",
+      "say": "正解は3番。単位がシーベルトのビーと、体内からの長期の被ばくを評価するシーです。",
       "transform_codes": [
         "label"
       ],
@@ -167,7 +167,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エー、誤り。成人は50年、子供は70歳までを積算する。ビー、正しい。",
+      "say": "3番のビーとシーです。体に入った核種は、その後も残って線量を与えることがあります。その将来分を合計し、臓器の影響を重み付けして、全身を評価します。単位はシーベルトです。",
       "transform_codes": [
         "format",
         "label"
@@ -178,7 +178,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。誤った組合せ。正しいシーが不足します。",
+      "say": "1番のエーは子どもも摂取後50年としています。子どもでは原則70歳までを積算します。",
       "transform_codes": [
         "label"
       ],
@@ -188,7 +188,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。摂取後に将来受ける内部被ばくを積算する。正しいビーが不足します。",
+      "say": "2番のシーは正しいですが、エーの積算期間の取り方が違います。",
       "transform_codes": [
         "label"
       ],
@@ -198,7 +198,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ディー、誤り。実効線量は確率的影響の防護量で、特定組織の反応を直接評価する量ではありません。",
+      "say": "4番のディーは水晶体の組織反応を防ぐ量としています。実効線量は全身の確率的影響を防護のため評価します。",
       "transform_codes": [
         "format",
         "label"
@@ -209,7 +209,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。シー、正しい。",
+      "say": "5番のシーは合います。水晶体についてのディーではなく、単位のビーを選びます。",
       "transform_codes": [
         "format",
         "label"
@@ -220,7 +220,7 @@
       "id": "s19",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "実効線量と同じく単位はシーベルト。",
+      "say": "預託とは、取り込んだ後、時間がたって受ける線量まで先に足し合わせておくことです。",
       "transform_codes": [
         "number_unit"
       ],
@@ -241,7 +241,7 @@
       "verdict": "incorrect",
       "judgement_span": "AとC",
       "error_span": "AとC",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s16"
     },
     {
@@ -265,7 +265,7 @@
       "verdict": "incorrect",
       "judgement_span": "CとD",
       "error_span": "CとD",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s18"
     }
   ],
@@ -314,6 +314,34 @@
       "literal": "Sv",
       "meaning": "物理量の単位",
       "reading": "シーベルト"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18",
+        "s19"
+      ],
+      "kind": "compare",
+      "title": "預託実効線量が表すもの",
+      "rows": [
+        [
+          "被ばく経路",
+          "体に取り込んだ核種から内部被ばく"
+        ],
+        [
+          "積算",
+          "成人は摂取後50年、子どもは原則70歳まで"
+        ],
+        [
+          "単位",
+          "Sv、シーベルト"
+        ]
+      ]
     }
   ]
 }

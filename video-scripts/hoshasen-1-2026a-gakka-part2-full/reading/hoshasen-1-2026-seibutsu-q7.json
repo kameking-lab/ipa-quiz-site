@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。エー、ビー、ディーのみです。",
+      "say": "正解は1番。正しいのは、エー、ビー、ディーです。",
       "transform_codes": [
         "label"
       ],
@@ -169,7 +169,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "エー、正しい。急性の機能障害は組織反応として扱う。ビー、正しい。",
+      "say": "1番のエー、ビー、ディーです。急性障害は早い時期の組織反応です。白内障は時間がたってから出ることがありますが、組織反応です。確率的影響では、線量で変わるのは主に起きる確率で、症状の重さではありません。",
       "transform_codes": [
         "format",
         "label"
@@ -180,7 +180,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。誤った組合せ。正しいディーが不足します。",
+      "say": "2番のエーとビーは合いますが、確率的影響の重さを述べたディーも入ります。",
       "transform_codes": [
         "label"
       ],
@@ -190,7 +190,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。しきい線量は全員の発症を意味せず、個体差がある。正しいビー・ディーが不足します。",
+      "say": "3番のシーは、しきい線量を超えると全員に起きるとしています。しきい線量は、症状が現れ始める目安です。",
       "transform_codes": [
         "label"
       ],
@@ -200,7 +200,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。線量依存性を持つのは発生確率で、発症後の重篤度ではない。正しいエー・ビーが不足します。",
+      "say": "4番にはシーの全員に起きるという記述が入り、急性障害のエーと白内障のビーが抜けています。",
       "transform_codes": [
         "label"
       ],
@@ -210,7 +210,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。ディー、正しい。正しいエーが不足します。",
+      "say": "5番で追加されたシーは、線量の目安と個人差を取り違えています。",
       "transform_codes": [
         "format",
         "label"
@@ -221,7 +221,7 @@
       "id": "s19",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "白内障は晩発性の組織反応です。",
+      "say": "症状が早いか遅いかと、影響が組織反応か確率的影響かは、別の分類です。",
       "transform_codes": [],
       "choice_label": "1"
     }
@@ -240,7 +240,7 @@
       "verdict": "incorrect",
       "judgement_span": "ABのみ",
       "error_span": "ABのみ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s15"
     },
     {
@@ -256,7 +256,7 @@
       "verdict": "incorrect",
       "judgement_span": "CDのみ",
       "error_span": "CDのみ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s17"
     },
     {
@@ -264,7 +264,7 @@
       "verdict": "incorrect",
       "judgement_span": "BCDのみ",
       "error_span": "BCDのみ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s18"
     }
   ],
@@ -328,6 +328,34 @@
       "literal": "D",
       "meaning": "英字・変数",
       "reading": "ディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18",
+        "s19"
+      ],
+      "kind": "compare",
+      "title": "放射線の影響を分類する基準",
+      "rows": [
+        [
+          "早い・遅い",
+          "症状が現れる時期"
+        ],
+        [
+          "組織反応",
+          "ある線量から症状が現れ始める"
+        ],
+        [
+          "確率的影響",
+          "線量により発生確率が変わる"
+        ]
+      ]
     }
   ]
 }

@@ -117,7 +117,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。熱中性子フルエンスを評価するためには、金箔などを試料と同時に照射する。",
+      "say": "正解は3番。熱中性子の量を確認するために、金箔などを試料と一緒に測定条件に置きます。",
       "transform_codes": [
         "label"
       ],
@@ -127,7 +127,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "熱中性子捕獲で生成した核種の特徴的なガンマ線を測定するのが代表的な方法です。",
+      "say": "3番の金箔です。フルエンスは、決まった面積をどれくらいの中性子が通ったかを表します。金は中性子を受けると測定できる放射線を出すので、それを目印にして中性子がどれだけ当たったかを知ります。",
       "transform_codes": [
         "formula"
       ],
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。一般に熱中性子捕獲の大きな断面積を用いる。高エネルギーほど一律に高感度ではありません。",
+      "say": "1番は高エネルギーの中性子を使うとしていますが、よく用いるのは熱中性子です。",
       "transform_codes": [
         "label"
       ],
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。原子炉等も利用でき、高エネルギー加速器は必須ではありません。",
+      "say": "2番の高エネルギー加速器は必須ではありません。中性子を得る方法は他にもあります。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。核種同定には主に特徴的なガンマ線スペクトルを用います。",
+      "say": "4番はベータ線の測定が主としています。核種の識別には、固有のエネルギーを持つガンマ線を使うことが多いです。",
       "transform_codes": [
         "formula",
         "label"
@@ -168,7 +168,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。放射化後の放射化学分離も行われる。",
+      "say": "5番は放射化の後に化学分離ができないとしています。分析法によっては後で分ける場合もあります。",
       "transform_codes": [
         "label"
       ],
@@ -178,7 +178,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "照射場のフルエンスは既知の放射化断面積を持つ金箔等のモニターを試料とともに照射して評価します。",
+      "say": "試料と一緒に置く目印があれば、試料に当たった中性子の量を同じ条件で見積もれます。",
       "transform_codes": [],
       "choice_label": "3"
     }
@@ -189,7 +189,7 @@
       "verdict": "incorrect",
       "judgement_span": "高エネルギーの中性子を利用することで高感度の分析が可能となる。",
       "error_span": "高エネルギーの中性子を利用することで高感度の分析が可能となる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -197,7 +197,7 @@
       "verdict": "incorrect",
       "judgement_span": "核破砕反応で発生する中性子を利用するので高エネルギー加速器が必要となる。",
       "error_span": "核破砕反応で発生する中性子を利用するので高エネルギー加速器が必要となる。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
     },
     {
@@ -213,7 +213,7 @@
       "verdict": "incorrect",
       "judgement_span": "中性子放射化で生成した核種は中性子過剰なのでβ線測定が主に用いられる。",
       "error_span": "中性子放射化で生成した核種は中性子過剰なのでβ線測定が主に用いられる。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s13"
     },
     {
@@ -221,7 +221,7 @@
       "verdict": "incorrect",
       "judgement_span": "化学分離は放射化後に実施できない。",
       "error_span": "化学分離は放射化後に実施できない。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s14"
     }
   ],
@@ -235,6 +235,34 @@
       "literal": "γ",
       "meaning": "式・化学式の記号",
       "reading": "ガンマ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "中性子放射化分析のフルエンス測定",
+      "rows": [
+        [
+          "試料と同じ条件に置く物",
+          "金箔などのモニター"
+        ],
+        [
+          "測るもの",
+          "モニターから出る放射線"
+        ],
+        [
+          "見積もる量",
+          "その条件で当たった熱中性子のフルエンス"
+        ]
+      ]
     }
   ]
 }

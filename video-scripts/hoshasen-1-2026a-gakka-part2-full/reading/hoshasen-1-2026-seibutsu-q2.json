@@ -186,7 +186,7 @@
       "id": "s15",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エー、シー、ディーのみです。",
+      "say": "正解は3番。正しいのは、エー、シー、ディーです。",
       "transform_codes": [
         "label"
       ],
@@ -196,7 +196,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エー、正しい。ディーエヌエー合成ではアルファリン酸が鎖に残る。ビー、誤り。",
+      "say": "3番のエー、シー、ディーです。ディーエヌエーを作るとき、糖に近いアルファ位のリン酸が残るので、エーの標識が入ります。末端にリン酸を移す場合は、シーのように一番外側のガンマ位を目印にします。ディーのリン33は粒の飛ぶ距離が短く、像がぼやけにくくなります。",
       "transform_codes": [
         "format",
         "formula",
@@ -209,7 +209,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ポリヌクレオチドキナーゼがガンマリン酸をディーエヌエーの5プライム末端へ転移する。正しいディーが不足します。",
+      "say": "1番のビーではアルファ位を使うとしています。タンパク質に移るのは外側のリン酸です。",
       "transform_codes": [
         "formula",
         "label",
@@ -221,7 +221,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。リン33のベータ線はリン32より低エネルギーで飛程が短い。正しいシーが不足します。",
+      "say": "2番にはビーが入り、末端に印を付けるシーがありません。",
       "transform_codes": [
         "formula",
         "label",
@@ -233,7 +233,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ディー、正しい。正しいエーが不足します。",
+      "say": "4番ではビーが入り、ディーエヌエーの合成で内側のリンが残るエーが抜けています。",
       "transform_codes": [
         "format",
         "label"
@@ -244,7 +244,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。誤った組合せ。シー、正しい。",
+      "say": "5番はすべてとしていますが、タンパク質に付くリン酸の位置をアルファ位としたビーが違います。",
       "transform_codes": [
         "format",
         "label"
@@ -255,7 +255,7 @@
       "id": "s21",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "タンパク質へ移されるのはエー、ティー、ピー末端のガンマリン酸。",
+      "say": "放射性の印を使うときは、どの位置のリンが反応後の物に残るかを追います。",
       "transform_codes": [
         "formula"
       ],
@@ -276,7 +276,7 @@
       "verdict": "incorrect",
       "judgement_span": "ABDのみ",
       "error_span": "ABDのみ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s18"
     },
     {
@@ -292,7 +292,7 @@
       "verdict": "incorrect",
       "judgement_span": "BCDのみ",
       "error_span": "BCDのみ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s19"
     },
     {
@@ -300,7 +300,7 @@
       "verdict": "incorrect",
       "judgement_span": "ABCDすべて",
       "error_span": "ABCDすべて",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s20"
     }
   ],
@@ -424,6 +424,34 @@
       "literal": "C",
       "meaning": "英字・変数",
       "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s16",
+        "s17",
+        "s18",
+        "s19",
+        "s20",
+        "s21"
+      ],
+      "kind": "compare",
+      "title": "リン酸の標識が残る位置",
+      "rows": [
+        [
+          "DNAの鎖の合成",
+          "糖に近いα位のリン酸が残る"
+        ],
+        [
+          "リン酸を別の物へ移す反応",
+          "外側のγ位から移る"
+        ],
+        [
+          "リン33",
+          "リン32より像がぼやけにくい"
+        ]
+      ]
     }
   ]
 }

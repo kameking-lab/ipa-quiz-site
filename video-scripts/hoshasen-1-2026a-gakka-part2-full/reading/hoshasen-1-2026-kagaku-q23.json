@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。エー、ビー、シーのみです。",
+      "say": "正解は1番。エー、ビー、シーは成分の分析に使われる手法です。",
       "transform_codes": [
         "label"
       ],
@@ -169,7 +169,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "エー、正しい。酸素16括弧、ヘリウム3、ピー、括弧閉じフッ素18等による荷電粒子放射化分析を利用できる。ビー、正しい。",
+      "say": "1番のエー、ビー、シーです。エーは核反応でできる別の核種を目印にして酸素を調べます。ビーは元素ごとに異なる特性エックス線を使います。シーでは、跳ね返ったアルファ粒子がどれだけエネルギーを失ったかで表面付近の深さが分かります。",
       "transform_codes": [
         "format",
         "label",
@@ -181,7 +181,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。通常の電子線組成分析では特性エックス線等を検出し、中性子検出を基本としない。正しいシーが不足します。",
+      "say": "2番に入るディーは中性子を測るとしています。一般的な電子線での組成分析では、特性エックス線などを測ります。",
       "transform_codes": [
         "label"
       ],
@@ -191,7 +191,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ディー、誤り。正しいビーが不足します。",
+      "say": "3番はディーに加え、特性エックス線を利用するビーが抜けています。",
       "transform_codes": [
         "format",
         "label"
@@ -202,7 +202,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ラザフォード後方散乱分析、アール、ビー、エス、で深さ分布を評価できる。正しいエーが不足します。",
+      "say": "4番は核反応で成分を測るエーを省いており、ディーを含みます。",
       "transform_codes": [
         "format",
         "formula",
@@ -214,7 +214,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。誤った組合せ。シー、正しい。",
+      "say": "5番の全てでは、電子を当てて中性子を検出するというディーも含まれます。",
       "transform_codes": [
         "format",
         "label"
@@ -225,7 +225,7 @@
       "id": "s19",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "粒子線励起エックス線分析、ピー、アイ、エックス、イー、です。",
+      "say": "何を試料に入れ、何を測るかを組にすると、分析方法の違いが分かります。",
       "transform_codes": [
         "format",
         "formula",
@@ -256,7 +256,7 @@
       "verdict": "incorrect",
       "judgement_span": "ACDのみ",
       "error_span": "ACDのみ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s16"
     },
     {
@@ -264,7 +264,7 @@
       "verdict": "incorrect",
       "judgement_span": "BCDのみ",
       "error_span": "BCDのみ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s17"
     },
     {
@@ -272,7 +272,7 @@
       "verdict": "incorrect",
       "judgement_span": "ABCDすべて",
       "error_span": "ABCDすべて",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s18"
     }
   ],
@@ -386,6 +386,34 @@
       "literal": "PIXE",
       "meaning": "英字・変数",
       "reading": "ピー、アイ、エックス、イー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18",
+        "s19"
+      ],
+      "kind": "compare",
+      "title": "粒子を利用した成分分析",
+      "rows": [
+        [
+          "核反応を使う分析",
+          "生成した核種を測る"
+        ],
+        [
+          "特性X線分析",
+          "元素ごとに異なる光を測る"
+        ],
+        [
+          "後方散乱分析",
+          "跳ね返った粒のエネルギーを測る"
+        ]
+      ]
     }
   ]
 }

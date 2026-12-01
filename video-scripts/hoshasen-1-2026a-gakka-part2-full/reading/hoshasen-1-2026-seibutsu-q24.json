@@ -160,7 +160,7 @@
       "id": "s13",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ビー、シー、ディーのみです。",
+      "say": "正解は4番。染色体異常について正しいのは、ビー、シー、ディーです。",
       "transform_codes": [
         "label"
       ],
@@ -170,7 +170,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "エー、誤り。二動原体は分裂時に失われやすい不安定型で、発がんに直接結び付ける安定型変異とは区別する。ビー、正しい。",
+      "say": "4番のビー、シー、ディーです。二動原体という、1本に引っ張る場所が2つある染色体は、線量で生じる率が増えます。輪になった染色体は分裂で失われやすく、コピー後に放射線を受けると、片方のコピーに異常が出ることがあります。",
       "transform_codes": [
         "format",
         "label"
@@ -181,7 +181,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。環状染色体は分裂・増殖に伴い失われやすい。正しいディーが不足します。",
+      "say": "1番にはエーが入ります。二動原体は分裂時に残りにくい異常で、発がんを直接説明する安定な変化とは区別します。",
       "transform_codes": [
         "label"
       ],
@@ -191,7 +191,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ディーエヌエー複製後の照射では染色分体型の損傷として現れる。正しいシーが不足します。",
+      "say": "2番はビーとディーは合いますが、輪になる染色体を述べたシーが必要です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -202,7 +202,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ディー、正しい。正しいビーが不足します。",
+      "say": "3番のシーとディーは合いますが、エーの代わりに二動原体の頻度を述べたビーを選びます。",
       "transform_codes": [
         "format",
         "label"
@@ -213,7 +213,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。誤った組合せ。シー、正しい。",
+      "say": "5番はすべてとしていますが、二動原体を直接の発がん原因にするエーが違います。",
       "transform_codes": [
         "format",
         "label"
@@ -224,7 +224,7 @@
       "id": "s19",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "低エルイーティー放射線の二動原体頻度は線形二次式で表せる。",
+      "say": "染色体の形の変化、線量による頻度の変化、細胞周期のどの時期に受けたかを分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -245,7 +245,7 @@
       "verdict": "incorrect",
       "judgement_span": "ABDのみ",
       "error_span": "ABDのみ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s16"
     },
     {
@@ -253,7 +253,7 @@
       "verdict": "incorrect",
       "judgement_span": "ACDのみ",
       "error_span": "ACDのみ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s17"
     },
     {
@@ -269,7 +269,7 @@
       "verdict": "incorrect",
       "judgement_span": "ABCDすべて",
       "error_span": "ABCDすべて",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s18"
     }
   ],
@@ -368,6 +368,34 @@
       "literal": "LET",
       "meaning": "読み方",
       "reading": "エルイーティー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18",
+        "s19"
+      ],
+      "kind": "compare",
+      "title": "ガンマ線で生じる染色体異常",
+      "rows": [
+        [
+          "二動原体の頻度",
+          "線量に対して直線と2次の項で増える"
+        ],
+        [
+          "環状染色体",
+          "分裂で失われやすい不安定型"
+        ],
+        [
+          "G₂期に照射",
+          "コピーの一方に染色分体型異常が出る"
+        ]
+      ]
     }
   ]
 }

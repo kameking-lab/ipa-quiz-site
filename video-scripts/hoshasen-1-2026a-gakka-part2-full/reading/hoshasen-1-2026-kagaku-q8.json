@@ -145,7 +145,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。ビーより大きいエーより大きいシーです。",
+      "say": "正解は3番。使用時の放射能の順は、ビー、エー、シーです。",
       "transform_codes": [
         "format",
         "formula",
@@ -157,7 +157,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "一定生成率の照射で飽和への成長は1マイナスイーの、括弧、マイナスラムダティー、括弧閉じ、乗、冷却でイーの、括弧、マイナスラムダエス、括弧閉じ、乗を掛ける。",
+      "say": "3番の順です。半減期は20分です。一定の率で作ると、20分で飽和値の半分、40分で4分の3、60分で8分の7になります。その後の時間で、それぞれ10分、20分、40分の減衰を反映します。比はエー約0.354、ビー0.375、シー約0.219です。",
       "transform_codes": [
         "formula",
         "label"
@@ -168,7 +168,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。飽和放射能に対する割合はエー約0.354、ビー0.375、シー0.219で、ビーがエーを少し上回る。",
+      "say": "1番はエーをビーより上に置きます。少しの差ですが、計算ではビーが大きくなります。",
       "transform_codes": [
         "label"
       ],
@@ -178,7 +178,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。シーは長い冷却で0.219まで下がり、ビーより低い。",
+      "say": "2番はシーがビーより上です。シーは使用までに半減期2回分が経つので、小さくなります。",
       "transform_codes": [
         "label"
       ],
@@ -188,7 +188,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。シーは約0.219でエー約0.354より低い。",
+      "say": "4番はシーをエーより上に置いています。使用時ではシー約0.219でエー約0.354です。",
       "transform_codes": [
         "label"
       ],
@@ -198,7 +198,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。照射時間だけでは決まらず、シーの40分冷却による減衰を含めると最小。",
+      "say": "5番は照射時間が長いシーを最上位としていますが、使用するまでの時間による減少も必要です。",
       "transform_codes": [
         "label"
       ],
@@ -208,7 +208,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "共通の飽和放射能を除いて比較するとエーイコール0.5割る平方根2、ビーイコール0.75割る2、シーイコール0.875割る4となります。",
+      "say": "照射中に増える分と、照射が終わった後に減る分を2段階で計算します。",
       "transform_codes": [
         "formula"
       ],
@@ -229,7 +229,7 @@
       "verdict": "incorrect",
       "judgement_span": "A＞C＞B",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s14"
     },
     {
@@ -245,7 +245,7 @@
       "verdict": "incorrect",
       "judgement_span": "B＞C＞A",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s15"
     },
     {
@@ -253,7 +253,7 @@
       "verdict": "incorrect",
       "judgement_span": "C＞A＞B",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s16"
     }
   ],
@@ -332,6 +332,43 @@
       "literal": "√",
       "meaning": "式・化学式の記号",
       "reading": "平方根"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16",
+        "s17"
+      ],
+      "kind": "calc",
+      "title": "使用時点の相対放射能",
+      "rows": [
+        [
+          "A：20分・10分",
+          "(1 − 1/2) × (1/2)^0.5 ≈ 0.354"
+        ],
+        [
+          "B：40分・20分",
+          "(1 − 1/4) × 1/2 = 0.375"
+        ],
+        [
+          "C：60分・40分",
+          "(1 − 1/8) × 1/4 ≈ 0.219"
+        ],
+        [
+          "順序",
+          "B ＞ A ＞ C"
+        ]
+      ],
+      "pinned_numbers": [
+        "半減期20分",
+        "照射中は生成率が同じ"
+      ],
+      "progressive": true
     }
   ]
 }

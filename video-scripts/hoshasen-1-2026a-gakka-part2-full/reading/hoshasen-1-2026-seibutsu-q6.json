@@ -166,7 +166,7 @@
       "id": "s13",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ビー、シー、ディーのみです。",
+      "say": "正解は4番。前駆症状について、設問の条件に合うのはビー、シー、ディーです。",
       "transform_codes": [
         "label"
       ],
@@ -176,7 +176,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "エー、誤り。1グレイで1時間以内に半数以上が発熱するという強い反応は通常想定しない。ビー、正しい。",
+      "say": "4番のビー、シー、ディーです。前駆症状は、放射線による病気がはっきりする前に出る症状です。試験で挙げた嘔吐、頭痛、下痢の記述は、設問の線量と経過時間の組に合います。",
       "transform_codes": [
         "format",
         "label",
@@ -188,7 +188,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。7グレイ程度では数時間以内の頭痛の頻度が高い。正しいディーが不足します。",
+      "say": "1番にはエーが入ります。低い方の線量で、すぐ半数以上に発熱が出るという記述は合いません。",
       "transform_codes": [
         "format",
         "label",
@@ -200,7 +200,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。10グレイ程度の重度被ばくでは早期の下痢が起こる。正しいシーが不足します。",
+      "say": "2番はビーとディーにエーを加えています。発熱についてのエーの条件が違います。",
       "transform_codes": [
         "format",
         "label",
@@ -212,7 +212,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ディー、正しい。正しいビーが不足します。",
+      "say": "3番もエーを含み、嘔吐についてのビーが抜けています。",
       "transform_codes": [
         "format",
         "label"
@@ -223,7 +223,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。誤った組合せ。シー、正しい。",
+      "say": "5番は全てとしていますが、早い時間に発熱が多いとするエーは選びません。",
       "transform_codes": [
         "format",
         "label"
@@ -234,7 +234,7 @@
       "id": "s19",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "数グレイの全身被ばくでは数時間以内の嘔吐が指標となります。",
+      "say": "症状の種類だけで判断せず、設問の線量、発症までの時間、発生率を組として見ます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -263,7 +263,7 @@
       "verdict": "incorrect",
       "judgement_span": "ACDのみ",
       "error_span": "ACDのみ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s17"
     },
     {
@@ -279,7 +279,7 @@
       "verdict": "incorrect",
       "judgement_span": "ABCDすべて",
       "error_span": "ABCDすべて",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s18"
     }
   ],
@@ -363,6 +363,34 @@
       "literal": "C",
       "meaning": "英字・変数",
       "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18",
+        "s19"
+      ],
+      "kind": "compare",
+      "title": "急性放射線障害の前駆症状",
+      "rows": [
+        [
+          "該当する記述",
+          "B：嘔吐、C：頭痛、D：下痢"
+        ],
+        [
+          "Aが異なる点",
+          "示された線量と時間での発熱の割合"
+        ],
+        [
+          "見る条件",
+          "症状・線量・発症までの時間"
+        ]
+      ]
     }
   ]
 }

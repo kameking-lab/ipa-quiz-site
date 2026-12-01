@@ -125,7 +125,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。1.90かける10のマイナス13乗です。",
+      "say": "正解は4番。電子の運動エネルギーは、約1.90かける10のマイナス13乗ジュールです。",
       "transform_codes": [
         "formula",
         "label"
@@ -136,7 +136,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ブイ割るシー約0.953であるため、ケーイコール括弧、1割る平方根括弧、1マイナスブイの2乗割るシーの2乗、括弧閉じマイナス1、括弧閉じエム、シーの2乗を用います。",
+      "say": "4番の値です。電子の速さは毎秒2.86かける10の8乗メートルで、光速の約95パーセントです。光の速さに近いので、相対論で求めます。速さの比からガンマという係数を求め、約3.3です。そこから1を引き、電子が止まっていても持つエネルギーを掛けます。",
       "transform_codes": [
         "formula"
       ],
@@ -146,7 +146,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。非相対論的なエム、ブイの2乗割る2でも約3.73かける10のマイナス14乗ジェーとなり、この値では不足します。",
+      "say": "1番は正しい値より1桁ほど小さく、この速さに必要なエネルギーを表せません。",
       "transform_codes": [
         "format",
         "formula",
@@ -158,7 +158,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。エム、ブイの2乗割る2に近いが、光速に近いため相対論補正が必要です。",
+      "say": "2番は低速で使う、質量と速さの2乗を掛けて半分にする式の値に近いです。",
       "transform_codes": [
         "formula",
         "label"
@@ -169,7 +169,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。相対論的な運動エネルギー約1.9かける10のマイナス13乗ジェーの半分程度で小さすぎる。",
+      "say": "3番は1.90かける10のマイナス13乗の半分で小さすぎます。",
       "transform_codes": [
         "format",
         "formula",
@@ -181,7 +181,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。全エネルギーガンマエム、シーの2乗に近い値であり、運動エネルギーでは静止エネルギーを引く。",
+      "say": "5番は止まっていても持つ分を含めた全エネルギーに近い値です。",
       "transform_codes": [
         "formula",
         "label"
@@ -192,7 +192,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "静止エネルギーエム、シーの2乗約8.19かける10のマイナス14乗ジェーを差し引くと約1.9かける10のマイナス13乗ジェー。",
+      "say": "光速に近いときは相対論の式を使い、全エネルギーから、静止していても持つ分を引きます。",
       "transform_codes": [
         "format",
         "formula"
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "1.85×10⁻¹⁴",
       "error_span": "1.85×10⁻¹⁴",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -222,7 +222,7 @@
       "verdict": "incorrect",
       "judgement_span": "9.50×10⁻¹⁴",
       "error_span": "9.50×10⁻¹⁴",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -238,7 +238,7 @@
       "verdict": "incorrect",
       "judgement_span": "2.72×10⁻¹³",
       "error_span": "2.72×10⁻¹³",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     }
   ],
@@ -337,6 +337,43 @@
       "literal": "γ",
       "meaning": "式・化学式の記号",
       "reading": "ガンマ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "calc",
+      "title": "光速に近い電子の運動エネルギー",
+      "rows": [
+        [
+          "速さの比",
+          "v/c ≈ 2.86/3.00 ≈ 0.953"
+        ],
+        [
+          "相対論の係数",
+          "γ = 1/√(1 − v²/c²) ≈ 3.3"
+        ],
+        [
+          "静止エネルギー",
+          "mc² ≈ 8.19 × 10⁻¹⁴ J"
+        ],
+        [
+          "運動エネルギー",
+          "(γ − 1)mc² ≈ 1.90 × 10⁻¹³ J"
+        ]
+      ],
+      "pinned_numbers": [
+        "電子の速度2.86 × 10⁸ m/s",
+        "光速 約3.00 × 10⁸ m/s"
+      ],
+      "progressive": true
     }
   ]
 }

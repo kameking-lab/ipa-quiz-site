@@ -129,7 +129,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。エー、ビー、シー、ディーすべてです。",
+      "say": "正解は5番。核反応と核種の対応は、エーからディーのすべてが合っています。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "エー、硫黄32括弧、エヌ、ピー、括弧閉じリン32が利用できる。ビー、窒化物中の窒素14から窒素14括弧、エヌ、ピー、括弧閉じ炭素14が起こる。シー、水中の酸素16から酸素16括弧、ピー、アルファ、括弧閉じ窒素13が起こります。",
+      "say": "5番の4つすべてです。原子核が反応するとき、入る粒と出る粒まで含めて、陽子と中性子の合計や電気の量を数えます。各記述では、元の元素から出入りを追うと、書かれた生成物の質量数と原子番号がそろいます。",
       "transform_codes": [
         "format",
         "formula",
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。誤った組合せ。正しいディーが不足します。",
+      "say": "1番はディーが抜けています。荷電粒子が入ってアルファ粒子が出るときは、入る分と出る分の両方を数えます。",
       "transform_codes": [
         "label"
       ],
@@ -162,7 +162,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。正しいシーが不足します。",
+      "say": "2番はシーが抜けています。アルファ粒子は陽子2個と中性子2個として数えます。",
       "transform_codes": [
         "label"
       ],
@@ -172,7 +172,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。正しいビーが不足します。",
+      "say": "3番はビーが抜けています。化合物が書かれた場合も、反応する原子の種類ごとに数えます。",
       "transform_codes": [
         "label"
       ],
@@ -182,7 +182,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。正しいエーが不足します。",
+      "say": "4番はエーが抜けています。中性子が入って陽子が出る型では、核の粒の総数が変わらず、陽子数は1減ります。",
       "transform_codes": [
         "label"
       ],
@@ -192,7 +192,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "ディー、ネオン20括弧、ディー、アルファ、括弧閉じフッ素18が利用できます。",
+      "say": "名称を覚えるだけでなく、反応の前後で質量数と電荷がそろうかを確認すると、生成物を判断できます。",
       "transform_codes": [
         "format",
         "formula",
@@ -216,7 +216,7 @@
       "verdict": "incorrect",
       "judgement_span": "ABDのみ",
       "error_span": "ABDのみ",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s13"
     },
     {
@@ -224,7 +224,7 @@
       "verdict": "incorrect",
       "judgement_span": "ACDのみ",
       "error_span": "ACDのみ",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s14"
     },
     {
@@ -232,7 +232,7 @@
       "verdict": "incorrect",
       "judgement_span": "BCDのみ",
       "error_span": "BCDのみ",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s15"
     },
     {
@@ -369,6 +369,34 @@
       "literal": "²⁰Ne",
       "meaning": "核種の元素と質量数",
       "reading": "ネオン20"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "compare",
+      "title": "核反応で保存される量",
+      "rows": [
+        [
+          "質量数",
+          "陽子と中性子の合計を数える"
+        ],
+        [
+          "電荷",
+          "出入りする粒も含めて数える"
+        ],
+        [
+          "公式解答",
+          "A、B、C、Dすべて"
+        ]
+      ]
     }
   ]
 }

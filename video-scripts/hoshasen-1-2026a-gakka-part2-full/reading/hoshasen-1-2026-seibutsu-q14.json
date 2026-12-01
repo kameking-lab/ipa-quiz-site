@@ -160,7 +160,7 @@
       "id": "s13",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。エー、ビー、シー、ディーすべてです。",
+      "say": "正解は5番。宇宙線に関するエーからディーまで、すべて正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -170,7 +170,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "エー、地磁気による遮蔽が高緯度ほど小さくなる。ビー、宇宙線による大気核破砕でトリチウムが生成する。シー、地表に到達する透過性の高いミュー粒子の寄与が大きい。",
+      "say": "5番の全てです。エーは地球の磁場により、同じ高度でも緯度によって受ける量が違います。ビーは大気の原子核に宇宙線が当たり、トリチウムが生じることです。シーは地面まで届く粒の中でミュー粒子が主に寄与します。ディーの飛行機では高い所を飛ぶ影響が加わります。",
       "transform_codes": [
         "format",
         "label"
@@ -181,7 +181,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。誤った組合せ。正しいディーが不足します。",
+      "say": "1番は飛行機での被ばくのディーが抜けています。",
       "transform_codes": [
         "label"
       ],
@@ -191,7 +191,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。正しいシーが不足します。",
+      "say": "2番は地上でミュー粒子が主な寄与となるシーを含みません。",
       "transform_codes": [
         "label"
       ],
@@ -201,7 +201,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。正しいビーが不足します。",
+      "say": "3番は宇宙線で大気中にトリチウムができるというビーが抜けています。",
       "transform_codes": [
         "label"
       ],
@@ -211,7 +211,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。正しいエーが不足します。",
+      "say": "4番は地磁気と緯度の違いが関係するエーを含みません。",
       "transform_codes": [
         "label"
       ],
@@ -221,7 +221,7 @@
       "id": "s19",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "ディー、長距離国際線往復の被ばく量の代表的な目安です。",
+      "say": "宇宙線の被ばくは、地球の磁場が粒を曲げる位置と、大気の厚さの両方で変わります。",
       "transform_codes": [
         "format",
         "label"
@@ -235,7 +235,7 @@
       "verdict": "incorrect",
       "judgement_span": "ABCのみ",
       "error_span": "ABCのみ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s15"
     },
     {
@@ -351,6 +351,38 @@
       "literal": "D",
       "meaning": "英字・変数",
       "reading": "ディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18",
+        "s19"
+      ],
+      "kind": "compare",
+      "title": "宇宙線の被ばくが場所で変わる理由",
+      "rows": [
+        [
+          "緯度",
+          "同じ高度なら高緯度で多くなる傾向"
+        ],
+        [
+          "大気中の反応",
+          "トリチウムなどを生成"
+        ],
+        [
+          "地表",
+          "主にミュー粒子が寄与"
+        ],
+        [
+          "設問の飛行機の往復",
+          "0.1〜0.2 mSv程度"
+        ]
+      ]
     }
   ]
 }

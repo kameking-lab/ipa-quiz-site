@@ -176,7 +176,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ビーとイーです。",
+      "say": "正解は4番。正しいのは、塩基損傷のビーと、代謝でも切断が起こるイーです。",
       "transform_codes": [
         "label"
       ],
@@ -186,7 +186,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "エー、誤り。酸化代謝や化学物質等でも塩基損傷は生じる。ビー、正しい。",
+      "say": "4番のビーとイーです。エックス線で生じる傷のうち、塩基1つが変わる傷は、近くで両方の鎖が切れる傷より多く生じます。二本鎖切断は放射線に限らず、細胞の中の普段の活動に伴っても生じます。",
       "transform_codes": [
         "format",
         "label"
@@ -197,7 +197,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。1本鎖切断の方が2本鎖切断より多い。正しいビー・イーが不足します。",
+      "say": "1番のエーは塩基の傷を放射線だけとしています。体内の反応でも起こります。シーの二本鎖切断も一本鎖切断より少なくなります。",
       "transform_codes": [
         "label"
       ],
@@ -207,7 +207,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ディー、誤り。ディーエヌエーマイナスタンパク質架橋は1本鎖切断より少ない。",
+      "say": "2番のディーはディーエヌエーとタンパク質がつながる傷の方が一本鎖切断より多いとしていますが、向きが逆です。",
       "transform_codes": [
         "format",
         "formula",
@@ -220,7 +220,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。シー、誤り。正しいイーが不足します。",
+      "say": "3番のビーは合いますが、二本鎖切断の方が多いというシーは違います。",
       "transform_codes": [
         "format",
         "label"
@@ -231,7 +231,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。ディーエヌエー複製時の障害等でも2本鎖切断は発生する。正しいビーが不足します。",
+      "say": "5番のイーは合います。ディーでは複雑な傷の数を一本鎖切断より多く見積もっています。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -242,7 +242,7 @@
       "id": "s20",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "塩基損傷は2本鎖切断より頻度が高い。",
+      "say": "傷がどれだけ多いかと、1つの傷がどれだけ深刻かは違います。二本鎖切断は数が少なくても重大です。",
       "transform_codes": [],
       "choice_label": "4"
     }
@@ -261,7 +261,7 @@
       "verdict": "incorrect",
       "judgement_span": "AとD",
       "error_span": "AとD",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s17"
     },
     {
@@ -269,7 +269,7 @@
       "verdict": "incorrect",
       "judgement_span": "BとC",
       "error_span": "BとC",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s18"
     },
     {
@@ -354,6 +354,34 @@
       "literal": "E",
       "meaning": "英字・変数",
       "reading": "イー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s15",
+        "s16",
+        "s17",
+        "s18",
+        "s19",
+        "s20"
+      ],
+      "kind": "compare",
+      "title": "DNA損傷の種類と頻度",
+      "rows": [
+        [
+          "比較的多い",
+          "塩基損傷、1本鎖切断"
+        ],
+        [
+          "比較的少ない",
+          "2本鎖切断、DNAとタンパク質の架橋"
+        ],
+        [
+          "放射線以外でも",
+          "細胞の代謝に伴って損傷が起こる"
+        ]
+      ]
     }
   ]
 }

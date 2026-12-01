@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。10の6乗です。",
+      "say": "正解は3番。核子1個当たりの結び付きは、水素原子の電子よりおよそ100万倍強いです。",
       "transform_codes": [
         "formula",
         "label"
@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "コバルト59付近の核子当たり結合エネルギーは約8から9メガ電子ボルト。",
+      "say": "3番の10の6乗倍です。コバルト59の核子1個を外す尺度は約8から9メガ電子ボルトです。水素原子から電子を外すのは13.6電子ボルトです。同じ単位の電子ボルトに直して割ると、約60万倍です。選択肢の桁では100万倍に最も近い値です。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -145,7 +145,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。核子の結合はメガ電子ボルト程度であり、電子の電子ボルト程度との差は100倍よりはるかに大きい。",
+      "say": "1番の100倍では、ここの原子核と原子のエネルギーの桁の差を表せません。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -156,7 +156,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。メガ電子ボルトと電子ボルトの換算は10の6乗倍であり、10の12乗倍ではありません。",
+      "say": "5番の10の12乗倍では大きすぎます。メガは100万倍です。",
       "transform_codes": [
         "formula",
         "label",
@@ -168,7 +168,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "水素基底状態の13.6電子ボルトで割ると約6.5かける10の5乗となります。",
+      "say": "メガ電子ボルトを電子ボルトに換算して桁をそろえ、それから比を求めます。",
       "transform_codes": [
         "format",
         "formula",
@@ -183,7 +183,7 @@
       "verdict": "incorrect",
       "judgement_span": "10²",
       "error_span": "10²",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -215,7 +215,7 @@
       "verdict": "incorrect",
       "judgement_span": "10¹²",
       "error_span": "10¹²",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
     }
   ],
@@ -274,6 +274,37 @@
       "literal": "×",
       "meaning": "式・化学式の記号",
       "reading": "かける"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "kind": "calc",
+      "title": "核子と電子の結合エネルギーの比",
+      "rows": [
+        [
+          "核子1個当たり",
+          "約8〜9 MeV = 約(8〜9) × 10⁶ eV"
+        ],
+        [
+          "水素の電子",
+          "13.6 eV"
+        ],
+        [
+          "比",
+          "約6 × 10⁵。選択肢は10⁶"
+        ]
+      ],
+      "pinned_numbers": [
+        "コバルト59の核子と水素の電子を比較",
+        "1 MeV = 10⁶ eV"
+      ],
+      "progressive": true
     }
   ]
 }

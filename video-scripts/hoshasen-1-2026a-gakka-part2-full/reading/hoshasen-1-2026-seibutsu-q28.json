@@ -180,7 +180,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。エー、シー、ディーのみです。",
+      "say": "正解は1番。相対的な効果が大きくなる条件として、エー、シー、ディーが合います。",
       "transform_codes": [
         "label"
       ],
@@ -190,7 +190,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "エー、正しい。低線量率ではエックス線の効果が回復で低下しやすく、線量比であるアールビーイーは高くなる。ビー、誤り。",
+      "say": "1番のエー、シー、ディーです。アールビーイーは、同じ効果を出すのに基準のエックス線が何倍の線量を要するかです。ゆっくり当てたり、間を空けたりすると、エックス線の傷は回復しやすくなります。酸素が少ない場合にもエックス線の効果が低下しやすく、炭素線との線量の比が大きくなります。",
       "transform_codes": [
         "format",
         "label",
@@ -202,7 +202,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。誤った組合せ。正しいシー・ディーが不足します。",
+      "say": "2番には、生存率がさらに低いときほど比が大きいというビーが入ります。設問の比較では逆の傾向です。",
       "transform_codes": [
         "label"
       ],
@@ -212,7 +212,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。分割でエックス線側の回復が大きく、炭素線との線量比は増える。正しいディーが不足します。",
+      "say": "3番はエーとシーが合いますが、酸素なしの場合についてのディーも必要です。",
       "transform_codes": [
         "label"
       ],
@@ -222,7 +222,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。低酸素ではエックス線の効果低下が大きく、相対的にアールビーイーが高くなる。正しいエー・シーが不足します。",
+      "say": "4番はディーが合います。ビーの生存率による比の変化は逆です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -233,7 +233,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。ディー、正しい。正しいエーが不足します。",
+      "say": "5番はシーとディーが合いますが、ビーで比の変化を取り違え、エーが抜けています。",
       "transform_codes": [
         "format",
         "label"
@@ -244,7 +244,7 @@
       "id": "s20",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "高線量側ではエックス線の二次成分が大きくなり、一般にアールビーイーは低下します。",
+      "say": "効果の比は炭素イオン線だけの値ではありません。比べるエックス線でどれだけ回復や酸素の影響があるかも関係します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -274,7 +274,7 @@
       "verdict": "incorrect",
       "judgement_span": "ACのみ",
       "error_span": "ACのみ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s17"
     },
     {
@@ -290,7 +290,7 @@
       "verdict": "incorrect",
       "judgement_span": "BCDのみ",
       "error_span": "BCDのみ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s19"
     }
   ],
@@ -384,6 +384,34 @@
       "literal": "D",
       "meaning": "英字・変数",
       "reading": "ディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s15",
+        "s16",
+        "s17",
+        "s18",
+        "s19",
+        "s20"
+      ],
+      "kind": "compare",
+      "title": "炭素イオン線のRBEを左右する条件",
+      "rows": [
+        [
+          "RBE",
+          "同じ効果を出す基準X線線量 ÷ 炭素線線量"
+        ],
+        [
+          "ゆっくり・分割",
+          "X線側で回復しやすく比が大きくなる"
+        ],
+        [
+          "酸素が少ない",
+          "X線側の効果が下がりやすく比が大きくなる"
+        ]
+      ]
     }
   ]
 }

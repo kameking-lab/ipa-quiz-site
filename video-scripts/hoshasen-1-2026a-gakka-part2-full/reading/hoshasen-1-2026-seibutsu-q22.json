@@ -160,7 +160,7 @@
       "id": "s13",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エー、ビー、ディーのみです。",
+      "say": "正解は2番。当てはまるのは、エー、ビー、ディーです。",
       "transform_codes": [
         "label"
       ],
@@ -170,7 +170,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エー、正しい。エス期後半は相同組換え修復等により比較的抵抗性が高い。ビー、正しい。",
+      "say": "2番のエー、ビー、ディーです。細胞がディーエヌエーをコピーした後半には、同じ配列を手本に修復できるため、影響を受けにくい時期があります。分裂期は、生存率曲線の初めの傾きの寄与が大きくなります。短い距離にエネルギーを集中して渡すアルファ線では、細胞周期での差が小さくなります。",
       "transform_codes": [
         "format",
         "label"
@@ -181,7 +181,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。エス期後半からジー、添字2、期前半は相同組換えが利用でき、非相同末端結合欠損時にも相対的抵抗性がある。正しいディーが不足します。",
+      "say": "1番のシーは、末端をつなぐ修復が欠ける細胞で、コピー終盤が最も弱いとしています。その時期に使える別の修復があります。",
       "transform_codes": [
         "formula",
         "label",
@@ -193,7 +193,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。高エルイーティーのアルファ線では周期による差が小さい。正しいビーが不足します。",
+      "say": "3番ではエーとディーは合いますが、分裂期の曲線を述べたビーも必要です。",
       "transform_codes": [
         "formula",
         "label",
@@ -205,7 +205,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ディー、正しい。正しいエーが不足します。",
+      "say": "4番はシーを含み、コピー終盤に影響を受けにくいというエーが抜けています。",
       "transform_codes": [
         "format",
         "label"
@@ -216,7 +216,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。誤った組合せ。シー、誤り。",
+      "say": "5番の全てには、コピー直後の修復の扱いを取り違えたシーも入っています。",
       "transform_codes": [
         "format",
         "label"
@@ -227,7 +227,7 @@
       "id": "s19",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "エム期は肩が小さく、アルファ成分の相対的寄与が大きい。",
+      "say": "細胞の周期で使える修復が変わります。また、放射線の種類によって周期による差の大きさも変わります。",
       "transform_codes": [
         "formula",
         "label"
@@ -257,7 +257,7 @@
       "verdict": "incorrect",
       "judgement_span": "ACDのみ",
       "error_span": "ACDのみ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s16"
     },
     {
@@ -265,7 +265,7 @@
       "verdict": "incorrect",
       "judgement_span": "BCDのみ",
       "error_span": "BCDのみ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s17"
     },
     {
@@ -273,7 +273,7 @@
       "verdict": "incorrect",
       "judgement_span": "ABCDすべて",
       "error_span": "ABCDすべて",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s18"
     }
   ],
@@ -402,6 +402,34 @@
       "literal": "C",
       "meaning": "英字・変数",
       "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18",
+        "s19"
+      ],
+      "kind": "compare",
+      "title": "細胞周期と放射線への感受性",
+      "rows": [
+        [
+          "S期後半からG₂期前半",
+          "同じ配列を利用する修復が働きやすい"
+        ],
+        [
+          "M期",
+          "G₁期より生存率曲線のα/β比が大きい"
+        ],
+        [
+          "α線",
+          "X線より細胞周期による差が小さい"
+        ]
+      ]
     }
   ]
 }

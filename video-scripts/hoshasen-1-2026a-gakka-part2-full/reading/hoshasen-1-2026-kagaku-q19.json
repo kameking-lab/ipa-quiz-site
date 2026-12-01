@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。エー、シー、ディーのみです。",
+      "say": "正解は1番。吸着の順が設問に合うのは、エー、シー、ディーです。",
       "transform_codes": [
         "label"
       ],
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "エー、正しい。設問の強酸性樹脂ではエイチプラスよりケルビンの乗、さらにシー、エー2価の正イオンの選択性が高い。ビー、誤り。",
+      "say": "1番のエー、シー、ディーです。イオン交換樹脂は電気を帯びた場所を持ち、反対符号のイオンを引き付けます。保持する強さはイオンの電荷や樹脂の種類で変わります。",
       "transform_codes": [
         "format",
         "formula",
@@ -160,7 +160,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。誤った組合せ。正しいシー・ディーが不足します。",
+      "say": "2番のビーは弱酸性樹脂で、マグネシウムを水素より強く保持する順にしています。この設問の比較では弱酸性の部分に対する水素の親和性を考えます。",
       "transform_codes": [
         "label"
       ],
@@ -170,7 +170,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。設問の強塩基性樹脂ではオー、エイチマイナスより塩化物・多価陰イオンを保持しやすい。正しいディーが不足します。",
+      "say": "3番のエーとシーは合いますが、弱塩基性樹脂についてのディーも入ります。",
       "transform_codes": [
         "formula",
         "label"
@@ -181,7 +181,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。弱塩基性樹脂ではオー、エイチマイナスにより遊離塩基に戻る反応が強く、この順で扱う。正しいエー・シーが不足します。",
+      "say": "4番はディーは合いますが、ビーの弱酸性樹脂の順が違い、エーとシーが抜けています。",
       "transform_codes": [
         "formula",
         "label"
@@ -192,7 +192,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。ディー、正しい。正しいエーが不足します。",
+      "say": "5番はシーとディーは合います。ビーではなく強酸性のエーの順を選びます。",
       "transform_codes": [
         "format",
         "label"
@@ -203,7 +203,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "弱酸性樹脂ではエイチプラスとの親和性が特に高く、提示順ではありません。",
+      "say": "樹脂が陽イオン用か陰イオン用かと、強酸性や弱塩基性など保持する部分の違いも確認します。",
       "transform_codes": [
         "formula",
         "label"
@@ -233,7 +233,7 @@
       "verdict": "incorrect",
       "judgement_span": "ACのみ",
       "error_span": "ACのみ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -241,7 +241,7 @@
       "verdict": "incorrect",
       "judgement_span": "BDのみ",
       "error_span": "BDのみ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s15"
     },
     {
@@ -433,6 +433,34 @@
       "literal": "D",
       "meaning": "英字・変数",
       "reading": "ディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16",
+        "s17"
+      ],
+      "kind": "compare",
+      "title": "イオン交換樹脂と選択性",
+      "rows": [
+        [
+          "陽イオン交換樹脂",
+          "負に帯電した部分で正のイオンを引き付ける"
+        ],
+        [
+          "陰イオン交換樹脂",
+          "正に帯電した部分で負のイオンを引き付ける"
+        ],
+        [
+          "この設問の順が合うもの",
+          "A、C、D"
+        ]
+      ]
     }
   ]
 }

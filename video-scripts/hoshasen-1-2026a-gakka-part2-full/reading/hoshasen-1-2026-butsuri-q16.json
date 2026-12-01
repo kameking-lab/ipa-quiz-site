@@ -129,7 +129,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。炭素14とアメリシウム241です。",
+      "say": "正解は4番。水中でチェレンコフ光を発生しない組合せは、炭素14とアメリシウム241です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "条件はブイより大きいシー割るエヌ。電子ではケー添字ティー、エイチイコールエム、シーの2乗括弧、1割る平方根括弧、1マイナス1割るエヌの2乗、括弧閉じマイナス1、括弧閉じ約0.264メガ電子ボルト。",
+      "say": "4番の炭素14とアメリシウム241です。水中で光が出るには、荷電粒子が水の中の光より速い必要があります。電子ではおよそ0.26メガ電子ボルトが境目です。炭素14のベータ線はこれより低く、設問のアメリシウム241が放出する粒なども条件を満たしません。",
       "transform_codes": [
         "format",
         "formula",
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。カリウム40・鉄59はしきい値を超えるベータ線を放出し得るため、非発生の組ではありません。",
+      "say": "1番のカリウム40と鉄59では、境目を超えるベータ線が出ます。",
       "transform_codes": [
         "formula",
         "label",
@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。リン32・ストロンチウム90のベータ線には電子の水中しきい値約0.26メガ電子ボルトを超える成分があります。",
+      "say": "2番のリン32とストロンチウム90も、水中の境目を超える電子を出し得ます。",
       "transform_codes": [
         "format",
         "formula",
@@ -177,7 +177,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。両核種の高エネルギーガンマ線はコンプトン電子等を介してチェレンコフ光を生じ得る。",
+      "say": "3番のコバルト60とナトリウム24では、ガンマ線が水の電子を飛ばし、その電子が十分に速くなる場合があります。",
       "transform_codes": [
         "formula",
         "label"
@@ -188,7 +188,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。ルビジウム86の高エネルギーベータ線やセシウム137のベータ線・二次電子はしきい値を超え得る。",
+      "say": "5番のルビジウム86とセシウム137も、出る電子などが光を出す条件を満たし得ます。",
       "transform_codes": [
         "formula",
         "label",
@@ -200,7 +200,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "炭素14のベータ線とアメリシウム241の主な放射線ではこの条件を満たす高速電子等を生じない。",
+      "say": "光を出すのは速い荷電粒子です。ガンマ線も、水の中で電子にエネルギーを渡して間接的に光を生じさせることがあります。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -214,7 +214,7 @@
       "verdict": "incorrect",
       "judgement_span": "⁴⁰Kと⁵⁹Fe",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -222,7 +222,7 @@
       "verdict": "incorrect",
       "judgement_span": "³²Pと⁹⁰Sr",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -230,7 +230,7 @@
       "verdict": "incorrect",
       "judgement_span": "⁶⁰Coと²⁴Na",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -246,7 +246,7 @@
       "verdict": "incorrect",
       "judgement_span": "⁸⁶Rbと¹³⁷Cs",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s15"
     }
   ],
@@ -380,6 +380,39 @@
       "literal": "γ",
       "meaning": "式・化学式の記号",
       "reading": "ガンマ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "calc",
+      "title": "水中のチェレンコフ光を判断する",
+      "rows": [
+        [
+          "水の屈折率",
+          "1.33。光速は真空中の約1/1.33"
+        ],
+        [
+          "水中で光より速い電子",
+          "しきい値は約0.26 MeV"
+        ],
+        [
+          "選択肢4",
+          "C-14 と Am-241 は条件を満たさない"
+        ]
+      ],
+      "pinned_numbers": [
+        "水の屈折率1.33",
+        "電子の静止エネルギー0.511 MeV"
+      ],
+      "progressive": true
     }
   ]
 }
