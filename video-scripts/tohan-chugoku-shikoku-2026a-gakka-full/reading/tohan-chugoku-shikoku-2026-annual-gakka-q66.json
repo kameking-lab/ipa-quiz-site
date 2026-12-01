@@ -183,7 +183,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。ビー、シーです。",
+      "say": "正解は3番。倦怠感を和らげる補助成分のビーと、カフェインの上限を述べたシーが正しいです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -195,7 +195,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "該当する記述はビー、シーです。エーカフェインは腎臓でナトリウムや水分の再吸収を抑え、尿量を増やす。ビータウリンなどは、眠気による倦怠感を和らげる補助成分として配合されます。シー眠気防止薬のカフェインの上限は1回200ミリグラム、1日500ミリグラムです。ディーカフェインは胃液分泌を促進し、吐きけや胃腸の不調につながることがあります。",
+      "say": "エーはカフェインが尿を減らすとします。水分などが腎臓から血液へ戻るのを抑え、尿量を増やします。ビーのニコチン酸アミドやタウリンは、だるさを和らげる補助成分です。シーの眠気防止薬の上限は、1回200ミリグラム、1日500ミリグラムです。ディーは胃液を減らすとしますが、胃液の分泌を増やす働きがあります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -206,7 +206,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ディー。カフェインは胃液分泌を促進し、吐きけや胃腸の不調につながることがあります。",
+      "say": "カフェイン入りの飲み物などが重なる場合もあるので、表示された上限や注意を確認します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -219,7 +219,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ａ、ｂ",
-      "error_span": "ａ、ｂ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -227,7 +227,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ａ、ｄ",
-      "error_span": "ａ、ｄ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -243,7 +243,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ｂ、ｄ",
-      "error_span": "ｂ、ｄ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -251,7 +251,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ｃ、ｄ",
-      "error_span": "ｃ、ｄ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -337,6 +337,28 @@
     {
       "claim": "この設問の解説の判断材料",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "眠気防止薬のカフェイン",
+      "rows": [
+        [
+          "製品における上限",
+          "1回200 mg・1日500 mg"
+        ],
+        [
+          "腎臓への作用",
+          "尿量が増える"
+        ],
+        [
+          "胃への作用",
+          "胃液の分泌が増える"
+        ]
+      ],
+      "caption": "眠気防止薬のカフェイン"
     }
   ]
 }

@@ -114,7 +114,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。医療手当は、医薬品の副作用による疾病の治療に伴う医療費以外の費用の負担に着目して給付されるものであり、請求の期限は、請求に係る医療が行われた日の属する月の翌月の初日から5年以内である。という記述です。",
+      "say": "正解は2番。医療手当は医療費以外の負担に対する給付で、診療月の翌月初日から5年以内に請求します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "医療手当は医療費以外の負担に対する給付で、診療月の翌月1日から5年以内に請求する。",
+      "say": "2番の医療手当は、治療に伴って医療費以外にも費用がかかることを考えた給付です。例えば受診のために交通費がかかります。期限は医療を受けた月の翌月1日から5年以内です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、医療費は健康保険の給付などを差し引いた自己負担分を実費補償する。",
+      "say": "1番の医療費は、一定額を払うのではなく、保険給付などを除いた自己負担額を補償します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、障害児養育年金は一定の障害のある18歳未満の人を養育する人に給付されます。",
+      "say": "3番の障害児養育年金は、一定の障害がある18歳未満の人を育てる人に給付します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、遺族年金は定額給付で、給付期間は最長10年間です。",
+      "say": "4番の遺族年金は5年としていますが、最長10年間です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -165,7 +165,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "4番遺族年金は定額給付で、給付期間は最長10年間です。",
+      "say": "医療手当には請求期限があります。医療費や年金とは対象となる負担が違います。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -177,8 +177,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "医療費は、医薬品の副作用による疾病の治療に要した費用を定額補償するものである。",
-      "error_span": "医療費は、医薬品の副作用による疾病の治療に要した費用を定額補償するものである。",
+      "judgement_span": "定額補償",
+      "error_span": "定額補償",
       "reason_mode": "brief",
       "covered_by": "reason-10"
     },
@@ -193,16 +193,16 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "障害児養育年金は、医薬品の副作用により一定程度の障害の状態にある20歳未満の人を養育する人に対して給付されるものである。",
-      "error_span": "障害児養育年金は、医薬品の副作用により一定程度の障害の状態にある20歳未満の人を養育する人に対して給付されるものである。",
-      "reason_mode": "detailed",
+      "judgement_span": "20歳未満",
+      "error_span": "20歳未満",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "遺族年金は、生計維持者が医薬品の副作用により死亡した場合に、その遺族の生活の立て直し等を目的として定額給付されるものであり、最高５年間を限度とする。",
-      "error_span": "遺族年金は、生計維持者が医薬品の副作用により死亡した場合に、その遺族の生活の立て直し等を目的として定額給付されるものであり、最高５年間を限度とする。",
+      "judgement_span": "最高５年間",
+      "error_span": "最高５年間",
       "reason_mode": "brief",
       "covered_by": "reason-12"
     }
@@ -218,6 +218,32 @@
     {
       "claim": "この設問の解説の判断材料",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "副作用被害の給付の種類",
+      "rows": [
+        [
+          "医療手当",
+          "医療費以外。翌月1日から5年以内に請求"
+        ],
+        [
+          "医療費",
+          "自己負担分を実費で補償"
+        ],
+        [
+          "障害児養育年金",
+          "18歳未満の対象児の養育者"
+        ],
+        [
+          "遺族年金",
+          "最長10年間"
+        ]
+      ],
+      "caption": "副作用被害の給付の種類"
     }
   ]
 }

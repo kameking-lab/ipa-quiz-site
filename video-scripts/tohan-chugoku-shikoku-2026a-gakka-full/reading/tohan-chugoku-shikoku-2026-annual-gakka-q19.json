@@ -115,7 +115,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。キノホルム製剤については、過去に一般用医薬品として販売されていたことはない。という記述です。",
+      "say": "正解は4番。一般用医薬品として売られたことはない、という記述が誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -126,7 +126,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "キノホルム製剤は過去に一般用の整腸剤としても販売されていた。",
+      "say": "4番はキノホルム製剤の販売歴を否定しています。かつては処方箋なしで買える整腸剤としても販売され、薬害が明らかになって販売が停止されました。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、キノホルム製剤の使用後に生じたスモンについての損害賠償訴訟です。",
+      "say": "1番の訴訟は、キノホルムによってスモンになった人が損害の賠償を求めたものです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、スモンでは腹部症状に神経症状が続き、視覚障害が重症化することもある。",
+      "say": "2番は、初期の下痢などに続き、神経の障害で見え方にも影響が出る場合です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、日本では1970年8月にキノホルム原因説が発表され、同年9月に販売が停止された。",
+      "say": "3番の国内の経過では、1970年8月の原因説の発表後、9月に販売が停止されました。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -166,7 +166,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "3番日本では1970年8月にキノホルム原因説が発表され、同年9月に販売が停止された。",
+      "say": "キノホルムを使った後のスモンが問題になり、日本では1970年に販売が止まりました。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -188,7 +188,7 @@
       "verdict": "incorrect",
       "judgement_span": "スモンはその症状として、初期には腹部の膨満感から激しい腹痛を伴う下痢を生じ、ときに視覚障害から失明に至ることもある。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -196,14 +196,14 @@
       "verdict": "incorrect",
       "judgement_span": "キノホルム製剤は、1924年から整腸剤として販売されていたが、米国では1960年にアメーバ赤痢への使用に限ることが勧告され、日本では、1970年８月になって、スモンの原因はキノホルムであるとの説が発表され、同年９月に販売が停止された。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "キノホルム製剤については、過去に一般用医薬品として販売されていたことはない。",
-      "error_span": "キノホルム製剤については、過去に一般用医薬品として販売されていたことはない。",
+      "judgement_span": "一般用医薬品として販売されていたことはない",
+      "error_span": "一般用医薬品として販売されていたことはない",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     }
@@ -254,6 +254,28 @@
     {
       "claim": "この設問の解説の判断材料",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "スモン薬害の経緯",
+      "rows": [
+        [
+          "販売されていた用途",
+          "一般用を含む整腸剤"
+        ],
+        [
+          "1970年8月",
+          "国内でキノホルム原因説が発表"
+        ],
+        [
+          "1970年9月",
+          "国内で販売停止"
+        ]
+      ],
+      "caption": "スモン薬害の経緯"
     }
   ]
 }

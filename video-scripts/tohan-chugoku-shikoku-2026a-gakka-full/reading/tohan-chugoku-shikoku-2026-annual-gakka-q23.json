@@ -183,7 +183,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。エー、正しい、ビー、誤っている、シー、誤っている、ディー、正しい、です。",
+      "say": "正解は1番。エーとディーが正しく、ビーとシーが誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -195,7 +195,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "記述ごとの正誤はエーが正、ビーが誤、シーが誤、ディーが正です。エー小腸は十二指腸、空腸、回腸に分かれ、全長約6から7メートルです。ビー小腸の輪状ひだや絨毛などは表面積を広げ、栄養分の吸収を助ける。シー胆汁は肝臓で作られ、胆嚢で濃縮、貯蔵されます。ディー腸内細菌によって代謝されたビリルビンが便の茶褐色のもとになる。",
+      "say": "エーの小腸はおよそ6から7メートルで、十二指腸、空腸、回腸の順です。ビーは内側の面積が小さいとします。ひだや絨毛という突起が面積を広げ、栄養を取り込みやすくします。シーは胆のうが胆汁を作るとしますが、肝臓が作り、胆のうがためます。ディーのビリルビンは、腸内で別の物質に変わって、便の茶褐色のもとになります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -206,7 +206,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ディー。腸内細菌によって代謝されたビリルビンが便の茶褐色のもとになる。",
+      "say": "小腸は広い表面で栄養を吸収します。胆のうは肝臓が作った胆汁を蓄えます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -227,7 +227,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ａ誤　ｂ誤　ｃ誤　ｄ正",
-      "error_span": "ａ誤　ｂ誤　ｃ誤　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -235,7 +235,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ａ正　ｂ正　ｃ誤　ｄ誤",
-      "error_span": "ａ正　ｂ正　ｃ誤　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -243,7 +243,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ａ正　ｂ誤　ｃ正　ｄ誤",
-      "error_span": "ａ正　ｂ誤　ｃ正　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -251,7 +251,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ａ誤　ｂ正　ｃ正　ｄ正",
-      "error_span": "ａ誤　ｂ正　ｃ正　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -382,6 +382,32 @@
     {
       "claim": "この設問の解説の判断材料",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "小腸と胆汁の流れ",
+      "rows": [
+        [
+          "小腸",
+          "十二指腸→空腸→回腸"
+        ],
+        [
+          "小腸の表面",
+          "ひだや絨毛で面積を広げる"
+        ],
+        [
+          "胆汁",
+          "肝臓で作り胆のうでためる"
+        ],
+        [
+          "便の色",
+          "ビリルビンが腸内で変化"
+        ]
+      ],
+      "caption": "小腸と胆汁の流れ"
     }
   ]
 }

@@ -115,7 +115,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。一般用医薬品の副作用として口内炎が現れることはない。という記述です。",
+      "say": "正解は4番。市販の薬で口内炎が副作用として出ることはない、という記述が誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -126,7 +126,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "口内炎は一般用医薬品の副作用としても生じ得る。",
+      "say": "4番は一般用医薬品の副作用としての口内炎を否定します。市販の薬を使った後にも、口の中の炎症が現れる場合があります。薬との関係を確認するため、使った製品や症状の経過を伝えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、口内炎用薬は口内炎や舌炎を和らげる目的で、患部に直接用いる外用薬です。",
+      "say": "1番の口内炎用薬は、口の中や舌にある患部に直接使い、炎症を和らげます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ステロイドを含む口内炎用薬は、含有量にかかわらず長期連用を避ける。",
+      "say": "2番のステロイド成分を含む製品は、量にかかわらず長期連用を避けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、多数の患部ができて食事が難しいなど重い場合は、口内炎が通常1から2週間で治まることを待たず受診する。",
+      "say": "3番の口内炎は自然に治ることも多いですが、複数できて食事が難しければ、治るのを待たず受診を考えます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -167,7 +167,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "3番多数の患部ができて食事が難しいなど重い場合は、口内炎が通常1から2週間で治まることを待たず受診する。",
+      "say": "口内炎が食事を妨げるほどひどい場合や、薬の使用後に出た場合は、原因を考え受診などにつなげます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -181,7 +181,7 @@
       "verdict": "incorrect",
       "judgement_span": "口内炎用薬は、口内炎、舌炎の緩和を目的として口腔内局所に適用される外用薬である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -189,7 +189,7 @@
       "verdict": "incorrect",
       "judgement_span": "口内炎用薬は、口腔内に適用されるため、ステロイド性抗炎症成分が配合されている場合には、その含有量によらず長期連用を避ける必要がある。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -197,14 +197,14 @@
       "verdict": "incorrect",
       "judgement_span": "口内炎や舌炎は、通常であれば１～２週間で自然寛解するが、一度に複数箇所に発生して食事に著しい支障を来すほどの状態であれば、医療機関を受診するなどの対応が必要である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "一般用医薬品の副作用として口内炎が現れることはない。",
-      "error_span": "一般用医薬品の副作用として口内炎が現れることはない。",
+      "judgement_span": "口内炎が現れることはない",
+      "error_span": "口内炎が現れることはない",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     }

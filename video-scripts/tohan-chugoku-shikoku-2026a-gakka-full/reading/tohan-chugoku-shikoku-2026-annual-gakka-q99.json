@@ -116,7 +116,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ノミが終生を宿主に寄生して生息するのに対してという記述です。",
+      "say": "正解は4番。ノミとシラミが育つ場所を入れ替えた記述が誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -127,7 +127,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "宿主に終生寄生するのはシラミであり、ペットの寝床など周囲で幼虫が育つのはノミです。",
+      "say": "4番は、一生宿主に付くのをノミ、周りで幼虫が育つのをシラミとしています。反対です。シラミは宿主に付いて暮らし、ノミの幼虫は寝床など周囲の環境にもいるため、清掃が大切です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ハエは赤痢菌やコレラ菌などの細菌や、寄生虫卵などの病原体を媒介する。",
+      "say": "1番のハエは、体などに付いた病原体を運ぶことがあり、食品を汚さないようにします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ゴキブリの卵には燻蒸剤が届きにくいため、孵化後の駆除を目的に約3週間後に再処理する。",
+      "say": "2番のゴキブリの卵にはくん蒸剤が届きにくいため、製品の指示に沿い、ふ化後の対処も考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -157,7 +157,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ツツガムシは野外に生息し、刺咬防止のため衣服や忌避剤で対策する。",
+      "say": "3番のツツガムシは野外の小さなダニです。肌を衣服で覆い、忌避剤などで刺されにくくします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -167,7 +167,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "3番ツツガムシは野外に生息し、刺咬防止のため衣服や忌避剤で対策する。",
+      "say": "体に付くものか、周りの環境でも育つものかで、対策を考えます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -181,7 +181,7 @@
       "verdict": "incorrect",
       "judgement_span": "ハエ（イエバエ、センチニクバエ等）は、赤痢菌、チフス菌、コレラ菌、О―１５７大腸菌等の病原菌や皮膚疾患、赤痢アメーバ、寄生虫卵、ポリオウイルスの伝播など様々な病原体を媒介する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -189,7 +189,7 @@
       "verdict": "incorrect",
       "judgement_span": "燻蒸処理を行う場合、ゴキブリの卵は医薬品の成分が浸透しない殻で覆われており殺虫効果を示さないため、３週間位後に、もう一度燻蒸処理を行い、孵化した幼虫を駆除する必要がある。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -197,14 +197,14 @@
       "verdict": "incorrect",
       "judgement_span": "ツツガムシは、ツツガムシ病リケッチアを媒介するダニの一種であり、ヒトの生活環境でなく野外に生息し、目視での確認が困難であるため、ツツガムシが生息する可能性がある場所に立ち入る際には、専ら忌避剤による対応が図られる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "ノミが終生を宿主に寄生して生息するのに対して、シラミはペットの寝床やよくいる場所、部屋の隅の埃の中などで幼虫が育つため、電気掃除機による吸引や殺虫剤の散布などによる駆除を行うことも重要である。",
-      "error_span": "ノミが終生を宿主に寄生して生息するのに対して、シラミはペットの寝床やよくいる場所、部屋の隅の埃の中などで幼虫が育つため、電気掃除機による吸引や殺虫剤の散布などによる駆除を行うことも重要である。",
+      "judgement_span": "ノミが終生を宿主に寄生して生息",
+      "error_span": "ノミが終生を宿主に寄生して生息",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     }
@@ -240,6 +240,28 @@
     {
       "claim": "この設問の解説の判断材料",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "衛生害虫・ダニへの対策",
+      "rows": [
+        [
+          "シラミ",
+          "宿主に付いて生活"
+        ],
+        [
+          "ノミ",
+          "幼虫は寝床など周囲でも育つ"
+        ],
+        [
+          "ツツガムシ",
+          "野外で刺されないようにする"
+        ]
+      ],
+      "caption": "衛生害虫・ダニへの対策"
     }
   ]
 }

@@ -160,7 +160,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。エー、間質性肺炎ビー、インターフェロン製剤シー、緊急安全性情報。という記述です。",
+      "say": "正解は4番。間質性肺炎、インターフェロン製剤、緊急安全性情報の組み合わせです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -172,7 +172,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "空欄の組み合わせはエーが、間質性肺炎、ビーが、インターフェロン製剤、シーが、緊急安全性情報、です。エー小柴胡湯で問題となった重篤な副作用は間質性肺炎です。ビー小柴胡湯とインターフェロン製剤の併用例で間質性肺炎が報告され、併用禁忌となった。シー死亡例などを受け、1996年に緊急安全性情報の配布が指示された。",
+      "say": "4番は、小柴胡湯を使ったとき、肺胞を支える部分が炎症を起こす間質性肺炎が問題になったという内容です。インターフェロン製剤と一緒に使った例が報告され、併用は禁止となりました。その後にも重大な報告があり、1996年に緊急安全性情報を配るよう指示されました。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -183,7 +183,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "シー。死亡例などを受け、1996年に緊急安全性情報の配布が指示された。",
+      "say": "新しい副作用が明らかになると、使用上の注意の変更や緊急の情報提供につながります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -196,7 +196,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ａ：急性肝炎　ｂ：フィブリノゲン製剤　ｃ：安全性速報",
-      "error_span": "ａ：急性肝炎　ｂ：フィブリノゲン製剤　ｃ：安全性速報",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     },
@@ -204,7 +204,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ａ：急性肝炎　ｂ：インターフェロン製剤　ｃ：緊急安全性情報",
-      "error_span": "ａ：急性肝炎　ｂ：インターフェロン製剤　ｃ：緊急安全性情報",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     },
@@ -212,7 +212,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ａ：間質性肺炎　ｂ：インターフェロン製剤　ｃ：安全性速報",
-      "error_span": "ａ：間質性肺炎　ｂ：インターフェロン製剤　ｃ：安全性速報",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     },
@@ -228,7 +228,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ａ：間質性肺炎　ｂ：フィブリノゲン製剤　ｃ：安全性速報",
-      "error_span": "ａ：間質性肺炎　ｂ：フィブリノゲン製剤　ｃ：安全性速報",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     }
@@ -319,6 +319,28 @@
     {
       "claim": "この設問の解説の判断材料",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "table",
+      "title": "小柴胡湯の安全対策",
+      "rows": [
+        [
+          "1991年",
+          "間質性肺炎を使用上の注意に記載"
+        ],
+        [
+          "1994年",
+          "インターフェロン製剤との併用を禁忌に"
+        ],
+        [
+          "1996年",
+          "緊急安全性情報の配布を指示"
+        ]
+      ],
+      "caption": "小柴胡湯の安全対策"
     }
   ]
 }

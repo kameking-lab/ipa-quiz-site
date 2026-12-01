@@ -131,7 +131,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。製造業者の氏名又は名称及び住所です。",
+      "say": "正解は1番。容器に記載するのは、製造販売業者の名称と住所です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -142,7 +142,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "氏名や住所を直接の容器等に表示する義務を負うのは製造販売業者です。",
+      "say": "1番は薬を作る製造業者の名前と住所を挙げています。薬の販売に責任を持つのは製造販売業者です。容器などには、この業者の氏名または名称、そして住所を記載します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -152,7 +152,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、製造番号又は製造記号を記載し、製造の単位を識別できるようにする。",
+      "say": "2番の製造番号や記号は、薬をどの単位で作ったかを示し、問題が起きたときに追跡できます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -162,7 +162,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、要指導医薬品にはその区分を表す文字を直接の容器等に記載する。",
+      "say": "3番は要指導医薬品という文字を書く規定です。購入時に薬の区分を知ることができます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -172,7 +172,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、一般用医薬品には第一類、第二類、第三類のいずれに当たるかを示す字句を記載する。",
+      "say": "4番は一般用医薬品の区分で、第1類から第3類のどれかが容器に示されます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -182,7 +182,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、指定第二類医薬品の区分表示では2を枠で囲む。",
+      "say": "5番の指定第2類では、区分表示の2を枠で囲って、注意が必要と分かるようにします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,7 +192,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "5番指定第二類医薬品の区分表示では2を枠で囲む。",
+      "say": "作る事業者と、製品を市場に出す責任を負う事業者を区別します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -204,8 +204,8 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "製造業者の氏名又は名称及び住所",
-      "error_span": "製造業者の氏名又は名称及び住所",
+      "judgement_span": "製造業者",
+      "error_span": "製造業者",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
@@ -222,7 +222,7 @@
       "verdict": "incorrect",
       "judgement_span": "要指導医薬品にあっては、「要指導医薬品」の文字",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
@@ -230,7 +230,7 @@
       "verdict": "incorrect",
       "judgement_span": "一般用医薬品のリスク区分を示す字句",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -263,6 +263,32 @@
     {
       "claim": "この設問の解説の判断材料",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "table",
+      "title": "医薬品の容器に表示する情報",
+      "rows": [
+        [
+          "責任を負う事業者",
+          "製造販売業者の名称・住所"
+        ],
+        [
+          "作った単位",
+          "製造番号または製造記号"
+        ],
+        [
+          "薬の種別",
+          "要指導または一般用のリスク区分"
+        ],
+        [
+          "指定第2類",
+          "2を枠で囲う"
+        ]
+      ],
+      "caption": "医薬品の容器に表示する情報"
     }
   ]
 }

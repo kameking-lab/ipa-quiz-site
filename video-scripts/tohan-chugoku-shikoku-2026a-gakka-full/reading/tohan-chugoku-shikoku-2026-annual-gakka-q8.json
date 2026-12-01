@@ -183,7 +183,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エー、正しい、ビー、誤っている、シー、正しい、ディー、誤っている、です。",
+      "say": "正解は3番。エーとシーが正しく、ビーとディーが誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -195,7 +195,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "記述ごとの正誤はエーが正、ビーが誤、シーが正、ディーが誤です。エー無計画な併用や飲酒を伴う乱用では過量摂取等のリスクが高まる。ビー一般用医薬品にも習慣性、依存性を生じる成分があります。シー薬物依存には、薬物を繰り返し摂りたいという強い欲求を伴う精神的、身体的な状態が含まれる。ディー乱用によって形成された薬物依存からの離脱は難しい。",
+      "say": "エーの本来の目的を外れた使用や無計画な併用では、中毒の危険が増します。ビーは一般用医薬品には習慣性のある成分がないとしていますが、依存につながるものもあります。シーは強い欲求から繰り返し使う状態を薬物依存としています。ディーのように、依存から離れるのが容易とは限りません。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -206,7 +206,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ディー。乱用によって形成された薬物依存からの離脱は難しい。",
+      "say": "処方箋なしで買える薬にも、乱用による中毒や依存の危険があります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -219,7 +219,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ａ正　ｂ正　ｃ誤　ｄ誤",
-      "error_span": "ａ正　ｂ正　ｃ誤　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -227,7 +227,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ａ誤　ｂ正　ｃ正　ｄ正",
-      "error_span": "ａ誤　ｂ正　ｃ正　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -243,7 +243,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ａ誤　ｂ誤　ｃ正　ｄ誤",
-      "error_span": "ａ誤　ｂ誤　ｃ正　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -251,7 +251,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ａ正　ｂ誤　ｃ誤　ｄ正",
-      "error_span": "ａ正　ｂ誤　ｃ誤　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -372,6 +372,28 @@
     {
       "claim": "この設問の解説の判断材料",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "一般用医薬品の乱用で起きる問題",
+      "rows": [
+        [
+          "中毒",
+          "過量や無計画な併用で危険が高まる"
+        ],
+        [
+          "依存",
+          "強く求めて繰り返し使う状態"
+        ],
+        [
+          "回復",
+          "依存から離れるのは難しい場合がある"
+        ]
+      ],
+      "caption": "一般用医薬品の乱用で起きる問題"
     }
   ]
 }

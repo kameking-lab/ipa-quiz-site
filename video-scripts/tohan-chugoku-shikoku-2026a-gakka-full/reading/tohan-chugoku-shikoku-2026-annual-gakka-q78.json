@@ -148,7 +148,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。エー、140ビー、40シー、150です。",
+      "say": "正解は1番。順に、140、40、150です。単位は1デシリットルあたりのミリグラムです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -160,7 +160,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "空欄の組み合わせはエーが、140、ビーが、40、シーが、150、です。エーエルディーエルコレステロールは140ミリグラム、ディーエル以上が設問の基準です。ビーエイチディーエルコレステロールは40ミリグラム、ディーエル未満が設問の基準です。シー空腹時の中性脂肪は150ミリグラム、ディーエル以上が設問の基準です。",
+      "say": "1番はエルディーエルが140以上、エイチディーエルが40未満、空腹時の中性脂肪が150以上です。エイチディーエルだけは、値が低いと脂質異常症の基準に当たります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -171,7 +171,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "シー。空腹時の中性脂肪は150ミリグラム、ディーエル以上が設問の基準です。",
+      "say": "数字とともに、以上と未満の向きを読み分けます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -192,7 +192,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ａ：140　ｂ：40　ｃ：140",
-      "error_span": "ａ：140　ｂ：40　ｃ：140",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -200,7 +200,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ａ：140　ｂ：50　ｃ：150",
-      "error_span": "ａ：140　ｂ：50　ｃ：150",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -208,7 +208,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ａ：150　ｂ：40　ｃ：140",
-      "error_span": "ａ：150　ｂ：40　ｃ：140",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -216,7 +216,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ａ：150　ｂ：50　ｃ：140",
-      "error_span": "ａ：150　ｂ：50　ｃ：140",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     }
@@ -332,6 +332,28 @@
     {
       "claim": "この設問の解説の判断材料",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "table",
+      "title": "設問の脂質異常症の検査値",
+      "rows": [
+        [
+          "LDLコレステロール",
+          "140 mg/dL以上"
+        ],
+        [
+          "HDLコレステロール",
+          "40 mg/dL未満"
+        ],
+        [
+          "空腹時の中性脂肪",
+          "150 mg/dL以上"
+        ]
+      ],
+      "caption": "設問の脂質異常症の検査値"
     }
   ]
 }

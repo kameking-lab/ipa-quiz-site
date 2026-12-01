@@ -129,7 +129,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。医薬品を使用した後に現れた痒み等の症状に対して、一般の生活者が自己判断で対症療法を行うことは、セルフメディケーションの観点から推奨される。という記述です。",
+      "say": "正解は5番。薬を使ってから出たかゆみを、本人の判断で抑えることを勧めた記述が誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -140,7 +140,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "薬の使用後にかゆみなどが出たときは、自己判断で症状を抑える前に使用を中止し、専門家に相談する。",
+      "say": "5番は、薬の使用後のかゆみに、自己判断で別の対処をすることを勧めています。副作用の可能性があるので、原因を確認することが先です。一般用医薬品なら使用を止め、専門家に相談します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -150,7 +150,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、接触皮膚炎では、通常は接触した部位に症状が出て周囲との境界が明瞭になる。",
+      "say": "1番の接触皮膚炎は、薬などが触れた位置に生じ、周囲との境界が分かりやすいことがあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -160,7 +160,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ケトプロフェンでは使用後もしばらく塗布部の紫外線曝露を避ける。",
+      "say": "2番の光線過敏症は、光に反応して皮膚の異常が出ることです。貼り薬を外した後にも起こり得ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,7 +170,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、薬疹のうち蕁麻疹は強いかゆみを伴う一方、その他の薬疹ではかゆみが軽いか認められないことが多くなります。",
+      "say": "3番のじんましんは強いかゆみを伴います。ほかの薬疹では、かゆみが軽い場合などもあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,7 +180,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、薬疹に発熱や目、口の粘膜症状を伴う場合は、重篤化のおそれがあります。",
+      "say": "4番のように熱があり、目や口の粘膜に異常があれば、重くなるおそれがあります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -191,7 +191,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "4番薬疹に発熱や目、口の粘膜症状を伴う場合は、重篤化のおそれがあります。",
+      "say": "薬を使ったあとに症状が出たら、使った薬といつ症状が出たかを伝えます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -205,7 +205,7 @@
       "verdict": "incorrect",
       "judgement_span": "接触皮膚炎は医薬品が触れた皮膚の部分にのみ生じ、正常な皮膚との境界がはっきりしているのが特徴である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -213,7 +213,7 @@
       "verdict": "incorrect",
       "judgement_span": "貼付剤は、剥がした後でも光線過敏症を発症することがある。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
@@ -229,14 +229,14 @@
       "verdict": "incorrect",
       "judgement_span": "発熱を伴って眼や口腔粘膜に異常が現れた場合は、急速に皮膚粘膜眼症候群や、中毒性表皮壊死融解症等の重篤な病態へ進行することがあるので、厳重な注意が必要である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "医薬品を使用した後に現れた痒み等の症状に対して、一般の生活者が自己判断で対症療法を行うことは、セルフメディケーションの観点から推奨される。",
-      "error_span": "医薬品を使用した後に現れた痒み等の症状に対して、一般の生活者が自己判断で対症療法を行うことは、セルフメディケーションの観点から推奨される。",
+      "judgement_span": "自己判断で対症療法を行うことは、セルフメディケーションの観点から推奨される",
+      "error_span": "自己判断で対症療法を行うことは、セルフメディケーションの観点から推奨される",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     }

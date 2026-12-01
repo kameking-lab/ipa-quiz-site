@@ -183,7 +183,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エー、正しい、ビー、正しい、シー、誤っている、ディー、誤っている、です。",
+      "say": "正解は3番。重い皮膚症状の予測と、薬による肝障害の分類についてのエーとビーが正しいです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -195,7 +195,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "記述ごとの正誤はエーが正、ビーが正、シーが誤、ディーが誤です。エー原因薬をあらかじめ特定して発症を予測することは難しく、発症機序も明らかになっていない。ビー薬剤性肝機能障害は中毒性とアレルギー性に大別されます。シー偽アルドステロン症ではナトリウムと水が貯留し、カリウムが失われる。ディー偽アルドステロン症ではアルドステロンが過剰なときと似た症状が現れるが、分泌自体が増加するわけではありません。",
+      "say": "エーの皮膚や粘膜に重い異常が出る2つの病気は、発症を前もって予測しにくいものです。ビーの肝障害には、薬の成分などが肝臓を直接傷つける場合と、アレルギー反応による場合があります。シーの偽アルドステロン症では、ナトリウムと水がたまり、カリウムが減ります。ディーはホルモンが増えるとしますが、ホルモンが多い場合と似た症状が出るので「偽」と呼びます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -206,7 +206,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ディー。偽アルドステロン症ではアルドステロンが過剰なときと似た症状が現れるが、分泌自体が増加するわけではありません。",
+      "say": "偽アルドステロン症は、水と塩分がたまり、カリウムが減ると整理します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -219,7 +219,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ａ正　ｂ正　ｃ誤　ｄ正",
-      "error_span": "ａ正　ｂ正　ｃ誤　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -227,7 +227,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ａ正　ｂ誤　ｃ正　ｄ正",
-      "error_span": "ａ正　ｂ誤　ｃ正　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -243,7 +243,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ａ誤　ｂ正　ｃ正　ｄ誤",
-      "error_span": "ａ誤　ｂ正　ｃ正　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -251,7 +251,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ａ誤　ｂ誤　ｃ誤　ｄ正",
-      "error_span": "ａ誤　ｂ誤　ｃ誤　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -377,6 +377,28 @@
     {
       "claim": "この設問の解説の判断材料",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "偽アルドステロン症の変化",
+      "rows": [
+        [
+          "たまるもの",
+          "ナトリウムと水"
+        ],
+        [
+          "失われるもの",
+          "カリウム"
+        ],
+        [
+          "アルドステロン",
+          "分泌増加による症状に似る"
+        ]
+      ],
+      "caption": "偽アルドステロン症の変化"
     }
   ]
 }

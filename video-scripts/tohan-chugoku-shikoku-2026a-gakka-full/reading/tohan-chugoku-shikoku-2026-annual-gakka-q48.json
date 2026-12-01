@@ -183,7 +183,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。エー、正しい、ビー、正しい、シー、正しい、ディー、正しい、です。",
+      "say": "正解は1番。医薬部外品の種類、表示、効能について、すべて正しい記述です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -195,7 +195,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "記述ごとの正誤はエーが正、ビーが正、シーが正、ディーが正です。エー薬用化粧品類、薬用石けん、薬用歯みがきなどとして承認されたものは医薬部外品に該当する。ビー直接の容器、被包には、医薬部外品、の表示が必要です。シー医薬品から移行した指定製品群には、指定医薬部外品、と表示する。ディー医薬部外品は人体への作用が緩和で、定められた範囲の効能効果を表示できる。",
+      "say": "エーの薬用化粧品、石けん、歯みがきには医薬部外品に当たるものがあります。ビーのように、直接の容器か包みには医薬部外品と表示します。シーの医薬品から移った製品群は、指定医薬部外品と表示します。ディーの効能は、体に対する作用が穏やかで、決められた範囲に収まる場合に表示できます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -206,7 +206,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ディー。医薬部外品は人体への作用が緩和で、定められた範囲の効能効果を表示できる。",
+      "say": "医薬部外品は、体への作用が穏やかで、定められた効能を表示できる製品です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -227,7 +227,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ａ正　ｂ正　ｃ正　ｄ誤",
-      "error_span": "ａ正　ｂ正　ｃ正　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -235,7 +235,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ａ正　ｂ誤　ｃ誤　ｄ正",
-      "error_span": "ａ正　ｂ誤　ｃ誤　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -243,7 +243,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ａ誤　ｂ誤　ｃ正　ｄ誤",
-      "error_span": "ａ誤　ｂ誤　ｃ正　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -251,7 +251,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ａ誤　ｂ正　ｃ誤　ｄ正",
-      "error_span": "ａ誤　ｂ正　ｃ誤　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -372,6 +372,32 @@
     {
       "claim": "この設問の解説の判断材料",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "医薬部外品の表示",
+      "rows": [
+        [
+          "製品の例",
+          "薬用石けん・薬用歯みがきなど"
+        ],
+        [
+          "直接の容器・包み",
+          "医薬部外品と表示"
+        ],
+        [
+          "医薬品から移った指定製品",
+          "指定医薬部外品と表示"
+        ],
+        [
+          "効能を表示できる範囲",
+          "法令等で定められたもの"
+        ]
+      ],
+      "caption": "医薬部外品の表示"
     }
   ]
 }

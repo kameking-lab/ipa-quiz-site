@@ -183,7 +183,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。ビー、ディーです。",
+      "say": "正解は5番。ビーの早期受診と、ディーの検査結果が治療薬の影響を受ける点が正しいです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -195,7 +195,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "該当する記述はビー、ディーです。エー一般用検査薬は店舗販売業でも取り扱うことができる。ビー一般用検査薬は健康状態を把握し、早期の受診につなげるために用いる。シー早朝尿で尿糖が出た場合は、食後の尿を用いて再検査する。ディーホルモン剤の使用中は、妊娠していなくても尿中にエイチシージーが検出される場合があります。",
+      "say": "エーは薬局でしか扱えないとしますが、店舗販売業でも扱えます。ビーの検査は診断を確定するためではなく、健康の変化を知り、必要な受診につなげるものです。シーは早朝尿に糖が出たとき食前に調べるとします。改めて調べるのは食後の尿です。ディーはホルモン剤の影響です。一部の治療薬で、妊娠検査の結果が影響を受けることがあります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -206,7 +206,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ディー。ホルモン剤の使用中は、妊娠していなくても尿中にエイチシージーが検出される場合があります。",
+      "say": "一般用検査薬の結果は、検査の時点や使用中の薬を考え、受診につなげる目安にします。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -219,7 +219,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ａ、ｂ",
-      "error_span": "ａ、ｂ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -227,7 +227,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ａ、ｃ",
-      "error_span": "ａ、ｃ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -235,7 +235,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ａ、ｄ",
-      "error_span": "ａ、ｄ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -243,7 +243,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ｂ、ｃ",
-      "error_span": "ｂ、ｃ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -337,6 +337,28 @@
     {
       "claim": "この設問の解説の判断材料",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "一般用検査薬の結果を読むとき",
+      "rows": [
+        [
+          "目的",
+          "健康状態を知り必要な受診につなげる"
+        ],
+        [
+          "同時検査で早朝尿に糖が出た",
+          "食後の尿で再検査"
+        ],
+        [
+          "妊娠検査",
+          "治療薬の影響を受ける場合"
+        ]
+      ],
+      "caption": "一般用検査薬の結果を読むとき"
     }
   ]
 }

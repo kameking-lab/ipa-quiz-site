@@ -129,7 +129,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。口腔内崩壊錠です。",
+      "say": "正解は1番。唾液で崩れて飲み込める形は、口腔内崩壊錠です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -140,7 +140,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "口腔内崩壊錠は唾液で速やかに崩れ、水を使わずに飲み込める。",
+      "say": "1番の口腔内崩壊錠は、口に入れると唾液でほどける錠剤です。水を使いにくいときでも、唾液と一緒に飲み込めます。口の中で崩すことと、そこから成分を吸収させることは別です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -150,7 +150,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "5番腸溶錠は胃では崩れにくく、腸に達してから溶ける。",
+      "say": "錠剤の形で飲まなくてよいように、口の中で崩れる工夫をした薬です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -171,7 +171,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "チュアブル錠",
-      "error_span": "チュアブル錠",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -179,7 +179,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "トローチ剤",
-      "error_span": "トローチ剤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -187,7 +187,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "舌下錠",
-      "error_span": "舌下錠",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -195,7 +195,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "腸溶錠",
-      "error_span": "腸溶錠",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     }
@@ -211,6 +211,28 @@
     {
       "claim": "この設問の解説の判断材料",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "table",
+      "title": "飲み方の違う錠剤",
+      "rows": [
+        [
+          "口腔内崩壊錠",
+          "唾液で崩して飲み込む"
+        ],
+        [
+          "チュアブル錠",
+          "かみ砕いて使う"
+        ],
+        [
+          "舌下錠",
+          "舌の下で成分を吸収させる"
+        ]
+      ],
+      "caption": "飲み方の違う錠剤"
     }
   ]
 }

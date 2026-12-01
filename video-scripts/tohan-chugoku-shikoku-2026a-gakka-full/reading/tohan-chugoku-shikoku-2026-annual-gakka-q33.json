@@ -183,7 +183,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。ビー、シーです。",
+      "say": "正解は3番。ビーの血液中のタンパク質との結合と、シーの肝機能低下の影響が正しいです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -195,7 +195,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "該当する記述はビー、シーです。エー初回の肝通過で代謝されると、全身循環に入る未変化の成分量が減る。ビー血漿タンパク質と結合した成分は腎臓で濾過されにくく、作用の持続に関係する。シー肝機能が低下すると代謝が遅れ、作用や副作用が強く現れ得る。ディー腎機能が低下すると尿への排泄が遅れ、作用が強まったり長引いたりすることがあります。",
+      "say": "エーは肝臓を初めに通ると、有効成分が増えるとしています。肝臓で別の物質に変わる分、本来の成分は減ります。ビーのタンパク質に結び付いた成分は腎臓でこし取られにくく、血液に長く残ります。シーのように肝臓の働きが弱いと、成分が減りにくく、効き過ぎることがあります。ディーは腎臓が弱ると排泄が早まるとしますが、一般には逆です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -206,7 +206,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ディー。腎機能が低下すると尿への排泄が遅れ、作用が強まったり長引いたりすることがあります。",
+      "say": "肝臓で成分を変える働きと、腎臓から外へ出す働きの、両方を考えます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -219,7 +219,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ａ、ｂ",
-      "error_span": "ａ、ｂ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -227,7 +227,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ａ、ｃ",
-      "error_span": "ａ、ｃ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -243,7 +243,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ｂ、ｄ",
-      "error_span": "ｂ、ｄ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -251,7 +251,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ｃ、ｄ",
-      "error_span": "ｃ、ｄ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -347,6 +347,28 @@
     {
       "claim": "この設問の解説の判断材料",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "薬が体に残りやすくなる条件",
+      "rows": [
+        [
+          "肝臓を初めに通る",
+          "代謝され本来の成分は減る"
+        ],
+        [
+          "タンパク質と結合",
+          "腎臓でこし取られにくい"
+        ],
+        [
+          "肝臓・腎臓の働きが低下",
+          "成分の代謝・排泄が遅れることがある"
+        ]
+      ],
+      "caption": "薬が体に残りやすくなる条件"
     }
   ]
 }
