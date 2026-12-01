@@ -1,0 +1,323 @@
+{
+  "question_id": "hoshasen-1-2026-hourei-q12",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.nustec.or.jp/syunin/pdf/R08_1_hourei.pdf",
+    "answer_url": "https://www.nustec.or.jp/syunin/pdf/R08_1seitou.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "新たに許可使用者となった者のうち、放射性同位元素等規制法上、施設検査の対象となるものの組合せは、次のうちどれか。ただし、下限数量は、放射線を放出する同位元素の種類に応じて、下表に掲げる数量とする。\nA 密封されていないトリチウムのみを使用する者であって、10ペタベクレルの貯蔵能力の貯蔵施設を有するもの\nB 密封されていない炭素14（二酸化物）のみを使用する者であって、10ペタベクレルの貯蔵能力の貯蔵施設を有するもの\nC 密封されていないテクネチウム99mのみを使用する者であって、10テラベクレルの貯蔵能力の貯蔵施設を有するもの\nD 密封されていないセシウム137（放射平衡中の子孫核種を含む。）のみを使用する者であって、10ギガベクレルの貯蔵能力の貯蔵施設を有するもの",
+    "conditions": [
+      "下限数量表：³H：1×10⁹ Bq、¹⁴C（二酸化物）：1×10¹¹ Bq、⁹⁹ᵐTc：1×10⁷ Bq、¹³⁷Cs（放射平衡中の子孫核種を含む。）：1×10⁴ Bq。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ABCのみ"
+      },
+      {
+        "label_official": "2",
+        "text": "ABDのみ"
+      },
+      {
+        "label_official": "3",
+        "text": "ACDのみ"
+      },
+      {
+        "label_official": "4",
+        "text": "BCDのみ"
+      },
+      {
+        "label_official": "5",
+        "text": "ABCDすべて"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "放射性同位元素等規制法上、施設検査の対象となる許可使用者の組合せを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。施設検査と貯蔵能力。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "新たに許可使用者となった者のうち、放射性同位元素等規制法上、施設検査の対象となるものの組合せは、次のうちどれか。ただし、下限数量は、放射線を放出する同位元素の種類に応じて、読み上げる表の数量とする。記述エー。密封されていないトリチウムのみを使用する者であって、十ペタベクレルの貯蔵能力の貯蔵施設を有するもの。記述ビー。密封されていない炭素十四、二酸化物、のみを使用する者であって、十ペタベクレルの貯蔵能力の貯蔵施設を有するもの。記述シー。密封されていないテクネチウム九十九エムのみを使用する者であって、十テラベクレルの貯蔵能力の貯蔵施設を有するもの。記述ディー。密封されていないセシウム百三十七、放射平衡中の子孫核種を含む、のみを使用する者であって、十ギガベクレルの貯蔵能力の貯蔵施設を有するもの。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "下限数量表、水素三、トリチウム、一掛ける十の九乗ベクレル、炭素十四、二酸化物、一掛ける十の十一乗ベクレル、テクネチウム九十九エム、一掛ける十の七乗ベクレル、セシウム百三十七、放射平衡中の子孫核種を含む、一掛ける十の四乗ベクレル。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "4",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番。エー、ビー、シーの組合せのみ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "5",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番。エー、ビー、ディーの組合せのみ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "6",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番。エー、シー、ディーの組合せのみ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "7",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番。ビー、シー、ディーの組合せのみ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "8",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "五番。エー、ビー、シー、ディーのすべて。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "9",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "放射性同位元素等規制法上、施設検査の対象となる許可使用者の組合せを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "10",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は五番。エー、ビー、シー、ディーのすべてです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "11",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "四つとも、貯蔵能力を対応する下限数量で割ると十万倍以上になります。エーは一千万倍、ビーは十万倍、シーとディーはいずれも百万倍です。十万倍ちょうどのビーも対象に含まれます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "12",
+      "role": "summary",
+      "source_ref": "choices[5]",
+      "say": "この設問では、貯蔵能力が下限数量の十万倍以上なら施設検査の対象です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ABCのみ",
+      "error_span": "ABCのみ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ABDのみ",
+      "error_span": "ABDのみ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ACDのみ",
+      "error_span": "ACDのみ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "BCDのみ",
+      "error_span": "BCDのみ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "11"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "ABCDすべて",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "テクネチウム99m",
+      "meaning": "準安定状態のテクネチウム九十九の核種",
+      "reading": "テクネチウム九十九エム"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字の記号または略号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字の記号または略号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字の記号または略号",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "英字の記号または略号",
+      "reading": "ディー"
+    },
+    {
+      "literal": "ABC",
+      "meaning": "英字の記号または略号",
+      "reading": "エービーシー"
+    },
+    {
+      "literal": "1",
+      "meaning": "公式選択肢のラベル",
+      "reading": "一番"
+    },
+    {
+      "literal": "ABD",
+      "meaning": "英字の記号または略号",
+      "reading": "エービーディー"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式選択肢のラベル",
+      "reading": "二番"
+    },
+    {
+      "literal": "ACD",
+      "meaning": "英字の記号または略号",
+      "reading": "エーシーディー"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式選択肢のラベル",
+      "reading": "三番"
+    },
+    {
+      "literal": "BCD",
+      "meaning": "英字の記号または略号",
+      "reading": "ビーシーディー"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式選択肢のラベル",
+      "reading": "四番"
+    },
+    {
+      "literal": "ABCD",
+      "meaning": "英字の記号または略号",
+      "reading": "エービーシーディー"
+    },
+    {
+      "literal": "5",
+      "meaning": "公式選択肢のラベル",
+      "reading": "五番"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "試験の法令基準日における設問の規定。",
+      "source": "https://laws.e-gov.go.jp/law/332AC0000000167"
+    },
+    {
+      "claim": "使用、施設、測定、届出などの規則の細目。",
+      "source": "https://laws.e-gov.go.jp/law/335M50000002056"
+    },
+    {
+      "claim": "数量の区分と施設検査の基準。",
+      "source": "https://laws.e-gov.go.jp/law/335CO0000000259"
+    }
+  ]
+}
