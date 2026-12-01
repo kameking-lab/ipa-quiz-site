@@ -138,17 +138,20 @@ export const ES_QUESTIONS_2023_AUTUMN_AM2: Question[] = [
     "qNumber": 6,
     "type": "multiple-choice",
     "category": "リアルタイムOS",
-    "topicTags": [],
+    "topicTags": [
+      "リアルタイムOS",
+      "デッドロック"
+    ],
     "difficulty": 3,
-    "question": "優先度に基づくプリエンプティブスケジューリングのリアルタイム OS を使用した組込みシステムにおいて、入力装置及び出力装置にアクセスする二つのタスク X, Y がある。XはYより優先度が低く、Xが資源待ち状態でない場合にYが資源待ち状態に遷移するとXが実行状態に遷移する。入力装置及び出力装置へのアクセスを排他制御するために、入力装置及び出力装置にそれぞれバイナリセマフォi及び。を用意し,X, Y を図のように実装したとき、デッドロックが発生するのはXの処理 A,B,C又はDのうち、どの処理中にプリエンプションが発生してYが実行されたときか。ここで、Yの実行はαから行うものとし、Xの処理 A, B, C及びDでは入力装置及び出力装置へのアクセス及びバイナリセマフォの操作は行わないものとする。",
+    "question": "優先度に基づくプリエンプティブスケジューリングのリアルタイム OS を使用した組込みシステムにおいて、入力装置及び出力装置にアクセスする二つのタスク X、Y がある。X は Y より優先度が低く、X が資源待ち状態でない場合に Y が資源待ち状態に遷移すると X が実行状態に遷移する。入力装置及び出力装置へのアクセスを排他制御するために、入力装置及び出力装置にそれぞれバイナリセマフォ i 及び o を用意し、X、Y を図のように実装したとき、デッドロックが発生するのは X の処理 A、B、C 又は D のうち、どの処理中にプリエンプションが発生して Y が実行されたときか。ここで、Y の実行は α から行うものとし、X の処理 A、B、C 及び D では入力装置及び出力装置へのアクセス及びバイナリセマフォの操作は行わないものとする。",
     "choices": {
-      "ア": "処理A",
+      "ア": "処理 A",
       "イ": "処理 B",
-      "ウ": "処理C",
-      "エ": "処理D"
+      "ウ": "処理 C",
+      "エ": "処理 D"
     },
     "answer": "イ",
-    "explanation": "正解はイです。（出典: IPA エンベデッドシステムスペシャリスト試験 令和5年度秋期 午前II 問6）",
+    "explanation": "セマフォは、装置を同時に使わせないための鍵です。プリエンプションでは、優先度の高い Y が割り込んで X に代わって実行されます。処理 B では X が入力の鍵 i を持ち、割り込んだ Y は出力の鍵 o を取ってから i を待ちます。Y が待ちに入ると X に戻りますが、今度は X が o を待ちます。どちらも相手が鍵を返さないと進めず、デッドロックになります。",
     "choiceExplanations": {
       "ア": "誤りです。処理AはまだXがセマフォiもoも取得していない段階です。Yは先にo、次にiを確保できるため、Xが資源を解放するのを待つことはありません。",
       "イ": "正しいです。Xがiだけを持つ間にYがoを取得すると、YはXのiを待ちます。Xは再開してもYのoを待つため、互いに資源を解放できません。",
@@ -157,8 +160,15 @@ export const ES_QUESTIONS_2023_AUTUMN_AM2: Question[] = [
     },
     "explanationCoverage": "full",
     "hasImage": true,
-    "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2023h05_2/2023h05a_es_am2_qs.pdf",
-    "license": "IPA-public"
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_es_am2_qs.pdf",
+    "license": "IPA-public",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_es_am2_ans.pdf",
+    "imageUrls": [
+      "/images/questions/es/2023-autumn-am2/q6.svg"
+    ],
+    "imageAltTexts": [
+      "タスク X とタスク Y の処理の流れ。X は処理 A、i 取得、処理 B、o 取得、処理 C、入出力、処理 D、o 解放、i 解放の順。Y は α から始まり、o、i の順に取得し、入出力の後に i、o の順に解放する。"
+    ]
   },
   {
     "id": "es-2023a-am2-q7",
@@ -269,9 +279,12 @@ export const ES_QUESTIONS_2023_AUTUMN_AM2: Question[] = [
     "qNumber": 11,
     "type": "multiple-choice",
     "category": "ハードウェア設計",
-    "topicTags": [],
+    "topicTags": [
+      "タイマー割込み",
+      "分周"
+    ],
     "difficulty": 3,
-    "question": "表のインターバルタイマーを用いて約20 ミリ秒ごとにタイマー割込みを発生させたい。16ビットタイマーコンペアレジスタに設定する値は10進数で幾つか。ここで、システムクロックは 32 MHzとする。",
+    "question": "表のインターバルタイマーを用いて約 20 ミリ秒ごとにタイマー割込みを発生させたい。16 ビットタイマーコンペアレジスタに設定する値は 10 進数で幾つか。ここで、システムクロックは 32 MHz とする。\n\n| 項目 | 説明 |\n| --- | --- |\n| タイマークロック | システムクロックを 32 分周したもの |\n| 16 ビットタイマーカウンター | タイマークロックの立ち上がりに同期してインクリメントされる。16 ビットタイマーコンペアレジスタからの初期化指示があると 0 で初期化される。 |\n| 16 ビットタイマーコンペアレジスタ | 設定された値と 16 ビットタイマーカウンターの値が一致すると、タイマー割込みを発生し、16 ビットタイマーカウンターに初期化指示を出す。 |",
     "choices": {
       "ア": "1",
       "イ": "19",
@@ -279,7 +292,7 @@ export const ES_QUESTIONS_2023_AUTUMN_AM2: Question[] = [
       "エ": "19,999"
     },
     "answer": "エ",
-    "explanation": "正解はエです。（出典: IPA エンベデッドシステムスペシャリスト試験 令和5年度秋期 午前II 問11）",
+    "explanation": "タイマー割込みは、時間を数える回路が設定値に達したことを知らせる合図です。32 MHz を 32 分の 1 にすると 1 MHz で、1 回数えるのに 1 マイクロ秒かかります。20 ミリ秒は 20,000 マイクロ秒なので 20,000 回分です。0 から数えるため、最後は 20,000 − 1 = 19,999 です。",
     "choiceExplanations": {
       "ア": "誤りです。タイマークロックは分周後も1MHzあり、1カウントは1マイクロ秒です。0から1までの2カウントでは20ミリ秒に届きません。",
       "イ": "誤りです。設定値19は0から数えて20カウントで、約20マイクロ秒です。ミリ秒をマイクロ秒に換算するときには1,000倍する必要があります。",
@@ -287,9 +300,10 @@ export const ES_QUESTIONS_2023_AUTUMN_AM2: Question[] = [
       "エ": "正しいです。32MHzを32分周すると1MHzなので、20ミリ秒は20,000カウントに相当します。カウンターは0も数えるため、比較値は19,999です。"
     },
     "explanationCoverage": "full",
-    "hasImage": true,
-    "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2023h05_2/2023h05a_es_am2_qs.pdf",
-    "license": "IPA-public"
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_es_am2_qs.pdf",
+    "license": "IPA-public",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_es_am2_ans.pdf"
   },
   {
     "id": "es-2023a-am2-q12",
@@ -400,9 +414,12 @@ export const ES_QUESTIONS_2023_AUTUMN_AM2: Question[] = [
     "qNumber": 16,
     "type": "multiple-choice",
     "category": "安全性設計",
-    "topicTags": [],
+    "topicTags": [
+      "デジタルフォレンジックス",
+      "揮発性"
+    ],
     "difficulty": 3,
-    "question": "外部から侵入されたサーバ及びそのサーバに接続されていた記憶媒体を調査対象としてデジタルフォレンジックスを行うことになった。このとき、稼働状態にある調査対象のサーバ、記憶媒体などから表に示すa~dを証拠として保全する。保全の順序のうち、揮発性の観点から最も適切なものはどれか。",
+    "question": "外部から侵入されたサーバ及びそのサーバに接続されていた記憶媒体を調査対象としてデジタルフォレンジックスを行うことになった。このとき、稼働状態にある調査対象のサーバ、記憶媒体などから表に示す a ～ d を証拠として保全する。保全の順序のうち、揮発性の観点から最も適切なものはどれか。\n\n| 記号 | 証拠として保全するもの |\n| --- | --- |\n| a | 遠隔にあるログサーバに記録された調査対象サーバのアクセスログ |\n| b | 調査対象サーバにインストールされていた会計ソフトのインストール用 CD |\n| c | 調査対象サーバのハードディスク上の表計算ファイル |\n| d | 調査対象サーバのルーティングテーブルの状態 |",
     "choices": {
       "ア": "a → c → d → b",
       "イ": "b → c → a → d",
@@ -410,7 +427,7 @@ export const ES_QUESTIONS_2023_AUTUMN_AM2: Question[] = [
       "エ": "d → c → a → b"
     },
     "answer": "エ",
-    "explanation": "正解はエです。（出典: IPA エンベデッドシステムスペシャリスト試験 令和5年度秋期 午前II 問16）",
+    "explanation": "デジタルフォレンジックスでは、コンピュータ上の記録を証拠として残します。揮発性とは、記録が変わったり消えたりしやすい性質です。通信経路を記録する稼働中のルーティングテーブル d を最初に残します。次に侵入されたサーバ上で書き換えられ得るファイル c、別のサーバに保存されたログ a、最後に内容が固定されている CD の b です。",
     "choiceExplanations": {
       "ア": "誤りです。別のログサーバにあるaを最初に採ると、稼働中に変化するdの確保が後回しになります。表の証拠の中では、まずdを保全します。",
       "イ": "誤りです。bのインストール用CDは内容が固定された媒体であり、この中で最初に確保する理由はありません。ルーティングテーブルの状態dを先に採ります。",
@@ -418,9 +435,10 @@ export const ES_QUESTIONS_2023_AUTUMN_AM2: Question[] = [
       "エ": "正しいです。稼働中のルーティング情報d、侵入先ディスク上のc、遠隔サーバのログa、内容が固定されたCDのbの順で、失われやすいものから保全します。"
     },
     "explanationCoverage": "full",
-    "hasImage": true,
-    "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2023h05_2/2023h05a_es_am2_qs.pdf",
-    "license": "IPA-public"
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_es_am2_qs.pdf",
+    "license": "IPA-public",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_es_am2_ans.pdf"
   },
   {
     "id": "es-2023a-am2-q17",
@@ -431,7 +449,10 @@ export const ES_QUESTIONS_2023_AUTUMN_AM2: Question[] = [
     "qNumber": 17,
     "type": "multiple-choice",
     "category": "組込みシステム",
-    "topicTags": [],
+    "topicTags": [
+      "デザインパターン",
+      "ストラテジ"
+    ],
     "difficulty": 3,
     "question": "デザインパターンの中のストラテジパターンを用いて、帳票出力のクラスを図のとおりに設計した。適切な説明はどれか。",
     "choices": {
@@ -441,7 +462,7 @@ export const ES_QUESTIONS_2023_AUTUMN_AM2: Question[] = [
       "エ": "帳票出力のアルゴリズムは、コンテキストクラスの中に記述する。"
     },
     "answer": "イ",
-    "explanation": "正解はイです。（出典: IPA エンベデッドシステムスペシャリスト試験 令和5年度秋期 午前II 問17）",
+    "explanation": "ストラテジパターンは、同じ仕事のやり方を交換できるようにする設計です。図のコンテキストは「帳票出力()」という共通の操作を呼びます。具体的な出力の仕方は PDF 用や HTML 用のクラスが持っています。別の形式を増やすときも、同じ操作を備えたクラスを追加すればよいので、既存の出力処理を大きく書き換えずに済みます。",
     "choiceExplanations": {
       "ア": "誤りです。コンテキストは共通の帳票出力を呼べますが、図の構成でPDFやHTMLを指定して使うには、対応する具体的なストラテジを選ぶ必要があります。",
       "イ": "正しいです。PDF用とHTML用は同じ帳票出力インタフェースを持つ別クラスです。新形式を追加するときも、共通インタフェースを実装するクラスを追加できます。",
@@ -450,8 +471,15 @@ export const ES_QUESTIONS_2023_AUTUMN_AM2: Question[] = [
     },
     "explanationCoverage": "full",
     "hasImage": true,
-    "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2023h05_2/2023h05a_es_am2_qs.pdf",
-    "license": "IPA-public"
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_es_am2_qs.pdf",
+    "license": "IPA-public",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_es_am2_ans.pdf",
+    "imageUrls": [
+      "/images/questions/es/2023-autumn-am2/q17.svg"
+    ],
+    "imageAltTexts": [
+      "コンテキストは帳票出力ストラテジを持つ。PDF 帳票出力ストラテジと HTML 帳票出力ストラテジは共通クラスを継承し、いずれも帳票出力() を持つ。"
+    ]
   },
   {
     "id": "es-2023a-am2-q18",
@@ -487,9 +515,12 @@ export const ES_QUESTIONS_2023_AUTUMN_AM2: Question[] = [
     "qNumber": 19,
     "type": "multiple-choice",
     "category": "組込みシステム",
-    "topicTags": [],
+    "topicTags": [
+      "状態遷移",
+      "状態遷移表"
+    ],
     "difficulty": 3,
-    "question": "表の状態遷移に従って動作する組込みシステムがある。最初の状態が SO の場合に,a → b c d → a の順序でイベントが発生すると、最後の状態が S4 になる。表の(*)には同じ状態名が入るが、その状態名はどれか。",
+    "question": "表の状態遷移に従って動作する組込みシステムがある。最初の状態が S0 の場合に、a → b → c → d → a の順序でイベントが発生すると、最後の状態が S4 になる。表の（*）には同じ状態名が入るが、その状態名はどれか。\n\n| 状態 ＼ イベント | a | b | c | d |\n| --- | --- | --- | --- | --- |\n| S0 | S1 | S0 | S0 | S0 |\n| S1 | S2 | （*） | S0 | S0 |\n| S2 | S2 | S0 | S2 | （*） |\n| S3 | S4 | S3 | S2 | S3 |\n| S4 | S0 | S3 | S4 | S4 |",
     "choices": {
       "ア": "S1",
       "イ": "S2",
@@ -497,7 +528,7 @@ export const ES_QUESTIONS_2023_AUTUMN_AM2: Question[] = [
       "エ": "S4"
     },
     "answer": "ウ",
-    "explanation": "正解はウです。（出典: IPA エンベデッドシステムスペシャリスト試験 令和5年度秋期 午前II 問19）",
+    "explanation": "状態遷移表では、現在の状態の行と、起きたイベントの列が交わるセルを次の状態とします。最後の a で S4 に移るのは S3 からだけです。空欄を S3 にすると、最初の S0 から a で S1、b で S3、c で S2、d で再び S3 へ進み、最後の a で S4 に着きます。",
     "choiceExplanations": {
       "ア": "誤りです。空欄をS1とするとa、bの後もS1です。そこからcでS0へ戻り、dでもS0に留まるので、最後のaでS1となります。",
       "イ": "誤りです。空欄をS2とするとa、bの後にS2に達します。S2ではc、d、最後のaのどれでもS2のままで、最終状態はS4になりません。",
@@ -505,9 +536,10 @@ export const ES_QUESTIONS_2023_AUTUMN_AM2: Question[] = [
       "エ": "誤りです。空欄をS4とすると、最初のa、bでS4に到達しても、そこが終点ではありません。cとdではS4に留まり、最後のaでS0へ移ります。"
     },
     "explanationCoverage": "full",
-    "hasImage": true,
-    "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2023h05_2/2023h05a_es_am2_qs.pdf",
-    "license": "IPA-public"
+    "hasImage": false,
+    "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_es_am2_qs.pdf",
+    "license": "IPA-public",
+    "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_es_am2_ans.pdf"
   },
   {
     "id": "es-2023a-am2-q20",
