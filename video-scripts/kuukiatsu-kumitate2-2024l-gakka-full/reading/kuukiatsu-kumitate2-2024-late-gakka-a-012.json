@@ -1,0 +1,164 @@
+{
+  "question_id": "kuukiatsu-kumitate2-2024-late-gakka-a-012",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B23-%E7%A9%BA%E6%B0%97%E5%9C%A7%E8%A3%85%E7%BD%AE%E7%B5%84%E7%AB%8B%E3%81%A6%EF%BC%88%E7%A9%BA%E6%B0%97%E5%9C%A7%E8%A3%85%E7%BD%AE%E7%B5%84%E7%AB%8B%E3%81%A6%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B23-%E7%A9%BA%E6%B0%97%E5%9C%A7%E8%A3%85%E7%BD%AE%E7%B5%84%E7%AB%8B%E3%81%A6%EF%BC%88%E7%A9%BA%E6%B0%97%E5%9C%A7%E8%A3%85%E7%BD%AE%E7%B5%84%E7%AB%8B%E3%81%A6%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "管用テーパおねじは、記号Rを用いて表す。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "管用おねじの記号について、正しいか、誤りかを答えてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q12.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。管用おねじの記号。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "管用テーパおねじは、記号アールを用いて表す。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.03",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q12.04",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q12.05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "管用おねじの記号について、正しいか、誤りかを答えてください。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.06",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる。記述は正しいです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q12.07",
+      "role": "reason",
+      "source_ref": "choices[○]",
+      "say": "記述の判断点は、管用テーパおねじは、記号アールを用いて表すという部分です。テーパとは、先に向かって細くなる形のことです。管用テーパおねじの記号はアールです。接続するめねじの種類と合わせ、ねじ記号を読み分けます。おねじとめねじ、平行形とテーパ形を取り違えないことが要点です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q12.08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "おねじとめねじ、平行形とテーパ形を取り違えないことが要点です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "正しい（○）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q12.07"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "誤り（×）",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q12.07"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "R",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "アール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q12.07",
+        "q12.08"
+      ],
+      "kind": "compare",
+      "title": "管用おねじの記号",
+      "rows": [
+        [
+          "判断する記述",
+          "管用テーパおねじは、記号Rを用いて表す"
+        ],
+        [
+          "判定",
+          "正しい"
+        ],
+        [
+          "判断の根拠",
+          "管用テーパおねじの記号はRです"
+        ]
+      ]
+    }
+  ]
+}
