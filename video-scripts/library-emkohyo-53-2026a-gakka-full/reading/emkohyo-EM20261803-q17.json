@@ -1,0 +1,264 @@
+{
+  "question_id": "emkohyo-EM20261803-q17",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.exam.or.jp/wp-content/uploads/2026/08/EM20261803.pdf#page=10",
+    "answer_url": "https://www.exam.or.jp/wp-content/uploads/2026/08/EM20261803.pdf#page=10"
+  },
+  "original": {
+    "prompt": "放射性物質を取り扱っている作業場において、取扱い核種の濃度限度の100分の１の空気中放射性物質の濃度を測定するために必要な最小試料採取時間に最も近い値は次のうちどれか。",
+    "conditions": [
+      "ただし、取扱い核種の濃度限度は2.0×10⁻⁵Bq･cm⁻³、測定装置の検出下限計数率は2.3s⁻¹、測定装置の計数効率は35％、試料空気の吸引流量は60L･min⁻¹、使用する捕集材の捕集率は85％とする。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "57分"
+      },
+      {
+        "label_official": "2",
+        "text": "79分"
+      },
+      {
+        "label_official": "3",
+        "text": "８時間"
+      },
+      {
+        "label_official": "4",
+        "text": "11時間"
+      },
+      {
+        "label_official": "5",
+        "text": "644時間"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "必要な最小試料採取時間に最も近いものはどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。放射性物質の試料採取時間。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "放射性物質を取り扱っている作業場において、取扱い核種の濃度限度の100分の1の空気中放射性物質の濃度を測定するために必要な最小試料採取時間に最も近い値は選択肢のうちどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ただし、取扱い核種の濃度限度は2点0かける10のマイナス5乗ベクレル毎立方センチメートル、測定装置の検出下限計数率は2点3秒のマイナス1乗、測定装置の計数効率は35パーセント、試料空気の吸引流量は60リットル毎分、使用する捕集材の捕集率は85パーセントとする。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s4",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、57分。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s5",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、79分。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s6",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、8時間。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s7",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、11時間。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s8",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、644時間。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s9",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "必要な最小試料採取時間に最も近いものはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。11時間です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "濃度限度の100分の1は、2点0かける10のマイナス7乗ベクレル毎立方センチメートルです。毎分60リットルは毎分6万立方センチメートルです。濃度に流量、捕集率0点85、計数効率0点35を掛けると、捕集時間1分あたりの計数率は毎秒0点00357になります。必要な毎秒2点3を0点00357で割ると約644分、約10点7時間です。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "目標濃度で検出下限に達する時間を、捕集率と計数効率も含めて求めます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "57分",
+      "error_span": "57分",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "79分",
+      "error_span": "79分",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "８時間",
+      "error_span": "８時間",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "11時間",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "644時間",
+      "error_span": "644時間",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "次のうち",
+      "meaning": "選択肢を指す参照",
+      "reading": "選択肢のうち"
+    },
+    {
+      "literal": "L･min⁻¹",
+      "meaning": "流量の単位",
+      "reading": "リットル毎分"
+    },
+    {
+      "literal": "Bq･cm⁻³",
+      "meaning": "逆数を含む単位",
+      "reading": "ベクレル毎立方センチメートル"
+    },
+    {
+      "literal": "s⁻¹",
+      "meaning": "逆数の単位",
+      "reading": "秒のマイナス1乗"
+    },
+    {
+      "literal": "％",
+      "meaning": "数値に付く単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "10⁻⁵",
+      "meaning": "10の累乗",
+      "reading": "10のマイナス5乗"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "かける"
+    },
+    {
+      "literal": "2.0",
+      "meaning": "小数点",
+      "reading": "2点0"
+    },
+    {
+      "literal": "2.3",
+      "meaning": "小数点",
+      "reading": "2点3"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "目標濃度2.0×10⁻⁷ Bq/cm³の空気を60 L/min（6.0×10⁴ cm³/min）で吸引し捕集率85％で集めると、捕集放射能は0.0102t Bq（tは分）。計数効率35％を掛けた計数率3.57×10⁻³t s⁻¹が検出下限2.3 s⁻¹に達するのはt≒644分≒10.7時間で、最も近いのは11時間である。",
+      "source": "https://atomica.jaea.go.jp/data/detail/dat_detail_08-04-01-27.html"
+    },
+    {
+      "claim": "目標濃度2.0×10⁻⁷ Bq/cm³の空気を60 L/min（6.0×10⁴ cm³/min）で吸引し捕集率85％で集めると、捕集放射能は0.0102t Bq（tは分）。計数効率35％を掛けた計数率3.57×10⁻³t s⁻¹が検出下限2.3 s⁻¹に達するのはt≒644分≒10.7時間で、最も近いのは11時間である。",
+      "source": "https://atomica.jaea.go.jp/dic/detail/dic_detail_1188.html"
+    },
+    {
+      "claim": "目標濃度2.0×10⁻⁷ Bq/cm³の空気を60 L/min（6.0×10⁴ cm³/min）で吸引し捕集率85％で集めると、捕集放射能は0.0102t Bq（tは分）。計数効率35％を掛けた計数率3.57×10⁻³t s⁻¹が検出下限2.3 s⁻¹に達するのはt≒644分≒10.7時間で、最も近いのは11時間である。",
+      "source": "https://unit.aist.go.jp/nmij/library/si-units/"
+    }
+  ]
+}
