@@ -80,7 +80,7 @@
       "id": "reveal-06",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。水の流量調整には、一般に玉形弁が向いています。",
       "transform_codes": [
         "format",
         "label"
@@ -91,7 +91,7 @@
       "id": "reason-07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "流量を絞って調整する用途には玉形弁が適します。仕切弁は全開、全閉を基本とする弁で、中間開度での流量調整により適しているとはいえません。",
+      "say": "問題は、玉形弁より仕切弁のほうが水の量を調整しやすいという内容です。弁は、管の中の水の流れを変える部品です。玉形弁は、流れるすき間を少しずつ変えて量を調整できます。仕切弁は、ふつうは全開か全閉で、流すか止めるかに使います。",
       "transform_codes": [
         "format"
       ],
@@ -101,7 +101,7 @@
       "id": "summary-08",
       "role": "summary",
       "source_ref": null,
-      "say": "流量を調整する用途と、流れを開閉する用途では弁を使い分けます。",
+      "say": "流量を加減するなら玉形弁、通り道の開閉を主に行うなら仕切弁です。",
       "transform_codes": [
         "format"
       ],
@@ -113,7 +113,7 @@
       "choice_label": "○",
       "verdict": "incorrect",
       "judgement_span": "水配管の流量調整には、玉形弁よりも仕切弁の方が適している。",
-      "error_span": "水配管の流量調整には、玉形弁よりも仕切弁の方が適している。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-07"
     },
@@ -136,6 +136,27 @@
       "literal": "×",
       "meaning": "真偽の選択肢。誤り",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-07",
+        "summary-08"
+      ],
+      "kind": "compare",
+      "title": "水配管の弁と用途",
+      "rows": [
+        [
+          "玉形弁",
+          "途中まで開けて流量を調整"
+        ],
+        [
+          "仕切弁",
+          "全開または全閉で使用"
+        ]
+      ],
+      "caption": "流量を絞る用途には玉形弁"
     }
   ]
 }

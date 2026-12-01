@@ -103,7 +103,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。この記号の縦管と横管は、つながっていません。",
       "transform_codes": [
         "format",
         "label"
@@ -114,7 +114,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "縦の線の左右にすき間があり、横の管と縦の管はつながっていないことを示します。",
+      "say": "問題では、冷凍用図記号が管の接続を表すとしています。実際には、縦線の左右で横線が途切れ、すき間があります。横管が縦管と同じ位置を通って見えても、ここでは別々の管です。すき間がある交差は、つないだ状態を示しません。",
       "transform_codes": [
         "format"
       ],
@@ -124,7 +124,7 @@
       "id": "summary-10",
       "role": "summary",
       "source_ref": null,
-      "say": "単に交差する管と接続する管は、交点の線の描き方で区別します。",
+      "say": "冷凍用図記号の交差では、横線が交点の手前と先で切れているかを確かめます。",
       "transform_codes": [
         "format"
       ],
@@ -136,7 +136,7 @@
       "choice_label": "○",
       "verdict": "incorrect",
       "judgement_span": "日本産業規格（JIS）の「冷凍用図記号」によれば、下図は、管が接続しているときの状態を表している。",
-      "error_span": "日本産業規格（JIS）の「冷凍用図記号」によれば、下図は、管が接続しているときの状態を表している。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-09"
     },
@@ -172,6 +172,31 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09",
+        "summary-10"
+      ],
+      "kind": "table",
+      "title": "配管の交差と接続",
+      "rows": [
+        [
+          "縦管",
+          "線がそのまま続く"
+        ],
+        [
+          "横管",
+          "縦管の両側で途切れる"
+        ],
+        [
+          "交差点",
+          "管は接続しない"
+        ]
+      ],
+      "caption": "交差する位置のすき間が手掛かり"
     }
   ]
 }
