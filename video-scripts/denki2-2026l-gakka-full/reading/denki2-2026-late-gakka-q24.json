@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。アクセスフロア内に設置するジョイントボックスは、容易に移動できるように、フロア内の床に置く。",
+      "say": "正解は4番。ジョイントボックスを固定せず床に置くという記述です。",
       "transform_codes": [
         "format",
         "label"
@@ -122,7 +122,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "接続部を収めるジョイントボックスは所定の場所に固定する。容易に移動できるよう床に置くだけでは不適当。",
+      "say": "4番は、ジョイントボックスを簡単に動かせるよう、床に置くという記述です。ボックスは配線の接続部を収めるため、所定の場所に固定します。移動などで配線や接続部に力がかかるのを防ぎます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -130,7 +130,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。金属製ボックス等が漏電で帯電することに備え、金属部分に所定の接地をする。",
+      "say": "1番。金属製ボックスなどに接地するという記述です。漏電で金属部分に電圧が出るのに備えます。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。引掛形、抜止形はプラグが意図せず抜けることを防ぐ形式で、床下のコンセントに適する。",
+      "say": "2番。抜止形か引掛形のコンセントを使うという記述です。プラグが簡単に抜けないようにします。",
       "transform_codes": [
         "format",
         "label"
@@ -151,7 +151,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。アクセスフロア内の床にケーブルをころがし配線する方法は認められる。",
+      "say": "3番。ケーブルを床にころがして施設できるという記述です。アクセスフロア内では認められる配線方法です。",
       "transform_codes": [
         "label"
       ],
@@ -161,7 +161,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "容易に移動できるよう床に置くだけでは不適当。",
+      "say": "ケーブルを床に沿わせることと、接続用ボックスの固定を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -169,7 +169,7 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "金属製のボックスなどその他の金属部分には，接地工事を施す。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -177,7 +177,7 @@
     },
     {
       "choice_label": "2",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "アクセスフロア内のコンセントは，抜止形 又は引掛形のコンセントを使用する。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -185,7 +185,7 @@
     },
     {
       "choice_label": "3",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "ケーブル配線をアクセスフロア内の床に施設する場合は，ころがしとすることができる。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -193,11 +193,37 @@
     },
     {
       "choice_label": "4",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "アクセスフロア内に設置するジョイントボックスは，容易に移動できるように，フロア内の床に置く。",
       "error_span": "アクセスフロア内に設置するジョイントボックスは，容易に移動できるように，フロア内の床に置く。",
       "reason_mode": "detailed",
       "covered_by": "reason-main"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "アクセスフロア内の設備",
+      "rows": [
+        [
+          "金属製ボックス",
+          "所定の接地を行う"
+        ],
+        [
+          "コンセント",
+          "抜止形または引掛形"
+        ],
+        [
+          "ケーブル",
+          "床にころがし配線が可能"
+        ],
+        [
+          "ジョイントボックス",
+          "所定の位置に固定"
+        ]
+      ],
+      "caption": "接続部に無理な力をかけない",
+      "after_segment": "reason-main"
     }
   ]
 }

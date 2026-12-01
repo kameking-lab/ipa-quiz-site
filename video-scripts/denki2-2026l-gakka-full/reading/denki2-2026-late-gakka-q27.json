@@ -117,7 +117,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "100ベースエフエックスは、光ファイバを使う毎秒100メガビットのイーサネット規格です。",
+      "say": "3番は、100ベースエフエックスです。光ファイバに光を通して送る規格で、通信の速さは毎秒100メガビットです。選択肢のティーが付く規格は、銅線をより合わせたケーブルを使います。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -125,7 +125,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。10ギガベースティーは、ツイストペア銅線を使います。",
+      "say": "1番。10ギガベースティーは、ツイストペア銅線で毎秒10ギガビットを扱う規格です。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。100ベースティーエックスは、ツイストペア銅線を使う毎秒100メガビットの規格です。",
+      "say": "2番。100ベースティーエックスは毎秒100メガビットですが、銅線を使います。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。1000ベースティーは、ツイストペア銅線を使う毎秒1ギガビットの規格です。",
+      "say": "4番。1000ベースティーは、銅線で毎秒1ギガビットを扱う規格です。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "イーサネットの規格名には、速度と伝送媒体を見分ける手掛かりが含まれます。",
+      "say": "通信の速さが同じ100でも、エフエックスとティーエックスではケーブルが違います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -166,7 +166,7 @@
       "verdict": "incorrect",
       "judgement_span": "10GBASE-T",
       "error_span": "10GBASE-T",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -174,7 +174,7 @@
       "verdict": "incorrect",
       "judgement_span": "100BASE-TX",
       "error_span": "100BASE-TX",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -190,7 +190,7 @@
       "verdict": "incorrect",
       "judgement_span": "1000BASE-T",
       "error_span": "1000BASE-T",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     }
   ],
@@ -199,6 +199,32 @@
       "literal": "LAN",
       "meaning": "略号",
       "reading": "ラン"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "イーサネットの伝送媒体",
+      "rows": [
+        [
+          "10GBASE-T",
+          "ツイストペア銅線"
+        ],
+        [
+          "100BASE-TX",
+          "ツイストペア銅線"
+        ],
+        [
+          "100BASE-FX",
+          "光ファイバ"
+        ],
+        [
+          "1000BASE-T",
+          "ツイストペア銅線"
+        ]
+      ],
+      "caption": "同じ速度でも伝送媒体は異なる",
+      "after_segment": "reason-main"
     }
   ]
 }

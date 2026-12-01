@@ -126,7 +126,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "有線電気通信設備令では、鉄道、軌道を横断する架空電線の高さを、軌条面から原則6メートル以上と定める。",
+      "say": "3番は、レールの上面から原則6メートル以上です。有線電気通信設備令では、空中に張った電線が線路を横切るときの高さを、車両が通るレールの面を基準に決めています。運行に支障のない高さがこれより低い場合は、その高さを使います。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -137,7 +137,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。4メートルは設問で問われる、軌条面からの原則の高さを満たさない。",
+      "say": "1番。4メートルは、この規定が原則として求める高さより低い値です。",
       "transform_codes": [
         "format",
         "label",
@@ -149,7 +149,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。5メートルは設問の原則値より低い。例外は車両の運行に支障がない高さによって決まる。",
+      "say": "2番。5メートルも原則より低く、例外として認められるかは車両の運行への影響で決まります。",
       "transform_codes": [
         "format",
         "label",
@@ -161,7 +161,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。7メートルはこの条文で問われる原則の最低値ではありません。",
+      "say": "4番。7メートルは原則の高さを上回りますが、空欄に入る基準値は6メートルです。",
       "transform_codes": [
         "format",
         "label",
@@ -173,7 +173,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "有線電気通信設備令では、鉄道、軌道を横断する架空電線の高さを、軌条面から原則6メートル以上と定める。",
+      "say": "高さはレールの上面から測り、原則の値と例外の条件を区別します。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "4 m",
       "error_span": "4 m",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -195,7 +195,7 @@
       "verdict": "incorrect",
       "judgement_span": "5 m",
       "error_span": "5 m",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -211,7 +211,7 @@
       "verdict": "incorrect",
       "judgement_span": "7 m",
       "error_span": "7 m",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     }
   ],
@@ -221,5 +221,6 @@
       "meaning": "単位",
       "reading": "メートル"
     }
-  ]
+  ],
+  "visuals": []
 }

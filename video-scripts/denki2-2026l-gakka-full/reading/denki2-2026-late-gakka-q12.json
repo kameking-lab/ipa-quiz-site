@@ -117,7 +117,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "過電圧継電器は電圧の上昇を検出する。内部短絡、地絡や油中でのガス発生を直接捉えるものではない。電流の差や油の状態を監視する方式が内部異常の検出に用いられる。",
+      "say": "1番の過電圧継電器は、電圧が高くなり過ぎたことを検出する機器です。油入り変圧器の内部の異常は、両側の電流の差、地絡電流、油から出るガスなどを手掛かりにして見つけます。",
       "transform_codes": [
         "format"
       ],
@@ -127,7 +127,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。変圧器一次側と二次側の電流を変流比等でそろえて比較し、差の大きさから内部事故を検出する。",
+      "say": "2番。比率差動継電器は、変圧器の入り口と出口の電流を換算して比べ、内部の異常を検出します。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。内部地絡により生じる地絡電流を検出する用途に使える。",
+      "say": "3番。地絡過電流継電器は、異常で大地側に流れた電流を検出します。",
       "transform_codes": [
         "label"
       ],
@@ -147,7 +147,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ブッフホルツ継電器は変圧器内部の異常で生じるガスや油流の変化を検出する。",
+      "say": "4番。ブッフホルツ継電器は、油入り変圧器の内部事故で発生するガスや急な油の動きを検出します。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "電流の差や油の状態を監視する方式が内部異常の検出に用いられる。",
+      "say": "どの継電器かは、電圧、電流、油の変化のどれを感知するかで判断します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -165,7 +165,7 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "過電圧継電器",
       "error_span": "過電圧継電器",
       "reason_mode": "detailed",
@@ -173,27 +173,53 @@
     },
     {
       "choice_label": "2",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "比率差動継電器",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "地絡過電流継電器",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "ブッフホルツ継電器",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "継電器が検出するもの",
+      "rows": [
+        [
+          "過電圧",
+          "電圧の上昇"
+        ],
+        [
+          "比率差動",
+          "変圧器の両側の電流差"
+        ],
+        [
+          "地絡過電流",
+          "地絡で流れる電流"
+        ],
+        [
+          "ブッフホルツ",
+          "ガスや油の動き"
+        ]
+      ],
+      "caption": "内部異常に直結する現象を探す",
+      "after_segment": "reason-main"
     }
   ]
 }

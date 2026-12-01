@@ -107,7 +107,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。点滅機能を設けることができる。",
+      "say": "正解は4番。通路誘導灯に点滅機能を設けられるという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "点滅機能は避難口への注意を引く避難口誘導灯で用いられる。通路誘導灯に点滅機能を設けられるという記述は誤り。",
+      "say": "4番は、通路誘導灯を点滅させる機能を付けられるとしています。点滅によって注意を引く機能は、出口の位置を知らせる避難口誘導灯に設けるものです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -125,7 +125,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。停電時にも避難方向を表示できるよう、非常電源を備える。",
+      "say": "1番。非常電源を付けるという記述です。停電時も避難方向を示せるようにします。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。方向が変わる地点で進路が分かるよう、廊下や通路の曲がり角に設ける。",
+      "say": "2番。廊下の曲がり角に設けるという記述です。進む向きが変わる場所で避難方向を示します。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。荷重に耐える強度などの要件を満たせば、床面に通路誘導灯を設けられる。",
+      "say": "3番。床面に設けられるという記述です。床にかかる荷重に耐えるなど、必要な条件を満たして設けます。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "通路誘導灯に点滅機能を設けられるという記述は誤り。",
+      "say": "通路誘導灯は避難方向を、避難口誘導灯は出口の位置を示します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -163,7 +163,7 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "非常電源を附置すること。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -171,7 +171,7 @@
     },
     {
       "choice_label": "2",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "廊下の曲り角に設けること。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -179,7 +179,7 @@
     },
     {
       "choice_label": "3",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "床面に設けることができる。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -187,7 +187,7 @@
     },
     {
       "choice_label": "4",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "点滅機能を設けることができる。",
       "error_span": "点滅機能を設けることができる。",
       "reason_mode": "detailed",
@@ -198,6 +198,24 @@
     {
       "claim": "点滅機能は避難口への注意を引く避難口誘導灯で用いられる。通路誘導灯に点滅機能を設けられるという記述は誤り。",
       "source": "https://www.fdma.go.jp/pressrelease/houdou/items/h23/2303/230311_1houdou/01_houkokusyo1_10.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "避難のための誘導灯",
+      "rows": [
+        [
+          "通路誘導灯",
+          "通路や廊下で進む方向を示す"
+        ],
+        [
+          "避難口誘導灯",
+          "出口の位置を示し、点滅機能の例がある"
+        ]
+      ],
+      "caption": "進路と出口を区別",
+      "after_segment": "reason-main"
     }
   ]
 }

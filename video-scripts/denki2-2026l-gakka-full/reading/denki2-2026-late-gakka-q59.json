@@ -116,7 +116,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "元方安全衛生管理者は、統括安全衛生責任者が統括管理する事項のうち技術的事項を管理する。",
+      "say": "3番の元方安全衛生管理者は、統括安全衛生責任者がまとめる安全衛生の仕事のうち、技術的な事項を管理します。工事を元請と関係請負人が一緒に行う現場では、全体の統括と技術的な管理を分担します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -124,7 +124,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。安全衛生責任者は関係請負人側で選任され、統括安全衛生責任者との連絡などを行う。",
+      "say": "1番。安全衛生責任者は、関係請負人側で選び、統括安全衛生責任者との連絡などを行います。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。総括安全衛生管理者は個々の事業場の安全衛生業務を統括する別の役職です。",
+      "say": "2番。総括安全衛生管理者は、個々の事業場で安全衛生の業務をまとめる別の役職です。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。店社安全衛生管理者は、一定の現場について店社側から安全衛生を管理する役職。",
+      "say": "4番。店社安全衛生管理者は、一定の工事現場について、会社の事務所などの側から安全衛生の管理を行います。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "元方安全衛生管理者は、統括安全衛生責任者が統括管理する事項のうち技術的事項を管理する。",
+      "say": "統括安全衛生責任者のもとで、技術的な事項を管理するのが元方安全衛生管理者です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -165,7 +165,7 @@
       "verdict": "incorrect",
       "judgement_span": "安全衛生責任者",
       "error_span": "安全衛生責任者",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -173,7 +173,7 @@
       "verdict": "incorrect",
       "judgement_span": "総括安全衛生管理者",
       "error_span": "総括安全衛生管理者",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -189,8 +189,34 @@
       "verdict": "incorrect",
       "judgement_span": "店社安全衛生管理者",
       "error_span": "店社安全衛生管理者",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "安全衛生の役職",
+      "rows": [
+        [
+          "元方安全衛生管理者",
+          "統括する事項のうち技術的な事項を管理"
+        ],
+        [
+          "安全衛生責任者",
+          "関係請負人側で連絡などを行う"
+        ],
+        [
+          "総括安全衛生管理者",
+          "個々の事業場の業務を総括"
+        ],
+        [
+          "店社安全衛生管理者",
+          "店社側から一定の現場を管理"
+        ]
+      ],
+      "caption": "名前が似ていても担当が異なる",
+      "after_segment": "reason-main"
     }
   ]
 }

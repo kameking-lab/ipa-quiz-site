@@ -125,7 +125,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。二重床用の一般形コンセントという名称と、円の中に平行線がある記号の組合せです。",
+      "say": "正解は2番。二重床用の一般形コンセントとする組合せです。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番にあるのは枠のない円と平行な縦線で、二重床用を示す符号がありません。配線用図記号に二重床用の名称を組み合わせた点が誤りです。",
+      "say": "2番は、枠のない円に平行な縦線が入った記号を、二重床用の一般形コンセントとしています。この記号には、二重床用を示す印がついていません。名称にある設置場所を、記号だけでは読み取れません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -143,7 +143,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。外側の四角で囲んだコンセント記号は、図の組合せでは非常用コンセントを示します。",
+      "say": "1番。四角で囲んだコンセントの記号は、選択肢では非常用コンセントを表します。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。円の中を放射状に分けた記号はリモコンセレクタスイッチです。",
+      "say": "3番。円の中を放射状に分けた記号は、リモコンセレクタスイッチです。",
       "transform_codes": [
         "label"
       ],
@@ -163,7 +163,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。点滅器の黒丸に付いた数字3は、3路点滅器を示します。",
+      "say": "4番。点滅器の黒丸に3が添えてあるのは、3路点滅器です。",
       "transform_codes": [
         "label"
       ],
@@ -173,7 +173,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "配線用図記号は形に加えて用途を示す付記も読みます。",
+      "say": "図記号の基本の形と、用途を示す追加の印を確かめます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -181,15 +181,15 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "非常用コンセント",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "一般形コンセント( 二重床 用 )",
       "error_span": "一般形コンセント( 二重床 用 )",
       "reason_mode": "detailed",
@@ -197,18 +197,18 @@
     },
     {
       "choice_label": "3",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "リモコンセレクタスイッチ",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "点滅器 ( 3 路 )",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     }
   ],
@@ -226,5 +226,34 @@
       "audio_mode": "overview",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "電灯設備の図記号の見分け方",
+      "rows": [
+        [
+          "非常用コンセント",
+          "四角で囲んだコンセント記号"
+        ],
+        [
+          "2番の記号",
+          "枠のない円と平行な縦線"
+        ],
+        [
+          "リモコンセレクタ",
+          "円の中を放射状に分ける"
+        ],
+        [
+          "3路点滅器",
+          "黒丸に数字の3"
+        ]
+      ],
+      "caption": "2番の記号には二重床用の印がない",
+      "after_segment": "reason-main"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/denki2/2026-late/q36-official-figure.png"
   ]
 }

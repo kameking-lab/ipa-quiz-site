@@ -117,7 +117,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "コンサベータは変圧器の絶縁油が温度で膨張、収縮する分を受け入れる容器。無効電力を調整する機器ではありません。",
+      "say": "2番のコンサベータは、変圧器の絶縁油が温度によって増減する体積を受け持つ容器です。無効電力は、交流の設備と電源の間を行き来する成分で、コンサベータが調整するものではありません。",
       "transform_codes": [
         "format"
       ],
@@ -127,7 +127,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。同期調相機は励磁を調節して無効電力を供給または吸収できます。",
+      "say": "1番。同期調相機は、磁界を作る電流を調節して、無効電力を供給したり吸収したりできます。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。電力用コンデンサは進み無効電力を供給し、遅れ力率の改善に用いる。",
+      "say": "3番。電力用コンデンサは、遅れを補う方向の無効電力を供給します。",
       "transform_codes": [
         "label"
       ],
@@ -147,7 +147,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。静止形無効電力補償装置は電圧等を見ながら無効電力を制御する。",
+      "say": "4番。静止形無効電力補償装置は、系統の電圧などを見ながら無効電力を調整します。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "無効電力を調整する機器ではありません。",
+      "say": "コンサベータは油の容器で、同期調相機などは無効電力を調整する機器です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -165,15 +165,15 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "同期調相機",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "コンサベータ",
       "error_span": "コンサベータ",
       "reason_mode": "detailed",
@@ -181,19 +181,20 @@
     },
     {
       "choice_label": "3",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "電力用コンデンサ",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "静止形無効電力補償装置",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     }
-  ]
+  ],
+  "visuals": []
 }

@@ -118,7 +118,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。5.4掛ける10の4乗ボルトです。",
+      "say": "正解は4番。5万4千ボルトです。",
       "transform_codes": [
         "label"
       ],
@@ -128,7 +128,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "点電荷がつくる電位は、電荷を距離で割った値に、4パイイプシロンゼロの逆数を掛けます。18マイクロクーロンは、18掛ける10のマイナス6乗クーロンです。これに9掛ける10の9乗を掛けて、距離3メートルで割ると、54000ボルトになります。",
+      "say": "4番は5万4千ボルトです。距離3メートルの位置で、18マイクロクーロンの点電荷が作る電位を求めます。まず電荷をクーロンに直し、18掛ける10のマイナス6乗です。真空中の係数、9掛ける10の9乗を掛け、距離の3で割ります。答えは54掛ける10の3乗ボルトです。1番。千5百ボルトは、電荷と係数の積を距離3メートルで割った値より小さいです。2番。4千5百ボルトの選択肢です。係数と電荷の積を距離で割ると、54掛ける千ボルトになります。3番。1万8千ボルトは、求めた5万4千ボルトをさらに3で割った値です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -136,7 +136,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "点電荷による電位は、点電荷からの距離に反比例します。",
+      "say": "点電荷からの電位を求めるときは、距離の二乗ではなく距離で割ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -147,7 +147,7 @@
       "verdict": "incorrect",
       "judgement_span": "1.5×10³ V",
       "error_span": "1.5×10³ V",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -155,7 +155,7 @@
       "verdict": "incorrect",
       "judgement_span": "4.5×10³ V",
       "error_span": "4.5×10³ V",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
@@ -163,7 +163,7 @@
       "verdict": "incorrect",
       "judgement_span": "1.8×10⁴ V",
       "error_span": "1.8×10⁴ V",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -195,6 +195,36 @@
       "literal": "V",
       "meaning": "英字・略号",
       "reading": "ブイ"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "点電荷から3 m離れた電位",
+      "rows": [
+        [
+          "電荷を換算",
+          "18 μC = 18 × 10⁻⁶ C"
+        ],
+        [
+          "距離と係数",
+          "3 m、9 × 10⁹ N·m²/C²"
+        ],
+        [
+          "電位",
+          "(9 × 10⁹ × 18 × 10⁻⁶) ÷ 3 = 54,000 V"
+        ]
+      ],
+      "caption": "点電荷の電位は距離で割る",
+      "progressive": true,
+      "pinned_numbers": [
+        "18 μC",
+        "18 × 10⁻⁶ C",
+        "3 m",
+        "9 × 10⁹ N·m²/C²",
+        "54,000 V"
+      ],
+      "after_segment": "reason-main"
     }
   ]
 }

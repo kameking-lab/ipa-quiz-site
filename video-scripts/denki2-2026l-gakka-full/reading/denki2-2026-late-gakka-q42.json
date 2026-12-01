@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。進捗度曲線、エスチャート、は、横軸を工期、縦軸を施工速度として、その時点の進捗度を把握するものである。",
+      "say": "正解は4番。エスチャートの縦軸を施工速度とする記述です。",
       "transform_codes": [
         "format",
         "label"
@@ -122,7 +122,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "エスチャートは横軸に工期、縦軸に累積の進捗度をとる。施工速度は曲線の傾きに関係する。曲線の縦軸を見れば、その時点までにどれだけ施工が進んだかを読める。",
+      "say": "4番は、工事の進捗度曲線の縦軸を施工速度としています。縦軸は、その日までに工事全体のどれだけが終わったかを表す累積の進捗度です。横軸の時点を決めれば、そこまでの進捗度を読めます。速度は曲線の傾きから分かります。",
       "transform_codes": [
         "format",
         "label"
@@ -133,7 +133,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。計画より短い期間で施工するには追加の人員や機械が必要となることがあり、直接工事費の増加につながる。",
+      "say": "1番。計画以上に早く仕上げると直接工事費が高くなるという記述です。人員や機械を増やすと費用が上がることがあります。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。月間工程で中期的な進捗を捉え、週間工程で実施日や作業間の取り合いを細かく調整する。",
+      "say": "2番。月間工程と週間工程の使い分けです。月単位で進み具合を確認し、週単位で作業日や順序を具体的に調整します。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。全体の工事量を1日当たりの平均施工量で割ると、作業日数の見積りを得られる。",
+      "say": "3番。全工事量を1日当たりの平均施工量で割るという記述です。1日に進める量が分かれば、工事全体にかかる日数を見積もれます。",
       "transform_codes": [
         "label"
       ],
@@ -163,7 +163,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "曲線の縦軸を見れば、その時点までにどれだけ施工が進んだかを読める。",
+      "say": "グラフの高さで進捗度を、傾きで進む速さを読みます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -171,7 +171,7 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "計画以上の工程短縮をすることで，直接工事費は高くなる。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -179,7 +179,7 @@
     },
     {
       "choice_label": "2",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "月間工程で工事の進捗を管理し，週間工程で詳細に検討及び調整を行う。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -187,7 +187,7 @@
     },
     {
       "choice_label": "3",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "所要作業日数は，全工事量を1 日当たりの平均施工量で除したものである。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -195,7 +195,7 @@
     },
     {
       "choice_label": "4",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "進捗度曲線 ( S チャート)は，横軸を工期，縦軸を施工速度として，その時点の進捗度を把握するものである。",
       "error_span": "進捗度曲線 ( S チャート)は，横軸を工期，縦軸を施工速度として，その時点の進捗度を把握するものである。",
       "reason_mode": "detailed",
@@ -207,6 +207,28 @@
       "literal": "S",
       "meaning": "英字・略号",
       "reading": "エス"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "Sチャートの読み方",
+      "rows": [
+        [
+          "横軸",
+          "工期・経過時間"
+        ],
+        [
+          "縦軸",
+          "累積の進捗度"
+        ],
+        [
+          "曲線の傾き",
+          "施工が進む速さ"
+        ]
+      ],
+      "caption": "累積の進捗度と施工速度は別の量",
+      "after_segment": "reason-main"
     }
   ]
 }

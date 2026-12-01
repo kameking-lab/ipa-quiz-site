@@ -138,7 +138,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "界磁電流が一定なら磁束は一定で、誘導起電力は回転速度に比例します。回転速度の比は1200を1500で割って0.8なので、100ボルトの0.8倍、80ボルトです。",
+      "say": "2番は80ボルトです。この発電機では、磁界を作る電流が同じなら、発電する電圧は回転速度に比例します。毎分1500回転で100ボルトです。毎分1200回転はその0.8倍なので、100ボルトにも0.8を掛けて、80ボルトです。1番。64ボルトは100ボルトに0.8を2回掛けた値です。回転速度には比例するので掛けるのは1回です。3番。100ボルトは毎分1500回転のときの値です。速度が下がると起電力も下がります。4番。125ボルトは、回転速度の比を逆にして掛けた値です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -146,7 +146,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "他励式直流発電機は、界磁が一定なら回転速度の比で誘導起電力を換算できます。",
+      "say": "回転速度を変えた割合を、そのまま起電力に掛けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -157,7 +157,7 @@
       "verdict": "incorrect",
       "judgement_span": "64 V",
       "error_span": "64 V",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
@@ -173,7 +173,7 @@
       "verdict": "incorrect",
       "judgement_span": "100 V",
       "error_span": "100 V",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
@@ -181,7 +181,7 @@
       "verdict": "incorrect",
       "judgement_span": "125 V",
       "error_span": "125 V",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     }
   ],
@@ -190,6 +190,36 @@
       "literal": "V",
       "meaning": "単位",
       "reading": "ボルト"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "回転速度を下げたときの起電力",
+      "rows": [
+        [
+          "元の運転",
+          "1,500 min⁻¹ で 100 V"
+        ],
+        [
+          "回転速度の比",
+          "1,200 ÷ 1,500 = 0.8"
+        ],
+        [
+          "新しい起電力",
+          "100 V × 0.8 = 80 V"
+        ]
+      ],
+      "caption": "界磁電流が同じときの比例関係",
+      "progressive": true,
+      "pinned_numbers": [
+        "1,500 min⁻¹",
+        "1,200 min⁻¹",
+        "100 V",
+        "0.8（比）",
+        "80 V"
+      ],
+      "after_segment": "reason-main"
     }
   ]
 }

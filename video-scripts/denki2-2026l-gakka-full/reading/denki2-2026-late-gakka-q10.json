@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。赤外線加熱は、マイクロ波による分子振動を利用する。",
+      "say": "正解は3番。赤外線加熱がマイクロ波で分子を動かすという記述です。",
       "transform_codes": [
         "format",
         "label"
@@ -122,7 +122,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "赤外線加熱は赤外放射の吸収を利用する。マイクロ波による分子運動は誘電加熱の説明。赤外線を材料の表面が吸収し、そのエネルギーが熱に変わる。",
+      "say": "3番は、赤外線加熱でマイクロ波を使うとしています。赤外線加熱では、材料が赤外線を吸収し、そのエネルギーが熱になります。マイクロ波で食品の水分子などを動かすのは、誘電加熱の例です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -130,7 +130,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。アーク加熱は電極間の放電でできる高温のアークを熱源とします。",
+      "say": "1番。アーク加熱は、電極の間で起きる放電の熱を使います。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。電子ビーム加熱では照射先で電子の運動エネルギーが熱に変わる。",
+      "say": "2番。電子ビーム加熱は、電子が材料に当たり、運動のエネルギーが熱になることを利用します。",
       "transform_codes": [
         "label"
       ],
@@ -150,7 +150,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。誘導加熱は変動する磁界で導体内に渦電流を生じさせ、抵抗によるジュール熱を利用する。",
+      "say": "4番。誘導加熱は、磁界の変化で導体に渦電流を流し、その電気抵抗で発生する熱を使います。",
       "transform_codes": [
         "label"
       ],
@@ -160,7 +160,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "赤外線を材料の表面が吸収し、そのエネルギーが熱に変わる。",
+      "say": "加熱方式の名前と、何が熱を生むかを対応させます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -168,23 +168,23 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "アーク加熱は，電極間に生ずる放電を利用する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "電子ビーム加熱は，電子流の照射による熱を利用する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "赤外線加熱は，マイクロ波による分子振動を利用する。",
       "error_span": "赤外線加熱は，マイクロ波による分子振動を利用する。",
       "reason_mode": "detailed",
@@ -192,11 +192,37 @@
     },
     {
       "choice_label": "4",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "誘導加熱は，渦電流で生じるジュール熱を利用する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "電気による加熱方式",
+      "rows": [
+        [
+          "アーク",
+          "電極間の放電"
+        ],
+        [
+          "電子ビーム",
+          "電子を照射"
+        ],
+        [
+          "赤外線",
+          "材料が赤外線を吸収"
+        ],
+        [
+          "誘導",
+          "渦電流によるジュール熱"
+        ]
+      ],
+      "caption": "マイクロ波は誘電加熱の例",
+      "after_segment": "reason-main"
     }
   ]
 }

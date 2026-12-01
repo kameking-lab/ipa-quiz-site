@@ -131,7 +131,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。図はトリプレックス形の構造である。",
+      "say": "正解は4番。3心をまとめた構造をトリプレックス形とする記述です。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "図は3心を1つの外装で包んでいる。トリプレックス形は個別の単心ケーブルを3本より合わせた形である。断面の外周に共通のシースが見える点で判別できます。",
+      "say": "4番は、この高圧シーブイケーブルをトリプレックス形としています。断面では、3本の導体とその絶縁体を、外側から共通のシースで包んでいます。トリプレックス形は、別々にシースを持つ単心ケーブルを3本より合わせます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -149,7 +149,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。シー、ブイのブイはビニルシースを指し、図の外側のシースに対応する。",
+      "say": "1番。外側のシースはビニルで、シーブイのブイがこの材料を表します。",
       "transform_codes": [
         "format",
         "label"
@@ -160,7 +160,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。シー、ブイの絶縁体には架橋ポリエチレンが用いられる。",
+      "say": "2番。導体を覆う絶縁体には、架橋ポリエチレンが使われています。",
       "transform_codes": [
         "format",
         "label"
@@ -171,7 +171,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。断面図の導体には複数の素線が描かれ、それらをより合わせている。",
+      "say": "3番。各導体は細い素線を何本かより合わせた構造です。",
       "transform_codes": [
         "label"
       ],
@@ -181,7 +181,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "断面の外周に共通のシースが見える点で判別できます。",
+      "say": "共通の外装が1つか、外装のあるケーブルが3本かを見分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -189,15 +189,15 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "シースには，ビニルが用いられている。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "絶縁体には，架橋ポリエチレンが用いられている。",
       "error_span": null,
       "reason_mode": "brief",
@@ -205,15 +205,15 @@
     },
     {
       "choice_label": "3",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "導体は素線を より合わせた構造である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "図はトリプレックス形の構造である。",
       "error_span": "図はトリプレックス形の構造である。",
       "reason_mode": "detailed",
@@ -244,5 +244,26 @@
       "audio_mode": "overview",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "高圧CVケーブルの外装",
+      "rows": [
+        [
+          "設問の3心ケーブル",
+          "3心を共通のシースで包む"
+        ],
+        [
+          "トリプレックス形",
+          "単心ケーブル3本をより合わせる"
+        ]
+      ],
+      "caption": "外周のシースが共通か個別か",
+      "after_segment": "reason-main"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/denki2/2026-late/q7-official-figure.png"
   ]
 }

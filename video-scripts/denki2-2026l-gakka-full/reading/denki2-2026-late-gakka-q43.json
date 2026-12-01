@@ -122,7 +122,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。接地端子箱内で機器側と接地極側の端子が接続されていることを確認した上で測定した。",
+      "say": "正解は4番。機器側と接地極側をつないだまま測るという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "機器側とつないだままでは別の接地経路が測定に含まれ得る。接地極単独の抵抗を測る設問では、機器側との接続を切り離した測定が必要です。",
+      "say": "4番は、機器側と接地極側をつないだまま接地抵抗を測るという記述です。つないだ状態では、ほかの接地経路も測定結果に入ることがあります。安全を確保したうえで、測りたい接地極だけを回路から分けて測ります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -140,7 +140,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。地電圧が大きいと測定に影響するため、測定前の確認事項となります。",
+      "say": "1番。地電圧が小さいことを確かめるという記述です。地面に生じた電圧が大きいと測定値に影響します。",
       "transform_codes": [
         "label"
       ],
@@ -150,7 +150,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。電池式の計器では、電圧が使用範囲内にあることを確認してから測定する。",
+      "say": "2番。計器の電池の電圧を確認するという記述です。測定に必要な電圧の範囲に入っていることを確かめます。",
       "transform_codes": [
         "label"
       ],
@@ -160,7 +160,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。電位降下法では被測定接地極と電流極の間に電位極を置く。設問のイー、エス、エイチの順序は合っている。",
+      "say": "3番。測る接地極イーから、電位極エス、電流極エイチの順に置くという記述です。電位極は残り2つの極の間に置きます。",
       "transform_codes": [
         "format",
         "label"
@@ -171,7 +171,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "接地極単独の抵抗を測る設問では、機器側との接続を切り離した測定が必要です。",
+      "say": "測定の対象が、設備全体か接地極単独かを先に確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -179,7 +179,7 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "測定前に，地電圧が小さいことを確認した。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -187,7 +187,7 @@
     },
     {
       "choice_label": "2",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "測定前に，接地抵抗計の電池の電圧が許容範囲であることを確認した。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -195,7 +195,7 @@
     },
     {
       "choice_label": "3",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "被測定接地極E から直線状に補助接地極を，電位極S，電流極H の順に配置した。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -203,7 +203,7 @@
     },
     {
       "choice_label": "4",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "接地端子箱内で機器側と接地極側の端子が接続されていることを確認した上で測定した。",
       "error_span": "接地端子箱内で機器側と接地極側の端子が接続されていることを確認した上で測定した。",
       "reason_mode": "detailed",
@@ -225,6 +225,28 @@
       "literal": "H",
       "meaning": "英字・略号",
       "reading": "エイチ"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "接地極単独の抵抗を測る",
+      "rows": [
+        [
+          "確認",
+          "接地極を測定対象として分離"
+        ],
+        [
+          "計器",
+          "電池の電圧と地電圧を確認"
+        ],
+        [
+          "補助極の並び",
+          "接地極E・電位極S・電流極H"
+        ]
+      ],
+      "caption": "ほかの接地経路を含めない",
+      "after_segment": "reason-main"
     }
   ]
 }

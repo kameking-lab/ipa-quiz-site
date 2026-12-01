@@ -133,7 +133,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。電流計と0.01オームの抵抗を並列に接続です。",
+      "say": "正解は1番。電流計に0.01オームの抵抗を並列に接続です。",
       "transform_codes": [
         "format",
         "label",
@@ -145,7 +145,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "20アンペアのうち電流計を流れるのは5アンペア、並列につなぐ抵抗を流れるのは15アンペアです。両端の電圧は共通なので、電流計側の0.03オームに5アンペアを掛け、それを15アンペアで割ると0.01オームです。",
+      "say": "1番は、0.01オームを電流計と並列につなぐ方法です。最大20アンペアのうち、計器に5アンペアを流し、残り15アンペアを別の枝に流します。計器は0.03オームなので両端の電圧は0.03掛ける5で0.15ボルトです。並列の枝も同じ電圧ですから、0.15を15で割って0.01オームです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -153,7 +153,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。0.12オームを並列にすると分流器の抵抗が電流計の内部抵抗より大きく、分流器が受け持つ電流は5アンペアより小さくなる。",
+      "say": "2番。0.12オームを並列につなぐと、抵抗が大きすぎて、横の枝に15アンペアを流せません。",
       "transform_codes": [
         "format",
         "label",
@@ -165,7 +165,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。直列回路では抵抗と電流計を流れる電流が同じ。範囲を広げるには電流の一部を分流させる必要があります。",
+      "say": "3番。0.01オームを直列に入れても、別の枝ができないので、計器と抵抗に同じ電流が流れます。",
       "transform_codes": [
         "label"
       ],
@@ -175,7 +175,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。直列抵抗は分流経路を作らないため、電流計に流れる20アンペアを5アンペアに抑えられない。",
+      "say": "4番。0.12オームを直列につなぐ方法です。この場合も、計器を流れる電流を別の枝に分けられません。",
       "transform_codes": [
         "format",
         "label",
@@ -187,7 +187,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "測定範囲を広げる分流器は、電流計と並列に接続します。",
+      "say": "電流計を通らない枝を作り、並列の両端の電圧が等しいことを使います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "電流計と0.12 Ωの抵抗を並列に接続",
       "error_span": "電流計と0.12 Ωの抵抗を並列に接続",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -214,7 +214,7 @@
       "verdict": "incorrect",
       "judgement_span": "電流計と0.01 Ωの抵抗を直列に接続",
       "error_span": "電流計と0.01 Ωの抵抗を直列に接続",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -245,5 +245,39 @@
       "audio_mode": "overview",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "電流計と並列につなぐ抵抗",
+      "rows": [
+        [
+          "分ける電流",
+          "20 A − 5 A = 15 A"
+        ],
+        [
+          "計器両端の電圧",
+          "0.03 Ω × 5 A = 0.15 V"
+        ],
+        [
+          "並列の抵抗",
+          "0.15 V ÷ 15 A = 0.01 Ω"
+        ]
+      ],
+      "caption": "並列の枝の電圧は共通",
+      "progressive": true,
+      "pinned_numbers": [
+        "20 A",
+        "5 A",
+        "15 A",
+        "0.03 Ω",
+        "0.15 V",
+        "0.01 Ω"
+      ],
+      "after_segment": "reason-main"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/denki2/2026-late/q3-official-figure.png"
   ]
 }

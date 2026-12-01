@@ -117,7 +117,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "非常用の照明装置は建築基準法令で定める設備。設問の消防用設備等の列挙には含まれない。",
+      "say": "4番の非常用照明は、停電時などに通路などを照らします。この設備を定めるのは建築基準法令です。消防法で定める消防用設備等には、消火、警報、避難などのための設備があります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -125,7 +125,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。スプリンクラー設備は消火設備に分類され、消防用設備等に含まれる。",
+      "say": "1番。スプリンクラーは水を出して火を消す設備で、消防法の消火設備です。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ガス漏れ火災警報設備は警報設備に分類される。",
+      "say": "2番。ガス漏れ火災警報設備は、消防法の警報設備に含まれます。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。避難はしごは避難器具に分類される。",
+      "say": "3番。避難はしごは、消防法の避難器具として扱います。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "設問の消防用設備等の列挙には含まれない。",
+      "say": "設備の用途が似ていても、根拠となる法律を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -163,15 +163,15 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "スプリンクラー設備",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "ガス漏れ火災警報設備",
       "error_span": null,
       "reason_mode": "brief",
@@ -179,7 +179,7 @@
     },
     {
       "choice_label": "3",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "避難はしご",
       "error_span": null,
       "reason_mode": "brief",
@@ -187,11 +187,37 @@
     },
     {
       "choice_label": "4",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "非常用の照明装置",
       "error_span": "非常用の照明装置",
       "reason_mode": "detailed",
       "covered_by": "reason-main"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "非常時に使う設備と根拠",
+      "rows": [
+        [
+          "スプリンクラー",
+          "消防法の消火設備"
+        ],
+        [
+          "ガス漏れ火災警報設備",
+          "消防法の警報設備"
+        ],
+        [
+          "避難はしご",
+          "消防法の避難器具"
+        ],
+        [
+          "非常用照明",
+          "建築基準法令"
+        ]
+      ],
+      "caption": "消防用設備等の区分を確認",
+      "after_segment": "reason-main"
     }
   ]
 }

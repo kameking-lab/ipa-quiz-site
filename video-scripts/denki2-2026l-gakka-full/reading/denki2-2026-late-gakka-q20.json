@@ -117,7 +117,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "非常用昇降機は災害時の運転継続が求められる。漏電時に電源を直ちに切る扱いより、検出、警報の方式が適する。",
+      "say": "3番の非常用昇降機は、災害時などに動き続けることが重要です。漏電が起きた瞬間に電源を切ると、非常時に機能が失われます。そのため設問では、遮断より漏電を検出し警報する扱いが適します。",
       "transform_codes": [
         "format"
       ],
@@ -127,7 +127,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。浄化槽の機器は水分のある環境で使われ、分岐回路の漏電保護が適する。",
+      "say": "1番。浄化槽は水分のある場所で使う負荷です。漏電に備える保護が適します。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。冷却塔ファンは屋外や湿気の多い場所で使われ、漏電保護を検討する通常の動力負荷です。",
+      "say": "2番。冷却塔ファンは湿気の多い環境などで動く負荷です。非常用昇降機と違い、漏電遮断器を検討する対象です。",
       "transform_codes": [
         "label"
       ],
@@ -147,7 +147,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。プールの循環ろ過ポンプは水を扱うので漏電による感電防止が重要となります。",
+      "say": "4番。プールのろ過ポンプは水の近くで使う機器です。感電を防ぐための漏電保護が重要です。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "漏電時に電源を直ちに切る扱いより、検出、警報の方式が適する。",
+      "say": "非常時に止められない機器と、水気のある場所の通常の負荷を区別します。",
       "transform_codes": [
         "format"
       ],
@@ -167,7 +167,7 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "浄化槽",
       "error_span": null,
       "reason_mode": "detailed",
@@ -175,7 +175,7 @@
     },
     {
       "choice_label": "2",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "冷却塔ファン",
       "error_span": null,
       "reason_mode": "detailed",
@@ -183,7 +183,7 @@
     },
     {
       "choice_label": "3",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "非常用昇降機",
       "error_span": "非常用昇降機",
       "reason_mode": "detailed",
@@ -191,11 +191,12 @@
     },
     {
       "choice_label": "4",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "プールに使用する循環ろ過ポンプ",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
-  ]
+  ],
+  "visuals": []
 }

@@ -155,7 +155,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "直列の図エーは、3シー掛けるシーを、3シーたすシーで割るので、4分の3シーです。並列の図ビーは、3シーたすシーで4シーです。図エーを図ビーで割ると、16分の3です。",
+      "say": "1番は16分の3です。容量3シーの部品と、容量シーの部品を比べます。図エーの直列では、容量の積、3シーの二乗を、容量の合計、4シーで割ります。結果は4分の3シーです。図ビーの並列では、容量を足して4シーです。図エーを図ビーで割ると、16分の3になります。2番。8分の3は、直列の容量、4分の3シーを、並列の容量、4シーで割った値の2倍です。3番。2分の1では、直列と並列の計算結果の比になりません。4番。3分の16は、並列を直列で割った逆の比です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -163,7 +163,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "コンデンサの容量は、並列では足し算、直列では逆数を足します。",
+      "say": "直列と並列でそれぞれ容量を求め、最後にエー割るビーの順で比を出します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -182,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "3/8",
       "error_span": "3/8",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -190,7 +190,7 @@
       "verdict": "incorrect",
       "judgement_span": "1/2",
       "error_span": "1/2",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -198,7 +198,7 @@
       "verdict": "incorrect",
       "judgement_span": "16/3",
       "error_span": "16/3",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     }
   ],
@@ -236,5 +236,42 @@
       "audio_mode": "overview",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "直列と並列の合成容量の比",
+      "rows": [
+        [
+          "部品の容量",
+          "3C F と C F"
+        ],
+        [
+          "図A：直列",
+          "(3C × C) ÷ (3C + C) = 3C/4 F"
+        ],
+        [
+          "図B：並列",
+          "3C + C = 4C F"
+        ],
+        [
+          "AをBで割る",
+          "(3C/4) ÷ 4C = 3/16"
+        ]
+      ],
+      "caption": "分子は図Aの直列、分母は図Bの並列",
+      "progressive": true,
+      "pinned_numbers": [
+        "3C F",
+        "C F",
+        "3C/4 F",
+        "4C F",
+        "3/16（比）"
+      ],
+      "after_segment": "reason-main"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/denki2/2026-late/q1-official-figure.png"
   ]
 }

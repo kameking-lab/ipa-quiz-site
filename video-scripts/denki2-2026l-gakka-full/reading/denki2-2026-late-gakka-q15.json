@@ -134,7 +134,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。アイの添字シーは、オメガ掛けるシー掛けるブイをルート3で割った値。単位はアンペア。",
+      "say": "正解は3番。オメガ、シー、ブイの積をルート3で割る式です。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "コンデンサ一つにかかるのは相電圧で、線間電圧ブイをルート3で割った値です。充電電流は、角周波数オメガ、静電容量シー、相電圧の積です。したがってオメガ掛けるシー掛けるブイをルート3で割ります。",
+      "say": "3番は、オメガ掛けるシー掛けるブイをルート3で割る式です。無負荷の等価回路では、ケーブルの各相をコンデンサとして考えます。各コンデンサにかかる相電圧は、線間電圧ブイをルート3で割った値です。そこに角周波数オメガと容量シーを掛けると、充電電流になります。1番。3掛けるオメガ掛けるシー掛けるブイでは、線間電圧を相電圧に直せていません。2番。3掛けるオメガ掛けるシー掛けるブイの二乗という式です。電圧は二乗せず、相電圧に直して一次のまま使います。4番。オメガ掛けるシー掛けるブイの二乗をルート3で割る式です。分母は合っていますが、分子のブイは二乗しません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -152,7 +152,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "三相の充電電流を求めるときは、コンデンサの両端が線間なのか、線と中性点の間なのかを確認します。",
+      "say": "線間電圧を相電圧に直してから、角周波数と容量を掛けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -163,7 +163,7 @@
       "verdict": "incorrect",
       "judgement_span": "I_c＝3ωCV〔A〕",
       "error_span": "I_c＝3ωCV〔A〕",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -171,7 +171,7 @@
       "verdict": "incorrect",
       "judgement_span": "I_c＝3ωCV²〔A〕",
       "error_span": "I_c＝3ωCV²〔A〕",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "I_c＝ωCV²/√3〔A〕",
       "error_span": "I_c＝ωCV²/√3〔A〕",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     }
   ],
@@ -198,5 +198,38 @@
       "audio_mode": "overview",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "3心ケーブルの充電電流",
+      "rows": [
+        [
+          "図の電圧",
+          "線間電圧 V〔V〕"
+        ],
+        [
+          "各相の電圧",
+          "V ÷ √3〔V〕"
+        ],
+        [
+          "各相の電流",
+          "ω × C × (V ÷ √3)〔A〕"
+        ]
+      ],
+      "caption": "電圧は二乗せず、コンデンサ1個にかかる相電圧を使う",
+      "progressive": true,
+      "pinned_numbers": [
+        "V〔V〕",
+        "√3（比）",
+        "ω〔rad/s〕",
+        "C〔F〕",
+        "I_c〔A〕"
+      ],
+      "after_segment": "reason-main"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/denki2/2026-late/q15-official-figure.png"
   ]
 }
