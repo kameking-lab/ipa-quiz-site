@@ -1,0 +1,204 @@
+{
+  "question_id": "ishi-2026-annual-mondai-b-q14",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01b_01.pdf#page=9",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "細菌検査の検体で原則として室温保存するのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "A",
+        "text": "尿"
+      },
+      {
+        "label_official": "B",
+        "text": "便"
+      },
+      {
+        "label_official": "C",
+        "text": "喀 痰"
+      },
+      {
+        "label_official": "D",
+        "text": "胸 水"
+      },
+      {
+        "label_official": "E",
+        "text": "血 液"
+      }
+    ],
+    "answer_official_label": "E"
+  },
+  "ask": {
+    "text": "細菌検査の検体で原則として室温保存するのはどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q14.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。細菌検査の検体で原則。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "細菌検査の検体で原則として室温保存するのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.03",
+      "role": "choice",
+      "source_ref": "choices[A]",
+      "say": "エー、尿。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "A"
+    },
+    {
+      "id": "q14.04",
+      "role": "choice",
+      "source_ref": "choices[B]",
+      "say": "ビー、便。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "B"
+    },
+    {
+      "id": "q14.05",
+      "role": "choice",
+      "source_ref": "choices[C]",
+      "say": "シー、喀痰。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "C"
+    },
+    {
+      "id": "q14.06",
+      "role": "choice",
+      "source_ref": "choices[D]",
+      "say": "ディー、胸水。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "D"
+    },
+    {
+      "id": "q14.07",
+      "role": "choice",
+      "source_ref": "choices[E]",
+      "say": "イー、血液。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "E"
+    },
+    {
+      "id": "q14.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "細菌検査の検体で原則として室温保存するのはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q14.09",
+      "role": "reveal",
+      "source_ref": "choices[E]",
+      "say": "正解はイー。血液。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "E"
+    },
+    {
+      "id": "q14.10",
+      "role": "reason",
+      "source_ref": "choices[E]",
+      "say": "イーは、血液、という内容でした。血液培養用の血液は原則として室温で取り扱う。検体の種類によって保存条件が異なる。",
+      "transform_codes": [],
+      "choice_label": "E"
+    },
+    {
+      "id": "q14.11",
+      "role": "summary",
+      "source_ref": "choices[E]",
+      "say": "検体の種類によって保存条件が異なる。",
+      "transform_codes": [],
+      "choice_label": "E"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "A",
+      "verdict": "incorrect",
+      "judgement_span": "尿",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q14.10"
+      ]
+    },
+    {
+      "choice_label": "B",
+      "verdict": "incorrect",
+      "judgement_span": "便",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q14.10"
+      ]
+    },
+    {
+      "choice_label": "C",
+      "verdict": "incorrect",
+      "judgement_span": "喀 痰",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q14.10"
+      ]
+    },
+    {
+      "choice_label": "D",
+      "verdict": "incorrect",
+      "judgement_span": "胸 水",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q14.10"
+      ]
+    },
+    {
+      "choice_label": "E",
+      "verdict": "correct",
+      "judgement_span": "血 液",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q14.10"
+      ]
+    }
+  ]
+}
