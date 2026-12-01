@@ -1,0 +1,287 @@
+{
+  "question_id": "jokaso-2026-annual-pm-q49",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jeces.or.jp/files/libs/4553/202610261619471400.pdf#page=8",
+    "answer_url": "https://www.jeces.or.jp/files/libs/4560/202610280936067724.pdf"
+  },
+  "original": {
+    "prompt": "単位装置と維持すべきMLSS またはSV30 の組み合わせとして、最も適当\n なものは次のうちどれか。\n\n 単位装置 MLSS またはSV30",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "長時間ばっ気方式のばっ気槽 MLSS 3,000~6,000 mg/L"
+      },
+      {
+        "label_official": "2",
+        "text": "標準活性汚泥方式のばっ気槽 MLSS 3,000~6,000 mg/L"
+      },
+      {
+        "label_official": "3",
+        "text": "硝化液循環活性汚泥方式の硝化槽 MLSS 1,000~3,000 mg/L"
+      },
+      {
+        "label_official": "4",
+        "text": "膜分離活性汚泥方式の膜分離槽 SV30 10 %以上60 %以下"
+      },
+      {
+        "label_official": "5",
+        "text": "全ばっ気方式のばっ気室 SV30 60 %以上"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "単位装置と維持すべきエムエルエスエスまたはエスブイ30、の組み合わせとして、最も適当なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問49。装置別の汚泥濃度指標。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "単位装置と維持すべきエムエルエスエスまたはエスブイ30、の組み合わせとして、最も適当なものは次のうちどれか。単位装置エムエルエスエスまたはエスブイ30。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。長時間ばっ気方式のばっ気槽。維持すべき値は、エムエルエスエス、3000から6000ミリグラム毎リットル。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。標準活性汚泥方式のばっ気槽。維持すべき値は、エムエルエスエス、3000から6000ミリグラム毎リットル。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。硝化液循環活性汚泥方式の硝化槽。維持すべき値は、エムエルエスエス、1000から3000ミリグラム毎リットル。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。膜分離活性汚泥方式の膜分離槽。維持すべき値は、エスブイ30、10パーセント以上60パーセント以下。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。全ばっ気方式のばっ気室。維持すべき値は、エスブイ30、60パーセント以上。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "単位装置と維持すべきエムエルエスエスまたはエスブイ30、の組み合わせとして、最も適当なものを1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。長時間ばっ気方式のばっ気槽。維持すべき値は、エムエルエスエス、3000から6000ミリグラム毎リットルです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "長時間ばっ気方式はエムエルエスエス、3000から6000ミリグラム毎リットルを目安とします。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。標準活性汚泥方式の管理濃度はこれより低い。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。硝化液循環方式では提示値より高いエムエルエスエスを維持する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。膜分離方式は高いエムエルエスエスを指標とし、このエスブイ30範囲では管理しない。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番。全ばっ気方式でエスブイ30を60パーセント以上に保つという説明は不適当。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "長時間ばっ気方式はエムエルエスエス、3000から6000ミリグラム毎リットルを目安とします。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "長時間ばっ気方式のばっ気槽 MLSS 3,000~6,000 mg/L",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "標準活性汚泥方式のばっ気槽 MLSS 3,000~6,000 mg/L",
+      "error_span": "標準活性汚泥方式のばっ気槽 MLSS 3,000~6,000 mg/L",
+      "reason_mode": "brief",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "硝化液循環活性汚泥方式の硝化槽 MLSS 1,000~3,000 mg/L",
+      "error_span": "硝化液循環活性汚泥方式の硝化槽 MLSS 1,000~3,000 mg/L",
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "膜分離活性汚泥方式の膜分離槽 SV30 10 %以上60 %以下",
+      "error_span": "膜分離活性汚泥方式の膜分離槽 SV30 10 %以上60 %以下",
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "全ばっ気方式のばっ気室 SV30 60 %以上",
+      "error_span": "全ばっ気方式のばっ気室 SV30 60 %以上",
+      "reason_mode": "detailed",
+      "covered_by": "reason-5"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "SV30",
+      "meaning": "略号",
+      "reading": "エスブイ30"
+    },
+    {
+      "literal": "MLSS",
+      "meaning": "略号",
+      "reading": "エムエルエスエス"
+    },
+    {
+      "literal": "mg/L",
+      "meaning": "単位",
+      "reading": "ミリグラム毎リットル"
+    },
+    {
+      "literal": "~",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "%",
+      "meaning": "単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "〜",
+      "meaning": "範囲",
+      "reading": "から"
+    }
+  ]
+}

@@ -1,0 +1,278 @@
+{
+  "question_id": "jokaso-2026-annual-am-q6",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jeces.or.jp/files/libs/4554/202610261619542501.pdf#page=8",
+    "answer_url": "https://www.jeces.or.jp/files/libs/4560/202610280936067724.pdf"
+  },
+  "original": {
+    "prompt": "粒子の沈降に関する次の文章中の     内の語句のうち、最も\n    不適当なものはどれか。\n     汚水や処理水中の懸濁粒子の沈降速度は、 (1) 粒径 の2 乗に (2) 比例\n    する(ストークスの沈降速度式)。",
+    "conditions": [
+      "ただし、粒径が  (3) 1 nm 程度以下にな\n    ると水の (4) 分子間力 のため沈降しなくなる。このような微細な粒子を\n     (5) コロイド粒子 といい、濁りの原因となっている。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "粒径"
+      },
+      {
+        "label_official": "2",
+        "text": "比例"
+      },
+      {
+        "label_official": "3",
+        "text": "1 nm"
+      },
+      {
+        "label_official": "4",
+        "text": "分子間力"
+      },
+      {
+        "label_official": "5",
+        "text": "コロイド粒子"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "粒子の沈降に関する次の文章中の枠で囲んだ語句のうち、最も不適当なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。粒子の沈降。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "粒子の沈降に関する次の文章中の枠で囲んだ語句のうち、最も不適当なものはどれか。汚水や処理水中の懸濁粒子の沈降速度は、項目1、粒径の2乗に、項目2、比例する、ストークスの沈降速度式。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-0",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ただし、粒径が、項目3、1ナノメートル程度以下になると水の、項目4、分子間力のため沈降しなくなる。このような微細な粒子を、項目5、コロイド粒子といい、濁りの原因となっている。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。粒径。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。比例。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。1ナノメートル。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。分子間力。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。コロイド粒子。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "粒子の沈降に関する次の文章中の枠で囲んだ語句のうち、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。分子間力です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "微細粒子が沈降しにくい主な説明は水分子の熱運動によるブラウン運動です。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。ストークス式の沈降速度は粒径の2乗に依存する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。他条件が同じなら粒径の2乗に比例する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。極微細な粒子は沈降しにくくなる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番。微細なコロイド粒子は濁りの原因となります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "微細粒子が沈降しにくい主な説明は水分子の熱運動によるブラウン運動です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "粒径",
+      "error_span": "粒径",
+      "reason_mode": "brief",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "比例",
+      "error_span": "比例",
+      "reason_mode": "brief",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "1 nm",
+      "error_span": "1 nm",
+      "reason_mode": "brief",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "分子間力",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "コロイド粒子",
+      "error_span": "コロイド粒子",
+      "reason_mode": "brief",
+      "covered_by": "reason-5"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(1) ",
+      "meaning": "本文中の語句の番号",
+      "reading": "、項目1、"
+    },
+    {
+      "literal": "(2) ",
+      "meaning": "本文中の語句の番号",
+      "reading": "、項目2、"
+    },
+    {
+      "literal": "(3) ",
+      "meaning": "本文中の語句の番号",
+      "reading": "、項目3、"
+    },
+    {
+      "literal": "(4) ",
+      "meaning": "本文中の語句の番号",
+      "reading": "、項目4、"
+    },
+    {
+      "literal": "(5) ",
+      "meaning": "本文中の語句の番号",
+      "reading": "、項目5、"
+    },
+    {
+      "literal": "nm",
+      "meaning": "単位",
+      "reading": "ナノメートル"
+    }
+  ]
+}

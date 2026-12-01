@@ -1,0 +1,214 @@
+{
+  "question_id": "jokaso-2026-annual-am-q23",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jeces.or.jp/files/libs/4554/202610261619542501.pdf#page=17",
+    "answer_url": "https://www.jeces.or.jp/files/libs/4560/202610280936067724.pdf"
+  },
+  "original": {
+    "prompt": "下式は、鉄電解法における鉄電極からの2 価の鉄イオンの理論溶出量を示\n    したものである。\n\n           X = (W / (v・F))・I・t\n       X:2 価の鉄イオンの理論溶出量(g)\n        W:鉄の原子量 = 56(g/mol)\n            v :鉄の価数 = 2\n         F :ファラデー定数 = 96,500(C/mol = (A・秒)/mol)\n                  I :電流量(A)\n                    t :時間(秒)\n          1.0 A の電流を1 時間流したときに溶出する2 価の鉄イオンの理論溶出量\n    X(g)として、最も近い値は次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "0.7"
+      },
+      {
+        "label_official": "2",
+        "text": "1.0"
+      },
+      {
+        "label_official": "3",
+        "text": "1.3"
+      },
+      {
+        "label_official": "4",
+        "text": "1.7"
+      },
+      {
+        "label_official": "5",
+        "text": "2.0"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "2価の鉄イオンの理論溶出量は何グラムですか。最も近い値を1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問23。鉄電極からの溶出量。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の式は、鉄電解法における鉄電極からの2価の鉄イオンの理論溶出量を示したものである。エックスは、ダブリューをブイとエフの積で割り、その値にアイとティーを掛けたものに等しい。エックスは2価の鉄イオンの理論溶出量、単位はグラム。ダブリューは鉄の原子量で56グラム毎モル。ブイは鉄の価数で2。エフはファラデー定数で96500クーロン毎モル、すなわちアンペアと秒の積をモルで割った単位。アイは電流量で単位はアンペア。ティーは時間で単位は秒。1.0アンペアの電流を1時間流したときに溶出する2価の鉄イオンの理論溶出量エックス、単位はグラム、として、最も近い値は次のうちどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。0.7。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。1.0。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。1.3。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。1.7。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。2.0。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "2価の鉄イオンの理論溶出量は何グラムですか。最も近い値を1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。1.0です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "1時間は3600秒です。分子は56掛ける1.0掛ける3600、分母は2掛ける96500です。分子を分母で割ると約1.04グラムで、1.0グラムが最も近い値です。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "56掛ける1.0掛ける3600割る、2掛ける96500、イコール約1.04グラムで、1.0が最も近い。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "0.7",
+      "error_span": "0.7",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "1.0",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "1.3",
+      "error_span": "1.3",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "1.7",
+      "error_span": "1.7",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "2.0",
+      "error_span": "2.0",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "g",
+      "meaning": "単位",
+      "reading": "グラム"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "掛ける"
+    },
+    {
+      "literal": "÷",
+      "meaning": "除算",
+      "reading": "割る"
+    },
+    {
+      "literal": "=",
+      "meaning": "等号",
+      "reading": "イコール"
+    }
+  ]
+}

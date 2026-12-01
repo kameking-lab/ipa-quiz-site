@@ -1,0 +1,232 @@
+{
+  "question_id": "jokaso-2026-annual-pm-q41",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jeces.or.jp/files/libs/4553/202610261619471400.pdf#page=4",
+    "answer_url": "https://www.jeces.or.jp/files/libs/4560/202610280936067724.pdf"
+  },
+  "original": {
+    "prompt": "浄化槽の使用開始直前の保守点検における流入管きょ及び放流管きょの確\n 認内容に関する記述として、最も不適当なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "配管が図面どおり誤りなく配置されていることを確認する。"
+      },
+      {
+        "label_official": "2",
+        "text": "点検口、升の蓋 を開け、誤接合の有無を確認する。"
+      },
+      {
+        "label_official": "3",
+        "text": "管きょ内にゴミ(土砂等)がないか目視で確認する。"
+      },
+      {
+        "label_official": "4",
+        "text": "固形物が堆積しないよう、トラップ升が設けられていることを確認する。"
+      },
+      {
+        "label_official": "5",
+        "text": "ポンプ槽が設けられている場合、ポンプの稼働方法、設定水量等を確認  する。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "流入と放流の管きょについて、適当なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問41。流入と放流の管きょ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "浄化槽の使用開始直前の保守点検における流入管きょ及び放流管きょの確認内容に関する記述として、最も不適当なものは次のうちどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。配管が図面どおり誤りなく配置されていることを確認する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。点検口、升の蓋を開け、誤接合の有無を確認する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。管きょ内にゴミ、土砂等、がないか目視で確認する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。固形物が堆積しないよう、トラップ升が設けられていることを確認する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ポンプ槽が設けられている場合、ポンプの稼働方法、設定水量等を確認する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "流入と放流の管きょについて、適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。固形物が堆積しないよう、トラップ升が設けられていることを確認する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "トラップ升の目的は封水による臭気遮断で、固形物堆積を防ぐための設備ではありません。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。施工図と実際の配管を照合する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。蓋を開けて誤接合などを確認する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。管内の土砂やごみを確認する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番。ポンプの運転、設定水量を確認する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "トラップ升の目的は封水による臭気遮断で、固形物堆積を防ぐための設備ではありません。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "配管が図面どおり誤りなく配置されていることを確認する。",
+      "error_span": "配管が図面どおり誤りなく配置されていることを確認する。",
+      "reason_mode": "brief",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "点検口、升の蓋 を開け、誤接合の有無を確認する。",
+      "error_span": "点検口、升の蓋 を開け、誤接合の有無を確認する。",
+      "reason_mode": "brief",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "管きょ内にゴミ(土砂等)がないか目視で確認する。",
+      "error_span": "管きょ内にゴミ(土砂等)がないか目視で確認する。",
+      "reason_mode": "brief",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "固形物が堆積しないよう、トラップ升が設けられていることを確認する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "ポンプ槽が設けられている場合、ポンプの稼働方法、設定水量等を確認  する。",
+      "error_span": "ポンプ槽が設けられている場合、ポンプの稼働方法、設定水量等を確認  する。",
+      "reason_mode": "brief",
+      "covered_by": "reason-5"
+    }
+  ]
+}
