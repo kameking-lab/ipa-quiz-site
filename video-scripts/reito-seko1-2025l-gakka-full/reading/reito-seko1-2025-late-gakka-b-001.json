@@ -110,7 +110,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解は、イ。蒸発器の出口と入口における、冷媒の比エンタルピ差である。",
+      "say": "正解はイ。冷凍効果は、蒸発器の出口と入口での比エンタルピの差です。",
       "transform_codes": [
         "format",
         "label"
@@ -121,7 +121,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "冷凍効果は冷媒単位質量が蒸発器で吸収する熱量で、出口と入口の比エンタルピ差です。",
+      "say": "イは、蒸発器を出る冷媒と入る冷媒の比エンタルピの差です。比エンタルピは、冷媒1キログラム当たりのエネルギーを扱う量です。蒸発器の中で冷媒が周りから熱を吸うので、出口から入口を引いた値が冷凍効果です。",
       "transform_codes": [
         "format"
       ],
@@ -131,7 +131,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "選択肢、ロ。凝縮器放熱量と蒸発器吸熱量との差は、サイクルへ加えた圧縮仕事に対応します。",
+      "say": "ロの凝縮器の放熱と蒸発器の吸熱の差は、熱の収支から見ると、圧縮に加えた仕事に当たります。",
       "transform_codes": [
         "format"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "選択肢、ハ。冷凍効果を圧縮仕事で割った値は成績係数で、冷凍効果そのものではありません。",
+      "say": "ハの冷凍効果を圧縮の仕事で割った値は、成績係数です。使った仕事でどれだけ冷やせるかを示します。",
       "transform_codes": [
         "format"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "選択肢、ニ。実際の吸込量と理論押しのけ量の比は体積効率で、冷凍効果とは別の量です。",
+      "say": "ニの実際の吸込み量を理論上の押しのけ量で割る値は、体積効率です。",
       "transform_codes": [
         "format"
       ],
@@ -161,7 +161,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": null,
-      "say": "冷凍効果は、冷媒1キログラム当たりに蒸発器で受け取る熱です。",
+      "say": "冷凍効果は、冷媒1キログラムが蒸発器で吸い取る熱です。",
       "transform_codes": [
         "format"
       ],
@@ -182,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "凝縮器で放出する熱量と蒸発器で吸収した熱量の差である。",
       "error_span": "凝縮器で放出する熱量と蒸発器で吸収した熱量の差である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -198,7 +198,7 @@
       "verdict": "incorrect",
       "judgement_span": "圧縮機が実際に吸い込んだ蒸気量を、理論ピストン押しのけ量で除したものである。",
       "error_span": "圧縮機が実際に吸い込んだ蒸気量を、理論ピストン押しのけ量で除したものである。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     }
   ],
@@ -222,6 +222,34 @@
       "literal": "ニ",
       "meaning": "公式の択一肢ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09",
+        "reason-10",
+        "reason-11",
+        "reason-12",
+        "summary-13"
+      ],
+      "kind": "term_list",
+      "title": "冷凍サイクルで使う量",
+      "rows": [
+        [
+          "冷凍効果",
+          "蒸発器出口と入口の比エンタルピ差"
+        ],
+        [
+          "成績係数",
+          "冷凍効果 ÷ 圧縮仕事"
+        ],
+        [
+          "体積効率",
+          "実吸込み量 ÷ 理論押しのけ量"
+        ]
+      ],
+      "caption": "蒸発器で冷媒1 kgが吸収する熱が冷凍効果"
     }
   ]
 }

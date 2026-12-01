@@ -110,7 +110,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解は、ニ。コンクリートは、水セメント比が大きくなると、強度が高くなる。",
+      "say": "正解はニ。水セメント比を上げると強くなる、という説明が不適切です。",
       "transform_codes": [
         "format",
         "label"
@@ -121,7 +121,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "一般に水セメント比が大きいほど硬化後の空隙が増え、強度は低下します。記述は逆です。",
+      "say": "ニは、水セメント比が大きいと強度も高くなるとしています。この比は、セメントの重さに対する水の重さです。水の割合が大きいと一般に、硬化後にすき間が多くなり、強度は下がります。",
       "transform_codes": [
         "format"
       ],
@@ -131,7 +131,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "選択肢、イ。引張りに強い鉄筋と圧縮に強いコンクリートが、それぞれの特性を補い合います。",
+      "say": "イの鉄筋が引っ張りを、コンクリートが押しつぶす力を受ける役割は、互いの強さを補っています。",
       "transform_codes": [
         "format"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "選択肢、ロ。温度による伸縮が近いため、両者を一体化した構造として使えます。",
+      "say": "ロの線膨張係数は、温度が変わると長さがどれだけ変わるかです。鉄筋とコンクリートで近い値です。",
       "transform_codes": [
         "format"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "選択肢、ハ。コンクリートのアルカリ性によって鉄筋表面の腐食が抑えられます。",
+      "say": "ハのアルカリ性のコンクリートは、中にある鉄筋がさびるのを抑えます。",
       "transform_codes": [
         "format"
       ],
@@ -161,7 +161,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": null,
-      "say": "水セメント比を大きくすると、一般に硬化後の強度は下がります。",
+      "say": "水が多すぎるコンクリートは、硬くなった後に空隙が残りやすくなります。",
       "transform_codes": [
         "format"
       ],
@@ -171,15 +171,15 @@
   "explanations": [
     {
       "choice_label": "イ",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "鉄筋コンクリートは、主に、鉄筋が引張力を負担し、コンクリートが圧縮力を負担する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "ロ",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "鉄筋とコンクリートの線膨張係数は、常温では、ほぼ等しい。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -187,17 +187,17 @@
     },
     {
       "choice_label": "ハ",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "コンクリートがアルカリ性であるため、コンクリート中では、鉄筋はさびにくい。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "ニ",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "コンクリートは、水セメント比が大きくなると、強度が高くなる。",
-      "error_span": "コンクリートは、水セメント比が大きくなると、強度が高くなる。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     }
@@ -222,6 +222,34 @@
       "literal": "ニ",
       "meaning": "公式の択一肢ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09",
+        "reason-10",
+        "reason-11",
+        "reason-12",
+        "summary-13"
+      ],
+      "kind": "compare",
+      "title": "鉄筋コンクリートの強さ",
+      "rows": [
+        [
+          "鉄筋",
+          "引張りに強い"
+        ],
+        [
+          "コンクリート",
+          "圧縮に強い"
+        ],
+        [
+          "水セメント比",
+          "水の質量 ÷ セメントの質量"
+        ]
+      ],
+      "caption": "水の割合を上げすぎると硬化後の強度が下がる"
     }
   ]
 }

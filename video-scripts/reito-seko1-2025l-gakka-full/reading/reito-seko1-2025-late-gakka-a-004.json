@@ -80,7 +80,7 @@
       "id": "reveal-06",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。冷却塔のアプローチは、出口水温から入口空気の湿球温度を引いた差です。",
       "transform_codes": [
         "format",
         "label"
@@ -91,7 +91,7 @@
       "id": "reason-07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "アプローチの基準は入口空気の湿球温度です。出口水温が湿球温度にどれだけ近づいたかを表し、乾球温度との差ではありません。",
+      "say": "問題は、冷却塔へ入る空気の乾球温度を使うとしています。冷却塔は、水の一部が蒸発するときに熱を奪うことを利用します。同じく水の蒸発で下がる湿球温度が、冷却の目安です。出口の水温から、その湿球温度を引きます。",
       "transform_codes": [
         "format"
       ],
@@ -101,7 +101,7 @@
       "id": "summary-08",
       "role": "summary",
       "source_ref": null,
-      "say": "冷却塔の出口水温が入口空気の湿球温度にどこまで近づいたかを表します。",
+      "say": "冷却塔が水をどこまで冷やせたかは、入口空気の湿球温度を基準にします。",
       "transform_codes": [
         "format"
       ],
@@ -113,7 +113,7 @@
       "choice_label": "○",
       "verdict": "incorrect",
       "judgement_span": "冷却塔のアプローチとは、冷却塔の入口空気の乾球温度と冷却水出口水温との差である。",
-      "error_span": "冷却塔のアプローチとは、冷却塔の入口空気の乾球温度と冷却水出口水温との差である。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-07"
     },
@@ -136,6 +136,31 @@
       "literal": "×",
       "meaning": "真偽の選択肢。誤り",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-07",
+        "summary-08"
+      ],
+      "kind": "compare",
+      "title": "冷却塔のアプローチ",
+      "rows": [
+        [
+          "出口冷却水",
+          "冷却塔を出る水の温度"
+        ],
+        [
+          "入口空気",
+          "湿球温度を使う"
+        ],
+        [
+          "アプローチ",
+          "出口水温 − 入口湿球温度"
+        ]
+      ],
+      "caption": "蒸発で水を冷やすため湿球温度を基準にする"
     }
   ]
 }

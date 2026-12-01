@@ -110,7 +110,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解は、イ。ボリュームダンパは、火災の延焼防止を目的とするものである。",
+      "say": "正解はイ。ボリュームダンパを延焼防止用とする記述が不適切です。",
       "transform_codes": [
         "format",
         "label"
@@ -121,7 +121,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "ボリュームダンパは風量調節用です。延焼を防止する目的のものは防火ダンパなので、用途を取り違えています。",
+      "say": "イは、ボリュームダンパを延焼防止に使うという内容です。ダンパは、空気の通り道を仕切る羽根のような部品です。ボリュームダンパは、羽根の開きで風量を調整します。火災が広がるのを防ぐのは防火ダンパです。",
       "transform_codes": [
         "format"
       ],
@@ -131,7 +131,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "選択肢、ロ。断面の長辺と内圧はダクトの変形しやすさに関係し、板厚を決める条件となります。",
+      "say": "ロの長辺と内圧で板厚を決める判断は、長い板が内側の圧力でどれだけたわむかに関係します。",
       "transform_codes": [
         "format"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "選択肢、ハ。挙げられたはぜはいずれも長方形ダクトの角部に用いられる接合方法です。",
+      "say": "ハのピッツバーグはぜ、ボタンパンチスナップはぜ、角甲はぜは、どれも長方形ダクトの角を組む方法です。",
       "transform_codes": [
         "format"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "選択肢、ニ。可とう性のある継手が寸法のずれや機器からの振動を吸収します。",
+      "say": "ニのキャンバス継手は、やわらかい材料で管をつなぎ、寸法のずれや振動を吸収します。",
       "transform_codes": [
         "format"
       ],
@@ -161,7 +161,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": null,
-      "say": "ダクトの部材は、風量調節、防火、振動絶縁など目的に合わせて使い分けます。",
+      "say": "ダクト内の風量調整と、火災が広がるのを防ぐ機能は別です。",
       "transform_codes": [
         "format"
       ],
@@ -171,34 +171,34 @@
   "explanations": [
     {
       "choice_label": "イ",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "ボリュームダンパは、火災の延焼防止を目的とするものである。",
-      "error_span": "ボリュームダンパは、火災の延焼防止を目的とするものである。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
       "choice_label": "ロ",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "亜鉛鉄板製長方形ダクトの板厚は、ダクト断面の長辺の寸法とダクト内圧力によって決まる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "ハ",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "長方形ダクトの角部の接合方法には、ピッツバーグはぜ、ボタンパンチスナップはぜ、角甲はぜ等がある。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "ニ",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "キャンバス継手は、ダクト間の寸法誤差の吸収や振動絶縁のために用いられる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     }
   ],
@@ -222,6 +222,34 @@
       "literal": "ニ",
       "meaning": "公式の択一肢ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09",
+        "reason-10",
+        "reason-11",
+        "reason-12",
+        "summary-13"
+      ],
+      "kind": "compare",
+      "title": "ダクトの部品と働き",
+      "rows": [
+        [
+          "ボリュームダンパ",
+          "風量を調整"
+        ],
+        [
+          "防火ダンパ",
+          "ダクトを通る延焼を防止"
+        ],
+        [
+          "キャンバス継手",
+          "寸法のずれや振動を吸収"
+        ]
+      ],
+      "caption": "ボリュームダンパは風量の調整に使う"
     }
   ]
 }

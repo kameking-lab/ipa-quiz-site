@@ -132,7 +132,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解は、ニ。ダイアフラム弁です。",
+      "say": "正解はニ。弁本体の上に半円形の操作部が付く、ダイアフラム弁です。",
       "transform_codes": [
         "format",
         "label"
@@ -143,17 +143,47 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "向かい合った三角形が弁本体です。その上の半円が膜で動かす操作部を表すので、ダイアフラム弁と判断できます。",
+      "say": "ニのダイアフラム弁は、薄い膜を動かして弁を操作します。記号では、先が向かい合う三角形が弁の本体です。その上に伸びる線の先の半円が、膜を使う操作部を示します。",
       "transform_codes": [
         "format"
       ],
       "choice_label": "ニ"
     },
     {
+      "id": "reveal-10.r1",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イの電動弁は、電気の力で弁を動かす方式です。設問の半円が表すのは膜です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reveal-10.r2",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロのフロート式は、液面に浮く部品の動きで操作します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "reveal-10.r3",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハのシリンダー式は、筒の中でピストンを動かして操作する方式です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ハ"
+    },
+    {
       "id": "summary-12",
       "role": "summary",
       "source_ref": null,
-      "say": "弁の記号の上に付く形が、操作部の種類を表します。",
+      "say": "弁の記号は、本体の形と、上に付く操作部の形を分けて見ます。",
       "transform_codes": [
         "format"
       ],
@@ -166,24 +196,24 @@
       "verdict": "incorrect",
       "judgement_span": "電動弁",
       "error_span": "電動弁",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-11"
+      "reason_mode": "detailed",
+      "covered_by": "reveal-10.r1"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "フロート式",
       "error_span": "フロート式",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-11"
+      "reason_mode": "brief",
+      "covered_by": "reveal-10.r2"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "シリンダー式",
       "error_span": "シリンダー式",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-11"
+      "reason_mode": "brief",
+      "covered_by": "reveal-10.r3"
     },
     {
       "choice_label": "ニ",
@@ -227,6 +257,30 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-11",
+        "reveal-10.r1",
+        "reveal-10.r2",
+        "reveal-10.r3",
+        "summary-12"
+      ],
+      "kind": "table",
+      "title": "ダイアフラム弁の図記号",
+      "rows": [
+        [
+          "配管の中央",
+          "三角形2つが向かい合う弁本体"
+        ],
+        [
+          "中央から上",
+          "縦線の先に半円形の操作部"
+        ]
+      ],
+      "caption": "上の半円が膜を使う操作部を示す"
     }
   ]
 }

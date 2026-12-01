@@ -81,7 +81,7 @@
       "id": "reveal-06",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。交流600ボルトは、低圧に含まれます。",
       "transform_codes": [
         "format",
         "label"
@@ -92,7 +92,7 @@
       "id": "reason-07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "交流600ボルトは低圧の範囲に含まれます。高圧との境界では以下と超えるを区別し、ちょうど600ボルトを高圧に含めないことが要点です。",
+      "say": "問題は、交流600ボルトを高圧としています。低圧は交流600ボルト以下です。以下は、その数値ちょうどを含みます。高圧になるのは交流600ボルトを超える側です。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -103,7 +103,7 @@
       "id": "summary-08",
       "role": "summary",
       "source_ref": null,
-      "say": "区分の境界では、600ボルトちょうどが含まれる側を確認します。",
+      "say": "交流では600ボルトちょうどが低圧側に入ります。",
       "transform_codes": [
         "format"
       ],
@@ -115,7 +115,7 @@
       "choice_label": "○",
       "verdict": "incorrect",
       "judgement_span": "電気事業法関係法令によれば、交流電圧の600Vは、高圧に区分される。",
-      "error_span": "電気事業法関係法令によれば、交流電圧の600Vは、高圧に区分される。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-07"
     },
@@ -149,6 +149,27 @@
     {
       "claim": "第2条・交流600V以下は低圧",
       "source": "https://laws.e-gov.go.jp/law/409M50000400052#Mp-At_2"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-07",
+        "summary-08"
+      ],
+      "kind": "table",
+      "title": "交流の低圧と高圧の境界",
+      "rows": [
+        [
+          "低圧",
+          "交流 600 V 以下"
+        ],
+        [
+          "高圧の下限側",
+          "交流 600 V を超える"
+        ]
+      ],
+      "caption": "600 V ちょうどは低圧"
     }
   ]
 }

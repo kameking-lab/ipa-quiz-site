@@ -117,7 +117,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解は、ニ。ホルムアルデヒドを空気1立方メートルにつきゼロ点いちにミリグラム以上とする記述です。",
+      "say": "正解はニ。ホルムアルデヒドを、1立方メートル当たり0.12ミリグラム以上とする記述が不適切です。",
       "transform_codes": [
         "format",
         "label",
@@ -129,7 +129,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ホルムアルデヒドは空気1立方メートルにつきゼロ点いちミリグラム以下です。ゼロ点いちにとする値に加え、以上とする境界の向きも誤りです。",
+      "say": "ニは、ホルムアルデヒドの基準を1立方メートル当たり0.12ミリグラム以上としています。ホルムアルデヒドは、建材などから出ることがある物質です。基準は空気1立方メートルにつき0.1ミリグラム以下で、数値も以上と以下の向きも違います。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -140,7 +140,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "選択肢、イ。二酸化炭素は1000ピーピーエム以下という上限値で管理します。",
+      "say": "イの二酸化炭素1000ピーピーエム以下は、空気に含まれる割合の上限です。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -151,7 +151,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "選択肢、ロ。気流の基準はゼロ点ごメートル毎秒以下で、この記述の向きは適切です。",
+      "say": "ロの気流は毎秒0.5メートル以下です。これは室内の空気の流れる速さの上限です。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -162,7 +162,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "選択肢、ハ。浮遊粉じんはゼロ点いちごミリグラム毎立方メートル以下という上限値です。",
+      "say": "ハの浮遊粉じんは、空気にただよう細かな粒です。空気1立方メートルに0.15ミリグラム以下が基準です。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -173,7 +173,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": null,
-      "say": "空気環境の基準は、項目ごとに数値、単位、上限の向きを合わせて確認します。",
+      "say": "空気中の汚染物質は、値が一定量を超えないよう、上限を管理します。",
       "transform_codes": [
         "format"
       ],
@@ -183,7 +183,7 @@
   "explanations": [
     {
       "choice_label": "イ",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "二酸化炭素の含有率を百万分の千（1000ppm）以下としている。",
       "error_span": null,
       "reason_mode": "brief",
@@ -191,25 +191,25 @@
     },
     {
       "choice_label": "ロ",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "気流分布の風速を1秒間につき0.5m以下としている。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "ハ",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "浮遊粉塵の量を空気1m³につき0.15mg以下としている。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "ニ",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "ホルムアルデヒドの量を空気1m³につき0.12mg以上としている。",
-      "error_span": "ホルムアルデヒドの量を空気1m³につき0.12mg以上としている。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     }
@@ -280,6 +280,38 @@
     {
       "claim": "CO2 1000ppm以下、気流0.5m/s以下、粉じん0.15mg/m³以下、ホルムアルデヒド0.1mg/m³以下",
       "source": "https://www.mhlw.go.jp/bunya/kenkou/seikatsu-eisei10/"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09",
+        "reason-10",
+        "reason-11",
+        "reason-12",
+        "summary-13"
+      ],
+      "kind": "table",
+      "title": "建築物の空気環境基準",
+      "rows": [
+        [
+          "二酸化炭素",
+          "1,000 ppm 以下"
+        ],
+        [
+          "気流",
+          "0.5 m/s 以下"
+        ],
+        [
+          "浮遊粉じん",
+          "0.15 mg/m³ 以下"
+        ],
+        [
+          "ホルムアルデヒド",
+          "0.1 mg/m³ 以下"
+        ]
+      ],
+      "caption": "ホルムアルデヒドは0.1 mg/m³以下"
     }
   ]
 }

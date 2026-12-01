@@ -113,7 +113,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解は、ニ。二重立上がり管を圧縮機のオーバーロード防止のために設けるという記述です。",
+      "say": "正解はニ。二重立上がり管を、低負荷時の過負荷防止のためとする記述が不適切です。",
       "transform_codes": [
         "format",
         "label"
@@ -124,7 +124,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "二重立上がり管の目的は低負荷時にも油を戻すことです。圧縮機の過負荷防止とする説明は不適切です。",
+      "say": "ニは、負荷を抑えた運転での過負荷を、防ぐために二重立上がり管を設けるとしています。流れる冷媒が少ないと、油を上へ運びにくくなります。2本の管を組み合わせ、低負荷でも油を戻せるようにするのが目的です。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "選択肢、イ。吐出ガス管は油戻りに必要な流速を確保しつつ、過大な圧力損失を避ける設計とします。",
+      "say": "イには、吐出し管の立上がりで毎秒6メートル以上、上限毎秒25メートルとあります。油を運ぶ速さを保ちながら、圧力の損失を抑える条件です。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "選択肢、ロ。吸込管の圧力損失は能力に影響するため、飽和温度差換算で評価して抑えます。",
+      "say": "ロの吸込管は、流速のほか、圧力が下がった分を温度差に換算して評価します。設問は、飽和温度差2ケルビンに相当する値を目安にしています。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "選択肢、ハ。液管は低めの流速と小さな圧力損失により、液冷媒を安定して供給します。",
+      "say": "ハの液管は、毎秒1.5メートル以下程度で、圧力低下は20キロパスカルを超えない目安です。液が途中で気体になりにくいようにします。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": null,
-      "say": "立上がり管では、低負荷運転でも冷凍機油が戻る流れを確保します。",
+      "say": "2本の立上がり管を使う目的は、冷媒の流量が少ないときにも油を戻すことです。",
       "transform_codes": [
         "format"
       ],
@@ -174,7 +174,7 @@
   "explanations": [
     {
       "choice_label": "イ",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "吐出ガス配管の流速は、横走管では3.5m/s以上、立上がり管では6m/s以上で25m/s以下とし、圧力降下は20kPaを超えないことが望ましい。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -182,7 +182,7 @@
     },
     {
       "choice_label": "ロ",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "吸込蒸気配管の流速は、横走管では3.5m/s以上、立上がり管では6m/s以上で20m/s以下とし、圧力降下は吸込み蒸気の飽和温度差が2Kに相当する値を超えないことが望ましい。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -190,7 +190,7 @@
     },
     {
       "choice_label": "ハ",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "液配管の流速は、1.5m/s以下程度とし、圧力降下は20kPaを超えないことが望ましい。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -198,9 +198,9 @@
     },
     {
       "choice_label": "ニ",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "蒸発器出口にトラップを設け2重立上がり管を設けるのは、アンロード運転での圧縮機のオーバーロードを防止するためである。",
-      "error_span": "蒸発器出口にトラップを設け2重立上がり管を設けるのは、アンロード運転での圧縮機のオーバーロードを防止するためである。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     }
@@ -250,6 +250,34 @@
       "literal": "ニ",
       "meaning": "公式の択一肢ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09",
+        "reason-10",
+        "reason-11",
+        "reason-12",
+        "summary-13"
+      ],
+      "kind": "table",
+      "title": "冷媒配管の役割と設計",
+      "rows": [
+        [
+          "吐出し管",
+          "油を運ぶ流速と圧力損失を確認"
+        ],
+        [
+          "吸込管",
+          "圧力低下を飽和温度差でも評価"
+        ],
+        [
+          "液管",
+          "低めの流速と小さな圧力低下"
+        ]
+      ],
+      "caption": "2重立上がり管は低負荷時の油戻りに使う"
     }
   ]
 }

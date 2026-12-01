@@ -110,7 +110,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解は、ロ。吹出口フードを付け、風車型ビラム風速計で平均風速を測る方法です。",
+      "say": "正解はロ。フードを取り付け、平均風速に測定点の断面積を掛けます。",
       "transform_codes": [
         "format",
         "label"
@@ -121,7 +121,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "風量は平均風速と断面積の積です。フードで流れを整えて平均風速を測る方法が適切です。",
+      "say": "ロは、吹出口にフードを付け、風車型風速計で平均を測る方法です。風量は、一定時間に通る空気の体積です。流れを測る面の平均の速さに、その面積を掛ければ、通る空気の体積が分かります。",
       "transform_codes": [
         "format"
       ],
@@ -131,7 +131,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "選択肢、イ。中心の速い風速だけでは断面の平均風速を代表せず、風量を過大に見積もるおそれがあります。",
+      "say": "イは、吹出口の中心の速い風だけを測る方法です。中心の速さは全体の平均より大きいことがあり、風量を多く見積もるおそれがあります。",
       "transform_codes": [
         "format"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "選択肢、ハ。温度差と比熱だけでは空気の密度や潜熱の扱いが不足し、記述のままでは風量になりません。",
+      "say": "ハは、温度差と比熱だけを使います。比熱は空気の温度を変えるのに要る熱の目安です。それだけでは体積で表す風量になりません。",
       "transform_codes": [
         "format"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "選択肢、ニ。温度差と比容積の積だけでは冷房能力を風量に換算できません。",
+      "say": "ニの比容積は、一定の重さの空気の体積です。温度差にこの値を掛けるだけでは、冷房能力から風量に直せません。",
       "transform_codes": [
         "format"
       ],
@@ -161,7 +161,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": null,
-      "say": "風量は、断面全体を代表する風速に断面積を掛けて求めます。",
+      "say": "風量を出すときは、測る場所の平均風速と、同じ場所の断面積を組み合わせます。",
       "transform_codes": [
         "format"
       ],
@@ -174,7 +174,7 @@
       "verdict": "incorrect",
       "judgement_span": "風速の速い吹出口の中心を熱線風速計で測定し、吹出面積を掛けて算出する。",
       "error_span": "風速の速い吹出口の中心を熱線風速計で測定し、吹出面積を掛けて算出する。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -190,7 +190,7 @@
       "verdict": "incorrect",
       "judgement_span": "吹出口と吸込口の温度差に空気の比熱を掛けて冷房能力から算出する。",
       "error_span": "吹出口と吸込口の温度差に空気の比熱を掛けて冷房能力から算出する。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -198,7 +198,7 @@
       "verdict": "incorrect",
       "judgement_span": "吹出口と吸込口の温度差に入口空気の比容積を掛けて冷房能力から算出する。",
       "error_span": "吹出口と吸込口の温度差に入口空気の比容積を掛けて冷房能力から算出する。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
   ],
@@ -222,6 +222,34 @@
       "literal": "ニ",
       "meaning": "公式の択一肢ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09",
+        "reason-10",
+        "reason-11",
+        "reason-12",
+        "summary-13"
+      ],
+      "kind": "steps",
+      "title": "空調吹出口の簡易風量測定",
+      "rows": [
+        [
+          "フードを取り付ける",
+          "測定する流れをまとめる"
+        ],
+        [
+          "平均風速を測る",
+          "風車型風速計を使用"
+        ],
+        [
+          "風量を求める",
+          "平均風速 × 測定点の断面積"
+        ]
+      ],
+      "caption": "中心の風速だけを使わない"
     }
   ]
 }

@@ -110,7 +110,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解は、ニ。温度自動膨張弁は、感温筒に封入された冷媒が漏れると、開となる。",
+      "say": "正解はニ。感温筒の冷媒が漏れて膨張弁が開く、という説明が不適切です。",
       "transform_codes": [
         "format",
         "label"
@@ -121,7 +121,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "感温筒の封入冷媒が漏れると弁を開く力が失われ、閉じる方向になります。開となる記述は逆です。",
+      "say": "ニは、感温筒から冷媒が漏れると温度自動膨張弁が開くという説明です。感温筒は、冷媒の温度を感知し、弁を開く力を伝えます。中身が漏れると、その力が弱まって弁は閉じる方向になります。",
       "transform_codes": [
         "format"
       ],
@@ -131,7 +131,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "選択肢、イ。オイルリングの油をかき落とす働きが弱くなり、圧縮室へ上がる油が増えます。",
+      "say": "イのオイルリングは、余分な油をかき落とす部品です。摩耗してその働きが弱まると、上の圧縮室へ油が上がりやすくなります。",
       "transform_codes": [
         "format"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "選択肢、ロ。低流量域では流れが不安定になり、圧力や流量が変動するサージングを起こしやすくなります。",
+      "say": "ロの流量が少ないときのサージングは、ターボ圧縮機の流れが不安定になり、流量や圧力が揺れる現象です。",
       "transform_codes": [
         "format"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "選択肢、ハ。リングからの漏れが増えると実際に送り出せる冷媒量が減り、体積効率が低下します。",
+      "say": "ハのコンプレッションリングは、圧縮機のすき間をふさぎます。摩耗で気体が漏れると、実際に吸い込める量の割合が下がります。",
       "transform_codes": [
         "format"
       ],
@@ -161,7 +161,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": null,
-      "say": "故障時の動きは、正常時に部品を動かす力がどう変わるかから考えます。",
+      "say": "感温筒から弁を開く力が失われると、弁は閉じる側へ向かいます。",
       "transform_codes": [
         "format"
       ],
@@ -171,7 +171,7 @@
   "explanations": [
     {
       "choice_label": "イ",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "往復圧縮機は、オイルリングが摩耗すると、油上がりが多くなる。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -179,15 +179,15 @@
     },
     {
       "choice_label": "ロ",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "ターボ圧縮機は、冷媒の流量が少なくなると、サージング現象を起こしやすい。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "ハ",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "往復圧縮機は、コンプレッションリングが摩耗すると、体積効率が低下する。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -195,9 +195,9 @@
     },
     {
       "choice_label": "ニ",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "温度自動膨張弁は、感温筒に封入された冷媒が漏れると、開となる。",
-      "error_span": "温度自動膨張弁は、感温筒に封入された冷媒が漏れると、開となる。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     }
@@ -222,6 +222,38 @@
       "literal": "ニ",
       "meaning": "公式の択一肢ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09",
+        "reason-10",
+        "reason-11",
+        "reason-12",
+        "summary-13"
+      ],
+      "kind": "table",
+      "title": "冷凍空調機器の不調と原因",
+      "rows": [
+        [
+          "オイルリング摩耗",
+          "油上がり増加"
+        ],
+        [
+          "ターボ圧縮機の低流量",
+          "サージング"
+        ],
+        [
+          "圧縮リング摩耗",
+          "体積効率が下がる"
+        ],
+        [
+          "感温筒の漏れ",
+          "弁を開く力が弱まる"
+        ]
+      ],
+      "caption": "感温筒から漏れると弁は閉じる方向"
     }
   ]
 }

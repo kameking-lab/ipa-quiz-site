@@ -110,7 +110,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解は、イ。セル型消音器は、周波数の低い音に対して効果が大きい。",
+      "say": "正解はイ。セル型消音器が低い周波数に大きな効果を持つ、という説明が不適切です。",
       "transform_codes": [
         "format",
         "label"
@@ -121,7 +121,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "セル型は吸音材を利用し、主に中高周波数域に効果があります。低周波数に大きな効果があるとの説明は不適切です。",
+      "say": "イは、セル型が低い音に特に効くとしています。周波数は音の振動の速さです。セル型では、並んだ流路に吸音材を使い、主に中くらいから高い周波数の音を弱めます。",
       "transform_codes": [
         "format"
       ],
@@ -131,7 +131,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "選択肢、ロ。曲がり部分での反射などを利用して伝わる音を弱める方式です。",
+      "say": "ロの消音エルボは、ダクトの曲がる部分で、音の反射や重なりを利用して音を弱めます。",
       "transform_codes": [
         "format"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "選択肢、ハ。内張りの吸音材によって音のエネルギーを減衰させるため、吸音型に分類されます。",
+      "say": "ハの吸音材内張りダクトは、内側に貼った材料で音のエネルギーを減らします。",
       "transform_codes": [
         "format"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "選択肢、ニ。共鳴器は設計した特定の周波数帯を中心に音を減衰させます。",
+      "say": "ニの共鳴器型は、内部で特定の周波数の音が強く振動する性質を使い、その音を弱めます。",
       "transform_codes": [
         "format"
       ],
@@ -161,7 +161,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": null,
-      "say": "消音器は、弱めたい音の周波数に合う方式を選びます。",
+      "say": "消音器は、減らしたい音の高さと、音を弱める仕組みに合わせて選びます。",
       "transform_codes": [
         "format"
       ],
@@ -171,34 +171,34 @@
   "explanations": [
     {
       "choice_label": "イ",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "セル型消音器は、周波数の低い音に対して効果が大きい。",
-      "error_span": "セル型消音器は、周波数の低い音に対して効果が大きい。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
       "choice_label": "ロ",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "消音エルボは、音の反射と干渉の繰り返しによって音を減衰させる消音器である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "ハ",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "吸音材内張りダクトは、吸音型の消音器である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "ニ",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "共鳴器型消音器は、消音器の内部で音を共鳴させて特定の周波数の音を減衰させる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     }
   ],
@@ -222,6 +222,38 @@
       "literal": "ニ",
       "meaning": "公式の択一肢ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09",
+        "reason-10",
+        "reason-11",
+        "reason-12",
+        "summary-13"
+      ],
+      "kind": "table",
+      "title": "ダクトの消音方式",
+      "rows": [
+        [
+          "セル型",
+          "主に中高音域を吸音"
+        ],
+        [
+          "消音エルボ",
+          "曲がり部で反射などを利用"
+        ],
+        [
+          "吸音材内張り",
+          "内側の材料で音を吸収"
+        ],
+        [
+          "共鳴器型",
+          "特定の周波数を低減"
+        ]
+      ],
+      "caption": "音の高さと弱め方を確認する"
     }
   ]
 }

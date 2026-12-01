@@ -115,7 +115,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解は、ニ。油を黒とする組合せです。",
+      "say": "正解はニ。油を黒とする組み合わせが誤りで、識別色は茶系です。",
       "transform_codes": [
         "format",
         "label"
@@ -126,7 +126,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "油の識別色は茶系で、黒とする組合せは誤りです。黒は蒸気の識別に使われます。",
+      "say": "ニは、油の管を黒で識別するとしています。配管の識別表示は、管の中に何が通っているかを伝える目印です。日本産業規格では、油には茶系の色を使います。",
       "transform_codes": [
         "format"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "選択肢、イ。水の識別色は青で、この組合せは適切です。",
+      "say": "イの水と青の組み合わせは、規格の色分けに合っています。",
       "transform_codes": [
         "format"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "選択肢、ロ。空気の識別色は白で、この組合せは適切です。",
+      "say": "ロの空気と白の組み合わせは、正しい識別表示です。",
       "transform_codes": [
         "format"
       ],
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "選択肢、ハ。ガスの識別色はうすい黄で、この組合せは適切です。",
+      "say": "ハのガスとうすい黄色の組み合わせも、規格の色分けに合っています。",
       "transform_codes": [
         "format"
       ],
@@ -166,7 +166,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": null,
-      "say": "配管の表示色は、中を流れる物質の種類に対応させます。",
+      "say": "管の中身が見えないときは、色分けで物質の種類を見分けます。",
       "transform_codes": [
         "format"
       ],
@@ -176,7 +176,7 @@
   "explanations": [
     {
       "choice_label": "イ",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "水 ― 青",
       "error_span": null,
       "reason_mode": "brief",
@@ -184,7 +184,7 @@
     },
     {
       "choice_label": "ロ",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "空気 ― 白",
       "error_span": null,
       "reason_mode": "brief",
@@ -192,7 +192,7 @@
     },
     {
       "choice_label": "ハ",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "ガス ― うすい黄",
       "error_span": null,
       "reason_mode": "brief",
@@ -200,9 +200,9 @@
     },
     {
       "choice_label": "ニ",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "油 ― 黒",
-      "error_span": "油 ― 黒",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     }
@@ -232,6 +232,38 @@
       "literal": "ニ",
       "meaning": "公式の択一肢ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09",
+        "reason-10",
+        "reason-11",
+        "reason-12",
+        "summary-13"
+      ],
+      "kind": "table",
+      "title": "配管の識別色",
+      "rows": [
+        [
+          "水",
+          "青"
+        ],
+        [
+          "空気",
+          "白"
+        ],
+        [
+          "ガス",
+          "うすい黄"
+        ],
+        [
+          "油",
+          "茶系"
+        ]
+      ],
+      "caption": "油には茶系の色を使う"
     }
   ]
 }

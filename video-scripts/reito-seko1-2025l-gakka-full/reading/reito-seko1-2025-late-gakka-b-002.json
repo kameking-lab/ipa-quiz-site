@@ -110,7 +110,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解は、ハ。温度センサは凝縮器の冷媒入口出口に取り付けて冷媒温度を検知する。",
+      "say": "正解はハ。センサを凝縮器の入口と出口に付ける、という記述が不適切です。",
       "transform_codes": [
         "format",
         "label"
@@ -121,7 +121,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "蒸発器出口の過熱度などを制御するための検知を行います。凝縮器の入口出口に取り付けるとの説明は不適切です。",
+      "say": "ハは、温度センサを凝縮器の入口と出口に付けるとしています。電子膨張弁は、冷媒の通り道を電気で調整する弁です。蒸発器から出た冷媒がどれだけ温まったかなどを測り、流す冷媒の量を調整します。",
       "transform_codes": [
         "format"
       ],
@@ -131,7 +131,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "選択肢、イ。電気信号によって開度を変える機構として、ステッピングモータやソレノイドが用いられます。",
+      "say": "イのステッピングモータや電磁ソレノイドは、電気の指示で弁の開き方を変える機構です。",
       "transform_codes": [
         "format"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "選択肢、ロ。センサで状態を測り、制御部の判断に応じて弁部を動かす構成です。",
+      "say": "ロの弁部、センサ部、制御部は、動かす部品、測る部品、判断する部品に対応します。",
       "transform_codes": [
         "format"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "選択肢、ニ。調節器の制御によって運転状態に合わせた開度調整が可能です。",
+      "say": "ニの調節器を使うと、運転の状態に合わせて弁の開き方を幅広く調整できます。",
       "transform_codes": [
         "format"
       ],
@@ -161,7 +161,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": null,
-      "say": "電子膨張弁は、センサの測定結果を使い、必要な開度に調整します。",
+      "say": "電子膨張弁は、蒸発器の状態を測り、センサの値に合わせて冷媒の流れを調整します。",
       "transform_codes": [
         "format"
       ],
@@ -171,7 +171,7 @@
   "explanations": [
     {
       "choice_label": "イ",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "弁を動かす機構には主にステッピングモータ方式と電磁ソレノイド方式がある。",
       "error_span": null,
       "reason_mode": "brief",
@@ -179,7 +179,7 @@
     },
     {
       "choice_label": "ロ",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "弁制御システムは、弁部、センサ部、制御部から構成される。",
       "error_span": null,
       "reason_mode": "brief",
@@ -187,15 +187,15 @@
     },
     {
       "choice_label": "ハ",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "温度センサは凝縮器の冷媒入口出口に取り付けて冷媒温度を検知する。",
-      "error_span": "温度センサは凝縮器の冷媒入口出口に取り付けて冷媒温度を検知する。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
       "choice_label": "ニ",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "調節器によって幅広い制御特性にすることができる。",
       "error_span": null,
       "reason_mode": "brief",
@@ -222,6 +222,34 @@
       "literal": "ニ",
       "meaning": "公式の択一肢ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09",
+        "reason-10",
+        "reason-11",
+        "reason-12",
+        "summary-13"
+      ],
+      "kind": "steps",
+      "title": "電子膨張弁の制御",
+      "rows": [
+        [
+          "センサ部",
+          "冷媒の状態を測る"
+        ],
+        [
+          "制御部",
+          "必要な弁の開きを決める"
+        ],
+        [
+          "弁部",
+          "電気の指示で冷媒流量を調整"
+        ]
+      ],
+      "caption": "蒸発器側の冷媒の状態を使う"
     }
   ]
 }
