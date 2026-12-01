@@ -117,7 +117,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番、「ヘリコバクター・ピロリ感染が発癌に関与する」です。",
+      "say": "正しいのは三番です。ヘリコバクター・ピロリへの感染が、胃がんの発生に関わります。",
       "transform_codes": [
         "label"
       ],
@@ -127,7 +127,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ヘリコバクター・ピロリの感染が続くと慢性胃炎を起こすことがあり、胃癌の発生に関わります。",
+      "say": "三番は、ヘリコバクター・ピロリの感染が発がんに関わるという内容でした。ピロリ菌は、胃の粘膜にすみつく細菌です。感染が続くと胃の粘膜に炎症が長く残り、胃がんになる危険が高まります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -137,7 +137,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。日本では、胃癌の罹患は女性より男性に多くみられます。",
+      "say": "一番は、胃がんにかかる人は女性に多いという内容でした。日本で胃がんにかかる人数は、女性より男性のほうが多くなっています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -147,7 +147,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。胃癌の年齢調整死亡率は、長期的には低下しています。",
+      "say": "二番は、年齢調整死亡率が増えているという内容でした。これは、人口の年齢構成の違いをそろえて比べる死亡率です。日本の胃がんでは、長期的には低下しています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -157,7 +157,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。肉眼型分類の1型は、隆起した形の進行胃癌です。早期胃癌かどうかは、どの深さまでがんが及んでいるかで判断します。",
+      "say": "四番は、肉眼型分類の一型が早期胃がんだという内容でした。肉眼型は見た目による分類で、ここでいう一型は盛り上がった進行胃がんです。早期かどうかは、胃の壁のどこまでがんが達したかで決まります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -167,7 +167,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "胃癌では、ピロリ菌の持続感染が重要な発癌要因です。",
+      "say": "ピロリ菌による長引く炎症は発がんの危険を高め、早期かどうかはがんが届いた深さで判断します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -178,17 +178,17 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "罹患者は女性に多い。",
-      "error_span": "罹患者は女性に多い。",
+      "judgement_span": "女性に多い",
+      "error_span": "女性に多い",
       "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "年齢調整死亡率は増加している。",
-      "error_span": "年齢調整死亡率は増加している。",
-      "reason_mode": "brief",
+      "judgement_span": "増加している",
+      "error_span": "増加している",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -196,14 +196,14 @@
       "verdict": "correct",
       "judgement_span": "ヘリコバクター・ピロリ感染が発癌に関与する。",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s09"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "肉眼型分類1型は早期胃癌とされる。",
-      "error_span": "肉眼型分類1型は早期胃癌とされる。",
+      "judgement_span": "早期胃癌",
+      "error_span": "早期胃癌",
       "reason_mode": "detailed",
       "covered_by": "s12"
     }
@@ -216,6 +216,58 @@
     {
       "claim": "胃癌の男女別罹患と年齢調整死亡率の推移",
       "source": "https://ganjoho.jp/reg_stat/statistics/stat/cancer/5_stomach.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "steps",
+      "title": "ピロリ菌と胃がんの危険",
+      "rows": [
+        [
+          "感染",
+          "ピロリ菌が胃の粘膜にすみつく"
+        ],
+        [
+          "慢性胃炎",
+          "胃の粘膜の炎症が長引く"
+        ],
+        [
+          "発がん",
+          "胃がんになる危険が高まる"
+        ]
+      ],
+      "caption": "ピロリ菌感染は胃がんの危険因子",
+      "progressive": true
+    },
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "人数・死亡率・胃がんの分類",
+      "rows": [
+        [
+          "1番 罹患数",
+          "日本では男性の方が多い"
+        ],
+        [
+          "2番 年齢調整死亡率",
+          "長期的に低下"
+        ],
+        [
+          "4番 早期の判断",
+          "胃の壁に達した深さで判断"
+        ]
+      ],
+      "caption": "進行胃がんの1型は盛り上がった形",
+      "active": {
+        "s10": 0,
+        "s11": 1,
+        "s12": 2
+      }
     }
   ]
 }

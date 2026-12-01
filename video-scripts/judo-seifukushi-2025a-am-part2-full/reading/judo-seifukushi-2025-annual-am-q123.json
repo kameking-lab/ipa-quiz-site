@@ -117,7 +117,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、化生です。",
+      "say": "円柱上皮が扁平上皮に置き換わる現象は、二番の化生です。",
       "transform_codes": [
         "label"
       ],
@@ -127,7 +127,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "化生では、ある型の成熟した細胞が、別の型の成熟した細胞に置き換わります。慢性炎症が続いて円柱上皮から扁平上皮に置き換わるのは、その例です。",
+      "say": "二番は化生でした。上皮は、体の表面や管の内側をおおう組織です。炎症が長く続き、柱のような形の細胞が平たい細胞に置き換わることがあります。できあがった細胞の種類が変わるのが化生です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -137,7 +137,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。萎縮では、細胞や組織が小さくなります。",
+      "say": "一番は萎縮でした。萎縮では、細胞などが小さくなって、もとの組織が縮みます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -147,7 +147,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。再生は、失われた組織が同じ種類の組織で補われる変化です。",
+      "say": "三番は再生でした。再生では、傷などで失われた部分を、もとと同じ種類の細胞で補います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -157,7 +157,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。過形成は、細胞の数が増える変化です。",
+      "say": "四番は過形成でした。過形成では、ある種類の細胞の数が増えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -167,7 +167,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "上皮の型が変わる場合は化生と呼びます。",
+      "say": "細胞の種類が変われば化生、小さくなれば萎縮、同じ種類で補えば再生、数が増えれば過形成です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -179,7 +179,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "萎縮",
-      "error_span": "萎縮",
+      "error_span": "",
       "reason_mode": "brief",
       "covered_by": "s10"
     },
@@ -195,7 +195,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "再生",
-      "error_span": "再生",
+      "error_span": "",
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -203,9 +203,46 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "過形成",
-      "error_span": "過形成",
+      "error_span": "",
       "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "組織に何が起きたか",
+      "rows": [
+        [
+          "化生",
+          "細胞の種類が変わる"
+        ],
+        [
+          "萎縮",
+          "細胞などが小さくなる"
+        ],
+        [
+          "再生",
+          "同じ種類の細胞で補う"
+        ],
+        [
+          "過形成",
+          "細胞数が増える"
+        ]
+      ],
+      "caption": "円柱上皮から扁平上皮への変化は化生",
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2,
+        "s12": 3
+      }
     }
   ]
 }

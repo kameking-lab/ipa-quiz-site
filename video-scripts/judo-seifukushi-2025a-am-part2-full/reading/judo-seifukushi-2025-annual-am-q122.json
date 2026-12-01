@@ -117,7 +117,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番、消化管毛細血管です。",
+      "say": "漏出性出血が起こりうるのは、三番の消化管毛細血管です。",
       "transform_codes": [
         "label"
       ],
@@ -127,7 +127,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "消化管の毛細血管では、血管壁全体が破れなくても、赤血球が血管の外へ漏れ出ることがあります。大動脈、腎動脈、下大静脈のような太い血管からの出血は、通常、血管壁が破れる破綻性出血です。",
+      "say": "三番は消化管の毛細血管でした。毛細血管は、血液と周りの組織の間で物をやり取りする細い血管です。血液の赤い成分である赤血球が、薄い壁のすき間から外へ漏れることがあります。これが漏出性出血です。一番の大動脈、二番の腎動脈、四番の下大静脈はいずれも太い血管です。こうした血管の壁が破れて起きる出血は、破綻性出血といいます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -137,7 +137,7 @@
       "id": "s10",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "漏出性出血では、毛細血管などから赤血球が漏れ出ます。",
+      "say": "出血の名前を区別するときは、赤血球が壁を漏れ出たのか、血管の壁が破れたのかを考えましょう。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -149,7 +149,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "大動脈",
-      "error_span": "大動脈",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": "s09"
     },
@@ -157,7 +157,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "腎動脈",
-      "error_span": "腎動脈",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": "s09"
     },
@@ -173,9 +173,28 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "下大静脈",
-      "error_span": "下大静脈",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "血管の壁と出血の種類",
+      "rows": [
+        [
+          "漏出性出血",
+          "毛細血管の壁から赤血球が漏れる"
+        ],
+        [
+          "破綻性出血",
+          "血管の壁が破れる"
+        ]
+      ],
+      "caption": "3番は細い血管の壁からの漏出",
+      "progressive": true
     }
   ]
 }

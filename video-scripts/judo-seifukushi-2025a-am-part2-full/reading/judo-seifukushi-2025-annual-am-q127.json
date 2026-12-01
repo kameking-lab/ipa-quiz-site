@@ -117,7 +117,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、骨肉腫です。",
+      "say": "悪性腫瘍に当たるのは、二番の骨肉腫です。",
       "transform_codes": [
         "label"
       ],
@@ -127,7 +127,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "骨肉腫は、腫瘍細胞が骨のもとになる組織を作る悪性腫瘍です。",
+      "say": "二番は骨肉腫でした。腫瘍は、細胞が増え続けてできるかたまりなどを指します。周りの組織に入り込んだり、離れた場所に広がったりする性質を持つものが悪性です。骨肉腫は、腫瘍の細胞が骨のもとになる組織を作る悪性腫瘍です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -137,7 +137,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。横紋筋腫は、骨格筋に似た分化を示す良性腫瘍です。",
+      "say": "一番は横紋筋腫でした。骨格を動かす筋肉に似た特徴がある良性腫瘍です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -147,7 +147,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。神経線維腫は、末梢神経に由来する良性腫瘍です。",
+      "say": "三番は神経線維腫でした。体の各部へ伸びる末梢神経に関わる良性腫瘍です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -157,7 +157,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。血管腫は、血管の増殖によってできる良性の病変です。",
+      "say": "四番は血管腫でした。血管を作る細胞が増えて生じる良性の病変です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -167,7 +167,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "腫瘍名は、由来する組織と良性か悪性かを組にして覚えます。",
+      "say": "この選択肢では、骨を作る特徴を持つ悪性腫瘍が骨肉腫です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -179,7 +179,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "横紋筋腫",
-      "error_span": "横紋筋腫",
+      "error_span": "",
       "reason_mode": "brief",
       "covered_by": "s10"
     },
@@ -188,14 +188,14 @@
       "verdict": "correct",
       "judgement_span": "骨肉腫",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s09"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "神経線維腫",
-      "error_span": "神経線維腫",
+      "error_span": "",
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -203,9 +203,46 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "血管腫",
-      "error_span": "血管腫",
+      "error_span": "",
       "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "腫瘍の分類と特徴",
+      "rows": [
+        [
+          "骨肉腫",
+          "悪性・骨のもとになる組織を作る"
+        ],
+        [
+          "横紋筋腫",
+          "良性・骨格筋に似る"
+        ],
+        [
+          "神経線維腫",
+          "良性・末梢神経に関わる"
+        ],
+        [
+          "血管腫",
+          "良性・血管を作る細胞が増える"
+        ]
+      ],
+      "caption": "2番の骨肉腫が悪性",
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2,
+        "s12": 3
+      }
     }
   ]
 }

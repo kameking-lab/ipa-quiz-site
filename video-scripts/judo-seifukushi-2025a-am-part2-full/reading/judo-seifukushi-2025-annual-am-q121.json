@@ -117,7 +117,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番、ギプス固定です。",
+      "say": "充血の原因とならないのは、四番のギプス固定です。",
       "transform_codes": [
         "label"
       ],
@@ -127,7 +127,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "充血は、動脈から入る血液が増えることです。ギプスの圧迫で静脈血が戻りにくくなって血液がたまるのは、うっ血です。",
+      "say": "四番はギプス固定でした。充血とは、動脈から入る血液が増えることです。ギプスが血管を圧迫して静脈の血液が戻りにくくなると、血液がたまります。これをうっ血といいます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -137,7 +137,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。細菌感染に対する炎症反応では、局所の血管が拡張します。",
+      "say": "一番は細菌感染でした。細菌が入った場所で炎症が起きると、血管が広がり、流れ込む血液が増えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -147,7 +147,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。温熱刺激で皮膚の血管が拡張すると、血流が増えます。",
+      "say": "二番は温熱でした。温められた皮膚では血管が広がり、血液が多く流れ込むことがあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -157,7 +157,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。アルコールの摂取でも、末梢の血管が拡張して皮膚が充血することがあります。",
+      "say": "三番はアルコールの摂取でした。飲酒後に皮膚の血管が広がることがあります。そのとき皮膚に流れ込む血液が増えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -167,7 +167,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "動脈からの流入が増えるのが充血で、静脈への流出が妨げられるのがうっ血です。",
+      "say": "充血は血の入りが増えた状態で、うっ血は血の帰りが滞った状態です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -179,7 +179,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "細菌感染",
-      "error_span": "細菌感染",
+      "error_span": "",
       "reason_mode": "brief",
       "covered_by": "s10"
     },
@@ -187,7 +187,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "温熱",
-      "error_span": "温熱",
+      "error_span": "",
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -195,7 +195,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "アルコール摂取",
-      "error_span": "アルコール摂取",
+      "error_span": "",
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -206,6 +206,53 @@
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "充血とうっ血の違い",
+      "rows": [
+        [
+          "充血",
+          "動脈から入る血液が増える"
+        ],
+        [
+          "うっ血",
+          "静脈から戻る血液が滞る"
+        ]
+      ],
+      "caption": "ギプスの圧迫では静脈の戻りに注目"
+    },
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "血流を増やすきっかけ",
+      "rows": [
+        [
+          "1番 細菌感染",
+          "炎症の起きた場所で血管が広がる"
+        ],
+        [
+          "2番 温熱",
+          "温められた皮膚で血管が広がる"
+        ],
+        [
+          "3番 アルコール摂取",
+          "皮膚の血管が広がることがある"
+        ]
+      ],
+      "caption": "どれも入りの血流が増えうる",
+      "active": {
+        "s10": 0,
+        "s11": 1,
+        "s12": 2
+      }
     }
   ]
 }

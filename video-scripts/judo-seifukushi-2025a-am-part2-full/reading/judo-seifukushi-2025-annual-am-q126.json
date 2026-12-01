@@ -117,7 +117,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番、「ヘルパーティー細胞のうち、シーディー4陽性の細胞が選択的に傷害される」です。",
+      "say": "正解は三番です。シーディー四陽性のヘルパーティー細胞が選択的に傷害されます。",
       "transform_codes": [
         "label"
       ],
@@ -127,7 +127,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エイズの原因となるヒト免疫不全ウイルスは、シーディー4陽性のヘルパーティー細胞などに感染します。ヘルパーティー細胞が減ることで、免疫が低下します。",
+      "say": "三番は、シーディー四陽性のヘルパーティー細胞が傷つくという内容でした。この細胞は、ほかの免疫細胞に指示を出す役を持ちます。エイズの原因となるヒト免疫不全ウイルスは、この細胞などに感染します。この細胞が減ると、体は感染症に対処しにくくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -137,7 +137,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。中心となるのは、ヘルパーティー細胞の減少に伴う細胞性免疫の障害です。",
+      "say": "二番は、液性免疫系が障害されるという内容でした。液性免疫とは、抗体など体液中の物質を使う防御です。この問で注目するのは、免疫を指揮するティー細胞が減ることで、細胞性免疫に大きな障害が生じる点です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -147,7 +147,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。感染して抗体が作られ、検査で検出できるようになるまでには時間がかかります。",
+      "say": "四番は、感染直後に抗体検査が陽性になるという内容でした。感染から抗体が作られ、検査で見つかる量になるまでには時間がかかります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -157,7 +157,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "この病気の免疫低下は、シーディー4陽性のヘルパーティー細胞の減少と結び付けて覚えます。",
+      "say": "エイズでは、免疫の指示役であるヘルパーティー細胞の減少に注目しましょう。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -168,23 +168,23 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "細菌感染が原因となる。",
-      "error_span": "細菌感染が原因となる。",
+      "judgement_span": "細菌感染",
+      "error_span": "細菌感染",
       "reason_mode": "omitted_trivial",
       "covered_by": "s09"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "液性免疫系が障害される。",
-      "error_span": "液性免疫系が障害される。",
-      "reason_mode": "brief",
+      "judgement_span": "液性免疫系",
+      "error_span": "液性免疫系",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "ヘルパー（CD4+）T細胞が選択的に傷害される。",
+      "judgement_span": "選択的に傷害される",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "s09"
@@ -192,9 +192,9 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "感染直後に抗体が陽性になる。",
-      "error_span": "感染直後に抗体が陽性になる。",
-      "reason_mode": "brief",
+      "judgement_span": "感染直後",
+      "error_span": "感染直後",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     }
   ],
@@ -218,6 +218,52 @@
     {
       "claim": "HIV抗体検査のウインドウ期",
       "source": "https://www.cdc.gov/hiv/testing/index.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "steps",
+      "title": "HIV感染と免疫の低下",
+      "rows": [
+        [
+          "感染",
+          "HIVがCD4陽性のヘルパーT細胞などに感染"
+        ],
+        [
+          "減少",
+          "免疫の指示を出す細胞が減る"
+        ],
+        [
+          "影響",
+          "感染症に対処する力が低下する"
+        ]
+      ],
+      "caption": "3番の細胞が免疫の指示役",
+      "progressive": true
+    },
+    {
+      "after_segment": [
+        "s10",
+        "s11"
+      ],
+      "kind": "table",
+      "title": "免疫の種類と検査の時期",
+      "rows": [
+        [
+          "2番 液性免疫",
+          "抗体など体液中の物質で防御"
+        ],
+        [
+          "4番 抗体検査",
+          "検出可能になるまで時間がかかる"
+        ]
+      ],
+      "caption": "障害の中心と検査の時期をそれぞれ確認",
+      "active": {
+        "s10": 0,
+        "s11": 1
+      }
     }
   ]
 }

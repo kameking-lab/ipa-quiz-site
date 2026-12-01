@@ -117,7 +117,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番、好中球です。",
+      "say": "急性炎症の指標になる細胞は、三番の好中球です。",
       "transform_codes": [
         "label"
       ],
@@ -127,7 +127,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "好中球は炎症の早期に組織へ移動し、細菌などを取り込みます。このため急性炎症の代表的な細胞指標です。",
+      "say": "三番は好中球でした。急性炎症とは、感染やけがに対して短い時間で起きる反応です。好中球は白血球の一種で、炎症の初めに血液から組織へ移ります。そこで細菌などを取り込みます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -137,7 +137,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。マクロファージは、異物の取り込みや抗原提示を担い、慢性炎症でも重要です。",
+      "say": "一番はマクロファージでした。マクロファージは異物や傷んだ細胞を片づけます。長く続く炎症でもよく働きます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -147,7 +147,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。形質細胞は抗体を作り、慢性炎症でよくみられます。",
+      "say": "二番は形質細胞でした。形質細胞は、特定の異物に結びつく目印となる抗体を作ります。長く続く炎症でよく見られます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -157,7 +157,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。リンパ球は抗原に対する特異的な免疫反応に関わり、慢性炎症でも目立ちます。",
+      "say": "四番はリンパ球でした。リンパ球は特定の標的を見分けて反応する白血球で、長く続く炎症でも目立ちます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -167,7 +167,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "炎症の経過を考えるときは、どの時期にどの細胞が集まるかを見ます。",
+      "say": "炎症が起きたばかりの組織で目印になるのは、早く集まる好中球です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -179,7 +179,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "マクロファージ",
-      "error_span": "マクロファージ",
+      "error_span": "",
       "reason_mode": "brief",
       "covered_by": "s10"
     },
@@ -187,7 +187,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "形質細胞",
-      "error_span": "形質細胞",
+      "error_span": "",
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -203,9 +203,46 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "リンパ球",
-      "error_span": "リンパ球",
+      "error_span": "",
       "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "炎症に関わる細胞",
+      "rows": [
+        [
+          "好中球",
+          "急性炎症の早い時期に集まる"
+        ],
+        [
+          "マクロファージ",
+          "異物や傷んだ細胞を片づける"
+        ],
+        [
+          "形質細胞",
+          "抗体を作る"
+        ],
+        [
+          "リンパ球",
+          "特定の標的を見分ける"
+        ]
+      ],
+      "caption": "まず炎症の時間経過を押さえる",
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2,
+        "s12": 3
+      }
     }
   ]
 }
