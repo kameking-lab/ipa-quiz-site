@@ -1,0 +1,269 @@
+{
+  "question_id": "chori-kansai-2023-annual-gakka-q60",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kouiki-kansai.jp/material/files/group/12/05c-mondai.pdf#page=25",
+    "answer_url": "https://www.kouiki-kansai.jp/material/files/group/12/05c-mondai.pdf#page=26",
+    "law_reference_date": "2023-07-09"
+  },
+  "original": {
+    "prompt": "国内における食品ロスの現状に関する記述として、誤っているものを一つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "国民 1 人当たりに換算すると、お茶碗1杯分の食べ物が毎日捨てられている。"
+      },
+      {
+        "label_official": "2",
+        "text": "食べ物の可食部分を過剰除去すると、食品ロスは増加する。"
+      },
+      {
+        "label_official": "3",
+        "text": "食品ロスの約 80％は、一般家庭から出てくる。"
+      },
+      {
+        "label_official": "4",
+        "text": "食品ロスの削減を目的とした法律が存在する。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "国内について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問60。国内。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "国内における食品ロスの現状に関する記述として、誤っているものを一つ選べ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。国民1人当たりに換算すると、お茶碗1杯分の食べ物が毎日捨てられている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。食べ物の可食部分を過剰除去すると、食品ロスは増加する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。食品ロスの約80パーセントは、一般家庭から出てくる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。食品ロスの削減を目的とした法律が存在する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "国内について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。食品ロスの約80パーセントは、一般家庭から出てくる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、食品ロスの約80パーセントは、一般家庭から出てくる、という内容でした。食品ロスとは、食べられるのに捨てられる食品です。家庭からの食品ロスは全体のおおむね半分で、約80パーセントではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、国民1人当たりに換算すると、お茶碗1杯分の食べ物が毎日捨てられている、という内容でした。当時の推計を1人1日当たりに換算すると、茶碗およそ1杯分に相当した。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、食べ物の可食部分を過剰除去すると、食品ロスは増加する、という内容でした。食べられる部分を余分に捨てると食品ロスに計上されます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、食品ロスの削減を目的とした法律が存在する、という内容でした。食品ロスの削減の推進に関する法律が、2019年に施行された。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "家庭からの食品ロスは全体のおおむね半分で、約80パーセントではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "国民 1 人当たりに換算すると、お茶碗1杯分の食べ物が毎日捨てられている。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "食べ物の可食部分を過剰除去すると、食品ロスは増加する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "食品ロスの約 80％は、一般家庭から出てくる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "食品ロスの削減を目的とした法律が存在する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "title": "問60。国内。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "国内",
+      "rows": [
+        [
+          "3番",
+          "家庭からの食品ロスは全体のおおむね半分で、約80％ではない"
+        ],
+        [
+          "1番",
+          "当時の推計を1人1日当たりに換算すると、茶碗およそ1杯分に相当した"
+        ],
+        [
+          "2番",
+          "食べられる部分を余分に捨てると食品ロスに計上される"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      },
+      "caption": "国内"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "％",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "パーセント"
+    }
+  ]
+}

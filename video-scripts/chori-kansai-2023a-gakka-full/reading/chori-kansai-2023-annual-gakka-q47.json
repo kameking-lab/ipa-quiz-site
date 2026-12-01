@@ -1,0 +1,269 @@
+{
+  "question_id": "chori-kansai-2023-annual-gakka-q47",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kouiki-kansai.jp/material/files/group/12/05c-mondai.pdf#page=20",
+    "answer_url": "https://www.kouiki-kansai.jp/material/files/group/12/05c-mondai.pdf#page=26",
+    "law_reference_date": "2023-07-09"
+  },
+  "original": {
+    "prompt": "ビーフステーキの焼き加減について、生焼けから完全に加熱された状態まで正しい順に並べているものを一つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ウェルダン → ベリーウェルダン → ミディアム → レア"
+      },
+      {
+        "label_official": "2",
+        "text": "レア → ウェルダン → ミディアム → ベリーウェルダン"
+      },
+      {
+        "label_official": "3",
+        "text": "ミディアム → レア → ベリーウェルダン → ウェルダン"
+      },
+      {
+        "label_official": "4",
+        "text": "レア → ミディアム → ウェルダン → ベリーウェルダン"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "ビーフステーキの焼き加減について、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問47。ビーフステーキの焼き加減。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ビーフステーキの焼き加減について、生焼けから完全に加熱された状態まで正しい順に並べているものを一つ選べ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ウェルダン、次に、ベリーウェルダン、次に、ミディアム、次に、レア。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。レア、次に、ウェルダン、次に、ミディアム、次に、ベリーウェルダン。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ミディアム、次に、レア、次に、ベリーウェルダン、次に、ウェルダン。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。レア、次に、ミディアム、次に、ウェルダン、次に、ベリーウェルダン。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ビーフステーキの焼き加減について、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。レア、次に、ミディアム、次に、ウェルダン、次に、ベリーウェルダン。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、レア、次に、ミディアム、次に、ウェルダン、次に、ベリーウェルダン、という内容でした。加熱が浅い順にレア、ミディアム、ウェルダン、ベリーウェルダンと並ぶ。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、ウェルダン、次に、ベリーウェルダン、次に、ミディアム、次に、レア、という内容でした。レアは加熱の浅い段階で、ウェルダンより先に位置します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、レア、次に、ウェルダン、次に、ミディアム、次に、ベリーウェルダン、という内容でした。ミディアムはウェルダンより加熱の浅い段階です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、ミディアム、次に、レア、次に、ベリーウェルダン、次に、ウェルダン、という内容でした。レアはミディアムより浅く、ベリーウェルダンはウェルダンより深く加熱した状態です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "加熱が浅い順にレア、ミディアム、ウェルダン、ベリーウェルダンと並ぶ。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ウェルダン → ベリーウェルダン → ミディアム → レア",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "レア → ウェルダン → ミディアム → ベリーウェルダン",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ミディアム → レア → ベリーウェルダン → ウェルダン",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "レア → ミディアム → ウェルダン → ベリーウェルダン",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    }
+  ],
+  "title": "問47。ビーフステーキの焼き加減。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "ビーフステーキの焼き加減",
+      "rows": [
+        [
+          "4番",
+          "加熱が浅い順にレア、ミディアム、ウェルダン、ベリーウェルダンと並ぶ"
+        ],
+        [
+          "1番",
+          "レアは加熱の浅い段階で、ウェルダンより先に位置する"
+        ],
+        [
+          "2番",
+          "ミディアムはウェルダンより加熱の浅い段階である"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      },
+      "caption": "ビーフステーキの焼き加減"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "→",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "から次へ"
+    }
+  ]
+}
