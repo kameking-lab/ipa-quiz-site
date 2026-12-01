@@ -1,0 +1,227 @@
+{
+  "question_id": "kyusui-2023-annual-gakka-q21",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kyuukou.or.jp/shiken/file-r05/file-r05_gakka-01.pdf",
+    "answer_url": "https://www.kyuukou.or.jp/shiken/file-r05/file-r05_seitou-num.pdf"
+  },
+  "original": {
+    "prompt": "水道法施行令第6条（給水装置の構造及び材質の基準）の記述のうち、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "配水管への取付口における給水管の口径は、当該給水装置による水の使用量に比し、著しく過大でないこと。"
+      },
+      {
+        "label_official": "2",
+        "text": "配水管の流速に影響を及ぼすおそれのあるポンプに直接連結されていないこと。"
+      },
+      {
+        "label_official": "3",
+        "text": "水圧、土圧その他荷重に対して充分な耐力を有し、かつ、水が汚染され、又は漏れるおそれがないものであること。"
+      },
+      {
+        "label_official": "4",
+        "text": "水槽、プール、流しその他水を入れ、又は受ける器具、施設等に給水する給水装置にあつては、水の逆流を防止するための適当な措置が講ぜられていること。"
+      }
+    ],
+    "answer_official_label": "2",
+    "question_label": "21"
+  },
+  "ask": {
+    "text": "水道法施行令に照らし、給水装置の構造及び性能について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q21.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。給水装置の構造及び性能。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "水道法施行令第6条、給水装置の構造及び材質の基準、の記述のうち、誤っているものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。配水管への取付口における給水管の口径は、当該給水装置による水の使用量に比し、著しく過大でないこと。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q21.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。配水管の流速に影響を及ぼすおそれのあるポンプに直接連結されていないこと。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q21.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。水圧、土圧その他荷重に対して充分な耐力を有し、かつ、水が汚染され、又は漏れるおそれがないものであること。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q21.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。水槽、プール、流しその他水を入れ、又は受ける器具、施設等に給水する給水装置にあつては、水の逆流を防止するための適当な措置が講ぜられていること。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q21.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "水道法施行令に照らし、給水装置の構造及び性能について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。配水管の流速に影響を及ぼすおそれのあるポンプに直接連結されていないこと。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q21.09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「配水管の流速に影響を及ぼすおそれのあるポンプに直接連結されていないこと」という内容でした。禁止されているのは配水管の水圧に影響を及ぼすおそれのあるポンプとの直接連結で、流速への影響とする記述が誤り。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q21.10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「配水管への取付口における給水管の口径は、当該給水装置による水の使用量に比し、著しく過大でないこと」という内容でした。見込まれる使用量に比べて取付口での給水管の口径が著しく大きくならないことが求められる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q21.11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「水圧、土圧その他荷重に対して充分な耐力を有し、かつ、水が汚染され、又は漏れるおそれがないものであること」という内容でした。管にかかる水圧、地中の土圧などに耐え、汚染や漏水を防げるものでなければならない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q21.12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「水槽、プール、流しその他水を入れ、又は受ける器具」という内容でした。水槽等への給水では、吐水口空間の確保など適切な逆流防止措置を講ずる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q21.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "禁止されているのは配水管の水圧に影響を及ぼすおそれのあるポンプとの直接連結で、流速への影響とする記述が誤り。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "配水管への取付口における給水管の口径は、当該給水装置による水の使用量に比し、著しく過大でないこと。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q21.10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "配水管の流速に影響を及ぼすおそれのあるポンプに直接連結されていないこと。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q21.09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "水圧、土圧その他荷重に対して充分な耐力を有し、かつ、水が汚染され、又は漏れるおそれがないものであること。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q21.11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "水槽、プール、流しその他水を入れ、又は受ける器具、施設等に給水する給水装置にあつては、水の逆流を防止するための適当な措置が講ぜられていること。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q21.12"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "設問と解説の照合資料",
+      "source": "https://laws.e-gov.go.jp/law/332CO0000000336"
+    }
+  ]
+}

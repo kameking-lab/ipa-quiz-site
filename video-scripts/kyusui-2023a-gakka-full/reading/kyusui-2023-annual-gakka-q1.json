@@ -1,0 +1,293 @@
+{
+  "question_id": "kyusui-2023-annual-gakka-q1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kyuukou.or.jp/shiken/file-r05/file-r05_gakka-01.pdf",
+    "answer_url": "https://www.kyuukou.or.jp/shiken/file-r05/file-r05_seitou-num.pdf"
+  },
+  "original": {
+    "prompt": "水道施設とその機能に関する次の組み合わせのうち、不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "導水施設・・・取水した原水を浄水場に導く。"
+      },
+      {
+        "label_official": "2",
+        "text": "貯水施設・・・処理が終わった浄水を貯留する。"
+      },
+      {
+        "label_official": "3",
+        "text": "取水施設・・・水道の水源から原水を取り入れる。"
+      },
+      {
+        "label_official": "4",
+        "text": "配水施設・・・一般の需要に応じ、必要な浄水を供給する。"
+      },
+      {
+        "label_official": "5",
+        "text": "浄水施設・・・原水を人の飲用に適する水に処理する。"
+      }
+    ],
+    "answer_official_label": "2",
+    "question_label": "1"
+  },
+  "ask": {
+    "text": "水道施設について、不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q1.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。水道施設。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "水道施設とその機能に関する次の組み合わせのうち、不適当なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。導水施設、取水した原水を浄水場に導く。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。貯水施設、処理が終わった浄水を貯留する。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。取水施設、水道の水源から原水を取り入れる。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。配水施設、一般の需要に応じ、必要な浄水を供給する。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。浄水施設、原水を人の飲用に適する水に処理する。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "水道施設について、不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。貯水施設、処理が終わった浄水を貯留する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q1.10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「貯水施設、処理が終わった浄水を貯留する」という内容でした。貯水施設が貯えるのは原水であり、処理後の浄水を貯えるのは配水池などです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q1.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「導水施設、取水した原水を浄水場に導く」という内容でした。導水施設は取水施設から浄水場まで原水を送る。処理済みの水を送る送水と区別する。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q1.12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「取水施設、水道の水源から原水を取り入れる」という内容でした。取水施設は、河川や地下水などの水源から水道に使う原水を取り入れる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q1.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「配水施設、一般の需要に応じ、必要な浄水を供給する」という内容でした。配水施設は、処理された水を配水管網などで需要者の給水区域に届ける。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q1.14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「浄水施設、原水を人の飲用に適する水に処理する」という内容でした。浄水施設は、原水を処理して飲用に適する水質にする。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q1.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "貯水施設が貯えるのは原水であり、処理後の浄水を貯えるのは配水池などです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "導水施設・・・取水した原水を浄水場に導く。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q1.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "貯水施設・・・処理が終わった浄水を貯留する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1.10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "取水施設・・・水道の水源から原水を取り入れる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q1.12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "配水施設・・・一般の需要に応じ、必要な浄水を供給する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q1.13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "浄水施設・・・原水を人の飲用に適する水に処理する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q1.14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q1.10",
+        "q1.15"
+      ],
+      "kind": "compare",
+      "title": "水道施設",
+      "rows": [
+        [
+          "1番",
+          "導水施設、取水した原水を浄水場に導く"
+        ],
+        [
+          "2番",
+          "貯水施設、処理が終わった浄水を貯留する"
+        ],
+        [
+          "3番",
+          "取水施設、水道の水源から原水を取り入れる"
+        ],
+        [
+          "4番",
+          "配水施設、一般の需要に応じ、必要な浄水を供給する"
+        ]
+      ],
+      "caption": "正解は2番"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・・・",
+      "meaning": "、",
+      "reading": "、"
+    }
+  ]
+}
