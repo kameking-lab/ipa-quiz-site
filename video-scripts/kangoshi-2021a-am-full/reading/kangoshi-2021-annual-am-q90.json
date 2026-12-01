@@ -1,0 +1,129 @@
+{
+  "question_id": "kangoshi-2021-annual-am-q90",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220421-05a_01.pdf#page=37",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220421-05seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "100mg/5mL と表記された注射薬を75mg与薬するのに必要な薬液量を求めよ。ただし、小数点以下第2位を四捨五入すること。\n\n解答：①．② mL",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "3.8"
+  },
+  "ask": {
+    "text": "100mg/5mL と表記された注射薬を75mg与薬するのに必要な薬液量を求めよ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問90。看護師。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "100ミリグラム割る5ミリリットル と表記された注射薬を75ミリグラム与薬するのに必要な薬液量を求めよ。ただし、小数点以下第2位を四捨五入すること。解答、番号1、．番号2、 mL。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "100ミリグラム割る5ミリリットル と表記された注射薬を75ミリグラム与薬するのに必要な薬液量を求めよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "正解は3.8ミリリットルです。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3.8"
+    },
+    {
+      "id": "reason-value",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件を整理します。100ミリグラム。5ミリリットル。75ミリグラム。濃度は100わる5イコール20ミリグラム割るmLなので、75ミリグラムに必要な量は75わる20イコール3.75ミリリットルです。小数点以下第2位を四捨五入すると3.8ミリリットルになります。公式正答表の「38」は、解答欄番号1、が3、番号2、が8であることを示しています。公式問題、公式正答。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3.8"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "3.8",
+      "verdict": "correct",
+      "judgement_span": "3.8",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-value"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-value"
+      ],
+      "kind": "calc",
+      "title": "看護師",
+      "rows": [
+        [
+          "手順1",
+          "100÷5＝20mg"
+        ],
+        [
+          "手順2",
+          "小数点以下第2位を四捨五入すると3.8mLになります"
+        ],
+        [
+          "手順3",
+          "公式正答表の「38」は、解答欄①が3、②が8であることを示しています"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        {
+          "label": "条件1",
+          "value": "100 mg"
+        },
+        {
+          "label": "条件2",
+          "value": "5 mL"
+        },
+        {
+          "label": "条件3",
+          "value": "75 mg"
+        }
+      ]
+    }
+  ]
+}
