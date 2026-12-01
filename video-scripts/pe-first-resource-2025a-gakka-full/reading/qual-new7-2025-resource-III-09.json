@@ -6,33 +6,32 @@
     "answer_url": "https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf#page=10"
   },
   "original": {
-    "prompt": "岩盤斜面の安定性に関する次の記述の、に入る語句の組合せとして、最も適切なものはどれか。",
+    "prompt": "岩盤斜面の安定性に関する次の記述の空欄に入る語句の組合せとして、最も適切なものはどれか。",
     "conditions": [
       "岩盤斜面の安定性では、斜面と不連続面の方向の幾何学的関係が重要である。",
-      "斜面の傾斜が不連続面の傾斜と同じ方向の場合をa,逆方向の場合をbと呼ぶ。",
-      "aでは、cが起こりやすく、bでは、斜面と不連続面が急傾斜の場合はが起こりやすい。",
-      "abcd"
+      "斜面の傾斜が不連続面の傾斜と同じ方向の場合を［a］、逆方向の場合を［b］と呼ぶ。",
+      "［a］では、［c］が起こりやすく、［b］では、斜面と不連続面が急傾斜の場合は［d］が起こりやすい。"
     ],
     "choices": [
       {
         "label_official": "①",
-        "text": "受け盤流れ盤トップリング崩壊平面すベり崩壊"
+        "text": "［a］ 受け盤。［b］ 流れ盤。［c］ トップリング崩壊。［d］ 平面すべり崩壊。"
       },
       {
         "label_official": "②",
-        "text": "受け盤流れ盤平面すベり崩壊トップリング崩壊"
+        "text": "［a］ 受け盤。［b］ 流れ盤。［c］ 平面すべり崩壊。［d］ トップリング崩壊。"
       },
       {
         "label_official": "③",
-        "text": "流れ盤受け盤トップリング崩壊プロック崩壊"
+        "text": "［a］ 流れ盤。［b］ 受け盤。［c］ トップリング崩壊。［d］ ブロック崩壊。"
       },
       {
         "label_official": "④",
-        "text": "流れ盤受け盤平面すベり崩壊トップリング崩壊"
+        "text": "［a］ 流れ盤。［b］ 受け盤。［c］ 平面すべり崩壊。［d］ トップリング崩壊。"
       },
       {
         "label_official": "⑤",
-        "text": "流れ盤受け盤ブロック崩壊平面すベり崩壊"
+        "text": "［a］ 流れ盤。［b］ 受け盤。［c］ ブロック崩壊。［d］ 平面すべり崩壊。"
       }
     ],
     "answer_official_label": "④"
@@ -57,7 +56,7 @@
       "id": "prompt-1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "岩盤斜面の安定性に関する次の記述の、に入る語句の組合せとして、最も適切なものはどれか。",
+      "say": "岩盤斜面の安定性に関する次の記述の空欄に入る語句の組合せとして、最も適切なものはどれか。",
       "transform_codes": [
         "format"
       ],
@@ -77,7 +76,7 @@
       "id": "condition-2",
       "role": "condition",
       "source_ref": "conditions[1]",
-      "say": "斜面の傾斜が不連続面の傾斜と同じ方向の場合をエー、逆方向の場合をビーと呼ぶ。",
+      "say": "斜面の傾斜が不連続面の傾斜と同じ方向の場合を空欄エー、逆方向の場合を空欄ビーと呼ぶ。",
       "transform_codes": [
         "format",
         "label"
@@ -88,7 +87,7 @@
       "id": "condition-3",
       "role": "condition",
       "source_ref": "conditions[2]",
-      "say": "エーでは、シーが起こりやすく、ビーでは、斜面と不連続面が急傾斜の場合はが起こりやすい。",
+      "say": "空欄エーでは、空欄シーが起こりやすく、空欄ビーでは、斜面と不連続面が急傾斜の場合は空欄ディーが起こりやすい。",
       "transform_codes": [
         "format",
         "label"
@@ -96,23 +95,14 @@
       "choice_label": null
     },
     {
-      "id": "condition-4",
-      "role": "condition",
-      "source_ref": "conditions[3]",
-      "say": "abcd。",
-      "transform_codes": [
-        "format"
-      ],
-      "choice_label": null
-    },
-    {
       "id": "choice-1",
       "role": "choice",
       "source_ref": "choices[①]",
-      "say": "1番。受け盤流れ盤トップリング崩壊平面すベり崩壊。",
+      "say": "1番。空欄エー 受け盤。空欄ビー 流れ盤。空欄シー トップリング崩壊。空欄ディー 平面すべり崩壊。",
       "transform_codes": [
         "label",
-        "format"
+        "format",
+        "oral_syntax"
       ],
       "choice_label": "①"
     },
@@ -120,10 +110,11 @@
       "id": "choice-2",
       "role": "choice",
       "source_ref": "choices[②]",
-      "say": "2番。受け盤流れ盤平面すベり崩壊トップリング崩壊。",
+      "say": "2番。空欄エー 受け盤。空欄ビー 流れ盤。空欄シー 平面すべり崩壊。空欄ディー トップリング崩壊。",
       "transform_codes": [
         "label",
-        "format"
+        "format",
+        "oral_syntax"
       ],
       "choice_label": "②"
     },
@@ -131,10 +122,11 @@
       "id": "choice-3",
       "role": "choice",
       "source_ref": "choices[③]",
-      "say": "3番。流れ盤受け盤トップリング崩壊プロック崩壊。",
+      "say": "3番。空欄エー 流れ盤。空欄ビー 受け盤。空欄シー トップリング崩壊。空欄ディー ブロック崩壊。",
       "transform_codes": [
         "label",
-        "format"
+        "format",
+        "oral_syntax"
       ],
       "choice_label": "③"
     },
@@ -142,10 +134,11 @@
       "id": "choice-4",
       "role": "choice",
       "source_ref": "choices[④]",
-      "say": "4番。流れ盤受け盤平面すベり崩壊トップリング崩壊。",
+      "say": "4番。空欄エー 流れ盤。空欄ビー 受け盤。空欄シー 平面すべり崩壊。空欄ディー トップリング崩壊。",
       "transform_codes": [
         "label",
-        "format"
+        "format",
+        "oral_syntax"
       ],
       "choice_label": "④"
     },
@@ -153,10 +146,11 @@
       "id": "choice-5",
       "role": "choice",
       "source_ref": "choices[⑤]",
-      "say": "5番。流れ盤受け盤ブロック崩壊平面すベり崩壊。",
+      "say": "5番。空欄エー 流れ盤。空欄ビー 受け盤。空欄シー ブロック崩壊。空欄ディー 平面すべり崩壊。",
       "transform_codes": [
         "label",
-        "format"
+        "format",
+        "oral_syntax"
       ],
       "choice_label": "⑤"
     },
@@ -174,7 +168,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[④]",
-      "say": "正解は4番。流れ盤受け盤平面すベり崩壊トップリング崩壊の肢です。",
+      "say": "正解は4番。空欄エー 流れ盤。空欄ビー 受け盤。空欄シー 平面すべり崩壊。空欄ディー トップリング崩壊の肢です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -260,31 +254,31 @@
     {
       "choice_label": "①",
       "verdict": "incorrect",
-      "judgement_span": "受け盤流れ盤トップリング崩壊平面すベり崩壊",
-      "error_span": "受け盤流れ盤トップリング崩壊平面すベり崩壊",
+      "judgement_span": "［a］ 受け盤。［b］ 流れ盤。［c］ トップリング崩壊。［d］ 平面すべり崩壊。",
+      "error_span": "［a］ 受け盤。［b］ 流れ盤。［c］ トップリング崩壊。［d］ 平面すべり崩壊。",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "②",
       "verdict": "incorrect",
-      "judgement_span": "受け盤流れ盤平面すベり崩壊トップリング崩壊",
-      "error_span": "受け盤流れ盤平面すベり崩壊トップリング崩壊",
+      "judgement_span": "［a］ 受け盤。［b］ 流れ盤。［c］ 平面すべり崩壊。［d］ トップリング崩壊。",
+      "error_span": "［a］ 受け盤。［b］ 流れ盤。［c］ 平面すべり崩壊。［d］ トップリング崩壊。",
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "③",
       "verdict": "incorrect",
-      "judgement_span": "流れ盤受け盤トップリング崩壊プロック崩壊",
-      "error_span": "流れ盤受け盤トップリング崩壊プロック崩壊",
+      "judgement_span": "［a］ 流れ盤。［b］ 受け盤。［c］ トップリング崩壊。［d］ ブロック崩壊。",
+      "error_span": "［a］ 流れ盤。［b］ 受け盤。［c］ トップリング崩壊。［d］ ブロック崩壊。",
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "④",
       "verdict": "correct",
-      "judgement_span": "流れ盤受け盤平面すベり崩壊トップリング崩壊",
+      "judgement_span": "［a］ 流れ盤。［b］ 受け盤。［c］ 平面すべり崩壊。［d］ トップリング崩壊。",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-correct"
@@ -292,13 +286,33 @@
     {
       "choice_label": "⑤",
       "verdict": "incorrect",
-      "judgement_span": "流れ盤受け盤ブロック崩壊平面すベり崩壊",
-      "error_span": "流れ盤受け盤ブロック崩壊平面すベり崩壊",
+      "judgement_span": "［a］ 流れ盤。［b］ 受け盤。［c］ ブロック崩壊。［d］ 平面すべり崩壊。",
+      "error_span": "［a］ 流れ盤。［b］ 受け盤。［c］ ブロック崩壊。［d］ 平面すべり崩壊。",
       "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
   "symbols": [
+    {
+      "literal": "［a］",
+      "meaning": "穴埋めの欄",
+      "reading": "空欄エー"
+    },
+    {
+      "literal": "［b］",
+      "meaning": "穴埋めの欄",
+      "reading": "空欄ビー"
+    },
+    {
+      "literal": "［c］",
+      "meaning": "穴埋めの欄",
+      "reading": "空欄シー"
+    },
+    {
+      "literal": "［d］",
+      "meaning": "穴埋めの欄",
+      "reading": "空欄ディー"
+    },
     {
       "literal": "a",
       "meaning": "英字・略語",
@@ -318,6 +332,13 @@
       "literal": "d",
       "meaning": "英字・略語",
       "reading": "ディー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "table",
+      "audio_mode": "full"
     }
   ]
 }
