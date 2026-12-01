@@ -127,7 +127,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。18です。",
+      "say": "正解はイ。酸素欠乏は、酸素濃度が18パーセント未満の状態です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -138,7 +138,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "酸素濃度18パーセント未満という定義を選びます。",
+      "say": "イの「18」が、酸素欠乏症等防止規則で使う境界です。酸素欠乏は、呼吸に必要な酸素が空気中で少ない状態です。ここでの未満は、その値を含まないという意味です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -148,7 +148,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "酸素欠乏の定義は、18パーセント以下ではなく、18パーセント未満です。",
+      "say": "法令の定義では、18パーセントちょうどを未満には含めません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -161,7 +161,7 @@
       "verdict": "correct",
       "judgement_span": "18",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
@@ -205,6 +205,23 @@
     {
       "claim": "酸素欠乏は空気中の酸素の濃度が18パーセント未満。",
       "source": "https://laws.e-gov.go.jp/law/347M50002000042"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "酸素欠乏の定義",
+      "rows": [
+        [
+          "酸素濃度",
+          "18 %未満"
+        ],
+        [
+          "18 %ちょうど",
+          "定義の範囲には含まれない"
+        ]
+      ]
     }
   ]
 }

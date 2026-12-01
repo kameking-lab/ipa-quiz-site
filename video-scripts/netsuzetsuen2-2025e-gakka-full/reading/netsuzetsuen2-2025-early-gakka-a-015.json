@@ -84,7 +84,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "正解はばつ。厚さ85ミリメートルの配管用保冷材を、通常は1層で施工するという点が誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -95,7 +95,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "施工厚さ85ミリメートルの保冷材を通常単層で施工するとする点が誤りです。",
+      "say": "「管や継手に85ミリメートルの厚さを、1層で付ける」とありました。複数の層に分けて継ぎ目をずらすと、内側から外側に隙間が続くのを防げます。この厚さでは保冷材を重ねて施工します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -105,7 +105,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "施工厚さによる層構成の違いを問う記述です。",
+      "say": "厚い保冷材は、厚さだけでなく、層と層の継ぎ目の位置も考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -116,15 +116,15 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "日本産業規格(JIS)の保温保冷工事施工標準によれば、配管及び継手類の保冷施工において、保冷材の施工厚さが85 mmの場合は、通常、単層で施工する。",
-      "error_span": "日本産業規格(JIS)の保温保冷工事施工標準によれば、配管及び継手類の保冷施工において、保冷材の施工厚さが85 mmの場合は、通常、単層で施工する。",
+      "judgement_span": "施工厚さが85 mmの場合は、通常、単層で施工する",
+      "error_span": "施工厚さが85 mmの場合は、通常、単層で施工する",
       "reason_mode": "omitted_trivial",
       "covered_by": "s07"
     },
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "日本産業規格(JIS)の保温保冷工事施工標準によれば、配管及び継手類の保冷施工において、保冷材の施工厚さが85 mmの場合は、通常、単層で施工する。",
+      "judgement_span": "施工厚さが85 mmの場合は、通常、単層で施工する",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s07"
@@ -156,6 +156,23 @@
     {
       "claim": "配管の保冷材の層構成の判定に用いた規定または規格。",
       "source": "https://www.jisc.go.jp/app/jis/general/GnrJISSearch.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "compare",
+      "title": "保冷材を重ねる意味",
+      "rows": [
+        [
+          "単層",
+          "継ぎ目が層を貫く"
+        ],
+        [
+          "複層",
+          "継ぎ目をずらせる"
+        ]
+      ]
     }
   ]
 }
