@@ -168,7 +168,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。45立方メートル毎時です。",
+      "say": "正解は3番。バックホウ1台が1時間に掘って積める量は、45立方メートルです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -179,7 +179,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "1時間は3600秒です。1サイクルが20秒なので、3600を20で割って毎時180回です。1回の0.5立方メートルをかけると90立方メートル。土量換算係数1.0と作業効率0.5をかけ、毎時45立方メートルになります。",
+      "say": "3番は、1時間に45立方メートルという値でした。条件は1回に0点5立方メートルで、1回に20秒かかります。土量換算係数は1点0で、作業効率は0点5です。1時間は3600秒なので、20秒で割ると180回です。1回の0点5立方メートルをかけて、理論上は90立方メートルになります。土量換算係数1点0をかけても値は変わりません。作業効率0点5をかけると、実際の1時間当たりは45立方メートルです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -189,7 +189,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "90立方メートル毎時は、作業効率0.5をかける前の作業量です。",
+      "say": "4番の毎時90立方メートルは、機械が休みなく作業するとした量で、作業効率をまだ掛けていません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -199,7 +199,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "一時間のサイクル数に、一回当たりの量、土量換算係数、作業効率を掛けます。",
+      "say": "休みなく続けた場合の作業量を先に求め、土量換算係数と作業効率をかけます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -211,7 +211,9 @@
       "judgement_span": "5m³/h",
       "error_span": "5m³/h",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -219,7 +221,9 @@
       "judgement_span": "20m³/h",
       "error_span": "20m³/h",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -227,7 +231,9 @@
       "judgement_span": "45m³/h",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -235,7 +241,9 @@
       "judgement_span": "90m³/h",
       "error_span": "90m³/h",
       "reason_mode": "brief",
-      "covered_by": "reason-2"
+      "covered_by": [
+        "reason-2"
+      ]
     }
   ],
   "symbols": [
@@ -254,6 +262,47 @@
     {
       "claim": "問題と各肢の判定・技術上の説明",
       "source": "data/qualification-staging/kenki/level2/2026-type2.json#20"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "運転1時間当たりの掘削積込み量",
+      "rows": [
+        [
+          "1時間の回数",
+          "3,600 ÷ 20 ＝ 180回"
+        ],
+        [
+          "休みなく作業した量",
+          "180 × 0.5 ＝ 90 m³"
+        ],
+        [
+          "実際の作業量",
+          "90 × 1.0 × 0.5 ＝ 45 m³/h"
+        ]
+      ],
+      "caption": "繰り返せる回数から作業量を求める",
+      "pinned_numbers": [
+        [
+          "1回の積込み量",
+          "0.5 m³"
+        ],
+        [
+          "1回の時間",
+          "20秒"
+        ],
+        [
+          "土量換算係数",
+          "1.0"
+        ],
+        [
+          "作業効率",
+          "0.5"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }
