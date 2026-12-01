@@ -153,7 +153,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。0.36立方メートルです。",
+      "say": "正解は二番。容器の内容積は、およそ零点三六立方メートルです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -164,7 +164,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ゲージ圧力0.40メガパスカルに標準圧力0.1013メガパスカルを足し、絶対圧力を501300パスカルとします。絶対温度は27に273.15を足して300.15ケルビンです。気体2.0キログラムをモル質量0.028キログラム毎モルで割り、物質量は約71.4モルです。物質量に気体定数と絶対温度を掛け、絶対圧力で割ると、容積は約0.355立方メートルになります。",
+      "say": "二番は零点三六立方メートルです。条件は質量二キログラム、ゲージ圧零点四零メガパスカル、温度二十七度です。ゲージ圧は大気圧を基準にした圧力です。大気圧零点一零一三メガパスカルを足すと、絶対圧力は五十万千三百パスカルです。温度は二百七十三点一五を足して三百点一五ケルビンです。質量二を一モル当たり零点零二八キログラムで割ると約七十一点四モルです。これに気体定数八点三一と絶対温度を掛け、絶対圧力で割ると、約零点三五五立方メートルになります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -174,7 +174,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、0.32立方メートル、計算値約0.355立方メートルより小さく、用意された数値の中で最も近い値ではないです。",
+      "say": "一番は零点三二立方メートルです。絶対圧力と絶対温度を使った計算結果より小さくなっています。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -185,7 +185,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、0.40立方メートル、約0.355立方メートルからの差が0.36立方メートルより大きく、最も近い値ではないです。",
+      "say": "三番は零点四零立方メートルです。計算結果との差は、零点三六との差より大きくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -196,7 +196,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、0.45立方メートル、ゲージ圧力をそのまま使うと約0.445立方メートルになるが、状態方程式には絶対圧力を入れる。",
+      "say": "四番は零点四五立方メートルです。大気圧を足さずにゲージ圧で計算すると近い値になりますが、状態方程式では絶対圧力を使います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -207,7 +207,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、0.50立方メートル、正しく絶対圧力と熱力学温度を使った計算値約0.355立方メートルとは一致しないです。",
+      "say": "五番は零点五零立方メートルです。圧力と温度を絶対値に直した計算では、そこまで大きくなりません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -218,7 +218,7 @@
       "id": "summary-16",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "気体の状態方程式に入れる圧力と温度は絶対値にそろえます。",
+      "say": "理想気体の計算では、圧力を絶対圧力に、温度をケルビンにそろえてから代入します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -231,7 +231,7 @@
       "verdict": "incorrect",
       "judgement_span": "0.32 m³",
       "error_span": "0.32 m³",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -247,7 +247,7 @@
       "verdict": "incorrect",
       "judgement_span": "0.40 m³",
       "error_span": "0.40 m³",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -255,7 +255,7 @@
       "verdict": "incorrect",
       "judgement_span": "0.45 m³",
       "error_span": "0.45 m³",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     },
     {
@@ -263,7 +263,7 @@
       "verdict": "incorrect",
       "judgement_span": "0.50 m³",
       "error_span": "0.50 m³",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-15"
     }
   ],
@@ -322,6 +322,41 @@
     {
       "claim": "ゲージ圧力0.40メガパスカルに標準圧力0.1013メガパスカルを足し、絶対圧力を501300パスカルとします。絶対温度は27に273.15を足して300.15ケルビンです。気体2.0キログラムをモル質量0.028キログラム毎モルで割り、物質量は約71.4モルです。物質量に気体定数と絶対温度を掛け、絶対圧力で割ると、容積は約0.355立方メートルになります。",
       "source": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "calc",
+      "title": "理想気体の容積",
+      "rows": [
+        [
+          "絶対圧力",
+          "0.40 + 0.1013 = 0.5013 MPa"
+        ],
+        [
+          "絶対温度",
+          "27 + 273.15 = 300.15 K"
+        ],
+        [
+          "物質量",
+          "2.0 ÷ 0.028 ≈ 71.4 mol"
+        ],
+        [
+          "容積",
+          "71.4 × 8.31 × 300.15 ÷ 501,300 ≈ 0.355 m³"
+        ]
+      ],
+      "caption": "圧力をPa、温度をKにそろえる",
+      "pinned_numbers": [
+        "質量 2.0 kg",
+        "ゲージ圧 0.40 MPa",
+        "大気圧 0.1013 MPa",
+        "温度 27 ℃",
+        "モル質量 0.028 kg/mol",
+        "気体定数 8.31 J/(mol·K)"
+      ],
+      "progressive": true
     }
   ]
 }
