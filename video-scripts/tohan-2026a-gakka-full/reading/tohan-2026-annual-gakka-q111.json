@@ -1,0 +1,281 @@
+{
+  "question_id": "tohan-2026-annual-gakka-q111",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.hokeniryo.metro.tokyo.lg.jp/documents/d/hokeniryo/2026-10-05-085920-723",
+    "answer_url": "https://www.hokeniryo.metro.tokyo.lg.jp/documents/d/hokeniryo/2026-10-05-090008-312"
+  },
+  "original": {
+    "prompt": "次の医薬品成分のうち、一般用医薬品の添付文書等の「相談すること」の項目中に、「次の症状がある人」として「排尿困難」と記載することとされているものとして、正しいものの組合せはどれか。\n\nａ スコポラミン臭化水素酸塩水和物\n\nｂ マルツエキス\n\nｃ ロートエキス\n\nｄ ビサコジル",
+    "conditions": [
+      "a。スコポラミン臭化水素酸塩水和物",
+      "b。マルツエキス",
+      "c。ロートエキス",
+      "d。ビサコジル"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "（ａ、ｂ）"
+      },
+      {
+        "label_official": "2",
+        "text": "（ａ、ｃ）"
+      },
+      {
+        "label_official": "3",
+        "text": "（ａ、ｄ）"
+      },
+      {
+        "label_official": "4",
+        "text": "（ｂ、ｃ）"
+      },
+      {
+        "label_official": "5",
+        "text": "（ｂ、ｄ）"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "排尿困難があれば相談することと記載する成分の、正しい組合せはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "（ａ、ｂ）",
+      "error_span": "（ａ、ｂ）",
+      "reason_mode": "brief",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "（ａ、ｃ）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "（ａ、ｄ）",
+      "error_span": "（ａ、ｄ）",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "（ｂ、ｃ）",
+      "error_span": "（ｂ、ｃ）",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "（ｂ、ｄ）",
+      "error_span": "（ｂ、ｄ）",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    }
+  ],
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問111。排尿困難と添付文書。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の医薬品成分のうち、一般用医薬品の添付文書等の、相談すること、の項目中に、次の症状がある人、として、排尿困難、と記載することとされているものとして、正しいものの組合せはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エー。スコポラミン臭化水素酸塩水和物。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "ビー。マルツエキス。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "シー。ロートエキス。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "ディー。ビサコジル。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーとビー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エーとシー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エーとディー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ビーとシー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ビーとディー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "排尿困難があれば相談することと記載する成分の、正しい組合せはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。エーとシーです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "スコポラミン臭化水素酸塩水和物とロートエキスには抗コリン作用があります。排尿に関わる筋肉の収縮が抑えられ、排尿困難が悪化するおそれがあるため、すでにその症状のある人は使用前に相談します。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、シーが設問の条件に該当し、ビーは条件から外れる。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "抗コリン作用のある成分と排尿困難への注意を結び付けます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "a",
+      "meaning": "原文の記号または英字",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "原文の記号または英字",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "原文の記号または英字",
+      "reading": "シー"
+    },
+    {
+      "literal": "d",
+      "meaning": "原文の記号または英字",
+      "reading": "ディー"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "スコポラミン臭化水素酸塩水和物とロートエキスには抗コリン作用があります。排尿に関わる筋肉の収縮が抑えられ、排尿困難が悪化するおそれがあるため、すでにその症状のある人は使用前に相談します。",
+      "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000082537.html"
+    }
+  ]
+}

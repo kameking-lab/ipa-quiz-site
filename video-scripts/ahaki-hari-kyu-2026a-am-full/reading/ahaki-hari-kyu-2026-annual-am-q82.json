@@ -1,0 +1,210 @@
+{
+  "question_id": "ahaki-hari-kyu-2026-annual-am-q82",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://ahaki.or.jp/wordpress/wp-content/uploads/mondai_34_harikyu_am.pdf",
+    "answer_url": "https://ahaki.or.jp/examination/data/seito_34_hk.html"
+  },
+  "original": {
+    "prompt": "ICF の生活機能に含まれないのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "疾 病"
+      },
+      {
+        "label_official": "2",
+        "text": "心身機能・身体構造"
+      },
+      {
+        "label_official": "3",
+        "text": "活 動"
+      },
+      {
+        "label_official": "4",
+        "text": "参 加"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "アイ シー エフ の生活機能に含まれないのはどれか。一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "疾 病",
+      "error_span": "疾 病",
+      "reason_mode": "detailed",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "心身機能・身体構造",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "活 動",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "参 加",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問82。アイシーエフの生活機能。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アイ シー エフ の生活機能に含まれないのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。疾病。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。心身機能、身体構造。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。活動。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。参加。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "アイ シー エフ の生活機能に含まれないのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。疾病です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "アイシーエフの生活機能は、心身機能と身体構造、活動、参加の三つで構成されます。疾病は健康状態に当たり、生活機能と相互に関係します。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、誤りです。心身機能、身体構造は生活機能の構成要素の一つで、含まれます。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、誤りです。活動は課題や行為の遂行を指し、生活機能の構成要素として含まれます。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、誤りです。参加は生活、人生場面への関わりを指し、生活機能の構成要素として含まれます。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "生活機能の要素と、その人の健康状態を分けて整理します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ICF",
+      "meaning": "原文の記号または英字",
+      "reading": "アイ シー エフ"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "アイシーエフの生活機能は、心身機能と身体構造、活動、参加の三つで構成されます。疾病は健康状態に当たり、生活機能と相互に関係します。",
+      "source": "https://www.mhlw.go.jp/houdou/2002/08/h0805-1.html"
+    }
+  ]
+}

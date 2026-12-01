@@ -1,0 +1,235 @@
+{
+  "question_id": "shino-kunrenshi-2025-annual-am-q32",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-10a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-10seitou.pdf"
+  },
+  "original": {
+    "prompt": "オキシブプロカイン塩酸塩の作用はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "散瞳する。"
+      },
+      {
+        "label_official": "2",
+        "text": "眼圧が下がる。"
+      },
+      {
+        "label_official": "3",
+        "text": "抗炎症作用がある。"
+      },
+      {
+        "label_official": "4",
+        "text": "角膜知覚が低下する。"
+      },
+      {
+        "label_official": "5",
+        "text": "涙液分泌が増加する。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "オキシブプロカイン塩酸塩の作用はどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "散瞳する。",
+      "error_span": "散瞳する。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "眼圧が下がる。",
+      "error_span": "眼圧が下がる。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "抗炎症作用がある。",
+      "error_span": "抗炎症作用がある。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "角膜知覚が低下する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "涙液分泌が増加する。",
+      "error_span": "涙液分泌が増加する。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-5"
+    }
+  ],
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問32。オキシブプロカインの作用。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "オキシブプロカイン塩酸塩の作用はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。散瞳する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。眼圧が下がる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。抗炎症作用がある。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。角膜知覚が低下する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。涙液分泌が増加する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "オキシブプロカイン塩酸塩の作用はどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。角膜知覚が低下するという記述です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "オキシブプロカイン塩酸塩は点眼用の局所麻酔薬です。感覚神経の伝導を可逆的に遮断し、角膜、結膜の知覚を低下させます。眼圧測定、隅角検査、コンタクトレンズ関連の検査、異物除去などの前処置に使われます。散瞳作用、眼圧下降作用、抗炎症作用、涙液分泌促進作用はありません。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、散瞳は抗コリン薬、トロピカミドなど、や交感神経刺激薬の作用です。局所麻酔薬には散瞳作用はありません。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、眼圧下降は緑内障治療薬、プロスタグランジン関連薬、ベータ遮断薬など、の作用です。局所麻酔薬は眼圧を下げません。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、抗炎症作用はステロイドや非ステロイド性抗炎症薬の作用です。局所麻酔薬の作用は知覚の遮断です。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、麻酔点眼ではむしろ瞬目が減り、涙液の分泌、蒸発の面でも涙液が増えることはありません。涙液分泌が増えるのは刺激などによる反射性の流涙です。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "散瞳作用、眼圧下降作用、抗炎症作用、涙液分泌促進作用はありません。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "β",
+      "meaning": "原文の演算、範囲または記号",
+      "reading": "ベータ"
+    }
+  ]
+}
