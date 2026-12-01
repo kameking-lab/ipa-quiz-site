@@ -153,7 +153,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。25ボルトです。",
+      "say": "正解はニ。シーとディーの間は二十五ボルトです。",
       "transform_codes": [
         "label"
       ],
@@ -163,7 +163,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "電圧計が回路から電流を取らない条件です。",
+      "say": "エーとビーの間は五ボルトです。内部抵抗が無限大の電圧計には電流が流れないので、電圧計の枝は計算に入れません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -174,7 +174,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "並列の枝には5ボルトずつかかります。",
+      "say": "並列の抵抗は二十五オームと百オームです。つながる両端が同じなので、それぞれに五ボルトがかかります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -186,7 +186,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "25オームには0.20アンペア、100オームには0.05アンペア流れます。",
+      "say": "五を二十五で割ると〇点二アンペア、五を百で割ると〇点〇五アンペアです。合流すると〇点二五アンペア。百オームを掛けて二十五ボルトです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -198,7 +198,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "合計0.25アンペアがシーとディーの間の100オームを流れるため、電圧は25ボルトです。",
+      "say": "二つの枝から来る電流を足して、直列の抵抗にかかる電圧を求めます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -264,6 +264,42 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "calc",
+      "title": "並列の枝からC・D間の電圧を求める",
+      "caption": "電圧計には電流が流れない",
+      "pinned_numbers": [
+        "A・B間 5 V",
+        "並列 25 Ω・100 Ω",
+        "C・D間 100 Ω"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "25 Ωの枝",
+          "5 ÷ 25 ＝ 0.20 A"
+        ],
+        [
+          "100 Ωの枝",
+          "5 ÷ 100 ＝ 0.05 A"
+        ],
+        [
+          "合流後",
+          "0.20 ＋ 0.05 ＝ 0.25 A"
+        ],
+        [
+          "C・D間",
+          "0.25 × 100 ＝ 25 V"
+        ]
+      ]
     }
   ]
 }

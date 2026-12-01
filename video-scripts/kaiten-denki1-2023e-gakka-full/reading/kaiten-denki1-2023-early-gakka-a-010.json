@@ -86,7 +86,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。玉掛け用ワイヤロープの安全係数は六以上です。",
       "transform_codes": [
         "label"
       ],
@@ -96,7 +96,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "玉掛け用ワイヤロープの安全係数は、切断荷重を、ワイヤロープにかかる最大荷重で割った値です。",
+      "say": "ワイヤロープが切れる荷重を、使用時に一本にかかる最大の荷重で割ります。この比が六以上になるようにするのが、設問の法令上の条件です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -107,7 +107,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[×]",
-      "say": "クレーン等安全規則では安全係数を6以上と定めています。",
+      "say": "一点五という記述では、荷をつるロープに求められる余裕が不足します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -120,8 +120,8 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "労働安全衛生法関係法令によれば、玉掛け用ワイヤロープの安全係数は、1.5以上とすることと規定されている。",
-      "error_span": "労働安全衛生法関係法令によれば、玉掛け用ワイヤロープの安全係数は、1.5以上とすることと規定されている。",
+      "judgement_span": "1.5以上とする",
+      "error_span": "1.5",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -138,6 +138,24 @@
     {
       "claim": "玉掛け用ワイヤロープの安全係数は6以上。",
       "source": "https://laws.e-gov.go.jp/law/347M50002000034#Mp-At_213"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "玉掛け用ワイヤロープの安全係数",
+      "caption": "切断までの余裕を比で示す",
+      "rows": [
+        [
+          "定義",
+          "切断荷重 ÷ ロープにかかる最大荷重"
+        ],
+        [
+          "下限",
+          "6"
+        ]
+      ]
     }
   ]
 }

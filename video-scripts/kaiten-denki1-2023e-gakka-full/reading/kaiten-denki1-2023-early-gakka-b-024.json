@@ -117,7 +117,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。真空にすると水分や溶剤が温度上昇し、蒸発しやすくなる原理を利用した方法である。",
+      "say": "正解はニ。真空にするだけで水分や溶剤の温度が上がる、という説明が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -127,7 +127,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。真空設備を使うため設備費がかかるが、有効な乾燥方法です。",
+      "say": "イの真空乾燥には、空気を抜くポンプなどが要ります。設備費はかかりますが、巻線内部の乾燥に使えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -138,7 +138,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。減圧によって蒸発しやすくなるため、加熱だけに依存しない効果があります。",
+      "say": "ロの加熱なしでも効果があるのは、周りの圧力が下がることで蒸発しやすくなるからです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。内部の水分が移動するための時間も必要となります。",
+      "say": "ハの厚い絶縁層では、内部の水分が表面へ出るまでに時間がかかります。その分、十分に乾燥時間を取ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "真空で温度が上がるのではなく、減圧で水分や溶剤が蒸発しやすくなる。",
+      "say": "圧力が下がると水分や溶剤が低い温度でも蒸発しやすくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -200,6 +200,32 @@
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "summary-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "steps",
+      "title": "巻線の真空乾燥",
+      "caption": "減圧と乾燥時間の役割",
+      "rows": [
+        [
+          "真空設備",
+          "周囲の圧力を下げる"
+        ],
+        [
+          "減圧",
+          "水分・溶剤が蒸発しやすい"
+        ],
+        [
+          "厚い絶縁層",
+          "水分が移動する時間を取る"
+        ]
+      ]
     }
   ]
 }

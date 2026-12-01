@@ -85,7 +85,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。スター結線で始動し、回ってからデルタ結線に切り替えます。",
       "transform_codes": [
         "label"
       ],
@@ -95,7 +95,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "始動時はスター結線にし、その後デルタ結線に切り替えます。",
+      "say": "始めにスターにすると、巻線一つにかかる電圧がデルタの場合より低くなります。これで電動機が回り始めるときの電流を抑えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -106,7 +106,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "同じ線間電圧では、スターにすると巻線にかかる電圧と巻線電流は、デルタの場合のルート三分の一です。",
+      "say": "スターの巻線電流は、デルタに対してルート三分の一です。デルタでは線電流が巻線電流のルート三倍なので、電源側どうしを比べると三分の一です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -117,7 +117,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[×]",
-      "say": "電源から流れる線電流は三分の一になります。",
+      "say": "三分の一になるのは、同じ線間電圧で比べた電源側の線電流です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -129,8 +129,8 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "かご形誘導電動機の始動電流を低下させる方法として用いられるY−Δ(スターデルタ)切替は、始動時のみΔ結線にするもので、各巻線に流れる電流はY結線時の1/3となる。",
-      "error_span": "かご形誘導電動機の始動電流を低下させる方法として用いられるY−Δ(スターデルタ)切替は、始動時のみΔ結線にするもので、各巻線に流れる電流はY結線時の1/3となる。",
+      "judgement_span": "始動時のみΔ結線にするもので、各巻線に流れる電流はY結線時の1/3となる",
+      "error_span": "始動時のみΔ結線にするもので、各巻線に流れる電流はY結線時の1/3",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -141,6 +141,33 @@
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "calc",
+      "title": "スターデルタ始動の電流比",
+      "caption": "同じ線間電圧・同じ巻線インピーダンスで比較",
+      "pinned_numbers": [
+        "始動 Y結線",
+        "運転 Δ結線",
+        "Δの線電流＝巻線電流の√3倍"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "Yの巻線電圧・電流",
+          "Δの1/√3"
+        ],
+        [
+          "YとΔの線電流の比",
+          "(1/√3) ÷ √3 ＝ 1/3"
+        ]
+      ]
     }
   ]
 }

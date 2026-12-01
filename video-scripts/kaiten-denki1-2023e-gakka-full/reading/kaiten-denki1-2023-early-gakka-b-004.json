@@ -122,7 +122,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。19200ジュールです。",
+      "say": "正解はニ。一万九千二百ジュールです。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "熱量は電流の二乗に抵抗と秒で表した時間を掛けた値です。",
+      "say": "抵抗は四オーム、電流は二アンペアです。電流の二乗に抵抗を掛けるので、二掛ける二掛ける四で十六ワットです。二十分は千二百秒。十六を掛けると一万九千二百ジュールになります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -143,7 +143,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "二の二乗に4オームと、20分を秒に直した1200秒を掛けて、19200ジュールとなります。",
+      "say": "電力に時間を掛けるときは、分を秒に直してから計算します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -201,6 +201,34 @@
       "literal": "0J",
       "meaning": "原文の記号または技術表記",
       "reading": "0ジュール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "ジュール熱を求める",
+      "caption": "電力に秒で表した時間を掛ける",
+      "pinned_numbers": [
+        "抵抗 4 Ω",
+        "電流 2 A",
+        "20分"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "電力",
+          "2² × 4 ＝ 16 W"
+        ],
+        [
+          "時間",
+          "20 × 60 ＝ 1,200 s"
+        ],
+        [
+          "熱量",
+          "16 × 1,200 ＝ 19,200 J"
+        ]
+      ]
     }
   ]
 }

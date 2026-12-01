@@ -134,7 +134,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。8スロットです。",
+      "say": "正解はハ。一極一相当たり八スロットです。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "単層巻では一個のコイルの両側が、別々のスロットを一つずつ使います。",
+      "say": "固定子コイルは四十八個です。単層巻では、一個のコイルにある二つの辺が、それぞれ別の溝を一つ使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -155,7 +155,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "48個で96スロットです。",
+      "say": "四十八掛ける二で九十六スロットです。四極に三相があるので、四掛ける三で十二組。九十六を十二で割って八です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -167,7 +167,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "4極と三相の積である12で割ると、8スロットです。",
+      "say": "全部の九十六スロットを、四極と三相の十二通りに分けます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -215,6 +215,37 @@
       "literal": "5kW",
       "meaning": "原文の記号または技術表記",
       "reading": "5キロワット"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "calc",
+      "title": "1極1相当たりのスロット数",
+      "caption": "単層巻では1コイルが2スロットを使う",
+      "pinned_numbers": [
+        "48コイル",
+        "単層巻",
+        "三相4極"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "総スロット数",
+          "48 × 2 ＝ 96"
+        ],
+        [
+          "極と相の組合せ",
+          "4 × 3 ＝ 12"
+        ],
+        [
+          "1極1相",
+          "96 ÷ 12 ＝ 8スロット"
+        ]
+      ]
     }
   ]
 }

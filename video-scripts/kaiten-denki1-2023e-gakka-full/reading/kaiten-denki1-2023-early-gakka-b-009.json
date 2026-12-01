@@ -117,7 +117,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。方向性電磁鋼板は、鉄損が少ないので変圧器への使用に適しているという記述です。",
+      "say": "正解はニ。変圧器の鉄心には方向性電磁鋼板が広く使われます。",
       "transform_codes": [
         "label"
       ],
@@ -127,7 +127,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。積層の主目的は渦電流を抑えることです。",
+      "say": "イの積層は主に軽くするためではありません。薄い板を絶縁して重ねると、鉄心の中にうず電流が流れにくくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -138,7 +138,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。けい素含有率の増加を引張強度の向上と単純に結び付ける説明は適切ではありません。",
+      "say": "ロのけい素を増やすと電気抵抗が増し、うず電流を減らす方向に働きます。ただし、鉄損と引張強度を一律の組合せとして説明するのは適切ではありません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "reason-intro",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "磁化方向をそろえやすい変圧器では。",
+      "say": "方向性電磁鋼板には、磁化しやすい向きがあります。変圧器の鉄心を組むときに、主な磁束がその向きを通るようにできます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "方向性電磁鋼板の低損失特性を利用できる。",
+      "say": "磁束の通る向きに鋼板の磁化しやすい方向を合わせると、損失を小さくできます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -200,6 +200,28 @@
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "summary-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-intro",
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "table",
+      "title": "電磁鋼板で鉄損を減らす",
+      "caption": "磁束の向きと、うず電流の通り道を考える",
+      "rows": [
+        [
+          "方向性鋼板",
+          "磁化しやすい向きを磁束に合わせる"
+        ],
+        [
+          "薄板の積層",
+          "うず電流を抑える"
+        ]
+      ]
     }
   ]
 }

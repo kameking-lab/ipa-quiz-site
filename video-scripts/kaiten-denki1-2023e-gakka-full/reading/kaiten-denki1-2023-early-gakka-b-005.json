@@ -134,7 +134,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。75巻です。",
+      "say": "正解はロ。二次巻線は七十五巻です。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "理想変圧器では電圧の比は巻数の比です。",
+      "say": "一次側は六千ボルトで四千五百巻です。二次側の百ボルトを六千ボルトで割ると、六十分の一になります。四千五百を六十で割ると、七十五巻です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -155,7 +155,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "一次の4500巻に、二次100ボルトを一次6000ボルトで割った比を掛けると、75巻です。",
+      "say": "二次側の電圧を一次側の六十分の一にするので、巻数も六十分の一です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -203,6 +203,29 @@
       "literal": "0V",
       "meaning": "原文の記号または技術表記",
       "reading": "0ボルト"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "変圧器の二次巻数",
+      "caption": "巻数比と電圧比が対応する",
+      "pinned_numbers": [
+        "一次 6,000 V・4,500巻",
+        "二次 100 V"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "二次と一次の電圧比",
+          "100 ÷ 6,000 ＝ 1/60"
+        ],
+        [
+          "二次巻数",
+          "4,500 ÷ 60 ＝ 75巻"
+        ]
+      ]
     }
   ]
 }

@@ -85,7 +85,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。変圧器の巻線には、短絡時の電磁力にも耐える強さが要ります。",
       "transform_codes": [
         "label"
       ],
@@ -95,7 +95,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "運転中、とくに短絡時には巻線に大きな電磁力が作用する。",
+      "say": "自重や輸送中の揺れは、設置までにかかる力です。運転中に短絡すると、大電流によって巻線同士が強く押し引きされ、その力でも巻線が変形しないようにします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -106,7 +106,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[×]",
-      "say": "自重と輸送時の振動だけを考慮するのでは不十分です。",
+      "say": "変圧器に回転する部分がなくても、大電流は巻線に力を及ぼします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -118,8 +118,8 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "静止器である変圧器の巻線の機械的強度は、自重及び輸送時の振動に耐えられるものにすればよい。",
-      "error_span": "静止器である変圧器の巻線の機械的強度は、自重及び輸送時の振動に耐えられるものにすればよい。",
+      "judgement_span": "自重及び輸送時の振動に耐えられるものにすればよい",
+      "error_span": "自重及び輸送時の振動に耐えられるものにすればよい",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -130,6 +130,24 @@
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "変圧器巻線が受ける力",
+      "caption": "据付け前と運転中の両方を考える",
+      "rows": [
+        [
+          "静止・輸送時",
+          "自重と振動"
+        ],
+        [
+          "運転中の短絡時",
+          "大電流による電磁力"
+        ]
+      ]
     }
   ]
 }

@@ -86,7 +86,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。同じ応力ならヤング率が大きい材料ほど、ひずみは小さくなります。",
       "transform_codes": [
         "label"
       ],
@@ -96,7 +96,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "弾性域ではひずみイコール応力割るヤング率となります。",
+      "say": "ひずみは元の長さに対する伸びの割合です。応力をヤング率で割って求めるので、応力を同じにして割る数を大きくすると、ひずみは小さくなります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -108,7 +108,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[×]",
-      "say": "同じ応力ならヤング率が大きい材料ほどひずみは小さい。",
+      "say": "ヤング率は、弾性の範囲でどれだけ変形しにくいかを示す値です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -120,8 +120,8 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "2種類の材料で同じ応力が生じている場合、縦弾性係数(ヤング率)の大きい材料の方が、ひずみも大きい。",
-      "error_span": "2種類の材料で同じ応力が生じている場合、縦弾性係数(ヤング率)の大きい材料の方が、ひずみも大きい。",
+      "judgement_span": "ひずみも大きい",
+      "error_span": "ひずみも大きい",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -144,6 +144,24 @@
       "literal": "＝",
       "meaning": "原文の記号または技術表記",
       "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "同じ応力を加えたときのひずみ",
+      "caption": "弾性域では「応力 ÷ ヤング率」",
+      "rows": [
+        [
+          "ヤング率が大きい",
+          "ひずみが小さい"
+        ],
+        [
+          "ヤング率が小さい",
+          "ひずみが大きい"
+        ]
+      ]
     }
   ]
 }

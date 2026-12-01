@@ -122,7 +122,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。2極です。",
+      "say": "正解はイ。発電機は二極です。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "一分当たりの同期速度は、周波数の120倍を極数で割った値です。",
+      "say": "周波数は六十ヘルツ、同期速度は一分当たり三千六百回転です。磁極はエヌ極とエス極の組なので、一組につき一回転当たり一周期分が生じます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -144,7 +144,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "極数を求めるには、120掛ける60を3600で割ります。",
+      "say": "一分の六十秒と、一組二極を掛けた定数が百二十です。百二十掛ける六十を三千六百で割ると、二極になります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -156,7 +156,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "答えは2極です。",
+      "say": "磁極の数は、周波数に百二十を掛け、同期速度で割ると求められます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -197,6 +197,32 @@
       "error_span": "8",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "calc",
+      "title": "同期発電機の極数",
+      "caption": "同期速度の式を極数について解く",
+      "pinned_numbers": [
+        "周波数 60 Hz",
+        "同期速度 3,600 min⁻¹"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "関係式",
+          "同期速度 ＝ 120 × 周波数 ÷ 極数"
+        ],
+        [
+          "極数",
+          "120 × 60 ÷ 3,600 ＝ 2極"
+        ]
+      ]
     }
   ]
 }

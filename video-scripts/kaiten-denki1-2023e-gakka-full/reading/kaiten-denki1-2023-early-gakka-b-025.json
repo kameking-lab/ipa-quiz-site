@@ -117,7 +117,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。制動巻線は、回転電機子形のものに設けられるという記述です。",
+      "say": "正解はニ。制動巻線を回転電機子形に設ける、という記述が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -127,7 +127,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。回転の動揺に対して制動作用を生じ、乱調を抑えます。",
+      "say": "イの乱調は、回転子の角度が安定した位置の前後で揺れる状態です。制動巻線の電流が、この揺れを弱めます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -138,7 +138,7 @@
       "id": "reason-intro",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "一般的な回転界磁形の制動巻線を。",
+      "say": "回転界磁形では、回転子が磁界を作ります。その磁極に制動巻線を置き、回転のずれに応じて誘導電流が流れるようにします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "回転電機子形に設けるとする説明が誤りです。",
+      "say": "一般的な回転界磁形では、制動巻線を回転子の磁極に設けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -189,6 +189,31 @@
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "summary-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-intro",
+        "reason-1"
+      ],
+      "kind": "table",
+      "title": "同期電動機の制動巻線",
+      "caption": "一般的な回転界磁形の場合",
+      "rows": [
+        [
+          "位置",
+          "回転子の磁極"
+        ],
+        [
+          "運転時",
+          "乱調を抑える"
+        ],
+        [
+          "始動時",
+          "始動トルクを得る"
+        ]
+      ]
     }
   ]
 }

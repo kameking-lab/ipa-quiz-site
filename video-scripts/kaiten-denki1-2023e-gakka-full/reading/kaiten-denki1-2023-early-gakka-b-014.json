@@ -128,7 +128,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。すべりエスは、エヌゼロからエヌを引いた値を、エヌゼロで割った値です。",
+      "say": "正解はハ。同期速度と回転速度の差を、同期速度で割ります。",
       "transform_codes": [
         "label"
       ],
@@ -138,7 +138,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "同期速度から回転速度を引くと、回転の遅れが求まります。",
+      "say": "同期速度をエヌゼロ、回転子の速度をエヌとします。磁界が回る速さから回転子の速さを引き、その遅れを基準の同期速度で割ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "この差を同期速度で割った比がすべりです。",
+      "say": "すべりは、回転子が回転磁界からどのくらい遅れているかの割合です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -196,6 +196,29 @@
       "literal": "s",
       "meaning": "原文の記号または技術表記",
       "reading": "エス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "誘導電動機のすべり",
+      "caption": "回転の遅れを同期速度で割る",
+      "pinned_numbers": [
+        "同期速度 n₀",
+        "回転速度 n"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "遅れ",
+          "n₀ − n"
+        ],
+        [
+          "すべり s",
+          "(n₀ − n) ÷ n₀"
+        ]
+      ]
     }
   ]
 }
