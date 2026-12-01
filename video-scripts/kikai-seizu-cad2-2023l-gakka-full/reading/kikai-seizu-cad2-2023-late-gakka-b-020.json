@@ -106,7 +106,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。ディーゼル機関です。",
+      "say": "正解はニ。火花点火を使わないのはディーゼル機関です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -117,7 +117,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ディーゼル機関は圧縮による着火を利用し、火花点火機関とは異なります。",
+      "say": "ニのディーゼルでは、空気を強く押し縮めて熱くします。その熱い空気へ燃料を送ると自然に着火します。ガソリン機関などでは、点火装置で火花を飛ばして燃やし始めます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -125,7 +125,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、本問では火花点火機関に分類されます。",
+      "say": "イのガソリン機関は、空気と燃料の混合気に火花を飛ばして着火させます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -133,7 +133,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、本問の石油機関は火花点火機関として扱います。",
+      "say": "ロの石油機関は、設問で火花で着火する機関として扱うものです。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -141,7 +141,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、ガス機関は本問の火花点火機関に当たります。",
+      "say": "ハのガス機関は、設問では気体の燃料を火花で着火させる方式です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -149,7 +149,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "火花点火と圧縮着火は、燃料が燃え始める仕組みが異なります。",
+      "say": "内燃機関は、燃料が燃え始めるきっかけで分類できます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -159,7 +159,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "ガソリン機関",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-1"
     },
@@ -167,7 +167,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "石油機関",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-2"
     },
@@ -175,7 +175,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "ガス機関",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-3"
     },
@@ -184,8 +184,25 @@
       "verdict": "correct",
       "judgement_span": "ディーゼル機関",
       "error_span": "ディーゼル機関",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "内燃機関の点火",
+      "rows": [
+        [
+          "火花点火",
+          "電気の火花で着火"
+        ],
+        [
+          "圧縮着火",
+          "押し縮めた空気の熱で着火"
+        ]
+      ]
     }
   ]
 }

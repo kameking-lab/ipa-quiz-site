@@ -108,7 +108,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。高輝度の照明器具を使用する。",
+      "say": "正解はハ。明るすぎる照明を使うのは、グレア対策として誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -119,7 +119,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "高輝度の照明はまぶしさの原因になり、グレア防止策として適切ではありません。",
+      "say": "ハの高輝度照明は、光を出す面が明るい照明です。グレアとは、直接目に入る光や画面に映る光でまぶしく感じることです。明るい光源が視界にあれば、まぶしさが増す場合があります。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -127,7 +127,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、画面の傾斜を調整して光の映り込みを抑える方法です。",
+      "say": "イの画面を傾ける方法は、照明が反射する向きを変え、目に届く光を減らします。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -135,7 +135,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、フードやフィルタは不要な光や映り込みを抑える対策です。",
+      "say": "ロのフードやフィルタは、画面に入る光や映り込みを抑えます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -143,7 +143,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、ルーバによって光の向きを制御し、まぶしさを抑えます。",
+      "say": "ニのルーバは、照明に付ける羽根状の部品です。光が出る向きを制限します。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -151,7 +151,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "画面で作業するときは、照明のまぶしさや映り込みを抑えます。",
+      "say": "画面周りのまぶしさは、照明の明るさや目に入る光の向きを調整します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -161,7 +161,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "CRTディスプレイ画面の傾斜の調整を行う。",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-1"
     },
@@ -169,7 +169,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "CRTディスプレイにフード又はフィルタを取り付ける。",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-2"
     },
@@ -178,15 +178,15 @@
       "verdict": "correct",
       "judgement_span": "高輝度の照明器具を使用する。",
       "error_span": "高輝度の照明器具を使用する。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "照明器具をルーバ付にする。",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
   ],
@@ -200,6 +200,23 @@
       "literal": "CRT",
       "meaning": "表示装置の方式",
       "reading": "シーアールティー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "グレアを抑える工夫",
+      "rows": [
+        [
+          "画面",
+          "傾斜やフードで映り込みを抑える"
+        ],
+        [
+          "照明",
+          "ルーバで目に直接向かう光を抑える"
+        ]
+      ]
     }
   ]
 }

@@ -102,7 +102,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "正解はまる。深さ三十は、穴の軸に沿って円筒部の終わりまでです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -113,7 +113,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "穴の深さは軸方向に測り、ドリル先端の円すい部を含めません。図イは円筒部の終端までを30としているので適切です。",
+      "say": "十キリは、直径十のドリルであける穴です。深さの三十は、斜めの穴でも穴の軸の方向に測ります。底のとがった部分が始まる位置までが、円筒の深さです。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -121,7 +121,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ドリル穴の深さは、円筒部が終わる位置までを穴の軸に沿って測ります。",
+      "say": "ドリル穴の深さは、先端のとがりを含めず、穴の軸に沿って測ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -131,7 +131,7 @@
       "choice_label": "○",
       "verdict": "correct",
       "judgement_span": "「10キリ ↧30」と指示された傾斜している穴の深さは、下図のイである。",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
@@ -139,7 +139,7 @@
       "choice_label": "×",
       "verdict": "incorrect",
       "judgement_span": "「10キリ ↧30」と指示された傾斜している穴の深さは、下図のイである。",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     }
@@ -167,5 +167,25 @@
       "meaning": "偽の場合の選択肢",
       "reading": "ばつ"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "斜めのドリル穴の寸法",
+      "rows": [
+        [
+          "径",
+          "ドリルの直径10"
+        ],
+        [
+          "深さ",
+          "穴の軸に沿って円筒部の終わりまで30"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/kikai-seizu-cad2/kikai-seizu-cad2-2023-late-022.png"
   ]
 }

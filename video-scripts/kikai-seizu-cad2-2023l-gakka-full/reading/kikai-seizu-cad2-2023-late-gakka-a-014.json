@@ -102,7 +102,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "正解はばつ。二つの分力を平行四辺形の辺として足すのが正しい方法です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -113,7 +113,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "二つの分力を辺にして平行四辺形を作ると、その対角線が元の力です。図ビーは三本の矢印の先を同じ高さに並べたもので、平行四辺形で合成した力を表していません。",
+      "say": "分力とは、元の力を二つの方向に分けたときの、それぞれの力です。二本の分力を隣り合う辺とした平行四辺形を作ります。出発点から対角に引く矢印が元の力です。矢印の先を同じ高さに置くだけでは、この関係になりません。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -121,7 +121,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "二つの分力を足した結果が、元の力になります。",
+      "say": "分力が正しく分かれているかは、作った平行四辺形の対角線で確かめます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -131,7 +131,7 @@
       "choice_label": "○",
       "verdict": "incorrect",
       "judgement_span": "力Pの分力（P₁、P₂）は、図Bが正しい。",
-      "error_span": "力Pの分力（P₁、P₂）は、図Bが正しい。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -139,7 +139,7 @@
       "choice_label": "×",
       "verdict": "correct",
       "judgement_span": "力Pの分力（P₁、P₂）は、図Bが正しい。",
-      "error_span": "",
+      "error_span": "力Pの分力（P₁、P₂）は、図Bが正しい。",
       "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
@@ -182,5 +182,26 @@
       "meaning": "偽の場合の選択肢",
       "reading": "ばつ"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "steps",
+      "title": "力を2方向に分ける",
+      "rows": [
+        [
+          "分力",
+          "共通の出発点から2本の辺"
+        ],
+        [
+          "合力",
+          "出発点から引く対角線"
+        ]
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/kikai-seizu-cad2/kikai-seizu-cad2-2023-late-014.png"
   ]
 }

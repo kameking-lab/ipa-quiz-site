@@ -110,7 +110,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。直径100、穴がエイチ七、軸が小文字エイチ六です。",
+      "say": "正解はロ。エイチ七の穴と小文字エイチ六の軸がすきまばめです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -121,7 +121,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "エイチ7の穴と小文字エイチ6の軸は、最小すきまが0となるすきまばめです。",
+      "say": "ロでは、穴の最小径と軸の最大径が、どちらも基準寸法です。したがって、最もきつい組合せでもすきまがゼロです。軸が穴より太くならないので、すきまばめになります。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、小文字ケー6との組合せは中間ばめに当たり、すきまばめを選ぶ本問には適しません。",
+      "say": "イは小文字ケー六の軸を組み合わせます。寸法によって、すきまになることもしまりになることもあります。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、小文字ユー6の軸はしめしろを持つ組合せとなり、すきまばめではありません。",
+      "say": "ハは小文字ユー六の軸を組み合わせます。この組では軸が穴より太くなるしまりばめです。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、小文字ピー6の軸との組合せはしまりばめに当たります。",
+      "say": "ニの小文字ピー六の軸との組も、すきまではなく締め代ができる区分です。",
       "transform_codes": [
         "label"
       ],
@@ -161,7 +161,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "すきまばめかどうかは、公差を含めて組み合わせたときの最小すきまで判断します。",
+      "say": "すきまばめかは、最も小さい穴に最も太い軸を合わせて考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -172,15 +172,15 @@
       "verdict": "incorrect",
       "judgement_span": "φ100H7/k6",
       "error_span": "φ100H7/k6",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "ロ",
       "verdict": "correct",
       "judgement_span": "φ100H7/h6",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -188,7 +188,7 @@
       "verdict": "incorrect",
       "judgement_span": "φ100H7/u6",
       "error_span": "φ100H7/u6",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -250,6 +250,27 @@
       "literal": "p",
       "meaning": "原文の英字・型式・変数",
       "reading": "小文字ピー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "100 mmの穴と軸のはめあい",
+      "rows": [
+        [
+          "すきまばめ",
+          "最小の穴でも最大の軸以上"
+        ],
+        [
+          "中間ばめ",
+          "寸法次第ですきまか締め代"
+        ],
+        [
+          "しまりばめ",
+          "軸を穴に押し込む締め代"
+        ]
+      ]
     }
   ]
 }

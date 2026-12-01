@@ -106,7 +106,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。鋳造です。",
+      "say": "正解はイ。塑性加工に当てはまらないのは鋳造です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -117,7 +117,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "鋳造は溶かした金属を型に流して形を作る方法で、塑性変形による加工ではありません。",
+      "say": "イの鋳造では、金属をいったん溶かし、型に流して固めます。塑性加工では、固体の材料に力をかけ、力を外しても形が残るようにします。材料が固体か液体かで区別できます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -125,7 +125,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、鍛造は圧縮力などで塑性変形させる加工です。",
+      "say": "ロの鍛造は、固体の金属を押したり打ったりして形を残します。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -133,7 +133,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、圧延はロールで材料を塑性変形させます。",
+      "say": "ハの圧延は、回るロールで材料をはさみ、薄く延ばします。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -141,7 +141,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、引抜きはダイスを通して材料を塑性変形させます。",
+      "say": "ニの引抜きは、決めた形の穴に材料を通して引き、断面を変えます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -149,7 +149,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "固体の金属を変形させる加工と、金属を溶かして成形する加工を区別します。",
+      "say": "鋳造は溶かして固める加工で、塑性加工は固体のまま力で形を変えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -160,14 +160,14 @@
       "verdict": "correct",
       "judgement_span": "鋳造",
       "error_span": "鋳造",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "鍛造",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-2"
     },
@@ -175,7 +175,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "圧延",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-3"
     },
@@ -183,9 +183,34 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "引抜き",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "term_list",
+      "title": "金属を形にする方法",
+      "rows": [
+        [
+          "鋳造",
+          "溶かした金属を型に入れる"
+        ],
+        [
+          "鍛造",
+          "固体を押す・打つ"
+        ],
+        [
+          "圧延",
+          "ロールで延ばす"
+        ],
+        [
+          "引抜き",
+          "穴に通して引く"
+        ]
+      ]
     }
   ]
 }

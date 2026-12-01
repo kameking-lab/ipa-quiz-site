@@ -106,7 +106,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。平行二平面の間に挟まれた領域を用いる。",
+      "say": "正解はニ。平面度の公差域は、平行な二つの面に挟まれた間です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -117,7 +117,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "互いに平行な二つの平面の間に対象の面が収まるように規制します。",
+      "say": "ニは、平行な二枚の板で対象の面を挟むような範囲です。でこぼこの全てがその間に収まるかを見ます。二つの平面の間隔が、許されるでこぼこの幅です。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -125,7 +125,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、平面度は直方体の内部全体を公差域にするものではありません。",
+      "say": "イの直方体なら横にも境界があります。平面度では、平行な面の間の幅で評価します。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -133,7 +133,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、二直線で挟むのは面全体を評価する公差域になりません。",
+      "say": "ロの二直線で挟むと、線に沿うずれを評価できます。平面全体の評価では二平面を使います。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -141,7 +141,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、円形領域では平面からの偏りを規制できません。",
+      "say": "ハの円の内部は、平面の高さのずれを制限する形ではありません。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -149,7 +149,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "平面度では、面全体が平行な二つの平面の間に収まるかを評価します。",
+      "say": "平面度では、対象の面全体が平行な二平面に収まるかを調べます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -160,7 +160,7 @@
       "verdict": "incorrect",
       "judgement_span": "直方体の中の領域を用いる。",
       "error_span": "直方体の中の領域を用いる。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -168,7 +168,7 @@
       "verdict": "incorrect",
       "judgement_span": "平行二直線の間に挟まれた領域を用いる。",
       "error_span": "平行二直線の間に挟まれた領域を用いる。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -183,9 +183,26 @@
       "choice_label": "ニ",
       "verdict": "correct",
       "judgement_span": "平行二平面の間に挟まれた領域を用いる。",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "平面度の公差域",
+      "rows": [
+        [
+          "境界",
+          "平行な2つの平面"
+        ],
+        [
+          "判定",
+          "対象の面全体がその間に入るか"
+        ]
+      ]
     }
   ]
 }

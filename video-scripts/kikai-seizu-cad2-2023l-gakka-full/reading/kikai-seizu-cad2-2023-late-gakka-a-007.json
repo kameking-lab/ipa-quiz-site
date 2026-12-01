@@ -78,7 +78,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "正解はまる。焼なましは、鋼を軟らかくして内部の状態を整えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -89,7 +89,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "焼なましは、軟化や残留応力の除去、組織の調整を目的とします。硬くすることを主目的とする焼入れとの違いを押さえます。",
+      "say": "焼なましでは、炭素鋼を熱してゆっくり冷まします。加工で内側に残った力を減らしたり、細かな結晶の状態を整えたりできます。硬さを下げるのも目的です。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -97,7 +97,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "焼なましは、軟化や内部に残った応力の除去などを目的とします。",
+      "say": "焼なましは、熱を使って鋼の硬さや内部の力を調整します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -107,7 +107,7 @@
       "choice_label": "○",
       "verdict": "correct",
       "judgement_span": "炭素鋼の焼なましは、残留応力の除去、硬さの低減、結晶組織の調整等の目的で行われる熱処理方法である。",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
@@ -115,7 +115,7 @@
       "choice_label": "×",
       "verdict": "incorrect",
       "judgement_span": "炭素鋼の焼なましは、残留応力の除去、硬さの低減、結晶組織の調整等の目的で行われる熱処理方法である。",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     }
@@ -130,6 +130,27 @@
       "literal": "×",
       "meaning": "偽の場合の選択肢",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "term_list",
+      "title": "炭素鋼を焼なます目的",
+      "rows": [
+        [
+          "残留応力",
+          "加工で内部に残った力を減らす"
+        ],
+        [
+          "硬さ",
+          "軟らかくする"
+        ],
+        [
+          "結晶組織",
+          "内部の粒の状態を整える"
+        ]
+      ]
     }
   ]
 }

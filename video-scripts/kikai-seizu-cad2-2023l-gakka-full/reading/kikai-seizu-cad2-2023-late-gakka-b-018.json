@@ -113,7 +113,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。立削り、エスシー、スタンドカッティングです。",
+      "say": "正解はハ。誤っている組合せは、立削りをスタンドカッティングとしたハです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "立削りの参考英文をスタンドカッティングとした組合せが誤りです。",
+      "say": "ハの立削りは、刃物を上下に動かして材料を削る方法です。製図で使う加工方法記号と英文名は、規格に決められた対応です。スタンドカッティングはその対応に入りません。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、平削り・ピー・プレーニングの対応は適切です。",
+      "say": "イの平削りは、平面を削る方法で、記号ピーとプレーニングの組合せです。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、形削り・エスエイチ・シェーピングの対応は適切です。",
+      "say": "ロの形削りは、刃物を往復させて削る方法で、エスエイチとシェーピングの組合せです。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、ブローチ削り・ビーアール・ブローチングの対応は適切です。",
+      "say": "ニのブローチ削りは、並んだ刃で少しずつ削る方法で、ビーアールとブローチングが対応します。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "加工方法の組合せは、和名と記号に加えて参考英文まで照合します。",
+      "say": "加工方法の英語表記は、言葉から想像するより規格の組合せで覚えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -174,7 +174,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "平削り／P／Planing",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-1"
     },
@@ -182,7 +182,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "形削り／SH／Shaping",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-2"
     },
@@ -191,14 +191,14 @@
       "verdict": "correct",
       "judgement_span": "立削り／SC／Stand Cutting",
       "error_span": "立削り／SC／Stand Cutting",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "ブローチ削り／BR／Broaching",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-4"
     }

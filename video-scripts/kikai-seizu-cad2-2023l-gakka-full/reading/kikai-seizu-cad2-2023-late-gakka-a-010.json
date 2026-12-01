@@ -101,7 +101,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "正解はまる。二つの断面の、横軸についての断面二次モーメントは同じです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -112,7 +112,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "両図は各高さでの断面幅、小文字エーと全高小文字エイチの二倍が等しく、エックスエックス軸からの距離ごとの面積分布が一致します。そのため断面二次モーメントも等しくなります。",
+      "say": "断面二次モーメントは、曲がりにくさに関わる断面の値です。横軸から遠い所に面積があるほど大きくなります。二つの断面は、横軸から各高さまでの距離と、その高さの幅が同じなので、値が一致します。",
       "transform_codes": [
         "formula",
         "label"
@@ -123,7 +123,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "断面二次モーメントは、基準軸からの距離と、各距離にある面積で決まります。",
+      "say": "横軸について計算するときは、面積が軸からどれだけ離れているかを比べます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -133,7 +133,7 @@
       "choice_label": "○",
       "verdict": "correct",
       "judgement_span": "下図は、はりの断面を表している。このときのX－X軸に関する断面二次モーメントは、図Aと図Bとで同じである。",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
@@ -141,7 +141,7 @@
       "choice_label": "×",
       "verdict": "incorrect",
       "judgement_span": "下図は、はりの断面を表している。このときのX－X軸に関する断面二次モーメントは、図Aと図Bとで同じである。",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     }
@@ -189,5 +189,29 @@
       "meaning": "断面の全高",
       "reading": "小文字エイチの二倍"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "断面二次モーメントが等しい条件",
+      "rows": [
+        [
+          "軸",
+          "どちらも同じ高さのX–X軸"
+        ],
+        [
+          "比較",
+          "同じ高さでは同じ幅"
+        ],
+        [
+          "結果",
+          "軸からの距離ごとの面積が等しい"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/kikai-seizu-cad2/kikai-seizu-cad2-2023-late-010.png"
   ]
 }

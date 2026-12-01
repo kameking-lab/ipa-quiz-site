@@ -106,7 +106,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。ピニオンとかみ合わせて回転運動を直線運動に変える。",
+      "say": "正解はイ。ラックは、ピニオンの回転を直線の動きに変えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -117,7 +117,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "ラックとピニオンのかみ合いで回転運動と直線運動を変換します。",
+      "say": "イのラックは、直線の棒に歯を並べた部品です。ピニオンという小さな円い歯車をかみ合わせて回すと、ラックが真っすぐ移動します。歯が円ではなく直線に並ぶので、回転を直線に変えられます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -125,7 +125,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、食違い軸間で回転を伝える機構の説明で、ラックの通常の用途ではありません。",
+      "say": "ロの食違い軸は、平行でも交差でもない二つの回転軸です。ラックが直線に動く方式とは異なります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -133,7 +133,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、二つの回転軸間での伝達の説明であり、ラックによる直線運動への変換と異なります。",
+      "say": "ハの平行軸間の運動は、二つの円い歯車が回転を伝える仕組みです。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -141,7 +141,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、直角軸間で回転を伝えるかさ歯車の組合せと、ラックを区別します。",
+      "say": "ニのかさ歯車は、向かい合う傘の形の歯で、直角などの交わる軸へ回転を伝えます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -149,7 +149,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "棒状のラックとピニオンをかみ合わせると、回転と直線運動を変換できます。",
+      "say": "円い歯車と直線の歯を組むと、回転を直線の動きに変えられます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -159,8 +159,8 @@
       "choice_label": "イ",
       "verdict": "correct",
       "judgement_span": "ピニオンとかみ合わせて回転運動を直線運動に変える。",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -168,7 +168,7 @@
       "verdict": "incorrect",
       "judgement_span": "はすば歯車とかみ合わせて食違い軸間の回転運動伝達をする。",
       "error_span": "はすば歯車とかみ合わせて食違い軸間の回転運動伝達をする。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -176,7 +176,7 @@
       "verdict": "incorrect",
       "judgement_span": "平歯車とかみ合わせて平行軸間の回転運動伝達をする。",
       "error_span": "平歯車とかみ合わせて平行軸間の回転運動伝達をする。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -186,6 +186,27 @@
       "error_span": "かさ歯車とかみ合わせて直角軸間の回転運動伝達をする。",
       "reason_mode": "brief",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "歯車の組合せと運動",
+      "rows": [
+        [
+          "ラックとピニオン",
+          "回転と直線"
+        ],
+        [
+          "平歯車の組",
+          "平行軸の回転"
+        ],
+        [
+          "かさ歯車の組",
+          "交わる軸の回転"
+        ]
+      ]
     }
   ]
 }

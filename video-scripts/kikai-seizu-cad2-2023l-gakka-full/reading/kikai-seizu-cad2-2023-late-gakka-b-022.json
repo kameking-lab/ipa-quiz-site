@@ -119,7 +119,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。シーは、シーいちの逆数、シーにの逆数、シーさんの逆数を足した値の逆数に等しい。",
+      "say": "正解はハ。容量それぞれの逆数を足し、その合計の逆数を取ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -130,7 +130,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "直列接続ではまず、個々の静電容量の逆数を足します。その和は合成静電容量の逆数なので、もう一度逆数を取ります。",
+      "say": "ハは、静電容量の違う三つのコンデンサを直列につなぐ場合の式です。コンデンサは電気をためる部品です。まず、シー一、シー二、シー三の逆数を足します。その答えは全体の容量の逆数なので、もう一度逆数にします。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -138,7 +138,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、元の静電容量そのものを足してから逆数を取ると、直列接続の式にはなりません。",
+      "say": "イは元の容量を足した後に、まとめて逆数にします。直列では先に一つずつ逆数にします。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -146,7 +146,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、元の静電容量をそのまま足すのは、並列接続の場合です。",
+      "say": "ロの容量をそのまま足す方法は、部品を並列につないだ場合です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -154,7 +154,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、足し合わせた値は、合成静電容量そのものではなく、その逆数です。",
+      "say": "ニの逆数の和は、合成容量の逆数です。全体の容量を得るには、さらに逆数を取ります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -162,7 +162,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "直列接続では、各静電容量の逆数の和の、さらに逆数を取ります。",
+      "say": "直列の合成容量は、逆数を足した後、結果を容量に戻します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -188,7 +188,7 @@
       "choice_label": "ハ",
       "verdict": "correct",
       "judgement_span": "C＝1/（1/C₁＋1/C₂＋1/C₃）",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
@@ -197,7 +197,7 @@
       "verdict": "incorrect",
       "judgement_span": "C＝1/C₁＋1/C₂＋1/C₃",
       "error_span": "C＝1/C₁＋1/C₂＋1/C₃",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
   ],
@@ -241,6 +241,34 @@
       "literal": "＋",
       "meaning": "加算",
       "reading": "足す"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "calc",
+      "title": "直列コンデンサ3個の合成容量",
+      "rows": [
+        [
+          "初め",
+          "1/C₁、1/C₂、1/C₃ を求める"
+        ],
+        [
+          "和",
+          "1/C₁ + 1/C₂ + 1/C₃"
+        ],
+        [
+          "合成容量",
+          "1 ÷ 逆数の和"
+        ]
+      ],
+      "pinned_numbers": [
+        "個々の容量 C₁",
+        "C₂",
+        "C₃（F）",
+        "接続は直列"
+      ],
+      "progressive": true
     }
   ]
 }

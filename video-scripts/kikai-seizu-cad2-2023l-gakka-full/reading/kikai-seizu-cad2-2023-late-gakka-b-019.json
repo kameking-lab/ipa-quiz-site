@@ -106,7 +106,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。角度です。",
+      "say": "正解はハ。ノギスで直接測れないのは角度です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -117,7 +117,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ノギスは長さを測る器具で、角度を直接測定する器具ではありません。",
+      "say": "ハの角度は、二つの線や面の間がどれだけ開くかです。ノギスの目盛りは、つめの間や棒の伸びを長さとして読みます。角度を直接読む目盛りはありません。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -125,7 +125,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、外側用ジョウで外径を測定できます。",
+      "say": "イの外径は、外側用のつめで物をはさみ、外から測ります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -133,7 +133,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、内側用ジョウで内径を測定できます。",
+      "say": "ロの内径は、内側用のつめを穴の中で広げて測ります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -141,7 +141,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、デプスバーで深さを測定できます。",
+      "say": "ニの深さは、突き出すデプスバーを底まで下ろして測ります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -149,7 +149,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ノギスで直接測れるのは、外径や深さなどの長さです。",
+      "say": "ノギスでは、測る長さに合わせて外側のつめ、内側のつめ、深さを測る棒を使い分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -159,7 +159,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "外径",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-1"
     },
@@ -167,7 +167,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "内径",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-2"
     },
@@ -176,16 +176,37 @@
       "verdict": "correct",
       "judgement_span": "角度",
       "error_span": "角度",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "深さ",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "term_list",
+      "title": "ノギスの測定部",
+      "rows": [
+        [
+          "外径",
+          "外側用のつめ"
+        ],
+        [
+          "内径",
+          "内側用のつめ"
+        ],
+        [
+          "深さ",
+          "デプスバー"
+        ]
+      ]
     }
   ]
 }

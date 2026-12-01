@@ -136,7 +136,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。両端が矢印になった二本の斜線を交差させた形です。",
+      "say": "正解はニ。両端に矢印がある線が交差するニは、幾何特性記号から外れます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -147,7 +147,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "両端が矢印になった二本の線を交差させた形は、幾何特性の記号には含まれません。",
+      "say": "ニは、二本の両矢印が交差する形です。幾何特性は、物がどれだけ真っすぐか、平らかなど、形や向きの精度を表します。円筒度、平面度、平行度の記号に対し、この形は規格の該当記号ではありません。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -155,7 +155,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、円を挟む二本の線は、円筒度の記号です。",
+      "say": "イの円を二本の線で挟む記号は、円筒の形を評価する円筒度です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -163,7 +163,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、平行四辺形は平面度を表します。",
+      "say": "ロの平行四辺形は、面の平らさを評価する平面度です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -171,7 +171,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、平行な二本の斜線は平行度を表します。",
+      "say": "ハの平行な二本の斜線は、基準と方向がそろうかを評価する平行度です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -179,7 +179,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "幾何特性の記号は、面や軸について何を規制するかを伝えます。",
+      "say": "幾何特性は、何の形や向きを調べる記号かと対応させて覚えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -189,7 +189,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "図イ",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-1"
     },
@@ -197,7 +197,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "図ロ",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-2"
     },
@@ -205,7 +205,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "図ハ",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-3"
     },
@@ -214,7 +214,7 @@
       "verdict": "correct",
       "judgement_span": "図ニ",
       "error_span": "図ニ",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -224,5 +224,29 @@
       "kind": "diagram",
       "audio_mode": "overview"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "term_list",
+      "title": "幾何特性の図記号",
+      "rows": [
+        [
+          "円筒度",
+          "円を2本の線で挟む"
+        ],
+        [
+          "平面度",
+          "平行四辺形"
+        ],
+        [
+          "平行度",
+          "平行な2本の斜線"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/kikai-seizu-cad2/kikai-seizu-cad2-2023-late-033.png"
   ]
 }

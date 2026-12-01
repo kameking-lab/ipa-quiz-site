@@ -113,7 +113,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。3対1です。",
+      "say": "正解はニ。三対一は、設問の推奨尺度に入りません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "3対1はこの選択肢の中で推奨尺度に含まれない比率です。",
+      "say": "ニの三対一は、実物の三倍に描く倍率です。製図の推奨尺度は、拡大や縮小の倍率をそろえて読みやすくするものです。二対一は推奨の拡大ですが、三対一は設問の規格に挙がりません。",
       "transform_codes": [
         "number_unit"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、1対2は縮尺として用いる推奨尺度です。",
+      "say": "イの一対二は、実物の半分に描く縮尺です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、1対5も縮尺の推奨尺度です。",
+      "say": "ロの一対五は、実物の五分の一に描く縮尺です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、2対1は倍尺の推奨尺度です。",
+      "say": "ハの二対一は、実物の二倍に描く倍尺として規格に挙がります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "機械製図の尺度は、規格の推奨比率から選びます。",
+      "say": "尺度は、図面での長さを先に、実物での長さを後に書きます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -174,7 +174,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "1：2",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-1"
     },
@@ -182,7 +182,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "1：5",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-2"
     },
@@ -190,7 +190,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "2：1",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-3"
     },
@@ -199,7 +199,7 @@
       "verdict": "correct",
       "judgement_span": "3：1",
       "error_span": "3：1",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -213,6 +213,27 @@
       "literal": "：",
       "meaning": "尺度の比を区切る記号",
       "reading": "対"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "設問の推奨尺度",
+      "rows": [
+        [
+          "縮尺",
+          "1:2、1:5"
+        ],
+        [
+          "倍尺",
+          "2:1"
+        ],
+        [
+          "設問で該当しない",
+          "3:1"
+        ]
+      ]
     }
   ]
 }

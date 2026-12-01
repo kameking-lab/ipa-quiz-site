@@ -82,7 +82,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "正解はばつ。こう配キーのこう配は百分の一です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -93,7 +93,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "この設問では50分の1という数値が誤りです。こう配キーのこう配は100分の1として扱い、キーの種類と対応させて覚えます。",
+      "say": "こう配キーは、厚さが少しずつ変わる部品です。軸と、その上にはめる歯車などが一緒に回るよう固定します。厚さは、長さ百に対して一だけ変わります。",
       "transform_codes": [
         "formula"
       ],
@@ -103,7 +103,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "こう配の値は、対象となるキーの種類に対応させます。",
+      "say": "こう配は、長さに対する厚さの変化なので、キーの規格の比で確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -113,7 +113,7 @@
       "choice_label": "○",
       "verdict": "incorrect",
       "judgement_span": "日本産業規格（JIS）で規定されているこう配キーのこう配は、1/50である。",
-      "error_span": "日本産業規格（JIS）で規定されているこう配キーのこう配は、1/50である。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -121,7 +121,7 @@
       "choice_label": "×",
       "verdict": "correct",
       "judgement_span": "日本産業規格（JIS）で規定されているこう配キーのこう配は、1/50である。",
-      "error_span": "",
+      "error_span": "日本産業規格（JIS）で規定されているこう配キーのこう配は、1/50である。",
       "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
@@ -146,6 +146,27 @@
       "literal": "×",
       "meaning": "偽の場合の選択肢",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "こう配キーの厚さの変化",
+      "rows": [
+        [
+          "長さ方向",
+          "100進む"
+        ],
+        [
+          "厚さ",
+          "1変わる"
+        ],
+        [
+          "こう配",
+          "1/100"
+        ]
+      ]
     }
   ]
 }

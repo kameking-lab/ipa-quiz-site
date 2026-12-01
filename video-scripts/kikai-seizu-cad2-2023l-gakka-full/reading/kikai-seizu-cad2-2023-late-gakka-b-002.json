@@ -120,7 +120,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。細い二点鎖線です。",
+      "say": "正解はニ。切断面より手前の部分を補って描くには、細い二点鎖線を使います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -131,7 +131,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "通常取り除いて考える手前側の部分を必要に応じて細い二点鎖線で補います。",
+      "say": "ニの細い二点鎖線は、長い線の間に短い印が二つ入る線です。断面図では通常、切断面の手前を取り除いて考えます。形を伝えるためその部分も示したいとき、細い二点鎖線で区別します。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -139,7 +139,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、切断面より手前にある部分を示す本問の線種ではありません。",
+      "say": "イの細い実線は切れ目のない線です。設問の手前側を補うときは、区別できる鎖線を使います。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -147,7 +147,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、見えない部分を表す破線と、手前にある部分を補って示す線を区別します。",
+      "say": "ロの破線は、見えない位置にある形を表す線です。切断面より手前を補う指示には別の線を使います。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -155,7 +155,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、中心線などに用いる線種で、本問の指示には対応しません。",
+      "say": "ハの一点鎖線は、中心を通る線などを示すときに使います。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -163,7 +163,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "切断面より手前の形状は、必要があるときに線種を変えて表します。",
+      "say": "断面図の手前の形を補うときは、その輪郭が通常と違うことを線の種類で伝えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -174,7 +174,7 @@
       "verdict": "incorrect",
       "judgement_span": "細い実線",
       "error_span": "細い実線",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -182,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "細い破線",
       "error_span": "細い破線",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -197,9 +197,30 @@
       "choice_label": "ニ",
       "verdict": "correct",
       "judgement_span": "細い二点鎖線",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "term_list",
+      "title": "機械製図で使う細い線",
+      "rows": [
+        [
+          "細い2点鎖線",
+          "断面手前の形を補う"
+        ],
+        [
+          "破線",
+          "隠れた輪郭"
+        ],
+        [
+          "細い1点鎖線",
+          "中心など"
+        ]
+      ]
     }
   ]
 }

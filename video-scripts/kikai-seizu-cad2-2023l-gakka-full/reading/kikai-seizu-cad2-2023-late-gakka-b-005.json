@@ -120,7 +120,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。太い一点鎖線です。",
+      "say": "正解はハ。特殊な加工をする範囲を示すのは、太い一点鎖線です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -131,7 +131,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "特殊な加工を施す範囲は、外形線から離した太い一点鎖線で示します。",
+      "say": "ハの太い一点鎖線は、長い線の間に短い印が一つ入ります。部品の外形線から少し離して引き、どこに特別な加工をするかを示します。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -139,7 +139,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、極太とする点が指定の線種と異なります。",
+      "say": "イは極太の一点鎖線で、含まれる短い印の数は合っています。指定は太い線です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -147,7 +147,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、線の太さと鎖線の種類がともに異なります。",
+      "say": "ロは極太の二点鎖線です。指定する線とは、太さも短い印の数も違います。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -155,7 +155,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、二点鎖線ではなく一点鎖線を用います。",
+      "say": "ニの太い二点鎖線は太さは合っています。間の短い印は一つです。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -163,7 +163,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "一部分だけ特殊な加工をする場合、加工範囲を表す線を外形線から少し離して引きます。",
+      "say": "特別な加工の範囲は、外形と別に太い一点鎖線で読み取ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -174,7 +174,7 @@
       "verdict": "incorrect",
       "judgement_span": "極太の一点鎖線",
       "error_span": "極太の一点鎖線",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -182,15 +182,15 @@
       "verdict": "incorrect",
       "judgement_span": "極太の二点鎖線",
       "error_span": "極太の二点鎖線",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "ハ",
       "verdict": "correct",
       "judgement_span": "太い一点鎖線",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -198,7 +198,7 @@
       "verdict": "incorrect",
       "judgement_span": "太い二点鎖線",
       "error_span": "太い二点鎖線",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
   ]

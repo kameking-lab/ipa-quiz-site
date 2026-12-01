@@ -121,7 +121,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。3本の細い二点鎖線です。",
+      "say": "正解はニ。歯すじの方向は、細い二点鎖線を三本並べます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -132,7 +132,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "断面での歯すじ方向は、3本の細い二点鎖線で示します。",
+      "say": "ニは、歯すじを三本の細い二点鎖線で示します。歯すじとは、歯が歯車の幅の方向にどう伸びるかです。断面図で実際の輪郭と区別できる線で、歯すじの向きを添えます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -140,7 +140,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、本問の断面表示では細い実線3本を用いる指示ではありません。",
+      "say": "イの細い実線三本は、本数は合っています。実線ではなく、二点鎖線で歯すじを描きます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -148,7 +148,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、破線3本による表示ではありません。",
+      "say": "ロは細い破線を三本並べています。破線は隠れた輪郭を示すのに使う線です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -156,7 +156,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、一点鎖線3本とする記述は、本問の線種と異なります。",
+      "say": "ハは細い一点鎖線三本です。歯すじの方向には短い印が二つ入る二点鎖線を使います。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "歯すじの向きは、線の種類と本数で表します。",
+      "say": "歯車の断面では、歯すじの方向を添える線の種類と本数が決まっています。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -175,7 +175,7 @@
       "verdict": "incorrect",
       "judgement_span": "3本の細い実線",
       "error_span": "3本の細い実線",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -183,7 +183,7 @@
       "verdict": "incorrect",
       "judgement_span": "3本の細い破線",
       "error_span": "3本の細い破線",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -191,15 +191,15 @@
       "verdict": "incorrect",
       "judgement_span": "3本の細い一点鎖線",
       "error_span": "3本の細い一点鎖線",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "ニ",
       "verdict": "correct",
       "judgement_span": "3本の細い二点鎖線",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -208,6 +208,23 @@
       "literal": "JIS",
       "meaning": "日本産業規格の略称",
       "reading": "ジス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "歯すじを表す線",
+      "rows": [
+        [
+          "本数",
+          "3本"
+        ],
+        [
+          "太さと種類",
+          "細い2点鎖線"
+        ]
+      ]
     }
   ]
 }

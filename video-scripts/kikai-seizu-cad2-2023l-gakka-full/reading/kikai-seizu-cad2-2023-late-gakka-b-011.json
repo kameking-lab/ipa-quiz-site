@@ -136,7 +136,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。入出力軸が平行で、中間軸の両端の継手のフォークは同じ向きです。",
+      "say": "正解はイ。両端の折れ角とフォークの向きがそろうイで、回転が等速になります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -147,7 +147,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "入出力軸が平行で両端の折れ角が等しく、中間軸の両端のフォークの位相が合っています。一つ目の継手で生じる回転むらを、二つ目の継手で打ち消せます。",
+      "say": "イでは、入口と出口の軸が平行で、中間軸の両端の折れ角が同じです。フォークという又の形の部品の向きもそろいます。一つ目で生じる速さのむらを、二つ目で逆向きに打ち消せます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -155,7 +155,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、折れ角は等しくても、フォークの位相がずれていると回転むらは打ち消されません。",
+      "say": "ロは両側の折れ角が同じでも、フォークの向きが合わないのでむらが残ります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -163,7 +163,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、片方が中間軸と一直線なので、両端の継手の折れ角が異なります。",
+      "say": "ハは一方が中間軸と一直線です。両端の継手で折れ角が同じになりません。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -171,7 +171,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、入出力軸の配置に加えてフォークの向きも見ます。この組合せでは二つの継手が互いの回転むらを打ち消しません。",
+      "say": "ニも、折れ角とフォークの向きを合わせて見ると、二つの継手が互いのむらを消す組合せにはなりません。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -179,7 +179,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "二つの自在軸継手では、取付けの向きと折れ角の組合せが回転むらを左右します。",
+      "say": "二つの自在軸継手では、折れ角と又の向きの両方を合わせます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -189,7 +189,7 @@
       "choice_label": "イ",
       "verdict": "correct",
       "judgement_span": "図イ",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
@@ -198,7 +198,7 @@
       "verdict": "incorrect",
       "judgement_span": "図ロ",
       "error_span": "図ロ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "図ハ",
       "error_span": "図ハ",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -214,7 +214,7 @@
       "verdict": "incorrect",
       "judgement_span": "図ニ",
       "error_span": "図ニ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     }
   ],
@@ -224,5 +224,25 @@
       "kind": "diagram",
       "audio_mode": "overview"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "自在軸継手2個で等速にする",
+      "rows": [
+        [
+          "角度",
+          "両端の折れ角を同じにする"
+        ],
+        [
+          "部品の向き",
+          "中間軸のフォークの向きを合わせる"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/kikai-seizu-cad2/kikai-seizu-cad2-2023-late-036.png"
   ]
 }

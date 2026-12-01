@@ -120,7 +120,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。細い実線です。",
+      "say": "正解はイ。通常の歯底円を表す線は細い実線です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -131,7 +131,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "歯底円の一般的な表示は細い実線です。設問後半の断面表示での例外と分けます。",
+      "say": "イの細い実線は、歯の根元をつないだ円を示します。それが歯底円です。歯車を切った断面では歯底を太い実線で描く場合があり、普通の描き方と分けます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -139,7 +139,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、太い実線は設問に示された断面表示での歯底の線に対応します。",
+      "say": "ロの太い実線は、この設問では断面図の歯底を示す場合に使います。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -147,7 +147,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、歯底円を一般に破線で表すわけではありません。",
+      "say": "ハの破線は隠れた形などに使う線です。歯底円の一般表示に使う指定とは違います。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -155,7 +155,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、基準円などの線種と歯底円の線種を区別します。",
+      "say": "ニの細い一点鎖線は、歯車では基準円などに使います。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -163,7 +163,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "歯底円の通常の表示と、断面図での例外では線の太さが異なります。",
+      "say": "歯底円の線は、通常の表示か断面かを確認して決めます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -173,8 +173,8 @@
       "choice_label": "イ",
       "verdict": "correct",
       "judgement_span": "細い実線",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -190,7 +190,7 @@
       "verdict": "incorrect",
       "judgement_span": "破線",
       "error_span": "破線",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -200,6 +200,23 @@
       "error_span": "細い一点鎖線",
       "reason_mode": "brief",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "歯底の線",
+      "rows": [
+        [
+          "一般の表示",
+          "細い実線"
+        ],
+        [
+          "設問の断面表示",
+          "太い実線"
+        ]
+      ]
     }
   ]
 }

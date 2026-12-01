@@ -81,7 +81,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "正解はばつ。エフシーディー六百の数字は引張強さを表します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -92,7 +92,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "エフシーディーは球状黒鉛鋳鉄の材料記号ですが、後ろの数値を炭素含有率と読むことはできません。材種と数値の意味を分けて確認します。",
+      "say": "エフシーディーは、炭素の一部が丸い粒の形で入った鋳鉄です。六百は、引っ張って切れるまでにどれほどの力に耐えるかを表す区分です。炭素の割合を六パーセントと読むのは誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -102,7 +102,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "球状黒鉛鋳鉄の材料記号と、そのあとの数値は、分けて読みます。",
+      "say": "材料の記号に付いた数字は、その鋼材や鋳鉄の規格で意味を確かめます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -112,7 +112,7 @@
       "choice_label": "○",
       "verdict": "incorrect",
       "judgement_span": "FCD600は、炭素含有率6％の球状黒鉛鋳鉄を表す。",
-      "error_span": "FCD600は、炭素含有率6％の球状黒鉛鋳鉄を表す。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -120,7 +120,7 @@
       "choice_label": "×",
       "verdict": "correct",
       "judgement_span": "FCD600は、炭素含有率6％の球状黒鉛鋳鉄を表す。",
-      "error_span": "",
+      "error_span": "FCD600は、炭素含有率6％の球状黒鉛鋳鉄を表す。",
       "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
@@ -145,6 +145,23 @@
       "literal": "×",
       "meaning": "偽の場合の選択肢",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "球状黒鉛鋳鉄の材料記号",
+      "rows": [
+        [
+          "FCD",
+          "球状黒鉛鋳鉄"
+        ],
+        [
+          "600",
+          "最小引張強さ600 MPaの区分"
+        ]
+      ]
     }
   ]
 }

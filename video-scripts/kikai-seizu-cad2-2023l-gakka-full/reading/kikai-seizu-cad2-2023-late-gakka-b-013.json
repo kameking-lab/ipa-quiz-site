@@ -106,7 +106,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。リングゲージです。",
+      "say": "正解はイ。リングゲージは軸の外径を調べるため、穴用には入りません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -117,7 +117,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "リングゲージは軸側を検査するため、穴用ではありません。",
+      "say": "イのリングゲージは、検査する軸を輪に入れて、径が決めた範囲に入るか確かめます。穴を調べるときは逆に、寸法が分かっている棒や栓を穴に入れます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -125,7 +125,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、全形プラグゲージは穴の検査に用います。",
+      "say": "ロの全形プラグゲージは、円の全周を使って穴の内径を調べます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -133,7 +133,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、部分プラグゲージも穴用の限界ゲージです。",
+      "say": "ハの部分プラグゲージは、一部分で穴の寸法を調べます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -141,7 +141,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、棒ゲージは穴の検査に用いるゲージに含まれます。",
+      "say": "ニの棒ゲージも、穴の中に当てて寸法を判定します。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -149,7 +149,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ゲージが入る側と入れられる側を区別すると、穴用か軸用かを判断できます。",
+      "say": "穴と軸のどちらを検査するかで、検査具に入れる側が逆になります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -160,14 +160,14 @@
       "verdict": "correct",
       "judgement_span": "リングゲージ",
       "error_span": "リングゲージ",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "全形プラグゲージ",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-2"
     },
@@ -175,7 +175,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "部分プラグゲージ",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-3"
     },
@@ -183,9 +183,26 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "棒ゲージ",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "穴と軸の限界ゲージ",
+      "rows": [
+        [
+          "軸を検査",
+          "リングゲージに軸を入れる"
+        ],
+        [
+          "穴を検査",
+          "プラグゲージや棒ゲージを穴に入れる"
+        ]
+      ]
     }
   ]
 }

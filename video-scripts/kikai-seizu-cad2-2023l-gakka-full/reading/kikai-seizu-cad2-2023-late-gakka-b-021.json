@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。毎分1200回転です。",
+      "say": "正解はニ。すべりを考えない回転速度は、毎分千二百回転です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -123,7 +123,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "すべりを考慮しないので、同期回転速度を求めます。百二十に周波数の六十を掛け、極数の六で割ると、毎分千二百回転です。",
+      "say": "条件は周波数六十ヘルツ、極が六つ、すべりなしです。同期速度は、磁界が回る速さです。毎分の回転数を求めるには、百二十に周波数六十を掛け、極数六で割ります。千二百回転になります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -131,7 +131,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "すべりを考えない場合、同期速度は電源周波数に比例し、極数に反比例します。",
+      "say": "すべりを無視するなら、回転速度は磁界の同期速度と同じです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -165,7 +165,7 @@
       "choice_label": "ニ",
       "verdict": "correct",
       "judgement_span": "1200min⁻¹",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
@@ -180,6 +180,29 @@
       "literal": "min⁻¹",
       "meaning": "一分あたりの回転数",
       "reading": "毎分"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "calc",
+      "title": "6極の誘導電動機の同期速度",
+      "rows": [
+        [
+          "式",
+          "120 × 周波数 ÷ 極数"
+        ],
+        [
+          "代入",
+          "120 × 60 ÷ 6 = 1,200 min⁻¹"
+        ]
+      ],
+      "pinned_numbers": [
+        "電源周波数 60 Hz",
+        "極数 6",
+        "すべりを無視"
+      ],
+      "progressive": true
     }
   ]
 }

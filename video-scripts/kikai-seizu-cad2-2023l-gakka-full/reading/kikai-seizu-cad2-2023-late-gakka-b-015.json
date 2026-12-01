@@ -110,7 +110,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。モジュール4ミリメートルで歯数15枚の標準平歯車です。",
+      "say": "正解はニ。歯先円の直径が最も大きいのは、モジュール四で十五枚の歯車です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -121,7 +121,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "並歯の標準平歯車の歯先円直径は、モジュールに歯数プラス二を掛けて求めます。四に十七を掛けた六十八ミリメートルが、四つの中で最大です。",
+      "say": "ニは、歯の大きさの目安が四ミリメートルで、歯が十五枚です。並歯の標準平歯車では、歯の数に二を足してからモジュールを掛けます。十五足す二は十七で、四掛ける十七は六十八ミリメートルです。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -129,7 +129,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、モジュール一に、歯数六十に二を足した値を掛けるので、六十二ミリメートルです。",
+      "say": "イはモジュール一ミリメートルで、歯が六十枚です。六十二に一を掛け、六十二ミリメートルです。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -137,7 +137,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、モジュール二に、歯数三十に二を足した値を掛けるので、六十四ミリメートルです。",
+      "say": "ロはモジュール二ミリメートルで、歯が三十枚です。三十二に二を掛け、六十四ミリメートルです。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -145,7 +145,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、モジュール三に、歯数二十に二を足した値を掛けるので、六十六ミリメートルです。",
+      "say": "ハはモジュール三ミリメートルで、歯が二十枚です。二十二に三を掛け、六十六ミリメートルです。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -153,7 +153,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "並歯の標準平歯車では、歯数に二を足してモジュールを掛けます。",
+      "say": "歯先円の大きさは、歯の数だけで決めず、モジュールを掛けて比べます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -187,7 +187,7 @@
       "choice_label": "ニ",
       "verdict": "correct",
       "judgement_span": "モジュール4mmで歯数15枚の標準平歯車",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
@@ -197,6 +197,42 @@
       "literal": "mm",
       "meaning": "長さ",
       "reading": "ミリメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "calc",
+      "title": "標準平歯車の歯先円直径",
+      "rows": [
+        [
+          "イ",
+          "1 × (60 + 2) = 62 mm"
+        ],
+        [
+          "ロ",
+          "2 × (30 + 2) = 64 mm"
+        ],
+        [
+          "ハ",
+          "3 × (20 + 2) = 66 mm"
+        ],
+        [
+          "ニ",
+          "4 × (15 + 2) = 68 mm"
+        ]
+      ],
+      "pinned_numbers": [
+        "モジュール 1",
+        "2",
+        "3",
+        "4 mm",
+        "対応する歯数 60",
+        "30",
+        "20",
+        "15枚"
+      ],
+      "progressive": true
     }
   ]
 }
