@@ -105,7 +105,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。海面水位が下降する。",
+      "say": "正解は1番。地球温暖化で海面水位が下がるという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "海水の熱膨張や陸上の氷の融解により、全世界で見た海面水位は上昇する。",
+      "say": "1番は、気温が上がると海の水面が下がるという話です。水は温まると膨らみます。また、陸の氷がとけて海に流れ込むと、水も増えます。このため、世界全体の海面水位は上がります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -123,7 +123,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。気温や降水量が変化すると、生物の生息域や種の構成が変わる。",
+      "say": "2番。地球の生態系が変わるという記述です。生き物がすめる温度や雨の条件が変わるためです。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。気温や水の条件の変化により、地域や作物によって収穫量の増減が起こる。",
+      "say": "3番。穀物の収穫が増減するという記述です。温度や水の条件が変わり、影響は地域や作物によって異なります。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。気温や降水量の変化に伴い、蚊などの媒介生物の分布も変化する。",
+      "say": "4番。感染症を運ぶ生き物の分布が変わるという記述です。蚊などがすめる地域は、気温や雨によって変わります。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "海水の熱膨張や陸上の氷の融解により、全世界で見た海面水位は上昇する。",
+      "say": "海面が上がる理由には、海水の膨張と、陸の氷がとけることがあります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -161,7 +161,7 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "海面水位が下降する。",
       "error_span": "海面水位が下降する。",
       "reason_mode": "detailed",
@@ -169,7 +169,7 @@
     },
     {
       "choice_label": "2",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "地球の生態系が変化する。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -177,7 +177,7 @@
     },
     {
       "choice_label": "3",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "穀物の収穫量が増減する。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -185,11 +185,33 @@
     },
     {
       "choice_label": "4",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "感染症の媒介生物の分布が変化する。",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "温暖化と世界の海面",
+      "rows": [
+        [
+          "海水が温まる",
+          "膨張して体積が増える"
+        ],
+        [
+          "陸の氷がとける",
+          "水が海へ流れ込む"
+        ],
+        [
+          "世界の海面",
+          "水位が上がる"
+        ]
+      ],
+      "caption": "水の体積と量の両方が変わる",
+      "after_segment": "reason-main"
     }
   ]
 }

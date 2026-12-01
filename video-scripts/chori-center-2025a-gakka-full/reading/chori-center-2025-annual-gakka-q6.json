@@ -108,7 +108,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。エネルギーです。",
+      "say": "正解は1番。エネルギー摂取量です。",
       "transform_codes": [
         "label"
       ],
@@ -118,7 +118,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1950年と2023年を比べると、1人1日当たりのエネルギー摂取量は低下している。",
+      "say": "1番は、1人が1日にとったエネルギーの量です。調査の1950年と2023年を比べると、2023年のほうが少なくなっています。食事のエネルギーが減っていても、全ての栄養素が同じ向きに変わるわけではありません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -126,7 +126,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。動物性たんぱく質の摂取量は、戦後初期に比べると増えている。",
+      "say": "2番。動物性たんぱく質は、肉や魚などに含まれます。戦後初期の1950年より2023年の摂取量が増えました。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。脂質の摂取量は、戦後初期からの長期比較では増えている。",
+      "say": "3番。脂質も、1950年より2023年のほうが多くなっています。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。カルシウムの摂取量は途中の増減があるものの、1950年と2023年の比較では増えている。",
+      "say": "4番。カルシウムは途中で増減していますが、2つの年を比べると2023年のほうが多くなっています。",
       "transform_codes": [
         "label"
       ],
@@ -156,7 +156,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "1950年と2023年を比べると、1人1日当たりのエネルギー摂取量は低下している。",
+      "say": "この調査では、全体のエネルギーは減り、栄養素によっては増えました。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -183,7 +183,7 @@
       "verdict": "incorrect",
       "judgement_span": "脂質",
       "error_span": "脂質",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -191,8 +191,26 @@
       "verdict": "incorrect",
       "judgement_span": "カルシウム",
       "error_span": "カルシウム",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "1950年と2023年の摂取量の比較",
+      "rows": [
+        [
+          "減少",
+          "1人1日当たりのエネルギー"
+        ],
+        [
+          "増加",
+          "動物性たんぱく質・脂質・カルシウム"
+        ]
+      ],
+      "caption": "途中の増減と両端の比較を区別",
+      "after_segment": "reason-main"
     }
   ]
 }

@@ -107,7 +107,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。うるち米のでん粉は、アミロペクチン含量が約、8、割、アミロース含量が約、2、割で構成されている。",
+      "say": "正解は2番。うるち米はアミロペクチン約8割、アミロース約2割という記述です。",
       "transform_codes": [
         "format",
         "label"
@@ -118,7 +118,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "一般的なうるち米のでん粉は、アミロペクチン約80パーセントとアミロース約20パーセントからなる。",
+      "say": "2番は、普通に食べるうるち米のでん粉の割合です。枝分かれが多いアミロペクチンが約8割で、まっすぐに近いアミロースが約2割です。どちらもぶどう糖がつながってできています。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -129,7 +129,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。米の第一制限アミノ酸はリシンです。",
+      "say": "1番。米で不足しやすいアミノ酸をトレオニンとする記述です。米の第一制限アミノ酸はリシンです。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。白玉粉はもち米を水びきして製造する。",
+      "say": "3番。白玉粉をうるち米から作るという記述です。白玉粉は、もち米を水とともにひいて作ります。",
       "transform_codes": [
         "label"
       ],
@@ -149,7 +149,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ビーフンは一般にうるち米を原料にする。",
+      "say": "4番。ビーフンをもち米から作るという記述です。一般に使うのはうるち米です。",
       "transform_codes": [
         "label"
       ],
@@ -159,7 +159,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "一般的なうるち米のでん粉は、アミロペクチン約80パーセントとアミロース約20パーセントからなる。",
+      "say": "うるち米のでん粉は、枝分かれするアミロペクチンのほうが多くなっています。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -173,7 +173,7 @@
       "verdict": "incorrect",
       "judgement_span": "米の第一制限アミノ酸は、スレオニン（トレオニン）である。",
       "error_span": "米の第一制限アミノ酸は、スレオニン（トレオニン）である。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -189,7 +189,7 @@
       "verdict": "incorrect",
       "judgement_span": "白玉粉は、うるち米を洗って水切りし、粉砕、乾燥したものである。",
       "error_span": "白玉粉は、うるち米を洗って水切りし、粉砕、乾燥したものである。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -197,7 +197,7 @@
       "verdict": "incorrect",
       "judgement_span": "ビーフンは、もち米を原料として用いている。",
       "error_span": "ビーフンは、もち米を原料として用いている。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
   ],
@@ -206,6 +206,28 @@
       "literal": "%",
       "meaning": "単位",
       "reading": "パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "米のでん粉と加工品",
+      "rows": [
+        [
+          "うるち米のでん粉",
+          "アミロペクチン約80%・アミロース約20%"
+        ],
+        [
+          "白玉粉",
+          "もち米"
+        ],
+        [
+          "ビーフン",
+          "主にうるち米"
+        ]
+      ],
+      "caption": "原料の米の種類まで確認",
+      "after_segment": "reason-main"
     }
   ]
 }

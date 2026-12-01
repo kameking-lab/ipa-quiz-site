@@ -122,7 +122,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "アンティパストはコースの初めに出す前菜です。",
+      "say": "3番は前菜です。イタリア料理のアンティパストは、コースでパスタや主な料理の前に出す料理です。続く皿には、パスタなどのプリモ・ピアットと、肉や魚などのセコンド・ピアットがあります。4番。食前酒はアペリティーヴォと呼びます。前菜は飲み物ではなく料理です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -130,7 +130,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。パスタやリゾットなどの第一の皿はプリモピアットです。",
+      "say": "1番。パスタやリゾットなどの第1の皿は、プリモ・ピアットと呼びます。",
       "transform_codes": [
         "format",
         "label"
@@ -141,7 +141,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。肉や魚などの第二の皿はセコンドピアットです。",
+      "say": "2番。肉や魚を使う第2の皿は、セコンド・ピアットと呼びます。",
       "transform_codes": [
         "format",
         "label"
@@ -152,7 +152,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "イタリア料理のコースでは、食前酒のアペリティーヴォと前菜のアンティパストに別の名前があります。",
+      "say": "アンティパストは料理の前菜で、食事の前に飲む食前酒とは別です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -163,7 +163,7 @@
       "verdict": "incorrect",
       "judgement_span": "第一の皿（パスタ、リゾットなど）",
       "error_span": "第一の皿（パスタ、リゾットなど）",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "食前酒",
       "error_span": "食前酒",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     }
   ],
@@ -196,6 +196,28 @@
       "literal": "antipasto",
       "meaning": "略号",
       "reading": "アンティパスト"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "timeline",
+      "title": "イタリア料理のコースの初め",
+      "rows": [
+        [
+          "アンティパスト",
+          "前菜"
+        ],
+        [
+          "プリモ・ピアット",
+          "第1の皿／パスタ・リゾットなど"
+        ],
+        [
+          "セコンド・ピアット",
+          "第2の皿／肉・魚など"
+        ]
+      ],
+      "caption": "食前酒はアペリティーヴォ",
+      "after_segment": "reason-main"
     }
   ]
 }

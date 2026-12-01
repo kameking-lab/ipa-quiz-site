@@ -108,7 +108,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。空欄エーは、低温。空欄ビーは、湿式。",
+      "say": "正解は2番。低温と湿式の組合せです。",
       "transform_codes": [
         "label"
       ],
@@ -118,7 +118,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "常圧の水蒸気を利用する蒸し加熱は、比較的低温で均一に加熱できる湿式加熱です。",
+      "say": "2番は、蒸す調理を比較的低温の湿式とする組合せです。湿式は、水や蒸気から熱を伝える方法です。圧力を加えない場合、水蒸気はおよそ100度で、油で揚げたり熱い空気で焼いたりする温度より低くなります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -126,7 +126,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。常圧の蒸気は油やオーブンより低温だが、水蒸気で加熱するため湿式に分類される。",
+      "say": "1番。低温で乾式とする組合せです。蒸すときの熱は水蒸気が運ぶので、湿式です。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。蒸し加熱は通常約100度の蒸気を使い、高温の油や空気を使う乾式加熱とは異なる。",
+      "say": "3番。高温で乾式とする組合せです。油や熱い空気で加熱する方法に近い説明です。",
       "transform_codes": [
         "format",
         "label",
@@ -148,7 +148,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。湿式という分類は合うが、常圧では蒸気温度は約100度なので比較的低温です。",
+      "say": "4番。高温で湿式とする組合せです。湿式は合いますが、圧力を加えない蒸気は比較的低温です。",
       "transform_codes": [
         "format",
         "label",
@@ -160,7 +160,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "常圧の水蒸気を利用する蒸し加熱は、比較的低温で均一に加熱できる湿式加熱です。",
+      "say": "蒸す調理は蒸気を使う湿式で、常圧の温度はおよそ100度です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -214,6 +214,24 @@
       "literal": "℃",
       "meaning": "単位",
       "reading": "度"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "加熱に何を使うか",
+      "rows": [
+        [
+          "常圧で蒸す",
+          "水蒸気／湿式／約100 ℃"
+        ],
+        [
+          "焼く・揚げる",
+          "空気や油／一般に蒸すより高温"
+        ]
+      ],
+      "caption": "湿式かどうかは水や蒸気で判断",
+      "after_segment": "reason-main"
     }
   ]
 }

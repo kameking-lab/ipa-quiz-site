@@ -110,7 +110,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。肉体的です。",
+      "say": "正解は3番。肉体的な充足です。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "肉体的な充足は、精神的、社会的な充足と並ぶ健康の要件です。",
+      "say": "3番の肉体的とは、体の状態のことです。世界保健機関の憲章では、病気がないことだけでなく、体、心、社会生活の面でも満たされた状態を健康と捉えます。",
       "transform_codes": [
         "format"
       ],
@@ -130,7 +130,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。憲章が挙げる健康の側面は肉体的、精神的、社会的の三つです。",
+      "say": "1番。個人的という分類です。憲章で使う3つの面には入っていません。",
       "transform_codes": [
         "format",
         "label"
@@ -141,7 +141,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。国際的な取り組みはダブリューエイチオーの活動に関わるが、憲章の健康の三側面には入らない。",
+      "say": "2番。国際的は世界保健機関の活動の広がりに関わる言葉です。健康を定義する面とは異なります。",
       "transform_codes": [
         "format",
         "label"
@@ -152,7 +152,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。経済状況は健康に影響し得るが、憲章の健康の三側面には入らない。",
+      "say": "4番。経済的な状況も健康に影響しますが、憲章が健康の面として挙げるのは体、心、社会です。",
       "transform_codes": [
         "label"
       ],
@@ -162,7 +162,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "肉体的な充足は、精神的、社会的な充足と並ぶ健康の要件です。",
+      "say": "健康を捉える3つの面は、体、心、社会生活です。",
       "transform_codes": [
         "format"
       ],
@@ -199,7 +199,7 @@
       "verdict": "incorrect",
       "judgement_span": "経済的",
       "error_span": "経済的",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     }
   ],
@@ -208,6 +208,28 @@
       "literal": "WHO",
       "meaning": "略号",
       "reading": "ダブリューエイチオー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "WHO憲章の健康の定義",
+      "rows": [
+        [
+          "肉体的",
+          "体の状態"
+        ],
+        [
+          "精神的",
+          "心の状態"
+        ],
+        [
+          "社会的",
+          "社会生活の状態"
+        ]
+      ],
+      "caption": "3つの面が満たされた状態",
+      "after_segment": "reason-main"
     }
   ]
 }

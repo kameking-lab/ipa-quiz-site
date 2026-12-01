@@ -105,7 +105,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。食品には、医薬部外品が含まれる。",
+      "say": "正解は3番。食品衛生法の食品に医薬部外品が含まれるという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "食品衛生法の食品の定義から、医薬品、医薬部外品、再生医療等製品は除かれる。",
+      "say": "3番は、医薬部外品が食品衛生法でいう食品に含まれるという話です。同法は、食べたり飲んだりするものを扱います。ただし、医薬品、医薬部外品、再生医療等製品は、この食品の定義から除かれています。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -123,7 +123,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。食品衛生法第1条は飲食に起因する衛生上の危害の防止を目的に掲げる。",
+      "say": "1番。飲食が原因の危害を防ぎ、健康を守るという記述です。この法律の目的です。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。指定添加物は指定を受けたものを使用できる。既存添加物、天然香料、一般飲食物添加物には制度上の別枠があります。",
+      "say": "2番。指定を受けない添加物は使えないという記述です。指定添加物の取扱いに当たります。既存添加物など、法が別に扱う種類もあります。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。食中毒患者やその疑いのある者を診断した医師には、最寄りの保健所長への直ちの届出が求められる。",
+      "say": "4番。食中毒の患者を診断した医師が最寄りの保健所長に直ちに届け出るという記述です。食中毒が疑われる場合も届出の対象です。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "既存添加物、天然香料、一般飲食物添加物には制度上の別枠があります。",
+      "say": "口に入ることだけで決めず、法律の食品の定義とその除外を確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -161,7 +161,7 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "飲食に起因する衛生上の危害の発生を防止し、国民の健康の保護を図ることを目的としている。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -169,7 +169,7 @@
     },
     {
       "choice_label": "2",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "食品添加物として指定されていないものは、使用が禁止されている。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -177,7 +177,7 @@
     },
     {
       "choice_label": "3",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "食品には、医薬部外品が含まれる。",
       "error_span": "食品には、医薬部外品が含まれる。",
       "reason_mode": "detailed",
@@ -185,11 +185,12 @@
     },
     {
       "choice_label": "4",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "食中毒の患者を診断した医師は、直ちに最寄りの保健所長に届け出なければならない。",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
-  ]
+  ],
+  "visuals": []
 }

@@ -107,7 +107,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。空欄エーは、微好気。空欄ビーは、鶏肉。",
+      "say": "正解は2番。微好気と鶏肉の組合せです。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "カンピロバクターは微好気性で、鶏が保菌することが多いため鶏肉の生食や加熱不足が食中毒につながる。",
+      "say": "2番は、微好気と鶏肉です。微好気とは、少ない酸素の環境を好むという意味です。カンピロバクターは鶏が持っていることがあり、鶏肉を生で食べたり、加熱が不十分だったりすると食中毒の原因になります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -125,7 +125,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。酸素条件は微好気で合っているが、設問で挙げる主な保菌動物は鶏です。",
+      "say": "1番。微好気と魚介類の組合せです。微好気は合いますが、主な原因食品として対応するのは鶏肉です。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。通性嫌気性は酸素の有無にかかわらず増殖できる性質であり、微好気性とは異なる。主な保菌動物は鶏です。",
+      "say": "3番。通性嫌気と魚介類の組合せです。この菌の性質は微好気で、食中毒では鶏肉に注意します。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。鶏肉は合っているが、大気より低い酸素濃度を好む微好気性が該当する。",
+      "say": "4番。通性嫌気と鶏肉の組合せです。鶏肉は合いますが、菌の区分は微好気です。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "主な保菌動物は鶏です。",
+      "say": "この食中毒は、鶏肉の十分な加熱と、生の肉から他の食品への汚染防止が大切です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -192,6 +192,28 @@
       "error_span": "通性嫌気 ―― 鶏肉",
       "reason_mode": "detailed",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "カンピロバクターと食中毒予防",
+      "rows": [
+        [
+          "菌の性質",
+          "微好気"
+        ],
+        [
+          "主な原因食品",
+          "生・加熱不足の鶏肉"
+        ],
+        [
+          "予防",
+          "十分な加熱と二次汚染の防止"
+        ]
+      ],
+      "caption": "菌の性質と原因食品を組にする",
+      "after_segment": "reason-main"
     }
   ]
 }

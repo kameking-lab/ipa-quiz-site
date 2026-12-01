@@ -115,7 +115,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "甘味料は用途併記の対象で、甘味料、アスパルテーム、などと表示する。",
+      "say": "1番の甘味料は、成分名と、何のために使ったかを一緒に書く種類です。例えば甘味料と書き、続けてアスパルテームなどの名前を書きます。そのため、甘味料は用途名併記の対象です。",
       "transform_codes": [
         "format"
       ],
@@ -125,7 +125,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。殺菌料は、設問の用途名併記の対象には含まれていない。",
+      "say": "2番。殺菌料は、用途名を併記するこの設問の区分には含まれません。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。香料は一括名で表示できる種類にあたり、用途名併記とは扱いが違う。",
+      "say": "3番。香料は、香料という共通の名前でまとめて表示できる種類です。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。酸味料は一括名で表示できる種類にあたり、用途名併記とは扱いが違う。",
+      "say": "4番。酸味料も共通の名前でまとめて表示できる種類で、用途を併記する制度とは異なります。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "甘味料は用途併記の対象で、甘味料、アスパルテーム、などと表示する。",
+      "say": "用途名併記とは、使った目的と、使った物質の名前を並べて表示することです。",
       "transform_codes": [
         "format"
       ],
@@ -176,7 +176,7 @@
       "verdict": "incorrect",
       "judgement_span": "殺菌料",
       "error_span": "殺菌料",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -184,7 +184,7 @@
       "verdict": "incorrect",
       "judgement_span": "香料",
       "error_span": "香料",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -192,8 +192,26 @@
       "verdict": "incorrect",
       "judgement_span": "酸味料",
       "error_span": "酸味料",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "添加物の表示のしかた",
+      "rows": [
+        [
+          "用途名併記",
+          "甘味料＋物質名"
+        ],
+        [
+          "一括名",
+          "香料・酸味料などを共通の名称で表示"
+        ]
+      ],
+      "caption": "成分名を添える場合とまとめる場合",
+      "after_segment": "reason-main"
     }
   ]
 }

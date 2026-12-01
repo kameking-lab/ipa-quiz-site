@@ -107,7 +107,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。コーヒーの苦味は、カフェインによる。",
+      "say": "正解は3番。コーヒーの苦味の成分の1つはカフェインという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "カフェインはコーヒーに苦味をもたらす成分の一つです。",
+      "say": "3番は、コーヒーの苦味を生む成分の話です。カフェインには苦味があります。ただし、コーヒーの味は、焙煎などでできる成分も合わさったものです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -125,7 +125,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。緑茶の渋味にはカテキン類が関与し、テアニンはうま味に寄与する。",
+      "say": "1番。緑茶の渋味をテアニンとする記述です。テアニンはうま味に関わり、渋味にはカテキン類が関わります。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。緑茶では加熱で酸化酵素を失活させるが、紅茶では茶葉を酸化させる工程があります。",
+      "say": "2番。紅茶を摘んですぐ加熱するという記述です。茶葉を加熱して酸化を止めるのは緑茶の方法で、紅茶は茶葉を酸化させます。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。酒税法で酒類とされる飲料の基準は、アルコール分1度以上です。",
+      "say": "4番。酒税法の酒類を0.1パーセント以上とする記述です。基準はアルコール分1度以上です。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "カフェインはコーヒーに苦味をもたらす成分の一つです。",
+      "say": "飲み物の苦味、渋味、うま味は、それぞれ関わる成分が違います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -199,6 +199,28 @@
       "literal": "%",
       "meaning": "単位",
       "reading": "パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "飲み物の味に関わる成分",
+      "rows": [
+        [
+          "コーヒーの苦味",
+          "カフェインなど"
+        ],
+        [
+          "緑茶の渋味",
+          "カテキン類"
+        ],
+        [
+          "緑茶のうま味",
+          "テアニン"
+        ]
+      ],
+      "caption": "味と成分を対応させる",
+      "after_segment": "reason-main"
     }
   ]
 }

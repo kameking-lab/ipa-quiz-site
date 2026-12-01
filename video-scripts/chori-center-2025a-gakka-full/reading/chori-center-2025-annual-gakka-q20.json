@@ -108,7 +108,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。成分として、窒素を含んでいる。",
+      "say": "正解は2番。たんぱく質は窒素を含むという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -118,7 +118,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "アミノ酸のアミノ基に由来する窒素を含んでいる。",
+      "say": "2番では、たんぱく質の成分に窒素が入るとしています。たんぱく質はアミノ酸をつないだものです。アミノ酸には窒素を含む部分があり、たんぱく質にも窒素が入ります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -126,7 +126,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。たんぱく質は一般に1グラム当たり約4キロカロリーで、9キロカロリーは脂質の値です。",
+      "say": "1番。1グラムで9キロカロリーという記述です。たんぱく質は約4キロカロリーで、9は脂質の値です。",
       "transform_codes": [
         "format",
         "label",
@@ -138,7 +138,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ヘモグロビンはグロビンとヘムからなる複合たんぱく質です。",
+      "say": "3番。ヘモグロビンを単純たんぱく質とする記述です。たんぱく質部分のグロビンに、ヘムという部分が結び付いています。",
       "transform_codes": [
         "label"
       ],
@@ -148,7 +148,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。体内で十分に合成できない不可欠アミノ酸の種類と量が、栄養価を左右する。",
+      "say": "4番。体で作れるアミノ酸で栄養価が決まるという記述です。食事で補う必要がある不可欠アミノ酸の種類と量が重要です。",
       "transform_codes": [
         "label"
       ],
@@ -158,7 +158,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "アミノ酸のアミノ基に由来する窒素を含んでいる。",
+      "say": "たんぱく質の特徴は、材料がアミノ酸で、そのアミノ酸に窒素があることです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -207,6 +207,28 @@
       "literal": "kcal",
       "meaning": "単位",
       "reading": "キロカロリー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "たんぱく質の成分と栄養価",
+      "rows": [
+        [
+          "材料",
+          "アミノ酸／窒素を含む"
+        ],
+        [
+          "エネルギー",
+          "約4 kcal/g"
+        ],
+        [
+          "栄養価",
+          "不可欠アミノ酸の種類と量が関わる"
+        ]
+      ],
+      "caption": "9 kcal/gは脂質",
+      "after_segment": "reason-main"
     }
   ]
 }

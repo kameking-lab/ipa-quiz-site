@@ -121,7 +121,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。空欄エーは、マイナス20度。空欄ビーは、2週間。",
+      "say": "正解は4番。マイナス20度で2週間です。",
       "transform_codes": [
         "format",
         "label",
@@ -134,7 +134,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "原材料と調理済み食品を食品ごとに約50グラムずつ密封し、マイナス20度以下で2週間以上保存する。",
+      "say": "4番は、検食をマイナス20度以下で、2週間以上保存するという組合せです。検食は、事故があったときに調べるために残しておく食品です。原材料とでき上がった食品を、食品ごとに分けて保存します。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -146,7 +146,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "検食のルールでは、温度の上限と保存期間の下限をともに確認します。",
+      "say": "原因の調査に使えるように、決められた低い温度と保存期間の両方を守ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -210,6 +210,28 @@
       "literal": "−",
       "meaning": "負符号または減算",
       "reading": "マイナス"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "調査用に保存する検食",
+      "rows": [
+        [
+          "対象",
+          "原材料・調理済み食品"
+        ],
+        [
+          "温度",
+          "−20 ℃以下"
+        ],
+        [
+          "期間",
+          "2週間以上"
+        ]
+      ],
+      "caption": "温度と期間をセットで確認",
+      "after_segment": "reason-main"
     }
   ]
 }

@@ -110,7 +110,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。ベータカロテンは、体内でビタミンエー、に変換される。",
+      "say": "正解は1番。ベータカロテンは体内でビタミンエーに変わるという記述です。",
       "transform_codes": [
         "format",
         "label"
@@ -121,7 +121,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ベータカロテンはプロビタミンエーであり、体内でビタミンエーへ変換される。",
+      "say": "1番は、ベータカロテンがビタミンエーのもとになるという話です。緑黄色野菜などにある色素で、体はその一部を必要に応じてビタミンエーに変えられます。",
       "transform_codes": [
         "format",
         "label"
@@ -132,7 +132,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。脚気はビタミンビー、1の欠乏で起こる。",
+      "say": "2番。脚気をビタミンビーツーの不足とする記述です。脚気に関わるのはビタミンビーワンの不足です。",
       "transform_codes": [
         "format",
         "label"
@@ -143,7 +143,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。腸管でカルシウム吸収を促進するのはビタミンディーです。",
+      "say": "3番。ビタミンイーがカルシウムを吸収しやすくするという記述です。この働きがあるのはビタミンディーです。",
       "transform_codes": [
         "format",
         "label"
@@ -154,7 +154,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。葉酸はビタミンビー群の一つで、水溶性です。",
+      "say": "4番。葉酸を脂溶性とする記述です。葉酸は水に溶けやすいビタミンビー群の一つです。",
       "transform_codes": [
         "format",
         "label"
@@ -165,7 +165,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ビタミンは、欠乏症や働きとあわせて、水溶性と脂溶性の分類も整理しましょう。",
+      "say": "体内でビタミンに変わる物質を、プロビタミンと呼びます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -184,7 +184,7 @@
       "verdict": "incorrect",
       "judgement_span": "ビタミン B2が欠乏すると、脚気を発症する。",
       "error_span": "ビタミン B2が欠乏すると、脚気を発症する。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -200,7 +200,7 @@
       "verdict": "incorrect",
       "judgement_span": "葉酸は、脂溶性ビタミンである。",
       "error_span": "葉酸は、脂溶性ビタミンである。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
   ],
@@ -239,6 +239,32 @@
       "literal": "B",
       "meaning": "英字・略号",
       "reading": "ビー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "ビタミンの名前と手がかり",
+      "rows": [
+        [
+          "β-カロテン",
+          "体内でビタミンAに変換"
+        ],
+        [
+          "ビタミンB1",
+          "欠乏すると脚気"
+        ],
+        [
+          "ビタミンD",
+          "カルシウムの吸収を助ける"
+        ],
+        [
+          "葉酸",
+          "水溶性のビタミンB群"
+        ]
+      ],
+      "caption": "名前と働きを組にする",
+      "after_segment": "reason-main"
     }
   ]
 }

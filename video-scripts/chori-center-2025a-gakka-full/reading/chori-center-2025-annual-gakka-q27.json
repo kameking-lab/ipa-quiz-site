@@ -115,7 +115,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "傷みやすい木綿豆腐では、通常、所定の保存方法で安全に食べられる期限を消費期限として示す。",
+      "say": "3番の木綿豆腐は、水分が多く傷みやすい食品です。消費期限は、表示された保存方法を守って未開封のままなら、安全に食べられる期限の目安です。木綿豆腐には、通常この期限を表示します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -123,7 +123,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。乾燥したカップめんは保存性が比較的高く、通常は賞味期限を用います。",
+      "say": "1番。カップめんは乾燥していて比較的長く保てるので、通常は賞味期限を使います。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。砂糖は品質の変化が極めて少ない食品として、期限表示を省略できます。",
+      "say": "2番。砂糖は、品質がほとんど変わらない食品として、期限表示を省略できます。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。バターでは通常、品質を保てる期限を賞味期限として示す。",
+      "say": "4番。バターは、通常は品質を保てる期間を賞味期限で表示します。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "傷みやすい木綿豆腐では、通常、所定の保存方法で安全に食べられる期限を消費期限として示す。",
+      "say": "消費期限は安全に食べられる期限で、賞味期限は品質を保つ期限です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -164,7 +164,7 @@
       "verdict": "incorrect",
       "judgement_span": "カップめん",
       "error_span": "カップめん",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -172,7 +172,7 @@
       "verdict": "incorrect",
       "judgement_span": "砂糖",
       "error_span": "砂糖",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -188,8 +188,30 @@
       "verdict": "incorrect",
       "judgement_span": "バター",
       "error_span": "バター",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "食品の性質と期限表示",
+      "rows": [
+        [
+          "木綿豆腐",
+          "傷みやすく、通常は消費期限"
+        ],
+        [
+          "カップめん・バター",
+          "通常は賞味期限"
+        ],
+        [
+          "砂糖",
+          "品質の変化が少なく、期限表示を省略可"
+        ]
+      ],
+      "caption": "表示された保存方法を守った場合の期限",
+      "after_segment": "reason-main"
     }
   ]
 }

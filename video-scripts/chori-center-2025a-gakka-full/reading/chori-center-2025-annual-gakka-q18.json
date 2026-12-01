@@ -107,7 +107,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。でん粉が分解されると、最終的にぶどう糖、グルコース、となる。",
+      "say": "正解は4番。でん粉が消化されてぶどう糖になるという記述です。",
       "transform_codes": [
         "format",
         "label"
@@ -118,7 +118,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "でん粉を構成する単糖はぶどう糖であり、消化が進むと最終的にぶどう糖まで分解される。",
+      "say": "4番は、でん粉が何に分かれるかという話です。でん粉は、ぶどう糖をたくさんつないだものです。消化でそのつながりを順に切ると、最後にはぶどう糖になります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -126,7 +126,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ヒトの消化酵素ではセルロースの結合を切れないため、食物繊維として扱われる。",
+      "say": "1番。セルロースは人の消化酵素で分解できるという記述です。人の酵素ではつながりを切れず、食物繊維として扱います。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。アミロースは主として直鎖状で、多数の枝を持つのはアミロペクチンです。",
+      "say": "2番。アミロースを枝分かれしたでん粉とする記述です。アミロースはほぼ直線状で、多く枝があるのはアミロペクチンです。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。肝臓や筋肉が貯蔵する多糖はグリコーゲンです。",
+      "say": "3番。肝臓や筋肉にアミロペクチンがあるという記述です。この場所で体が糖を蓄える形はグリコーゲンです。",
       "transform_codes": [
         "label"
       ],
@@ -156,7 +156,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "でん粉を構成する単糖はぶどう糖であり、消化が進むと最終的にぶどう糖まで分解される。",
+      "say": "でん粉の材料であるぶどう糖が、消化で1つずつの形になります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -183,7 +183,7 @@
       "verdict": "incorrect",
       "judgement_span": "アミロペクチンは、主に肝臓と筋肉中に存在する。",
       "error_span": "アミロペクチンは、主に肝臓と筋肉中に存在する。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -193,6 +193,32 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "ぶどう糖が連なったもの",
+      "rows": [
+        [
+          "アミロース",
+          "ほぼ直鎖で、でん粉の成分"
+        ],
+        [
+          "アミロペクチン",
+          "枝分かれし、でん粉の成分"
+        ],
+        [
+          "グリコーゲン",
+          "肝臓や筋肉の貯蔵"
+        ],
+        [
+          "セルロース",
+          "人体では消化できない食物繊維"
+        ]
+      ],
+      "caption": "つながり方と体の中での役割",
+      "after_segment": "reason-main"
     }
   ]
 }

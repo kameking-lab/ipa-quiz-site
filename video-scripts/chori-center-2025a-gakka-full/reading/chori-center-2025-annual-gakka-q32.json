@@ -108,7 +108,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。調理終了後の食品は、衛生的な容器にふたをして保存する。",
+      "say": "正解は4番。調理済み食品を衛生的な容器に入れ、ふたをして保存するという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -118,7 +118,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "調理済み食品を衛生的な容器に入れてふたをし、異物や微生物の付着を防止する。",
+      "say": "4番は、調理が済んだ食品を清潔な容器で覆うという話です。下処理をした後でも、食品に手や器具から汚れが移ることがあります。ふたをすることで、細菌や異物が後から入るのを防ぎます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -126,7 +126,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。野菜の洗浄や下処理は汚染作業区域で行い、調理後の食品などと交差させない。",
+      "say": "1番。野菜を非汚染作業区域で洗うという記述です。洗う前の土や汚れを広げないよう、下処理を行う区域で洗います。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。生肉とそのまま食べるサラダ材料を分けて保管し、肉汁などによる汚染を防ぐ。",
+      "say": "2番。生の肉とサラダの材料を同じ容器に入れるという記述です。生肉の汁が移らないよう、別々に保管します。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。下処理済みの非加熱食品は清潔な場所で温度管理し、下処理した場所に放置しない。",
+      "say": "3番。加熱しない食品を下処理した所に置いておくという記述です。清潔な場所に移し、温度を管理します。",
       "transform_codes": [
         "label"
       ],
@@ -156,7 +156,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "調理済み食品を衛生的な容器に入れてふたをし、異物や微生物の付着を防止する。",
+      "say": "生の材料の汚れを、そのまま食べる食品に移さないようにします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -193,6 +193,28 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "調理済み食品に汚れを移さない",
+      "rows": [
+        [
+          "下処理",
+          "汚染作業区域で野菜を洗う"
+        ],
+        [
+          "保管",
+          "生肉とそのまま食べる食品を分ける"
+        ],
+        [
+          "調理後",
+          "衛生的な容器に入れ、ふたをする"
+        ]
+      ],
+      "caption": "容器や作業場所を分ける",
+      "after_segment": "reason-main"
     }
   ]
 }

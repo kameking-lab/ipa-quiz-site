@@ -116,7 +116,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "食育推進基本計画は食育基本法に基づく計画です。",
+      "say": "4番の食育推進基本計画は、食について学び、選ぶ力を育てる取組の計画です。これを定める根拠は食育基本法です。健康を対象にする計画や調査の根拠と混同しないようにします。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -124,7 +124,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。健康増進法第7条に基づき、厚生労働大臣が国民の健康増進に関する基本方針を定める。",
+      "say": "1番。厚生労働大臣が国民の健康増進の基本方針を作ることは、健康増進法に定められています。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。国民健康、栄養調査の根拠は健康増進法第10条です。",
+      "say": "2番。国民健康・栄養調査は、食事や健康の実態を調べる調査で、健康増進法に根拠があります。",
       "transform_codes": [
         "format",
         "label"
@@ -145,7 +145,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。食事摂取基準は健康増進法第16条に基づいて定められる。",
+      "say": "3番。食事摂取基準は、エネルギーや栄養素の摂取の目安で、健康増進法に基づいて定めます。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "食育推進基本計画は食育基本法に基づく計画です。",
+      "say": "食育推進基本計画は食育基本法に基づきます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -163,35 +163,53 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "厚生労働大臣による基本方針の策定",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "国民健康・栄養調査の実施",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "食事摂取基準の策定",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "食育推進基本計画の策定",
       "error_span": "食育推進基本計画の策定",
       "reason_mode": "detailed",
       "covered_by": "reason-main"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "食に関わる2つの法律",
+      "rows": [
+        [
+          "健康増進法",
+          "基本方針、国民健康・栄養調査、食事摂取基準"
+        ],
+        [
+          "食育基本法",
+          "食育推進基本計画"
+        ]
+      ],
+      "caption": "調査・基準と食育の計画",
+      "after_segment": "reason-main"
     }
   ]
 }

@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。銅鍋は、ステンレス鍋より熱伝導率が高い。",
+      "say": "正解は4番。銅鍋はステンレス鍋より熱を伝えやすいという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "銅はステンレスより熱伝導率が高く、鍋全体に熱を伝えやすい。",
+      "say": "4番は、銅とステンレスを比べた記述です。銅は熱が通りやすいので、火の近くから鍋のほかの部分へ熱が移りやすくなります。この性質を熱伝導率が高いといいます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -129,7 +129,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。アイ、エイチは鍋自体を発熱させるため、一般に熱効率が高い。",
+      "say": "1番。電磁調理器の熱の効率が低いという記述です。鍋そのものに熱を発生させるので、一般に熱の効率は高くなります。",
       "transform_codes": [
         "format",
         "label"
@@ -140,7 +140,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。魚をおろすときは出刃包丁が向き、薄刃包丁は主に野菜の調理に使う。",
+      "say": "2番。魚をおろすときには薄刃包丁という記述です。魚には出刃包丁が向き、薄刃包丁は主に野菜に使います。",
       "transform_codes": [
         "label"
       ],
@@ -150,7 +150,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。チルド室は一般に0度前後に保たれ、5度前後の通常の冷蔵室より低い。",
+      "say": "3番。チルド室が約5度という記述です。チルド室は一般に0度前後で、普通の冷蔵室より低く保ちます。",
       "transform_codes": [
         "format",
         "label",
@@ -162,7 +162,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "銅はステンレスより熱伝導率が高く、鍋全体に熱を伝えやすい。",
+      "say": "熱伝導率は、材料の中でどれだけ熱が移りやすいかを表します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -211,6 +211,32 @@
       "literal": "℃",
       "meaning": "単位",
       "reading": "度"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "調理器具の特徴",
+      "rows": [
+        [
+          "銅鍋",
+          "熱を伝えやすい"
+        ],
+        [
+          "電磁調理器",
+          "鍋そのものが発熱"
+        ],
+        [
+          "出刃包丁",
+          "魚をおろすときに向く"
+        ],
+        [
+          "チルド室",
+          "一般に0 ℃前後"
+        ]
+      ],
+      "caption": "器具名と何に向くかを結び付ける",
+      "after_segment": "reason-main"
     }
   ]
 }

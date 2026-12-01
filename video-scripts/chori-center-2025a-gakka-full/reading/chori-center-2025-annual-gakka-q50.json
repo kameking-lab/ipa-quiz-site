@@ -119,7 +119,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "牛乳は、水相に乳脂肪の微小な油滴が分散する水中油滴型の乳濁液です。",
+      "say": "1番の牛乳は、水を主とする液体に、乳脂肪が細かい油の粒となって混ざっています。油と水はそのままでは溶け合いません。このように一方が細かい粒で広がっている状態を、乳濁液と呼びます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -127,7 +127,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。みそ汁の代表的な分散状態はみその固形粒子などが汁に浮かぶ懸濁です。",
+      "say": "2番。みそ汁は、細かなみその固形物が汁の中に浮きます。この状態は懸濁です。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。果汁は糖や酸などの水溶液を主体とし、果肉が入ると固形粒子が懸濁する。",
+      "say": "3番。果汁は糖や酸が水に溶けた液が中心です。果肉が入る場合、固形の粒も浮きます。",
       "transform_codes": [
         "label"
       ],
@@ -147,7 +147,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ピューレーはすりつぶした固形粒子の分散が主体で、油滴と水相からなる乳濁液とは異なる。",
+      "say": "4番。ピューレーは、食材の固形物をすりつぶして細かくしたものが中心です。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "牛乳は、水相に乳脂肪の微小な油滴が分散する水中油滴型の乳濁液です。",
+      "say": "牛乳は、水の中に油の粒が広がる水中油滴型の乳濁液です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -192,8 +192,30 @@
       "verdict": "incorrect",
       "judgement_span": "ピューレー",
       "error_span": "ピューレー",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "液体に何が混じっているか",
+      "rows": [
+        [
+          "牛乳・乳濁",
+          "油の粒が水に広がる"
+        ],
+        [
+          "みそ汁・懸濁",
+          "固形の粒が汁に広がる"
+        ],
+        [
+          "果汁の主な成分",
+          "糖や酸が水に溶ける"
+        ]
+      ],
+      "caption": "油・固形物・溶けた成分を区別",
+      "after_segment": "reason-main"
     }
   ]
 }
