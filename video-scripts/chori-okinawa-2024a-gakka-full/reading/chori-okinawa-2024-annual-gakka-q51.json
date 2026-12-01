@@ -1,0 +1,279 @@
+{
+  "question_id": "chori-okinawa-2024-annual-gakka-q51",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/027/372/2024_cho_mondai_kaitou.pdf#page=18",
+    "answer_url": "https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/027/372/2024_cho_mondai_kaitou.pdf#page=23",
+    "law_reference_date": "2024-04-25"
+  },
+  "original": {
+    "prompt": "次の獣鳥肉の調理に関する記述のうち、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "肉のたんぱく質は、60℃付近で凝集・凝固が起こる。"
+      },
+      {
+        "label_official": "2",
+        "text": "ひき肉の脂質は、酸化しにくく、劣化の進みが遅い。"
+      },
+      {
+        "label_official": "3",
+        "text": "すねやばらは、シチューや角煮の材料に適している。"
+      },
+      {
+        "label_official": "4",
+        "text": "肉の筋線維は、あらかじめ直角方向に切って短くしておく。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "獣鳥肉の調理に関する記述のうち、誤っているものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問51。獣鳥肉の調理。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の獣鳥肉の調理に関する記述のうち、誤っているものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、肉のたんぱく質は、60度付近で凝集、凝固が起こる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、ひき肉の脂質は、酸化しにくく、劣化の進みが遅い。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、すねやばらは、シチューや角煮の材料に適している。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、肉の筋線維は、あらかじめ直角方向に切って短くしておく。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "獣鳥肉の調理に関する記述のうち、誤っているものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。ひき肉の脂質は、酸化しにくく、劣化の進みが遅い。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、ひき肉の脂質は、酸化しにくく、劣化の進みが遅いという内容でした。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "ひき肉は表面積が大きく酸素に触れやすいため、脂質の酸化が進みやすい。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、肉のたんぱく質は、60度付近で凝集、凝固が起こるという内容でした。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "肉のたんぱく質は、加熱に伴って変性、凝固する。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、すねやばらは、シチューや角煮の材料に適しているという内容でした。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "すねは煮込み、ばらは角煮などのように、長時間加熱する料理に向く。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、肉の筋線維は、あらかじめ直角方向に切って短くしておくという内容でした。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "筋線維に対して直角に切ると繊維が短くなり、かみ切りやすい。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-17",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "ひき肉は表面積が大きく酸素に触れやすいため、脂質の酸化が進みやすい。",
+      "transform_codes": [],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "肉のたんぱく質は、60℃付近で凝集・凝固が起こる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11",
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "ひき肉の脂質は、酸化しにくく、劣化の進みが遅い",
+      "error_span": "ひき肉の脂質は、酸化しにくく、劣化の進みが遅い",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-9",
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "すねやばらは、シチューや角煮の材料に適している",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13",
+        "reason-14"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "肉の筋線維は、あらかじめ直角方向に切って短くしておく",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-15",
+        "reason-16"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "℃",
+      "meaning": "式・単位・公表ラベルの読み",
+      "reading": "度"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-9",
+        "reason-10",
+        "reason-11",
+        "reason-12",
+        "reason-13",
+        "reason-14",
+        "reason-15",
+        "reason-16"
+      ],
+      "kind": "compare",
+      "title": "獣鳥肉の調理",
+      "rows": [
+        [
+          "2番",
+          "ひき肉は表面積が大きく酸素に触れやすいため、脂質の酸化が進みやすい"
+        ],
+        [
+          "1番",
+          "肉のたんぱく質は、加熱に伴って変性・凝固する"
+        ],
+        [
+          "3番",
+          "すねは煮込み、ばらは角煮などのように、長時間加熱する料理に向く"
+        ],
+        [
+          "4番",
+          "筋線維に対して直角に切ると繊維が短くなり、かみ切りやすい"
+        ]
+      ],
+      "progressive": true,
+      "caption": "選択肢を判断するポイント"
+    }
+  ]
+}

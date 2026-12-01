@@ -1,0 +1,286 @@
+{
+  "question_id": "chori-okinawa-2024-annual-gakka-q35",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/027/372/2024_cho_mondai_kaitou.pdf#page=13",
+    "answer_url": "https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/027/372/2024_cho_mondai_kaitou.pdf#page=23",
+    "law_reference_date": "2024-04-25"
+  },
+  "original": {
+    "prompt": "次の衛生管理に関する記述のうち、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "食品取扱者は、専用の衣服（仕事着）を着用し、作業内容によりマスクを着用する。"
+      },
+      {
+        "label_official": "2",
+        "text": "水道事業により供給される水（水道水）以外の水を調理に使用する場合は、5年に1回水質検査を実施する。"
+      },
+      {
+        "label_official": "3",
+        "text": "食肉や生食用かきは、10℃以下で保存する。"
+      },
+      {
+        "label_official": "4",
+        "text": "包丁、まな板などの器具、容器等は用途別および食品別にそれぞれ専用のものを用意し、混同しないようにして使用する。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "衛生管理に関する記述のうち、誤っているものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問35。衛生管理。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の衛生管理に関する記述のうち、誤っているものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、食品取扱者は、専用の衣服、仕事着、を着用し、作業内容によりマスクを着用する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、水道事業により供給される水、水道水、以外の水を調理に使用する場合は、5年に1回水質検査を実施する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、食肉や生食用かきは、10度以下で保存する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、包丁、まな板などの器具、容器等は用途別および食品別にそれぞれ専用のものを用意し、混同しないようにして使用する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "衛生管理に関する記述のうち、誤っているものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。水道事業により供給される水、水道水、以外の水を調理に使用する場合は、5年に1回水質検査を実施する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、水道事業により供給される水、水道水、以外の水を調理に使用する場合は、5年に1回水質検査を実施するという内容でした。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "大量調理施設などで水道水以外を使用する場合、水質検査は原則として年に1回以上行う。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、食品取扱者は、専用の衣服、仕事着、を着用し、作業内容によりマスクを着用するという内容でした。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "清潔な専用の作業着を着用し、作業に応じてマスクなどを使います。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、食肉や生食用かきは、10度以下で保存するという内容でした。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "食肉や生食用のかきには10度以下の保存基準がある。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、包丁、まな板などの器具、容器等は用途別および食品別にそれぞれ専用のものを用意し、混同しないようにして使用するという内容でした。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "器具を用途や食品別に分けると、原材料から他の食品への汚染を防げる。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-17",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "大量調理施設などで水道水以外を使用する場合、水質検査は原則として年に1回以上行う。",
+      "transform_codes": [],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "食品取扱者は、専用の衣服（仕事着）を着用し、作業内容によりマスクを着用する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11",
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "水道事業により供給される水（水道水）以外の水を調理に使用する場合は、5年に1回水質検査を実施する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-9",
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "食肉や生食用かきは、10℃以下で保存する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13",
+        "reason-14"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "包丁、まな板などの器具、容器等は用途別および食品別にそれぞれ専用のものを用意し、混同しないようにして使用する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-15",
+        "reason-16"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "℃",
+      "meaning": "式・単位・公表ラベルの読み",
+      "reading": "度"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-9",
+        "reason-10",
+        "reason-11",
+        "reason-12",
+        "reason-13",
+        "reason-14",
+        "reason-15",
+        "reason-16"
+      ],
+      "kind": "compare",
+      "title": "衛生管理",
+      "rows": [
+        [
+          "2番",
+          "大量調理施設などで水道水以外を使用する場合"
+        ],
+        [
+          "1番",
+          "清潔な専用の作業着を着用し、作業に応じてマスクなどを使う"
+        ],
+        [
+          "3番",
+          "食肉や生食用のかきには10℃以下の保存基準がある"
+        ],
+        [
+          "4番",
+          "器具を用途や食品別に分けると、原材料から他の食品への汚染を防げる"
+        ]
+      ],
+      "progressive": true,
+      "caption": "選択肢を判断するポイント"
+    }
+  ]
+}

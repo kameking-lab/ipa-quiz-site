@@ -1,0 +1,281 @@
+{
+  "question_id": "chori-okinawa-2024-annual-gakka-q32",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/027/372/2024_cho_mondai_kaitou.pdf#page=12",
+    "answer_url": "https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/027/372/2024_cho_mondai_kaitou.pdf#page=23",
+    "law_reference_date": "2024-04-25"
+  },
+  "original": {
+    "prompt": "次の食品中の汚染物質に関する記述のうち、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "平成24年4月から食品中の放射性セシウムの基準値が設けられ、一般食品（牛乳、飲料水および乳児用食品以外）の基準値は100ベクレル／ｋｇである。"
+      },
+      {
+        "label_official": "2",
+        "text": "かび毒のアフラトキシンは、肺に対して強烈な発がん性がある。"
+      },
+      {
+        "label_official": "3",
+        "text": "ダイオキシン類は、発がん性があるといわれている。"
+      },
+      {
+        "label_official": "4",
+        "text": "食品に残留する農薬、飼料添加物および動物用医薬品について、平成18年5月からポジティブリスト制度が施行されている。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "食品中の汚染物質に関する記述のうち、誤っているものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問32。食品中の汚染物質。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の食品中の汚染物質に関する記述のうち、誤っているものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、平成24年4月から食品中の放射性セシウムの基準値が設けられ、一般食品、牛乳、飲料水および乳児用食品以外、の基準値は100ベクレルまたはkgである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、かび毒のアフラトキシンは、肺に対して強烈な発がん性がある。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、ダイオキシン類は、発がん性があるといわれている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、食品に残留する農薬、飼料添加物および動物用医薬品について、平成18年5月からポジティブリスト制度が施行されている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "食品中の汚染物質に関する記述のうち、誤っているものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。かび毒のアフラトキシンは、肺に対して強烈な発がん性がある。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、かび毒のアフラトキシンは、肺に対して強烈な発がん性があるという内容でした。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "アフラトキシンビー1はとくに肝臓に対する強い発がん性で知られる。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、平成24年4月から食品中の放射性セシウムの基準値が設けられ、一般食品、牛乳、飲料水および乳児用食品以外、の基準値は100ベクレルまたはkgであるという内容でした。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "一般食品の放射性セシウムの基準値は100、Bqまたはkgで、2012年4月から適用された。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、ダイオキシン類は、発がん性があるといわれているという内容でした。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "ダイオキシン類の一部には発がん性が認められている。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、食品に残留する農薬、飼料添加物および動物用医薬品について、平成18年5月からポジティブリスト制度が施行されているという内容でした。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "残留農薬などに関するポジティブリスト制度は2006年5月に施行された。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-17",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "アフラトキシンビー1はとくに肝臓に対する強い発がん性で知られる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "平成24年4月から食品中の放射性セシウムの基準値が設けられ、一般食品（牛乳、飲料水および乳児用食品以外）の基準値は100ベクレル／ｋｇである",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11",
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "かび毒のアフラトキシンは、肺に対して強烈な発がん性がある",
+      "error_span": "かび毒のアフラトキシンは、肺に対して強烈な発がん性がある",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-9",
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ダイオキシン類は、発がん性があるといわれている",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13",
+        "reason-14"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "食品に残留する農薬、飼料添加物および動物用医薬品について、平成18年5月からポジティブリスト制度が施行されている",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-15",
+        "reason-16"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "/",
+      "meaning": "併記",
+      "reading": "または"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-9",
+        "reason-10",
+        "reason-11",
+        "reason-12",
+        "reason-13",
+        "reason-14",
+        "reason-15",
+        "reason-16"
+      ],
+      "kind": "compare",
+      "title": "食品中の汚染物質",
+      "rows": [
+        [
+          "2番",
+          "アフラトキシンB1はとくに肝臓に対する強い発がん性で知られる"
+        ],
+        [
+          "1番",
+          "一般食品の放射性セシウムの基準値は100 Bq/kgで"
+        ],
+        [
+          "3番",
+          "ダイオキシン類の一部には発がん性が認められている"
+        ],
+        [
+          "4番",
+          "残留農薬などに関するポジティブリスト制度は2006年5月に施行された"
+        ]
+      ],
+      "progressive": true,
+      "caption": "選択肢を判断するポイント"
+    }
+  ]
+}

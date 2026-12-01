@@ -1,0 +1,273 @@
+{
+  "question_id": "chori-okinawa-2024-annual-gakka-q16",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/027/372/2024_cho_mondai_kaitou.pdf#page=7",
+    "answer_url": "https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/027/372/2024_cho_mondai_kaitou.pdf#page=23",
+    "law_reference_date": "2024-04-25"
+  },
+  "original": {
+    "prompt": "次の栄養に関する記述のうち、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "人体を構成する主要な元素は、約20種であり、酸素、炭素、水素、窒素が大部分を占めている。"
+      },
+      {
+        "label_official": "2",
+        "text": "栄養素とは、生物が成長や健康の維持・増進など、正常な生理機能を営むために摂取しなければならない化学物質である。"
+      },
+      {
+        "label_official": "3",
+        "text": "水は、体内での物質輸送、化学変化に必要な物質であり、五大栄養素に含まれる。"
+      },
+      {
+        "label_official": "4",
+        "text": "栄養素は働きによって、熱量素（エネルギー源になる）、構成素（体の構成成分になる）、調整素（代謝を調節する）の3つに大別できる。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "栄養に関する記述のうち、誤っているものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。栄養。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の栄養に関する記述のうち、誤っているものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、人体を構成する主要な元素は、約20種であり、酸素、炭素、水素、窒素が大部分を占めている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、栄養素とは、生物が成長や健康の維持、増進など、正常な生理機能を営むために摂取しなければならない化学物質である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、水は、体内での物質輸送、化学変化に必要な物質であり、五大栄養素に含まれる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、栄養素は働きによって、熱量素、エネルギー源になる、構成素、体の構成成分になる、調整素、代謝を調節する、の3つに大別できる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "栄養に関する記述のうち、誤っているものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。水は、体内での物質輸送、化学変化に必要な物質であり、五大栄養素に含まれる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、水は、体内での物質輸送、化学変化に必要な物質であり、五大栄養素に含まれるという内容でした。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "水は物質の輸送などに不可欠だが、一般に五大栄養素には含めない。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、人体を構成する主要な元素は、約20種であり、酸素、炭素、水素、窒素が大部分を占めているという内容でした。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "酸素、炭素、水素、窒素は体の重量の大部分を占める。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、栄養素とは、生物が成長や健康の維持、増進など、正常な生理機能を営むために摂取しなければならない化学物質であるという内容でした。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "栄養素は成長、健康の維持や生理機能のために食品から摂取する成分です。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、栄養素は働きによって、熱量素、エネルギー源になる、構成素、体の構成成分になる、調整素、代謝を調節する、の3つに大別できるという内容でした。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "栄養素は主な役割によりエネルギー源、体の構成、機能の調節に分けられる。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-17",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "水は物質の輸送などに不可欠だが、一般に五大栄養素には含めない。",
+      "transform_codes": [],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "人体を構成する主要な元素は、約20種であり、酸素、炭素、水素、窒素が大部分を占めている",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11",
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "栄養素とは、生物が成長や健康の維持・増進など、正常な生理機能を営むために摂取しなければならない化学物質である",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13",
+        "reason-14"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "水は、体内での物質輸送、化学変化に必要な物質であり、五大栄養素に含まれる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-9",
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "栄養素は働きによって、熱量素（エネルギー源になる）、構成素（体の構成成分になる）、調整素（代謝を調節する）の3つに大別できる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-15",
+        "reason-16"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-9",
+        "reason-10",
+        "reason-11",
+        "reason-12",
+        "reason-13",
+        "reason-14",
+        "reason-15",
+        "reason-16"
+      ],
+      "kind": "compare",
+      "title": "栄養",
+      "rows": [
+        [
+          "3番",
+          "水は物質の輸送などに不可欠だが、一般に五大栄養素には含めない"
+        ],
+        [
+          "1番",
+          "酸素、炭素、水素、窒素は体の重量の大部分を占める"
+        ],
+        [
+          "2番",
+          "栄養素は成長、健康の維持や生理機能のために食品から摂取する成分である"
+        ],
+        [
+          "4番",
+          "栄養素は主な役割によりエネルギー源、体の構成、機能の調節に分けられる"
+        ]
+      ],
+      "progressive": true,
+      "caption": "選択肢を判断するポイント"
+    }
+  ]
+}
