@@ -1,0 +1,274 @@
+{
+  "question_id": "khk-kagaku-2026-annual-dz-q4",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8DZ.pdf",
+    "answer_url": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+  },
+  "original": {
+    "prompt": "窒素ガスをある容器に温度 20.0 °Cで圧力 1.00 MPa(ゲージ圧力)まで充塡した。温度が 300 °C になったとき、圧力はおよそ何 MPa (ゲージ圧力)になるか。ただし、窒素ガスは理想気体とし、容器の内容積は変化しないものとする。また、大気圧は標準大気圧とする。",
+    "conditions": [
+      "問題中において、「標準大気圧」とは、圧力0.1013 MPa（絶対圧力）を表し、「標準状態」とは、温度0 ℃、圧力0.1013 MPa（絶対圧力）の状態を表しています。特に記述のない場合、圧力は絶対圧力で表しています。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "2.05 MPa"
+      },
+      {
+        "label_official": "2",
+        "text": "2.60 MPa"
+      },
+      {
+        "label_official": "3",
+        "text": "4.10 MPa"
+      },
+      {
+        "label_official": "4",
+        "text": "15.0 MPa"
+      },
+      {
+        "label_official": "5",
+        "text": "16.4 MPa"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "窒素ガスが三百度になったとき、ゲージ圧力はおよそ何メガパスカルですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。定容容器の圧力。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "問題中において、標準大気圧とは、圧力ゼロ点一ゼロ一三メガパスカル、絶対圧力、を表し、標準状態とは、温度ゼロ度、圧力ゼロ点一ゼロ一三メガパスカル、絶対圧力、の状態を表しています。特に記述のない場合、圧力は絶対圧力で表しています。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "窒素ガスをある容器に温度二十点ゼロ度で圧力一点ゼロゼロメガパスカル、ゲージ圧力、まで充塡した。温度が三百度になったとき、圧力はおよそ何メガパスカル、ゲージ圧力、になるか。ただし、窒素ガスは理想気体とし、容器の内容積は変化しないものとする。また、大気圧は標準大気圧とする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番。二点ゼロ五メガパスカル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番。二点六ゼロメガパスカル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番。四点一ゼロメガパスカル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番。十五点ゼロメガパスカル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "五番。十六点四メガパスカル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "窒素ガスが三百度になったとき、ゲージ圧力はおよそ何メガパスカルですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は一番。二点ゼロ五メガパスカルです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "最初のゲージ圧力に標準大気圧を足すと、一点一〇一三メガパスカルです。体積が一定なので、この絶対圧力に、加熱後の五百七十三点一五ケルビンを加熱前の二百九十三点一五ケルビンで割った値を掛けます。最後に標準大気圧を引くと約二点〇五メガパスカルです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "定容の気体の計算では絶対圧力と熱力学温度を使います。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "2.05 MPa",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "2.60 MPa",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "4.10 MPa",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "15.0 MPa",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "16.4 MPa",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "MPa",
+      "meaning": "単位・略号・変数の読み",
+      "reading": "メガパスカル"
+    },
+    {
+      "literal": "℃",
+      "meaning": "単位・略号・変数の読み",
+      "reading": "度"
+    },
+    {
+      "literal": "°C",
+      "meaning": "単位・略号・変数の読み",
+      "reading": "度"
+    },
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "一番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "二番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "三番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "四番"
+    },
+    {
+      "literal": "5",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "五番"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "設問の判定と計算の前提",
+      "source": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8DZ.pdf"
+    },
+    {
+      "claim": "公式正答ラベル",
+      "source": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+    }
+  ]
+}
