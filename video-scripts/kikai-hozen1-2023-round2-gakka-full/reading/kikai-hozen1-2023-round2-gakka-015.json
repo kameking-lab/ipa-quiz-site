@@ -1,0 +1,198 @@
+{
+  "question_id": "kikai-hozen1-2023-round2-gakka-015",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kikaihozenshi.jp/pdf/2023/2023__1kyu_kikai_mondai.pdf#page=2",
+    "answer_url": "https://www.kikaihozenshi.jp/pdf/2023/2023__1kyu_kikai_kaitou.pdf",
+    "attribution": "出典：日本プラントメンテナンス協会 2023年度 第2回 機械保全技能検定 1級 機械系保全作業 学科 問15。解説は過去問AIの独自作成。"
+  },
+  "original": {
+    "prompt": "ヒストグラムにおいて、下図に示す絶壁型は、規格外のものを選別して取り除いた場合などに発生する。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "この記述が正しければまる、誤りならばつを選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。ヒストグラム。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ヒストグラムにおいて、対象となる絶壁型は、規格外のものを選別して取り除いた場合などに発生する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "横軸の区間ごとに、件数を棒の高さで表します。棒の並びは右端で急に途切れています。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述が正しければまる、誤りならばつを選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる。記述は正しいです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "記述では「ヒストグラムにおいて、対象となる絶壁型は、規格外のものを選別して取り除いた場合などに発生する」としていました。ヒストグラムは、値の区間ごとの件数を棒で並べた図です。規格外の製品を選別すると、分布の一端が切り取られ、片側が急に落ちる絶壁型になることがあります。図も右端で度数が急に途切れており、設問の説明と対応します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "右端で度数が急に途切れており、設問の説明と対応します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "○"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "ヒストグラムにおいて、下図に示す絶壁型は、規格外のものを選別して取り除いた場合などに発生する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "ヒストグラムにおいて、下図に示す絶壁型は、規格外のものを選別して取り除いた場合などに発生する",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/kikai-hozen-denki1/2023-round2-q15.webp"
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "真偽法の正しい選択肢",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "真偽法の誤りの選択肢",
+      "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "ヒストグラム",
+      "rows": [
+        [
+          "着目点",
+          "横軸の区間ごとに、件数を棒の高さで表します"
+        ],
+        [
+          "着目点",
+          "棒の並びは右端で急に途切れています"
+        ]
+      ]
+    }
+  ]
+}
