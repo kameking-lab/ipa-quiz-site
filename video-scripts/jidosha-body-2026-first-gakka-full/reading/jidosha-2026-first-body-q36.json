@@ -114,7 +114,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。パテの乾燥状態の確認は、パテの塗膜の薄い箇所のほうが反応が早く進むため、パテの塗膜の厚い箇所で行う、という選択肢です。",
+      "say": "正解は四番。パテは薄い箇所ほど固まりやすいので、厚い箇所で確認する、という記述が不適切です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "パテは薄い部分ほど反応熱が逃げ硬化が遅れやすく、乾燥確認を厚い箇所だけで行うのは危険。",
+      "say": "四番は「薄い箇所の反応が早いので、厚い箇所で乾燥を確かめる」でした。二液型のパテは、混ぜた材料の反応で熱が出て固まります。薄い部分は熱が逃げやすく、厚い部分より固まるのが遅いことがあります。厚い所だけでは判断できません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、低温では硬化が進みにくく温度管理が必要。",
+      "say": "一番は「気温が低いと硬化しにくいので、強制乾燥が必要になる」でした。温度が低いと材料の反応が進みにくくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、強制乾燥前のセッティングを確保する。",
+      "say": "二番は「強制乾燥の前に予備乾燥の時間を取る」でした。塗ってすぐに急に温度を上げず、決められた時間を取ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、硬化剤量の誤りは物性不良を招く。",
+      "say": "三番は「硬化剤が多過ぎても少な過ぎても、付きや硬さに影響する」でした。固まる反応に必要な割合で混ぜます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "パテの取扱いの記述で、誤りに当たるのは4番です。",
+      "say": "乾燥を確かめるときは、反応で出る熱が逃げやすい、薄い部分にも注意します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -203,8 +203,8 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "パテの乾燥状態の確認は、パテの塗膜の薄い箇所のほうが反応が早く進むため、パテの塗膜の厚い箇所で行う。",
-      "error_span": "パテの乾燥状態の確認は、パテの塗膜の薄い箇所のほうが反応が早く進むため、パテの塗膜の厚い箇所で行う。",
+      "judgement_span": "薄い箇所のほうが反応が早く進む",
+      "error_span": "薄い箇所のほうが反応が早く進む",
       "reason_mode": "detailed",
       "covered_by": "reason-9"
     }
@@ -214,6 +214,32 @@
       "literal": "℃",
       "meaning": "単位・略号・用語の読み",
       "reading": "度"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-9",
+        "reason-10",
+        "reason-12"
+      ],
+      "kind": "steps",
+      "title": "二液型パテが固まる条件",
+      "rows": [
+        [
+          "薄い部分",
+          "反応で出る熱が逃げやすい"
+        ],
+        [
+          "低温",
+          "硬化が進みにくい"
+        ],
+        [
+          "混合",
+          "硬化剤の適正な量を守る"
+        ]
+      ],
+      "caption": "厚い箇所だけを確認しない"
     }
   ]
 }

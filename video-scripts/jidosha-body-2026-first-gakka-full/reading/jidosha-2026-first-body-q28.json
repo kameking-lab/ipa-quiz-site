@@ -113,7 +113,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ケーブルの太過ぎは、電圧降下を起こす原因となるため、溶接機に合った適正なケーブルを利用することが必要である、という選択肢です。",
+      "say": "正解は二番。ケーブルが太過ぎると電圧が下がる、という記述が不適切です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,7 +124,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "電圧降下の原因になるのはケーブルが細過ぎる、長過ぎるなどで、太過ぎることではないです。",
+      "say": "二番は「ケーブルを太くし過ぎると電圧降下を起こす」でした。電圧降下とは、ケーブルを通る途中で使える電圧が下がることです。抵抗が大きいと起きやすく、同じ材質なら細過ぎたり長過ぎたりする線の方が抵抗は大きくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、交流直流を目的に応じて選ぶ。",
+      "say": "一番は「交流か直流を目的に合わせて選ぶ」でした。電流の流れ方が違い、作業の条件に合う電源を使います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -145,7 +145,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、一般的には金属アーク溶接が用いられる。",
+      "say": "三番は「一般に金属アーク溶接を用いる」でした。電極と金属の間の放電で生じる熱を使います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、アーク熱で母材と溶加材を溶融させる。",
+      "say": "四番は「放電の熱で母材と溶加材を溶かす」でした。溶加材は、接合する場所に追加する金属です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -167,7 +167,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "電気アーク溶接機の記述で、誤りに当たるのは2番です。",
+      "say": "電圧が下がる原因を考えるときは、使う線の長さと、断面が細すぎないかを確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -186,8 +186,8 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "ケーブルの太過ぎは、電圧降下を起こす原因となるため、溶接機に合った適正なケーブルを利用することが必要である。",
-      "error_span": "ケーブルの太過ぎは、電圧降下を起こす原因となるため、溶接機に合った適正なケーブルを利用することが必要である。",
+      "judgement_span": "ケーブルの太過ぎ",
+      "error_span": "ケーブルの太過ぎ",
       "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
@@ -206,6 +206,24 @@
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "steps",
+      "title": "ケーブルによる電圧降下",
+      "rows": [
+        [
+          "抵抗が大きくなる条件",
+          "細い・長い"
+        ],
+        [
+          "同じ電流が流れると",
+          "抵抗が大きいほど電圧が下がる"
+        ]
+      ],
+      "caption": "ケーブルを通るときの抵抗に注目"
     }
   ]
 }

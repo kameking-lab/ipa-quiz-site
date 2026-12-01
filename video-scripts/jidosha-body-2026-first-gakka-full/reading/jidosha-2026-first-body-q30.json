@@ -114,7 +114,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。スプレアーク法は、薄板の溶接に最も適したメタル移行である、という選択肢です。",
+      "say": "正解は二番。スプレー移行が薄板に最も適するとした記述が不適切です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "スプレー移行は比較的大電流厚板に向き、薄板には短絡移行などを用いる。",
+      "say": "二番は「スプレーアーク法は薄板に最も適する」でした。この方式では、金属が細かな粒になって相手へ飛びます。比較的大きな電流を使うため、薄板では熱が入り過ぎやすくなります。薄板では短絡移行など、熱を抑える方法を選びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、保護ガスでスラグをほぼ生じず清掃を減らせる。",
+      "say": "一番は「保護ガスを使うため、表面に残るかすが少ない」でした。かすが少なく、溶接後の清掃の手間も減ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ワイヤ自動供給で連続溶接できる。",
+      "say": "三番は「ワイヤが自動で送られ、連続して溶接できる」でした。溶けて減る分が送り出されます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、片面スポットでは板間密着を事前に確保する。",
+      "say": "四番は「片面スポットでは板をあらかじめ密着させる」でした。接合する二枚のすき間をなくしてから作業します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ミグアーク溶接の記述で、誤りに当たるのは2番です。",
+      "say": "溶接方法を選ぶときは板の厚さに合わせ、薄板には余分な熱を入れ過ぎないようにします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -187,8 +187,8 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "スプレ・アーク法は、薄板の溶接に最も適したメタル移行である。",
-      "error_span": "スプレ・アーク法は、薄板の溶接に最も適したメタル移行である。",
+      "judgement_span": "薄板の溶接に最も適した",
+      "error_span": "薄板の溶接に最も適した",
       "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
@@ -207,6 +207,24 @@
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "compare",
+      "title": "板の厚さに合わせたアーク溶接",
+      "rows": [
+        [
+          "スプレー移行",
+          "比較的大電流で厚板向き"
+        ],
+        [
+          "短絡移行など",
+          "薄板で入る熱を抑えやすい"
+        ]
+      ],
+      "caption": "薄板では熱が入り過ぎない方法を選ぶ"
     }
   ]
 }

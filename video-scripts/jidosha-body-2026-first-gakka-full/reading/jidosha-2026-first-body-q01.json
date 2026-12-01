@@ -123,7 +123,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。ハンダは、亜鉛を主成分とする、という選択肢です。",
+      "say": "正解は三番。はんだの主成分が亜鉛である、という記述が不適切です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -134,7 +134,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "一般的なハンダの主成分はすずで、鉛入りのすず鉛ハンダや鉛フリーハンダがある。亜鉛を主成分とはしないです。",
+      "say": "三番は「はんだは亜鉛が主成分」でした。はんだは、接合したい金属の間に溶かして入れる材料です。一般的なはんだでは、すずが主成分です。亜鉛が主成分だとした部分が誤りです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、正しい。合金鋼は鉄に他の合金元素を加えた鋼。",
+      "say": "一番は「合金鋼の主成分は鉄」でした。もとになる鋼に、性質を調整するための別の元素を加えています。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、正しい。ジュラルミンはアルミニウムを主成分とする合金。",
+      "say": "二番は「ジュラルミンの主成分はアルミニウム」でした。アルミニウムをもとにした、比較的軽い合金です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -166,7 +166,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、正しい。炭素鋼は鉄を主成分とし炭素を含む。",
+      "say": "四番は「炭素鋼の主成分は鉄」でした。炭素は鉄に加わる成分で、鋼の性質に影響します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -177,7 +177,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "車体用の合金の記述で、誤りに当たるのは3番です。",
+      "say": "主成分を問われたら、名前に含まれる添加成分と、材料の土台になる元素を区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -204,8 +204,8 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "ハンダは、亜鉛を主成分とする。",
-      "error_span": "ハンダは、亜鉛を主成分とする。",
+      "judgement_span": "亜鉛を主成分とする",
+      "error_span": "亜鉛を主成分とする",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
@@ -216,6 +216,33 @@
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-13"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-10",
+        "reason-11",
+        "reason-12",
+        "reason-13"
+      ],
+      "kind": "table",
+      "title": "合金や接合材の主成分",
+      "rows": [
+        [
+          "はんだ",
+          "一般にすず"
+        ],
+        [
+          "ジュラルミン",
+          "アルミニウム"
+        ],
+        [
+          "合金鋼・炭素鋼",
+          "鉄"
+        ]
+      ],
+      "caption": "材料名と土台の元素を対応させる"
     }
   ]
 }

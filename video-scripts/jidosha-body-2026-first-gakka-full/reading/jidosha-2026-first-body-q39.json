@@ -130,7 +130,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。空欄い記載、空欄ろ2年間です。",
+      "say": "正解は四番。記載の日から二年間保存します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -141,7 +141,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "保存の起算日は記載の日、期間は2年間です。",
+      "say": "四番は「記載の日から二年間」でした。特定整備記録簿は、決められた整備の内容などを残す帳面です。保存期間の始まりは点検の日ではなく、帳面に記載した日です。そこから二年間保存します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、点検日1年間とも違う。",
+      "say": "一番は「点検の日から一年間」でした。数え始める日も、保存する長さも異なります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -162,7 +162,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、記載日は合うが2年間保存する。",
+      "say": "二番は「書いた日から一年間」でした。書いた日は合いますが、保存は二年間必要です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -173,7 +173,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、2年間は合うが起算日は記載日。",
+      "say": "三番は「点検の日から二年間」でした。長さは合いますが、起点は帳簿に書いた日です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -184,7 +184,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "特定整備記録簿の保存の設問の答えは4番です。",
+      "say": "保存期間の問題では、何年間かだけでなく、どの日を起点に数えるかを確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -241,6 +241,24 @@
     {
       "claim": "保存の起算日は記載の日、期間は2年間です。",
       "source": "https://laws.e-gov.go.jp/law/326AC0000000185"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "table",
+      "title": "特定整備記録簿の保存",
+      "rows": [
+        [
+          "起点",
+          "記載の日"
+        ],
+        [
+          "期間",
+          "2年間"
+        ]
+      ],
+      "caption": "点検日ではなく記載日から数える"
     }
   ]
 }

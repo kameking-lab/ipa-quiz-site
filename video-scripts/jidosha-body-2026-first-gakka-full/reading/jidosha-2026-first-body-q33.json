@@ -113,7 +113,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エポキシ系プライマの主成分は、エポキシ樹脂、防錆顔料、ポリアミド樹脂などで、一般鋼板、アルミ合金などへの付着性には優れるが、防錆力と耐薬品性は維持できない、という選択肢です。",
+      "say": "正解は二番。エポキシ系プライマは、防錆力と耐薬品性を維持できない、という記述が不適切です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,7 +124,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エポキシ系プライマは付着性に加え防錆性耐薬品性にも優れる。",
+      "say": "二番は「エポキシ系はよく付くが、さびや薬品に強くない」でした。プライマは、元の材料と上の塗料をつなぐ下塗りです。エポキシ系は金属への付きに加えて、さびを防ぐ性質と薬品に耐える性質にも優れます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、樹脂表面への塗膜密着を助ける。",
+      "say": "一番は「樹脂用プライマは樹脂と次の塗料の付着を助ける」でした。バンパなどの材料に合う下塗りを使います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -145,7 +145,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ラッカ補修用プライマの組成を示す。",
+      "say": "三番は「ラッカプライマはラッカ補修に使う」でした。ここでは、ニトロセルロースとアルキド樹脂が主成分です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ウォッシュプライマは難付着金属の下地に使う。",
+      "say": "四番は「ウォッシュプライマはアルミなどに付きやすい」でした。塗料を直接付けにくい金属へ使う下塗りです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -167,7 +167,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "下塗り用のプライマの記述で、誤りに当たるのは2番です。",
+      "say": "エポキシ系の下塗りは、金属への付着だけでなく、さびや薬品への強さも持ちます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -186,8 +186,8 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "エポキシ系プライマの主成分は、エポキシ樹脂、防錆顔料、ポリアミド樹脂などで、一般鋼板、アルミ合金などへの付着性には優れるが、防錆力と耐薬品性は維持できない。",
-      "error_span": "エポキシ系プライマの主成分は、エポキシ樹脂、防錆顔料、ポリアミド樹脂などで、一般鋼板、アルミ合金などへの付着性には優れるが、防錆力と耐薬品性は維持できない。",
+      "judgement_span": "防錆力と耐薬品性は維持できない",
+      "error_span": "防錆力と耐薬品性は維持できない",
       "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
@@ -206,6 +206,32 @@
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-9",
+        "reason-10",
+        "reason-12"
+      ],
+      "kind": "table",
+      "title": "下塗り用プライマの特徴",
+      "rows": [
+        [
+          "エポキシ系",
+          "金属への付着、防錆、耐薬品性"
+        ],
+        [
+          "樹脂用",
+          "樹脂に次の塗料を付着させる"
+        ],
+        [
+          "ウォッシュ",
+          "アルミなどに付着しやすい"
+        ]
+      ],
+      "caption": "素材と求める性能で使い分ける"
     }
   ]
 }

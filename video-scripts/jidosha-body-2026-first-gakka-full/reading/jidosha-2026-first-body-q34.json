@@ -114,7 +114,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。塗装ブース、乾燥設備の保守点検を年1回以上実施し、定期自主検査表に記録して1年間保存しなければならない、という選択肢です。",
+      "say": "正解は三番。定期自主検査の記録を一年間保存する、という記述が不適切です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "有機溶剤中毒予防規則の定期自主検査記録は3年間保存するため、1年間という記述が誤り。",
+      "say": "三番は「設備を年一回以上点検し、記録を一年間保存する」でした。点検の間隔と記録を残す期間は別です。有機溶剤中毒予防規則で、対象の定期自主検査の記録を保存する期間は三年間です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、溶剤付きウエスは不燃容器等に安全保管する。",
+      "say": "一番は「塗料やシンナの付いた布は金属容器に保管する」でした。布が熱を持って発火する危険を考えた扱いです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、塗料溶剤の接触と吸入を防ぐ保護具を使用する。",
+      "say": "二番は「塗装服や手袋、ゴーグル、防毒マスクを使う」でした。皮膚や目に触れることと、蒸気を吸い込むことを防ぎます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、容器の密閉は蒸気の発生と危険を抑える。",
+      "say": "四番は「使わない塗料を密閉する」でした。蒸気が出にくくなり、引火や中毒の危険を抑えられます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "作業者の労働災害防止の記述で、誤りに当たるのは3番です。",
+      "say": "設備の点検を行う周期と、その記録を残す三年間を区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -195,8 +195,8 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "塗装ブース、乾燥設備の保守点検を年1回以上実施し、定期自主検査表に記録して1年間保存しなければならない。",
-      "error_span": "塗装ブース、乾燥設備の保守点検を年1回以上実施し、定期自主検査表に記録して1年間保存しなければならない。",
+      "judgement_span": "1年間保存",
+      "error_span": "1年間保存",
       "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
@@ -213,6 +213,24 @@
     {
       "claim": "有機溶剤中毒予防規則の定期自主検査記録は3年間保存するため、1年間という記述が誤り。",
       "source": "https://laws.e-gov.go.jp/law/347M50002000036"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "table",
+      "title": "塗装設備の定期自主検査記録",
+      "rows": [
+        [
+          "設問の誤り",
+          "記録を1年間保存"
+        ],
+        [
+          "正しい保存期間",
+          "3年間"
+        ]
+      ],
+      "caption": "点検の間隔と保存期間は別"
     }
   ]
 }
