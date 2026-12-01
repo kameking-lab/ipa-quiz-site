@@ -316,7 +316,7 @@
       "id": "s24",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、ワ。落雷検出装置です。",
+      "say": "正解はワ、落雷検出装置です。試験の法令基準日である2026年4月1日の解釈を使います。",
       "transform_codes": [],
       "choice_label": "ワ"
     },
@@ -324,7 +324,7 @@
       "id": "s25",
       "role": "reason",
       "source_ref": "choices[ワ]",
-      "say": "令和8年4月1日時点の発電用風力設備の技術基準の解釈第7条第6項第一号イ、ニ、は、エー線で囲まれた地域の要件として、風車への雷撃があった場合に直ちに風車を停止することができるように、落雷検出装置等を施設すること、と定めていた。なお、経済産業省が2026年8月12日に公表した新旧対照表のとおり、この号は令和8年8月6日施行の改正で、風車への雷撃の有無を常に把握することができるように、落雷検出装置等の施設、監視カメラの施設、気象情報の利用その他の措置を講じること、等に改められている。",
+      "say": "ワの「落雷検出装置」は、雷が当たったことを見つける機器です。基準日の解釈では、エー線の内側で雷撃を受けたときに直ちに停止できるよう、この装置などを求めていました。ヌのレセプターは、雷を受ける部分です。2026年8月6日の改正後は、落雷の有無を常時把握する措置として、監視カメラや気象情報の利用なども明記されています。",
       "transform_codes": [
         "label"
       ],
@@ -334,7 +334,7 @@
       "id": "s26",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "風力設備の安全には、立入防止、強度、落雷への対策が含まれます。",
+      "say": "空欄は基準日の文言で埋めます。設問では、直ちに停止するために落雷を検出します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -435,7 +435,7 @@
       "verdict": "incorrect",
       "judgement_span": "レセプター",
       "error_span": "レセプター",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s25"
       ]
@@ -506,6 +506,22 @@
     },
     {
       "claim": "発電用風力設備の解説に引用した規定",
+      "source": "https://www.meti.go.jp/policy/safety_security/industrial_safety/oshirase/2026/08/hatsudenyofuryokusetsubinogijutsukijunnokaishaku-20260812.pdf#page=2"
+    },
+    {
+      "claim": "発電用風力設備の侵入防止・風圧・雷撃対策に関する基準日と改正の資料",
+      "source": "https://laws.e-gov.go.jp/law/409M50000400053?occasion_date=20260401"
+    },
+    {
+      "claim": "発電用風力設備の侵入防止・風圧・雷撃対策に関する基準日と改正の資料",
+      "source": "https://www.meti.go.jp/policy/safety_security/industrial_safety/law/files/furyoku_chikujoukaisetsu.pdf#page=2"
+    },
+    {
+      "claim": "発電用風力設備の侵入防止・風圧・雷撃対策に関する基準日と改正の資料",
+      "source": "https://www.meti.go.jp/policy/safety_security/industrial_safety/law/files/furyoku_chikujoukaisetsu.pdf#page=4"
+    },
+    {
+      "claim": "発電用風力設備の侵入防止・風圧・雷撃対策に関する基準日と改正の資料",
       "source": "https://www.meti.go.jp/policy/safety_security/industrial_safety/oshirase/2026/08/hatsudenyofuryokusetsubinogijutsukijunnokaishaku-20260812.pdf#page=2"
     }
   ],
@@ -593,5 +609,40 @@
       "meaning": "空欄",
       "reading": "空欄"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s25",
+      "kind": "timeline",
+      "title": "風力設備の雷撃対策の規定",
+      "rows": [
+        [
+          "2026年4月1日",
+          "試験基準。直ちに停止できるよう落雷検出装置など"
+        ],
+        [
+          "2026年8月6日",
+          "改正。雷撃の有無を常に把握する措置を明記"
+        ]
+      ],
+      "caption": "空欄の判断には試験基準日の規定を使う"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/denken2/20260830/law/20260830-law-q02-a-line-map.png"
+  ],
+  "figure_regions": [
+    [
+      0,
+      0,
+      1,
+      0.62
+    ],
+    [
+      0,
+      0.36,
+      1,
+      1
+    ]
   ]
 }

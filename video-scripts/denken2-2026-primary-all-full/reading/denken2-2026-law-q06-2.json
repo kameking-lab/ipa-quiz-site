@@ -309,7 +309,7 @@
       "id": "s23",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、ヨ。2.5です。",
+      "say": "正解はヨ、2.5メートルです。人が手を伸ばしても届かない位置にする接触防護の条件です。",
       "transform_codes": [],
       "choice_label": "ヨ"
     },
@@ -317,7 +317,7 @@
       "id": "s24",
       "role": "reason",
       "source_ref": "choices[ヨ]",
-      "say": "解釈第1条の接触防護措置は、設備を、屋内にあっては床上2.3メートル以上、屋外にあっては地表上2.5メートル以上の高さに、かつ、人が通る場所から手を伸ばしても触れることのない範囲に、施設することを一つの方法としている。",
+      "say": "ヨの「屋外で地表上2.5メートル以上」は、解釈第1条の条件です。屋内は床上2.3メートル以上です。高さだけで決まるわけではなく、人が通る場所から手を伸ばしても触れない場所に取り付けます。ロの3メートルやワの4メートルはこの定義には入りません。",
       "transform_codes": [
         "number_unit"
       ],
@@ -327,7 +327,7 @@
       "id": "s25",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "似た名称でも、設置方法や使う場所によって定義が異なります。",
+      "say": "屋内2.3メートル、屋外2.5メートルに加え、手が届かないことも確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -348,7 +348,7 @@
       "verdict": "incorrect",
       "judgement_span": "3",
       "error_span": "3",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s24"
       ]
@@ -458,7 +458,7 @@
       "verdict": "incorrect",
       "judgement_span": "4",
       "error_span": "4",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s24"
       ]
@@ -495,6 +495,18 @@
     },
     {
       "claim": "電気設備の用語の解説に引用した規定",
+      "source": "https://www.meti.go.jp/policy/safety_security/industrial_safety/oshirase/2025/11/251120-23.pdf#page=321"
+    },
+    {
+      "claim": "技術員、接触防護措置、給電所、地域独立系統の主電源設備の定義",
+      "source": "https://www.meti.go.jp/policy/safety_security/industrial_safety/oshirase/2025/11/251120-23.pdf#page=7"
+    },
+    {
+      "claim": "技術員、接触防護措置、給電所、地域独立系統の主電源設備の定義",
+      "source": "https://www.meti.go.jp/policy/safety_security/industrial_safety/oshirase/2025/11/251120-23.pdf#page=186"
+    },
+    {
+      "claim": "技術員、接触防護措置、給電所、地域独立系統の主電源設備の定義",
       "source": "https://www.meti.go.jp/policy/safety_security/industrial_safety/oshirase/2025/11/251120-23.pdf#page=321"
     }
   ],
@@ -563,6 +575,28 @@
       "literal": "［　］",
       "meaning": "空欄",
       "reading": "空欄"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s24",
+      "kind": "table",
+      "title": "接触防護措置の高さ",
+      "rows": [
+        [
+          "屋内",
+          "床上2.3 m以上"
+        ],
+        [
+          "屋外",
+          "地表上2.5 m以上"
+        ],
+        [
+          "共通",
+          "手を伸ばしても触れない範囲"
+        ]
+      ],
+      "caption": "高さと設置位置の両方が条件"
     }
   ]
 }

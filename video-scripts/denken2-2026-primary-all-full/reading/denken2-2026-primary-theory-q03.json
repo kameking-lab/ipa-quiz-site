@@ -404,7 +404,7 @@
       "id": "s28",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、空欄1はヨ、アール、添字1、プラスアール、添字2、プラスアール、マイナスアール、、マイナスアール、アール、添字1、プラスアール、添字2、プラスアール、、アイエー、アイビー、の転置イコール 、イー、 0、の転置。空欄2はニ、イーアール2割るかっこ、アール、添字1、プラスアール、添字2、かっこ閉じ。空欄3はリ、相反。空欄4はロ、アイ1プライム。空欄5はホ、イー割るかっこ、2アール1、かっこ閉じです。",
+      "say": "正解は、空欄1がヨ、空欄2がニ、空欄3がリ、空欄4がロ、空欄5がホです。公式図の閉路電流は、上と下のどちらも反時計回りです。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -412,7 +412,7 @@
       "id": "s29",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "空欄1。図1のアイエー、アイビーの矢印は反時計回り。両ループの自己抵抗はアール1プラスアール2プラスアール、共通枝アールには逆向きに流れるので非対角成分はマイナスアールとなる。電池の長極板はシー側、正極、で、上側ループの起電力項はプラスイー。",
+      "say": "空欄1のヨは、各閉路の自分の電流の係数が、アール1とアール2と小文字のアールの和になる式です。条件は、スイッチを開き、電圧源が上側の閉路だけにあることです。大文字のアール1とアール2は上下の閉路に1個ずつ、小文字のアールは共通です。公式図の反時計回りを基準にすると、共通抵抗では二つの閉路電流が逆向きに流れ、他方の電流の係数はマイナスです。",
       "transform_codes": [
         "formula",
         "label"
@@ -423,7 +423,7 @@
       "id": "s30",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "空欄2。問われる量はエーを基準としたビーの電位ブイビーマイナスブイエー。図1の電池はシー側が正で、アイエー、アイビーは反時計回りだから、右側アール2を流れる電流の向きはビーから次へディーから次へエー。ビーからエーへの2本のアール2の電位降下の和がブイビーマイナスブイエーとなる。",
+      "say": "空欄2のニは、イーとアール2の積を、アール1とアール2の和で割る式です。上と下の閉路の方程式を足すと、小文字のアールの項は消えます。閉路電流の和は、イーをアール1とアール2の和で割った値です。点ビーから点エーまで右側をたどると、二つのアール2の電圧降下の和が得られます。",
       "transform_codes": [
         "format",
         "formula",
@@ -435,7 +435,7 @@
       "id": "s31",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "空欄3。電圧源を枝エーシーから枝エービーへ移し、電流を測る場所も枝エービーから枝エーシーへ入れ替えている。これは、ある枝の電圧源が別の枝に作る電流が、電源と電流計の位置を入れ替えても変わらないという相反定理の使い方である。線形回路で成り立つ性質を問うているので、相反性が答えになる。",
+      "say": "空欄3のリは「相反性」です。この線形抵抗回路では、電圧源と、電流を測る枝の位置を入れ替えても、対応する電流は同じです。元の電圧源はエーからシーの枝にあり、測る枝はエーとビーを結ぶ枝です。",
       "transform_codes": [
         "label"
       ],
@@ -445,7 +445,7 @@
       "id": "s32",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "空欄4。図1で電圧源イーがあるのは枝エーシーで、図2では同じ位置を流れる電流がアイ1プライム、エーから次へシー向き、である。相反性により、図1のアイ0は図2のアイ1プライムと一致する。アイ0プライムは電源を挿入した枝エービーの電流、アイ2プライムは枝シーディーの電流なので、いずれも対応しない。",
+      "say": "空欄4のロは「アイ1ダッシュ」です。電圧源をエーとビーの枝に移すと、元の電圧源の位置だったエーからシーの枝を測ります。イのアイ2ダッシュはシーからディーへ横切る電流なので、測る枝が違います。",
       "transform_codes": [
         "format",
         "formula",
@@ -457,7 +457,7 @@
       "id": "s33",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "空欄5。図2では、辺の抵抗比がアール1、アール1 イコールアール2、アール2 となっているのでブリッジは平衡している。このため節点シーとディーは等電位で、枝シーディーの抵抗アールには電流が流れないかっこ、アイ2プライムイコール0、かっこ閉じ。したがってイーから見た回路は、経路エーから次へシーから次へビーかっこ、アール1プラスアール1イコール2アール1、かっこ閉じと経路エーから次へディーから次へビーかっこ、アール2プラスアール2イコール2アール2、かっこ閉じの並列である。枝エーシーを流れる電流アイ1プライムは、前者の経路だけを考えればよい。",
+      "say": "空欄5のホは、イーをアール1の2倍で割る式です。左側の上下には同じアール1、右側の上下には同じアール2があります。どちらの中点も電源電圧の半分なので、小文字のアールには電流が流れません。エーからシーを経由してビーへ行く道に、アール1が直列に2つあり、それでイーを割ります。",
       "transform_codes": [
         "format",
         "formula",
@@ -469,7 +469,7 @@
       "id": "s34",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "複数の閉路の電流を決めるには、各閉路の電圧の和を式にします。",
+      "say": "元の回路では共通枝の電流の向きを確認します。電源を移した回路では、左右の中点が等電位になることを使います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -480,23 +480,29 @@
       "verdict": "incorrect",
       "judgement_span": "I2'",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "s29",
-        "s30",
-        "s31",
-        "s32",
-        "s33"
-      ]
+        "s32"
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "ロ",
       "verdict": "correct",
       "judgement_span": "I1'",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s32"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "空欄4",
+          "judgement_span": "I1'",
+          "covered_by": [
+            "s32"
+          ]
+        }
       ]
     },
     {
@@ -511,7 +517,8 @@
         "s31",
         "s32",
         "s33"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "ニ",
@@ -521,6 +528,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s30"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "空欄2",
+          "judgement_span": "ER2/(R1+R2)",
+          "covered_by": [
+            "s30"
+          ]
+        }
       ]
     },
     {
@@ -531,6 +547,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s33"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "空欄5",
+          "judgement_span": "E/(2R1)",
+          "covered_by": [
+            "s33"
+          ]
+        }
       ]
     },
     {
@@ -545,7 +570,8 @@
         "s31",
         "s32",
         "s33"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "ト",
@@ -559,7 +585,8 @@
         "s31",
         "s32",
         "s33"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "チ",
@@ -573,16 +600,26 @@
         "s31",
         "s32",
         "s33"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "リ",
       "verdict": "correct",
       "judgement_span": "相反",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s31"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "空欄3",
+          "judgement_span": "相反",
+          "covered_by": [
+            "s31"
+          ]
+        }
       ]
     },
     {
@@ -597,21 +634,20 @@
         "s31",
         "s32",
         "s33"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "ル",
       "verdict": "incorrect",
       "judgement_span": "(E/2)·(R1+R2)/(R1R2)",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s29",
-        "s30",
-        "s31",
-        "s32",
-        "s33"
-      ]
+        "s30"
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "ヲ",
@@ -625,7 +661,8 @@
         "s31",
         "s32",
         "s33"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "ワ",
@@ -639,7 +676,8 @@
         "s31",
         "s32",
         "s33"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "カ",
@@ -653,7 +691,8 @@
         "s31",
         "s32",
         "s33"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "ヨ",
@@ -663,6 +702,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s29"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "空欄1",
+          "judgement_span": "[[R1+R2+r, −r],[−r, R1+R2+r]] [Ia, Ib]ᵀ = [E, 0]ᵀ",
+          "covered_by": [
+            "s29"
+          ]
+        }
       ]
     }
   ],
@@ -915,6 +963,72 @@
       "literal": "［5］",
       "meaning": "空欄のラベル",
       "reading": "空欄5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s29",
+        "s30"
+      ],
+      "kind": "table",
+      "title": "開いたスイッチと節点電圧",
+      "rows": [
+        [
+          "閉路の式",
+          "上側：自分の抵抗×Iₐ−rIᵦ＝E。下側も共通抵抗の項は負"
+        ],
+        [
+          "bの電位",
+          "Vᵦ−Vₐ＝R₂(Iₐ＋Iᵦ)＝ER₂/(R₁＋R₂)"
+        ]
+      ],
+      "caption": "両閉路の自己抵抗はR₁＋R₂＋r、向きは反時計回り",
+      "active": {
+        "s29": 0,
+        "s30": 1
+      },
+      "pinned_numbers": [
+        "E：電源電圧［V］",
+        "R₁・R₂・r：抵抗［Ω］",
+        "Iₐ・Iᵦ：閉路電流［A］"
+      ]
+    },
+    {
+      "after_segment": "s33",
+      "kind": "calc",
+      "title": "電源を枝abに移した回路",
+      "rows": [
+        [
+          "中央の枝",
+          "V꜀＝V𝒹なので I₂′＝0"
+        ],
+        [
+          "枝acの電流",
+          "I₁′＝E/(R₁＋R₁)＝E/(2R₁)"
+        ],
+        [
+          "元の電流",
+          "相反性より I₀＝I₁′"
+        ]
+      ],
+      "caption": "左側の経路a→c→bにはR₁が2個直列",
+      "progressive": true,
+      "pinned_numbers": [
+        "E：電源電圧［V］",
+        "R₁・R₂・r：抵抗［Ω］",
+        "I₀：元の回路のスイッチ電流［A］"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/cx/rev34-20261201/video-scripts/denken2-2026-primary-all-full/figures/theory-q03-1.png",
+    "https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/cx/rev34-20261201/video-scripts/denken2-2026-primary-all-full/figures/theory-q03-2.png"
+  ],
+  "evidence": [
+    {
+      "claim": "公式問題冊子の図1では上下の閉路電流は反時計回り",
+      "source": "https://www.shiken.or.jp/chief/upload/20260830_ch_second_q01.pdf#page=8"
     }
   ]
 }

@@ -358,7 +358,7 @@
       "id": "s25",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、空欄1はル、空乏層。空欄2はヘ、イーエヌ、添字ディー、割るイプシロン。空欄3はイ、一。空欄4はヨ、低く。空欄5はリ、指数です。",
+      "say": "正解は、空欄1がル、空欄2がヘ、空欄3がイ、空欄4がヨ、空欄5がリです。半導体をつないだ境目では、動ける電荷と動けない電荷に注目します。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -366,7 +366,7 @@
       "id": "s26",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "空欄1。接合部では電子と正孔が拡散、再結合して消え、可動キャリアがほとんど存在しない領域ができる。これを空乏層という。",
+      "say": "空欄1のルは「空乏層」です。エヌ層の電子とピー層の正孔は、境目の近くで出会って消えます。正孔は電子が抜けた穴で、正の電荷のように動きます。動ける電荷がほとんどいなくなった範囲が、空乏層です。その範囲にも、動けないイオンは残ります。",
       "transform_codes": [
         "format"
       ],
@@ -376,7 +376,7 @@
       "id": "s27",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "空欄2。空乏層内のエヌ側では、固定の正電荷密度イーエヌ、添字ディー、が電界の勾配を決める。ガウスの法則、ポアソン方程式、よりイーのエックスによる微分イコールイーエヌ、添字ディー、割るイプシロン。",
+      "say": "空欄2のヘは「電荷の大きさイーと不純物の濃度エヌディーの積を、誘電率イプシロンで割る」です。条件は外部電圧0で、エヌ側の不純物濃度が一定なことです。不純物は電子を渡して正のイオンになります。ガウスの法則では、電界の位置による変わり方は、電荷密度を誘電率で割った値になります。",
       "transform_codes": [
         "formula",
         "label"
@@ -387,7 +387,7 @@
       "id": "s28",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "空欄3。イーのエックスによる微分が定数イーエヌ、添字ディー、割るイプシロンなので、イー はエックスの一次関数になる。",
+      "say": "空欄3のイは「電界が位置の一次関数」という意味です。空欄2で得た電界の勾配は場所によらず一定です。同じ距離を移動するたび、電界が同じ量だけ変わるため、グラフは直線です。",
       "transform_codes": [
         "formula",
         "label"
@@ -398,7 +398,7 @@
       "id": "s29",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "空欄4。拡散電位により、ピー層側の電位はエヌ層側の電位より低くなる。",
+      "say": "空欄4のヨは「ピー層側の電位が低くなる」です。残った正のイオンはエヌ側、負のイオンはピー側にあり、電界はエヌ側からピー側へ向かいます。電位は電界が向かう方向に下がります。したがってニの「高く」とは逆です。",
       "transform_codes": [
         "label"
       ],
@@ -408,7 +408,7 @@
       "id": "s30",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "空欄5。ボルツマン分布のもとでは、障壁を越えるキャリア数がイーエックスピーかっこ、イーブイ割るケーティー、かっこ閉じに比例して増えるため、電流はブイに対して指数関数的に増加する。",
+      "say": "空欄5のリは「電流が指数関数的に増加する」です。順方向に電圧をかけると、電子や正孔を止める電位の壁が低くなります。ボルツマン分布、つまり高いエネルギーを持つ粒ほど少ないという分布を使うと、電圧を同じ幅だけ増やすたび、壁を越えられる粒の割合は同じ倍率で増えます。",
       "transform_codes": [
         "formula",
         "label"
@@ -419,7 +419,7 @@
       "id": "s31",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "接合部の電荷分布から、電界と電位の変化が決まります。",
+      "say": "空乏層の固定電荷が電位の壁を作り、順方向の電圧がその壁を低くします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -430,9 +430,18 @@
       "verdict": "correct",
       "judgement_span": "一",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s28"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "空欄3",
+          "judgement_span": "一",
+          "covered_by": [
+            "s28"
+          ]
+        }
       ]
     },
     {
@@ -447,7 +456,8 @@
         "s28",
         "s29",
         "s30"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "ハ",
@@ -461,21 +471,19 @@
         "s28",
         "s29",
         "s30"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "高く",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "s26",
-        "s27",
-        "s28",
-        "s29",
-        "s30"
-      ]
+        "s29"
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "ホ",
@@ -489,7 +497,8 @@
         "s28",
         "s29",
         "s30"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "ヘ",
@@ -499,6 +508,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s27"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "空欄2",
+          "judgement_span": "eN_D/ε",
+          "covered_by": [
+            "s27"
+          ]
+        }
       ]
     },
     {
@@ -513,7 +531,8 @@
         "s28",
         "s29",
         "s30"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "チ",
@@ -527,7 +546,8 @@
         "s28",
         "s29",
         "s30"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "リ",
@@ -537,6 +557,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s30"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "空欄5",
+          "judgement_span": "指数",
+          "covered_by": [
+            "s30"
+          ]
+        }
       ]
     },
     {
@@ -551,7 +580,8 @@
         "s28",
         "s29",
         "s30"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "ル",
@@ -561,6 +591,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s26"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "空欄1",
+          "judgement_span": "空乏層",
+          "covered_by": [
+            "s26"
+          ]
+        }
       ]
     },
     {
@@ -575,7 +614,8 @@
         "s28",
         "s29",
         "s30"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "ワ",
@@ -589,7 +629,8 @@
         "s28",
         "s29",
         "s30"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "カ",
@@ -603,16 +644,26 @@
         "s28",
         "s29",
         "s30"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "ヨ",
       "verdict": "correct",
       "judgement_span": "低く",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s29"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "空欄4",
+          "judgement_span": "低く",
+          "covered_by": [
+            "s29"
+          ]
+        }
       ]
     }
   ],
@@ -795,5 +846,44 @@
       "meaning": "空欄のラベル",
       "reading": "空欄5"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s27",
+        "s28",
+        "s29"
+      ],
+      "kind": "table",
+      "title": "空乏層の電界と電位",
+      "rows": [
+        [
+          "n側の電界の勾配",
+          "dE/dx＝eNᴅ/ε"
+        ],
+        [
+          "n側の電界",
+          "勾配が一定なのでxの1次関数"
+        ],
+        [
+          "電位",
+          "p層側はn層側より低い"
+        ]
+      ],
+      "caption": "電界は正の固定電荷から負の固定電荷へ向く",
+      "active": {
+        "s27": 0,
+        "s28": 1,
+        "s29": 2
+      },
+      "pinned_numbers": [
+        "外部電圧V＝0",
+        "n側は0≦x≦Wₙ",
+        "e［C］、Nᴅ［m⁻³］、ε［F/m］"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/cx/rev34-20261201/video-scripts/denken2-2026-primary-all-full/figures/theory-q07-1.png"
   ]
 }

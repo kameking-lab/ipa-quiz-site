@@ -319,7 +319,7 @@
       "id": "s24",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、ヨ。エーです。",
+      "say": "正解はヨ、点エーです。同じ電力で電圧が二通りになるとき、元へ戻れるほうを選びます。",
       "transform_codes": [],
       "choice_label": "ヨ"
     },
@@ -327,7 +327,7 @@
       "id": "s25",
       "role": "reason",
       "source_ref": "choices[ヨ]",
-      "say": "定電力負荷の直線ピーイコールピー、添字エル、は曲線と上側の点エーと下側の点シーで交わる。上側の点エーでは、負荷が電流をわずかに増やすと受電電力も増えるため、定電力負荷は元の状態に落ち着く。下側の点シーでは、電流を増やすと電圧が大きく下がって受電電力がかえって減るため、定電力負荷がさらに電流を増やして電圧が崩壊する。安定な運用点はエーである。",
+      "say": "ヨの「点エー」は、一定の負荷電力を示す縦線と、曲線の高電圧側の交点です。この側では電流を増やすと供給電力も増えるため、電力の不足を埋める向きに働きます。ハの点シーは低電圧側です。電流を増やすと電圧が大きく落ち、供給電力が逆に減ります。ルの点ビーは供給できる電力の限界です。",
       "transform_codes": [
         "formula",
         "label"
@@ -338,7 +338,7 @@
       "id": "s26",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "負荷端の有効電力と電圧の関係で、安定点と潮流限界の位置を確認しましょう。",
+      "say": "同じ負荷電力なら、高電圧側の点エーが安定した運用点です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -369,7 +369,7 @@
       "verdict": "incorrect",
       "judgement_span": "C",
       "error_span": "C",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s25"
       ]
@@ -449,7 +449,7 @@
       "verdict": "incorrect",
       "judgement_span": "B",
       "error_span": "B",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s25"
       ]
@@ -589,5 +589,26 @@
       "meaning": "空欄",
       "reading": "空欄"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s25",
+      "kind": "compare",
+      "title": "定電力負荷と2つの交点",
+      "rows": [
+        [
+          "点A",
+          "高電圧側・電流を増やすと供給電力が増える"
+        ],
+        [
+          "点C",
+          "低電圧側・電流を増やすと供給電力が減る"
+        ]
+      ],
+      "caption": "点Bは電力を送れる限界"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/denken2/20260830/power/20260830-power-q03-pv-curve.png"
   ]
 }

@@ -316,7 +316,7 @@
       "id": "s24",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、ヌ。レセプターです。",
+      "say": "正解はヌ、レセプターです。雷を受ける部分と、雷の電流を大地へ流す部分を区別します。",
       "transform_codes": [],
       "choice_label": "ヌ"
     },
@@ -324,7 +324,7 @@
       "id": "s25",
       "role": "reason",
       "source_ref": "choices[ヌ]",
-      "say": "エー線、冬季雷の多い日本海側、で囲まれた地域の要件として、解釈は、雷撃から風車を保護する効果が高く、かつ、容易に脱落しない適切なレセプターを風車へ取付けること、を求める。レセプターはブレード等に設ける受雷部である。",
+      "say": "ヌの「レセプター」は、風車の羽根などに付ける受雷部です。エー線で囲まれた地域の要件では、雷から風車を保護し、容易に外れないものを取り付けます。雷を受けた後は引下げ導体を通して大地へ流します。ワの落雷検出装置は、雷が当たったことを検出する機器です。",
       "transform_codes": [
         "label"
       ],
@@ -334,7 +334,7 @@
       "id": "s26",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "風力設備の安全には、立入防止、強度、落雷への対策が含まれます。",
+      "say": "雷を受けるレセプター、電流を地中へ流す導体、落雷の検出を分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -465,7 +465,7 @@
       "verdict": "incorrect",
       "judgement_span": "落雷検出装置",
       "error_span": "落雷検出装置",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s25"
       ]
@@ -507,6 +507,18 @@
     {
       "claim": "発電用風力設備の解説に引用した規定",
       "source": "https://www.meti.go.jp/policy/safety_security/industrial_safety/oshirase/2026/08/hatsudenyofuryokusetsubinogijutsukijunnokaishaku-20260812.pdf#page=2"
+    },
+    {
+      "claim": "発電用風力設備の侵入防止・風圧・雷撃対策に関する基準日と改正の資料",
+      "source": "https://laws.e-gov.go.jp/law/409M50000400053?occasion_date=20260401"
+    },
+    {
+      "claim": "発電用風力設備の侵入防止・風圧・雷撃対策に関する基準日と改正の資料",
+      "source": "https://www.meti.go.jp/policy/safety_security/industrial_safety/law/files/furyoku_chikujoukaisetsu.pdf#page=2"
+    },
+    {
+      "claim": "発電用風力設備の侵入防止・風圧・雷撃対策に関する基準日と改正の資料",
+      "source": "https://www.meti.go.jp/policy/safety_security/industrial_safety/law/files/furyoku_chikujoukaisetsu.pdf#page=4"
     }
   ],
   "figures": [
@@ -593,5 +605,44 @@
       "meaning": "空欄",
       "reading": "空欄"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s25",
+      "kind": "steps",
+      "title": "A線内の風車の雷対策",
+      "rows": [
+        [
+          "受ける",
+          "レセプター"
+        ],
+        [
+          "逃がす",
+          "引下げ導体で地中へ"
+        ],
+        [
+          "知らせる",
+          "落雷検出装置など"
+        ]
+      ],
+      "caption": "設問の想定は高さ20 m超、雷の電荷量600 C以上"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/denken2/20260830/law/20260830-law-q02-a-line-map.png"
+  ],
+  "figure_regions": [
+    [
+      0,
+      0,
+      1,
+      0.62
+    ],
+    [
+      0,
+      0.36,
+      1,
+      1
+    ]
   ]
 }

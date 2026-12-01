@@ -407,7 +407,7 @@
       "id": "s28",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、空欄1はヲ、パイ。空欄2はト、ブイ割るアール。空欄3はロ、オメガ、添字0、エル割るアール。空欄4はチ、かっこ、オメガ、添字0、エル割るアール、かっこ閉じブイ。空欄5はル、かっこ、1割るアール、かっこ閉じ平方根かっこ、エル割るシー、かっこ閉じ大なり 1です。",
+      "say": "正解は、空欄1がヲ、空欄2がト、空欄3がロ、空欄4がチ、空欄5がルです。直列回路の共振では、コイルとコンデンサの電圧の向きが逆になります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -415,7 +415,7 @@
       "id": "s29",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "空欄1。共振時、直列回路を流れる電流は共通なので、フェーザブイエルは電流より位相がパイ割る2 進み、フェーザブイシー はパイ割る2 遅れる。したがって両者の位相差はパイ 、単位はラジアン、逆位相、である。大きさが等しく逆位相のため、エルとシーの電圧の和は零になる。",
+      "say": "空欄1のヲは「位相差パイラジアン」です。条件は抵抗、コイル、コンデンサが直列で、電源が共振の角周波数オメガゼロで動くことです。コイルの電圧は共通の電流から90度進み、コンデンサの電圧は90度遅れます。差は180度、パイラジアンです。",
       "transform_codes": [
         "formula",
         "label",
@@ -427,7 +427,7 @@
       "id": "s30",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "空欄2。共振時はジェーオメガ0エルと 1割るかっこ、ジェーオメガ0シー、かっこ閉じが打ち消し合い、リアクタンス分が零になる。回路のインピーダンスはアールだけになり、電流は最大でブイ割るアールとなる。",
+      "say": "空欄2のトは「電源電圧を抵抗アールで割る」です。共振ではコイルとコンデンサの電圧が同じ大きさで逆向きです。二つを足すと0なので、電源の電圧は抵抗にかかる分だけで説明できます。",
       "transform_codes": [
         "formula",
         "label"
@@ -438,7 +438,7 @@
       "id": "s31",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "空欄3。インダクタの無効電力はオメガ0エルかけるアイ0の2乗、抵抗の有効電力はアールかけるアイ0の2乗である。比をとるとアイ0の2乗が約分され、キュー イコールオメガ0エル割るアールとなる。",
+      "say": "空欄3のロは「オメガゼロとエルの積を抵抗アールで割る」です。この設問のキュー値は、コイルの無効電力を抵抗の有効電力で割ります。直列なのでどちらにも同じ電流が流れます。両方に入る電流の2乗が約分され、この比が残ります。",
       "transform_codes": [
         "formula",
         "label"
@@ -449,7 +449,7 @@
       "id": "s32",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "空欄4。インダクタの電圧の大きさは、共振電流アイ0 イコールブイ割るアールにインダクタのリアクタンスオメガ0エルを掛けたものである。",
+      "say": "空欄4のチは「電源電圧にオメガゼロとエルの積を掛け、抵抗アールで割る」です。コイルの電圧は電流にコイルのリアクタンスを掛けた値です。リアクタンスは交流の流れにくさで、コイルではオメガゼロとエルの積です。",
       "transform_codes": [
         "formula",
         "label"
@@ -460,7 +460,7 @@
       "id": "s33",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "空欄5。ブイエル大なりブイとなる条件は、4、の式からオメガ0エル割るアール大なり 1、すなわちキュー 大なり 1 である。共振角周波数オメガ0 イコール 1割る平方根かっこ、エルシー、かっこ閉じを代入するとオメガ0エルイコール平方根かっこ、エル割るシー、かっこ閉じとなるので、条件はかっこ、1割るアール、かっこ閉じ平方根かっこ、エル割るシー、かっこ閉じ大なり 1 と表せる。",
+      "say": "空欄5のルは「エルをシーで割った値の平方根を抵抗アールで割り、それが1より大きい」です。コイルの電圧を電源電圧で割った比は、先ほどのキュー値です。共振角周波数はエルとシーの積の平方根の逆数です。これをキュー値の式に代入し、1を超える条件を作ります。",
       "transform_codes": [
         "formula",
         "label"
@@ -471,7 +471,7 @@
       "id": "s34",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "直列共振ではインダクタとキャパシタのリアクタンスが打ち消し合います。",
+      "say": "共振で打ち消し合うのは、コイルとコンデンサの電圧の和です。それぞれには電源以上の電圧がかかる場合があります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -489,7 +489,8 @@
         "s31",
         "s32",
         "s33"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "ロ",
@@ -499,6 +500,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s31"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "空欄3",
+          "judgement_span": "ω0 L / R",
+          "covered_by": [
+            "s31"
+          ]
+        }
       ]
     },
     {
@@ -513,7 +523,8 @@
         "s31",
         "s32",
         "s33"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "ニ",
@@ -527,7 +538,8 @@
         "s31",
         "s32",
         "s33"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "ホ",
@@ -541,7 +553,8 @@
         "s31",
         "s32",
         "s33"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "ヘ",
@@ -555,16 +568,26 @@
         "s31",
         "s32",
         "s33"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "ト",
       "verdict": "correct",
       "judgement_span": "V/R",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s30"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "空欄2",
+          "judgement_span": "V/R",
+          "covered_by": [
+            "s30"
+          ]
+        }
       ]
     },
     {
@@ -572,9 +595,18 @@
       "verdict": "correct",
       "judgement_span": "(ω0 L / R) V",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s32"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "空欄4",
+          "judgement_span": "(ω0 L / R) V",
+          "covered_by": [
+            "s32"
+          ]
+        }
       ]
     },
     {
@@ -589,7 +621,8 @@
         "s31",
         "s32",
         "s33"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "ヌ",
@@ -603,7 +636,8 @@
         "s31",
         "s32",
         "s33"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "ル",
@@ -613,6 +647,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s33"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "空欄5",
+          "judgement_span": "(1/R)√(L/C) > 1",
+          "covered_by": [
+            "s33"
+          ]
+        }
       ]
     },
     {
@@ -623,6 +666,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s29"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "空欄1",
+          "judgement_span": "π",
+          "covered_by": [
+            "s29"
+          ]
+        }
       ]
     },
     {
@@ -637,7 +689,8 @@
         "s31",
         "s32",
         "s33"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "カ",
@@ -651,7 +704,8 @@
         "s31",
         "s32",
         "s33"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "ヨ",
@@ -665,7 +719,8 @@
         "s31",
         "s32",
         "s33"
-      ]
+      ],
+      "slot_judgements": []
     }
   ],
   "figures": [
@@ -867,5 +922,75 @@
       "meaning": "空欄のラベル",
       "reading": "空欄5"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s29",
+        "s30",
+        "s31"
+      ],
+      "kind": "table",
+      "title": "直列共振とQ値",
+      "rows": [
+        [
+          "位相差",
+          "π/2−(−π/2)＝π rad"
+        ],
+        [
+          "共振電流",
+          "I₀＝V/R"
+        ],
+        [
+          "Q値",
+          "ω₀LI₀²/(RI₀²)＝ω₀L/R"
+        ]
+      ],
+      "caption": "LとCの電圧の和は0",
+      "active": {
+        "s29": 0,
+        "s30": 1,
+        "s31": 2
+      },
+      "pinned_numbers": [
+        "R［Ω］",
+        "L［H］",
+        "C［F］",
+        "V［V］",
+        "ω₀［rad/s］"
+      ]
+    },
+    {
+      "after_segment": [
+        "s32",
+        "s33"
+      ],
+      "kind": "table",
+      "title": "コイルの電圧が電源を超える条件",
+      "rows": [
+        [
+          "コイル電圧",
+          "Vᴸ＝(ω₀L/R)V＝QV"
+        ],
+        [
+          "電源電圧を超える条件",
+          "Q＝√(L/C)/R > 1"
+        ]
+      ],
+      "caption": "共振ではω₀＝1/√(LC)",
+      "active": {
+        "s32": 0,
+        "s33": 1
+      },
+      "pinned_numbers": [
+        "R［Ω］",
+        "L［H］",
+        "C［F］",
+        "V［V］"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/cx/rev34-20261201/video-scripts/denken2-2026-primary-all-full/figures/theory-q05-1.png"
   ]
 }

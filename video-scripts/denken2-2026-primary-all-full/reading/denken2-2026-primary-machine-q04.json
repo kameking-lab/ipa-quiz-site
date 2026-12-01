@@ -369,7 +369,7 @@
       "id": "s26",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、空欄1はル、同位相。空欄2はニ、逆バイアス。空欄3はヘ、3倍。空欄4はロ、総合力率。空欄5はヌ、インダクタです。",
+      "say": "正解は、空欄1がル、空欄2がニ、空欄3がヘ、空欄4がロ、空欄5がヌです。交流を直流へ変えるとき、負荷のつなぎ方で入力側の電流が変わります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -377,7 +377,7 @@
       "id": "s27",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "空欄1。直流側が抵抗アールだけの場合、ブリッジ整流回路の直流電流アイ、添字ディーシー、はブイ、添字ディーシー、割るアールとなり、ブイ、添字ディーシー、はかっこ、ブイ、添字エス、かっこ閉じの絶対値に等しい。したがって交流電流アイ、添字エス、は交流電圧ブイ、添字エス、に比例した正弦波になり、ブイ、添字エス、と同位相になる。",
+      "say": "空欄1のルは「交流電源の電圧と電流が同位相」です。条件は、直流側につないだのが抵抗だけで、部品が理想的なことです。ブリッジのダイオードは交流の半周期ごとに流れる組を切り替えます。交流側で見ると電流は電圧を抵抗で割った値なので、山と谷が来る時刻は同じです。",
       "transform_codes": [
         "formula",
         "label"
@@ -388,7 +388,7 @@
       "id": "s28",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "空欄2。コンデンサシーが充電されてブイ、添字ディーシー、がかっこ、ブイ、添字エス、かっこ閉じの絶対値より高い期間は、各ダイオードのアノード側、交流側、の電位がカソード側、直流側、より低くなる。そのためダイオードは逆バイアスとなり、電流が流れない。",
+      "say": "空欄2のニは「逆バイアスで電流が流れない」です。交流電圧は負になる半周期もあるので、大きさで比べます。コンデンサにたまった直流電圧が交流電圧の絶対値より高い間は、交流側から充電できません。交流の山の近くでその大きさが直流電圧を超えたときにだけ、短い充電電流が流れます。",
       "transform_codes": [
         "formula",
         "label"
@@ -399,7 +399,7 @@
       "id": "s29",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "空欄3。パルス状のアイ、添字エス、は半周期ごとに極性が反転し、正負の波形が対称な、半波対称の、波形である。そのため偶数次の高調波は含まれず、奇数次だけが含まれる。基本波の次に大きい成分は3次、つまり電源周波数の3倍である。",
+      "say": "空欄3のヘは「電源周波数の3倍」です。交流側のパルスは半周期ごとに符号が逆なので、偶数倍の成分が打ち消されます。この設問の波形では、基本波の次に3倍の成分が強く出ます。リの2倍は直流出力側の脈動で現れる周波数です。",
       "transform_codes": [
         "formula",
         "label"
@@ -410,7 +410,7 @@
       "id": "s30",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "空欄4。高調波電流を多く含むと、電圧と同じ周波数の基本波電流だけが有効電力に寄与し、高調波電流は有効電力に寄与しない。電流の実効値が大きくなる割に有効電力が増えないため、総合力率、有効電力と皮相電力の比、が大きく低下する。",
+      "say": "空欄4のロは「総合力率」です。電流の波形がひずむと、有効電力を生まない高調波の電流も流れます。その分だけ電流の実効値が増え、有効電力を電圧と電流の実効値の積で割った総合力率が下がります。ヨの基本波力率は、基本波の電圧と電流の位相差に着目した値です。",
       "transform_codes": [
         "format"
       ],
@@ -420,7 +420,7 @@
       "id": "s31",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "空欄5。交流電源とダイオード整流回路の間に直列にインダクタ、交流リアクトル、を挿入すると、電流の急峻な変化が抑えられる。パルス状の電流の波高値が下がり、幅が広がるため、高調波成分が減って総合力率が改善する。",
+      "say": "空欄5のヌは「交流側と整流器の間に直列に入れるインダクタ」です。インダクタはコイルで、電流を急に増減させようとするとその変化を妨げます。パルスの山が低くなって幅が広がり、ひずみが減って総合力率を改善できます。",
       "transform_codes": [
         "format"
       ],
@@ -430,7 +430,7 @@
       "id": "s32",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "コンデンサを充電する時刻に入力電流が集中するため、波形のひずみが生じます。",
+      "say": "平滑用コンデンサは直流出力の脈動を減らします。交流入力の電流のひずみは、直列インダクタで抑えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -448,7 +448,8 @@
         "s29",
         "s30",
         "s31"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "ロ",
@@ -458,6 +459,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s30"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "空欄4",
+          "judgement_span": "総合力率",
+          "covered_by": [
+            "s30"
+          ]
+        }
       ]
     },
     {
@@ -472,7 +482,8 @@
         "s29",
         "s30",
         "s31"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "ニ",
@@ -482,6 +493,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s28"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "空欄2",
+          "judgement_span": "逆バイアス",
+          "covered_by": [
+            "s28"
+          ]
+        }
       ]
     },
     {
@@ -496,7 +516,8 @@
         "s29",
         "s30",
         "s31"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "ヘ",
@@ -506,6 +527,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s29"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "空欄3",
+          "judgement_span": "3倍",
+          "covered_by": [
+            "s29"
+          ]
+        }
       ]
     },
     {
@@ -520,7 +550,8 @@
         "s29",
         "s30",
         "s31"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "チ",
@@ -534,21 +565,19 @@
         "s29",
         "s30",
         "s31"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "リ",
       "verdict": "incorrect",
       "judgement_span": "2倍",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "s27",
-        "s28",
-        "s29",
-        "s30",
-        "s31"
-      ]
+        "s29"
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "ヌ",
@@ -558,6 +587,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s31"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "空欄5",
+          "judgement_span": "インダクタ",
+          "covered_by": [
+            "s31"
+          ]
+        }
       ]
     },
     {
@@ -568,6 +606,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s27"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "空欄1",
+          "judgement_span": "同位相",
+          "covered_by": [
+            "s27"
+          ]
+        }
       ]
     },
     {
@@ -582,7 +629,8 @@
         "s29",
         "s30",
         "s31"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "ワ",
@@ -596,7 +644,8 @@
         "s29",
         "s30",
         "s31"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "カ",
@@ -610,21 +659,19 @@
         "s29",
         "s30",
         "s31"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "ヨ",
       "verdict": "incorrect",
       "judgement_span": "基本波力率",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "s27",
-        "s28",
-        "s29",
-        "s30",
-        "s31"
-      ]
+        "s30"
+      ],
+      "slot_judgements": []
     }
   ],
   "figures": [
@@ -707,5 +754,63 @@
       "meaning": "空欄のラベル",
       "reading": "空欄5"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s27",
+        "s28",
+        "s29"
+      ],
+      "kind": "table",
+      "title": "整流器の交流入力電流",
+      "rows": [
+        [
+          "抵抗負荷だけ",
+          "iₛ＝vₛ/R、電源と同位相"
+        ],
+        [
+          "コンデンサ付き",
+          "電源電圧の絶対値が出力電圧を超えるときに充電"
+        ],
+        [
+          "主な高調波",
+          "電源周波数の3倍"
+        ]
+      ],
+      "caption": "2倍は直流出力の脈動で現れる",
+      "active": {
+        "s27": 0,
+        "s28": 1,
+        "s29": 2
+      }
+    },
+    {
+      "after_segment": [
+        "s30",
+        "s31"
+      ],
+      "kind": "table",
+      "title": "ひずみを含む電流と力率",
+      "rows": [
+        [
+          "総合力率",
+          "有効電力÷皮相電力。高調波が多いと低下"
+        ],
+        [
+          "直列インダクタ",
+          "急な電流変化を抑え、高調波を減らす"
+        ]
+      ],
+      "caption": "総合力率には電流のひずみも効く",
+      "active": {
+        "s30": 0,
+        "s31": 1
+      }
+    }
+  ],
+  "imageUrls": [
+    "https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/cx/rev34-20261201/video-scripts/denken2-2026-primary-all-full/figures/machine-q04-1.png",
+    "https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/cx/rev34-20261201/video-scripts/denken2-2026-primary-all-full/figures/machine-q04-2.png"
   ]
 }

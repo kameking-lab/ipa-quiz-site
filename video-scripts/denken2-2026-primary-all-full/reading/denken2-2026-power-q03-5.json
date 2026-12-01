@@ -319,7 +319,7 @@
       "id": "s24",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、リ。右上です。",
+      "say": "正解はリ、右上です。横軸は負荷電力、縦軸は負荷端の電圧です。",
       "transform_codes": [],
       "choice_label": "リ"
     },
@@ -327,7 +327,7 @@
       "id": "s25",
       "role": "reason",
       "source_ref": "choices[リ]",
-      "say": "電力用コンデンサの投入でピーマイナスブイ曲線全体が高い電圧側、大きい電力側へ広がるため、潮流限界点、ノーズの先端ビー、は図の右上方向へ移動する。",
+      "say": "リの「右上」は、送れる最大電力が増え、その限界での電圧も上がる向きです。電力用コンデンサは負荷側で無効電力を補います。線路の電圧降下が抑えられ、限界点が右上に移ります。ワの右下では最大電力は増えても、限界での電圧は下がることになります。",
       "transform_codes": [
         "format",
         "label"
@@ -338,7 +338,7 @@
       "id": "s26",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "負荷端の有効電力と電圧の関係で、安定点と潮流限界の位置を確認しましょう。",
+      "say": "右がより大きな電力、上がより高い電圧です。移動方向は両方の軸で確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -469,7 +469,7 @@
       "verdict": "incorrect",
       "judgement_span": "右下",
       "error_span": "右下",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s25"
       ]
@@ -589,5 +589,30 @@
       "meaning": "空欄",
       "reading": "空欄"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s25",
+      "kind": "table",
+      "title": "ノーズカーブの限界点",
+      "rows": [
+        [
+          "横軸P",
+          "右ほど負荷電力が大きい"
+        ],
+        [
+          "縦軸V",
+          "上ほど負荷端電圧が高い"
+        ],
+        [
+          "コンデンサ投入後",
+          "限界点が右上へ移動"
+        ]
+      ],
+      "caption": "送電できる電力と電圧が上がる"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/denken2/20260830/power/20260830-power-q03-pv-curve.png"
   ]
 }

@@ -319,7 +319,7 @@
       "id": "s24",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、ト。大きいという選択肢です。",
+      "say": "正解はト、大きいです。負荷が電力を保とうとする働きで、電圧の低下がさらに進むことがあります。",
       "transform_codes": [],
       "choice_label": "ト"
     },
@@ -327,7 +327,7 @@
       "id": "s25",
       "role": "reason",
       "source_ref": "choices[ト]",
-      "say": "定電力負荷は電圧が下がると電流を増やして電力を保とうとするため、電圧降下をさらに大きくする。定電力負荷の割合が大きいほど電圧維持が厳しくなる。",
+      "say": "トの「定電力負荷の割合が大きい」が適当です。電力を保つ負荷は電圧が下がると電流を増やします。電流が増えると送電線の途中で失う電圧も大きくなります。そのため、ヘのように定電力負荷の割合が小さい場合より、電圧維持が難しくなります。",
       "transform_codes": [
         "format"
       ],
@@ -337,7 +337,7 @@
       "id": "s26",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "負荷端の有効電力と電圧の関係で、安定点と潮流限界の位置を確認しましょう。",
+      "say": "定電力負荷が増やした電流が、さらに電圧を下げる向きに働きます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -398,7 +398,7 @@
       "verdict": "incorrect",
       "judgement_span": "小さい",
       "error_span": "小さい",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s25"
       ]
@@ -588,5 +588,26 @@
       "meaning": "空欄",
       "reading": "空欄"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s25",
+      "kind": "steps",
+      "title": "定電力負荷と電圧低下",
+      "rows": [
+        [
+          "電圧が低下",
+          "電力を保つため電流を増やす"
+        ],
+        [
+          "線路電流が増加",
+          "線路で生じる電圧降下が増える"
+        ]
+      ],
+      "caption": "この負荷の割合が大きいほど電圧維持が難しい"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/denken2/20260830/power/20260830-power-q03-pv-curve.png"
   ]
 }

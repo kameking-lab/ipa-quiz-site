@@ -292,7 +292,7 @@
       "id": "s21",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、ヨ。2オームです。",
+      "say": "正解はヨ、2オームです。ここでは鉄骨と大地の間の、電流の流れにくさを問います。",
       "transform_codes": [],
       "choice_label": "ヨ"
     },
@@ -300,7 +300,7 @@
       "id": "s22",
       "role": "reason",
       "source_ref": "choices[ヨ]",
-      "say": "電気設備技術基準の解釈第18条第2項は、大地との間の電気抵抗値が2オーム以下の値を保っている建物の鉄骨その他の金属体、を、非接地式高圧電路に係るエー種接地工事、ビー種接地工事の接地極に使用できると定める。経済産業省、電気設備の技術基準の解釈の解説、令和7年11月20日、の第18条の解説、第37頁、は、地絡時の電位上昇を50から60ボルト以下に抑制するため、鉄骨等と大地との間の電気抵抗を2オーム以下としていると説明している。",
+      "say": "ヨの「2オーム以下」は、解釈第18条第2項で鉄骨などを接地極に使うときの抵抗の条件です。地絡電流が流れると、抵抗が大きいほど電位が上がりやすくなります。前の空欄で出た50ボルトは接触電圧で、ここで問う接地抵抗の単位はオームです。",
       "transform_codes": [
         "format",
         "label",
@@ -312,7 +312,7 @@
       "id": "s23",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "金属体を接地極に使う際は、接触電圧と大地に対する抵抗値を区別します。",
+      "say": "第2項の抵抗は2オーム以下、第1項の接触電圧は50ボルト以下です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -477,6 +477,14 @@
     {
       "claim": "金属体を用いる接地工事の解説に引用した規定",
       "source": "https://www.meti.go.jp/policy/safety_security/industrial_safety/oshirase/2025/11/251120-23.pdf#page=37"
+    },
+    {
+      "claim": "鉄骨等を利用した接地工事、接触電圧と接地抵抗",
+      "source": "https://www.meti.go.jp/policy/safety_security/industrial_safety/oshirase/2025/11/251120-23.pdf#page=36"
+    },
+    {
+      "claim": "鉄骨等を利用した接地工事、接触電圧と接地抵抗",
+      "source": "https://www.meti.go.jp/policy/safety_security/industrial_safety/oshirase/2025/11/251120-23.pdf#page=37"
     }
   ],
   "symbols": [
@@ -574,6 +582,24 @@
       "literal": "～",
       "meaning": "範囲の区切り",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s22",
+      "kind": "compare",
+      "title": "第18条の2種類の数値",
+      "rows": [
+        [
+          "第1項",
+          "接触電圧50 V以下"
+        ],
+        [
+          "第2項",
+          "鉄骨と大地の抵抗2 Ω以下"
+        ]
+      ],
+      "caption": "対象と単位を確認"
     }
   ]
 }

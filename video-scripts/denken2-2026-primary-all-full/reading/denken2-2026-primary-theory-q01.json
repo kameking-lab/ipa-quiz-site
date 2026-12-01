@@ -413,7 +413,7 @@
       "id": "s28",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、空欄1はカ、かっこ、ローキュー割るかっこ、3イプシロン0、かっこ閉じ、かっこ閉じアール。空欄2はリ、0。空欄3はホ、マイナスかっこ、ローキュー割るかっこ、3イプシロン0、かっこ閉じ、かっこ閉じエックス。空欄4はヲ、エムエックスのティーによる2階微分イコールマイナスかっこ、ローキュー割るかっこ、3イプシロン0、かっこ閉じ、かっこ閉じエックス。空欄5はロ、2パイ平方根かっこ、3イプシロン0 エム割るかっこ、ローキュー、かっこ閉じ、かっこ閉じです。",
+      "say": "正解は、空欄1がカ、空欄2がリ、空欄3がホ、空欄4がヲ、空欄5がロです。球の電荷による力から、通路に沿った往復運動を求めます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -421,7 +421,7 @@
       "id": "s29",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "空欄1。半径アールの球面より内側の領域エス1の電荷が作る電界は、中心に全電荷が集まった場合と同じ。点電荷マイナスキューが受ける力の大きさはエフ1 イコールかっこ、ローキュー割るかっこ、3イプシロン0、かっこ閉じ、かっこ閉じアール。",
+      "say": "空欄1のカは、電荷密度ローと電荷の大きさキューと距離アールを掛け、イプシロンゼロの3倍で割った力です。条件は、球の中の電荷密度が一定で、点ピーは中心からアール離れていることです。半径アールの球の内側の電荷は、球の体積に密度を掛けた量です。ガウスの法則で、その電荷の効果を球面の面積で割ると、電界はアールに比例します。そこにキューを掛けます。",
       "transform_codes": [
         "format",
         "formula",
@@ -433,7 +433,7 @@
       "id": "s30",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "空欄2。一様に帯電した球殻の内部では電界が0になるので、外側の領域エス2の電荷から受ける力は0。",
+      "say": "空欄2のリは「力は0」です。点ピーより外側の部分は、球の中心を共有する薄い球殻の重ね合わせです。均等に帯電した球殻の内側では、電界が互いに打ち消し合うため、外側の電荷による力は0です。",
       "transform_codes": [
         "label"
       ],
@@ -443,7 +443,7 @@
       "id": "s31",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "空欄3。力は中心シーへ向かう引力で、大きさはローキュー アール割るかっこ、3イプシロン0、かっこ閉じ。そのエックス方向成分はマイナスかっこ、ローキュー割るかっこ、3イプシロン0、かっこ閉じ、かっこ閉じエックス。",
+      "say": "空欄3のホは、位置エックスに負の係数を掛ける式です。負の点電荷は球の中心へ引かれます。中心を向く成分のうち、通路と平行な分だけが運動に効きます。その成分は中心からの距離アールではなく、通路上の原点からのずれエックスに比例し、原点へ向かいます。",
       "transform_codes": [
         "format",
         "formula",
@@ -455,7 +455,7 @@
       "id": "s32",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "空欄4。運動方程式はエムエックスのティーによる2階微分イコールエフエックス。エフエックスはエックスに比例する復元力なので単振動の式になる。",
+      "say": "空欄4のヲは、質量エムと加速度の積を、エックスに比例する引き戻しの力に等しいとした式です。加速度と変位の向きが逆なので、ばねと同じ形の単振動になります。イのように力の係数を4倍にはしません。",
       "transform_codes": [
         "formula",
         "label"
@@ -466,7 +466,7 @@
       "id": "s33",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "空欄5。単振動の角周波数をオメガとしてオメガの2乗イコールローキュー割るかっこ、3イプシロン0 エム、かっこ閉じ。周期はティー イコール 2パイ割るオメガイコール 2パイ平方根かっこ、3イプシロン0 エム割るかっこ、ローキュー、かっこ閉じ、かっこ閉じ。",
+      "say": "空欄5のロは、3イプシロンゼロと質量エムの積をローとキューの積で割り、平方根を取って2パイを掛けた式です。力の比例係数を質量で割ると、角振動数の2乗が出ます。1往復にかかる時間は2パイを角振動数で割ります。元の式に通路の位置や振幅がないので、それらを変えても周期は同じです。",
       "transform_codes": [
         "formula",
         "label"
@@ -477,7 +477,7 @@
       "id": "s34",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "球の電荷が作る電界を求め、通路方向の力から点電荷の運動を考えます。",
+      "say": "中心へ向かう力から通路方向の成分を取り出すと、ばねのような往復運動の式になります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -488,14 +488,11 @@
       "verdict": "incorrect",
       "judgement_span": "m d²x/dt² = -(4ρq/(3ε0)) x",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "s29",
-        "s30",
-        "s31",
-        "s32",
-        "s33"
-      ]
+        "s32"
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "ロ",
@@ -505,6 +502,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s33"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "空欄5",
+          "judgement_span": "2π√(3ε0 m/(ρq))",
+          "covered_by": [
+            "s33"
+          ]
+        }
       ]
     },
     {
@@ -519,7 +525,8 @@
         "s31",
         "s32",
         "s33"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "ニ",
@@ -533,7 +540,8 @@
         "s31",
         "s32",
         "s33"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "ホ",
@@ -543,6 +551,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s31"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "空欄3",
+          "judgement_span": "-(ρq/(3ε0)) x",
+          "covered_by": [
+            "s31"
+          ]
+        }
       ]
     },
     {
@@ -557,7 +574,8 @@
         "s31",
         "s32",
         "s33"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "ト",
@@ -571,7 +589,8 @@
         "s31",
         "s32",
         "s33"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "チ",
@@ -585,16 +604,26 @@
         "s31",
         "s32",
         "s33"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "リ",
       "verdict": "correct",
       "judgement_span": "0",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s30"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "空欄2",
+          "judgement_span": "0",
+          "covered_by": [
+            "s30"
+          ]
+        }
       ]
     },
     {
@@ -609,30 +638,38 @@
         "s31",
         "s32",
         "s33"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "ル",
       "verdict": "incorrect",
       "judgement_span": "-(3ρq/ε0) x",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s29",
-        "s30",
-        "s31",
-        "s32",
-        "s33"
-      ]
+        "s31"
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "ヲ",
       "verdict": "correct",
       "judgement_span": "m d²x/dt² = -(ρq/(3ε0)) x",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s32"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "空欄4",
+          "judgement_span": "m d²x/dt² = -(ρq/(3ε0)) x",
+          "covered_by": [
+            "s32"
+          ]
+        }
       ]
     },
     {
@@ -647,7 +684,8 @@
         "s31",
         "s32",
         "s33"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "カ",
@@ -657,6 +695,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s29"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "空欄1",
+          "judgement_span": "(ρq/(3ε0)) r",
+          "covered_by": [
+            "s29"
+          ]
+        }
       ]
     },
     {
@@ -671,7 +718,8 @@
         "s31",
         "s32",
         "s33"
-      ]
+      ],
+      "slot_judgements": []
     }
   ],
   "figures": [
@@ -896,5 +944,67 @@
       "meaning": "空欄のラベル",
       "reading": "空欄5"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s29",
+      "kind": "calc",
+      "title": "球の内側での力",
+      "rows": [
+        [
+          "半径r内の電荷",
+          "Q₁＝4πr³ρ/3"
+        ],
+        [
+          "ガウスの法則",
+          "4πr²E₁＝Q₁/ε₀"
+        ],
+        [
+          "力の大きさ",
+          "F₁＝qE₁＝ρqr/(3ε₀)"
+        ]
+      ],
+      "caption": "体積はr³、球の表面積はr²に比例",
+      "progressive": true,
+      "pinned_numbers": [
+        "ρ：体積電荷密度［C/m³］",
+        "r：中心Cと点Pの距離［m］",
+        "−q：点電荷［C］",
+        "ε₀：真空の誘電率［F/m］"
+      ]
+    },
+    {
+      "after_segment": "s33",
+      "kind": "calc",
+      "title": "通路方向の運動と周期",
+      "rows": [
+        [
+          "力の通路成分",
+          "Fₓ＝−ρqx/(3ε₀)"
+        ],
+        [
+          "角振動数の2乗",
+          "ω²＝ρq/(3ε₀m)"
+        ],
+        [
+          "周期",
+          "T＝2π/ω＝2π√(3ε₀m/(ρq))"
+        ]
+      ],
+      "caption": "変位xと反対向きの力が振動を生む",
+      "progressive": true,
+      "pinned_numbers": [
+        "m：質量［kg］",
+        "x：通路上の変位［m］",
+        "−q：点電荷［C］",
+        "ρ：体積電荷密度［C/m³］"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/cx/rev34-20261201/video-scripts/denken2-2026-primary-all-full/figures/theory-q01-1.png",
+    "https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/cx/rev34-20261201/video-scripts/denken2-2026-primary-all-full/figures/theory-q01-2.png",
+    "https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/cx/rev34-20261201/video-scripts/denken2-2026-primary-all-full/figures/theory-q01-3.png",
+    "https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/cx/rev34-20261201/video-scripts/denken2-2026-primary-all-full/figures/theory-q01-4.png"
   ]
 }

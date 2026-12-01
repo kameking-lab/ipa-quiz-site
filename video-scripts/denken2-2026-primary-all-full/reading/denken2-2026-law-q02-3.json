@@ -316,7 +316,7 @@
       "id": "s24",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、ニ。垂直投影面積です。",
+      "say": "正解はニ、垂直投影面積です。風が当たる方向から見た形の広さを考えます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -324,7 +324,7 @@
       "id": "s25",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "解釈第4条第1項第一号は、風車の受風面の垂直投影面積が最大の状態における最大風圧、を風圧に含めると定める。風を受ける面を風向に垂直な面へ投影した面積が最大となる状態で評価する。",
+      "say": "ニの「垂直投影面積」は、風を正面から受ける平面に、風車の形を影のように写したときの広さです。解釈第4条第1項第1号では、この広さが最大の状態での最大風圧を考えます。ロのスイープ面積は、回る羽根が通過する円の面積です。",
       "transform_codes": [
         "format"
       ],
@@ -334,7 +334,7 @@
       "id": "s26",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "風力設備の安全には、立入防止、強度、落雷への対策が含まれます。",
+      "say": "回転する羽根が描く円より、風向から見た受風面の投影に注目します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -355,7 +355,7 @@
       "verdict": "incorrect",
       "judgement_span": "スイープ面積",
       "error_span": "スイープ面積",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s25"
       ]
@@ -507,6 +507,18 @@
     {
       "claim": "発電用風力設備の解説に引用した規定",
       "source": "https://www.meti.go.jp/policy/safety_security/industrial_safety/oshirase/2026/08/hatsudenyofuryokusetsubinogijutsukijunnokaishaku-20260812.pdf#page=2"
+    },
+    {
+      "claim": "発電用風力設備の侵入防止・風圧・雷撃対策に関する基準日と改正の資料",
+      "source": "https://laws.e-gov.go.jp/law/409M50000400053?occasion_date=20260401"
+    },
+    {
+      "claim": "発電用風力設備の侵入防止・風圧・雷撃対策に関する基準日と改正の資料",
+      "source": "https://www.meti.go.jp/policy/safety_security/industrial_safety/law/files/furyoku_chikujoukaisetsu.pdf#page=2"
+    },
+    {
+      "claim": "発電用風力設備の侵入防止・風圧・雷撃対策に関する基準日と改正の資料",
+      "source": "https://www.meti.go.jp/policy/safety_security/industrial_safety/law/files/furyoku_chikujoukaisetsu.pdf#page=4"
     }
   ],
   "figures": [
@@ -593,5 +605,40 @@
       "meaning": "空欄",
       "reading": "空欄"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s25",
+      "kind": "compare",
+      "title": "風車の面積の見方",
+      "rows": [
+        [
+          "垂直投影面積",
+          "風向に直角な面への投影"
+        ],
+        [
+          "スイープ面積",
+          "回転する羽根の先が描く円の面積"
+        ]
+      ],
+      "caption": "風圧の評価では垂直投影面積が最大の状態を考える"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/denken2/20260830/law/20260830-law-q02-a-line-map.png"
+  ],
+  "figure_regions": [
+    [
+      0,
+      0,
+      1,
+      0.62
+    ],
+    [
+      0,
+      0.36,
+      1,
+      1
+    ]
   ]
 }

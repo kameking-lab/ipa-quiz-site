@@ -334,7 +334,7 @@
       "id": "s23",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、空欄1はニ、風損。空欄2はト、固定損。空欄3はヌ、軸シール。空欄4はワ、密封油装置。空欄5はヨ、純水です。",
+      "say": "正解は、空欄1がニ、空欄2がト、空欄3がヌ、空欄4がワ、空欄5がヨです。高速で回る発電機を、冷やし方の違いから比べます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -342,7 +342,7 @@
       "id": "s24",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "空欄1。空気冷却方式では冷媒である空気の密度が大きいため、回転子が高速で回るときの空気との摩擦による風損が大きくなり、効率が低くなる。水素は空気より密度が非常に小さいので、水素冷却にすると風損が大幅に減少し、効率が高くなる。",
+      "say": "空欄1のニは「風損」です。回転子が周囲の気体をかき回したり、その抵抗を受けたりして失うエネルギーです。空気より密度の小さい水素に置き換えると、同じ速さで回っても風損が減ります。ルの鉄損は鉄心の磁界の変化による損失です。",
       "transform_codes": [
         "format"
       ],
@@ -352,7 +352,7 @@
       "id": "s25",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "空欄2。風損は負荷電流に関係なく回転数でほぼ決まる損失で、鉄損や機械損とともに固定損に分類される。風損が大きいと全損失に占める固定損の割合が高くなり、負荷が小さいと出力に対して損失の比率が大きくなって、部分負荷の効率が最大出力時から大きく低下する。",
+      "say": "空欄2のトは「固定損」です。同期発電機の回転速度が同じなら、出力を減らしても風損は大きく変わりません。固定損が大きい機械は軽い負荷で運転すると、少ない出力に対して損失の割合が大きくなります。リの負荷損は負荷電流が減ると小さくなります。",
       "transform_codes": [
         "format"
       ],
@@ -362,7 +362,7 @@
       "id": "s26",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "空欄3。機内に水素を封入するため、回転軸が機外へ貫通する部分から水素が漏れないようにする軸シール構造が必要になる。",
+      "say": "空欄3のヌは「軸シール」です。回転する軸が発電機の外へ出る所には、動けるようにすき間が必要です。ここを封じる構造で、機内の水素が漏れるのを防ぎます。",
       "transform_codes": [
         "format"
       ],
@@ -372,7 +372,7 @@
       "id": "s27",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "空欄4。軸シール部では、水素圧より少し高い圧力の油を軸封部に供給して水素の漏れを防ぐ。そのため、ガス供給装置とともに密封油装置が補機として必要になる。",
+      "say": "空欄4のワは「密封油装置」です。軸のすき間を油の膜でふさぐ方式では、その油を供給して圧力を保ちます。水冷却方式でも回転子などに水素を使うため、軸を封じる設備は引き続き必要です。",
       "transform_codes": [
         "format"
       ],
@@ -382,7 +382,7 @@
       "id": "s28",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "空欄5。固定子巻線の素線を直接水冷却する方式では、素線の中空部に冷却水を通す。巻線は高電圧部なので、電気抵抗が高く絶縁性のある純水を一次冷媒として使う。",
+      "say": "空欄5のヨは「純水」です。高い電圧がかかる固定子巻線の細い導体の中に水を通して、直接冷やします。イオンが少なく電気を通しにくい純水を用います。ヘの工業用水をそのまま通すと、電気が漏れる原因になります。",
       "transform_codes": [
         "format"
       ],
@@ -392,7 +392,7 @@
       "id": "s29",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "発電機の冷却方式は、冷却媒体と発熱箇所を結び付けて整理しましょう。",
+      "say": "大型機では水素で風損を減らし、必要に応じて固定子巻線を純水で直接冷やします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -410,7 +410,8 @@
         "s26",
         "s27",
         "s28"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "ロ",
@@ -424,7 +425,8 @@
         "s26",
         "s27",
         "s28"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "ハ",
@@ -438,7 +440,8 @@
         "s26",
         "s27",
         "s28"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "ニ",
@@ -448,6 +451,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s24"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "空欄1",
+          "judgement_span": "風損",
+          "covered_by": [
+            "s24"
+          ]
+        }
       ]
     },
     {
@@ -462,21 +474,19 @@
         "s26",
         "s27",
         "s28"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "ヘ",
       "verdict": "incorrect",
       "judgement_span": "工業用水",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "s24",
-        "s25",
-        "s26",
-        "s27",
         "s28"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "ト",
@@ -486,6 +496,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s25"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "空欄2",
+          "judgement_span": "固定損",
+          "covered_by": [
+            "s25"
+          ]
+        }
       ]
     },
     {
@@ -500,30 +519,37 @@
         "s26",
         "s27",
         "s28"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "リ",
       "verdict": "incorrect",
       "judgement_span": "負荷損",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "s24",
-        "s25",
-        "s26",
-        "s27",
-        "s28"
-      ]
+        "s25"
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "ヌ",
       "verdict": "correct",
       "judgement_span": "軸シール",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s26"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "空欄3",
+          "judgement_span": "軸シール",
+          "covered_by": [
+            "s26"
+          ]
+        }
       ]
     },
     {
@@ -531,14 +557,11 @@
       "verdict": "incorrect",
       "judgement_span": "鉄損",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "s24",
-        "s25",
-        "s26",
-        "s27",
-        "s28"
-      ]
+        "s24"
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "ヲ",
@@ -552,16 +575,26 @@
         "s26",
         "s27",
         "s28"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "ワ",
       "verdict": "correct",
       "judgement_span": "密封油装置",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s27"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "空欄4",
+          "judgement_span": "密封油装置",
+          "covered_by": [
+            "s27"
+          ]
+        }
       ]
     },
     {
@@ -576,7 +609,8 @@
         "s26",
         "s27",
         "s28"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "ヨ",
@@ -586,6 +620,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s28"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "空欄5",
+          "judgement_span": "純水",
+          "covered_by": [
+            "s28"
+          ]
+        }
       ]
     }
   ],
@@ -624,6 +667,43 @@
       "literal": "［5］",
       "meaning": "空欄のラベル",
       "reading": "空欄5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s24",
+        "s26",
+        "s27",
+        "s28"
+      ],
+      "kind": "table",
+      "title": "発電機の冷却と補機",
+      "rows": [
+        [
+          "水素冷却",
+          "空気冷却より風損を減らせる"
+        ],
+        [
+          "軸シール",
+          "回転軸のすき間から漏れる水素を防ぐ"
+        ],
+        [
+          "密封油装置",
+          "軸を封じる油を供給"
+        ],
+        [
+          "純水",
+          "固定子巻線を直接冷却"
+        ]
+      ],
+      "caption": "水冷却方式でも回転子巻線などは水素で冷やす",
+      "active": {
+        "s24": 0,
+        "s26": 1,
+        "s27": 2,
+        "s28": 3
+      }
     }
   ]
 }

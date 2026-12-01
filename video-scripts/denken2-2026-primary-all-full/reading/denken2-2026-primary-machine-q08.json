@@ -343,7 +343,7 @@
       "id": "s24",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、空欄1はヌ、マイクロコンピュータ。空欄2はル、シーケンス制御。空欄3はリ、フィードバック制御。空欄4はロ、角度センサ。空欄5はニ、ステッピングモータです。",
+      "say": "正解は、空欄1がヌ、空欄2がル、空欄3がリ、空欄4がロ、空欄5がニです。機械を動かすとき、手順で進める方法と、測って修正する方法があります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -351,7 +351,7 @@
       "id": "s25",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "空欄1。センサ入力に制御演算を施してアクチュエータへの出力を決める処理は、近年はマイクロコンピュータ、マイコン、のソフトウェアで行うことが多い。プログラムの変更だけで複雑な制御や仕様変更に対応でき、小形、低コストで実現できる。",
+      "say": "空欄1のヌは「マイクロコンピュータ」です。センサから届いた値を読み、プログラムで処理して、モーターなどへの指令を決められます。やらせたい動きが変わっても、プログラムを変更して対応できます。",
       "transform_codes": [
         "format"
       ],
@@ -361,7 +361,7 @@
       "id": "s26",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "空欄2。センサやタイマの信号に基づき、あらかじめ決められた手順、順序で次々にアクチュエータを動作させる制御方式はシーケンス制御である。工場の自動搬送、加工ラインなどで広く使われる。",
+      "say": "空欄2のルは「シーケンス制御」です。センサやタイマの信号を受け、決めた順番で機器を動かします。たとえば品物が所定の場所に着いたことを検出して、次の工程へ進めます。",
       "transform_codes": [
         "format"
       ],
@@ -371,7 +371,7 @@
       "id": "s27",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "空欄3。制御量をセンサで計測し、目標値との偏差が0になるようにアクチュエータを駆動する方式はフィードバック制御である。外乱や特性変動があっても目標値に追従させることができる。",
+      "say": "空欄3のリは「フィードバック制御」です。実際の値を測り、目標との差を求め、その差を小さくする向きに操作します。たとえばモーターが目標の角度に届いていなければ動かし、行きすぎたら戻します。トのフィードフォワード制御は、目標や外乱から必要な操作を先に決めます。",
       "transform_codes": [],
       "choice_label": "リ"
     },
@@ -379,7 +379,7 @@
       "id": "s28",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "空欄4。モータの角度位置決めを行うフィードバック制御では、制御量である回転角度を検出する角度センサ、エンコーダ、レゾルバなど、を用いる。その分解能が角度位置決め精度を決める。",
+      "say": "空欄4のロは「角度センサ」です。目標が角度なので、実際の角度を測れば比較できます。分解能はセンサが区別できる最小の変化です。イの角速度センサは、角度がどれくらい速く変わるかを測ります。",
       "transform_codes": [
         "format"
       ],
@@ -389,7 +389,7 @@
       "id": "s29",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "空欄5。ステッピングモータは入力パルス数に比例した角度だけ回転するため、角度センサがなくても開ループで簡便に位置決めできる。一方、過大な負荷や急加速でパルスに追従できなくなると脱調する。",
+      "say": "空欄5のニは「ステッピングモータ」です。指令のパルスを1回与えるごとに、決まった角度だけ回転します。そのため、回った回数を測るセンサがなくても位置を指示できます。ただし負荷が大きいなどの理由で、指令どおり動けない脱調が起こると、実際の角度は指令とずれます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -397,7 +397,7 @@
       "id": "s30",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "制御で何を測り、どのように動作を指示するかを装置ごとに押さえましょう。",
+      "say": "正確な位置が必要なら角度を測って修正します。ステッピングモータは指令の回数で位置を決められますが、脱調に注意します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -408,23 +408,29 @@
       "verdict": "incorrect",
       "judgement_span": "角速度センサ",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "s25",
-        "s26",
-        "s27",
-        "s28",
-        "s29"
-      ]
+        "s28"
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "ロ",
       "verdict": "correct",
       "judgement_span": "角度センサ",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s28"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "空欄4",
+          "judgement_span": "角度センサ",
+          "covered_by": [
+            "s28"
+          ]
+        }
       ]
     },
     {
@@ -439,7 +445,8 @@
         "s27",
         "s28",
         "s29"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "ニ",
@@ -449,6 +456,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s29"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "空欄5",
+          "judgement_span": "ステッピングモータ",
+          "covered_by": [
+            "s29"
+          ]
+        }
       ]
     },
     {
@@ -463,7 +479,8 @@
         "s27",
         "s28",
         "s29"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "ヘ",
@@ -477,21 +494,19 @@
         "s27",
         "s28",
         "s29"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "ト",
       "verdict": "incorrect",
       "judgement_span": "フィードフォワード制御",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "s25",
-        "s26",
-        "s27",
-        "s28",
-        "s29"
-      ]
+        "s27"
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "チ",
@@ -505,7 +520,8 @@
         "s27",
         "s28",
         "s29"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "リ",
@@ -515,6 +531,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s27"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "空欄3",
+          "judgement_span": "フィードバック制御",
+          "covered_by": [
+            "s27"
+          ]
+        }
       ]
     },
     {
@@ -522,9 +547,18 @@
       "verdict": "correct",
       "judgement_span": "マイクロコンピュータ",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s25"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "空欄1",
+          "judgement_span": "マイクロコンピュータ",
+          "covered_by": [
+            "s25"
+          ]
+        }
       ]
     },
     {
@@ -532,9 +566,18 @@
       "verdict": "correct",
       "judgement_span": "シーケンス制御",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s26"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "空欄2",
+          "judgement_span": "シーケンス制御",
+          "covered_by": [
+            "s26"
+          ]
+        }
       ]
     },
     {
@@ -549,7 +592,8 @@
         "s27",
         "s28",
         "s29"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "ワ",
@@ -563,7 +607,8 @@
         "s27",
         "s28",
         "s29"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "カ",
@@ -577,7 +622,8 @@
         "s27",
         "s28",
         "s29"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "ヨ",
@@ -591,7 +637,8 @@
         "s27",
         "s28",
         "s29"
-      ]
+      ],
+      "slot_judgements": []
     }
   ],
   "symbols": [
@@ -624,6 +671,54 @@
       "literal": "［5］",
       "meaning": "空欄のラベル",
       "reading": "空欄5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s26",
+        "s27"
+      ],
+      "kind": "table",
+      "title": "2つの制御の判断材料",
+      "rows": [
+        [
+          "シーケンス制御",
+          "決めた工程順に進める"
+        ],
+        [
+          "フィードバック制御",
+          "測った実際値と目標値の差を減らす"
+        ]
+      ],
+      "caption": "工程の順番か、目標との差か",
+      "active": {
+        "s26": 0,
+        "s27": 1
+      }
+    },
+    {
+      "after_segment": [
+        "s28",
+        "s29"
+      ],
+      "kind": "table",
+      "title": "モータの角度位置決め",
+      "rows": [
+        [
+          "角度センサを使う",
+          "実測角度を目標と比べて修正"
+        ],
+        [
+          "ステッピングモータ",
+          "指令パルスで回す。脱調時は実角度がずれる"
+        ]
+      ],
+      "caption": "位置を実測しているかを確かめる",
+      "active": {
+        "s28": 0,
+        "s29": 1
+      }
     }
   ]
 }

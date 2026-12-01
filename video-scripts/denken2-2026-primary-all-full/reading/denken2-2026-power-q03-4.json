@@ -319,7 +319,7 @@
       "id": "s24",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、ヌ。電力用コンデンサです。",
+      "say": "正解はヌ、電力用コンデンサです。誘導性負荷が必要とする無効電力を、負荷のそばで補います。",
       "transform_codes": [],
       "choice_label": "ヌ"
     },
@@ -327,7 +327,7 @@
       "id": "s25",
       "role": "reason",
       "source_ref": "choices[ヌ]",
-      "say": "負荷端に電力用コンデンサを投入して進み無効電力を供給すると、負荷端電圧が持ち上がり、送電できる最大電力、潮流限界、も大きくなる。",
+      "say": "ヌの「電力用コンデンサ」を負荷端に入れると、電流の遅れを打ち消す向きに働きます。線路を通して運ぶ無効電力が減り、負荷端の電圧を支えられます。ロの分路リアクトルは逆に、進み分を打ち消す設備です。",
       "transform_codes": [
         "format"
       ],
@@ -337,7 +337,7 @@
       "id": "s26",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "負荷端の有効電力と電圧の関係で、安定点と潮流限界の位置を確認しましょう。",
+      "say": "誘導性の負荷を支えるときは、負荷端に電力用コンデンサを入れます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -358,7 +358,7 @@
       "verdict": "incorrect",
       "judgement_span": "分路リアクトル",
       "error_span": "分路リアクトル",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s25"
       ]
@@ -588,5 +588,9 @@
       "meaning": "空欄",
       "reading": "空欄"
     }
+  ],
+  "visuals": [],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/denken2/20260830/power/20260830-power-q03-pv-curve.png"
   ]
 }

@@ -299,7 +299,7 @@
       "id": "s22",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、ヘ。励磁調整です。",
+      "say": "正解はヘ、励磁調整です。励磁とは、磁界を作るために巻線へ電流を流すことです。",
       "transform_codes": [],
       "choice_label": "ヘ"
     },
@@ -307,7 +307,7 @@
       "id": "s23",
       "role": "reason",
       "source_ref": "choices[ヘ]",
-      "say": "同期発電機は励磁電流を調整、励磁調整、することで遅れ、進みの無効電力を送り出し、系統電圧を制御する。",
+      "say": "ヘの「発電機の励磁調整」は、同期発電機の磁界を作る電流を変えることです。これにより、交流で電源と設備の間を行き来する無効電力の出入りを変えられ、電圧を調整できます。ニの速度調整は、発電機を回す速さや周波数に関わります。",
       "transform_codes": [
         "format"
       ],
@@ -317,7 +317,7 @@
       "id": "s24",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "系統の電圧を維持するには、無効電力をどこで供給または吸収するかを考えます。",
+      "say": "同期発電機の電圧と無効電力を制御するときは、励磁電流を調整します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -358,7 +358,7 @@
       "verdict": "incorrect",
       "judgement_span": "速度調整",
       "error_span": "速度調整",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s23"
       ]
@@ -514,6 +514,24 @@
       "literal": "［　］",
       "meaning": "空欄",
       "reading": "空欄"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s23",
+      "kind": "compare",
+      "title": "同期発電機の調整",
+      "rows": [
+        [
+          "励磁調整",
+          "無効電力と電圧に関わる"
+        ],
+        [
+          "速度調整",
+          "回転速度や周波数に関わる"
+        ]
+      ],
+      "caption": "この空欄は無効電力制御"
     }
   ]
 }

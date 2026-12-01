@@ -284,7 +284,7 @@
       "id": "s21",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、リ。電圧平衡です。",
+      "say": "正解はリ、電圧平衡です。平衡とは、比較する二つの値がつり合うことです。",
       "transform_codes": [],
       "choice_label": "リ"
     },
@@ -292,7 +292,7 @@
       "id": "s22",
       "role": "reason",
       "source_ref": "choices[リ]",
-      "say": "直列に分けた前段、後段のコンデンサは健全時には電圧を等しく分担するが、内部素子が故障すると静電容量が変わって分担電圧に差が生じる。この差を検出するのが電圧平衡方式である。",
+      "say": "リの「電圧平衡」は、コンデンサの前段と後段の電圧がつり合うかを見る方式です。健全なら両段の電圧はほぼ等しくなります。一部が故障すると電荷のたまりやすさが変わり、分担する電圧に差が出ます。ヨのリアクタンス平衡と迷ったら、実際に比べる量が電圧だと確認します。",
       "transform_codes": [
         "format"
       ],
@@ -302,7 +302,7 @@
       "id": "s23",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "保護装置を選ぶには、設備がどのような異常を起こすかを押さえます。",
+      "say": "設備全体の電流が大きく変わらない故障でも、各段の電圧の差で検出できます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -453,7 +453,7 @@
       "verdict": "incorrect",
       "judgement_span": "リアクタンス平衡",
       "error_span": "リアクタンス平衡",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s22"
       ]
@@ -494,6 +494,24 @@
       "literal": "［　］",
       "meaning": "空欄",
       "reading": "空欄"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s22",
+      "kind": "compare",
+      "title": "前段と後段の電圧",
+      "rows": [
+        [
+          "健全",
+          "分担電圧はほぼ等しい"
+        ],
+        [
+          "内部素子の故障",
+          "分担電圧の差が広がる"
+        ]
+      ],
+      "caption": "電圧平衡方式は小さな差を検出する"
     }
   ]
 }

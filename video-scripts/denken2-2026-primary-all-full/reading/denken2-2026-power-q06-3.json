@@ -277,7 +277,7 @@
       "id": "s20",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、ヲ。タービンです。",
+      "say": "正解はヲ、タービンです。空気を圧縮する段階と、膨張させる段階をたどります。",
       "transform_codes": [],
       "choice_label": "ヲ"
     },
@@ -285,7 +285,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "choices[ヲ]",
-      "say": "シーエーイーエスは貯蔵した圧縮空気をピーク時に取り出し、燃焼器で加熱するなどしてガスタービン、膨張タービン、を回して発電する。",
+      "say": "ヲの「タービン」は、貯蔵した圧縮空気を取り出して発電するときに回します。膨張する空気が羽根を押し、その回転で発電機を回します。ヘのコンプレッサは反対に、電力が余るときに空気を圧縮する装置です。",
       "transform_codes": [
         "label"
       ],
@@ -295,7 +295,7 @@
       "id": "s22",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "電力の貯蔵は、電気を何の形に変えて蓄えるかで方式を整理できます。",
+      "say": "蓄えるときはコンプレッサ、取り出すときはタービンです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -356,7 +356,7 @@
       "verdict": "incorrect",
       "judgement_span": "コンプレッサ",
       "error_span": "コンプレッサ",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s21"
       ]
@@ -487,6 +487,24 @@
       "literal": "～",
       "meaning": "範囲の区切り",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s21",
+      "kind": "steps",
+      "title": "圧縮空気による蓄電",
+      "rows": [
+        [
+          "余剰電力がある時",
+          "コンプレッサで圧縮・貯蔵"
+        ],
+        [
+          "電力が必要な時",
+          "空気でタービンを回して発電"
+        ]
+      ],
+      "caption": "圧縮と膨張で使う装置が違う"
     }
   ]
 }

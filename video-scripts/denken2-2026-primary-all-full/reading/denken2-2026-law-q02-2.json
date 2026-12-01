@@ -316,7 +316,7 @@
       "id": "s24",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、リ。施錠装置です。",
+      "say": "正解はリ、施錠装置です。表示で知らせたうえで、実際に入れないようにします。",
       "transform_codes": [],
       "choice_label": "リ"
     },
@@ -324,7 +324,7 @@
       "id": "s25",
       "role": "reason",
       "source_ref": "choices[リ]",
-      "say": "発電用風力設備の技術基準の解釈第2条第1項は、立入禁止の表示とともに、施錠装置その他適当な装置を施設すること、と定める。取扱者以外が物理的に入れないようにするための装置である。",
+      "say": "リの「施錠装置」は、関係者以外が出入口を開けられないようにするものです。風力設備の技術基準の解釈第2条第1項は、立入禁止の表示に加え、施錠装置などを求めます。ヲの防犯カメラだけでは、近づいた人を記録できても、入口を開けられなくする効果はありません。",
       "transform_codes": [
         "format"
       ],
@@ -334,7 +334,7 @@
       "id": "s26",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "風力設備の安全には、立入防止、強度、落雷への対策が含まれます。",
+      "say": "出入口には禁止を知らせる表示と、侵入を防ぐ装置の両方が必要です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -455,7 +455,7 @@
       "verdict": "incorrect",
       "judgement_span": "防犯カメラ",
       "error_span": "防犯カメラ",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s25"
       ]
@@ -507,6 +507,18 @@
     {
       "claim": "発電用風力設備の解説に引用した規定",
       "source": "https://www.meti.go.jp/policy/safety_security/industrial_safety/oshirase/2026/08/hatsudenyofuryokusetsubinogijutsukijunnokaishaku-20260812.pdf#page=2"
+    },
+    {
+      "claim": "発電用風力設備の侵入防止・風圧・雷撃対策に関する基準日と改正の資料",
+      "source": "https://laws.e-gov.go.jp/law/409M50000400053?occasion_date=20260401"
+    },
+    {
+      "claim": "発電用風力設備の侵入防止・風圧・雷撃対策に関する基準日と改正の資料",
+      "source": "https://www.meti.go.jp/policy/safety_security/industrial_safety/law/files/furyoku_chikujoukaisetsu.pdf#page=2"
+    },
+    {
+      "claim": "発電用風力設備の侵入防止・風圧・雷撃対策に関する基準日と改正の資料",
+      "source": "https://www.meti.go.jp/policy/safety_security/industrial_safety/law/files/furyoku_chikujoukaisetsu.pdf#page=4"
     }
   ],
   "figures": [
@@ -593,5 +605,40 @@
       "meaning": "空欄",
       "reading": "空欄"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s25",
+      "kind": "compare",
+      "title": "出入口での侵入防止",
+      "rows": [
+        [
+          "立入禁止の表示",
+          "入ってはいけないと知らせる"
+        ],
+        [
+          "施錠装置など",
+          "入口を開けて入ることを防ぐ"
+        ]
+      ],
+      "caption": "柵や塀、風車の支持工作物の出入口が対象"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/denken2/20260830/law/20260830-law-q02-a-line-map.png"
+  ],
+  "figure_regions": [
+    [
+      0,
+      0,
+      1,
+      0.62
+    ],
+    [
+      0,
+      0.36,
+      1,
+      1
+    ]
   ]
 }

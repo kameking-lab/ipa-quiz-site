@@ -297,7 +297,7 @@
       "id": "s22",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、ワ。外部です。",
+      "say": "正解はワ、外部です。平行2回線は、同じ区間を並んで通る2本の回線です。",
       "transform_codes": [],
       "choice_label": "ワ"
     },
@@ -305,7 +305,7 @@
       "id": "s23",
       "role": "reason",
       "source_ref": "choices[ワ]",
-      "say": "保護区間の外部で事故が起きた場合、平行2回線は同じインピーダンスなので1、2号線に等しい電流が流れ、差電流は生じない。内部事故では事故回線側に電流が偏り、不平衡が生じる。",
+      "say": "ワの「保護区間の外部」で事故が起きると、平衡した2回線にはほぼ等しい電流が流れます。保護区間の内側で一方だけに事故が起きると、事故がある回線の電流が偏ります。この差を利用するので、ロの内部はこの空欄に入りません。",
       "transform_codes": [
         "format"
       ],
@@ -315,7 +315,7 @@
       "id": "s24",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "二つの回線の電流を比較し、故障のある回線を選びます。",
+      "say": "保護区間の外では差が生まれにくく、区間内で片方が故障すると差が生まれます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -336,7 +336,7 @@
       "verdict": "incorrect",
       "judgement_span": "内部",
       "error_span": "内部",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s23"
       ]
@@ -542,6 +542,24 @@
       "literal": "～",
       "meaning": "範囲の区切り",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s23",
+      "kind": "compare",
+      "title": "回線選択リレーが比べる電流",
+      "rows": [
+        [
+          "区間外の事故",
+          "2回線はほぼ等しい"
+        ],
+        [
+          "区間内で一方に事故",
+          "2回線の電流に差が出る"
+        ]
+      ],
+      "caption": "2回線が平衡していることが前提"
     }
   ]
 }

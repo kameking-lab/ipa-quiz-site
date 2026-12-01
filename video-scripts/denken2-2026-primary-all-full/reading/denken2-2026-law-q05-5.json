@@ -274,7 +274,7 @@
       "id": "s20",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、ヘ。系統分割です。",
+      "say": "正解はヘ、系統分割です。短絡点へ電流を供給する電源の数を減らします。",
       "transform_codes": [],
       "choice_label": "ヘ"
     },
@@ -282,7 +282,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "choices[ヘ]",
-      "say": "隣接系統との連系点を開放するなどの系統分割を行うと、短絡点から見て並列に寄与する電源が減り、短絡容量の増加を抑えられる。",
+      "say": "ヘの「隣接系統との系統分割」は、系統間を結ぶ点を開いて別々に運用することです。つなぐ経路を減らすので、事故点へ流れ込む電流を抑えられます。ニの系統連系は、別の系統をつなげることです。",
       "transform_codes": [
         "format"
       ],
@@ -292,7 +292,7 @@
       "id": "s22",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "回路の短絡電流は、電源容量と短絡地点までのインピーダンスによって変わります。",
+      "say": "短絡容量を増やさない方策では、連系を切って事故点への電流の経路を減らします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -333,7 +333,7 @@
       "verdict": "incorrect",
       "judgement_span": "系統連系",
       "error_span": "系統連系",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s21"
       ]
@@ -479,6 +479,24 @@
       "literal": "［　］",
       "meaning": "空欄",
       "reading": "空欄"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s21",
+      "kind": "compare",
+      "title": "短絡容量を抑える方策",
+      "rows": [
+        [
+          "高インピーダンス変圧器",
+          "経路を流れにくくする"
+        ],
+        [
+          "系統分割",
+          "事故点への経路を減らす"
+        ]
+      ],
+      "caption": "どちらも短絡電流を抑える"
     }
   ]
 }

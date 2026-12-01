@@ -319,7 +319,7 @@
       "id": "s24",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、チ。インバータエアコンです。",
+      "say": "正解はチ、インバータエアコンです。定電力負荷は、端子電圧が変わっても使う電力を保とうとします。",
       "transform_codes": [],
       "choice_label": "チ"
     },
@@ -327,7 +327,7 @@
       "id": "s25",
       "role": "reason",
       "source_ref": "choices[チ]",
-      "say": "インバータエアコンはインバータで出力を制御するため、受電電圧が変化しても消費電力がほぼ一定に保たれ、定電力特性の代表例とされる、電圧が下がると電流が増える。",
+      "say": "チの「インバータエアコン」は、電子回路でモーターを制御するエアコンです。制御が働く範囲で同じ運転を続けると、電圧の変化に合わせて電流を変え、電力をほぼ一定に保ちます。ホの電熱体は抵抗がほぼ一定なら、電圧が下がると電力も下がります。",
       "transform_codes": [
         "format"
       ],
@@ -337,7 +337,7 @@
       "id": "s26",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "負荷端の有効電力と電圧の関係で、安定点と潮流限界の位置を確認しましょう。",
+      "say": "負荷が電力を保つのか、電圧が下がると電力も自然に減るのかを見分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -388,7 +388,7 @@
       "verdict": "incorrect",
       "judgement_span": "電熱体",
       "error_span": "電熱体",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s25"
       ]
@@ -588,5 +588,26 @@
       "meaning": "空欄",
       "reading": "空欄"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s25",
+      "kind": "compare",
+      "title": "電圧が下がったとき",
+      "rows": [
+        [
+          "定電力負荷",
+          "電流が増えて電力を保つ"
+        ],
+        [
+          "抵抗が一定の電熱体",
+          "電流も電力も減る"
+        ]
+      ],
+      "caption": "制御される負荷と一定抵抗の違い"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/denken2/20260830/power/20260830-power-q03-pv-curve.png"
   ]
 }

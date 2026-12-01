@@ -274,7 +274,7 @@
       "id": "s20",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、ロ。定格遮断電流の大きなです。",
+      "say": "正解はロ、定格遮断電流の大きな、です。事故電流を止められる大きさが必要です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -282,7 +282,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "短絡容量の増加を許容する場合、遮断器が事故電流を遮断できなければならないので、定格遮断電流の大きな遮断器に交換する。定格遮断電流は遮断器が遮断できる短絡電流の上限である。",
+      "say": "ロの「定格遮断電流の大きな遮断器」に替えると、より大きな短絡電流を切れます。定格遮断電流とは、決められた条件で安全に遮断できる事故電流の上限です。ワの定格電流は、通常運転で流し続けられる電流の値です。",
       "transform_codes": [
         "format"
       ],
@@ -292,7 +292,7 @@
       "id": "s22",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "回路の短絡電流は、電源容量と短絡地点までのインピーダンスによって変わります。",
+      "say": "短絡容量の増加を許容するときは、遮断器の定格遮断電流を確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -423,7 +423,7 @@
       "verdict": "incorrect",
       "judgement_span": "定格電流の大きな",
       "error_span": "定格電流の大きな",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s21"
       ]
@@ -479,6 +479,24 @@
       "literal": "［　］",
       "meaning": "空欄",
       "reading": "空欄"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s21",
+      "kind": "compare",
+      "title": "遮断器の定格",
+      "rows": [
+        [
+          "定格電流",
+          "通常時に連続して流せる電流"
+        ],
+        [
+          "定格遮断電流",
+          "事故時に遮断できる電流"
+        ]
+      ],
+      "caption": "短絡容量が増えたら事故時の定格を確認"
     }
   ]
 }

@@ -332,7 +332,7 @@
       "id": "s21",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、空欄1はト、規約。空欄2はロ、イータイコールピー、添字2、割るかっこ、ピー、添字2、プラスピーアイプラスピーシー、かっこ閉じかける 100。空欄3はヌ、ピーシー イコールピーアイ。空欄4はリ、ピーイー に比例エフの2乗ビーエムの2乗。空欄5はヲ、ピーイー に比例ディーの2乗です。",
+      "say": "正解は、空欄1がト、空欄2がロ、空欄3がヌ、空欄4がリ、空欄5がヲです。出力や損失の式から、変圧器の効率を求めます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -340,7 +340,7 @@
       "id": "s22",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "空欄1。無負荷損と負荷損、銅損、を測定または計算で求め、出力と損失から算出する効率は、規約効率、と呼ばれる。入出力を直接実測する実測効率と区別される。全日効率は1日の電力量で見る効率、等価効率は別の概念であり、ここでは該当しない。",
+      "say": "空欄1のトは「規約効率」です。入力と出力を両方測る実測効率に対し、規約効率は出力に測定や計算で求めた損失を足して、入力を見積もります。イの全日効率は1日を通じた電力量で評価します。",
       "transform_codes": [
         "format"
       ],
@@ -350,7 +350,7 @@
       "id": "s23",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "空欄2。規約効率は出力ピー2 を入力かっこ、イコール出力プラス鉄損プラス銅損、かっこ閉じで割って百分率にしたもの。分母はピー2 プラスピーアイプラスピーシー となる。",
+      "say": "空欄2のロは「出力を、出力と二つの損失の合計で割り、100を掛ける式」です。条件は出力がピー2、無負荷損がピーアイ、負荷損がピーシーです。入力のうち出力にならなかった分が損失なので、入力を出す側、つまり分母に二つの損失を含めます。",
       "transform_codes": [
         "formula",
         "label"
@@ -361,7 +361,7 @@
       "id": "s24",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "空欄3。負荷電流を変えたとき効率が最大となるのは、負荷損、銅損、ピーシー が無負荷損、鉄損、ピーアイに等しくなるときである。",
+      "say": "空欄3のヌは「負荷損が無負荷損に等しい」です。電圧と力率を一定にすると、出力は負荷電流に比例し、負荷損はその2乗に比例します。出力当たりの無負荷損は電流が増えると減り、出力当たりの負荷損は増えます。この二つの和が最小になるのは、両者が等しいときです。",
       "transform_codes": [
         "label"
       ],
@@ -371,7 +371,7 @@
       "id": "s25",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "空欄4。渦電流損は周波数の2乗と磁束密度最大値の2乗に比例する。誘導起電力がエフとビーエムに比例し、渦電流はこの起電力に比例、損失は電流、電圧、の2乗に比例するため。",
+      "say": "空欄4のリは「渦電流損は周波数の2乗と最大磁束密度の2乗に比例する」です。鉄心を通る磁界が速く、大きく変化するほど、鉄の中に電圧が誘導されます。電圧は周波数エフと最大磁束密度ビーエムの積に比例します。そこで生じる電流による発熱は電圧の2乗に比例します。",
       "transform_codes": [
         "label"
       ],
@@ -381,7 +381,7 @@
       "id": "s26",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "空欄5。渦電流損は鋼板の厚さディー の2乗に比例する。薄い鋼板を積層するのは渦電流損を減らすためである。",
+      "say": "空欄5のヲは「渦電流損は鋼板の厚さの2乗に比例する」です。薄い鋼板を絶縁して重ねると、板をまたぐ大きな渦電流が流れにくくなります。材質や磁界が同じなら、厚さを半分にすると、渦電流損の目安は4分の1です。",
       "transform_codes": [
         "label"
       ],
@@ -391,7 +391,7 @@
       "id": "s27",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "負荷に応じて変わる損失と、励磁による損失を分けて考えましょう。",
+      "say": "効率は出力と損失を分けて求めます。鉄心を薄い鋼板で作るのは、渦電流損を抑えるためです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -402,14 +402,11 @@
       "verdict": "incorrect",
       "judgement_span": "全日",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "s22",
-        "s23",
-        "s24",
-        "s25",
-        "s26"
-      ]
+        "s22"
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "ロ",
@@ -419,6 +416,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s23"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "空欄2",
+          "judgement_span": "η = P2/(P2+Pi+Pc) × 100",
+          "covered_by": [
+            "s23"
+          ]
+        }
       ]
     },
     {
@@ -433,7 +439,8 @@
         "s24",
         "s25",
         "s26"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "ニ",
@@ -447,7 +454,8 @@
         "s24",
         "s25",
         "s26"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "ホ",
@@ -461,7 +469,8 @@
         "s24",
         "s25",
         "s26"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "ヘ",
@@ -475,16 +484,26 @@
         "s24",
         "s25",
         "s26"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "ト",
       "verdict": "correct",
       "judgement_span": "規約",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s22"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "空欄1",
+          "judgement_span": "規約",
+          "covered_by": [
+            "s22"
+          ]
+        }
       ]
     },
     {
@@ -499,7 +518,8 @@
         "s24",
         "s25",
         "s26"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "リ",
@@ -509,6 +529,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s25"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "空欄4",
+          "judgement_span": "Pe ∝ f²Bm²",
+          "covered_by": [
+            "s25"
+          ]
+        }
       ]
     },
     {
@@ -519,6 +548,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s24"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "空欄3",
+          "judgement_span": "Pc = Pi",
+          "covered_by": [
+            "s24"
+          ]
+        }
       ]
     },
     {
@@ -533,16 +571,26 @@
         "s24",
         "s25",
         "s26"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "ヲ",
       "verdict": "correct",
       "judgement_span": "Pe ∝ d²",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s26"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "空欄5",
+          "judgement_span": "Pe ∝ d²",
+          "covered_by": [
+            "s26"
+          ]
+        }
       ]
     },
     {
@@ -557,7 +605,8 @@
         "s24",
         "s25",
         "s26"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "カ",
@@ -571,7 +620,8 @@
         "s24",
         "s25",
         "s26"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "ヨ",
@@ -585,7 +635,8 @@
         "s24",
         "s25",
         "s26"
-      ]
+      ],
+      "slot_judgements": []
     }
   ],
   "symbols": [
@@ -738,6 +789,64 @@
       "literal": "［5］",
       "meaning": "空欄のラベル",
       "reading": "空欄5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s23",
+        "s24"
+      ],
+      "kind": "table",
+      "title": "規約効率の式と最大条件",
+      "rows": [
+        [
+          "効率",
+          "100P₂/(P₂＋Pᵢ＋P꜀) [%]"
+        ],
+        [
+          "最大効率",
+          "P꜀＝Pᵢ。出力当たりの損失の和が最小"
+        ]
+      ],
+      "caption": "一定の電圧と力率で負荷電流を変える",
+      "active": {
+        "s23": 0,
+        "s24": 1
+      },
+      "pinned_numbers": [
+        "P₂：出力［W］",
+        "Pᵢ：無負荷損［W］",
+        "P꜀：負荷損［W］"
+      ]
+    },
+    {
+      "after_segment": [
+        "s25",
+        "s26"
+      ],
+      "kind": "table",
+      "title": "渦電流損に効く量",
+      "rows": [
+        [
+          "磁界の変化",
+          "Pₑ ∝ f²Bₘ²"
+        ],
+        [
+          "鋼板の厚さ",
+          "Pₑ ∝ d²"
+        ]
+      ],
+      "caption": "鋼板の厚さを1/2にすると損失は1/4",
+      "active": {
+        "s25": 0,
+        "s26": 1
+      },
+      "pinned_numbers": [
+        "f［Hz］",
+        "Bₘ［Wb/m²］",
+        "d［m］"
+      ]
     }
   ]
 }

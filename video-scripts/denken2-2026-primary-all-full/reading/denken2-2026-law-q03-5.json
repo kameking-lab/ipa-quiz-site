@@ -318,7 +318,7 @@
       "id": "s24",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、ヨ。乾燥した場所です。",
+      "say": "正解はヨ、乾燥した場所です。地絡は電気が意図しない経路で大地に流れる事故です。",
       "transform_codes": [],
       "choice_label": "ヨ"
     },
@@ -326,7 +326,7 @@
       "id": "s25",
       "role": "reason",
       "source_ref": "choices[ヨ]",
-      "say": "電気設備技術基準第15条ただし書は、電気機械器具を乾燥した場所に施設する等地絡による危険のおそれがない場合は、この限りでない、と定める。乾燥した場所では地絡電流による感電の危険が小さいためである。",
+      "say": "ヨの「乾燥した場所」は、第15条のただし書が挙げる例です。地絡による損傷や感電、火災のおそれがない場合に限り、地絡遮断器などを求める原則の例外になります。ハの密閉やチの隠ぺいだけでは、水分や感電の危険までは判断できません。",
       "transform_codes": [
         "format"
       ],
@@ -336,7 +336,7 @@
       "id": "s26",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "設備の条件と、事故を防ぐために求められる措置を対応させて読みましょう。",
+      "say": "例外を判断する条件は、地絡による危険のおそれがないことです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -367,7 +367,7 @@
       "verdict": "incorrect",
       "judgement_span": "密閉した場所",
       "error_span": "密閉した場所",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s25"
       ]
@@ -417,7 +417,7 @@
       "verdict": "incorrect",
       "judgement_span": "隠ぺいした場所",
       "error_span": "隠ぺいした場所",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s25"
       ]
@@ -497,6 +497,10 @@
     {
       "claim": "電気設備の保安原則の解説に引用した規定",
       "source": "https://laws.e-gov.go.jp/law/409M50000400052?occasion_date=20260401"
+    },
+    {
+      "claim": "感電と火災の防止、絶縁、接地、過電流遮断、地絡遮断",
+      "source": "https://laws.e-gov.go.jp/law/409M50000400052?occasion_date=20260401"
     }
   ],
   "symbols": [
@@ -555,5 +559,6 @@
       "meaning": "空欄",
       "reading": "空欄"
     }
-  ]
+  ],
+  "visuals": []
 }

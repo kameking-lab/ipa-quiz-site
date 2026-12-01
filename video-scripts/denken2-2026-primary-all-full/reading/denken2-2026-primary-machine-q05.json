@@ -339,7 +339,7 @@
       "id": "s23",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、空欄1はホ、正極活物質。空欄2はカ、26.8。空欄3はイ、2.0。空欄4はワ、自己放電。空欄5はチ、比重です。",
+      "say": "正解は、空欄1がホ、空欄2がカ、空欄3がイ、空欄4がワ、空欄5がチです。放電の反応、蓄える電気の量、残量を知る方法をつなげます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -347,7 +347,7 @@
       "id": "s24",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "空欄1。放電時、二酸化鉛、ピービーオー2、は還元されて硫酸鉛、ピービーエスオー4、になる。還元される側の電極が正極であるため、ピービーオー2は正極活物質である。一方、鉛、ピービー、は酸化されて硫酸鉛になる負極活物質である。",
+      "say": "空欄1のホは「二酸化鉛は正極活物質」です。活物質は、放電するときに反応して電気を取り出す材料です。二酸化鉛は電子を受け取って硫酸鉛になり、電子を受け取る側が放電時の正極です。負極では単体の鉛が電子を出して、同じく硫酸鉛になります。",
       "transform_codes": [
         "label"
       ],
@@ -357,7 +357,7 @@
       "id": "s25",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "空欄2。ファラデー定数 96500 シー割るモルを、1 アンペア時イコール 3600 シー で割るとアンペア時毎モル単位の値が得られる。",
+      "say": "空欄2のカは「1モル当たり26.8アンペア時」です。条件はファラデー定数が、1モル当たり96,500クーロンです。1アンペアは毎秒1クーロンです。1時間は3,600秒なので、1アンペア時は3,600クーロンです。96,500を3,600で割ると26.8になります。",
       "transform_codes": [
         "formula",
         "label",
@@ -369,7 +369,7 @@
       "id": "s26",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "空欄3。鉛蓄電池の1セル当たりの公称電圧は約2.0ボルトである。水溶液系の電池としては最も高い。",
+      "say": "空欄3のイは「1セルの公称電圧は2.0ボルト」です。公称値は電池を表すための基準です。たとえば1セル2ボルトを6つ直列につなげば、合計12ボルトになります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -379,7 +379,7 @@
       "id": "s27",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "空欄4。設問のとおりセル電圧は水の理論分解電圧より高く、保存中にも電解液、電極の副反応が起こり得る。蓄えた電気量が外部負荷なしに減る性質が自己放電である。",
+      "say": "空欄4のワは「自己放電」です。電池を外の回路につながない間にも、内部で望まない反応が起こって電気を使える量が減ります。水の分解につながる副反応が起こりうることが、この設問の手掛かりです。",
       "transform_codes": [
         "format"
       ],
@@ -389,7 +389,7 @@
       "id": "s28",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "空欄5。放電すると硫酸が消費されて水が生成するため、電解液の硫酸濃度が下がり、比重が小さくなる。比重計、ハイドロメーター、で簡易に放電状態を判断できる。",
+      "say": "空欄5のチは「電解液の比重」です。比重は同じ体積の水と比べた重さの比です。放電すると硫酸が消費され、水が生じます。電解液は薄まり、比重が小さくなります。ロの熱伝導度は、ここで残量を判断するために測る量ではありません。",
       "transform_codes": [
         "format"
       ],
@@ -399,7 +399,7 @@
       "id": "s29",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "活物質と電解液の変化から、蓄電池が充電されているかを考えられます。",
+      "say": "放電で硫酸が減って電解液が薄くなるので、比重から放電がどれだけ進んだかを見られます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -410,9 +410,18 @@
       "verdict": "correct",
       "judgement_span": "2.0",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s26"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "空欄3",
+          "judgement_span": "2.0",
+          "covered_by": [
+            "s26"
+          ]
+        }
       ]
     },
     {
@@ -420,14 +429,11 @@
       "verdict": "incorrect",
       "judgement_span": "熱伝導度",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "s24",
-        "s25",
-        "s26",
-        "s27",
         "s28"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "ハ",
@@ -441,7 +447,8 @@
         "s26",
         "s27",
         "s28"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "ニ",
@@ -455,7 +462,8 @@
         "s26",
         "s27",
         "s28"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "ホ",
@@ -465,6 +473,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s24"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "空欄1",
+          "judgement_span": "正極活物質",
+          "covered_by": [
+            "s24"
+          ]
+        }
       ]
     },
     {
@@ -479,7 +496,8 @@
         "s26",
         "s27",
         "s28"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "ト",
@@ -493,7 +511,8 @@
         "s26",
         "s27",
         "s28"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "チ",
@@ -503,6 +522,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s28"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "空欄5",
+          "judgement_span": "比重",
+          "covered_by": [
+            "s28"
+          ]
+        }
       ]
     },
     {
@@ -517,7 +545,8 @@
         "s26",
         "s27",
         "s28"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "ヌ",
@@ -531,7 +560,8 @@
         "s26",
         "s27",
         "s28"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "ル",
@@ -545,7 +575,8 @@
         "s26",
         "s27",
         "s28"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "ヲ",
@@ -559,16 +590,26 @@
         "s26",
         "s27",
         "s28"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "ワ",
       "verdict": "correct",
       "judgement_span": "自己放電",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s27"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "空欄4",
+          "judgement_span": "自己放電",
+          "covered_by": [
+            "s27"
+          ]
+        }
       ]
     },
     {
@@ -579,6 +620,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s25"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "空欄2",
+          "judgement_span": "26.8",
+          "covered_by": [
+            "s25"
+          ]
+        }
       ]
     },
     {
@@ -593,7 +643,8 @@
         "s26",
         "s27",
         "s28"
-      ]
+      ],
+      "slot_judgements": []
     }
   ],
   "symbols": [
@@ -691,6 +742,56 @@
       "literal": "［5］",
       "meaning": "空欄のラベル",
       "reading": "空欄5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s25",
+      "kind": "calc",
+      "title": "ファラデー定数の単位変換",
+      "rows": [
+        [
+          "電流の単位",
+          "1 A＝1 C/s"
+        ],
+        [
+          "1時間分の電気量",
+          "1 A·h＝3,600 C"
+        ],
+        [
+          "換算",
+          "96,500 ÷ 3,600 ≈ 26.8 A·h/mol"
+        ]
+      ],
+      "caption": "クーロンをアンペア時に直す",
+      "progressive": true,
+      "pinned_numbers": [
+        "96,500 C/mol",
+        "1 h＝3,600 s"
+      ]
+    },
+    {
+      "after_segment": [
+        "s24",
+        "s28"
+      ],
+      "kind": "table",
+      "title": "鉛蓄電池の放電",
+      "rows": [
+        [
+          "正極と負極",
+          "二酸化鉛と鉛がどちらも硫酸鉛に変わる"
+        ],
+        [
+          "電解液",
+          "硫酸が減り水が増え、比重が下がる"
+        ]
+      ],
+      "caption": "比重が小さいほど放電が進んでいる",
+      "active": {
+        "s24": 0,
+        "s28": 1
+      }
     }
   ]
 }
