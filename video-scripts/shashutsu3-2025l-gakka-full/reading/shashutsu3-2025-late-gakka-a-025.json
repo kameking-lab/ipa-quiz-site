@@ -78,7 +78,7 @@
       "id": "reveal-6",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。一般的な配置は可動側がピン、固定側がブシュです。",
       "transform_codes": [
         "label"
       ],
@@ -88,7 +88,7 @@
       "id": "reason-7",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "一般には可動側にガイドピン、固定側にガイドブシュを設けます。本問はピンとブシュを置く側が逆です。",
+      "say": "ガイドピンは、閉じる金型の位置を合わせる棒です。ガイドブシュは、その棒を受ける筒です。問題文では固定側を棒、可動側を筒としていました。この問の一般的な金型では逆で、動く側の棒を固定側の筒に通します。",
       "transform_codes": [
         "format"
       ],
@@ -98,7 +98,7 @@
       "id": "summary-8",
       "role": "summary",
       "source_ref": "choices[×]",
-      "say": "型を閉じたときの位置合わせに使う組合せです。",
+      "say": "典型的な配置は、動く側に棒、固定側に受け筒です。",
       "transform_codes": [],
       "choice_label": "×"
     }
@@ -107,8 +107,8 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "正しい",
-      "error_span": "正しい",
+      "judgement_span": "固定側にはガイドピンを、可動側にはガイドブシュ",
+      "error_span": "固定側にはガイドピンを、可動側にはガイドブシュ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-7"
@@ -117,11 +117,28 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "誤り",
-      "error_span": "一般に、金型の固定側にはガイドピンを、可動側にはガイドブシュを用いることが多い。",
+      "judgement_span": "固定側にはガイドピンを、可動側にはガイドブシュ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-7"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-7",
+      "kind": "compare",
+      "title": "金型を閉じるときの案内",
+      "rows": [
+        [
+          "可動側",
+          "ガイドピン"
+        ],
+        [
+          "固定側",
+          "ガイドブシュ"
+        ]
       ]
     }
   ]

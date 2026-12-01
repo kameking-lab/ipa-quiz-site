@@ -78,7 +78,7 @@
       "id": "reveal-6",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しいです。",
+      "say": "正解はまる。卵パックには一般に真空成形を使います。",
       "transform_codes": [
         "label"
       ],
@@ -88,7 +88,7 @@
       "id": "reason-7",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "加熱して軟らかくしたシートを、真空で型に沿わせて成形する方法が真空成形です。",
+      "say": "真空成形は、空気を抜いてシートを型に密着させる方法です。問題文では、卵のパックをこの方法で作ると言っていました。薄いシートを温めて軟らかくし、型とシートの間の空気を抜きます。外側の空気に押されて、卵を入れるくぼみができます。",
       "transform_codes": [
         "format"
       ],
@@ -98,7 +98,7 @@
       "id": "summary-8",
       "role": "summary",
       "source_ref": "choices[○]",
-      "say": "卵用パックのような薄肉容器に用いられます。",
+      "say": "薄いシートに型のくぼみを写せるので、卵パックに向きます。",
       "transform_codes": [],
       "choice_label": "○"
     }
@@ -107,7 +107,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "正しい",
+      "judgement_span": "一般に、真空成形",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
@@ -117,11 +117,32 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "誤り",
-      "error_span": "誤り",
+      "judgement_span": "一般に、真空成形",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-7"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-7",
+      "kind": "steps",
+      "title": "卵パックの真空成形",
+      "rows": [
+        [
+          "加熱",
+          "シートを軟らかく"
+        ],
+        [
+          "空気を抜く",
+          "型に密着"
+        ],
+        [
+          "冷却",
+          "くぼみを保つ"
+        ]
       ]
     }
   ]

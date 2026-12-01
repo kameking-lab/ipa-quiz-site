@@ -79,7 +79,7 @@
       "id": "reveal-6",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。同じ試験条件なら値が大きいほど流れやすいです。",
       "transform_codes": [
         "label"
       ],
@@ -89,7 +89,7 @@
       "id": "reason-7",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "同じ試験条件でメルトマスフローレートが大きければ、一定時間に多くの樹脂が流れます。その条件では流動性が高くなります。",
+      "say": "メルトマスフローレートは、溶けた樹脂が決まった時間に出口を通る重さです。問題文では、値が大きい方が流れにくいとしていました。同じ温度と荷重なら、流れやすい樹脂ほど出口を多く通ります。通った重さを測るため、値が大きくなります。",
       "transform_codes": [
         "format"
       ],
@@ -99,7 +99,7 @@
       "id": "summary-8",
       "role": "summary",
       "source_ref": "choices[×]",
-      "say": "値を比較するときは、測定条件をそろえます。",
+      "say": "温度と荷重をそろえた測定では、通った樹脂が多いほど流動性が高いと判断します。",
       "transform_codes": [
         "format"
       ],
@@ -110,8 +110,8 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "正しい",
-      "error_span": "正しい",
+      "judgement_span": "値が大きい方が、流動性が悪い",
+      "error_span": "値が大きい方が、流動性が悪い",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-7"
@@ -120,8 +120,8 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "誤り",
-      "error_span": "熱可塑性樹脂では、MFR(メルトマスフローレート)の値が大きい方が、流動性が悪い。",
+      "judgement_span": "値が大きい方が、流動性が悪い",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-7"
@@ -133,6 +133,23 @@
       "literal": "MFR",
       "meaning": "英字の記号、略号またはラベル",
       "reading": "エムエフアール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-7",
+      "kind": "compare",
+      "title": "MFRの読み方",
+      "rows": [
+        [
+          "比較する条件",
+          "同じ温度と荷重"
+        ],
+        [
+          "MFRが大きい",
+          "通る樹脂が多い"
+        ]
+      ]
     }
   ]
 }

@@ -78,7 +78,7 @@
       "id": "reveal-6",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しいです。",
+      "say": "正解はまる。ホッパーローダーは材料を自動で補給します。",
       "transform_codes": [
         "label"
       ],
@@ -88,7 +88,7 @@
       "id": "reason-7",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "材料を貯蔵場所などから成形機のホッパーへ自動搬送する装置です。材料補給を自動化します。",
+      "say": "ホッパーは、機械に入る前の材料をためる容器です。問題文は、その容器に材料を自動で供給する装置を聞いていました。ホッパーローダーは、保管場所から材料を運んでホッパーに入れます。ホッパーからは材料が成形機に送られます。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -96,7 +96,7 @@
       "id": "summary-8",
       "role": "summary",
       "source_ref": "choices[○]",
-      "say": "ホッパーで材料を加熱乾燥する装置とは役割が異なります。",
+      "say": "ホッパーは材料をためる容器で、ローダーはそこまで運ぶ装置です。",
       "transform_codes": [],
       "choice_label": "○"
     }
@@ -105,7 +105,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "正しい",
+      "judgement_span": "ホッパーへ自動的に供給",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
@@ -115,11 +115,32 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "誤り",
-      "error_span": "誤り",
+      "judgement_span": "ホッパーへ自動的に供給",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-7"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-7",
+      "kind": "steps",
+      "title": "材料が成形機に入るまで",
+      "rows": [
+        [
+          "保管場所",
+          "材料の出発点"
+        ],
+        [
+          "ローダー",
+          "ホッパーへ運ぶ"
+        ],
+        [
+          "ホッパー",
+          "材料をためて機械へ送る"
+        ]
       ]
     }
   ]

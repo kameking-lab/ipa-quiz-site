@@ -78,7 +78,7 @@
       "id": "reveal-6",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しいです。",
+      "say": "正解はまる。リターンピンは押し出し板を元の位置に戻します。",
       "transform_codes": [
         "label"
       ],
@@ -88,7 +88,7 @@
       "id": "reason-7",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "型を閉じる際にリターンピンでエジェクタプレートを元の位置へ戻します。",
+      "say": "エジェクタピンは、固まった製品を型から押し出す棒です。問題文は、リターンピンが押し出し板を後退させると言っていました。型を閉じるときに板を後ろへ戻せば、つながった押し出し棒も引っ込みます。これで棒が製品の形を作る面に当たるのを防げます。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -96,7 +96,7 @@
       "id": "summary-8",
       "role": "summary",
       "source_ref": "choices[○]",
-      "say": "突き出したままのピンがキャビティ側に接触するのを防ぎます。",
+      "say": "押し出した後は、型を閉じる動きで押し出し棒を引っ込めます。",
       "transform_codes": [],
       "choice_label": "○"
     }
@@ -105,7 +105,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "正しい",
+      "judgement_span": "エジェクタプレートを後退",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
@@ -115,11 +115,32 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "誤り",
-      "error_span": "誤り",
+      "judgement_span": "エジェクタプレートを後退",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-7"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-7",
+      "kind": "steps",
+      "title": "型を閉じるときの戻り",
+      "rows": [
+        [
+          "リターンピン",
+          "押し出し板を戻す"
+        ],
+        [
+          "エジェクタピン",
+          "板とともに引っ込む"
+        ],
+        [
+          "成形面",
+          "棒との接触を防ぐ"
+        ]
       ]
     }
   ]

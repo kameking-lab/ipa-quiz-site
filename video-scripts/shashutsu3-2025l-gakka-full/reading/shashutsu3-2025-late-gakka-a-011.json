@@ -78,7 +78,7 @@
       "id": "reveal-6",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。射出を遅くするという説明は誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -88,7 +88,7 @@
       "id": "reason-7",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "ウェルドラインは合流する樹脂の融着が不十分なときに目立つ。",
+      "say": "ウェルドラインは、型の中で別々に流れた樹脂が合流した跡です。問題文は、送り込む速さを遅くすると目立たなくなると言っていました。遅いと、樹脂が出会う前に冷えやすくなります。まだ熱いうちに合流できれば、つながりやすくなります。そこで一般には射出速度を上げる方向を検討します。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -96,7 +96,7 @@
       "id": "summary-8",
       "role": "summary",
       "source_ref": "choices[×]",
-      "say": "一般には射出速度を上げ、合流時の樹脂の冷えを抑える方向で改善を図ります。",
+      "say": "合流部の筋を減らすには、出会う樹脂が冷えすぎないようにします。",
       "transform_codes": [
         "format"
       ],
@@ -107,8 +107,8 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "正しい",
-      "error_span": "正しい",
+      "judgement_span": "射出速度を遅く",
+      "error_span": "射出速度を遅く",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-7"
@@ -117,11 +117,32 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "誤り",
-      "error_span": "ウェルドラインを小さくするには、一般に、射出速度を遅くするとよい。",
+      "judgement_span": "射出速度を遅く",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-7"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-7",
+      "kind": "steps",
+      "title": "ウェルドラインと射出速度",
+      "rows": [
+        [
+          "流れが分かれる",
+          "別々の経路を進む"
+        ],
+        [
+          "合流までに冷える",
+          "つながりにくい"
+        ],
+        [
+          "射出速度を上げる",
+          "熱いうちに合流しやすい"
+        ]
       ]
     }
   ]

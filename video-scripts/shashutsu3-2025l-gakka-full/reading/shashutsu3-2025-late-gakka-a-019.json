@@ -79,7 +79,7 @@
       "id": "reveal-6",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。スプルーブシュ側の球面の半径を少し大きくします。",
       "transform_codes": [
         "label"
       ],
@@ -89,7 +89,7 @@
       "id": "reason-7",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "スプルーブシュの球面半径は、ノズル側よりわずかに大きくします。",
+      "say": "スプルーブシュは、ノズルから金型へ樹脂を受け渡す入口です。問題文は、受け側のへこみをノズルより小さな半径にするとしていました。実際は、受け側の半径を少し大きくします。そうすると、ノズルを押し当てたとき、樹脂の通り道の穴の周りで接しやすくなります。",
       "transform_codes": [
         "format"
       ],
@@ -99,7 +99,7 @@
       "id": "summary-8",
       "role": "summary",
       "source_ref": "choices[×]",
-      "say": "小さめにするという記述では、両者の関係が逆です。",
+      "say": "ノズルから樹脂を漏らさず渡すには、受け側の球面半径を少し大きく取ります。",
       "transform_codes": [
         "format"
       ],
@@ -110,8 +110,8 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "正しい",
-      "error_span": "正しい",
+      "judgement_span": "わずかに小さめ",
+      "error_span": "わずかに小さめ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-7"
@@ -120,8 +120,8 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "誤り",
-      "error_span": "金型のスプルーブシュの球面部の半径(R)は、射出成形機のノズル球面部の半径(R)よりも、わずかに小さめにする。",
+      "judgement_span": "わずかに小さめ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-7"
@@ -133,6 +133,23 @@
       "literal": "R",
       "meaning": "英字の記号、略号またはラベル",
       "reading": "アール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-7",
+      "kind": "compare",
+      "title": "樹脂を受け渡す球面",
+      "rows": [
+        [
+          "ノズル",
+          "凸側の半径"
+        ],
+        [
+          "スプルーブシュ",
+          "凹側の半径をわずかに大きく"
+        ]
+      ]
     }
   ]
 }

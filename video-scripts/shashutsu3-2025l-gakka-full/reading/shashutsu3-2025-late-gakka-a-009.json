@@ -78,7 +78,7 @@
       "id": "reveal-6",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。波のような模様はフローマークです。",
       "transform_codes": [
         "label"
       ],
@@ -88,7 +88,7 @@
       "id": "reason-7",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "波状の流れ模様はフローマークの説明です。",
+      "say": "キャビティは、型の中で製品の形を作る空間です。問題文は、その中を材料が流れてできる波模様を銀条と呼んでいました。波のように流れの跡が残るのはフローマークです。銀条はシルバーストリークとも呼び、銀色に見える細い筋です。水分などから出たガスが原因になることがあります。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -96,7 +96,7 @@
       "id": "summary-8",
       "role": "summary",
       "source_ref": "choices[×]",
-      "say": "銀条は水分やガスなどによって表面に銀白色のすじが現れる不良です。",
+      "say": "波のような流れ跡か、銀色の細い筋かで見分けます。",
       "transform_codes": [],
       "choice_label": "×"
     }
@@ -105,8 +105,8 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "正しい",
-      "error_span": "正しい",
+      "judgement_span": "波状の流れ模様",
+      "error_span": "波状の流れ模様",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-7"
@@ -115,11 +115,28 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "誤り",
-      "error_span": "銀条とは、溶融樹脂がキャビティ内を流れる際に、成形品の表面に波状の流れ模様が発生する現象をいう。",
+      "judgement_span": "波状の流れ模様",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-7"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-7",
+      "kind": "compare",
+      "title": "成形品の表面に残る模様",
+      "rows": [
+        [
+          "フローマーク",
+          "波のような流れ跡"
+        ],
+        [
+          "銀条",
+          "銀色の細い筋"
+        ]
       ]
     }
   ]

@@ -79,7 +79,7 @@
       "id": "reveal-6",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。この中で非晶性なのはピーエスです。",
       "transform_codes": [
         "label"
       ],
@@ -89,7 +89,7 @@
       "id": "reason-7",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "この中で非晶性樹脂に当たるのはピーエスです。ピーピーとピーエーは結晶性樹脂に分類されます。",
+      "say": "非晶性とは、分子の鎖が規則正しく並ぶ部分をほとんど作らない性質です。問題文では、ピーエーが非晶性となっていました。一般的なピーエーは、ピー ピーと同じく分子がそろう部分を持つ結晶性の樹脂です。非晶性に分類されるのはピーエスです。",
       "transform_codes": [
         "label"
       ],
@@ -99,7 +99,7 @@
       "id": "summary-8",
       "role": "summary",
       "source_ref": "choices[×]",
-      "say": "樹脂名の略号と結晶性の区分を対応させます。",
+      "say": "ポリスチレンのピーエスを非晶性、ピー ピーとピーエーを結晶性と整理します。",
       "transform_codes": [],
       "choice_label": "×"
     }
@@ -108,8 +108,8 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "正しい",
-      "error_span": "正しい",
+      "judgement_span": "非晶性樹脂はPA",
+      "error_span": "非晶性樹脂はPA",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-7"
@@ -118,8 +118,8 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "誤り",
-      "error_span": "PP、PS及びPAのうち、非晶性樹脂はPAである。",
+      "judgement_span": "非晶性樹脂はPA",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-7"
@@ -141,6 +141,23 @@
       "literal": "PA",
       "meaning": "英字の記号、略号またはラベル",
       "reading": "ピーエー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-7",
+      "kind": "compare",
+      "title": "分子の並びによる分類",
+      "rows": [
+        [
+          "非晶性",
+          "PS"
+        ],
+        [
+          "結晶性",
+          "PP・PA"
+        ]
+      ]
     }
   ]
 }
