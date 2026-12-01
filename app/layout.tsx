@@ -16,6 +16,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { AccountNavigationProvider } from "@/components/account/AccountNavigation";
 import { SyncSessionObservationProvider } from "@/lib/sync/session-observation";
 import { NativeAppHost } from "@/components/NativeAppHost";
+import { NativePullRefresh } from "@/components/NativePullRefresh";
 import { HOME_SCENE_BOOTSTRAP_SCRIPT } from "@/lib/home/home-scene";
 import { HOME_EVENT_LAYOUT_BOOTSTRAP_SCRIPT } from "@/lib/home/home-event-layout";
 import { HOME_STUDY_LAYOUT_BOOTSTRAP_SCRIPT } from "@/lib/home/home-study-layout";
@@ -36,6 +37,7 @@ import { EmergencyBanner } from "@/components/EmergencyBanner";
 import { SITE_BASE_URL } from "@/lib/seo/config";
 import { FeedbackAccountClaim } from "@/components/quiz/FeedbackAccountClaim";
 import { appStoreItunesMetadata } from "@/lib/app-store";
+import { AppStorePromo } from "@/components/app-store/AppStorePromo";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -178,6 +180,7 @@ export default function RootLayout({
             <EmergencyBanner />
             <div className="print:hidden">
               <NativeAppHost />
+              <Suspense fallback={null}><NativePullRefresh /></Suspense>
               <SiteHeader />
             </div>
             <div
@@ -277,6 +280,7 @@ export default function RootLayout({
 
                 </HomeFooterNavigation>
 
+                <AppStorePromo className="print:hidden mt-4" hideOnHome />
                 <SourceRelationshipFooter />
               </div>
             </footer>

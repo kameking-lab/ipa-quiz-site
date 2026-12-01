@@ -5,6 +5,8 @@ import { SyncSessionObservationProvider } from "@/lib/sync/session-observation";
 import { useSyncIdentity } from "@/lib/sync/use-sync-identity";
 import { isSyncContextCurrent } from "@/lib/sync/ownership";
 import { LS_KEYS } from "@/lib/storage/keys";
+import { StrictMode } from "react";
+import { SYNC_SESSION_CHANGED } from "@/lib/sync/session-observation";
 
 beforeEach(() => localStorage.clear());
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
@@ -74,4 +76,35 @@ it("shares a completed lookup with a late widget and refreshes mounted consumers
   localStorage.setItem(LS_KEYS.syncLocalOwner, JSON.stringify({ userId: "member", token: "lease" }));
   await expect(isSyncContextCurrent({ userId: "member", ownerToken: "lease" })).resolves.toBe(false);
   expect(fetcher).toHaveBeenCalledTimes(3);
+});
+
+it("uses one initial session request across StrictMode and five mounted consumers", async () => {
+  function Consumer() {
+    const identity = useSyncIdentity();
+    return <span>{identity.checking ? "確認中" : identity.account?.id ?? "ゲスト"}</span>;
+  }
+  const fetcher = vi.fn(async () => Response.json(null)); vi.stubGlobal("fetch", fetcher);
+  render(<StrictMode><SyncSessionObservationProvider>
+    {Array.from({ length: 5 }, (_, index) => <Consumer key={index} />)}
+  </SyncSessionObservationProvider></StrictMode>);
+  await waitFor(() => expect(screen.getAllByText("ゲスト")).toHaveLength(5));
+  expect(fetcher).toHaveBeenCalledTimes(1);
+});
+
+it("ignores unrelated storage writes but refreshes login/logout and owner changes", async () => {
+  const fetcher = vi.fn().mockResolvedValueOnce(Response.json(null))
+    .mockResolvedValueOnce(Response.json({ user: { id: "member" } }))
+    .mockResolvedValueOnce(Response.json(null));
+  vi.stubGlobal("fetch", fetcher);
+  render(<SyncSessionObservationProvider><AccountNavigationProvider>
+    <AccountNavigationLink /><SignedOutOnly>ログイン案内</SignedOutOnly>
+  </AccountNavigationProvider></SyncSessionObservationProvider>);
+  await screen.findByText("ログイン案内");
+  await act(async () => window.dispatchEvent(new StorageEvent("storage", { key: "theme" })));
+  expect(fetcher).toHaveBeenCalledTimes(1);
+  await act(async () => window.dispatchEvent(new Event(SYNC_SESSION_CHANGED)));
+  expect(screen.getByRole("link", { name: "アカウント" })).toBeVisible();
+  expect(screen.queryByText("ログイン案内")).toBeNull(); expect(fetcher).toHaveBeenCalledTimes(2);
+  await act(async () => window.dispatchEvent(new StorageEvent("storage", { key: LS_KEYS.syncLocalOwner })));
+  expect(screen.getByRole("link", { name: "ログイン" })).toBeVisible(); expect(fetcher).toHaveBeenCalledTimes(3);
 });

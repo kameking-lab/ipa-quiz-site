@@ -52,6 +52,7 @@ import { Badge } from "@/components/ui/badge";
 import { ExplanationLayers } from "@/components/quiz/ExplanationLayers";
 import { QuestionBody, QuestionInlineText } from "@/components/quiz/QuestionBody";
 import { QuestionSourcePresentation } from "@/components/quiz/QuestionSourcePresentation";
+import { AppStorePromo } from "@/components/app-store/AppStorePromo";
 import { AiTransparencyDisclaimer } from "@/components/quiz/AiTransparencyDisclaimer";
 import { AfternoonEssayHint } from "@/components/quiz/AfternoonEssayHint";
 import { KamokuBStudyHint } from "@/components/quiz/KamokuBStudyHint";
@@ -288,6 +289,7 @@ export default async function QuestionPage({
 
       <QuestionVideoExplanation question={{ id: q.id, qNumber: q.qNumber }} />
       <QuestionSourcePresentation question={q} phase="after" />
+      <AppStorePromo className="print:hidden mt-4" />
     </section>
   );
   const selfReviewed = isSelfReviewedDescriptiveQuestion(q);

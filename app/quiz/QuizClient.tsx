@@ -224,10 +224,13 @@ export function QuizClient({
     setCurrent((shown) => shown?.id === currentId ? shown : null);
     setAccess(null);
     setLoadError(false);
-    void loadInto(currentId, true);
     const nextId = sessionIds[index + 1];
     // The next-question API now grants access, so an online prefetch would use a free slot before navigation.
-    if (nextId && !requiresGrant) void loadInto(nextId, false);
+    void loadInto(currentId, true).then(() => {
+      if (!controller.signal.aborted && cache.current.has(currentId) && nextId && !requiresGrant) {
+        void loadInto(nextId, false);
+      }
+    });
 
     return () => {
       controller.abort();

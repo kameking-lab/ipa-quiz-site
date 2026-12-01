@@ -31,7 +31,7 @@ function DueQuestion({ entry, ...player }: { entry: DueEntry } & Omit<ComponentP
   }, [entry, retry]);
   const value = "question" in entry ? entry : loaded?.id === entry.id ? loaded.value : undefined;
   return <>
-    <div hidden={typeof value === "string"}>
+    <div data-pull-refresh-disabled hidden={typeof value === "string"}>
       <QuizPlayer {...player} question={typeof value === "object" ? value : null} managesPracticeGrant={!("question" in entry)} />
     </div>
     {value === "daily_limit" && <><p role="alert">今日の無料演習の上限に達しました。</p>

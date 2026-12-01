@@ -1,6 +1,6 @@
 import { AppStorePromoClient } from "./AppStorePromoClient";
 
-/** フッターに1か所だけ置く公式バッジ。アプリ内ではクライアント側で非表示。 */
-export function AppStorePromo({ className }: { className?: string }) {
-  return <AppStorePromoClient className={className} />;
+/** Web の各案内箇所で使う公式バッジ。アプリ内では判定前から非表示。 */
+export function AppStorePromo({ className, hideOnHome }: { className?: string; hideOnHome?: boolean }) {
+  return <AppStorePromoClient className={className} hideOnHome={hideOnHome} />;
 }
