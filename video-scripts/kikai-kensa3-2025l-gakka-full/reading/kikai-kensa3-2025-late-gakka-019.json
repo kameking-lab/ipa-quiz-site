@@ -85,7 +85,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "ばつです。比を計算するときに使う寸法が違います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -96,7 +96,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "テーパは円すい状の部分などの直径の差と長さの比で表し、こう配は高さの差と長さの比で表す。直径差と片側の高さの差は異なるので、同じ意味にはならない。",
+      "say": "テーパとこう配は同じ、という記述です。テーパは円すい形の太い側と細い側の直径の差を、軸方向の長さで割ります。こう配は高さの差を、横の長さで割ります。円すいの片側の線で考えると、高さの差は直径の差の半分です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -107,7 +107,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "テーパは直径の差、こう配は片側の高さの差から求めます。",
+      "say": "円すいの両側を含む直径の差と、片側の高さの差を分けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -121,11 +121,11 @@
       "verdict": "incorrect",
       "judgement_span": {
         "source_ref": "prompt",
-        "text": "同じ"
+        "text": "テーパとこう配は同じ"
       },
       "error_span": {
         "source_ref": "prompt",
-        "text": "同じ"
+        "text": "テーパとこう配は同じ"
       },
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
@@ -135,11 +135,11 @@
       "verdict": "correct",
       "judgement_span": {
         "source_ref": "prompt",
-        "text": "同じ"
+        "text": "テーパとこう配は同じ"
       },
       "error_span": {
         "source_ref": "prompt",
-        "text": "同じ"
+        "text": "テーパとこう配は同じ"
       },
       "reason_mode": "detailed",
       "covered_by": "reason_correct"
@@ -155,6 +155,23 @@
       "literal": "×",
       "meaning": "記述は誤り",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "compare",
+      "title": "割り算に使う寸法",
+      "rows": [
+        [
+          "テーパ",
+          "直径差 ÷ 軸方向の長さ"
+        ],
+        [
+          "こう配",
+          "高さの差 ÷ 横の長さ"
+        ]
+      ]
     }
   ]
 }

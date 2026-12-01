@@ -85,7 +85,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "まるです。品物の個数より割合に注目します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -96,7 +96,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "ピー管理図は、検査した個数に対する不適合品の割合を管理するための管理図である。不適合品そのものの個数と、不適合品率とを区別して選ぶ。",
+      "say": "不適合品率にはピー管理図を使う、という記述です。不適合品とは決めた条件を満たさない品物です。検査する個数が日によって違っても、条件を満たさなかった個数を検査数で割れば割合を比べられます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -109,7 +109,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "検査個数のうち何割が不適合かを追うときは、ピー管理図を使います。",
+      "say": "ピー管理図は、検査で基準を外れた品物の割合を追う図です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -123,7 +123,7 @@
       "verdict": "correct",
       "judgement_span": {
         "source_ref": "prompt",
-        "text": "不適合品率を管理する場合は、p管理図を使用する。"
+        "text": "不適合品率を管理する場合は、p管理図"
       },
       "error_span": null,
       "reason_mode": "detailed",
@@ -134,7 +134,7 @@
       "verdict": "incorrect",
       "judgement_span": {
         "source_ref": "prompt",
-        "text": "不適合品率を管理する場合は、p管理図を使用する。"
+        "text": "不適合品率を管理する場合は、p管理図"
       },
       "error_span": null,
       "reason_mode": "omitted_trivial",
@@ -156,6 +156,27 @@
       "literal": "×",
       "meaning": "記述は誤り",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "table",
+      "title": "p管理図で見るもの",
+      "rows": [
+        [
+          "分子",
+          "不適合品の個数"
+        ],
+        [
+          "分母",
+          "検査した個数"
+        ],
+        [
+          "管理する値",
+          "不適合品の割合"
+        ]
+      ]
     }
   ]
 }

@@ -87,7 +87,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "ばつです。標準偏差の何倍までかがポイントです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -98,7 +98,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "正規分布で、平均値から上下に標準偏差の3倍までの範囲に入るのは約99.7パーセントです。約67パーセントに近い値は、上下に標準偏差の1倍までの範囲の割合です。",
+      "say": "平均から上下に標準偏差三つぶんまでが約六十七パーセント、という記述です。正規分布は、平均の周りに値が集まる左右対称の山形です。標準偏差は、その広がりの目安です。標準偏差一つぶんまでなら約六十八パーセントです。三つぶんまで広げると約九十九点七パーセントになります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -109,7 +109,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "正規分布では、平均値から標準偏差の3倍以内に全体のほとんどが含まれます。",
+      "say": "平均を中心に上下どちらにも幅を広げるほど、含まれる割合は大きくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -123,11 +123,11 @@
       "verdict": "incorrect",
       "judgement_span": {
         "source_ref": "prompt",
-        "text": "全体の約67 %"
+        "text": "約67 %"
       },
       "error_span": {
         "source_ref": "prompt",
-        "text": "全体の約67 %"
+        "text": "約67 %"
       },
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
@@ -137,11 +137,11 @@
       "verdict": "correct",
       "judgement_span": {
         "source_ref": "prompt",
-        "text": "全体の約67 %"
+        "text": "約67 %"
       },
       "error_span": {
         "source_ref": "prompt",
-        "text": "全体の約67 %"
+        "text": "約67 %"
       },
       "reason_mode": "detailed",
       "covered_by": "reason_correct"
@@ -167,6 +167,23 @@
       "literal": "×",
       "meaning": "記述は誤り",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "table",
+      "title": "正規分布で平均の周りに入る割合",
+      "rows": [
+        [
+          "平均 ± 1σ",
+          "約68%"
+        ],
+        [
+          "平均 ± 3σ",
+          "約99.7%"
+        ]
+      ]
     }
   ]
 }

@@ -85,7 +85,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "まるです。穴と軸の大きさの差で決まります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -96,7 +96,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "穴と軸を組み合わせたときのすきまや締め代は、両者の寸法の差によって決まる。この寸法差に基づく穴と軸の組合せの関係を、はめあいという。",
+      "say": "はめあいは穴と軸の寸法差から生じる関係、という記述です。穴の内径が軸の外径より大きければ、すき間ができます。反対に軸のほうが太ければ、押し込むなどしてきつく組み合わせます。この組み合わせ方が、はめあいです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -107,7 +107,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "穴と軸の寸法の差によって、すきまや締め代が決まります。",
+      "say": "穴の内径と軸の外径の、どちらがどれだけ大きいかを比べます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -121,7 +121,7 @@
       "verdict": "correct",
       "judgement_span": {
         "source_ref": "prompt",
-        "text": "はめあいとは、組み合わせる穴と軸の寸法の差から生じる関係である。"
+        "text": "穴と軸の寸法の差"
       },
       "error_span": null,
       "reason_mode": "detailed",
@@ -132,7 +132,7 @@
       "verdict": "incorrect",
       "judgement_span": {
         "source_ref": "prompt",
-        "text": "はめあいとは、組み合わせる穴と軸の寸法の差から生じる関係である。"
+        "text": "穴と軸の寸法の差"
       },
       "error_span": null,
       "reason_mode": "omitted_trivial",
@@ -149,6 +149,23 @@
       "literal": "×",
       "meaning": "記述は誤り",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "compare",
+      "title": "穴に軸を入れると",
+      "rows": [
+        [
+          "穴の内径が大きい",
+          "すき間ができる"
+        ],
+        [
+          "軸の外径が大きい",
+          "きつくはまる"
+        ]
+      ]
     }
   ]
 }

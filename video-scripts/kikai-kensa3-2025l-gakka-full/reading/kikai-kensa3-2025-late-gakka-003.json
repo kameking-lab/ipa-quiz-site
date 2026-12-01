@@ -85,7 +85,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "ばつです。工具の測定精度が逆です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -96,7 +96,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "一般に、マイクロメータの方がノギスより精密な寸法測定に適している。ノギスは内径・外径・深さなどを幅広く測れるが、測定精度の優劣は問題文と逆である。",
+      "say": "ノギスのほうが精度が高い、という記述です。一般にはマイクロメータのほうが精密です。ねじの細かい動きで測る面を送り、わずかな寸法差を読み取れます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -107,7 +107,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "用途の広い測定器と、より精密な測定に向く器具を使い分けます。",
+      "say": "内側や深さにも使えるノギスと、寸法を精密に測るマイクロメータを区別します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -155,6 +155,23 @@
       "literal": "×",
       "meaning": "記述は誤り",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "compare",
+      "title": "寸法を測る工具",
+      "rows": [
+        [
+          "ノギス",
+          "外側・内側・深さ"
+        ],
+        [
+          "マイクロメータ",
+          "ねじで細かく測る"
+        ]
+      ]
     }
   ]
 }

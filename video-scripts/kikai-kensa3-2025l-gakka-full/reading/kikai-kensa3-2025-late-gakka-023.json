@@ -85,7 +85,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "ばつです。同じ体積で比べるとチタンが重くなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -96,7 +96,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "チタンは軽量な金属として使われるが、アルミニウムより密度が小さいわけではない。この二つを同じ体積で比較すれば、チタンの方が質量は大きくなる。",
+      "say": "チタンはアルミニウムより密度が小さい、という記述です。密度とは、同じ体積にどれだけの質量があるかです。同じ大きさの塊なら、チタンのほうが質量は大きくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -107,7 +107,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "同じ体積で比べると、チタンはアルミニウムより重くなります。",
+      "say": "同じ体積を比べたときに質量が大きいほうが、高い密度を持ちます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -155,6 +155,23 @@
       "literal": "×",
       "meaning": "記述は誤り",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "compare",
+      "title": "同じ体積の金属を比較",
+      "rows": [
+        [
+          "チタン",
+          "質量が大きい"
+        ],
+        [
+          "アルミニウム",
+          "質量が小さい"
+        ]
+      ]
     }
   ]
 }

@@ -85,7 +85,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "ばつです。重ねる枚数は精度に影響します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -96,7 +96,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "ブロックゲージを組み合わせると、各ゲージの寸法誤差や密着に伴う影響が積み重なる。必要な寸法を作る際は、組み合わせる個数も精度に影響する。",
+      "say": "ブロックゲージをいくつ組み合わせても精度は同じ、という記述です。ゲージは厚さの分かった金属などのブロックです。重ねると、各ブロックの小さな寸法のずれも積み重なることがあります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -107,7 +107,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "必要な寸法を作るときは、組み合わせるゲージの個数も精度に関係します。",
+      "say": "厚さだけでなく、誤差も組合せ全体に影響します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -121,11 +121,11 @@
       "verdict": "incorrect",
       "judgement_span": {
         "source_ref": "prompt",
-        "text": "寸法の精度には影響がない"
+        "text": "精度には影響がない"
       },
       "error_span": {
         "source_ref": "prompt",
-        "text": "寸法の精度には影響がない"
+        "text": "精度には影響がない"
       },
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
@@ -135,11 +135,11 @@
       "verdict": "correct",
       "judgement_span": {
         "source_ref": "prompt",
-        "text": "寸法の精度には影響がない"
+        "text": "精度には影響がない"
       },
       "error_span": {
         "source_ref": "prompt",
-        "text": "寸法の精度には影響がない"
+        "text": "精度には影響がない"
       },
       "reason_mode": "detailed",
       "covered_by": "reason_correct"
@@ -155,6 +155,24 @@
       "literal": "×",
       "meaning": "記述は誤り",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "steps",
+      "title": "基準の厚さを作る",
+      "rows": [
+        [
+          "選ぶ",
+          "必要な厚さのゲージを選ぶ"
+        ],
+        [
+          "重ねる",
+          "各ゲージの誤差も重なる"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

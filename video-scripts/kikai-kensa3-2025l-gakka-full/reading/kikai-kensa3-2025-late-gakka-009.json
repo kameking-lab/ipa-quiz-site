@@ -85,7 +85,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "まるです。光で表面の平らさを調べられます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -96,7 +96,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "オプチカルフラットを測定面に重ねると、すき間の違いが光の干渉縞として現れる。その縞の状態を調べることで、精密な面の平面度を評価できる。",
+      "say": "オプチカルフラットが光の干渉で平面度を測る、という記述です。オプチカルフラットは精密に平らにした透明な板です。板と品物の間に光を当てると、反射した光が重なってしま模様ができます。模様からすき間の変化が分かり、面の平らさを判断できます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -107,7 +107,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "光の干渉でできる縞から、精密な面の形状が分かります。",
+      "say": "光のしま模様は、基準の板と品物の間のすき間を教えてくれます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -121,7 +121,7 @@
       "verdict": "correct",
       "judgement_span": {
         "source_ref": "prompt",
-        "text": "オプチカルフラットでは、光の干渉を利用して、精密仕上げ面の平面度の測定ができる。"
+        "text": "光の干渉を利用して、精密仕上げ面の平面度の測定ができる"
       },
       "error_span": null,
       "reason_mode": "detailed",
@@ -132,7 +132,7 @@
       "verdict": "incorrect",
       "judgement_span": {
         "source_ref": "prompt",
-        "text": "オプチカルフラットでは、光の干渉を利用して、精密仕上げ面の平面度の測定ができる。"
+        "text": "光の干渉を利用して、精密仕上げ面の平面度の測定ができる"
       },
       "error_span": null,
       "reason_mode": "omitted_trivial",
@@ -149,6 +149,28 @@
       "literal": "×",
       "meaning": "記述は誤り",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "steps",
+      "title": "平らさを調べる流れ",
+      "rows": [
+        [
+          "基準",
+          "平らな透明板を重ねる"
+        ],
+        [
+          "観察",
+          "反射光が作るしま模様を見る"
+        ],
+        [
+          "判定",
+          "すき間の変化から平面度を調べる"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

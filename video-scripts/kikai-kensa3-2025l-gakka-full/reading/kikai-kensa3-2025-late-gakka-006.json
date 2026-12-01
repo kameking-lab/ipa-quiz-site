@@ -87,7 +87,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "まるです。取り付け方による区分です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -98,7 +98,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "問題文の区分は、機械の精度検査に使うテストバーの区分として正しい。テーパシャンクで取り付けるものと、センタ穴を利用して支持するものを区別する。",
+      "say": "テストバーをテーパシャンク付きとセンタ穴付きに分ける、という記述です。テストバーは機械のずれを調べる基準棒です。前者は先細りの取付部をはめます。後者は端の穴を使って支えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -109,7 +109,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "テストバーの種類は、機械への取り付け方や支え方で見分けます。",
+      "say": "基準棒をどの部分で固定するかが、呼び名を見分ける手がかりです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -123,7 +123,7 @@
       "verdict": "correct",
       "judgement_span": {
         "source_ref": "prompt",
-        "text": "日本産業規格(JIS)によれば、テストバーは、テーパシャンク付きテストバーとセンタ穴付きテストバーに区分されている。"
+        "text": "テーパシャンク付きテストバーとセンタ穴付きテストバー"
       },
       "error_span": null,
       "reason_mode": "detailed",
@@ -134,7 +134,7 @@
       "verdict": "incorrect",
       "judgement_span": {
         "source_ref": "prompt",
-        "text": "日本産業規格(JIS)によれば、テストバーは、テーパシャンク付きテストバーとセンタ穴付きテストバーに区分されている。"
+        "text": "テーパシャンク付きテストバーとセンタ穴付きテストバー"
       },
       "error_span": null,
       "reason_mode": "omitted_trivial",
@@ -156,6 +156,23 @@
       "literal": "×",
       "meaning": "記述は誤り",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "compare",
+      "title": "基準棒の固定方法",
+      "rows": [
+        [
+          "テーパシャンク付き",
+          "先細りの取付部をはめる"
+        ],
+        [
+          "センタ穴付き",
+          "端の穴を使って支える"
+        ]
+      ]
     }
   ]
 }

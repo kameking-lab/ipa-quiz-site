@@ -87,7 +87,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "ばつです。電力の単位はワットです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -98,7 +98,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "ボルトは電圧の単位です。電力は単位時間当たりに消費する電気エネルギーで、ワットで表します。",
+      "say": "電力の単位がボルトだ、という記述です。ボルトは電圧の単位で、電気を流そうとする働きの大きさを表します。電力は、一秒あたりに使われる電気エネルギーの量です。こちらはワットで表します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -109,7 +109,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "電圧にはボルト、電力にはワットを使います。",
+      "say": "電圧ならボルト、エネルギーを使う速さである電力ならワットです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -162,6 +162,23 @@
       "literal": "×",
       "meaning": "記述は誤り",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "compare",
+      "title": "電気の量と単位",
+      "rows": [
+        [
+          "電圧",
+          "V（ボルト）"
+        ],
+        [
+          "電力",
+          "W（ワット）"
+        ]
+      ]
     }
   ]
 }

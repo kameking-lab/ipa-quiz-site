@@ -85,7 +85,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "まるです。基準棒との間隔の変化を調べます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -96,7 +96,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "主軸に取り付けたテストバーにダイヤルゲージを当て、往復台を長手方向に移動させて指示の変化を読む。これにより主軸中心線との平行度を調べられる。",
+      "say": "旋盤の主軸と往復台の動きの平行度を、テストバーとダイヤルゲージで測る、という記述です。主軸は品物を回す軸で、往復台は工具を運ぶ台です。主軸に基準棒を取り付けます。台に付けたダイヤルゲージの測定子を棒に当て、台を送りながら針の変化を読みます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -107,7 +107,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "往復台を動かしたときの指示の変化が、主軸に対する平行度を示します。",
+      "say": "台を移動したときに棒までの距離がどれだけ変わるかで、平行度を調べます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -121,7 +121,7 @@
       "verdict": "correct",
       "judgement_span": {
         "source_ref": "prompt",
-        "text": "普通旋盤の主軸中心線と往復台の長手方向運動との平行度検査は、テストバーとダイヤルゲージを用いて行う。"
+        "text": "テストバーとダイヤルゲージを用いて行う"
       },
       "error_span": null,
       "reason_mode": "detailed",
@@ -132,7 +132,7 @@
       "verdict": "incorrect",
       "judgement_span": {
         "source_ref": "prompt",
-        "text": "普通旋盤の主軸中心線と往復台の長手方向運動との平行度検査は、テストバーとダイヤルゲージを用いて行う。"
+        "text": "テストバーとダイヤルゲージを用いて行う"
       },
       "error_span": null,
       "reason_mode": "omitted_trivial",
@@ -149,6 +149,28 @@
       "literal": "×",
       "meaning": "記述は誤り",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "steps",
+      "title": "旋盤の平行度を調べる",
+      "rows": [
+        [
+          "主軸",
+          "テストバーを取り付ける"
+        ],
+        [
+          "往復台",
+          "測定子をテストバーに当てる"
+        ],
+        [
+          "移動",
+          "ダイヤルゲージの指示を読む"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

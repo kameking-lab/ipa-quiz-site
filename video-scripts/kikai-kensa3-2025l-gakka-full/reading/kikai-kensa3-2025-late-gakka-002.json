@@ -85,7 +85,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "ばつです。誤差を表す用語の問題です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -96,7 +96,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "問題文は総合誤差の説明である。複数の誤差成分を一つに合成して扱う合成誤差と、種々の要因による誤差成分を全て含む総合誤差を混同しない。",
+      "say": "いろいろな原因から生じた誤差をすべて含む、という記述です。これは総合誤差です。合成誤差は、複数の誤差を計算でまとめた誤差を指します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -107,7 +107,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "全ての誤差成分を含むことを表すのは、総合誤差です。",
+      "say": "すべてを含むという定義に対応する名前は、総合誤差です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -155,6 +155,23 @@
       "literal": "×",
       "meaning": "記述は誤り",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "compare",
+      "title": "誤差の呼び方",
+      "rows": [
+        [
+          "総合誤差",
+          "すべての成分を含む"
+        ],
+        [
+          "合成誤差",
+          "成分を計算でまとめる"
+        ]
+      ]
     }
   ]
 }

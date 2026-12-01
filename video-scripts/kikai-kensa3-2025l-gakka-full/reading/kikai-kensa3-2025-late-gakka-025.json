@@ -85,7 +85,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "まるです。硬くした鋼を割れにくくできます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -96,7 +96,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "焼入れした鋼は硬くなる一方でもろさや内部応力が問題になる。焼戻しは、必要な硬さとの釣合いを取りながら、じん性を与えるために行う熱処理である。",
+      "say": "焼戻しで、焼入れした鋼にじん性を与えられる、という記述です。焼入れは、加熱した鋼を急に冷やして硬くする処理です。硬くなる一方で、割れやすくなる場合があります。そこで再び加熱する焼戻しを行い、じん性、つまり割れにくさを高めます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -107,7 +107,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "焼戻しによって、焼入れした鋼の硬さと必要な粘り強さの釣り合いを取ります。",
+      "say": "焼入れで硬くし、焼戻しで硬さと割れにくさの釣り合いを取ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -121,7 +121,7 @@
       "verdict": "correct",
       "judgement_span": {
         "source_ref": "prompt",
-        "text": "熱処理の焼戻しは、焼入れにより硬化させた鋼にじん性を与えることができる。"
+        "text": "じん性を与えることができる"
       },
       "error_span": null,
       "reason_mode": "detailed",
@@ -132,7 +132,7 @@
       "verdict": "incorrect",
       "judgement_span": {
         "source_ref": "prompt",
-        "text": "熱処理の焼戻しは、焼入れにより硬化させた鋼にじん性を与えることができる。"
+        "text": "じん性を与えることができる"
       },
       "error_span": null,
       "reason_mode": "omitted_trivial",
@@ -149,6 +149,24 @@
       "literal": "×",
       "meaning": "記述は誤り",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "steps",
+      "title": "鋼の硬さと割れにくさ",
+      "rows": [
+        [
+          "焼入れ",
+          "急冷して硬くする"
+        ],
+        [
+          "焼戻し",
+          "再加熱して割れにくくする"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

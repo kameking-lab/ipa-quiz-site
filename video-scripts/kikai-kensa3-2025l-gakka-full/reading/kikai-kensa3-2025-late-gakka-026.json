@@ -87,7 +87,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "まるです。球の直径を示す製図記号です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -98,7 +98,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "エスは球を表し、ファイは直径を表します。エスファイ50の表記は直径が50ミリメートルの球を表すので、この記述は正しいです。",
+      "say": "直径五十ミリメートルの球を、エス、ファイ、五十と記す、という記述です。エスは球を示し、ファイは直径を表す記号の読み方です。続く五十が、球の中心を通って端から端まで測った長さです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -109,7 +109,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "球の直径を指示するときは、球を表すエスと直径を表すファイを組み合わせます。",
+      "say": "球を示すエス、直径を示す記号、寸法の順に読みます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -123,7 +123,7 @@
       "verdict": "correct",
       "judgement_span": {
         "source_ref": "prompt",
-        "text": "機械製図において、球の直径が50 mmであることを表記すると、Sφ50となる。"
+        "text": "Sφ50"
       },
       "error_span": null,
       "reason_mode": "detailed",
@@ -134,7 +134,7 @@
       "verdict": "incorrect",
       "judgement_span": {
         "source_ref": "prompt",
-        "text": "機械製図において、球の直径が50 mmであることを表記すると、Sφ50となる。"
+        "text": "Sφ50"
       },
       "error_span": null,
       "reason_mode": "omitted_trivial",
@@ -161,6 +161,27 @@
       "literal": "×",
       "meaning": "記述は誤り",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "term_list",
+      "title": "球の直径を表す Sφ50",
+      "rows": [
+        [
+          "S",
+          "球"
+        ],
+        [
+          "φ",
+          "直径"
+        ],
+        [
+          "50",
+          "直径 50 mm"
+        ]
+      ]
     }
   ]
 }

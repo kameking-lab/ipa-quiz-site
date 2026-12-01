@@ -85,7 +85,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "ばつです。ノギスの目盛と測る位置に注目します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -96,7 +96,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "ノギスでは目盛の軸線と測定する寸法の軸線がずれており、アッベの原理を満たさない。スライダの傾きなどがあると、そのずれが測定誤差につながる。",
+      "say": "ノギスはアッベの原理に従う、という記述です。この原理では、目盛と測る長さを同じ直線上に置きます。ノギスは目盛から離れた位置で品物を挟みます。挟む部分が少し傾くと、距離が離れている分だけ誤差が出ます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -107,7 +107,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "アッベの原理では、目盛の軸を測りたい寸法と同じ直線上に置きます。",
+      "say": "目盛の線と測る長さの線が重なるかを確かめます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -155,6 +155,23 @@
       "literal": "×",
       "meaning": "記述は誤り",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "compare",
+      "title": "目盛と測定線",
+      "rows": [
+        [
+          "アッベの原理",
+          "同じ直線上に置く"
+        ],
+        [
+          "ノギス",
+          "平行だが位置が離れる"
+        ]
+      ]
     }
   ]
 }

@@ -85,7 +85,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "まるです。作業の種類に応じて明るさが定められています。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -96,7 +96,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "労働安全衛生規則第604条にある作業面の照度は、精密な作業、普通の作業、粗な作業でそれぞれ基準が設けられています。",
+      "say": "労働安全衛生規則は、作業の区分によって作業面の照度を定める、という記述です。照度とは、机などの面に届く光の明るさです。精密な作業では細かな違いを見分けます。規則の第六百四条は、精密、普通、粗な作業に分けて、必要な照度を示しています。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -107,7 +107,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "必要な明るさは、仕事の種類に応じて作業面で確保します。",
+      "say": "照明の器具そのものではなく、作業する面に届く光を、作業の種類ごとに確認します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -121,7 +121,7 @@
       "verdict": "correct",
       "judgement_span": {
         "source_ref": "prompt",
-        "text": "労働安全衛生規則によれば、作業の区分により、作業面の照度の基準が規定されている。"
+        "text": "作業の区分により、作業面の照度の基準"
       },
       "error_span": null,
       "reason_mode": "detailed",
@@ -132,7 +132,7 @@
       "verdict": "incorrect",
       "judgement_span": {
         "source_ref": "prompt",
-        "text": "労働安全衛生規則によれば、作業の区分により、作業面の照度の基準が規定されている。"
+        "text": "作業の区分により、作業面の照度の基準"
       },
       "error_span": null,
       "reason_mode": "omitted_trivial",
@@ -155,6 +155,27 @@
       "literal": "×",
       "meaning": "記述は誤り",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "table",
+      "title": "照度を定める作業区分",
+      "rows": [
+        [
+          "精密な作業",
+          "細かな違いを見分ける"
+        ],
+        [
+          "普通の作業",
+          "普通作業の照度基準を適用"
+        ],
+        [
+          "粗な作業",
+          "粗な作業の照度基準を適用"
+        ]
+      ]
     }
   ]
 }

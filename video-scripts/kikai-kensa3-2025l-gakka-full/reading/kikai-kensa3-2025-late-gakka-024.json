@@ -85,7 +85,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "まるです。鋳鉄のほうが炭素を多く含みます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -96,7 +96,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "鉄鋼材料を比べると、鋳鉄は鋼より炭素を多く含む材料である。鋳鉄と鋼の区別では、含まれる炭素量と、それに伴う性質の違いが基本となる。",
+      "say": "鋳鉄の炭素含有率は鋼より高い、という記述です。炭素含有率は、材料の質量に対して炭素が占める割合です。鋳鉄と鋼はどちらも主に鉄でできていますが、一般に鋳鉄のほうが炭素の割合が高い材料です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -107,7 +107,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "炭素の含有率は、鋳鉄と鋼を区別する基本的な性質です。",
+      "say": "鋳鉄と鋼を分ける基本の手がかりは、炭素をどれだけ含むかです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -121,7 +121,7 @@
       "verdict": "correct",
       "judgement_span": {
         "source_ref": "prompt",
-        "text": "鋳鉄と鋼では、鋳鉄の方が炭素含有率が高い。"
+        "text": "鋳鉄の方が炭素含有率が高い"
       },
       "error_span": null,
       "reason_mode": "detailed",
@@ -132,7 +132,7 @@
       "verdict": "incorrect",
       "judgement_span": {
         "source_ref": "prompt",
-        "text": "鋳鉄と鋼では、鋳鉄の方が炭素含有率が高い。"
+        "text": "鋳鉄の方が炭素含有率が高い"
       },
       "error_span": null,
       "reason_mode": "omitted_trivial",
@@ -149,6 +149,23 @@
       "literal": "×",
       "meaning": "記述は誤り",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "compare",
+      "title": "鉄を主成分とする材料",
+      "rows": [
+        [
+          "鋳鉄",
+          "炭素の割合が高い"
+        ],
+        [
+          "鋼",
+          "炭素の割合が低い"
+        ]
+      ]
     }
   ]
 }

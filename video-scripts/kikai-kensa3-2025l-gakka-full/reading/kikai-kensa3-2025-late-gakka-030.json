@@ -87,7 +87,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "まるです。非常時に人が操作する部分は赤です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -98,7 +98,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "非常停止機器の操作部分は、緊急時に識別しやすい赤とする。問題文はアクチュエータ自体の色についての記述であり、周囲の表示や背景の色とは区別して読む。",
+      "say": "日本産業規格で、非常停止機器のアクチュエータは赤とする、という記述です。ここでのアクチュエータは、押しボタンなどの人が手で動かす部分です。すぐに操作する箇所が分かるように、そこを赤にします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -109,7 +109,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "非常停止の操作部は、緊急時に識別しやすい赤です。",
+      "say": "色の指定がかかるのは、非常停止のために人が操作する部分です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -123,7 +123,7 @@
       "verdict": "correct",
       "judgement_span": {
         "source_ref": "prompt",
-        "text": "日本産業規格(JIS)によれば、非常停止機器のアクチュエータの色は、「赤でなければならない」と規定されている。"
+        "text": "赤でなければならない"
       },
       "error_span": null,
       "reason_mode": "detailed",
@@ -134,7 +134,7 @@
       "verdict": "incorrect",
       "judgement_span": {
         "source_ref": "prompt",
-        "text": "日本産業規格(JIS)によれば、非常停止機器のアクチュエータの色は、「赤でなければならない」と規定されている。"
+        "text": "赤でなければならない"
       },
       "error_span": null,
       "reason_mode": "omitted_trivial",
@@ -156,6 +156,23 @@
       "literal": "×",
       "meaning": "記述は誤り",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "table",
+      "title": "非常停止機器の色",
+      "rows": [
+        [
+          "色の指定",
+          "赤"
+        ],
+        [
+          "対象",
+          "押しボタンなどの操作部分"
+        ]
+      ]
     }
   ]
 }

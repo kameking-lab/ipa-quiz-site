@@ -85,7 +85,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "まるです。温度で伸びやすい方を考えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -96,7 +96,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "同じ温度変化と同じ元の長さで比べると、アルミニウムは鉄より長さの変化が大きい。異なる材質を測定・比較するときは、熱膨張の差にも注意する。",
+      "say": "アルミニウムの線膨張係数は鉄より大きい、という記述です。線膨張係数は、温度が変わったときの伸びやすさです。同じ長さの棒を同じだけ温めると、アルミニウムのほうが長さの増え方が大きくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -107,7 +107,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "同じ温度差での長さの変化は、材質の線膨張係数によって異なります。",
+      "say": "元の長さと温度の変化をそろえて、伸びた長さを比べます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -121,7 +121,7 @@
       "verdict": "correct",
       "judgement_span": {
         "source_ref": "prompt",
-        "text": "アルミニウムは、鉄よりも線膨張係数が大きい。"
+        "text": "アルミニウムは、鉄よりも線膨張係数が大きい"
       },
       "error_span": null,
       "reason_mode": "detailed",
@@ -132,7 +132,7 @@
       "verdict": "incorrect",
       "judgement_span": {
         "source_ref": "prompt",
-        "text": "アルミニウムは、鉄よりも線膨張係数が大きい。"
+        "text": "アルミニウムは、鉄よりも線膨張係数が大きい"
       },
       "error_span": null,
       "reason_mode": "omitted_trivial",
@@ -149,6 +149,23 @@
       "literal": "×",
       "meaning": "記述は誤り",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "compare",
+      "title": "同じ長さの棒を同じだけ加熱",
+      "rows": [
+        [
+          "アルミニウム",
+          "伸びが大きい"
+        ],
+        [
+          "鉄",
+          "伸びが小さい"
+        ]
+      ]
     }
   ]
 }

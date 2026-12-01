@@ -85,7 +85,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "まるです。穴などの深さを測れます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -96,7 +96,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "デプスバーはノギスのスライダの動きに連動して伸びる部分である。基準となる面から穴や段の底まで当てることで、その深さを読み取ることができる。",
+      "say": "デプスバー付きノギスで深さを測れる、という記述です。デプスバーは、目盛を動かすとノギスの端から出る細い棒です。本体の端を穴の入口の面に当て、棒の先を穴の底まで伸ばします。その距離が穴の深さです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -107,7 +107,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "深さの測定では、ノギスの基準面から底までデプスバーを当てます。",
+      "say": "本体を入口に置き、細い棒を底に当てて深さを読みます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -121,7 +121,7 @@
       "verdict": "correct",
       "judgement_span": {
         "source_ref": "prompt",
-        "text": "デプスバー付きノギスは、深さを測定することができる。"
+        "text": "深さを測定することができる"
       },
       "error_span": null,
       "reason_mode": "detailed",
@@ -132,7 +132,7 @@
       "verdict": "incorrect",
       "judgement_span": {
         "source_ref": "prompt",
-        "text": "デプスバー付きノギスは、深さを測定することができる。"
+        "text": "深さを測定することができる"
       },
       "error_span": null,
       "reason_mode": "omitted_trivial",
@@ -149,6 +149,28 @@
       "literal": "×",
       "meaning": "記述は誤り",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "steps",
+      "title": "ノギスで深さを測る",
+      "rows": [
+        [
+          "入口",
+          "本体の端を基準面に当てる"
+        ],
+        [
+          "底",
+          "デプスバーの先を当てる"
+        ],
+        [
+          "測定",
+          "入口から底までの距離"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

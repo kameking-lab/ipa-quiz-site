@@ -85,7 +85,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "まるです。偏りとばらつきの違いです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -96,7 +96,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "系統誤差は偏りの大きさや傾向が分かれば補正できる。一方、偶然誤差は測定ごとの変動であり、個々の測定値について同じ方法で補正することはできない。",
+      "say": "系統誤差は補正でき、偶然誤差は補正できない、という記述です。いつも同じだけ大きく出るなどの偏りは、その量が分かれば差し引けます。偶然誤差は測るたびに変わるずれです。繰り返し測って平均すると影響を減らせますが、各回のずれは分かりません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -107,7 +107,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "補正の可否は、繰り返し現れる偏りか、毎回異なるばらつきかで考えます。",
+      "say": "決まった偏りは補正し、ばらつきの影響は繰り返しの測定で減らします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -149,6 +149,23 @@
       "literal": "×",
       "meaning": "記述は誤り",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "compare",
+      "title": "誤差への対処",
+      "rows": [
+        [
+          "系統誤差",
+          "分かった偏りを補正"
+        ],
+        [
+          "偶然誤差",
+          "測定を繰り返して平均"
+        ]
+      ]
     }
   ]
 }

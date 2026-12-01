@@ -85,7 +85,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "ばつです。測り方の呼び名が違います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -96,7 +96,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "他の量を測定して関係式から目的の値を求める方法は、間接測定である。直接測定は測定対象量を直接読み取る方法なので、問題文の説明とは区別する。",
+      "say": "別の量を測って目的の値を計算する、という記述です。この方法は間接測定です。例えば長さと幅を測って、面積を計算します。ものさしで長さそのものを読むのが直接測定です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -107,7 +107,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "測りたい量を直接読むか、別の量から計算で求めるかで測定方法を区別します。",
+      "say": "求めたい量そのものを測るのか、別の量から計算するのかで区別します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -155,6 +155,23 @@
       "literal": "×",
       "meaning": "記述は誤り",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "compare",
+      "title": "測り方の違い",
+      "rows": [
+        [
+          "直接測定",
+          "長さをものさしで読む"
+        ],
+        [
+          "間接測定",
+          "長さと幅から面積を求める"
+        ]
+      ]
     }
   ]
 }

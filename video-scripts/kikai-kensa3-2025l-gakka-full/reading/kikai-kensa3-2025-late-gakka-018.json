@@ -87,7 +87,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "ばつです。歯車の基準となる円の直径です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -98,7 +98,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "歯車のピッチ円の直径を有効径と呼ぶわけではない。ねじの寸法などで使う有効径という用語と、歯車のピッチ円に関する直径とを区別する。",
+      "say": "歯車のピッチ円の直径を有効径と呼ぶ、という記述です。ピッチ円とは、歯車がかみ合う位置を考えるための円です。その直径はピッチ円直径と呼びます。有効径は、例えばねじ山の寸法を表すときに出てくる用語です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -109,7 +109,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "歯車のピッチ円の直径は、ねじなどの有効径と区別します。",
+      "say": "歯車では、円の名前と測る寸法をつなげてピッチ円直径と呼びます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -162,6 +162,23 @@
       "literal": "×",
       "meaning": "記述は誤り",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "compare",
+      "title": "寸法を表す用語",
+      "rows": [
+        [
+          "歯車",
+          "ピッチ円直径"
+        ],
+        [
+          "ねじ",
+          "有効径"
+        ]
+      ]
     }
   ]
 }
