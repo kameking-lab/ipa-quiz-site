@@ -1,0 +1,198 @@
+{
+  "question_id": "kagu2-2025-early-gakka-b-009",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B51-%E5%AE%B6%E5%85%B7%E8%A3%BD%E4%BD%9C%EF%BC%88%E5%AE%B6%E5%85%B7%E6%89%8B%E5%8A%A0%E5%B7%A5%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=5",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B51-%E5%AE%B6%E5%85%B7%E8%A3%BD%E4%BD%9C%EF%BC%88%E5%AE%B6%E5%85%B7%E6%89%8B%E5%8A%A0%E5%B7%A5%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "次のうち、比重が最も大きい材料はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "シラカシ"
+      },
+      {
+        "label_official": "ロ",
+        "text": "ヒノキ"
+      },
+      {
+        "label_official": "ハ",
+        "text": "ヤチダモ"
+      },
+      {
+        "label_official": "ニ",
+        "text": "キリ"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "比重が最も大きい材料はどれか。1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問34。材料の比重。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "択一法の問9。次のうち、比重が最も大きい材料はどれか。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。シラカシ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。ヒノキ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。ヤチダモ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。キリ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "比重が最も大きい材料はどれか。1つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解はイ。シラカシです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "answer_official_label",
+      "say": "この4材の比較ではシラカシの比重が最も大きく、公式正答に対応します。重く緻密な材として区別します。ここでは4材の相対的な比較を問うており、比重の具体的な数値を選ぶ問題ではありません。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。ヤチダモは、この設問の比較では最大ではありません。広葉樹同士でも、シラカシとの比重の違いを区別します。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。キリは、この4材の中で比重が最大となる材料ではありません。軽い材を最大として選ばないことが要点です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。ヒノキは、この4材の中で比重が最大となる材料ではありません。最も大きいものはシラカシです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "answer_official_label",
+      "say": "ここでは4材の相対的な比較を問うており、比重の具体的な数値を選ぶ問題ではありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "シラカシ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "ヒノキ",
+      "error_span": "ヒノキ",
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "ヤチダモ",
+      "error_span": "ヤチダモ",
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "キリ",
+      "error_span": "キリ",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    }
+  ]
+}

@@ -1,0 +1,244 @@
+{
+  "question_id": "shika-ishi-2026-annual-mondai-b-q18",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-02b_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-02seitou.pdf"
+  },
+  "original": {
+    "prompt": "AED について正しいのはどれか。1 つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "心静止に有効である。"
+      },
+      {
+        "label_official": "b",
+        "text": "小児には使用できない。"
+      },
+      {
+        "label_official": "c",
+        "text": "使用は医療従事者に限られる。"
+      },
+      {
+        "label_official": "d",
+        "text": "心電図解析中は胸骨圧迫を中断する。"
+      },
+      {
+        "label_official": "e",
+        "text": "心臓ペースメーカ装着患者への使用を避ける。"
+      }
+    ],
+    "answer_official_label": "d"
+  },
+  "ask": {
+    "text": "エーイーディーについて正しいのはどれか。1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。自動体外式除細動器。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーイーディーについて正しいのはどれか。1つ選べ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー。心静止に有効である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー。小児には使用できない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー。使用は医療従事者に限られる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー。心電図解析中は胸骨圧迫を中断する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー。心臓ペースメーカ装着患者への使用を避ける。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エーイーディーについて正しいのはどれか。1つ選べ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解はディー。心電図解析中は胸骨圧迫を中断する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "answer_official_label",
+      "say": "エーイーディーが自動で心電図を解析している間は、接触による解析の乱れを避けるため胸骨圧迫を一時中断する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "エー。心静止は除細動適応のショック可能波形ではない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[b]",
+      "say": "ビー。小児にも適切なパッド、設定で使用できる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[c]",
+      "say": "シー。一般市民もエーイーディーを使用できる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[e]",
+      "say": "イー。ペースメーカ装着者にも使用でき、パッド位置を機器直上から避ける。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "answer_official_label",
+      "say": "エーイーディーが自動で心電図を解析している間は、接触による解析の乱れを避けるため胸骨圧迫を一時中断する。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "心静止に有効である",
+      "error_span": "心静止に有効である",
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "小児には使用できない",
+      "error_span": "小児には使用できない",
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "使用は医療従事者に限られる",
+      "error_span": "使用は医療従事者に限られる",
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "correct",
+      "judgement_span": "心電図解析中は胸骨圧迫を中断する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "incorrect",
+      "judgement_span": "心臓ペースメーカ装着患者への使用を避ける",
+      "error_span": "心臓ペースメーカ装着患者への使用を避ける",
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "AED",
+      "meaning": "英字の読み",
+      "reading": "エーイーディー"
+    }
+  ]
+}

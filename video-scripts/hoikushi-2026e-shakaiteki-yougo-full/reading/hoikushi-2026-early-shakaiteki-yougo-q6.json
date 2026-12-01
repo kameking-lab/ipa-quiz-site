@@ -1,0 +1,264 @@
+{
+  "question_id": "hoikushi-2026-early-shakaiteki-yougo-q6",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.hoyokyo.or.jp/08AP3-1.pdf",
+    "answer_url": "https://www.hoyokyo.or.jp/exam/pasttest/08-1.html",
+    "law_reference_date": "2026-04-18"
+  },
+  "original": {
+    "prompt": "次のうち、「児童養護施設入所児童等調査の概要（令和5年2月1日現在）」（こども家庭庁）に関する記述として、適切なものを2つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ファミリーホームに委託されている子どもの約8割が保護者などから虐待を受けた経験がある。"
+      },
+      {
+        "label_official": "2",
+        "text": "児童自立支援施設に入所する子どもの「心身の状況」で「該当あり」のうち、反応性愛着障害が最も多い。"
+      },
+      {
+        "label_official": "3",
+        "text": "乳児院における「養護問題発生理由」は、「その他」を除くと、「母の精神疾患等」「母の放任・怠だ」「母の虐待・酷使」の順に多い。"
+      },
+      {
+        "label_official": "4",
+        "text": "児童養護施設における「入所時の保護者の状況」では、「両親ともいない」「両親とも不明」を合わせて約3割である。"
+      },
+      {
+        "label_official": "5",
+        "text": "里親に委託されている子どもの「家族との交流関係」では、「交流あり」よりも「交流なし」の方が多い。"
+      }
+    ],
+    "answer_official_label": [
+      "3",
+      "5"
+    ]
+  },
+  "ask": {
+    "text": "児童養護施設入所児童等調査の概要、令和5年2月1日現在について、適切なものを2つ選びなさい。",
+    "direction": "correct",
+    "selection": "count"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。社会的養護の実態調査。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のうち、児童養護施設入所児童等調査の概要、令和5年2月1日現在、こども家庭庁、に関する記述として、適切なものを2つ選びなさい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ファミリーホームに委託されている子どもの約8割が保護者などから虐待を受けた経験がある。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。児童自立支援施設に入所する子どもの、心身の状況、で、該当あり、のうち、反応性愛着障害が最も多い。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。乳児院における、養護問題発生理由、は、その他、を除くと、母の精神疾患等、母の放任、怠だ、母の虐待、酷使、の順に多い。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。児童養護施設における、入所時の保護者の状況、では、両親ともいない、両親とも不明、を合わせて約3割である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。里親に委託されている子どもの、家族との交流関係、では、交流あり、よりも、交流なし、の方が多い。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "児童養護施設入所児童等調査の概要、令和5年2月1日現在について、適切なものを2つ選びなさい。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は3番と5番。乳児院の養護問題発生理由の順位。里親委託中の子どもでは家族との交流なしの方が多い。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": [
+        "3",
+        "5"
+      ]
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "answer_official_label",
+      "say": "乳児院の、養護問題発生理由、は、その他、を除くと、母の精神疾患等が最も多く、次いで母の放任、怠だ、母の虐待、酷使の順になっています。乳児院では母親側の要因が上位を占めるのが特徴です。里親に委託されている子どもの、家族との交流関係、では、交流なし、が、交流あり、を上回っています。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": [
+        "3",
+        "5"
+      ]
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。ファミリーホームに委託されている子どものうち、虐待経験あり、は56.8パーセントで、約6割です。約8割、ではありません。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。児童自立支援施設の、心身の状況、複数回答、で最も多いのは注意欠陥多動性障害、エーディーエイチディー、の42.3パーセントで、次いで広汎性発達障害、自閉症スペクトラム、の39.4パーセントです。反応性愛着障害は10.5パーセントで、最も多いわけではありません、割合はいずれも入所児童総数に対するものです。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。児童養護施設の、入所時の保護者の状況、では、両親またはひとり親がいる子どもが大半で、両親ともいない、両親とも不明、を合わせても約3割には及びません。社会的養護の子どもの多くに保護者がいることは、よく問われるポイントです。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "summary",
+      "source_ref": "answer_official_label",
+      "say": "里親に委託されている子どもの、家族との交流関係、では、交流なし、が、交流あり、を上回っています。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ファミリーホームに委託されている子どもの約8割が保護者などから虐待を受けた経験がある",
+      "error_span": "ファミリーホームに委託されている子どもの約8割が保護者などから虐待を受けた経験がある",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "児童自立支援施設に入所する子どもの「心身の状況」で「該当あり」のうち、反応性愛着障害が最も多い",
+      "error_span": "児童自立支援施設に入所する子どもの「心身の状況」で「該当あり」のうち、反応性愛着障害が最も多い",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "乳児院における「養護問題発生理由」は、「その他」を除くと、「母の精神疾患等」「母の放任・怠だ」「母の虐待・酷使」の順に多い",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "児童養護施設における「入所時の保護者の状況」では、「両親ともいない」「両親とも不明」を合わせて約3割である",
+      "error_span": "児童養護施設における「入所時の保護者の状況」では、「両親ともいない」「両親とも不明」を合わせて約3割である",
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "里親に委託されている子どもの「家族との交流関係」では、「交流あり」よりも「交流なし」の方が多い",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "数値の単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "ADHD",
+      "meaning": "英字の読み",
+      "reading": "エーディーエイチディー"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正誤の判断に用いた資料",
+      "source": "https://www.cfa.go.jp/assets/contents/node/basic_page/field_ref_resources/8aba23f3-abb8-4f95-8202-f0fd487fbe16/5c104d63/20240229_policies_shakaiteki-yougo_86.pdf"
+    },
+    {
+      "claim": "正誤の判断に用いた資料",
+      "source": "https://www.cfa.go.jp/policies/shakaiteki-yougo/reserch/Children_in_foster_care"
+    }
+  ]
+}
