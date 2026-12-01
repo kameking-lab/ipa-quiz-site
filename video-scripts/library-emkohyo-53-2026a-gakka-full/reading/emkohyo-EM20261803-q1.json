@@ -1,0 +1,233 @@
+{
+  "question_id": "emkohyo-EM20261803-q1",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.exam.or.jp/wp-content/uploads/2026/08/EM20261803.pdf#page=2",
+    "answer_url": "https://www.exam.or.jp/wp-content/uploads/2026/08/EM20261803.pdf#page=2"
+  },
+  "original": {
+    "prompt": "25℃、１気圧における環境空気中のメタノールの質量濃度が130mg･m⁻³であるとき、その体積分率（ppm）に最も近いものは、次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "50 ppm"
+      },
+      {
+        "label_official": "2",
+        "text": "100 ppm"
+      },
+      {
+        "label_official": "3",
+        "text": "200 ppm"
+      },
+      {
+        "label_official": "4",
+        "text": "300 ppm"
+      },
+      {
+        "label_official": "5",
+        "text": "400 ppm"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "メタノールの体積分率に最も近いものはどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。メタノール濃度の換算。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "25度、1気圧における環境空気中のメタノールの質量濃度が130ミリグラム毎立方メートルであるとき、その体積分率、ピーピーエム、に最も近いものは、選択肢のうちどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、50ピーピーエム。",
+      "transform_codes": [
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、100ピーピーエム。",
+      "transform_codes": [
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、200ピーピーエム。",
+      "transform_codes": [
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、300ピーピーエム。",
+      "transform_codes": [
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、400ピーピーエム。",
+      "transform_codes": [
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "メタノールの体積分率に最も近いものはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s9",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。100ピーピーエムです。",
+      "transform_codes": [
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "25度、1気圧で1モルの気体が占める体積は約24点45リットルで、メタノールのモル質量は1モルあたり約32点04グラムです。130に24点45を掛けて32点04で割ると、約99点2ピーピーエムです。最も近い値は100ピーピーエムです。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "気体の質量濃度を体積分率に直すには、温度と圧力に応じたモル体積を使います。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "50 ppm",
+      "error_span": "50 ppm",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "100 ppm",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "200 ppm",
+      "error_span": "200 ppm",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "300 ppm",
+      "error_span": "300 ppm",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "400 ppm",
+      "error_span": "400 ppm",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "次のうち",
+      "meaning": "選択肢を指す参照",
+      "reading": "選択肢のうち"
+    },
+    {
+      "literal": "mg･m⁻³",
+      "meaning": "濃度・比の単位",
+      "reading": "ミリグラム毎立方メートル"
+    },
+    {
+      "literal": "℃",
+      "meaning": "数値に付く単位",
+      "reading": "度"
+    },
+    {
+      "literal": "ppm",
+      "meaning": "単位または量の記号",
+      "reading": "ピーピーエム"
+    },
+    {
+      "literal": " ppm",
+      "meaning": "数値に付く単位",
+      "reading": "ピーピーエム"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "25℃・1気圧のモル体積24.45 L/molとメタノールのモル質量32.04 g/molで換算すると約99 ppmになり、最も近いのは100 ppmである。",
+      "source": "https://www.mhlw.go.jp/houdou/0107/h0724-1c.html"
+    },
+    {
+      "claim": "25℃・1気圧のモル体積24.45 L/molとメタノールのモル質量32.04 g/molで換算すると約99 ppmになり、最も近いのは100 ppmである。",
+      "source": "https://anzeninfo.mhlw.go.jp/anzen/gmsds/67-56-1.html"
+    }
+  ]
+}

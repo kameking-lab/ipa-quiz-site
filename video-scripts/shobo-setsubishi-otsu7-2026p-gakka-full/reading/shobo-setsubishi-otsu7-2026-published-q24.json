@@ -1,0 +1,233 @@
+{
+  "question_id": "shobo-setsubishi-otsu7-2026-published-q24",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.shoubo-shiken.or.jp/pdf_files/shoubou_otsu.pdf#page=9",
+    "answer_url": "https://www.shoubo-shiken.or.jp/pdf_files/shoubou_otsu.pdf#page=23"
+  },
+  "original": {
+    "prompt": "下の図の回路におけるA-B間の合成抵抗値として、正しいものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "2Ω"
+      },
+      {
+        "label_official": "2",
+        "text": "4Ω"
+      },
+      {
+        "label_official": "3",
+        "text": "6Ω"
+      },
+      {
+        "label_official": "4",
+        "text": "8Ω"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "端子エーと端子ビーの間の合成抵抗値として、正しいものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。回路の合成抵抗。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s2",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "説明した図の回路における端子エーと端子ビーの間の合成抵抗値として、正しいものは選択肢のうちどれか。",
+      "transform_codes": [
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s4",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "電気抵抗をつないだ回路図です。端子エーから2オームの抵抗を通ると3オームと6オームの二つの枝に分かれ、枝が再び合流して端子ビーにつながります。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s5",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、2オーム。",
+      "transform_codes": [
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s6",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、4オーム。",
+      "transform_codes": [
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s7",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、6オーム。",
+      "transform_codes": [
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s8",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、8オーム。",
+      "transform_codes": [
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s9",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "端子エーと端子ビーの間の合成抵抗値として、正しいものはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。4オームです。",
+      "transform_codes": [
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "並列の部分は、3と6をかけた値を、3と6を足した値で割って2オームです。端子エー側の2オームを直列分として足すと、4オームになります。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。2オームは並列部だけの合成抵抗であり、直列の2オームを含まない。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "枝分かれした部分を並列抵抗として先にまとめ、直列の抵抗を足します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "2Ω",
+      "error_span": "2Ω",
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "4Ω",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "6Ω",
+      "error_span": "6Ω",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "8Ω",
+      "error_span": "8Ω",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "下の図の",
+      "meaning": "図を特定する参照",
+      "reading": "説明した図の"
+    },
+    {
+      "literal": "次のうち",
+      "meaning": "選択肢を指す参照",
+      "reading": "選択肢のうち"
+    },
+    {
+      "literal": "A-B",
+      "meaning": "回路の両端子",
+      "reading": "端子エーと端子ビーの"
+    },
+    {
+      "literal": "Ω",
+      "meaning": "数値に付く単位",
+      "reading": "オーム"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "電気抵抗をつないだ回路図です。端子エーから2オームの抵抗を通ると3オームと6オームの二つの枝に分かれ、枝が再び合流して端子ビーにつながります。",
+      "source": "/images/questions/shobo-setsubishi-published/otsu-page-09.webp"
+    }
+  ]
+}

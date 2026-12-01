@@ -1,0 +1,303 @@
+{
+  "question_id": "emkohyo-EM20261803-q8",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.exam.or.jp/wp-content/uploads/2026/08/EM20261803.pdf#page=6",
+    "answer_url": "https://www.exam.or.jp/wp-content/uploads/2026/08/EM20261803.pdf#page=6"
+  },
+  "original": {
+    "prompt": "有害物質の物性に関する次の記述のうち、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "塩化ビニルは、常温、常圧で気体である。"
+      },
+      {
+        "label_official": "2",
+        "text": "1,4-ジオキサンは、水に任意の割合で溶解する。"
+      },
+      {
+        "label_official": "3",
+        "text": "ナフタレンは、常温、常圧で固体であるが、昇華性があり、１気圧下で常温から温度を上げていっても、液体となることはない。"
+      },
+      {
+        "label_official": "4",
+        "text": "二硫化炭素は、水より密度が大きい。"
+      },
+      {
+        "label_official": "5",
+        "text": "玉ずいやメノウは、石英の微細結晶が集まったものであり、その粉じんは遊離けい酸含有率の測定対象である。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "有害物質の物性について、誤っているものはどれですか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。有害物質の物性。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "有害物質の物性に関する次の記述のうち、誤っているものはどれか。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、塩化ビニルは、常温、常圧で気体である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、1、4位のジオキサンは、水に任意の割合で溶解する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、ナフタレンは、常温、常圧で固体であるが、昇華性があり、1気圧下で常温から温度を上げていっても、液体となることはない。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、二硫化炭素は、水より密度が大きい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、玉ずいやメノウは、石英の微細結晶が集まったものであり、その粉じんは遊離けい酸含有率の測定対象である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "有害物質の物性について、誤っているものはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s9",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。ナフタレンは、常温、常圧で固体であるが、昇華性があり、1気圧下で常温から温度を上げていっても、液体となることはない。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "ナフタレンのモデルエスディーエスは、室温で昇華するとしつつ、融点を80度、沸点を218度としている。1気圧で常温から温度を上げると、80度で融けて液体になり、218度で沸騰する。昇華性があっても液体にならないわけではないので、この記述が誤りです。",
+      "transform_codes": [
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。職場のあんぜんサイトの塩化ビニルのモデルエスディーエスは、物理状態を、気体、とし、沸点をマイナス13点4度としている。沸点が常温より低いので、常温、常圧では気体です。",
+      "transform_codes": [
+        "number_unit",
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。環境省の化学物質の環境リスク評価は、1、4位のジオキサンの水溶性を、任意の割合で溶解、としている。水と任意の割合で混ざり合うという記述と一致します。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。二硫化炭素のモデルエスディーエスは比重、相対密度を1点2632、20度、4度、としている。4度の水を1とした値が1より大きいので、二硫化炭素は水より密度が大きい。",
+      "transform_codes": [
+        "number_unit",
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番。奈良国立博物館の用語解説は、瑪瑙を玉髄、石英の微小結晶の集合体、の一種としている。厚労省の作業環境測定結果報告書の様式では、遊離けい酸含有率を石英、クリストバライト、トリジマイトの含有率の合計として求めるので、石英の微細結晶からなる玉ずいやメノウの粉じんも遊離けい酸含有率の測定対象になる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "液体となることはない、とする。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "塩化ビニルは、常温、常圧で気体である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "1,4-ジオキサンは、水に任意の割合で溶解する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "ナフタレンは、常温、常圧で固体であるが、昇華性があり、１気圧下で常温から温度を上げていっても、液体となることはない。",
+      "error_span": "ナフタレンは、常温、常圧で固体であるが、昇華性があり、１気圧下で常温から温度を上げていっても、液体となることはない。",
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "二硫化炭素は、水より密度が大きい。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "玉ずいやメノウは、石英の微細結晶が集まったものであり、その粉じんは遊離けい酸含有率の測定対象である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "4-",
+      "meaning": "化学名の位置番号",
+      "reading": "4位の"
+    },
+    {
+      "literal": "℃",
+      "meaning": "数値に付く単位",
+      "reading": "度"
+    },
+    {
+      "literal": "SDS",
+      "meaning": "略語・記号の読み",
+      "reading": "エスディーエス"
+    },
+    {
+      "literal": "-",
+      "meaning": "正負の符号",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "3.4",
+      "meaning": "小数点",
+      "reading": "3点4"
+    },
+    {
+      "literal": "1.2",
+      "meaning": "小数点",
+      "reading": "1点2"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "ナフタレンは室温で昇華するが、融点は80℃なので1気圧で加熱すれば液体になる。「液体となることはない」とする肢3が誤りである。",
+      "source": "https://anzeninfo.mhlw.go.jp/anzen/gmsds/75-01-4.html"
+    },
+    {
+      "claim": "ナフタレンは室温で昇華するが、融点は80℃なので1気圧で加熱すれば液体になる。「液体となることはない」とする肢3が誤りである。",
+      "source": "https://www.env.go.jp/chemi/report/h15-01/pdf/chap01/02-2/09.pdf"
+    },
+    {
+      "claim": "ナフタレンは室温で昇華するが、融点は80℃なので1気圧で加熱すれば液体になる。「液体となることはない」とする肢3が誤りである。",
+      "source": "https://anzeninfo.mhlw.go.jp/anzen/gmsds/91-20-3.html"
+    },
+    {
+      "claim": "ナフタレンは室温で昇華するが、融点は80℃なので1気圧で加熱すれば液体になる。「液体となることはない」とする肢3が誤りである。",
+      "source": "https://anzeninfo.mhlw.go.jp/anzen/gmsds/75-15-0.html"
+    },
+    {
+      "claim": "ナフタレンは室温で昇華するが、融点は80℃なので1気圧で加熱すれば液体になる。「液体となることはない」とする肢3が誤りである。",
+      "source": "https://shosointen-glossary.narahaku.go.jp/meno/"
+    },
+    {
+      "claim": "ナフタレンは室温で昇華するが、融点は80℃なので1気圧で加熱すれば液体になる。「液体となることはない」とする肢3が誤りである。",
+      "source": "https://www.mhlw.go.jp/bunya/roudoukijun/anzeneisei17/dl/21.pdf"
+    },
+    {
+      "claim": "ナフタレンは室温で昇華するが、融点は80℃なので1気圧で加熱すれば液体になる。「液体となることはない」とする肢3が誤りである。",
+      "source": "https://www.mhlw.go.jp/web/t_doc?dataId=74087000"
+    }
+  ]
+}
