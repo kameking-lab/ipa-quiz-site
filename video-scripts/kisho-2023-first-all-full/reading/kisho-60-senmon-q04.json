@@ -1,0 +1,275 @@
+{
+  "question_id": "kisho-60-senmon-q04",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jmbsc.or.jp/jp/examination/z/cwfe_60_z_collection.zip",
+    "answer_url": "https://www.jmbsc.or.jp/jp/examination/z/cwfe_60_z_collection.zip"
+  },
+  "original": {
+    "prompt": "気象庁の数値予報モデルで計算される次の量 A〜D のうち、パラメタリゼーションに\nより計算される量の組み合わせとして正しいものを、下記の①〜⑤の中から１つ選べ。\nA 雲による長波放射にともなう加熱量・冷却量\nB コリオリ力による風の変化量\nC 大気境界層の乱流による顕熱・潜熱の輸送量\nD 格子スケールの上昇流による気温の断熱的な変化量",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "A、C"
+      },
+      {
+        "label_official": "2",
+        "text": "B、D"
+      },
+      {
+        "label_official": "3",
+        "text": "A、B、C"
+      },
+      {
+        "label_official": "4",
+        "text": "A、C、D"
+      },
+      {
+        "label_official": "5",
+        "text": "B、C、D"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "パラメタリゼーションで計算される量の正しい組み合わせを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q4.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。数値予報の物理過程。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "気象庁の数値予報モデルで計算される次の量エーからディーのうち、パラメタリゼーションにより計算される量の組み合わせとして正しいものを、1番から5番の中から1つ選べ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c03",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "記述エー。雲による長波放射にともなう加熱量、冷却量記述ビー。コリオリ力による風の変化量記述シー。大気境界層の乱流による顕熱、潜熱の輸送量記述ディー。格子スケールの上昇流による気温の断熱的な変化量。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーとシー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q4.c05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ビーとディー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q4.c06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エーとビーとシー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q4.c07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エーとシーとディー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q4.c08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ビーとシーとディー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q4.c09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "パラメタリゼーションで計算される量の正しい組み合わせを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c10",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は1番、エーとシー。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q4.c11",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "数値予報モデルは、大気を格子に分けて計算します。パラメタリゼーションとは、直接表せない働きを近似して入れる方法です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の内容を振り返ります。エーとシー。エーの雲は、格子より細かな分布でも大気を熱したり冷やしたりします。シーの乱流は、細かな空気の渦が熱や水蒸気を運ぶことです。いずれも格子の中での効果を近似します。ビーのコリオリ力は地球の回転による力です。ディーの上昇は格子で表せる大きさなので、この2つは運動の式で扱えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q4.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "格子の計算だけで直接求めにくい雲の放射や小さな乱れは、近似して取り入れます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "A、C",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q4.c12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "B、D",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q4.c12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "A、B、C",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q4.c12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "A、C、D",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q4.c12"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "B、C、D",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q4.c12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "①",
+      "meaning": "1番",
+      "reading": "1番"
+    },
+    {
+      "literal": "⑤",
+      "meaning": "5番",
+      "reading": "5番"
+    },
+    {
+      "literal": "〜",
+      "meaning": "から",
+      "reading": "から"
+    },
+    {
+      "literal": "・",
+      "meaning": "、",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q4.c11",
+        "q4.c12"
+      ],
+      "kind": "compare",
+      "title": "数値予報の物理過程",
+      "rows": [
+        [
+          "近似する物理過程",
+          "雲の放射加熱・境界層の乱流"
+        ],
+        [
+          "力や格子の動き",
+          "コリオリ力・格子規模の上昇"
+        ]
+      ],
+      "progressive": false,
+      "caption": "近似する物理過程を確認"
+    }
+  ]
+}

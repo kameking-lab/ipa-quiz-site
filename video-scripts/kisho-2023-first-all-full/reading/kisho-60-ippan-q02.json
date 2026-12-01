@@ -1,0 +1,495 @@
+{
+  "question_id": "kisho-60-ippan-q02",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jmbsc.or.jp/jp/examination/z/cwfe_60_z_collection.zip",
+    "answer_url": "https://www.jmbsc.or.jp/jp/examination/z/cwfe_60_z_collection.zip"
+  },
+  "original": {
+    "prompt": "気圧が 1000hPa、温度 26°C、水蒸気の混合比 12.4 g/kg の地表近くの空気塊の持ち\n上げ凝結高度と、その高度まで持ち上げたときの空気塊の飽和水蒸気圧の組み合わせと\nして適切なものを、下記の①〜⑤の中から 1 つ選べ。ただし、乾燥断熱減率は 10°C/km\nとし、\n温度と飽和水蒸気圧の関係、     及び高度と気圧の関係は以下の表で与えられている。\nまた、水蒸気の混合比は次の式で近似できるとする。\n水蒸気の混合比[g/kg]＝620 × 水蒸気分圧[hPa] / 気圧[hPa]\n表:温度と飽和水蒸気圧の関係\n温度[°C]      14 15                  16     17    18    19     20     21\n飽和水蒸気圧[hPa] 16             17     18     19    21    22     23     25\n\n表:高度と気圧の関係\n高度[m]     500            600    700     800   900   1000   1100   1200\n気圧[hPa]            950   940    930     920   910   900    890    880\n\n持ち上げ凝結高度            飽和水蒸気圧",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "800 m              21 hPa"
+      },
+      {
+        "label_official": "2",
+        "text": "800 m              20 hPa"
+      },
+      {
+        "label_official": "3",
+        "text": "1000 m              20 hPa"
+      },
+      {
+        "label_official": "4",
+        "text": "1000 m              18 hPa"
+      },
+      {
+        "label_official": "5",
+        "text": "1200 m              16 hPa"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "持ち上げ凝結高度と飽和水蒸気圧の組み合わせで、適切なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q2.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。持ち上げ凝結高度。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.c02",
+      "role": "figure_notice",
+      "source_ref": "fig1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "気圧が 1000ヘクトパスカル、温度 26度、水蒸気の混合比 12.4キログラムあたりグラムの地表近くの空気塊の持ち上げ凝結高度と、その高度まで持ち上げたときの空気塊の飽和水蒸気圧の組み合わせとして適切なものを、1番から5番の中から 1 つ選べ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.c04",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "ただし、乾燥断熱減率は 1キロメートルあたり10度とし、温度と飽和水蒸気圧の関係、及び高度と気圧の関係は問題の表で与えられている。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.c05",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "また、水蒸気の混合比は次の式で近似できるとする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.c06",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "水蒸気の混合比は、620に、水蒸気分圧を気圧で割った割合をかけた値です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.c07",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "混合比の単位は乾燥空気1キログラムあたりグラム、分圧と気圧はヘクトパスカルです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.c08",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "温度と飽和水蒸気圧の表です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.c09",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "14度で16、15度で17、16度で18、17度で19ヘクトパスカルです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.c10",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "18度で21、19度で22、20度で23、21度で25ヘクトパスカルです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.c11",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "高度と気圧の表です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.c12",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "500メートルで950、600メートルで940、700メートルで930、800メートルで920ヘクトパスカルです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.c13",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "900メートルで910、1000メートルで900、1100メートルで890、1200メートルで880ヘクトパスカルです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.c14",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "選択肢は、持ち上げ凝結高度、飽和水蒸気圧の順です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.c15",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "温度と飽和水蒸気圧の表、および高度と気圧の表があります。各行の値は同じ順で対応しています。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.c16",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。持ち上げ凝結高度は800メートル、飽和水蒸気圧は21ヘクトパスカル。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q2.c17",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。持ち上げ凝結高度は800メートル、飽和水蒸気圧は20ヘクトパスカル。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q2.c18",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。持ち上げ凝結高度は1000メートル、飽和水蒸気圧は20ヘクトパスカル。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q2.c19",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。持ち上げ凝結高度は1000メートル、飽和水蒸気圧は18ヘクトパスカル。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q2.c20",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。持ち上げ凝結高度は1200メートル、飽和水蒸気圧は16ヘクトパスカル。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q2.c21",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "持ち上げ凝結高度と飽和水蒸気圧の組み合わせで、適切なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.c22",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は4番、持ち上げ凝結高度は1000メートル、飽和水蒸気圧は18ヘクトパスカル。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q2.c23",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "凝結とは、水蒸気が水滴になることです。持ち上げ凝結高度は、空気の上昇で初めて水滴ができる高さです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.c24",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は地上の気圧1000ヘクトパスカル、気温26度です。混合比は1キログラムあたり12.4グラムです。水滴ができる前は、上がる高さ1キロメートルにつき10度下がります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.c25",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の内容を振り返ります。持ち上げ凝結高度は1000メートル、飽和水蒸気圧は18ヘクトパスカル。上昇中に凝結がなければ、混合比は変わりません。1000メートル上がると気温は26引く10で16度です。その高さの気圧は表で900ヘクトパスカルです。分圧は900かける12.4割る620で18ヘクトパスカルです。16度の飽和値も18なので、ここで水滴ができます。800メートルでは18度の飽和値21に分圧18.4が届きません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q2.c26",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "混合比から求めた水蒸気分圧が、飽和水蒸気圧と初めて等しくなる高さを探します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "800 m              21 hPa",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q2.c25"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "800 m              20 hPa",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q2.c25"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "1000 m              20 hPa",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q2.c25"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "1000 m              18 hPa",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q2.c25"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "1200 m              16 hPa",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q2.c25"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "①",
+      "meaning": "1番",
+      "reading": "1番"
+    },
+    {
+      "literal": "⑤",
+      "meaning": "5番",
+      "reading": "5番"
+    },
+    {
+      "literal": "g/kg",
+      "meaning": "キログラムあたりグラム",
+      "reading": "キログラムあたりグラム"
+    },
+    {
+      "literal": "hPa",
+      "meaning": "ヘクトパスカル",
+      "reading": "ヘクトパスカル"
+    },
+    {
+      "literal": "°C",
+      "meaning": "度",
+      "reading": "度"
+    },
+    {
+      "literal": "〜",
+      "meaning": "から",
+      "reading": "から"
+    },
+    {
+      "literal": "m",
+      "meaning": "メートル",
+      "reading": "メートル"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "温度と飽和水蒸気圧の表、および高度と気圧の表があります。各行の値は同じ順で対応しています。"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "imageUrl": "/images/kisho/r60/question/gakka(ippan)/p002.webp"
+    }
+  ],
+  "imageUrls": [
+    "/images/kisho/r60/question/gakka(ippan)/p002.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q2.c23",
+        "q2.c24",
+        "q2.c25"
+      ],
+      "kind": "calc",
+      "title": "持ち上げ凝結高度",
+      "rows": [
+        [
+          "気温",
+          "26 − 10 × 1 ＝ 16℃"
+        ],
+        [
+          "水蒸気分圧",
+          "900 × 12.4 ÷ 620 ＝ 18 hPa"
+        ],
+        [
+          "表の飽和水蒸気圧",
+          "16℃で18 hPa"
+        ]
+      ],
+      "progressive": true,
+      "caption": "気温を確認",
+      "pinned_numbers": [
+        [
+          "地上の気圧",
+          "1,000 hPa"
+        ],
+        [
+          "地上の気温",
+          "26℃"
+        ],
+        [
+          "混合比",
+          "12.4 g/kg"
+        ],
+        [
+          "乾燥断熱減率",
+          "10℃/km"
+        ]
+      ]
+    }
+  ]
+}
