@@ -1,0 +1,207 @@
+{
+  "question_id": "dokugeki-chiba-2026-tokutei-08",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.chiba.lg.jp/yakumu/dokugeki/documents/r8mondai3-tokutei.pdf",
+    "answer_url": "https://www.pref.chiba.lg.jp/yakumu/dokugeki/documents/r8kaitou3-tokutei.pdf"
+  },
+  "original": {
+    "prompt": "問１ 次の各設問に答えなさい。\n\n（８）毒物及び劇物取締法第二十二条第一項、同法施行令第四十一条及び第四\n十二条の規定に照らし、業務上取扱者としての届出が必要な事業の組合せ\nとして、正しいものを下欄から一つ選びなさい。\nア シアン化ナトリウムを使用して電気めっきを行う事業\nイ クレゾールを使用して清掃を行う事業\nウ 亜砒\n酸ナトリウムを使用してねずみの駆除を行う事業\nエ シアン化カリウムを使用して金属熱処理を行う事業",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "（ア・イ）"
+      },
+      {
+        "label_official": "2",
+        "text": "（ア・エ）"
+      },
+      {
+        "label_official": "3",
+        "text": "（イ・ウ）"
+      },
+      {
+        "label_official": "4",
+        "text": "（イ・エ）"
+      },
+      {
+        "label_official": "5",
+        "text": "（ウ・エ）"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "毒物及び劇物取締法と同法施行令上、届出が必要な事業の正しい組合せを一つ選びます。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。業務上取扱者の届出。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "毒物及び劇物取締法第二十二条第一項、同法施行令第四十一条及び第四十二条の規定に照らし、業務上取扱者としての届出が必要な事業の組合せとして、正しいものを選択肢から一つ選びなさい。記述ア。シアン化ナトリウムを使用して電気めっきを行う事業。記述イ。クレゾールを使用して清掃を行う事業。記述ウ。亜砒酸ナトリウムを使用してねずみの駆除を行う事業。記述エ。シアン化カリウムを使用して金属熱処理を行う事業。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。記述ア、記述イ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。記述ア、記述エ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。記述イ、記述ウ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。記述イ、記述エ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。記述ウ、記述エ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "毒物及び劇物取締法と同法施行令上、届出が必要な事業の正しい組合せを一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。記述ア、記述エです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "アは正。シアン化ナトリウムを使用する電気めっき事業は業務上取扱者の届出対象です。イは誤。クレゾールを使う清掃事業はこの届出対象の事業に含まれない。ウは誤。ねずみ駆除について届出対象となるのは無機シアン化合物を使う事業であり、亜砒酸ナトリウム使用という記述ではない。エは正。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "summary-11",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "シアン化カリウムを使用する金属熱処理事業は届出対象です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "（ア・イ）",
+      "error_span": "（ア・イ）",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "（ア・エ）",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "（イ・ウ）",
+      "error_span": "（イ・ウ）",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "（イ・エ）",
+      "error_span": "（イ・エ）",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "（ウ・エ）",
+      "error_span": "（ウ・エ）",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "アは正。シアン化ナトリウムを使用する電気めっき事業は業務上取扱者の届出対象です。イは誤。クレゾールを使う清掃事業はこの届出対象の事業に含まれない。ウは誤。ねずみ駆除について届出対象となるのは無機シアン化合物を使う事業であり、亜砒酸ナトリウム使用という記述ではない。エは正。",
+      "source": [
+        "https://laws.e-gov.go.jp/law/325AC0000000303",
+        "https://laws.e-gov.go.jp/law/330CO0000000261",
+        "https://laws.e-gov.go.jp/law/326M50000100004"
+      ]
+    }
+  ]
+}
