@@ -1,0 +1,267 @@
+{
+  "question_id": "mekki2-2023-early-gakka-b-008",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B27-%E3%82%81%E3%81%A3%E3%81%8D%EF%BC%88%E9%9B%BB%E6%B0%97%E3%82%81%E3%81%A3%E3%81%8D%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=5",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B27-%E3%82%81%E3%81%A3%E3%81%8D%EF%BC%88%E9%9B%BB%E6%B0%97%E3%82%81%E3%81%A3%E3%81%8D%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "めっき液を加熱するため単相200V、2kWのヒータを使用した。このヒータの抵抗値(Ω)として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "1Ω"
+      },
+      {
+        "label_official": "ロ",
+        "text": "2Ω"
+      },
+      {
+        "label_official": "ハ",
+        "text": "10Ω"
+      },
+      {
+        "label_official": "ニ",
+        "text": "20Ω"
+      }
+    ],
+    "answer_official_label": "ニ"
+  },
+  "ask": {
+    "text": "ヒーターの抵抗について、適切なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q33.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問33。ヒーターの抵抗。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q33.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "めっき液を加熱するため単相200ボルト、2キロワットのヒータを使用した。このヒータの抵抗値、オーム、として、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q33.03",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。1オーム。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q33.04",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。2オーム。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q33.05",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。10オーム。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ハ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q33.06",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。20オーム。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ニ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q33.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ヒーターの抵抗について、適切なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q33.08",
+      "role": "reveal",
+      "source_ref": "choices[ニ]",
+      "say": "正解はニ。20オームです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "q33.09",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニは、「20オーム」という内容でした。条件は電圧200ボルト、電力2キロワットです。2キロワットは2000ワットです。ヒーターの電力は電圧の2乗を抵抗で割った値です。抵抗を求めるには、200の2乗を2000で割ります。答えは20オームです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "q33.10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、「1オーム」という内容でした。この抵抗値ではPイコールVの2乗とRより40キロワットとなり、条件と異なります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q33.11",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロは、「2オーム」という内容でした。この抵抗値では20キロワットとなります。kWをWに直して計算する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q33.12",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハは、「10オーム」という内容でした。10オームでは4キロワットであり、2キロワットの条件にならありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q33.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ワットに単位をそろえて、電圧の2乗を電力で割ります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "1Ω",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q33.10"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "2Ω",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q33.11"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "10Ω",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q33.12"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "correct",
+      "judgement_span": "20Ω",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q33.09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q33.09",
+        "q33.13"
+      ],
+      "kind": "calc",
+      "title": "ヒーターの抵抗",
+      "rows": [
+        [
+          "電力の換算",
+          "2 kW = 2,000 W"
+        ],
+        [
+          "抵抗",
+          "200² ÷ 2,000 = 20 Ω"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "電圧200 V",
+        "電力2 kW"
+      ],
+      "caption": "ヒーターの抵抗の計算"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "V",
+      "meaning": "数値の単位",
+      "reading": "ボルト"
+    },
+    {
+      "literal": "kW",
+      "meaning": "数値の単位",
+      "reading": "キロワット"
+    },
+    {
+      "literal": "Ω",
+      "meaning": "単位",
+      "reading": "オーム"
+    },
+    {
+      "literal": "²",
+      "meaning": "累乗の指数",
+      "reading": "の2乗"
+    },
+    {
+      "literal": "=",
+      "meaning": "等値",
+      "reading": "イコール"
+    },
+    {
+      "literal": "/",
+      "meaning": "組合せの区切り",
+      "reading": "と"
+    }
+  ]
+}
