@@ -1,0 +1,253 @@
+{
+  "question_id": "kenchiku-bankin1-2023-early-gakka-b-021",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B24-%E5%BB%BA%E7%AF%89%E6%9D%BF%E9%87%91%EF%BC%88%E3%83%80%E3%82%AF%E3%83%88%E6%9D%BF%E9%87%91%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=7",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B24-%E5%BB%BA%E7%AF%89%E6%9D%BF%E9%87%91%EF%BC%88%E3%83%80%E3%82%AF%E3%83%88%E6%9D%BF%E9%87%91%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "文中の( )内に当てはまる数値として、正しいものはどれか。",
+    "conditions": [
+      "公共建築工事標準仕様書(機械設備工事編)によれば、排煙ダクトに防火ダンパーを取り付ける場合、温度ヒューズの作動温度は、( )℃とする。"
+    ],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "72"
+      },
+      {
+        "label_official": "ロ",
+        "text": "180"
+      },
+      {
+        "label_official": "ハ",
+        "text": "240"
+      },
+      {
+        "label_official": "ニ",
+        "text": "280"
+      }
+    ],
+    "answer_official_label": "ニ"
+  },
+  "ask": {
+    "text": "公共建築工事標準仕様書の機械設備工事編によれば、作動温度として、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q46.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問46。排煙ダクトの温度ヒューズ。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "q46.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "文中の空欄に当てはまる数値として、正しいものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "q46.c03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "公共建築工事標準仕様書、機械設備工事編によれば、排煙ダクトに防火ダンパーを取り付ける場合、温度ヒューズの作動温度は、空欄度とする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "q46.c04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "い。72度。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q46.c05",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ろ。180度。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q46.c06",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "は。240度。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q46.c07",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "に。280度。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "q46.c08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "公共建築工事標準仕様書の機械設備工事編によれば、作動温度として、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "q46.c09",
+      "role": "reveal",
+      "source_ref": "choices[ニ]",
+      "say": "正解はに。280度。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "q46.c10",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "にの肢は「280度」でした。温度ヒューズは、決めた温度で溶け、空気の通り道を閉じるきっかけになる部品です。排煙ダクトでは熱い煙を通すため、作動温度を280度と定めます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "q46.c11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "いの肢は「72度」でした。一般空調用の温度と、排煙ダクト用の指定を区別します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q46.c12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "排煙ダクト用の防火ダンパーには、排煙時の用途に合う温度ヒューズを使います。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "72",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q46.c11"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "180",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q46.c10"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "240",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q46.c10"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "correct",
+      "judgement_span": "280",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q46.c10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "( )",
+      "meaning": "空欄の位置",
+      "reading": "空欄"
+    },
+    {
+      "literal": "空欄°Cと",
+      "meaning": "空欄に入る数値の単位",
+      "reading": "空欄度と"
+    },
+    {
+      "literal": "イ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "い"
+    },
+    {
+      "literal": "ロ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "ろ"
+    },
+    {
+      "literal": "ハ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "は"
+    },
+    {
+      "literal": "ニ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "に"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q46.c10",
+        "q46.c12"
+      ],
+      "kind": "compare",
+      "title": "排煙ダクトの温度ヒューズ",
+      "rows": [
+        [
+          "一般空調用の例",
+          "72 ℃"
+        ],
+        [
+          "排煙ダクト用の指定",
+          "280 ℃"
+        ]
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "排煙ダクトの温度ヒューズ",
+      "source": "https://www.mlit.go.jp/gobuild/content/001879206.pdf"
+    }
+  ]
+}

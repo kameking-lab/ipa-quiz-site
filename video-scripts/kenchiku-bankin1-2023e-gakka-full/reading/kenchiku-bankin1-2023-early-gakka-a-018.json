@@ -1,0 +1,165 @@
+{
+  "question_id": "kenchiku-bankin1-2023-early-gakka-a-018",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B24-%E5%BB%BA%E7%AF%89%E6%9D%BF%E9%87%91%EF%BC%88%E3%83%80%E3%82%AF%E3%83%88%E6%9D%BF%E9%87%91%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B24-%E5%BB%BA%E7%AF%89%E6%9D%BF%E9%87%91%EF%BC%88%E3%83%80%E3%82%AF%E3%83%88%E6%9D%BF%E9%87%91%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "公共建築工事標準仕様書(機械設備工事編)によれば、風量調節ダンパーの可動羽根は、平行翼である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "公共建築工事標準仕様書の機械設備工事編によれば、風量調節ダンパーの羽根の記述は正しいですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q18.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。風量調節ダンパーの羽根。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "q18.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "公共建築工事標準仕様書、機械設備工事編によれば、風量調節ダンパーの可動羽根は、平行翼である。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "q18.c03",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q18.c04",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q18.c05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "公共建築工事標準仕様書の機械設備工事編によれば、風量調節ダンパーの羽根の記述は正しいですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "q18.c06",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。この記述は誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q18.c07",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "「公共建築工事標準仕様書、機械設備工事編によれば、風量調節ダンパーの可動羽根は、平行翼である」という文でした。ダンパーは、管の中を通る空気の量などを変える板です。仕様書の風量調節用では、隣同士の羽根が反対向きに回る対向翼を使います。同じ向きに回る平行翼とは区別します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q18.c08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "軸を回したときに、隣の羽根がどちらへ動くかが違います。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "公共建築工事標準仕様書(機械設備工事編)によれば、風量調節ダンパーの可動羽根は、平行翼である。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q18.c07"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "公共建築工事標準仕様書(機械設備工事編)によれば、風量調節ダンパーの可動羽根は、平行翼である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q18.c07"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q18.c07",
+        "q18.c08"
+      ],
+      "kind": "compare",
+      "title": "風量調節ダンパーの羽根",
+      "rows": [
+        [
+          "対向翼",
+          "隣の羽根が反対向きに回る"
+        ],
+        [
+          "平行翼",
+          "羽根が同じ向きに回る"
+        ]
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "風量調節ダンパーの羽根",
+      "source": "https://www.mlit.go.jp/gobuild/content/001879206.pdf"
+    }
+  ]
+}

@@ -1,0 +1,262 @@
+{
+  "question_id": "kenchiku-bankin1-2023-early-gakka-b-007",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B24-%E5%BB%BA%E7%AF%89%E6%9D%BF%E9%87%91%EF%BC%88%E3%83%80%E3%82%AF%E3%83%88%E6%9D%BF%E9%87%91%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=5",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B24-%E5%BB%BA%E7%AF%89%E6%9D%BF%E9%87%91%EF%BC%88%E3%83%80%E3%82%AF%E3%83%88%E6%9D%BF%E9%87%91%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "文中の( )内に当てはまる語句として、適切なものはどれか。",
+    "conditions": [
+      "プレスブレーキで鋼板を曲げ加工した場合、( )が生じるのは、鋼板の曲げ部の外側では曲げ線方向に縮み、内側では伸びが生じるためである。"
+    ],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "割れ"
+      },
+      {
+        "label_official": "ロ",
+        "text": "しわ"
+      },
+      {
+        "label_official": "ハ",
+        "text": "そり"
+      },
+      {
+        "label_official": "ニ",
+        "text": "スプリングバック"
+      }
+    ],
+    "answer_official_label": "ハ"
+  },
+  "ask": {
+    "text": "鋼板を曲げたときの変形について、適切なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q32.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問32。鋼板を曲げたときの変形。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "q32.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "文中の空欄に当てはまる語句として、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "q32.c03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "プレスブレーキで鋼板を曲げ加工した場合、空欄が生じるのは、鋼板の曲げ部の外側では曲げ線方向に縮み、内側では伸びが生じるためである。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "q32.c04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "い。割れ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q32.c05",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ろ。しわ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q32.c06",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "は。そり。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q32.c07",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "に。スプリングバック。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "q32.c08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "鋼板を曲げたときの変形について、適切なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "q32.c09",
+      "role": "reveal",
+      "source_ref": "choices[ハ]",
+      "say": "正解はは。そり。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q32.c10",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "はの肢は「そり」でした。曲げた線に沿って、外側の部分は縮み、内側の部分は伸びます。両側で変わる長さが異なるため、板が曲げ線に沿って反ります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q32.c11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "いの肢は「割れ」でした。外側の引張りひずみが限界を超えるなどして生じ、記述の変形とは異なります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q32.c12",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ろの肢は「しわ」でした。面内の圧縮で波打つ変形で、ここで説明する反りとは異なります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q32.c13",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "にの肢は「スプリングバック」でした。除荷後の弾性回復を指し、記述の原因とは異なります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "q32.c14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "曲げ線に沿った伸び縮みが、板のそりを生みます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "割れ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q32.c11"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "しわ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q32.c12"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "correct",
+      "judgement_span": "そり",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q32.c10"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "スプリングバック",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q32.c13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "( )",
+      "meaning": "空欄の位置",
+      "reading": "空欄"
+    },
+    {
+      "literal": "イ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "い"
+    },
+    {
+      "literal": "ロ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "ろ"
+    },
+    {
+      "literal": "ハ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "は"
+    },
+    {
+      "literal": "ニ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "に"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q32.c10",
+        "q32.c14"
+      ],
+      "kind": "compare",
+      "title": "鋼板を曲げたときの変形",
+      "rows": [
+        [
+          "そり",
+          "曲げ線方向の変形"
+        ],
+        [
+          "スプリングバック",
+          "加工の力を除いた後の戻り"
+        ]
+      ]
+    }
+  ]
+}
