@@ -108,7 +108,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、3番。引張応力度の算定に用いる変数は、断面二次半径です。",
+      "say": "正解は3番です。引張応力度の計算に使うのは断面積です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "軸方向の引張応力度は、引張力を断面積で割って求める。断面二次半径は、圧縮材の有効座屈長さから細長比を求める際に用いる。",
+      "say": "3番の「引張応力度と断面二次半径」の組は誤りです。引張応力度は、引っ張る力を断面積で割った値です。断面二次半径は、圧縮材の曲がりやすさを調べる細長比に使います。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -124,7 +124,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、長方形断面のせん断応力度の式には梁幅が入る。",
+      "say": "1番の「せん断応力度と梁幅」は妥当です。せん断は、隣り合う面をずらす力です。梁の幅はその力を受ける断面の広さに関わります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -132,7 +132,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、曲げの縁応力度は曲げモーメントを断面係数で割って求める。",
+      "say": "2番の「縁応力度と断面係数」は妥当です。曲げの強さを、断面の形から求めた断面係数で割ると、端の応力度が出ます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -140,7 +140,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、細長比は圧縮材の座屈しやすさを表す。",
+      "say": "4番の「座屈応力度と細長比」も妥当です。座屈とは、細長い部材を押したとき横へ折れ曲がる現象です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -148,7 +148,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "引張り、曲げ、せん断、座屈では、使う断面の性質がそれぞれ異なります。",
+      "say": "まっすぐ引く計算では断面積、押して曲がる座屈では細長比を使います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -157,7 +157,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "梁のせん断応力度の算定 — 梁幅",
+      "judgement_span": "梁幅",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -167,7 +167,7 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "縁応力度の算定 — 断面係数",
+      "judgement_span": "断面係数",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -177,8 +177,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "引張応力度の算定 — 断面二次半径",
-      "error_span": "引張応力度の算定 — 断面二次半径",
+      "judgement_span": "断面二次半径",
+      "error_span": "断面二次半径",
       "reason_mode": "detailed",
       "covered_by": [
         "s09"
@@ -187,12 +187,49 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "座屈応力度の算定 — 細長比",
+      "judgement_span": "細長比",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "s12"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "部材の力に合う変数",
+      "rows": [
+        [
+          "引張応力度",
+          "断面積"
+        ],
+        [
+          "せん断応力度",
+          "梁幅など"
+        ],
+        [
+          "曲げの縁応力度",
+          "断面係数"
+        ],
+        [
+          "座屈応力度",
+          "細長比"
+        ]
+      ],
+      "caption": "力のかかり方で選ぶ",
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2,
+        "s12": 3
+      }
     }
   ]
 }

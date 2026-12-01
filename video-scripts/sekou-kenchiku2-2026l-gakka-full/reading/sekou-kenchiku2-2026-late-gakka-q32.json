@@ -108,7 +108,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、2番。各作業の全体工期に与える影響度が把握しやすいです。",
+      "say": "正解は2番です。横棒だけでは、全体の工期への影響を読み取りにくいです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "作業間の依存関係や余裕日数を直接把握しにくい。",
+      "say": "2番の「全体工期への影響が分かりやすい」は誤りです。バーチャートでは、各作業の日程を横棒で表します。どの作業が次の作業を待たせるかは、棒だけでは分かりにくいです。4番の「細かく分けすぎると作業間の関係を把握しにくい」はそのとおりです。棒を増やしても、つながりまでは表されません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -124,7 +124,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、開始日と終了日をカレンダー上の横棒から読める。",
+      "say": "1番の「作業にかかる日数と日程が分かりやすい」は妥当です。横棒の両端が開始日と終了日を示します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -132,7 +132,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、調整で複数の横棒が動くと、関連する日程を個別に修正する必要がある。",
+      "say": "3番の「作業間の調整で修正しにくい」も妥当です。ある作業を動かすと、関係する作業の棒も個別に直す必要があります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -140,7 +140,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "作業間の依存関係や余裕日数を直接把握しにくい。",
+      "say": "横棒は各作業の日程を読むのに向き、作業どうしのつながりは別に確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -149,7 +149,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "各作業の所要日数や施工日程が把握しやすい。",
+      "judgement_span": "各作業の所要日数や施工日程",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -159,8 +159,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "各作業の全体工期に与える影響度が把握しやすい。",
-      "error_span": "各作業の全体工期に与える影響度が把握しやすい。",
+      "judgement_span": "全体工期に与える影響度が把握しやすい",
+      "error_span": "全体工期に与える影響度が把握しやすい",
       "reason_mode": "detailed",
       "covered_by": [
         "s09"
@@ -169,7 +169,7 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "作業間調整に伴う修正がしにくい。",
+      "judgement_span": "作業間調整に伴う修正がしにくい",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -179,12 +179,30 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "工程表に示す作業を細分化しすぎると，作業間の関係が把握しにくい。",
+      "judgement_span": "作業間の関係が把握しにくい",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s09"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "バーチャートで分かること",
+      "rows": [
+        [
+          "読みやすい",
+          "作業ごとの開始日・終了日・期間"
+        ],
+        [
+          "読み取りにくい",
+          "依存関係・全体の工期への影響"
+        ]
+      ],
+      "caption": "横棒だけでは作業のつながりは見えにくい"
     }
   ]
 }

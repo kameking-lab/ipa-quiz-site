@@ -111,7 +111,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、3番。工程計画上のマイルストーン、管理日、は、工程上の重要な区切りを避けて設定するという選択肢です。",
+      "say": "正解は3番です。マイルストーンは工程の重要な区切りに設定します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -119,7 +119,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "重要な区切りに設定して、その達成を管理する。",
+      "say": "3番の「工程の重要な区切りを避ける」は誤りです。マイルストーンは、重要な作業の完了などを確認する管理日です。いつまでに到達するかを予定に入れます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -127,7 +127,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、施工の干渉を避けられる範囲で並行化し、工期を確保する。",
+      "say": "1番の「外構を本体工事と並行できるか検討」は妥当です。建物の周りの工事を、互いの作業の邪魔にならない日程にします。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -135,7 +135,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、撤去できる日が分かれば、同じ型枠や支保工を次の工区に回せる。",
+      "say": "2番の「型枠を残す期間を考えて転用」は妥当です。固まるまで必要な板や支柱は、外せる日から次に回せます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -143,7 +143,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、資材や人員の調達条件を把握し、実行可能な日程にする。",
+      "say": "4番の「人員や資材、機材の調達状況を考える」も妥当です。必要な人や物が届く日に合わせると、実行できる計画になります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -151,7 +151,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "重要な区切りに設定して、その達成を管理する。",
+      "say": "工程表には着手日や完了日とともに、達成を確かめる重要な日を置きます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -160,7 +160,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "外構工事の工程計画では，工事期間確保のため，本体工事と並行して施工ができるよう検討する。",
+      "judgement_span": "本体工事と並行して施工",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -170,7 +170,7 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "型枠工事の工程計画では，型枠存置期間を考慮して，せき板や支保工の転用を検討する。",
+      "judgement_span": "型枠存置期間を考慮",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -180,8 +180,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "工程計画上のマイルストーン（管理日）は，工程上の重要な区切りを避けて設定する。",
-      "error_span": "工程計画上のマイルストーン（管理日）は，工程上の重要な区切りを避けて設定する。",
+      "judgement_span": "重要な区切りを避けて設定",
+      "error_span": "重要な区切りを避けて設定",
       "reason_mode": "detailed",
       "covered_by": [
         "s09"
@@ -190,12 +190,34 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "工程計画に当たっては，工事を行う地域の労務，資材，機材等の調達状況を考慮する。",
+      "judgement_span": "労務，資材，機材等の調達状況",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "s12"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "timeline",
+      "title": "工程の管理日",
+      "rows": [
+        [
+          "作業の開始",
+          "人員・資材を確保"
+        ],
+        [
+          "重要な区切り",
+          "マイルストーンを設定"
+        ],
+        [
+          "次の作業",
+          "完了や転用可能日を確認"
+        ]
+      ],
+      "caption": "重要な区切りの達成を管理"
     }
   ]
 }

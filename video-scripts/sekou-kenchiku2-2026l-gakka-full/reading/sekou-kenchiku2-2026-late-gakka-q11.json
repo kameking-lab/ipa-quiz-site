@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、3番。梁の下側に描かれ、エーでゼロ、シーまで直線的に増加し、ビーに向けて直線的に減少する図です。",
+      "say": "正解は3番です。梁の下側で、シーからビーに向けて小さくなる図です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "自由端エーでは曲げモーメントはゼロです。エーからシーの間は上向きの荷重ピーで大きさが直線的に増えます。シーからビーの間では下向きの2ピーが加わるので傾きが反転し、ビーではシーでの値の半分になります。引張側は梁の下側です。",
+      "say": "3番の「下側に描き、エーからシーで増え、ビーに向けて減る」が正しいです。エーに上向きのピー、シーに下向きの2ピーです。エーからシーは全長の3分の2、シーからビーは3分の1です。エーの曲げはゼロです。シーではピーにエーからの距離をかけます。シーを越えると、2ピーが逆に梁を回します。力の合計の向きが反転するので、図の傾きも逆になります。ビーでは曲げの大きさがシーの半分です。梁の引っ張られる面は下側なので、下に描きます。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、大きさの折れ方は合うが、引張側と上下が逆である。",
+      "say": "1番の「上側で、シーを過ぎて減る」は、増減は合っています。引っ張られる面を上としたところが違います。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -152,7 +152,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、上下が逆で、シーからビーを一定としている点も異なる。",
+      "say": "2番の「上側で、シーからビーまで一定」は二点違います。引張側は下で、シーからビーの間も曲げは変わります。",
       "transform_codes": [
         "label"
       ],
@@ -162,7 +162,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、下側に描く点は合うが、シーからビーの曲げモーメントは一定にならない。",
+      "say": "4番の「下側で、シーからビーまで一定」は、下側は合っています。シーより右では、上向きピーと下向き2ピーの合計はゼロになりません。",
       "transform_codes": [
         "label"
       ],
@@ -172,7 +172,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "集中荷重の位置で曲げモーメント図の傾きが変わり、図は引張側に描きます。",
+      "say": "荷重がかかる位置で図の傾きが変わり、曲げの向きで図を描く側が決まります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -181,8 +181,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "梁の上側に描かれ、Aでゼロ、Cまで直線的に増加し、Bに向けて直線的に減少する図",
-      "error_span": "梁の上側に描かれ、Aでゼロ、Cまで直線的に増加し、Bに向けて直線的に減少する図",
+      "judgement_span": "梁の上側に描かれ",
+      "error_span": "梁の上側に描かれ",
       "reason_mode": "brief",
       "covered_by": [
         "s12"
@@ -191,8 +191,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "梁の上側に描かれ、Aでゼロ、Cまで直線的に増加し、CからBまで一定の図",
-      "error_span": "梁の上側に描かれ、Aでゼロ、Cまで直線的に増加し、CからBまで一定の図",
+      "judgement_span": "CからBまで一定",
+      "error_span": "CからBまで一定",
       "reason_mode": "brief",
       "covered_by": [
         "s13"
@@ -201,7 +201,7 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "梁の下側に描かれ、Aでゼロ、Cまで直線的に増加し、Bに向けて直線的に減少する図",
+      "judgement_span": "梁の下側に描かれ、Aでゼロ",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
@@ -211,8 +211,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "梁の下側に描かれ、Aでゼロ、Cまで直線的に増加し、CからBまで一定の図",
-      "error_span": "梁の下側に描かれ、Aでゼロ、Cまで直線的に増加し、CからBまで一定の図",
+      "judgement_span": "CからBまで一定",
+      "error_span": "CからBまで一定",
       "reason_mode": "brief",
       "covered_by": [
         "s14"
@@ -253,5 +253,67 @@
       "meaning": "英字・変数",
       "reading": "ピー"
     }
-  ]
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "calc",
+      "title": "片持梁の曲げモーメント",
+      "rows": [
+        [
+          "A",
+          "0"
+        ],
+        [
+          "C",
+          "P × 2L/3 = 2PL/3"
+        ],
+        [
+          "B",
+          "P × L − 2P × L/3 = PL/3"
+        ],
+        [
+          "引張側",
+          "梁の下側"
+        ]
+      ],
+      "caption": "Cで傾きが反転する",
+      "progressive": true,
+      "pinned_numbers": [
+        "A：上向き P",
+        "C：下向き 2P",
+        "AC：2L/3",
+        "CB：L/3"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/sekou-kenchiku2/2026-late-q11.webp"
+  ],
+  "figure_regions": [
+    [
+      0.19,
+      0.005,
+      0.78,
+      0.49
+    ],
+    [
+      0.01,
+      0.49,
+      0.99,
+      0.67
+    ],
+    [
+      0.01,
+      0.74,
+      0.99,
+      0.98
+    ]
+  ],
+  "figure_focus": {
+    "1": 1,
+    "2": 1,
+    "3": 2,
+    "4": 2
+  }
 }

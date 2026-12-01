@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、2番。支点エーの垂直反力と支点ビーの垂直反力の比は1対2です。",
+      "say": "正解は2番です。支点エーとビーの反力は1対2です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "三角形の分布荷重を一つの合力に置き換えます。その位置は支点エーから梁の長さの3分の2です。支点エーのまわりのモーメントのつり合いから、支点ビーの反力は合力の3分の2です。鉛直方向の力のつり合いから、残りの3分の1が支点エーの反力になるので、1対2です。",
+      "say": "2番の「1対2」を、三角形に並ぶ荷重から求めます。梁の長さをエル、荷重の合計をダブリューとします。荷重はエーでゼロで、ビーに向かって増えます。荷重の合計は三角形の重心にかかると考えます。位置はエーから長さの3分の2です。エーを回すはたらきは、力と腕の長さの積です。ビーの反力は、腕の長さが梁全体のエルです。回すはたらきをつり合わせると、ビーは合計の3分の2です。残る3分の1をエーが支えます。1番の「1対3」はビー側を大きく見すぎです。3番の「2対1」と4番の「3対1」は、重い側が逆です。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "三角形の分布荷重は、その重心に作用する一つの荷重に置き換えられます。",
+      "say": "分布した荷重を1つの力に置き換え、力と回転のつり合いを使います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -155,9 +155,9 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "V_A：V_B＝1：3",
-      "error_span": "V_A：V_B＝1：3",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "1：3",
+      "error_span": "1：3",
+      "reason_mode": "brief",
       "covered_by": [
         "s11"
       ]
@@ -165,7 +165,7 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "V_A：V_B＝1：2",
+      "judgement_span": "1：2",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
@@ -175,9 +175,9 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "V_A：V_B＝2：1",
-      "error_span": "V_A：V_B＝2：1",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "2：1",
+      "error_span": "2：1",
+      "reason_mode": "brief",
       "covered_by": [
         "s11"
       ]
@@ -185,9 +185,9 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "V_A：V_B＝3：1",
-      "error_span": "V_A：V_B＝3：1",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "3：1",
+      "error_span": "3：1",
+      "reason_mode": "brief",
       "covered_by": [
         "s11"
       ]
@@ -237,5 +237,41 @@
       "meaning": "添字",
       "reading": "、添字ビー、"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "calc",
+      "title": "三角形荷重を支える反力",
+      "rows": [
+        [
+          "合力の位置",
+          "Aから2L/3"
+        ],
+        [
+          "Bの反力",
+          "V_B × L = W × 2L/3 → V_B = 2W/3"
+        ],
+        [
+          "Aの反力",
+          "V_A = W − 2W/3 = W/3"
+        ],
+        [
+          "反力の比",
+          "V_A : V_B = 1 : 2"
+        ]
+      ],
+      "caption": "荷重が多いBの反力が大きい",
+      "progressive": true,
+      "pinned_numbers": [
+        "梁の長さ L",
+        "合計荷重 W",
+        "A側は荷重0",
+        "合力はAから2L/3"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/sekou-kenchiku2/2026-late-q3.webp"
   ]
 }

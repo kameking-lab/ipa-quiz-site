@@ -110,7 +110,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、3番。ステンレス材において、研磨材で表面に長く連続した磨き目がつくように研磨した仕上げをビーエー というという選択肢です。",
+      "say": "正解は3番です。連続した磨き目はヘアライン仕上げです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -118,7 +118,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "連続した磨き目はヘアラインの特徴であり、ビーエーの名称には合わない。",
+      "say": "3番の「長く連続した磨き目を付けるのがビーエー」は誤りです。細い磨き目をそろえるのはヘアラインです。ビーエーは光沢のある仕上げです。",
       "transform_codes": [
         "label"
       ],
@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、皮膜を生成する段階で色を出す処理である。",
+      "say": "1番の「皮膜ができると同時に発色」は自然発色皮膜です。電気を使って表面に酸化皮膜をつくる処理の中で色が出ます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、陽極酸化皮膜と塗膜の双方を備える。",
+      "say": "2番の「陽極酸化のあとに塗装」は複合皮膜です。酸化皮膜の上に塗膜が重なります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、薬品による腐食を利用して模様を付ける。",
+      "say": "4番の「化学処理で図柄や模様」はエッチングです。薬品で表面の一部を変化させて模様をつけます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -152,7 +152,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "連続した磨き目はヘアラインの特徴であり、ビーエーの名称には合わない。",
+      "say": "ステンレスの仕上げは、磨き目、光沢、図柄のどれが特徴かを見ます。",
       "transform_codes": [
         "label"
       ],
@@ -163,7 +163,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "アルミニウム材において，陽極酸化皮膜の生成と同時に発色させた仕上げを自然発色皮膜という。",
+      "judgement_span": "同時に発色させた",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -173,7 +173,7 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "アルミニウム材において，陽極酸化処理の後，塗装を施した仕上げを陽極酸化塗装複合皮膜という。",
+      "judgement_span": "陽極酸化処理の後，塗装",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -183,8 +183,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ステンレス材において，研磨材で表面に長く連続した磨き目がつくように研磨した仕上げを BA という。",
-      "error_span": "ステンレス材において，研磨材で表面に長く連続した磨き目がつくように研磨した仕上げを BA という。",
+      "judgement_span": "仕上げを BA という",
+      "error_span": "仕上げを BA という",
       "reason_mode": "detailed",
       "covered_by": [
         "s09"
@@ -193,7 +193,7 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "ステンレス材において，化学処理により図柄や模様を施した仕上げをエッチングという。",
+      "judgement_span": "化学処理により図柄や模様",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -206,6 +206,28 @@
       "literal": "BA",
       "meaning": "英字・変数",
       "reading": "ビーエー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "ステンレスの表面仕上げ",
+      "rows": [
+        [
+          "ヘアライン",
+          "細く長い磨き目"
+        ],
+        [
+          "BA",
+          "光沢のある表面"
+        ],
+        [
+          "エッチング",
+          "化学処理で模様"
+        ]
+      ],
+      "caption": "長い磨き目はヘアライン"
     }
   ]
 }

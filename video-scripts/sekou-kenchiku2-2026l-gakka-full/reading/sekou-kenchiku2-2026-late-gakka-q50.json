@@ -112,7 +112,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、1番。連結散水設備は、消火設備であるという選択肢です。",
+      "say": "正解は1番です。連結散水設備は、消火活動上必要な施設に分類されます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "消火活動上必要な施設に該当する。",
+      "say": "1番の「連結散水設備は消火設備」は、法律上の区分として誤りです。消防隊が送水して消火活動に使う施設で、区分は消火活動上必要な施設です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、漏電による火災のおそれを知らせる警報設備である。",
+      "say": "2番の「漏電火災警報器は警報設備」は正しいです。電気が漏れた異常を検知して知らせます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、消火に使う水を貯める消防用水である。",
+      "say": "3番の「防火水槽は消防用水」も正しいです。火を消すために使う水を蓄えます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、避難のために使う器具であり、避難設備に含まれる。",
+      "say": "4番の「救助袋は避難設備」も正しいです。建物から避難するときに、人が下へ降りるための器具です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -152,7 +152,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "消火活動上必要な施設に該当する。",
+      "say": "設備の名前だけで決めず、消防法上の区分を役割と結び付けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -161,8 +161,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "連結散水設備は，消火設備である。",
-      "error_span": "連結散水設備は，消火設備である。",
+      "judgement_span": "消火設備である",
+      "error_span": "消火設備である",
       "reason_mode": "detailed",
       "covered_by": [
         "s09"
@@ -171,7 +171,7 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "漏電火災警報器は，警報設備である。",
+      "judgement_span": "警報設備である",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -181,7 +181,7 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "防火水槽は，消防用水である。",
+      "judgement_span": "消防用水である",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -191,7 +191,7 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "救助袋は，避難設備である。",
+      "judgement_span": "避難設備である",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -203,6 +203,43 @@
     {
       "claim": "消防法に基づく判定",
       "source": "https://laws.e-gov.go.jp/law/323AC1000000186?occasion_date=20260101"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "消防用設備等の法令上の区分",
+      "rows": [
+        [
+          "連結散水設備",
+          "消火活動上必要な施設"
+        ],
+        [
+          "漏電火災警報器",
+          "警報設備"
+        ],
+        [
+          "防火水槽",
+          "消防用水"
+        ],
+        [
+          "救助袋",
+          "避難設備"
+        ]
+      ],
+      "caption": "消防隊の活動を支える施設に着目",
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2,
+        "s12": 3
+      }
     }
   ]
 }

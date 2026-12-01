@@ -110,7 +110,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、1番。フラットスラブ構造は、腰壁が梁の役割を兼ねる構造であるという選択肢です。",
+      "say": "正解は1番です。フラットスラブは床を柱で直接支えます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -118,7 +118,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "フラットスラブの特徴は、梁を設けずに床版を柱で支える点にある。",
+      "say": "1番の「フラットスラブは腰壁が梁を兼ねる」は誤りです。スラブとは床をつくる板です。この方式では梁を設けず、床板から柱へ力を伝えます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、曲面の版を使って荷重を伝えるので、大空間を覆える。",
+      "say": "2番の「シェル構造は薄い曲面の板を使う」は妥当です。貝殻のような形で力を伝え、広い空間を覆います。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、先に圧縮を導入し、使用時に生じる引張を抑える。",
+      "say": "3番の「鋼材で先に圧縮力を入れる」も妥当です。荷重で引っ張られる部分の力を、その圧縮力で打ち消す考え方です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -142,7 +142,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、柱と梁の剛接合からなる骨組みで水平力に抵抗する。",
+      "say": "4番の「純ラーメンは柱と梁だけの骨組み」も妥当です。つなぎ目が回りにくい骨組みで地震などの横向きの力を受けます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -150,7 +150,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "フラットスラブの特徴は、梁を設けずに床版を柱で支える点にある。",
+      "say": "構造の名前は、力をどの部材に渡すかと結び付けて覚えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -159,8 +159,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "フラットスラブ構造は，腰壁が梁の役割を兼ねる構造である。",
-      "error_span": "フラットスラブ構造は，腰壁が梁の役割を兼ねる構造である。",
+      "judgement_span": "腰壁が梁の役割を兼ねる",
+      "error_span": "腰壁が梁の役割を兼ねる",
       "reason_mode": "detailed",
       "covered_by": [
         "s09"
@@ -169,7 +169,7 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "シェル構造は，薄く湾曲した版を用いた構造で，大きな空間をつくることができる。",
+      "judgement_span": "薄く湾曲した版を用いた構造",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -179,7 +179,7 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "プレストレストコンクリート構造は，PC 鋼材を用いて梁等のコンクリート部材に圧縮力を導入した構造である。",
+      "judgement_span": "コンクリート部材に圧縮力を導入",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -189,7 +189,7 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "純ラーメン構造は，柱と梁のみで構成された骨組みで地震力等の水平力に抵抗する構造である。",
+      "judgement_span": "柱と梁のみで構成された骨組み",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -202,6 +202,43 @@
       "literal": "PC",
       "meaning": "英字・変数",
       "reading": "ピーシー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "構造ごとの力の支え方",
+      "rows": [
+        [
+          "フラットスラブ",
+          "床板を柱で直接支持"
+        ],
+        [
+          "シェル",
+          "曲面の板で荷重を伝える"
+        ],
+        [
+          "プレストレスト",
+          "先に圧縮力を入れる"
+        ],
+        [
+          "純ラーメン",
+          "柱と梁の骨組みで水平力を受ける"
+        ]
+      ],
+      "caption": "梁があるかも見る",
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2,
+        "s12": 3
+      }
     }
   ]
 }

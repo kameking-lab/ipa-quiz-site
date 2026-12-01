@@ -111,7 +111,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、4番。光波測距儀を用いた測量において、反射プリズムの中心と反射位置のずれを考慮して、尺定数の補正を行ったです。",
+      "say": "正解は4番です。反射位置のずれはプリズム定数で補正します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -119,7 +119,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "反射プリズム固有のずれにはプリズム定数を使う。",
+      "say": "4番の「反射プリズムのずれに尺定数を使う」は誤りです。反射位置とプリズムの基準位置には固有のずれがあります。これを補う値はプリズム定数です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -127,7 +127,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、斜距離を水平距離に直すために傾斜補正を使う。",
+      "say": "1番の「高低差があるので傾斜を補正」は妥当です。斜めの距離を測ったとき、水平な距離に直します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -135,7 +135,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、鋼製巻尺は温度で伸縮するため、基準温度との差を補正する。",
+      "say": "2番の「真夏日に温度による補正をした」は妥当です。鋼の巻尺は温度が上がると伸び、目盛の間隔が少し変わります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -143,7 +143,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、測距儀の固有の加算誤差には器械定数を使う。",
+      "say": "3番の「器械固有の誤差に器械定数」は妥当です。光による距離計の固有のずれを補う値です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -151,7 +151,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "反射プリズム固有のずれにはプリズム定数を使う。",
+      "say": "巻尺の伸び、距離計のずれ、反射鏡のずれは、それぞれ別に補います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -160,7 +160,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "鋼製巻尺を用いた測量において，測定地点に高低差があったため，傾斜による補正を行った。",
+      "judgement_span": "傾斜による補正",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -170,7 +170,7 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "鋼製巻尺を用いた測量において，真夏日であったため，温度による補正を行った。",
+      "judgement_span": "温度による補正",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -180,7 +180,7 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "光波測距儀を用いた測量において，使用する器械の固有の誤差を考慮して，器械定数の補正を行った。",
+      "judgement_span": "器械定数の補正",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -190,12 +190,49 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "光波測距儀を用いた測量において，反射プリズムの中心と反射位置のずれを考慮して，尺定数の補正を行った。",
-      "error_span": "光波測距儀を用いた測量において，反射プリズムの中心と反射位置のずれを考慮して，尺定数の補正を行った。",
+      "judgement_span": "尺定数の補正",
+      "error_span": "尺定数の補正",
       "reason_mode": "detailed",
       "covered_by": [
         "s09"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "距離のずれを補う",
+      "rows": [
+        [
+          "反射位置",
+          "プリズム定数"
+        ],
+        [
+          "斜めに測った距離",
+          "傾斜補正"
+        ],
+        [
+          "巻尺の伸び",
+          "温度補正"
+        ],
+        [
+          "距離計自体のずれ",
+          "器械定数"
+        ]
+      ],
+      "caption": "何がずれたかを見極める",
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2,
+        "s12": 3
+      }
     }
   ]
 }

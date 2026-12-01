@@ -111,7 +111,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、3番。トレンチカット工法は、根切り工事の範囲が狭い場合に適しているです。",
+      "say": "正解は3番です。トレンチカット工法は広い掘削範囲に向きます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -119,7 +119,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "溝状の外周掘削と内側の掘削を分けるため、広い根切りに向く。",
+      "say": "3番の「根切りの範囲が狭い場合に適する」は誤りです。根切りとは基礎をつくるために地面を掘ることです。先に外周を溝状に掘り、外周の地下構造をつくります。その後で中央を掘るので、広い敷地に向く方法です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -127,7 +127,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、横矢板の継ぎ目などから水が通るため、地下水への対策が必要となる。",
+      "say": "1番の「親杭横矢板壁には遮水性がない」は妥当です。杭の間に板を並べても、継ぎ目から地下水が入ります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -135,7 +135,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、継手のある鋼矢板を連続させ、土留めと止水に使う。",
+      "say": "2番の「鋼矢板壁を止水壁に使う」は妥当です。鋼の板を継手でつないで、土と水を止めます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -143,7 +143,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、控えアンカーは壁頭の水平変位を抑える。",
+      "say": "4番の「控えアンカーで山留め壁頭部の変形を抑える」も妥当です。壁の上部が掘った側へ動くのを、外側に固定して抑えます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -151,7 +151,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "溝状の外周掘削と内側の掘削を分けるため、広い根切りに向く。",
+      "say": "土を支える壁も、地下水を止められるかは構造によって違います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -160,7 +160,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "親杭横矢板壁は，遮水性がなく，地下水位の高い地盤では地下水処理を併用する必要がある。",
+      "judgement_span": "遮水性がなく",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -170,7 +170,7 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "鋼矢板壁は，止水壁として軟弱地盤や地下水位の高い地盤に用いられる。",
+      "judgement_span": "止水壁として",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -180,8 +180,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "トレンチカット工法は，根切り工事の範囲が狭い場合に適している。",
-      "error_span": "トレンチカット工法は，根切り工事の範囲が狭い場合に適している。",
+      "judgement_span": "根切り工事の範囲が狭い場合",
+      "error_span": "根切り工事の範囲が狭い場合",
       "reason_mode": "detailed",
       "covered_by": [
         "s09"
@@ -190,12 +190,34 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "控えアンカー工法は，山留め壁頭部の変形を抑制したい場合に有効である。",
+      "judgement_span": "山留め壁頭部の変形を抑制",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "s12"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "steps",
+      "title": "トレンチカット工法",
+      "rows": [
+        [
+          "外周",
+          "溝のように掘る"
+        ],
+        [
+          "外周部の構築",
+          "地下の壁などを先につくる"
+        ],
+        [
+          "中央",
+          "あとで掘る"
+        ]
+      ],
+      "caption": "広い範囲の根切りに向く"
     }
   ]
 }

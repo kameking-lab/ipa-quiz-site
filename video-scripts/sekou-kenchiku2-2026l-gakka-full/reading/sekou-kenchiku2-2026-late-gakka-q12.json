@@ -110,7 +110,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、1番。単位水量が多いコンクリートは、乾燥収縮が小さいという選択肢です。",
+      "say": "正解は1番です。単位水量が多いと、乾燥収縮は大きくなります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -118,7 +118,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "単位水量の増加は乾燥収縮の増大につながる。",
+      "say": "1番の「水が多いと乾燥収縮が小さい」は逆です。単位水量はコンクリートの一定の体積に入れる水の量です。乾燥で失われる水が多いと、縮む量も増えやすくなります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、大気中の二酸化炭素などの影響でアルカリ性が失われる。",
+      "say": "2番の「二酸化炭素などが入り中性化する」は妥当です。コンクリートがもともと持つアルカリ性が徐々に弱まります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ひび割れの検討では、圧縮に比べて引張に弱い点が重要である。",
+      "say": "3番の「圧縮には強いが引張には弱い」も妥当です。引っ張られる部分のひび割れに気を配る理由です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -142,7 +142,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、連行した微細な空気泡が凍結時の水の膨張を緩和する。",
+      "say": "4番の「エーイー剤で凍結と融解に強くなる」も妥当です。細かい空気の泡が、水が凍って膨らむ力を逃がします。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -150,7 +150,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "単位水量の増加は乾燥収縮の増大につながる。",
+      "say": "水が抜けると縮み、凍ると膨らみます。どちらもひび割れに関わります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -159,8 +159,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "単位水量が多いコンクリートは，乾燥収縮が小さい。",
-      "error_span": "単位水量が多いコンクリートは，乾燥収縮が小さい。",
+      "judgement_span": "乾燥収縮が小さい",
+      "error_span": "乾燥収縮が小さい",
       "reason_mode": "detailed",
       "covered_by": [
         "s09"
@@ -169,7 +169,7 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "コンクリートの中性化は，大気中の二酸化炭素やその他の酸性物質の浸透によって徐々に進行する。",
+      "judgement_span": "二酸化炭素やその他の酸性物質の浸透",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -179,7 +179,7 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "コンクリートの引張強度は，圧縮強度に比べ，極めて小さい。",
+      "judgement_span": "引張強度は，圧縮強度に比べ，極めて小さい",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -189,7 +189,7 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "AE 剤を用いたコンクリートは，凍結融解作用に対する抵抗性が増す。",
+      "judgement_span": "凍結融解作用に対する抵抗性が増す",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -202,6 +202,28 @@
       "literal": "AE",
       "meaning": "英字・変数",
       "reading": "エーイー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "コンクリート内の水",
+      "rows": [
+        [
+          "乾燥",
+          "水が抜け、縮みやすくなる"
+        ],
+        [
+          "凍結",
+          "水が膨らみ、内部を押す"
+        ],
+        [
+          "AE剤",
+          "空気の泡が凍結の圧力を逃がす"
+        ]
+      ],
+      "caption": "水の変化を考える"
     }
   ]
 }

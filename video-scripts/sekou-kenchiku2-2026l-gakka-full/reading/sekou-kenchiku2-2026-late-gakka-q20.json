@@ -111,7 +111,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、3番。寒中コンクリート工事において、コンクリート温度の低下を防ぐため、加熱養生期間中は湿潤養生を行わないようにするという選択肢です。",
+      "say": "正解は3番です。加熱養生中も、コンクリートが乾かないようにします。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -119,7 +119,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "加熱で乾燥しやすくなるため、湿潤状態の維持が必要である。",
+      "say": "3番の「加熱養生期間中は湿潤養生をしない」は誤りです。養生は打った後のコンクリートを守ることです。暖めると水が蒸発しやすくなります。硬化に必要な水が失われないようにします。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -127,7 +127,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、普通ポルトランドセメント使用時の初期凍害を防ぐ温度管理に合う。",
+      "say": "1番の「5日間はコンクリート温度を2度以上に保つ」は、普通ポルトランドセメントを用いた場合の条件です。打設直後に凍るのを防ぎます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -135,7 +135,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、硬化初期の振動や衝撃は、付着や組織を損なうおそれがある。",
+      "say": "2番の「少なくとも1日間は振動や衝撃を加えない」は妥当です。固まり始めた組織が崩れないようにします。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -143,7 +143,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、早強セメントは早期に強度を得やすく、湿潤養生期間を短くできる。",
+      "say": "4番の「早強セメントなら湿潤養生期間を短くできる」も妥当です。普通セメントより早く強度が出ます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -151,7 +151,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "加熱で乾燥しやすくなるため、湿潤状態の維持が必要である。",
+      "say": "寒いときの養生では、温度を保つことと乾燥を防ぐことを両方行います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -160,7 +160,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "普通ポルトランドセメントを用いた場合，打込み後5日間はコンクリート温度を2℃ 以上に保たなければならない。",
+      "judgement_span": "打込み後5日間はコンクリート温度を2℃ 以上",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -170,7 +170,7 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "打込み後，少なくとも1日間はそのコンクリートに振動や衝撃を与えないようにしなければならない。",
+      "judgement_span": "少なくとも1日間",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -180,8 +180,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "寒中コンクリート工事において，コンクリート温度の低下を防ぐため，加熱養生期間中は湿潤養生を行わないようにする。",
-      "error_span": "寒中コンクリート工事において，コンクリート温度の低下を防ぐため，加熱養生期間中は湿潤養生を行わないようにする。",
+      "judgement_span": "湿潤養生を行わない",
+      "error_span": "湿潤養生を行わない",
       "reason_mode": "detailed",
       "covered_by": [
         "s09"
@@ -190,7 +190,7 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "早強ポルトランドセメントを用いた場合，普通ポルトランドセメントを用いた場合よりも湿潤養生期間を短くすることができる。",
+      "judgement_span": "湿潤養生期間を短くすることができる",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -203,6 +203,24 @@
       "literal": "℃",
       "meaning": "単位",
       "reading": "度"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "寒いときの養生",
+      "rows": [
+        [
+          "加熱",
+          "凍結を防ぎ温度を保つ"
+        ],
+        [
+          "湿潤養生",
+          "乾かさず硬化に必要な水を保つ"
+        ]
+      ],
+      "caption": "加熱中も水分の管理が必要"
     }
   ]
 }

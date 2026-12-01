@@ -126,7 +126,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、3番。支柱に使用したパイプサポートは、3本継ぎを限度としたです。",
+      "say": "正解は3番です。パイプサポートは3本以上つないで使えません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "パイプサポートは3本以上を継いで用いることはできません。3本継ぎを認めるという記述が最も不適当です。",
+      "say": "3番の「3本継ぎまで認める」は誤りです。パイプサポートは型枠を下から支える鋼管です。つないだ箇所が多いと、まっすぐ力を伝えにくくなります。3本以上をつないで使うことはできません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、上下階の支柱位置をそろえて荷重の伝達経路を確保する。",
+      "say": "1番の「上下階で支柱の位置をそろえる」は妥当です。上からの荷重を真下の支柱へ伝えやすくなります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -150,7 +150,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、斜面に対して荷重を受ける支柱の脚部には、傾きに合うキャンバーを用いる。",
+      "say": "2番の「斜めの床板に対して直角に支柱を立てる」は妥当です。キャンバーというくさびで、支柱の足元を斜めに合わせます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -158,7 +158,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、鋼管枠の層間に水平つなぎを設けて支保工を安定させる。",
+      "say": "4番の「最上層と5層以内ごとに水平つなぎ」も妥当です。階段状に重ねた枠が横へずれないようにします。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -166,7 +166,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、荷重は建枠の脚柱で受け、横架材への過大な曲げを避ける。",
+      "say": "5番の「横材でなく脚柱で荷重を受ける」は妥当です。荷重を支柱にまっすぐ通し、横材に余計な曲げを加えません。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -174,7 +174,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "3本継ぎは上限内ではなく、使用できない。",
+      "say": "つなぐ本数と荷重の通り道を確認して、型枠を支えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -183,7 +183,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "上下階の支柱は，できるだけ平面上の同一位置になるように設置した。",
+      "judgement_span": "上下階の支柱は，できるだけ平面上の同一位置",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -193,7 +193,7 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "階段の斜めスラブ部分の支柱は，脚部にキャンバーを用い，斜めスラブに対して直角に建て込んだ。",
+      "judgement_span": "斜めスラブに対して直角",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -203,8 +203,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "支柱に使用したパイプサポートは，3本継ぎを限度とした。",
-      "error_span": "支柱に使用したパイプサポートは，3本継ぎを限度とした。",
+      "judgement_span": "3本継ぎを限度",
+      "error_span": "3本継ぎを限度",
       "reason_mode": "detailed",
       "covered_by": [
         "s10"
@@ -213,7 +213,7 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "鋼管枠を支柱に使用した支保工は，最上層及び5層以内ごとに水平つなぎを設けた。",
+      "judgement_span": "最上層及び5層以内ごとに水平つなぎ",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -223,7 +223,7 @@
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "鋼管枠を支柱に使用した支保工は，荷重は建枠の脚柱部で直接受け，横架材で受けないようにした。",
+      "judgement_span": "建枠の脚柱部で直接受け",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -235,6 +235,32 @@
     {
       "claim": "パイプサポートを3本以上継いで用いない条件",
       "source": "https://laws.e-gov.go.jp/law/347M50002000032?occasion_date=20260101"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "型枠を支える決まり",
+      "rows": [
+        [
+          "パイプサポート",
+          "3本以上の継ぎは不可"
+        ],
+        [
+          "上下階の支柱",
+          "位置をそろえる"
+        ],
+        [
+          "鋼管枠のつなぎ",
+          "最上層と5層以内ごと"
+        ],
+        [
+          "鋼管枠の荷重",
+          "脚柱で直接受ける"
+        ]
+      ],
+      "caption": "力が真下に伝わる設置を考える"
     }
   ]
 }

@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、3番。おっかけだいせん継ぎ。両方の材の端に段があり、突起とくぼみがかみ合う形です。",
+      "say": "正解は3番です。図3は追掛大栓継ぎの形ではありません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -133,7 +133,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "追掛大栓継ぎは材を追掛け状にかみ合わせて大きな栓で固定します。3番に示されたのは、段と突起だけで組み合わさる形で、追掛大栓継ぎの納まりと異なります。",
+      "say": "3番の「追掛大栓継ぎ」という名前が違います。追掛大栓継ぎは長くかみ合わせ、大きな栓で固定します。図3では端の段と出っ張りがかみ合い、その大栓は描かれていません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -141,7 +141,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、図には材のかみ合わせと、その間に入れる栓が示されている。",
+      "say": "1番の「金輪継ぎ」は妥当です。材の端がかみ合い、間に細い栓を入れて締めます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -149,7 +149,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、材の端を斜めにそいで重ねる形状である。",
+      "say": "2番の「そぎ継ぎ」は妥当です。両側の木を斜めに削って、斜めの面を合わせる形です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -157,7 +157,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、段を設け、相手側の材を受ける納まりが示されている。",
+      "say": "4番の「台持継ぎ」は妥当です。片方の材に段を設け、相手の材を受ける台になります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -165,7 +165,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "継手の名を判断するときは、材の切り合わせと栓の位置をそれぞれ確かめましょう。",
+      "say": "木の継手は、合わせ面の形と、どんな栓を使うかで見分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -174,7 +174,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "金輪継ぎ（図1）",
+      "judgement_span": "金輪継ぎ",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -184,7 +184,7 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "そぎ継ぎ（図2）",
+      "judgement_span": "そぎ継ぎ",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -194,8 +194,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "追掛大栓継ぎ（図3）",
-      "error_span": "追掛大栓継ぎ（図3）",
+      "judgement_span": "追掛大栓継ぎ",
+      "error_span": "追掛大栓継ぎ",
       "reason_mode": "detailed",
       "covered_by": [
         "s11"
@@ -204,7 +204,7 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "台持継ぎ（図4）",
+      "judgement_span": "台持継ぎ",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -219,5 +219,56 @@
       "audio_mode": "overview",
       "gist_note": ""
     }
-  ]
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "figure_marks",
+      "title": "図3の継手",
+      "rows": [
+        [
+          "着目",
+          "段と出っ張りがかみ合う"
+        ],
+        [
+          "追掛大栓継ぎ",
+          "長いかみ合わせを大栓で固定"
+        ]
+      ],
+      "caption": "図3には大栓がない",
+      "marks": [
+        {
+          "box": [
+            0.08,
+            0.54,
+            0.4,
+            0.89
+          ]
+        }
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/sekou-kenchiku2/2026-late-q21.webp"
+  ],
+  "figure_regions": [
+    [
+      0.01,
+      0.01,
+      0.99,
+      0.48
+    ],
+    [
+      0.01,
+      0.47,
+      0.99,
+      0.98
+    ]
+  ],
+  "figure_focus": {
+    "1": 0,
+    "2": 0,
+    "3": 1,
+    "4": 1
+  }
 }

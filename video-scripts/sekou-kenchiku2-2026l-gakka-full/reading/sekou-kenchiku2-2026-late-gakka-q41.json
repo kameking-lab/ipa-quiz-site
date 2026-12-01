@@ -126,7 +126,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、4番。けい酸カルシウム板面の吸込み止めは、穴埋めやパテかいの後に塗布したです。",
+      "say": "正解は4番です。けい酸カルシウム板の吸込み止めは、穴埋めより先です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "吸込み止めを穴埋めやパテかいより先に施工する。",
+      "say": "4番の「吸込み止めを穴埋めやパテかいの後に塗る」は誤りです。けい酸カルシウム板は水分を吸いやすい下地です。先に吸い込みを抑え、その後で穴や小さな凹みを埋めます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、付着物をブラシで除去する処理である。",
+      "say": "1番の「亜鉛めっき面の付着物をワイヤーブラシで除く」は妥当です。表面の付着物を落として下地を整えます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -150,7 +150,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、油を溶剤で除去して塗膜の付着を確保する。",
+      "say": "2番の「鉄鋼面の油を石油系溶剤で除く」は妥当です。塗料の付き方を悪くする油を先に取り除きます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -158,7 +158,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、下地調整塗材でモルタル面の局部的な不陸を調整する。",
+      "say": "3番の「外壁モルタル面に下地調整塗材」は妥当です。パテかいとは、凹みなどを材料で埋めて平らにする作業です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -166,7 +166,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、節からの染み出しを防ぐ節止めを行い、その後にパテを充填する。",
+      "say": "5番の「木の節止めをパテ詰めより先に行う」も妥当です。木の節から樹脂などがにじみ出るのを先に抑えます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -174,7 +174,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "吸込み止めを穴埋めやパテかいより先に施工する。",
+      "say": "塗装前は、下地が吸ったりにじませたりするのを止めてから、凹みを埋めます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -183,7 +183,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "亜鉛めっき鋼面の付着物の除去には，ワイヤーブラシを用いた。",
+      "judgement_span": "ワイヤーブラシを用いた",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -193,7 +193,7 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "鉄鋼面に付着した油類の除去には，石油系溶剤を用いた。",
+      "judgement_span": "石油系溶剤を用いた",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -203,7 +203,7 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "外壁モルタル面のパテかいには，建築用下地調整塗材を用いた。",
+      "judgement_span": "建築用下地調整塗材",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -213,8 +213,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "けい酸カルシウム板面の吸込み止めは，穴埋めやパテかいの後に塗布した。",
-      "error_span": "けい酸カルシウム板面の吸込み止めは，穴埋めやパテかいの後に塗布した。",
+      "judgement_span": "穴埋めやパテかいの後",
+      "error_span": "穴埋めやパテかいの後",
       "reason_mode": "detailed",
       "covered_by": [
         "s10"
@@ -223,12 +223,34 @@
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "不透明塗料塗りとなる木部の節止めは，パテを充填する前に行った。",
+      "judgement_span": "パテを充填する前",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "s14"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "steps",
+      "title": "けい酸カルシウム板の下地処理",
+      "rows": [
+        [
+          "先",
+          "吸込み止めを塗る"
+        ],
+        [
+          "あと",
+          "穴埋め・パテかい"
+        ],
+        [
+          "仕上げ前",
+          "塗る面を整える"
+        ]
+      ],
+      "caption": "吸込み止めが先"
     }
   ]
 }

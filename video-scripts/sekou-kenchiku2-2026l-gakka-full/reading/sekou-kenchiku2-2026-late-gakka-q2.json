@@ -111,7 +111,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、2番。筋かいの端部は、柱と梁その他の横架材との仕口の部分を避けた位置に、釘等の金物で緊結するという選択肢です。",
+      "say": "正解は2番です。筋かいの端を仕口から離すのが誤りです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -119,7 +119,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "筋かいの端部は柱と横架材の仕口に近接して緊結する。",
+      "say": "2番の「仕口を避けた位置に筋かいの端を留める」は誤りです。仕口は柱と梁などが出会う継ぎ目です。斜め材である筋かいの端は、その近くでしっかり緊結します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -127,7 +127,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、圧縮を負担する木材の筋かいの断面条件に合っている。",
+      "say": "1番の「厚さ3センチ以上、幅9センチ以上」は妥当です。軸に沿って押される木の筋かいに求める原則の寸法です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -135,7 +135,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、水平構面が水平力を集めて耐力壁などに伝える。",
+      "say": "3番の「床などの水平剛性を高くする」は妥当です。床が変形しにくいと、横から受けた力を壁などへ伝えられます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -143,7 +143,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、三階建ての一階では、上階の荷重を負う主要な柱に小径の条件がある。",
+      "say": "4番の「柱の小径13.5センチ以上」も妥当です。3階建ての1階の主な柱では、断面の小さい方向の寸法に原則があります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -151,7 +151,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "筋かいの端部は柱と横架材の仕口に近接して緊結する。",
+      "say": "筋かいの端は柱と横材の接合部の近くで固定します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -160,7 +160,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "圧縮力を負担する木材の筋かいは，原則として，厚さ3cm 以上で幅9cm 以上とする。",
+      "judgement_span": "厚さ3cm 以上で幅9cm 以上",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -170,8 +170,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "筋かいの端部は，柱と梁その他の横架材との仕口の部分を避けた位置に，釘等の金物で緊結する。",
-      "error_span": "筋かいの端部は，柱と梁その他の横架材との仕口の部分を避けた位置に，釘等の金物で緊結する。",
+      "judgement_span": "仕口の部分を避けた位置",
+      "error_span": "仕口の部分を避けた位置",
       "reason_mode": "detailed",
       "covered_by": [
         "s09"
@@ -180,7 +180,7 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "床等の水平構面は，水平荷重を耐力壁や軸組に伝達できるよう水平剛性を十分に高くする。",
+      "judgement_span": "水平剛性を十分に高くする",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -190,7 +190,7 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "3階建ての建築物における1階の構造耐力上主要な部分である柱の断面は，原則として，小径13.5cm 以上とする。",
+      "judgement_span": "小径13.5cm 以上",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -203,6 +203,28 @@
       "literal": "cm",
       "meaning": "単位",
       "reading": "センチメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "steps",
+      "title": "横からの力を伝える",
+      "rows": [
+        [
+          "床",
+          "水平方向の力を受ける"
+        ],
+        [
+          "耐力壁",
+          "筋かいなどで力を負担"
+        ],
+        [
+          "筋かいの端",
+          "柱と梁の仕口の近くで緊結"
+        ]
+      ],
+      "caption": "力が次の部材に伝わる場所を読む"
     }
   ]
 }

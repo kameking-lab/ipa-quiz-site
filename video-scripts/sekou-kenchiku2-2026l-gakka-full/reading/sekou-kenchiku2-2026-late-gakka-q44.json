@@ -112,7 +112,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、3番。平屋建ての有料老人ホームの入所者用談話室には、採光のための窓その他の開口部を設けなくてもよいです。",
+      "say": "正解は3番です。平屋という条件だけでは、入所者用談話室の採光は免除されません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "入所者用談話室がある建物を平屋としただけでは、居室の採光は免除されない。",
+      "say": "3番の「平屋の老人ホームの談話室には採光用の窓などが不要」は誤りです。採光とは、室内に外の光を取り入れることです。入所者が過ごす談話室には、平屋でも原則として採光の基準がかかります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、調理室等の給気口の設置位置についての規定に合う。",
+      "say": "1番の「調理室などの給気口は天井高さの半分以下」は、原則の位置です。給気口は換気に必要な空気の入口です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、有効な開口面積の原則は床面積の1割る20以上である。",
+      "say": "2番の「換気設備がない居室の開口は、有効面積が床の20分の1以上」も原則に合います。開口全体ではなく、換気に効く部分を数えます。",
       "transform_codes": [
         "formula"
       ],
@@ -146,7 +146,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、作業上温湿度の調整が必要な作業室には開口部を求めない例外がある。",
+      "say": "4番の「温度と湿度の管理を要する作業室は、採光用の開口を設けなくてもよい」は、法律が認める例外です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -154,7 +154,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "入所者用談話室がある建物を平屋としただけでは、居室の採光は免除されない。",
+      "say": "採光は光、換気は空気の基準です。部屋の用途ごとに確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -163,7 +163,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "換気設備を設けるべき調理室等に設ける給気口は，原則として，天井の高さの1/2以下の位置に設けなければならない。",
+      "judgement_span": "天井の高さの1/2以下",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -173,7 +173,7 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "換気設備のない居室には，原則として，換気に有効な部分の面積がその居室の床面積の1/20以上の換気のための窓その他の開口部を設けなければならない。",
+      "judgement_span": "床面積の1/20以上",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -183,8 +183,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "平屋建ての有料老人ホームの入所者用談話室には，採光のための窓その他の開口部を設けなくてもよい。",
-      "error_span": "平屋建ての有料老人ホームの入所者用談話室には，採光のための窓その他の開口部を設けなくてもよい。",
+      "judgement_span": "採光のための窓その他の開口部を設けなくてもよい",
+      "error_span": "採光のための窓その他の開口部を設けなくてもよい",
       "reason_mode": "detailed",
       "covered_by": [
         "s09"
@@ -193,7 +193,7 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "温湿度調整を必要とする作業を行う作業室には，採光のための窓その他の開口部を設けなくてもよい。",
+      "judgement_span": "温湿度調整を必要とする作業",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -212,6 +212,32 @@
       "literal": "/",
       "meaning": "式・表記の記号",
       "reading": "割る"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "table",
+      "title": "採光と換気の条件",
+      "rows": [
+        [
+          "入所者用談話室",
+          "平屋でも採光は原則必要"
+        ],
+        [
+          "対象となる調理室の給気口",
+          "原則として天井高さの1/2以下"
+        ],
+        [
+          "換気設備のない居室",
+          "有効開口は原則として床面積の1/20以上"
+        ],
+        [
+          "温湿度管理が必要な作業室",
+          "採光の例外"
+        ]
+      ],
+      "caption": "部屋の用途と要件を結び付ける"
     }
   ]
 }

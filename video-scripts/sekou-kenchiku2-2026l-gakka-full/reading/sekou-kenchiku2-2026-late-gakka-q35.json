@@ -111,7 +111,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、3番。鉄骨溶接部のブローホールの検査は、目視で行ったです。",
+      "say": "正解は3番です。溶接部の内部にできる気孔は、目で見るだけでは分かりません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -119,7 +119,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "内部にある気孔は溶接部の外観から判断できない。",
+      "say": "3番の「ブローホールを目視で検査」は誤りです。ブローホールは溶接の中にできる気体の穴です。内部の穴は、放射線を使う検査などで調べます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -127,7 +127,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ガス圧接の外観は全継手を対象とする。",
+      "say": "1番の「ガス圧接の外観検査は全部行う」は妥当です。鉄筋を接合した部分を一つずつ外から確かめます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -135,7 +135,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、超音波によるガス圧接継手の検査は抜取りで行う。",
+      "say": "2番の「超音波で調べる圧接継手は抜き取り」も妥当です。一部を選んで、外から見えない接合部の状態を調べます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -143,7 +143,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、表面に開いた割れは浸透液を使って検出できる。",
+      "say": "4番の「表面割れに浸透探傷試験」も妥当です。液体を開いた割れにしみ込ませ、割れの跡を見えるようにします。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -151,7 +151,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "内部にある気孔は溶接部の外観から判断できない。",
+      "say": "外観、表面の割れ、内部の欠陥では、使う検査方法が違います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -160,7 +160,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "鉄筋のガス圧接継手部の外観検査は，全数行った。",
+      "judgement_span": "外観検査は，全数",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -170,7 +170,7 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "鉄筋のガス圧接継手部の超音波探傷試験による検査は，抜き取りで行った。",
+      "judgement_span": "抜き取りで行った",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -180,8 +180,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "鉄骨溶接部のブローホールの検査は，目視で行った。",
-      "error_span": "鉄骨溶接部のブローホールの検査は，目視で行った。",
+      "judgement_span": "ブローホールの検査は，目視",
+      "error_span": "ブローホールの検査は，目視",
       "reason_mode": "detailed",
       "covered_by": [
         "s09"
@@ -190,12 +190,38 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "鉄骨溶接部の表面割れの検査は，浸透探傷試験により行った。",
+      "judgement_span": "表面割れの検査は，浸透探傷試験",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "s12"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "table",
+      "title": "継手の欠陥と検査",
+      "rows": [
+        [
+          "溶接内部の気孔",
+          "放射線透過試験など"
+        ],
+        [
+          "圧接継手の外観",
+          "全数を目で確認"
+        ],
+        [
+          "圧接継手の内部",
+          "抜き取りで超音波"
+        ],
+        [
+          "溶接の表面割れ",
+          "浸透探傷"
+        ]
+      ],
+      "caption": "欠陥の場所に合う検査を選ぶ"
     }
   ]
 }

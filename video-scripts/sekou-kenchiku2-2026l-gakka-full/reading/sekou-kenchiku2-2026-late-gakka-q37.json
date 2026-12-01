@@ -112,7 +112,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、3番。作業時の踏み抜き防止のため、スレートで葺かれた屋根の上に設ける歩み板の幅を 25センチメートルとしたです。",
+      "say": "正解は3番です。踏み抜き防止用の歩み板は幅30センチ以上が必要です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "屋根の踏み抜き防止用の歩み板として幅が足りない。",
+      "say": "3番の「歩み板を25センチ幅にした」は足りません。スレートという薄い屋根材は、人が踏むと割れることがあります。歩み板には幅30センチ以上が必要です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、交さ筋かいに幅木を組み合わせて足場端部からの墜落を防ぐ。",
+      "say": "1番の「交さ筋かいと高さ15センチの幅木」は妥当です。足場の端で人が落ちるのを防ぐ組み合わせです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、外側を覆うシートで飛来落下物の危害を抑える。",
+      "say": "2番の「足場の外をシートで覆う」は妥当です。工具や材料が外へ飛んだり落ちたりする危険を抑えます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、架空電路に絶縁用防護具を取り付け、近接作業での接触による感電を防ぐ。",
+      "say": "4番の「近くの架空電路に絶縁用防護具」も妥当です。鋼管足場などを通じて感電する危険を減らします。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -152,7 +152,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "屋根の踏み抜き防止用の歩み板として幅が足りない。",
+      "say": "薄い屋根の上では、屋根材を踏まずに通れる幅を確保します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -161,7 +161,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "足場からの墜落防止のため，枠組足場に交さ筋かい及び高さ 15cm の幅木を設けた。",
+      "judgement_span": "交さ筋かい及び高さ 15cm の幅木",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -171,7 +171,7 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "工事現場からの飛来落下物による危害防止のため，足場の外側面に工事用シートを設けた。",
+      "judgement_span": "足場の外側面に工事用シート",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -181,8 +181,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "作業時の踏み抜き防止のため，スレートで葺かれた屋根の上に設ける歩み板の幅を 25cm とした。",
-      "error_span": "作業時の踏み抜き防止のため，スレートで葺かれた屋根の上に設ける歩み板の幅を 25cm とした。",
+      "judgement_span": "歩み板の幅を 25cm",
+      "error_span": "歩み板の幅を 25cm",
       "reason_mode": "detailed",
       "covered_by": [
         "s09"
@@ -191,7 +191,7 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "やむを得ず架空電路に近接して鋼管足場を設けるため，架空電路に絶縁用防護具を装着した。",
+      "judgement_span": "絶縁用防護具を装着",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -204,6 +204,24 @@
       "literal": "cm",
       "meaning": "単位",
       "reading": "センチメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "踏み抜き防止の歩み板",
+      "rows": [
+        [
+          "設問の幅",
+          "25 cm"
+        ],
+        [
+          "必要な幅",
+          "30 cm以上"
+        ]
+      ],
+      "caption": "スレート屋根上の通路を確保"
     }
   ]
 }
