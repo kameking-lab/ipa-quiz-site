@@ -137,7 +137,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウの選択肢。エーは、金融・保険業、ビーは、化学・医薬、シーは、輸送機械器具の組合せです。",
+      "say": "正解はウ。エーが金融・保険業、ビーが化学・医薬、シーが輸送機械器具です。",
       "transform_codes": [
         "format",
         "label",
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "エー金融・保険業、ビー化学・医薬、シー輸送機械器具という残高の内訳に一致する。",
+      "say": "ウは、36点3パーセントのエーを金融・保険業とし、10点1パーセントのビーを化学・医薬、10パーセントのシーを輸送機械器具としています。対内直接投資は、外国から国内の企業へ、経営に関わる目的で行う投資です。残高は、その時点に残る投資の額を指します。ウの並びが、2023年末の業種別の内訳と合います。",
       "transform_codes": [
         "format",
         "label"
@@ -160,7 +160,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アの選択肢は、エーは金融・保険業であり、卸売・小売業ではありません。ビー、シーも図の内訳と一致しない。",
+      "say": "アは、最大のエーを卸売・小売業としています。エーに当たるのは金融・保険業です。",
       "transform_codes": [
         "format",
         "label"
@@ -171,7 +171,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イの選択肢は、図のエーは金融・保険業であり、示された製造業3業種の組み合わせではありません。",
+      "say": "イはエーを化学・医薬としています。化学・医薬は約10パーセントのビーに当たります。",
       "transform_codes": [
         "format",
         "label"
@@ -182,7 +182,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エの選択肢は、エー金融・保険業、ビー化学・医薬、シー輸送機械器具をいずれも取り違えている。",
+      "say": "エは、シーを通信業としています。10パーセントのシーは輸送機械器具です。",
       "transform_codes": [
         "format",
         "label"
@@ -193,7 +193,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "残高の内訳を読むときは、割合が近い業種も順番まで確かめます。",
+      "say": "投資残高の図は、何年のどの時点の内訳かを確認し、近い割合の業種は順まで照合します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -204,7 +204,7 @@
       "verdict": "incorrect",
       "judgement_span": "Ａ：卸売・小売業　　Ｂ：通信業　　　　　Ｃ：金融・保険業",
       "error_span": "Ａ：卸売・小売業　　Ｂ：通信業　　　　　Ｃ：金融・保険業",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -212,7 +212,7 @@
       "verdict": "incorrect",
       "judgement_span": "Ａ：化学・医薬　　　Ｂ：輸送機械器具　　Ｃ：電気機械器具",
       "error_span": "Ａ：化学・医薬　　　Ｂ：輸送機械器具　　Ｃ：電気機械器具",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -264,6 +264,27 @@
       "id": "figure-1",
       "kind": "diagram",
       "audio_mode": "overview"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "table",
+      "title": "2023年末の業種別投資残高の構成",
+      "rows": [
+        [
+          "A 金融・保険業",
+          "36.3%"
+        ],
+        [
+          "B 化学・医薬",
+          "10.1%"
+        ],
+        [
+          "C 輸送機械器具",
+          "10.0%"
+        ]
+      ]
     }
   ]
 }

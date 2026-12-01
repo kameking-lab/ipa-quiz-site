@@ -130,7 +130,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[オ]",
-      "say": "正解はオの選択肢。輸入の減少は、ジーディーピー、を増加させるという記述です。",
+      "say": "正解はオ。ほかの支出項目を一定とすると、輸入の減少はジーディーピーを増加させます。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "支出面の国内総生産は、消費、投資、政府支出、輸出を足し、輸入を差し引いて求めます。この式でほかの支出項目を一定とすると、輸入の減少は国内総生産の押し上げ方向に働きます。",
+      "say": "オは、輸入が減ると国内総生産が増えると述べています。国内総生産は、一定期間に国内で新しく生み出した価値です。支出から計算するときは、消費、投資、政府支出、輸出を足し、輸入を引きます。ほかの項目が同じなら、引く分が小さくなり、計算上は増えます。",
       "transform_codes": [],
       "choice_label": "オ"
     },
@@ -148,7 +148,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アの選択肢は、国内総生産は一定の期間の生産活動を表すフローです。",
+      "say": "アは、国内総生産がフローとストックを混ぜた概念だとしています。一定期間の合計をフロー、ある時点にたまった量をストックと呼びます。国内総生産は前者です。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イの選択肢は、持ち家の帰属家賃も、住宅建築への投資も計上します。",
+      "say": "イは持ち家の家賃に当たる額を含め、住宅建築は含めないとしています。持ち家から受ける住居のサービスだけでなく、住宅を新しく建てる投資も計上します。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -164,7 +164,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウの選択肢は、金融機関のサービスは、間接的に計測する分もあります。",
+      "say": "ウは株式の配当と預金の利子を一括しています。所得の分配そのものと、金融機関が提供するサービスは別です。国民経済計算では、貸し借りの利ざやから間接的に測るサービスも計上します。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -172,7 +172,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エの選択肢は、消防や警察の非市場サービスにも生産額を計上します。",
+      "say": "エは、消防や警察のサービスは無料なので含まれないとしています。料金を払う市場取引がなくても、その行政サービスの生産は計上されます。",
       "transform_codes": [],
       "choice_label": "エ"
     },
@@ -180,7 +180,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "支出面の計算では、国内の支出に含まれる海外生産分を輸入として差し引きます。",
+      "say": "支出から国内総生産を求めるときは、国内の支出に混じる海外での生産分を輸入として引きます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -191,7 +191,7 @@
       "verdict": "incorrect",
       "judgement_span": "GDP は、フローとストックの混合概念である。",
       "error_span": "GDP は、フローとストックの混合概念である。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -199,7 +199,7 @@
       "verdict": "incorrect",
       "judgement_span": "GDP は、持ち家の帰属家賃を含み、住宅建築を含まない。",
       "error_span": "GDP は、持ち家の帰属家賃を含み、住宅建築を含まない。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
@@ -207,7 +207,7 @@
       "verdict": "incorrect",
       "judgement_span": "株式の配当や預金の利子は、GDP に含まれない。",
       "error_span": "株式の配当や預金の利子は、GDP に含まれない。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-13"
     },
     {
@@ -215,7 +215,7 @@
       "verdict": "incorrect",
       "judgement_span": "消防、警察などの行政サービスは無料なので、GDP に含まれない。",
       "error_span": "消防、警察などの行政サービスは無料なので、GDP に含まれない。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-14"
     },
     {
@@ -232,6 +232,36 @@
       "literal": "GDP",
       "meaning": "略語または識別子",
       "reading": "ジーディーピー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-10",
+        "reason-11",
+        "reason-12",
+        "reason-13"
+      ],
+      "kind": "table",
+      "title": "国内総生産に含めるもの",
+      "rows": [
+        [
+          "期間",
+          "一定期間に生み出した価値"
+        ],
+        [
+          "住宅",
+          "帰属家賃と住宅投資を計上"
+        ],
+        [
+          "行政サービス",
+          "料金がなくても計上"
+        ],
+        [
+          "輸入",
+          "支出の合計から差し引く"
+        ]
+      ]
     }
   ]
 }

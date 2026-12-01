@@ -151,7 +151,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイの選択肢。利潤最大化、ピー1、総収入最大化、ピー3です。",
+      "say": "正解はイ。利潤最大化はピー1、総収入最大化はピー3です。",
       "transform_codes": [
         "label"
       ],
@@ -161,7 +161,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "利潤最大はエムアールイコールエムシーの数量を需要線で評価したピー1。総収入最大はエムアールイコール0の数量に対応するピー3なので一致する。",
+      "say": "イは、手元に残る利潤を最も大きくする価格と、売上を最も大きくする価格を分けています。限界収入は、もう1個売ったときに増える収入です。限界費用は、もう1個作る費用です。両者が等しい数量で利潤が最大になり、その数量を売れる価格はピー1です。総収入は、限界収入がゼロになる数量で最大になり、対応する価格はピー3です。",
       "transform_codes": [
         "formula",
         "label"
@@ -172,7 +172,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アの選択肢は、利潤最大価格ピー1は合うが、総収入最大はエムアールイコール0の数量に対応するピー3でありピー2ではありません。",
+      "say": "アは、利潤のピー1が合います。売上のピー2は、限界収入がゼロの数量に対応しません。",
       "transform_codes": [
         "formula",
         "label"
@@ -183,7 +183,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウの選択肢は、利潤最大と総収入最大の条件を取り違えている。利潤最大ピー1、総収入最大ピー3。",
+      "say": "ウは、利潤をピー2、売上をピー1としています。ピー1は利潤が最大になる価格です。",
       "transform_codes": [
         "label"
       ],
@@ -193,7 +193,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エの選択肢は、総収入最大ピー3は合うが、利潤最大はピー2でなくピー1。",
+      "say": "エは売上のピー3が合いますが、利潤を最大にする価格はピー2より高いピー1です。",
       "transform_codes": [
         "label"
       ],
@@ -203,7 +203,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "オの選択肢は、利潤最大はピー1であり、ピー3は総収入を最大にする価格です。",
+      "say": "オはピー3を利潤最大の価格にしています。ピー3は売上最大の方の価格です。",
       "transform_codes": [
         "label"
       ],
@@ -213,7 +213,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "最適な数量を求める条件と、その数量を価格に換算する需要曲線の役割を分けます。",
+      "say": "最初に目的に合う数量を求め、その数量に対して買い手が払う価格を需要曲線から読みます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -224,7 +224,7 @@
       "verdict": "incorrect",
       "judgement_span": "利潤最大化：P1　　　総収入最大化：P2",
       "error_span": "利潤最大化：P1　　　総収入最大化：P2",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -256,7 +256,7 @@
       "verdict": "incorrect",
       "judgement_span": "利潤最大化：P3　　　総収入最大化：P2",
       "error_span": "利潤最大化：P3　　　総収入最大化：P2",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-16"
     }
   ],
@@ -292,6 +292,23 @@
       "id": "figure-1",
       "kind": "diagram",
       "audio_mode": "overview"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "compare",
+      "title": "独占企業が最大化する2つの量",
+      "rows": [
+        [
+          "利潤",
+          "限界収入と限界費用が等しい数量、価格P1"
+        ],
+        [
+          "総収入",
+          "限界収入がゼロの数量、価格P3"
+        ]
+      ]
     }
   ]
 }

@@ -152,7 +152,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[オ]",
-      "say": "正解はオの選択肢。エーは、女性、非正規雇用労働者、ビーは、女性、正規雇用労働者。シーは、男性、非正規雇用労働者の組合せです。",
+      "say": "正解はオ。エーは女性の非正規、ビーは女性の正規、シーは男性の非正規です。",
       "transform_codes": [
         "format",
         "label",
@@ -164,7 +164,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "エー女性非正規、ビー女性正規、シー男性非正規に一致する。女性非正規の人数規模の大きさが手掛かり。",
+      "say": "オは、男性の正規雇用の線の下に、女性の非正規、女性の正規、男性の非正規を並べています。雇用者は会社などに雇われて働く人です。正規と非正規を分け、2023年の人数の多い順に照らすと、この組合せになります。",
       "transform_codes": [
         "label"
       ],
@@ -174,7 +174,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アの選択肢は、エーは女性非正規、ビーは女性正規、シーは男性非正規であり、エーとシーが逆。",
+      "say": "アはエーに男性の非正規、シーに女性の非正規を置いており、2つが逆です。",
       "transform_codes": [
         "label"
       ],
@@ -184,7 +184,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イの選択肢は、エー女性非正規とシー男性非正規を逆にしている。",
+      "say": "イはエーを女性の正規、シーを女性の非正規としています。人数の多いエーは女性の非正規です。",
       "transform_codes": [
         "label"
       ],
@@ -194,7 +194,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウの選択肢は、エー、ビー、シーの分類が図の人数規模と推移に一致しない。",
+      "say": "ウはエーとビーの女性の正規、非正規を逆にしています。男性の非正規をシーに置く点は合います。",
       "transform_codes": [
         "format",
         "label"
@@ -205,7 +205,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エの選択肢は、エーの女性非正規は合うが、ビー、シーが逆。",
+      "say": "エはエーの女性の非正規が合いますが、女性の正規はシーではなくビーです。",
       "transform_codes": [
         "format",
         "label"
@@ -216,7 +216,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "雇用者の推移は、性別と雇用形態の二つを組み合わせて比較します。",
+      "say": "性別と雇用形態を組み合わせ、同じ年の人数で線の順を比べます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -227,7 +227,7 @@
       "verdict": "incorrect",
       "judgement_span": "ａ：男性、非正規雇用労働者　　ｂ：女性、正規雇用労働者\nｃ：女性、非正規雇用労働者",
       "error_span": "ａ：男性、非正規雇用労働者　　ｂ：女性、正規雇用労働者\nｃ：女性、非正規雇用労働者",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -290,6 +290,27 @@
       "id": "figure-1",
       "kind": "diagram",
       "audio_mode": "overview"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "table",
+      "title": "2023年の3系列の人数順",
+      "rows": [
+        [
+          "1番目のa",
+          "女性・非正規"
+        ],
+        [
+          "2番目のb",
+          "女性・正規"
+        ],
+        [
+          "3番目のc",
+          "男性・非正規"
+        ]
+      ]
     }
   ]
 }
