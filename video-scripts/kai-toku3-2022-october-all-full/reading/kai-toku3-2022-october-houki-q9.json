@@ -1,0 +1,171 @@
+{
+  "question_id": "kai-toku3-2022-october-houki-q9",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/4/kai-toku-3-hoki.pdf",
+    "answer_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/4/kai-toku-3-hoki-kaito.pdf",
+    "law_reference_date": "2022-10-31",
+    "references": [
+      "https://laws.e-gov.go.jp/api/2/law_data/325M50080000017?asof=2022-10-31"
+    ]
+  },
+  "original": {
+    "prompt": "船舶局は、相手局を呼び出そうとする場合において、遭難通信等を行う場合を除き、他の通信に混信を与えるおそ\nれがあるときは、その通信が終了した後でなければ呼出しをしてはならない。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "正",
+        "text": "1 正しい"
+      },
+      {
+        "label_official": "誤",
+        "text": "2 誤り"
+      }
+    ],
+    "answer_official_label": "正"
+  },
+  "ask": {
+    "text": "この記述は正しいですか、誤りですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問9。呼出し前の聴守。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "船舶局は、相手局を呼び出そうとする場合において、遭難通信等を行う場合を除き、他の通信に混信を与えるおそれがあるときは、その通信が終了した後でなければ呼出しをしてはならない。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[正]",
+      "say": "まる。正しいという判断。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[誤]",
+      "say": "ばつ。誤りという判断。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "05-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいですか、誤りですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "06-reveal",
+      "role": "reveal",
+      "source_ref": "choices[正]",
+      "say": "正解はまる。記述は正しいです。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "07-reason",
+      "role": "reason",
+      "source_ref": "choices[正]",
+      "say": "記述のポイントは、混信を起こしそうなら、他の通信が終わってから呼び出すという点です。聴守とは、その周波数の無線を聞くことです。呼出しの前に聞き、他局が通信している場合は重ねて送りません。遭難通信などは、この待ち方の例外です。",
+      "transform_codes": [],
+      "choice_label": "正"
+    },
+    {
+      "id": "08-summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "通常は、同じ周波数を使う通信が終わってから呼び出します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "正",
+      "verdict": "correct",
+      "judgement_span": "船舶局は、相手局を呼び出そうとする場合において、遭難通信等を行う場合を除き、他の通信に混信を与えるおそ\nれがあるときは、その通信が終了した後でなければ呼出しをしてはならない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "07-reason"
+    },
+    {
+      "choice_label": "誤",
+      "verdict": "incorrect",
+      "judgement_span": "船舶局は、相手局を呼び出そうとする場合において、遭難通信等を行う場合を除き、他の通信に混信を与えるおそ\nれがあるときは、その通信が終了した後でなければ呼出しをしてはならない。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "07-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "正",
+      "meaning": "公式選択肢のラベル",
+      "reading": "まる"
+    },
+    {
+      "literal": "誤",
+      "meaning": "公式選択肢のラベル",
+      "reading": "ばつ"
+    }
+  ],
+  "section_label": "法規",
+  "evidence": [
+    {
+      "claim": "聴守とは、その周波数の無線を聞くことです。呼出しの前に聞き、他局が通信している場合は重ねて送りません。遭難通信などは、この待ち方の例外です。",
+      "source": "https://laws.e-gov.go.jp/api/2/law_data/325M50080000017?asof=2022-10-31"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "07-reason",
+        "08-summary"
+      ],
+      "kind": "compare",
+      "title": "通常の呼出し",
+      "rows": [
+        [
+          "送信前に聴守",
+          "同じ周波数を聞く"
+        ],
+        [
+          "使用中なら待つ",
+          "混信のおそれがなくなってから呼ぶ"
+        ]
+      ]
+    }
+  ]
+}
