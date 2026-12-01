@@ -1,0 +1,536 @@
+{
+  "question_id": "fe-2026cbt-kamoku-b-q3",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/rcu1hd0000012qj6-att/2026r08_fe_kamoku_b_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/rcu1hd0000012qj6-att/2026r08_fe_kamoku_b_ans.pdf",
+    "attribution": "出典：IPA公開過去問題。公式PDFと照合し，問題文・選択肢をテキストで掲載。上線の否定は¬，プログラムの空欄は角括弧で表記。図表は必要箇所のみ原本から掲載。解説は当サイト独自作成。"
+  },
+  "original": {
+    "prompt": "次のプログラム中の[空欄]に入れる正しい答えを，解答群の中から選べ。\nここで，配列の要素番号は1 から始まる。\n関数func1 に与える引数と，関数func2 に与える引数とが同じとき，二つの関数は同じ値を返す。\nプログラムでは，配列の領域外を参照してはならないものとする。\n〔プログラム〕\n```text\n○整数型: func1(整数型: n)\n  if (nが2以下)\n    return 1\n  endif\n  return 2 × func1(n － 2) ＋ func1(n － 1)\n\n○整数型: func2(整数型: n)\n  整数型の配列: data ← {1, 1, 1}\n  整数型: i\n  /* nが3より小さいときは繰返し処理を実行しない */\n  for (iを3からnまで1ずつ増やす)\n    data[1] ← data[2]\n    data[2] ← data[3]\n    data[3] ← [空欄]\n  endfor\n  return data[3]\n```",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "2 × data[1] ＋ data[2]"
+      },
+      {
+        "label_official": "イ",
+        "text": "2 × data[2] ＋ data[1]"
+      },
+      {
+        "label_official": "ウ",
+        "text": "2 × data[i － 1] ＋ data[i － 2]"
+      },
+      {
+        "label_official": "エ",
+        "text": "2 × data[i － 2] ＋ data[i － 1]"
+      },
+      {
+        "label_official": "オ",
+        "text": "data[3] ＋ 2 × data[1] ＋ data[2]"
+      },
+      {
+        "label_official": "カ",
+        "text": "data[3] ＋ 2 × data[2] ＋ data[1]"
+      },
+      {
+        "label_official": "キ",
+        "text": "data[3] ＋ 2 × data[i － 1] ＋ data[i － 2]"
+      },
+      {
+        "label_official": "ク",
+        "text": "data[3] ＋ 2 × data[i － 2] ＋ data[i － 1]"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "次のプログラム中の[空欄]に入れる正しい答えを，解答群の中から選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "科目ビー、問3。二つの関数の戻り値。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のプログラム中の空欄に入れる正しい答えを、解答群の中から選べ。ここで、配列の要素番号は1から始まる。関数ファンクいちに与える引数と、関数ファンクにに与える引数とが同じとき、二つの関数は同じ値を返す。プログラムでは、配列の領域外を参照してはならないものとする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "プログラムです。整数型を返す関数ファンクいち。引数は整数型のエヌ。エヌが2以下なら1を返す。条件分岐はここまで。2掛ける、エヌ引く2を引数とするファンクいちの戻り値、足す、エヌ引く1を引数とするファンクいちの戻り値、を返す。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "整数型を返す関数ファンクに。引数は整数型のエヌ。整数型の配列データを、1、1、1で初期化する。整数型の変数アイを宣言する。注釈です。エヌが3より小さいときは繰返し処理を実行しない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-4",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アイを3からエヌまで1ずつ増やし、次を繰り返す。データの要素番号1に、データの要素番号2の値を代入する。データの要素番号2に、データの要素番号3の値を代入する。データの要素番号3に、空欄を代入する。繰返しはここまで。データの要素番号3の値を返す。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。2、掛ける、データの要素番号、1、の値、足す、データの要素番号、2、の値。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。2、掛ける、データの要素番号、2、の値、足す、データの要素番号、1、の値。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。2、掛ける、データの要素番号、アイ、引く、1、の値、足す、データの要素番号、アイ、引く、2、の値。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。2、掛ける、データの要素番号、アイ、引く、2、の値、足す、データの要素番号、アイ、引く、1、の値。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[オ]",
+      "say": "オ。データの要素番号、3、の値、足す、2、掛ける、データの要素番号、1、の値、足す、データの要素番号、2、の値。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[カ]",
+      "say": "カ。データの要素番号、3、の値、足す、2、掛ける、データの要素番号、2、の値、足す、データの要素番号、1、の値。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "カ"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[キ]",
+      "say": "キ。データの要素番号、3、の値、足す、2、掛ける、データの要素番号、アイ、引く、1、の値、足す、データの要素番号、アイ、引く、2、の値。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "キ"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[ク]",
+      "say": "ク。データの要素番号、3、の値、足す、2、掛ける、データの要素番号、アイ、引く、2、の値、足す、データの要素番号、アイ、引く、1、の値。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ク"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "次のプログラム中の空欄に入れる正しい答えを、解答群の中から選べ。",
+      "transform_codes": [
+        "label",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。2掛けるデータの要素番号1の値、足すデータの要素番号2の値です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "ファンクいちは、二つ前の値の2倍と、一つ前の値を足します。ファンクにの繰返しでは、先に二つの代入を済ませるため、その時点の要素番号1が二つ前、要素番号2が一つ前です。この2か所を使うのがアです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イでは二つ前と一つ前の値に掛ける係数が逆になります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウはアイを添字に含みます。アイが増えると、要素数3の配列の領域外を参照するため、条件を満たしません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エもアイを添字に含むため、繰返しが進むと領域外の参照を起こします。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "choices[オ]",
+      "say": "オは漸化式にない現在の要素番号3の値まで加えています。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "reason-6",
+      "role": "reason",
+      "source_ref": "choices[カ]",
+      "say": "カも要素番号3の値を余分に加え、係数の対応も異なります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "カ"
+    },
+    {
+      "id": "reason-7",
+      "role": "reason",
+      "source_ref": "choices[キ]",
+      "say": "キは余分な加算に加え、アイによる領域外参照の問題もあります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "キ"
+    },
+    {
+      "id": "reason-8",
+      "role": "reason",
+      "source_ref": "choices[ク]",
+      "say": "クも余分な加算と領域外参照があるため、元の関数と同じ値を返せません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ク"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "配列の式を選ぶときは、直前の代入後に各要素が持つ値を追います。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "2 × data[1] ＋ data[2]",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "2 × data[2] ＋ data[1]",
+      "error_span": "2 × data[2] ＋ data[1]",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-2"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "2 × data[i － 1] ＋ data[i － 2]",
+      "error_span": "2 × data[i － 1] ＋ data[i － 2]",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-3"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "2 × data[i － 2] ＋ data[i － 1]",
+      "error_span": "2 × data[i － 2] ＋ data[i － 1]",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-4"
+      ]
+    },
+    {
+      "choice_label": "オ",
+      "verdict": "incorrect",
+      "judgement_span": "data[3] ＋ 2 × data[1] ＋ data[2]",
+      "error_span": "data[3] ＋ 2 × data[1] ＋ data[2]",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-5"
+      ]
+    },
+    {
+      "choice_label": "カ",
+      "verdict": "incorrect",
+      "judgement_span": "data[3] ＋ 2 × data[2] ＋ data[1]",
+      "error_span": "data[3] ＋ 2 × data[2] ＋ data[1]",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-6"
+      ]
+    },
+    {
+      "choice_label": "キ",
+      "verdict": "incorrect",
+      "judgement_span": "data[3] ＋ 2 × data[i － 1] ＋ data[i － 2]",
+      "error_span": "data[3] ＋ 2 × data[i － 1] ＋ data[i － 2]",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-7"
+      ]
+    },
+    {
+      "choice_label": "ク",
+      "verdict": "incorrect",
+      "judgement_span": "data[3] ＋ 2 × data[i － 2] ＋ data[i － 1]",
+      "error_span": "data[3] ＋ 2 × data[i － 2] ＋ data[i － 1]",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-8"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "＋",
+      "meaning": "加算",
+      "reading": "足す"
+    },
+    {
+      "literal": "－",
+      "meaning": "減算",
+      "reading": "引く"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "掛ける"
+    },
+    {
+      "literal": "←",
+      "meaning": "代入",
+      "reading": "左辺に右辺を代入する"
+    },
+    {
+      "literal": "[空欄]",
+      "meaning": "未記入の式又は制御指定",
+      "reading": "空欄"
+    },
+    {
+      "literal": "[",
+      "meaning": "配列の添字の開始",
+      "reading": "の要素番号"
+    },
+    {
+      "literal": "]",
+      "meaning": "配列の添字の終了",
+      "reading": "の要素"
+    },
+    {
+      "literal": "○",
+      "meaning": "関数宣言",
+      "reading": "戻り値の型と関数名を宣言する"
+    },
+    {
+      "literal": "{",
+      "meaning": "配列の値の並びの開始",
+      "reading": "順に"
+    },
+    {
+      "literal": "}",
+      "meaning": "配列の値の並びの終わり",
+      "reading": "並びの終わり"
+    },
+    {
+      "literal": "```",
+      "meaning": "コードブロックの区切り",
+      "reading": "プログラムです、又はプログラムの終わり"
+    },
+    {
+      "literal": "/*",
+      "meaning": "注釈の開始",
+      "reading": "注釈です"
+    },
+    {
+      "literal": "*/",
+      "meaning": "注釈の終了",
+      "reading": "注釈の終わり"
+    },
+    {
+      "literal": "func1",
+      "meaning": "原文の変数名、名称又は略語",
+      "reading": "ファンクいち"
+    },
+    {
+      "literal": "func2",
+      "meaning": "原文の変数名、名称又は略語",
+      "reading": "ファンクに"
+    },
+    {
+      "literal": "data",
+      "meaning": "原文の変数名、名称又は略語",
+      "reading": "データ"
+    },
+    {
+      "literal": "i",
+      "meaning": "原文の変数名、名称又は略語",
+      "reading": "アイ"
+    },
+    {
+      "literal": "n",
+      "meaning": "原文の変数名、名称又は略語",
+      "reading": "エヌ"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "問題文・条件・選択肢を根拠とした判断及び計算",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/rcu1hd0000012qj6-att/2026r08_fe_kamoku_b_qs.pdf"
+    },
+    {
+      "claim": "公式正答のラベル",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/rcu1hd0000012qj6-att/2026r08_fe_kamoku_b_ans.pdf"
+    }
+  ]
+}

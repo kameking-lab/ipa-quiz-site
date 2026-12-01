@@ -1,0 +1,258 @@
+{
+  "question_id": "ip-2025cbt-am-q99",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
+    "attribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
+    "conditions_source": "/questions/ip/2025-cbt-am/q099.webp"
+  },
+  "original": {
+    "prompt": "関数calculateAmountOfPrizeは，業務改善の効果における改善額と短縮期間を，それぞれimprovementとperiodで受け取り，賞金額を戻り値とする。改善額が20万円で短縮期間が3日の業務改善と，改善額が5万円で短縮期間が14日の業務改善があった。この二つの賞金額の合計は何円か。ここで，改善額と短縮期間の値はそれぞれ0以上とする。",
+    "conditions": [
+      "〔プログラム〕\n○整数型: calculateAmountOfPrize(整数型: improvement, 整数型: period)\n// improvement: 改善額（円），period: 短縮期間（日）\n整数型: prize // 賞金額（円）\nif (improvement が 100000 より小さい)\n  if (period が 7 より小さい)\n    prize ← 500\n  else\n    prize ← 1000\n  endif\nelse\n  if (period が 7 より小さい)\n    prize ← 2000\n  else\n    prize ← 5000\n  endif\nendif\nreturn prize"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "1,000"
+      },
+      {
+        "label_official": "イ",
+        "text": "1,500"
+      },
+      {
+        "label_official": "ウ",
+        "text": "3,000"
+      },
+      {
+        "label_official": "エ",
+        "text": "5,500"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "二つの業務改善に対する賞金額の合計は何円か。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問99。業務改善の賞金計算。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "関数カルキュレートアマウントオブプライズは、業務改善の効果における改善額と短縮期間を、それぞれインプルーブメントとピリオドで受け取り、賞金額を戻り値とする。改善額が20万円で短縮期間が3日の業務改善と、改善額が5万円で短縮期間が14日の業務改善があった。この二つの賞金額の合計は何円か。ここで、改善額と短縮期間の値はそれぞれ0以上とする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "プログラムです。関数カルキュレートアマウントオブプライズは、整数型の戻り値をもち、整数型の引数インプルーブメントとピリオドを受け取ります。インプルーブメントは改善額で単位は円、ピリオドは短縮期間で単位は日です。整数型の変数プライズは賞金額で単位は円です。インプルーブメントが10万より小さい場合、ピリオドが7より小さければプライズに500を代入し、そうでなければ1000を代入する。インプルーブメントが10万より小さいという条件を満たさない場合、ピリオドが7より小さければプライズに2000を代入し、そうでなければ5000を代入する。条件分岐はここまで。プライズを返す。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-ア",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。1000。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-イ",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。1500。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-ウ",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。3000。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-エ",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。5500。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "二つの業務改善に対する賞金額の合計は何円か。",
+      "transform_codes": [
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。3000円です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "改善額20万円では、10万より小さいという条件を満たしません。短縮期間3日は7より小さいので、賞金は2000円です。改善額5万円は10万より小さく、短縮期間14日は7より小さいという条件を満たさないので、賞金は1000円です。合計は3000円です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "条件分岐を案件ごとにたどり、得られた賞金を足します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "1,000",
+      "error_span": "1,000",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "1,500",
+      "error_span": "1,500",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "3,000",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "5,500",
+      "error_span": "5,500",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "calculateAmountOfPrize",
+      "meaning": "原文中の略語・識別子・記号の読み",
+      "reading": "カルキュレートアマウントオブプライズ"
+    },
+    {
+      "literal": "improvement",
+      "meaning": "原文中の略語・識別子・記号の読み",
+      "reading": "インプルーブメント"
+    },
+    {
+      "literal": "period",
+      "meaning": "原文中の略語・識別子・記号の読み",
+      "reading": "ピリオド"
+    },
+    {
+      "literal": "prize",
+      "meaning": "原文中の略語・識別子・記号の読み",
+      "reading": "プライズ"
+    },
+    {
+      "literal": "←",
+      "meaning": "代入",
+      "reading": "に、を代入する"
+    },
+    {
+      "literal": "○",
+      "meaning": "手続又は関数の宣言",
+      "reading": "関数"
+    },
+    {
+      "literal": "//",
+      "meaning": "コメント",
+      "reading": "説明として読む"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "原文の条件と選択肢に基づく正解判定・計算。",
+      "source": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=46"
+    }
+  ]
+}

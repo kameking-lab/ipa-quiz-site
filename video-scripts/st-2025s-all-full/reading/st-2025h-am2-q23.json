@@ -1,0 +1,243 @@
+{
+  "question_id": "st-2025h-am2-q23",
+  "original": {
+    "prompt": "プログラムの排他制御の不備によって,プロセスやスレッドが共有リソースに同時アクセスした場合に想定外の動作をするという問題はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "クロスサイトリクエストフォージェリ"
+      },
+      {
+        "label_official": "イ",
+        "text": "ディレクトリトラバーサル"
+      },
+      {
+        "label_official": "ウ",
+        "text": "バッファオーバーフロー"
+      },
+      {
+        "label_official": "エ",
+        "text": "レースコンディション"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "プログラムの排他制御の不備によって,プロセスやスレッドが共有リソースに同時アクセスした場合に想定外の動作をするという問題はどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "午前に、問23。共有資源の同時アクセス。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "プログラムの排他制御の不備によって、プロセスやスレッドが共有リソースに同時アクセスした場合に想定外の動作をするという問題はどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。クロスサイトリクエストフォージェリ",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ディレクトリトラバーサル",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。バッファオーバーフロー",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。レースコンディション",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "プログラムの排他制御の不備によって、プロセスやスレッドが共有リソースに同時アクセスした場合に想定外の動作をするという問題はどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。レースコンディションです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "レースコンディションは、処理の実行順序やタイミングによって結果が変わる問題です。共有資源へ同時にアクセスする処理の排他制御が不十分だと、想定外の結果が生じます。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "クロスサイトリクエストフォージェリは、利用者の認証状態を悪用し、意図しないリクエストを送らせる攻撃です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "ディレクトリトラバーサルは、ファイルパスの扱いの不備を突き、想定外のディレクトリにアクセスする攻撃です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "バッファオーバーフローは、確保した領域を超えてデータを書き込む問題です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "共有資源への同時アクセスでは、排他制御の不備がレースコンディションを招きます。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "クロスサイトリクエストフォージェリ",
+      "error_span": "クロスサイトリクエストフォージェリ",
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "ディレクトリトラバーサル",
+      "error_span": "ディレクトリトラバーサル",
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "バッファオーバーフロー",
+      "error_span": "バッファオーバーフロー",
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "レースコンディション",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "問題・選択肢・図表の条件",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_st_am2_qs.pdf"
+    },
+    {
+      "claim": "公式の正答",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_st_am2_ans.pdf"
+    },
+    {
+      "claim": "解説に補った用語・判断基準",
+      "source": "https://www.ipa.go.jp/security/vuln/websecurity/about.html"
+    }
+  ],
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_st_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_st_am2_ans.pdf",
+    "attribution": "出典：IPA 令和7年度春期 ITストラテジスト試験。解説は過去問AIが作成。"
+  }
+}

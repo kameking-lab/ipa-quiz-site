@@ -1,0 +1,280 @@
+{
+  "question_id": "au-2025a-am1-q10",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_koudo_am1_ans.pdf",
+    "data_paper_url": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2025h07_2/2025h07a_au_am1_qs.pdf",
+    "question_path": "data/questions/au/by-year/2025-autumn-am1.ts",
+    "attribution": "出典：IPA 令和7年度秋期 システム監査技術者試験。解説は過去問AIが作成。"
+  },
+  "original": {
+    "prompt": "100M ビット/秒のLANと1Gビット/秒のLANがある。ヘッダーを含めて 1,250バイトのパケットをN個送信するときに、100M ビット/秒のLAN の送信時間が1Gビット/秒のLAN より 9ミリ秒多く掛かった。Nは幾らか。ここで、いずれの LANにおいても、パケットの送信間隔(パケットの送信が完了してから次のパケットを送信開始するまでの時間)は1ミリ秒であり、パケット送信間隔も送信時間に含める。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "10"
+      },
+      {
+        "label_official": "イ",
+        "text": "80"
+      },
+      {
+        "label_official": "ウ",
+        "text": "100"
+      },
+      {
+        "label_official": "エ",
+        "text": "800"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "Nは幾らか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "10",
+      "error_span": "10",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-main"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "80",
+      "error_span": "80",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-main"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "100",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-main"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "800",
+      "error_span": "800",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-main"
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "午前いち、問10。通信速度と送信時間。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "毎秒100メガビットのランと毎秒1ギガビットのランがある。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ヘッダーを含めて1250バイトのパケットをエヌ個送信するときに、毎秒100メガビットのランの送信時間が毎秒1ギガビットのランより9ミリ秒多く掛かった。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エヌは幾らか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-4",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ここで、いずれのランにおいても、パケットの送信間隔、パケットの送信が完了してから次のパケットを送信開始するまでの時間、は1ミリ秒であり、パケット送信間隔も送信時間に含める。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-ア",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。10個。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-イ",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。80個。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-ウ",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。100個。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-エ",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。800個。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エヌは幾らか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。100個です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "千二百五十バイトは一万ビットです。一パケットの送信時間は、毎秒百メガビットでは零点一ミリ秒、毎秒一ギガビットでは零点零一ミリ秒です。送信間隔は両方で等しいため差には影響せず、一個につき零点零九ミリ秒の差です。九ミリ秒をこれで割ると百個になります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "共通の送信間隔は相殺し、一パケットの時間差から個数を求めます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "LAN",
+      "meaning": "原文の略語又は識別子。正解前に意味を追加せず読み方のみを示す。",
+      "reading": "ラン"
+    },
+    {
+      "literal": "N",
+      "meaning": "原文の略語又は識別子。正解前に意味を追加せず読み方のみを示す。",
+      "reading": "エヌ"
+    },
+    {
+      "literal": "M",
+      "meaning": "ビット毎秒のメガ、十の六乗",
+      "reading": "メガ"
+    },
+    {
+      "literal": "G",
+      "meaning": "ビット毎秒のギガ、十の九乗",
+      "reading": "ギガ"
+    },
+    {
+      "literal": "/秒",
+      "meaning": "一秒当たり",
+      "reading": "毎秒"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正解のラベルと選択肢の判定",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_koudo_am1_ans.pdf#問10"
+    }
+  ]
+}

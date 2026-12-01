@@ -1,0 +1,234 @@
+{
+  "question_id": "sa-2025h-am2-q11",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2025h07_1/2025h07h_sa_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sa_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "ユースケース駆動開発の利点はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "開発を反復するので、新しい要求やビジネス目標の変化に柔軟に対応しやすい。"
+      },
+      {
+        "label_official": "イ",
+        "text": "開発を反復するので、リスクが高い部分に対して初期段階で対処しやすく、プロジェクト全体のリスクを減らすことができる。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "基本となるアーキテクチャをプロジェクトの初期に決定するので、コンポーネントを再利用しやすくなる。"
+      },
+      {
+        "label_official": "エ",
+        "text": "ひとまとまりの要件を1単位として設計からテストまで実施するので、要件ごとに開発状況が把握できる。"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "ユースケース駆動開発の利点はどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "午前に、問11。要件と開発の単位。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ユースケース駆動開発の利点はどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。開発を反復するので、新しい要求やビジネス目標の変化に柔軟に対応しやすい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。開発を反復するので、リスクが高い部分に対して初期段階で対処しやすく、プロジェクト全体のリスクを減らすことができる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。基本となるアーキテクチャをプロジェクトの初期に決定するので、コンポーネントを再利用しやすくなる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。ひとまとまりの要件を1単位として設計からテストまで実施するので、要件ごとに開発状況が把握できる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ユースケース駆動開発の利点はどれか。",
+      "transform_codes": [
+        "label",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。要件ごとに開発状況を把握できることです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "ユースケースを開発の単位として、設計、実装、テストを対応させます。ひとまとまりの要件ごとに、どこまでできたかを追える点が、ユースケース駆動開発に直接対応する利点です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アの変化への柔軟さと、イの早い段階でのリスク対処は、反復開発に着目した利点です。ユースケースを単位にすること自体の利点と区別します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、アーキテクチャの早期決定と再利用に着目しています。要件単位で開発を追うという利点とは観点が異なります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ユースケースを軸にすると、要件と開発状況を結び付けられます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "開発を反復するので、新しい要求やビジネス目標の変化に柔軟に対応しやすい。",
+      "error_span": "開発を反復するので、新しい要求やビジネス目標の変化に柔軟に対応しやすい。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-2"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "開発を反復するので、リスクが高い部分に対して初期段階で対処しやすく、プロジェクト全体のリスクを減らすことができる。",
+      "error_span": "開発を反復するので、リスクが高い部分に対して初期段階で対処しやすく、プロジェクト全体のリスクを減らすことができる。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-2"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "基本となるアーキテクチャをプロジェクトの初期に決定するので、コンポーネントを再利用しやすくなる。",
+      "error_span": "基本となるアーキテクチャをプロジェクトの初期に決定するので、コンポーネントを再利用しやすくなる。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-3"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "ひとまとまりの要件を1単位として設計からテストまで実施するので、要件ごとに開発状況が把握できる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-1"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "設問の条件と選択肢。計算問題の数値はこの条件から算出。",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sa_am2_qs.pdf"
+    },
+    {
+      "claim": "主催団体が公表した正答",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sa_am2_ans.pdf"
+    }
+  ]
+}

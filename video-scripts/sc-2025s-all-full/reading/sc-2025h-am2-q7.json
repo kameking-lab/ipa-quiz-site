@@ -1,0 +1,333 @@
+{
+  "question_id": "sc-2025h-am2-q7",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2025h07_1/2025h07h_sc_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_ans.pdf",
+    "verified_paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_qs.pdf"
+  },
+  "title": "問7。マルウェアの動作。",
+  "original": {
+    "prompt": "マルウェア Mirai の動作はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "IoT 機器などで動作する Web サーバプログラムの脆弱性を悪用して感染を広げ、Web ページを改ざんし、決められた日時に特定の IP アドレスに対して DDoS 攻撃を行う。"
+      },
+      {
+        "label_official": "イ",
+        "text": "Web サーバプログラムの脆弱性を悪用して企業のWebページに不正な JavaScript を挿入し、当該 Web ページを閲覧した利用者を不正なWebサイトへと誘導する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ファイル共有ソフトを使っている PC 内でマルウェアの実行ファイルを利用者が誤って実行すると、PC内の情報をインターネット上の Web サイトにアップロードして不特定多数の人に公開する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "ランダムな宛先 IP アドレスを使用して IoT 機器などに感染を広げるとともに、C&C サーバからの指令に従って標的に対してDDoS攻撃を行う。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "マルウェア Mirai の動作はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問7。マルウェアの動作。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "マルウェアミライの動作はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-ア",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。アイオーティー機器などで動作するウェブサーバプログラムの脆弱性を悪用して感染を広げ、ウェブページを改ざんし、決められた日時に特定のアイピーアドレスに対してディードス攻撃を行う。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-イ",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ウェブサーバプログラムの脆弱性を悪用して企業のウェブページに不正なジャバスクリプトを挿入し、当該ウェブページを閲覧した利用者を不正なウェブサイトへと誘導する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-ウ",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。ファイル共有ソフトを使っているピーシー内でマルウェアの実行ファイルを利用者が誤って実行すると、ピーシー内の情報をインターネット上のウェブサイトにアップロードして不特定多数の人に公開する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-エ",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。ランダムな宛先アイピーアドレスを使用してアイオーティー機器などに感染を広げるとともに、シーアンドシーサーバからの指令に従って標的に対してディードス攻撃を行う。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "マルウェアミライの動作はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "この問は正答照合で据え置きです。問題データの正答はウ、公式解答はエで一致していません。公式の内容を確認すると、エの記述が該当します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "ミライは、感染した機器を攻撃者の指令に従わせ、標的へディードス攻撃を行わせます。該当するのは、アイオーティー機器への感染と指令に従う動作を述べたエです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-ア",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア。ウェブページの改ざんや決められた日時という条件は、ここで問われるミライの動作を表していません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-イ",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。改ざんしたページから不正サイトへ誘導する手口の説明です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-ウ",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。ファイル共有ソフト経由の感染と情報公開の説明であり、ミライの動作ではありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ミライでは、機器への感染拡大と指令による攻撃を結び付けます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "IoT 機器などで動作する Web サーバプログラムの脆弱性を悪用して感染を広げ、Web ページを改ざんし、決められた日時に特定の IP アドレスに対して DDoS 攻撃を行う。",
+      "error_span": "IoT 機器などで動作する Web サーバプログラムの脆弱性を悪用して感染を広げ、Web ページを改ざんし、決められた日時に特定の IP アドレスに対して DDoS 攻撃を行う。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-ア"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "Web サーバプログラムの脆弱性を悪用して企業のWebページに不正な JavaScript を挿入し、当該 Web ページを閲覧した利用者を不正なWebサイトへと誘導する。",
+      "error_span": "Web サーバプログラムの脆弱性を悪用して企業のWebページに不正な JavaScript を挿入し、当該 Web ページを閲覧した利用者を不正なWebサイトへと誘導する。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-イ"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "ファイル共有ソフトを使っている PC 内でマルウェアの実行ファイルを利用者が誤って実行すると、PC内の情報をインターネット上の Web サイトにアップロードして不特定多数の人に公開する。",
+      "error_span": "ファイル共有ソフトを使っている PC 内でマルウェアの実行ファイルを利用者が誤って実行すると、PC内の情報をインターネット上の Web サイトにアップロードして不特定多数の人に公開する。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-ウ"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "ランダムな宛先 IP アドレスを使用して IoT 機器などに感染を広げるとともに、C&C サーバからの指令に従って標的に対してDDoS攻撃を行う。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-main"
+      ]
+    }
+  ],
+  "answer_discrepancy": {
+    "data_label": "ウ",
+    "official_label": "エ",
+    "status": "held",
+    "policy": "オーナー指示によりデータの正答ラベルを据え置く。公式正答との不一致が解消するまで合成・公開しない。"
+  },
+  "symbols": [
+    {
+      "literal": "Mirai",
+      "meaning": "原文の用語・略号",
+      "reading": "ミライ"
+    },
+    {
+      "literal": "IoT",
+      "meaning": "原文の用語・略号",
+      "reading": "アイオーティー"
+    },
+    {
+      "literal": "Web",
+      "meaning": "原文の用語・略号",
+      "reading": "ウェブ"
+    },
+    {
+      "literal": "Web",
+      "meaning": "原文の用語・略号",
+      "reading": "ウェブ"
+    },
+    {
+      "literal": "IP",
+      "meaning": "原文の用語・略号",
+      "reading": "アイピー"
+    },
+    {
+      "literal": "DDoS",
+      "meaning": "原文の用語・略号",
+      "reading": "ディードス"
+    },
+    {
+      "literal": "Web",
+      "meaning": "原文の用語・略号",
+      "reading": "ウェブ"
+    },
+    {
+      "literal": "Web",
+      "meaning": "原文の用語・略号",
+      "reading": "ウェブ"
+    },
+    {
+      "literal": "JavaScript",
+      "meaning": "原文の用語・略号",
+      "reading": "ジャバスクリプト"
+    },
+    {
+      "literal": "Web",
+      "meaning": "原文の用語・略号",
+      "reading": "ウェブ"
+    },
+    {
+      "literal": "Web",
+      "meaning": "原文の用語・略号",
+      "reading": "ウェブ"
+    },
+    {
+      "literal": "PC",
+      "meaning": "原文の用語・略号",
+      "reading": "ピーシー"
+    },
+    {
+      "literal": "PC",
+      "meaning": "原文の用語・略号",
+      "reading": "ピーシー"
+    },
+    {
+      "literal": "Web",
+      "meaning": "原文の用語・略号",
+      "reading": "ウェブ"
+    },
+    {
+      "literal": "IP",
+      "meaning": "原文の用語・略号",
+      "reading": "アイピー"
+    },
+    {
+      "literal": "IoT",
+      "meaning": "原文の用語・略号",
+      "reading": "アイオーティー"
+    },
+    {
+      "literal": "C&C",
+      "meaning": "原文の用語・略号",
+      "reading": "シーアンドシー"
+    },
+    {
+      "literal": "DDoS",
+      "meaning": "原文の用語・略号",
+      "reading": "ディードス"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正答の判定",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_ans.pdf"
+    },
+    {
+      "claim": "出題の前提・全選択肢",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_qs.pdf"
+    }
+  ]
+}

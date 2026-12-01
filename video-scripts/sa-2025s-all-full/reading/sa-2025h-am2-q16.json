@@ -1,0 +1,281 @@
+{
+  "question_id": "sa-2025h-am2-q16",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2025h07_1/2025h07h_sa_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sa_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "オープンリゾルバを悪用した攻撃はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "ICMP パケットの送信元を偽装し、多数の宛先に送ることによって、攻撃対象のコンピュータに大量の偽の ICMP パケットの応答を送る。"
+      },
+      {
+        "label_official": "イ",
+        "text": "PC内の hosts ファイルにある、ドメインとIPアドレスとの対応付けを大量に書き換え、偽の Web サイトに誘導し、大量のコンテンツをダウンロードさせる。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "送信元 IP アドレスを偽装した DNS 問合せを多数の DNS サーバに送ることによって、攻撃対象のコンピュータに大量の応答を送る。"
+      },
+      {
+        "label_official": "エ",
+        "text": "誰でも電子メールの送信ができるメールサーバを踏み台にして、電子メールの送信元アドレスを詐称したなりすましメールを大量に送信する。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "オープンリゾルバを悪用した攻撃はどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "午前に、問16。名前解決の悪用。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "オープンリゾルバを悪用した攻撃はどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。アイシーエムピーパケットの送信元を偽装し、多数の宛先に送ることによって、攻撃対象のコンピュータに大量の偽のアイシーエムピーパケットの応答を送る。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ピーシー内のホスツファイルにある、ドメインとアイピーアドレスとの対応付けを大量に書き換え、偽のウェブサイトに誘導し、大量のコンテンツをダウンロードさせる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。送信元アイピーアドレスを偽装したディーエヌエス問合せを多数のディーエヌエスサーバに送ることによって、攻撃対象のコンピュータに大量の応答を送る。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。誰でも電子メールの送信ができるメールサーバを踏み台にして、電子メールの送信元アドレスを詐称したなりすましメールを大量に送信する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "オープンリゾルバを悪用した攻撃はどれか。",
+      "transform_codes": [
+        "label",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。送信元を偽装したディーエヌエス問合せによって、大量の応答を攻撃対象に送る攻撃です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "オープンリゾルバは、外部の任意の相手からの名前解決要求にも応答するディーエヌエスサーバです。送信元を攻撃対象のアドレスに偽装して問合せを送ると、応答が攻撃対象に集中します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、アイシーエムピーの応答を集中させる攻撃で、ディーエヌエスのオープンリゾルバは使いません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは端末内の名前とアドレスの対応を書き換える手口です。ディーエヌエスサーバの応答を悪用する手口と区別します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、第三者のメール送信を中継するオープンリレーの悪用です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "応答を被害者へ送り返させる、ディーエヌエスの反射攻撃です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "ICMP パケットの送信元を偽装し、多数の宛先に送ることによって、攻撃対象のコンピュータに大量の偽の ICMP パケットの応答を送る。",
+      "error_span": "ICMP パケットの送信元を偽装し、多数の宛先に送ることによって、攻撃対象のコンピュータに大量の偽の ICMP パケットの応答を送る。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-2"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "PC内の hosts ファイルにある、ドメインとIPアドレスとの対応付けを大量に書き換え、偽の Web サイトに誘導し、大量のコンテンツをダウンロードさせる。",
+      "error_span": "PC内の hosts ファイルにある、ドメインとIPアドレスとの対応付けを大量に書き換え、偽の Web サイトに誘導し、大量のコンテンツをダウンロードさせる。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-3"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "送信元 IP アドレスを偽装した DNS 問合せを多数の DNS サーバに送ることによって、攻撃対象のコンピュータに大量の応答を送る。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "誰でも電子メールの送信ができるメールサーバを踏み台にして、電子メールの送信元アドレスを詐称したなりすましメールを大量に送信する。",
+      "error_span": "誰でも電子メールの送信ができるメールサーバを踏み台にして、電子メールの送信元アドレスを詐称したなりすましメールを大量に送信する。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-4"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "hosts",
+      "meaning": "原文の名称又は略語",
+      "reading": "ホスツ"
+    },
+    {
+      "literal": "ICMP",
+      "meaning": "原文の名称又は略語",
+      "reading": "アイシーエムピー"
+    },
+    {
+      "literal": "DNS",
+      "meaning": "原文の名称又は略語",
+      "reading": "ディーエヌエス"
+    },
+    {
+      "literal": "Web",
+      "meaning": "原文の名称又は略語",
+      "reading": "ウェブ"
+    },
+    {
+      "literal": "PC",
+      "meaning": "原文の名称又は略語",
+      "reading": "ピーシー"
+    },
+    {
+      "literal": "IP",
+      "meaning": "原文の名称又は略語",
+      "reading": "アイピー"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "設問の条件と選択肢。計算問題の数値はこの条件から算出。",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sa_am2_qs.pdf"
+    },
+    {
+      "claim": "主催団体が公表した正答",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sa_am2_ans.pdf"
+    },
+    {
+      "claim": "外部の再帰問合せに応答するオープンリゾルバとDDoS悪用",
+      "source": "https://www.jpcert.or.jp/magazine/security/openresolver.html"
+    }
+  ]
+}

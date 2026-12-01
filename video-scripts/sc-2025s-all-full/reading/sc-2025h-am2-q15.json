@@ -1,0 +1,253 @@
+{
+  "question_id": "sc-2025h-am2-q15",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2025h07_1/2025h07h_sc_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_ans.pdf",
+    "verified_paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_qs.pdf"
+  },
+  "title": "問15。証拠保全の順序。",
+  "original": {
+    "prompt": "マルウェア感染の調査対象の PC に対して、電源を切る前に全ての証拠保全を行いたい。ARP キャッシュを取得した後に保全すべき情報のうち、最も優先して保全すべきものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "調査対象のPCで動的に追加されたルーティングテーブル"
+      },
+      {
+        "label_official": "イ",
+        "text": "調査対象のPCに増設されたHDDにある個人情報を格納したテキストファイル"
+      },
+      {
+        "label_official": "ウ",
+        "text": "調査対象のPCのVPN接続情報を記録している VPN サーバ内のログ"
+      },
+      {
+        "label_official": "エ",
+        "text": "調査対象のPCのシステムログファイル"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "アープキャッシュの次に、最も優先して保全すべき情報はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。証拠保全の順序。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "マルウェア感染の調査対象のピーシーに対して、電源を切る前に全ての証拠保全を行いたい。エーアールピーキャッシュを取得した後に保全すべき情報のうち、最も優先して保全すべきものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-ア",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。調査対象のピーシーで動的に追加されたルーティングテーブル。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-イ",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。調査対象のピーシーに増設されたエイチディーディーにある個人情報を格納したテキストファイル。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-ウ",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。調査対象のピーシーのブイピーエヌ接続情報を記録しているブイピーエヌサーバ内のログ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-エ",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。調査対象のピーシーのシステムログファイル。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "アープキャッシュの次に、最も優先して保全すべき情報はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。調査対象のピーシーで動的に追加されたルーティングテーブル。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "電源を切る前は、失われやすい情報から保全します。動的に追加されたルーティングテーブルは、その時点の状態を示す揮発性のある情報です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "証拠保全では、情報が失われる速さを考えて順序を決めます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "調査対象のPCで動的に追加されたルーティングテーブル",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-main"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "調査対象のPCに増設されたHDDにある個人情報を格納したテキストファイル",
+      "error_span": "調査対象のPCに増設されたHDDにある個人情報を格納したテキストファイル",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-main"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "調査対象のPCのVPN接続情報を記録している VPN サーバ内のログ",
+      "error_span": "調査対象のPCのVPN接続情報を記録している VPN サーバ内のログ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-main"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "調査対象のPCのシステムログファイル",
+      "error_span": "調査対象のPCのシステムログファイル",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-main"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "PC",
+      "meaning": "原文の用語・略号",
+      "reading": "ピーシー"
+    },
+    {
+      "literal": "ARP",
+      "meaning": "原文の用語・略号",
+      "reading": "エーアールピー"
+    },
+    {
+      "literal": "PC",
+      "meaning": "原文の用語・略号",
+      "reading": "ピーシー"
+    },
+    {
+      "literal": "PC",
+      "meaning": "原文の用語・略号",
+      "reading": "ピーシー"
+    },
+    {
+      "literal": "HDD",
+      "meaning": "原文の用語・略号",
+      "reading": "エイチディーディー"
+    },
+    {
+      "literal": "PC",
+      "meaning": "原文の用語・略号",
+      "reading": "ピーシー"
+    },
+    {
+      "literal": "VPN",
+      "meaning": "原文の用語・略号",
+      "reading": "ブイピーエヌ"
+    },
+    {
+      "literal": "VPN",
+      "meaning": "原文の用語・略号",
+      "reading": "ブイピーエヌ"
+    },
+    {
+      "literal": "PC",
+      "meaning": "原文の用語・略号",
+      "reading": "ピーシー"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正答の判定",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_ans.pdf"
+    },
+    {
+      "claim": "出題の前提・全選択肢",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_qs.pdf"
+    },
+    {
+      "claim": "証拠保全で揮発性の高い情報を優先する順序。RFC3227, 2.1。",
+      "source": "https://www.rfc-editor.org/rfc/rfc3227"
+    }
+  ]
+}

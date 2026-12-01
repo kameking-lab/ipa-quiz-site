@@ -1,0 +1,331 @@
+{
+  "question_id": "ip-2025cbt-am-q76",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf",
+    "attribution": "出典：独立行政法人情報処理推進機構（IPA） 令和7年度 ITパスポート試験 公開問題",
+    "conditions_source": "/questions/ip/2025-cbt-am/q076.webp"
+  },
+  "original": {
+    "prompt": "商品の税込価格を計算する表計算のワークシートがある。セルB1には消費税率が入力されており，セルB4～B6には税抜価格が入力されている。セルC4～C6に税込価格を表示するために，セルC4に式を入力し，セルC5，C6に複写する。セルC4に入力する式はどれか。ここで，セルB1は，パーセント形式で表示している。",
+    "conditions": [
+      "ワークシートの列はA，B，C。セルA1は消費税率，B1は10%。3行目の見出しはA列が商品名，B列が税抜価格（円），C列が税込価格（円）。4行目は商品X，税抜価格200円。5行目は商品Y，税抜価格500円。6行目は商品Z，税抜価格100円。C4～C6は税込価格を入力する空欄。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "B$4＊(1＋B$1)"
+      },
+      {
+        "label_official": "イ",
+        "text": "B$4＊(1＋B1)"
+      },
+      {
+        "label_official": "ウ",
+        "text": "B4＊(1＋B$1)"
+      },
+      {
+        "label_official": "エ",
+        "text": "B4＊(1＋B1)"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "セルシー4に入力する式はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問76。表計算の価格計算。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "商品の税込価格を計算する表計算のワークシートがある。セルビー1には消費税率が入力されており、セルビー4からビー6には税抜価格が入力されている。セルシー4からシー6に税込価格を表示するために、セルシー4に式を入力し、セルシー5、シー6に複写する。セルシー4に入力する式はどれか。ここで、セルビー1は、パーセント形式で表示している。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ワークシートは、エー列、ビー列、シー列です。セルエー1は消費税率で、ビー1は10パーセント。3行目の見出しは、エー列が商品名、ビー列が税抜価格、単位は円。シー列が税込価格、単位は円です。4行目は商品エックスで、税抜価格200円。5行目は商品ワイで、税抜価格500円。6行目は商品ゼットで、税抜価格100円です。シー4からシー6は税込価格を入力する空欄です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "商品ごとに、税抜価格から税込価格を計算するワークシートです。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-ア",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。ビー、ドル、4、掛ける、括弧、1足すビー、ドル、1、括弧閉じ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-イ",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ビー、ドル、4、掛ける、括弧、1足すビー1、括弧閉じ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-ウ",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。ビー4、掛ける、括弧、1足すビー、ドル、1、括弧閉じ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-エ",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。ビー4、掛ける、括弧、1足すビー1、括弧閉じ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "セルシー4に入力する式はどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。ビー4、掛ける、括弧、1足すビー、ドル、1、括弧閉じです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "税込価格は、税抜価格に、1足す消費税率を掛けます。税抜価格のビー4は複写先の行に合わせて変えるので、相対参照にします。税率は常にビー1を使うので、行番号1の前にドル記号を付けて固定します。したがってウです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "複写で変える価格の行と、固定する税率の行を押さえます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "B$4＊(1＋B$1)",
+      "error_span": "B$4＊(1＋B$1)",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "B$4＊(1＋B1)",
+      "error_span": "B$4＊(1＋B1)",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "B4＊(1＋B$1)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "B4＊(1＋B1)",
+      "error_span": "B4＊(1＋B1)",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "B$4",
+      "meaning": "原文中の略語・識別子・記号の読み",
+      "reading": "ビー、ドル、4"
+    },
+    {
+      "literal": "B$1",
+      "meaning": "原文中の略語・識別子・記号の読み",
+      "reading": "ビー、ドル、1"
+    },
+    {
+      "literal": "B1",
+      "meaning": "原文中の略語・識別子・記号の読み",
+      "reading": "ビー1"
+    },
+    {
+      "literal": "B4",
+      "meaning": "原文中の略語・識別子・記号の読み",
+      "reading": "ビー4"
+    },
+    {
+      "literal": "B6",
+      "meaning": "原文中の略語・識別子・記号の読み",
+      "reading": "ビー6"
+    },
+    {
+      "literal": "C4",
+      "meaning": "原文中の略語・識別子・記号の読み",
+      "reading": "シー4"
+    },
+    {
+      "literal": "C5",
+      "meaning": "原文中の略語・識別子・記号の読み",
+      "reading": "シー5"
+    },
+    {
+      "literal": "C6",
+      "meaning": "原文中の略語・識別子・記号の読み",
+      "reading": "シー6"
+    },
+    {
+      "literal": "＊",
+      "meaning": "原文中の略語・識別子・記号の読み",
+      "reading": "掛ける"
+    },
+    {
+      "literal": "＋",
+      "meaning": "原文中の略語・識別子・記号の読み",
+      "reading": "足す"
+    },
+    {
+      "literal": "%",
+      "meaning": "原文中の略語・識別子・記号の読み",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "～",
+      "meaning": "原文中の略語・識別子・記号の読み",
+      "reading": "から"
+    },
+    {
+      "literal": "$",
+      "meaning": "直後の行番号を複写時も固定する記号",
+      "reading": "ドル"
+    },
+    {
+      "literal": "(",
+      "meaning": "式のまとまりの開始",
+      "reading": "括弧"
+    },
+    {
+      "literal": ")",
+      "meaning": "式のまとまりの終了",
+      "reading": "括弧閉じ"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "組合せ表は全選択肢、ワークシートは条件欄に値・単位を全文収録。",
+      "source_image": "/questions/ip/2025-cbt-am/q076.webp"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "原文の条件と選択肢に基づく正解判定・計算。",
+      "source": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=36"
+    },
+    {
+      "claim": "解説で補う用語・対策・機能の確認資料。",
+      "source": "https://support.microsoft.com/ja-jp/excel/functions/address-function"
+    }
+  ]
+}

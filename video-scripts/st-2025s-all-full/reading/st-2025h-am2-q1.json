@@ -1,0 +1,289 @@
+{
+  "question_id": "st-2025h-am2-q1",
+  "original": {
+    "prompt": "多数の被験者の検診データから、説明変数である年齢,飲酒の頻度及び喫煙本数が、目的変数であるガンの発症の有無に及ぼす影響を統計的に分析した上で、ある人の年齢,飲酒の頻度及び喫煙本数から、その人のガンの発症確率を推定するモデルを構築した。このとき用いられる分析手法はどれか。\n\n| 年齢 | 飲酒の頻度（回/週） | 喫煙本数（本/週） | ガンの発症の有無 |\n| --- | --- | --- | --- |\n| 50 | 7 | 70 | 有 |\n| 40 | 5 | 40 | 有 |\n| 55 | 2 | 10 | 無 |\n| 45 | 5 | 0 | 無 |",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "ABC 分析"
+      },
+      {
+        "label_official": "イ",
+        "text": "クラスター分析"
+      },
+      {
+        "label_official": "ウ",
+        "text": "主成分分析"
+      },
+      {
+        "label_official": "エ",
+        "text": "ロジスティック回帰分析"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "このとき用いられる分析手法はどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "午前に、問1。二値の予測モデル。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "多数の被験者の検診データから、説明変数である年齢、飲酒の頻度及び喫煙本数が、目的変数であるガンの発症の有無に及ぼす影響を統計的に分析した上で、ある人の年齢、飲酒の頻度及び喫煙本数から、その人のガンの発症確率を推定するモデルを構築した。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "このとき用いられる分析手法はどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "データの表です。列は、年齢、1週間当たりの飲酒の頻度、1週間当たりの喫煙本数、ガンの発症の有無です。年齢50、飲酒7回、喫煙70本、発症あり。年齢40、飲酒5回、喫煙40本、発症あり。年齢55、飲酒2回、喫煙10本、発症なし。年齢45、飲酒5回、喫煙0本、発症なしです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。エービーシー分析",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。クラスター分析",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。主成分分析",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。ロジスティック回帰分析",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "このとき用いられる分析手法はどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。ロジスティック回帰分析です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "目的変数は、発症の有無という二つの状態です。ロジスティック回帰分析は、年齢などの説明変数から、一方の状態が生じる確率を推定します。発症確率を求めるという目的に合います。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "エービーシー分析は、売上額などの大きさで対象を区分し、重点管理の対象を決める手法です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "クラスター分析は、似た特徴を持つ対象を集団に分ける手法です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "主成分分析は、複数の変数の情報を、少数の合成変数にまとめる手法です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "二値の結果が起きる確率の推定には、ロジスティック回帰分析を用います。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "ABC 分析",
+      "error_span": "ABC 分析",
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "クラスター分析",
+      "error_span": "クラスター分析",
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "主成分分析",
+      "error_span": "主成分分析",
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "ロジスティック回帰分析",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "問題・選択肢・図表の条件",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_st_am2_qs.pdf"
+    },
+    {
+      "claim": "公式の正答",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_st_am2_ans.pdf"
+    },
+    {
+      "claim": "二値の目的変数に対し、説明変数から発生確率を推定するロジスティック回帰。",
+      "source": "https://online.stat.psu.edu/stat462/node/207/"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ABC",
+      "meaning": "原文の用語又は識別ラベルの読み",
+      "reading": "エービーシー"
+    },
+    {
+      "literal": "|",
+      "meaning": "表の列区切り",
+      "reading": "列名を示して行ごとに読む"
+    },
+    {
+      "literal": "---",
+      "meaning": "表の罫線",
+      "reading": "見出しの後に各行を読む"
+    },
+    {
+      "literal": "/",
+      "meaning": "表内の回数又は本数の単位時間",
+      "reading": "当たり"
+    }
+  ],
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_st_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_st_am2_ans.pdf",
+    "attribution": "出典：IPA 令和7年度春期 ITストラテジスト試験。解説は過去問AIが作成。"
+  }
+}

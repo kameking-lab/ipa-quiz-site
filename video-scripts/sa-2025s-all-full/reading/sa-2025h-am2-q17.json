@@ -1,0 +1,326 @@
+{
+  "question_id": "sa-2025h-am2-q17",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2025h07_1/2025h07h_sa_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sa_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "ある企業でのリスク分析結果は次のとおりであった。情報漏えい対策のうち、事象Cの年間発生確率が最も低くなるものはどれか。ここで、対策前の事象Xの年間発生確率をQxとし、事象Xへの対策によって事象Xの発生を防止できる確率をdxとするとき、事象 Xへの対策をしたときの事象Xの年間発生確率 (Px) は, Qx (1-dx)で計算する。また、事象A又は事象Bが発生することによって事象Cが発生するとき,事象Cが発生する確率 (Pc)は、1- (1-PA) (1 - P₃) で計算する。\n〔リスク分析結果〕\n・対策前のマルウェア感染(事象A)の年間発生確率(QA): 40%\n・対策前の外部ネットワークからの侵入(事象B)の年間発生確率(Qg): 10%\n・情報漏えい(事象 C)は、マルウェア感染又は外部ネットワークからの侵入の発生によって,発生する。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "dA = 40%のマルウェア対策ソフトと dB = 60%のIPSを導入する。"
+      },
+      {
+        "label_official": "イ",
+        "text": "da = 50%のマルウェア対策ソフトと dB = 50%のIPSを導入する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "d₁ = 75%のマルウェア対策ソフトを導入する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "dg = 75%のIPSを導入する。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "情報漏えい対策のうち、事象Cの年間発生確率が最も低くなるものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "午前に、問17。対策後の発生確率。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある企業でのリスク分析結果は次のとおりであった。情報漏えい対策のうち、事象シーの年間発生確率が最も低くなるものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ここで、対策前の事象エックスの年間発生確率をキュー添字エックスとし、事象エックスへの対策によって事象エックスの発生を防止できる確率をディー添字エックスとするとき、事象エックスへの対策をしたときの事象エックスの年間発生確率、ピー添字エックスは、キュー添字エックスに、1からディー添字エックスを引いた値を掛けて計算する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "また、事象エー又は事象ビーが発生することによって事象シーが発生するとき、事象シーが発生する確率、ピー添字シーは、1から、1引くピー添字エーと、1引くピー添字ビーの積を引いて計算する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-4",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "リスク分析結果。対策前のマルウェア感染、事象エーの年間発生確率、キュー添字エーは40パーセント。対策前の外部ネットワークからの侵入、事象ビーの年間発生確率、キュー添字ビーは10パーセント。情報漏えい、事象シーは、マルウェア感染又は外部ネットワークからの侵入の発生によって、発生する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。ディー添字エーが40パーセントのマルウェア対策ソフトと、ディー添字ビーが60パーセントのアイピーエスを導入する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ディー添字エーが50パーセントのマルウェア対策ソフトと、ディー添字ビーが50パーセントのアイピーエスを導入する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。ディー添字エーが75パーセントのマルウェア対策ソフトを導入する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。ディー添字ビーが75パーセントのアイピーエスを導入する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "情報漏えい対策のうち、事象シーの年間発生確率が最も低くなるものはどれか。",
+      "transform_codes": [
+        "label",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。防止できる確率が75パーセントのマルウェア対策ソフトを導入する案です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "対策後に残る発生確率を先に求めます。ウではマルウェア感染が、40パーセントのうち防止できない25パーセントなので10パーセント。侵入も10パーセントです。情報漏えいは、1から0.9と0.9の積を引き、19パーセントになります。アは27.04パーセント、イは24パーセント、エは41.5パーセントなので、ウが最も低くなります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "防止できる割合を引いた残りの確率で、対策案を比較します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "dA = 40%のマルウェア対策ソフトと dB = 60%のIPSを導入する。",
+      "error_span": "dA = 40%のマルウェア対策ソフトと dB = 60%のIPSを導入する。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "da = 50%のマルウェア対策ソフトと dB = 50%のIPSを導入する。",
+      "error_span": "da = 50%のマルウェア対策ソフトと dB = 50%のIPSを導入する。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "d₁ = 75%のマルウェア対策ソフトを導入する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "dg = 75%のIPSを導入する。",
+      "error_span": "dg = 75%のIPSを導入する。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "IPS",
+      "meaning": "原文の名称又は略語",
+      "reading": "アイピーエス"
+    },
+    {
+      "literal": "IP",
+      "meaning": "原文の名称又は略語",
+      "reading": "アイピー"
+    },
+    {
+      "literal": "A",
+      "meaning": "原文中の識別子又は記述ラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "原文中の識別子又は記述ラベル",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "原文中の識別子又は記述ラベル",
+      "reading": "シー"
+    },
+    {
+      "literal": "X",
+      "meaning": "原文中の識別子又は記述ラベル",
+      "reading": "エックス"
+    },
+    {
+      "literal": "P",
+      "meaning": "原文中の識別子又は記述ラベル",
+      "reading": "ピー"
+    },
+    {
+      "literal": "c",
+      "meaning": "原文中の識別子又は記述ラベル",
+      "reading": "シー"
+    },
+    {
+      "literal": "d",
+      "meaning": "原文中の識別子又は記述ラベル",
+      "reading": "ディー"
+    },
+    {
+      "literal": "Qx (1-dx)",
+      "meaning": "対策後の発生確率",
+      "reading": "キュー添字エックスに、1からディー添字エックスを引いた値を掛ける"
+    },
+    {
+      "literal": "1- (1-PA) (1 - P₃)",
+      "meaning": "公式原本では1-(1-PA)(1-PB)",
+      "reading": "1から、1引くピー添字エーと、1引くピー添字ビーの積を引く"
+    },
+    {
+      "literal": "Qg, dg",
+      "meaning": "公式原本では事象Bを示す添字B",
+      "reading": "キュー添字ビー、ディー添字ビー"
+    },
+    {
+      "literal": "da, d₁",
+      "meaning": "公式原本では事象Aを示す添字A",
+      "reading": "ディー添字エー"
+    },
+    {
+      "literal": "%",
+      "meaning": "百分率",
+      "reading": "パーセント"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "設問の条件と選択肢。計算問題の数値はこの条件から算出。",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sa_am2_qs.pdf"
+    },
+    {
+      "claim": "主催団体が公表した正答",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sa_am2_ans.pdf"
+    }
+  ]
+}

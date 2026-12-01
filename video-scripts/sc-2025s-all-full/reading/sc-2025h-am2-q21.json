@@ -1,0 +1,473 @@
+{
+  "question_id": "sc-2025h-am2-q21",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2025h07_1/2025h07h_sc_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_ans.pdf",
+    "verified_paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_qs.pdf"
+  },
+  "title": "問21。従業員表の検索。",
+  "original": {
+    "prompt": "“従業員”表に対して、SQL 文を実行して得られる結果はどれか。ここで、実線の下線は主キーを表し、表中の NULL は値が存在しないことを表す。\n\n[従業員表]\n従業員コード | 上司 | 従業員名\n---|---|---\nS001 | NULL | A\nS002 | S001 | B\nS003 | S001 | C\nS004 | S003 | D\nS005 | NULL | E\nS006 | S005 | F\nS007 | S006 | G\n\n[SQL文]\nSELECT 従業員コード FROM 従業員 X\nWHERE NOT EXISTS\n(SELECT * FROM 従業員 Y WHERE X. 従業員コード = Y. 上司)",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "従業員コード\nS001\nS003\nS005\nS006"
+      },
+      {
+        "label_official": "イ",
+        "text": "従業員コード\nS001\nS005"
+      },
+      {
+        "label_official": "ウ",
+        "text": "従業員コード\nS002\nS004\nS007"
+      },
+      {
+        "label_official": "エ",
+        "text": "従業員コード\nS003\nS006"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "従業員表に対してエスキューエル文を実行して得られる結果はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。従業員表の検索。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "「従業員」表に対して、エスキューエル文を実行して得られる結果はどれか。ここで、実線の下線は主キーを表し、下線のある列は従業員コードです。表中のヌルは値が存在しないことを表す。従業員表の列は、従業員コード、上司、従業員名です。エス、ゼロゼロいち、ヌル、エー。エス、ゼロゼロに、エス、ゼロゼロいち、ビー。エス、ゼロゼロさん、エス、ゼロゼロいち、シー。エス、ゼロゼロよん、エス、ゼロゼロさん、ディー。エス、ゼロゼロご、ヌル、イー。エス、ゼロゼロろく、エス、ゼロゼロご、エフ。エス、ゼロゼロなな、エス、ゼロゼロろく、ジー。エスキューエル文は、セレクト、従業員コード。フロム、従業員、エックス。ホエア、ノット、イグジスツ。開き括弧。セレクト、アスタリスク。フロム、従業員、ワイ。ホエア、エックス、ドット、従業員コード、イコール、ワイ、ドット、上司。閉じ括弧。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-ア",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。従業員コード。エス、ゼロゼロいち。エス、ゼロゼロさん。エス、ゼロゼロご。エス、ゼロゼロろく。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-イ",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。従業員コード。エス、ゼロゼロいち。エス、ゼロゼロご。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-ウ",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。従業員コード。エス、ゼロゼロに。エス、ゼロゼロよん。エス、ゼロゼロなな。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-エ",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。従業員コード。エス、ゼロゼロさん。エス、ゼロゼロろく。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "従業員表に対してエスキューエル文を実行して得られる結果はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。従業員コード。エス、ゼロゼロに。エス、ゼロゼロよん。エス、ゼロゼロなな。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "副問合せは、従業員エックスのコードが、誰かの上司の値に一致するかを調べます。該当する行がない従業員を選ぶので、誰の上司でもないエス、ゼロゼロに、エス、ゼロゼロよん、エス、ゼロゼロななが残ります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-ア",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア。エス、ゼロゼロいち、エス、ゼロゼロさん、エス、ゼロゼロご、エス、ゼロゼロろくは、上司列に現れるコードです。副問合せの結果が存在するため、今回の条件では除外されます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-イ",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。上司がヌルの従業員を探す条件ではありません。エス、ゼロゼロいちとエス、ゼロゼロごは部下を持つので除外されます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-エ",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ。エス、ゼロゼロさんとエス、ゼロゼロろくには上司も部下もいます。部下がいるため、今回の条件を満たしません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ノット、イグジスツでは、副問合せの条件を満たす行が一つもないものを残します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "従業員コード\nS001\nS003\nS005\nS006",
+      "error_span": "従業員コード\nS001\nS003\nS005\nS006",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-ア"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "従業員コード\nS001\nS005",
+      "error_span": "従業員コード\nS001\nS005",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-イ"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "従業員コード\nS002\nS004\nS007",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-main"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "従業員コード\nS003\nS006",
+      "error_span": "従業員コード\nS003\nS006",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-エ"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "SQL",
+      "meaning": "原文の用語・略号",
+      "reading": "エスキューエル"
+    },
+    {
+      "literal": "NULL",
+      "meaning": "原文の用語・略号",
+      "reading": "ヌル"
+    },
+    {
+      "literal": "S001",
+      "meaning": "原文の用語・略号",
+      "reading": "エス001"
+    },
+    {
+      "literal": "NULL",
+      "meaning": "原文の用語・略号",
+      "reading": "ヌル"
+    },
+    {
+      "literal": "A",
+      "meaning": "原文の用語・略号",
+      "reading": "エー"
+    },
+    {
+      "literal": "S002",
+      "meaning": "原文の用語・略号",
+      "reading": "エス002"
+    },
+    {
+      "literal": "S001",
+      "meaning": "原文の用語・略号",
+      "reading": "エス001"
+    },
+    {
+      "literal": "B",
+      "meaning": "原文の用語・略号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "S003",
+      "meaning": "原文の用語・略号",
+      "reading": "エス003"
+    },
+    {
+      "literal": "S001",
+      "meaning": "原文の用語・略号",
+      "reading": "エス001"
+    },
+    {
+      "literal": "C",
+      "meaning": "原文の用語・略号",
+      "reading": "シー"
+    },
+    {
+      "literal": "S004",
+      "meaning": "原文の用語・略号",
+      "reading": "エス004"
+    },
+    {
+      "literal": "S003",
+      "meaning": "原文の用語・略号",
+      "reading": "エス003"
+    },
+    {
+      "literal": "D",
+      "meaning": "原文の用語・略号",
+      "reading": "ディー"
+    },
+    {
+      "literal": "S005",
+      "meaning": "原文の用語・略号",
+      "reading": "エス005"
+    },
+    {
+      "literal": "NULL",
+      "meaning": "原文の用語・略号",
+      "reading": "ヌル"
+    },
+    {
+      "literal": "E",
+      "meaning": "原文の用語・略号",
+      "reading": "イー"
+    },
+    {
+      "literal": "S006",
+      "meaning": "原文の用語・略号",
+      "reading": "エス006"
+    },
+    {
+      "literal": "S005",
+      "meaning": "原文の用語・略号",
+      "reading": "エス005"
+    },
+    {
+      "literal": "F",
+      "meaning": "原文の用語・略号",
+      "reading": "エフ"
+    },
+    {
+      "literal": "S007",
+      "meaning": "原文の用語・略号",
+      "reading": "エス007"
+    },
+    {
+      "literal": "S006",
+      "meaning": "原文の用語・略号",
+      "reading": "エス006"
+    },
+    {
+      "literal": "G",
+      "meaning": "原文の用語・略号",
+      "reading": "ジー"
+    },
+    {
+      "literal": "SQL",
+      "meaning": "原文の用語・略号",
+      "reading": "エスキューエル"
+    },
+    {
+      "literal": "SELECT",
+      "meaning": "原文の用語・略号",
+      "reading": "セレクト"
+    },
+    {
+      "literal": "FROM",
+      "meaning": "原文の用語・略号",
+      "reading": "フロム"
+    },
+    {
+      "literal": "X",
+      "meaning": "原文の用語・略号",
+      "reading": "エックス"
+    },
+    {
+      "literal": "WHERE",
+      "meaning": "原文の用語・略号",
+      "reading": "ホエア"
+    },
+    {
+      "literal": "NOT",
+      "meaning": "原文の用語・略号",
+      "reading": "エヌオーティー"
+    },
+    {
+      "literal": "EXISTS",
+      "meaning": "原文の用語・略号",
+      "reading": "イーエックスアイエスティーエス"
+    },
+    {
+      "literal": "SELECT",
+      "meaning": "原文の用語・略号",
+      "reading": "セレクト"
+    },
+    {
+      "literal": "FROM",
+      "meaning": "原文の用語・略号",
+      "reading": "フロム"
+    },
+    {
+      "literal": "Y",
+      "meaning": "原文の用語・略号",
+      "reading": "ワイ"
+    },
+    {
+      "literal": "WHERE",
+      "meaning": "原文の用語・略号",
+      "reading": "ホエア"
+    },
+    {
+      "literal": "X.",
+      "meaning": "原文の用語・略号",
+      "reading": "エックス."
+    },
+    {
+      "literal": "Y.",
+      "meaning": "原文の用語・略号",
+      "reading": "ワイ."
+    },
+    {
+      "literal": "S001",
+      "meaning": "原文の用語・略号",
+      "reading": "エス001"
+    },
+    {
+      "literal": "S003",
+      "meaning": "原文の用語・略号",
+      "reading": "エス003"
+    },
+    {
+      "literal": "S005",
+      "meaning": "原文の用語・略号",
+      "reading": "エス005"
+    },
+    {
+      "literal": "S006",
+      "meaning": "原文の用語・略号",
+      "reading": "エス006"
+    },
+    {
+      "literal": "S001",
+      "meaning": "原文の用語・略号",
+      "reading": "エス001"
+    },
+    {
+      "literal": "S005",
+      "meaning": "原文の用語・略号",
+      "reading": "エス005"
+    },
+    {
+      "literal": "S002",
+      "meaning": "原文の用語・略号",
+      "reading": "エス002"
+    },
+    {
+      "literal": "S004",
+      "meaning": "原文の用語・略号",
+      "reading": "エス004"
+    },
+    {
+      "literal": "S007",
+      "meaning": "原文の用語・略号",
+      "reading": "エス007"
+    },
+    {
+      "literal": "S003",
+      "meaning": "原文の用語・略号",
+      "reading": "エス003"
+    },
+    {
+      "literal": "S006",
+      "meaning": "原文の用語・略号",
+      "reading": "エス006"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正答の判定",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_ans.pdf"
+    },
+    {
+      "claim": "出題の前提・全選択肢",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_qs.pdf"
+    }
+  ]
+}

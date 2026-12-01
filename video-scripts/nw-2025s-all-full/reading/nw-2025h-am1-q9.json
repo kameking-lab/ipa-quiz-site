@@ -1,0 +1,253 @@
+{
+  "question_id": "nw-2025h-am1-q9",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_koudo_am1_ans.pdf",
+    "attribution": "出典：IPA 令和7年度春期試験。問題文・選択肢・正答欄は origin/main の問題データを保持。読みと解説は過去問AIが作成。"
+  },
+  "original": {
+    "prompt": "関係を第2正規形から第3正規形に変換する手順はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "候補キー以外の属性から、候補キーの一部の属性に対して関数従属性がある場合,その関係を分解する。"
+      },
+      {
+        "label_official": "イ",
+        "text": "候補キー以外の属性間に関数従属性がある場合、その関係を分解する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "候補キーの一部の属性から、候補キー以外の属性への関数従属性がある場合,その関係を分解する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "一つの属性に複数の値が入っている場合、単一の値になるように分解する。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "関係を第2正規形から第3正規形に変換する手順はどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "午前いち、問9。関係の正規化。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "関係を第2正規形から第3正規形に変換する手順はどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。候補キー以外の属性から、候補キーの一部の属性に対して関数従属性がある場合、その関係を分解する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。候補キー以外の属性間に関数従属性がある場合、その関係を分解する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。候補キーの一部の属性から、候補キー以外の属性への関数従属性がある場合、その関係を分解する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。一つの属性に複数の値が入っている場合、単一の値になるように分解する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "関係を第2正規形から第3正規形に変換する手順はどれか。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。候補キー以外の属性間の関数従属性がある場合に、その関係を分解する手順です。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "第2正規形から第3正規形にする段階では、非キー属性を介した推移的な関数従属を取り除きます。例えば、社員番号から部署番号が決まり、部署番号から部署名が決まるなら、部署番号と部署名を別の関係に分けます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、複合キーの一部だけに依存する部分関数従属を取り除く操作で、第2正規形にする段階です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、一つの属性を単一の値にする操作で、第1正規形にする段階です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、候補キーの一部を従属する側に置いており、第3正規形で取り除く推移的関数従属の説明になっていません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "第3正規形では、非キー属性を介する依存関係を分離します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "候補キー以外の属性から、候補キーの一部の属性に対して関数従属性がある場合,その関係を分解する。",
+      "error_span": "候補キー以外の属性から、候補キーの一部の属性に対して関数従属性がある場合,その関係を分解する。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-4"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "候補キー以外の属性間に関数従属性がある場合、その関係を分解する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "候補キーの一部の属性から、候補キー以外の属性への関数従属性がある場合,その関係を分解する。",
+      "error_span": "候補キーの一部の属性から、候補キー以外の属性への関数従属性がある場合,その関係を分解する。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-2"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "一つの属性に複数の値が入っている場合、単一の値になるように分解する。",
+      "error_span": "一つの属性に複数の値が入っている場合、単一の値になるように分解する。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-3"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "設問の条件、選択肢と計算の出発点",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_koudo_am1_qs.pdf"
+    },
+    {
+      "claim": "主催団体が公表した正答。正本データと異なる2問はcheck.jsonに記録。",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_koudo_am1_ans.pdf"
+    }
+  ]
+}

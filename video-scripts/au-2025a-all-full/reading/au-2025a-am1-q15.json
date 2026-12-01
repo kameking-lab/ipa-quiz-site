@@ -1,0 +1,282 @@
+{
+  "question_id": "au-2025a-am1-q15",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_koudo_am1_ans.pdf",
+    "data_paper_url": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2025h07_2/2025h07a_au_am1_qs.pdf",
+    "question_path": "data/questions/au/by-year/2025-autumn-am1.ts",
+    "attribution": "出典：IPA 令和7年度秋期 システム監査技術者試験。解説は過去問AIが作成。"
+  },
+  "original": {
+    "prompt": "電子メールの送信時に、送信側メールサーバでデジタル署名を電子メールヘッダーに付与し、受信側メールサーバでそれを検証することで、送信元ドメインのなりすましや電子メールの改ざんを検知できる技術はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "DKIM"
+      },
+      {
+        "label_official": "イ",
+        "text": "OP25B"
+      },
+      {
+        "label_official": "ウ",
+        "text": "S/MIME"
+      },
+      {
+        "label_official": "エ",
+        "text": "SPF"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "送信元ドメインのなりすましや電子メールの改ざんを検知できる技術はどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "DKIM",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-main"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "OP25B",
+      "error_span": "OP25B",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-イ"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "S/MIME",
+      "error_span": "S/MIME",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-ウ"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "SPF",
+      "error_span": "SPF",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-エ"
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "午前いち、問15。メール送信元の検証。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "電子メールの送信時に、送信側メールサーバでデジタル署名を電子メールヘッダーに付与し、受信側メールサーバでそれを検証することで、送信元ドメインのなりすましや電子メールの改ざんを検知できる技術はどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-ア",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。ディーキム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-イ",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。オーピーにじゅうごビー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-ウ",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。エスマイム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-エ",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。エスピーエフ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "送信元ドメインのなりすましや電子メールの改ざんを検知できる技術はどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。ディーキムです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ディーキムは、送信側メールサーバが署名をヘッダーに付け、受信側が公開鍵で検証する仕組みです。送信ドメインと、署名対象部分の改ざんの有無を確かめます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-イ",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "オーピーにじゅうごビーは、送信に使う二十五番ポートの通信を制限し、不正なメール送信を抑える対策です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-ウ",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "エスマイムは、利用者のメールの暗号化や電子署名に用いる仕組みです。送信ドメインのメールサーバが署名する方式と区別します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-エ",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エスピーエフは、送信元のアイピーアドレスが、そのドメインから送信を許可されたものかを確認します。メール本文への署名検証とは異なります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[ア]",
+      "say": "メールサーバが署名し、受信側が検証するのがディーキムです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "DKIM",
+      "meaning": "原文の略語又は識別子。正解前に意味を追加せず読み方のみを示す。",
+      "reading": "ディーキム"
+    },
+    {
+      "literal": "OP25B",
+      "meaning": "原文の略語又は識別子。正解前に意味を追加せず読み方のみを示す。",
+      "reading": "オーピーにじゅうごビー"
+    },
+    {
+      "literal": "S/MIME",
+      "meaning": "原文の略語又は識別子。正解前に意味を追加せず読み方のみを示す。",
+      "reading": "エスマイム"
+    },
+    {
+      "literal": "SPF",
+      "meaning": "原文の略語又は識別子。正解前に意味を追加せず読み方のみを示す。",
+      "reading": "エスピーエフ"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正解のラベルと選択肢の判定",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_koudo_am1_ans.pdf#問15"
+    },
+    {
+      "claim": "メール認証・署名と送信制限の区別",
+      "source": "https://www.rfc-editor.org/rfc/rfc6376"
+    },
+    {
+      "claim": "メール認証・署名と送信制限の区別",
+      "source": "https://www.rfc-editor.org/rfc/rfc7208"
+    },
+    {
+      "claim": "メール認証・署名と送信制限の区別",
+      "source": "https://www.rfc-editor.org/rfc/rfc6409"
+    },
+    {
+      "claim": "メール認証・署名と送信制限の区別",
+      "source": "https://www.rfc-editor.org/rfc/rfc8551"
+    }
+  ]
+}

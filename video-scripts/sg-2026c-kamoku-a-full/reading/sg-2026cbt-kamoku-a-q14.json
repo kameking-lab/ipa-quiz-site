@@ -1,0 +1,1058 @@
+{
+  "question_id": "sg-2026cbt-kamoku-a-q14",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/rcu1hd0000012qj6-att/2026r08_sg_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/rcu1hd0000012qj6-att/2026r08_sg_ans.pdf",
+    "attribution": "出典：独立行政法人情報処理推進機構（IPA）",
+    "data_path": "data/questions/sg/sg-2026cbt-kamoku-a-official.json",
+    "supplement_note": "origin/mainの本文が参照する公式PDFから、事例・条件・表・注記をconditionsに全文転記。問題データのprompt・choices・answerは保持。"
+  },
+  "original": {
+    "prompt": "A社のファイルサーバの運用について，表2中のa1〜a3に入れる字句の適切な組合せを選べ。運用条件，要求事項，表1・表2は次の公式問題のとおりである。",
+    "conditions": [
+      "A社は従業員200名の電子機器メーカーである。東京に本社があり，新潟に工場がある。A社では，ファイルサーバを図1のように運用している。",
+      "図1，A社のファイルサーバの運用。ファイルサーバは本社と工場のサーバルームに設置している。ファイルサーバは，磁気テープを使用してファイルのバックアップを取得している。",
+      "土曜日の午前2時からフルバックアップを取得し，翌週の火曜日と木曜日の午前2時から増分バックアップを取得している。",
+      "情報システム部の担当者は毎週月曜日，火曜日，木曜日の朝10時頃，バックアップジョブの実行結果の確認と磁気テープの交換を行い，磁気テープは耐火金庫に保管している。",
+      "磁気テープには上書きモードでバックアップを取得し，1か月分の磁気テープを世代管理している。",
+      "これまで，フルバックアップからのリストアには平均して4時間，1回の増分バックアップからは平均して0.25時間掛かっている。",
+      "A社はICT継続のための試験を実施しており，ファイルサーバも試験対象である。注記。事業影響度分析の結果に基づき，ファイルサーバは，72時間の目標復旧時点（RPO）と120時間の目標復旧時間（RTO）が要求事項として定められている。",
+      "A社はISMS認証を取得しており，最高情報セキュリティ責任者（CISO）を中心に情報セキュリティに取り組み，定期的に，情報セキュリティリスクアセスメントを行っている。今般，ISMS認証基準がJIS Q 27001:2023に改正されたことを受け，情報セキュリティリーダーのBさんは，新基準への移行審査に向けて準備することになった。改正によって新たに追加された情報セキュリティ管理策について，Bさんは情報システム部の担当者に取組状況を確認し，その評価結果を表1にまとめた。",
+      "表1，Bさんの評価結果，抜粋。項番1。情報セキュリティ管理策。事業継続のためのICTの備え。事業継続の目的及びICT継続の要求事項に基づいて，ICTの備えを計画し，実施し，維持し，試験しなければならない。評価結果は，実施している。",
+      "Bさんは，移行審査前の内部監査で，内部監査室から表1の項番1に関するファイルサーバの運用について何点か質問を受け，表2のとおり回答した。",
+      "表2，内部監査室へのBさんの回答，抜粋。項番1。例えば，金曜日の正午に障害が発生した場合，少なくとも空欄a1の時点のデータは復元しなければならない。",
+      "項番2。例えば，木曜日の正午に障害が発生し，ファイルサーバの全データが消失したとすると，バックアップからのリストアには空欄a2時間掛かると予想される。",
+      "項番3。ICT継続の計画書は，空欄a3が承認している。",
+      "設問。表2中のa1からa3に入れる字句の適切な組合せを，aに関する解答群の中から選べ。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "a1：月曜日の正午，a2：4.25，a3：CISO"
+      },
+      {
+        "label_official": "イ",
+        "text": "a1：月曜日の正午，a2：4.25，a3：情報システム部の担当者"
+      },
+      {
+        "label_official": "ウ",
+        "text": "a1：月曜日の正午，a2：4.25，a3：内部監査室長"
+      },
+      {
+        "label_official": "エ",
+        "text": "a1：月曜日の正午，a2：4.50，a3：CISO"
+      },
+      {
+        "label_official": "オ",
+        "text": "a1：月曜日の正午，a2：4.50，a3：情報システム部の担当者"
+      },
+      {
+        "label_official": "カ",
+        "text": "a1：火曜日の正午，a2：4.25，a3：情報システム部の担当者"
+      },
+      {
+        "label_official": "キ",
+        "text": "a1：火曜日の正午，a2：4.25，a3：内部監査室長"
+      },
+      {
+        "label_official": "ク",
+        "text": "a1：火曜日の正午，a2：4.50，a3：CISO"
+      },
+      {
+        "label_official": "ケ",
+        "text": "a1：火曜日の正午，a2：4.50，a3：情報システム部の担当者"
+      },
+      {
+        "label_official": "コ",
+        "text": "a1：火曜日の正午，a2：4.50，a3：内部監査室長"
+      }
+    ],
+    "answer_official_label": "ク"
+  },
+  "ask": {
+    "text": "適切な組合せを，aに関する解答群の中から選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問十四。バックアップと事業継続。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-1",
+      "role": "figure_notice",
+      "source_ref": "q14-figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-1",
+      "role": "figure_overview",
+      "source_ref": "q14-figure1",
+      "say": "ファイルサーバのバックアップ運用を記した資料と、内部監査への回答の表です。復元すべき時点、所要時間、承認者の三つの空欄があります。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エー社のファイルサーバの運用について、表二中のエーの一からエーの三に入れる字句の適切な組合せを選べ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "続いて、運用条件、要求事項、表一と表二を読みます。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エー社は従業員二百名の電子機器メーカーである。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "東京に本社があり、新潟に工場がある。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エー社では、ファイルサーバを図一のように運用している。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "図一、エー社のファイルサーバの運用。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-5",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "ファイルサーバは本社と工場のサーバルームに設置している。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-6",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "ファイルサーバは、磁気テープを使用してファイルのバックアップを取得している。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-7",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "土曜日の午前二時からフルバックアップを取得し、翌週の火曜日と木曜日の午前二時から増分バックアップを取得している。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-8",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "情報システム部の担当者は毎週月曜日、火曜日、木曜日の朝十時頃、バックアップジョブの実行結果の確認と磁気テープの交換を行い、磁気テープは耐火金庫に保管している。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-9",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "磁気テープには上書きモードでバックアップを取得し、一か月分の磁気テープを世代管理している。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-10",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "これまで、フルバックアップからのリストアには平均して四時間、一回の増分バックアップからは平均して零点二五時間掛かっている。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-11",
+      "role": "condition",
+      "source_ref": "conditions[6]",
+      "say": "エー社はアイシーティー継続のための試験を実施しており、ファイルサーバも試験対象である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-12",
+      "role": "condition",
+      "source_ref": "conditions[6]",
+      "say": "注記。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-13",
+      "role": "condition",
+      "source_ref": "conditions[6]",
+      "say": "事業影響度分析の結果に基づき、ファイルサーバは、七十二時間の目標復旧時点、アールピーオー、と百二十時間の目標復旧時間、アールティーオー、が要求事項として定められている。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-14",
+      "role": "condition",
+      "source_ref": "conditions[7]",
+      "say": "エー社はアイエスエムエス認証を取得しており、最高情報セキュリティ責任者、シーアイエスオー、を中心に情報セキュリティに取り組み、定期的に、情報セキュリティリスクアセスメントを行っている。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-15",
+      "role": "condition",
+      "source_ref": "conditions[7]",
+      "say": "今般、アイエスエムエス認証基準がジス、キュー、二七零零一、コロン、二零二三に改正されたことを受け、情報セキュリティリーダーのビーさんは、新基準への移行審査に向けて準備することになった。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-16",
+      "role": "condition",
+      "source_ref": "conditions[7]",
+      "say": "改正によって新たに追加された情報セキュリティ管理策について、ビーさんは情報システム部の担当者に取組状況を確認し、その評価結果を表一にまとめた。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-17",
+      "role": "condition",
+      "source_ref": "conditions[8]",
+      "say": "表一、ビーさんの評価結果、抜粋。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-18",
+      "role": "condition",
+      "source_ref": "conditions[8]",
+      "say": "項番一。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-19",
+      "role": "condition",
+      "source_ref": "conditions[8]",
+      "say": "情報セキュリティ管理策。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-20",
+      "role": "condition",
+      "source_ref": "conditions[8]",
+      "say": "事業継続のためのアイシーティーの備え。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-21",
+      "role": "condition",
+      "source_ref": "conditions[8]",
+      "say": "事業継続の目的及びアイシーティー継続の要求事項に基づいて、アイシーティーの備えを計画し、実施し、維持し、試験しなければならない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-22",
+      "role": "condition",
+      "source_ref": "conditions[8]",
+      "say": "評価結果は、実施している。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-23",
+      "role": "condition",
+      "source_ref": "conditions[9]",
+      "say": "ビーさんは、移行審査前の内部監査で、内部監査室から表一の項番一に関するファイルサーバの運用について何点か質問を受け、表二のとおり回答した。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-24",
+      "role": "condition",
+      "source_ref": "conditions[10]",
+      "say": "表二、内部監査室へのビーさんの回答、抜粋。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-25",
+      "role": "condition",
+      "source_ref": "conditions[10]",
+      "say": "項番一。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-26",
+      "role": "condition",
+      "source_ref": "conditions[10]",
+      "say": "例えば、金曜日の正午に障害が発生した場合、少なくとも空欄エーの一の時点のデータは復元しなければならない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-27",
+      "role": "condition",
+      "source_ref": "conditions[11]",
+      "say": "項番二。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-28",
+      "role": "condition",
+      "source_ref": "conditions[11]",
+      "say": "例えば、木曜日の正午に障害が発生し、ファイルサーバの全データが消失したとすると、バックアップからのリストアには空欄エーの二時間掛かると予想される。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-29",
+      "role": "condition",
+      "source_ref": "conditions[12]",
+      "say": "項番三。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-30",
+      "role": "condition",
+      "source_ref": "conditions[12]",
+      "say": "アイシーティー継続の計画書は、空欄エーの三が承認している。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-31",
+      "role": "condition",
+      "source_ref": "conditions[13]",
+      "say": "設問。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-32",
+      "role": "condition",
+      "source_ref": "conditions[13]",
+      "say": "表二中のエーの一からエーの三に入れる字句の適切な組合せを、エーに関する解答群の中から選べ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。エーの一は、月曜日の正午、エーの二は、四点二五、エーの三は、シーアイエスオー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。エーの一は、月曜日の正午、エーの二は、四点二五、エーの三は、情報システム部の担当者。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。エーの一は、月曜日の正午、エーの二は、四点二五、エーの三は、内部監査室長。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。エーの一は、月曜日の正午、エーの二は、四点五零、エーの三は、シーアイエスオー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[オ]",
+      "say": "オ。エーの一は、月曜日の正午、エーの二は、四点五零、エーの三は、情報システム部の担当者。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[カ]",
+      "say": "カ。エーの一は、火曜日の正午、エーの二は、四点二五、エーの三は、情報システム部の担当者。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "カ"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[キ]",
+      "say": "キ。エーの一は、火曜日の正午、エーの二は、四点二五、エーの三は、内部監査室長。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "キ"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[ク]",
+      "say": "ク。エーの一は、火曜日の正午、エーの二は、四点五零、エーの三は、シーアイエスオー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ク"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[ケ]",
+      "say": "ケ。エーの一は、火曜日の正午、エーの二は、四点五零、エーの三は、情報システム部の担当者。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ケ"
+    },
+    {
+      "id": "choice-10",
+      "role": "choice",
+      "source_ref": "choices[コ]",
+      "say": "コ。エーの一は、火曜日の正午、エーの二は、四点五零、エーの三は、内部監査室長。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "コ"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "適切な組合せを、エーに関する解答群の中から選べ。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[ク]",
+      "say": "正解はク。空欄エーの一が火曜日の正午、空欄エーの二が四点五零、空欄エーの三がシーアイエスオーの組合せです。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ク"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "まず目標復旧時点の七十二時間を使います。金曜日の正午から七十二時間前は火曜日の正午なので、空欄エーの一は火曜日の正午です。次に、木曜日の正午の障害では、土曜日のフルバックアップと、火曜日、木曜日の二回の増分バックアップを復元します。四時間に零点二五時間を二回分足すので、四点五零時間です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "計画を承認する責任者は、最高情報セキュリティ責任者のシーアイエスオーです。バックアップ作業を担当する人や、独立して監査する内部監査室長とは役割を区別します。この三つを満たすのがクです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "復元する時点、復元に掛かる時間、計画の承認者を分けて確認します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "a1：月曜日の正午，a2：4.25，a3：CISO",
+      "error_span": "a1：月曜日の正午，a2：4.25，a3：CISO",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1",
+        "reason-2"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "a1：月曜日の正午，a2：4.25，a3：情報システム部の担当者",
+      "error_span": "a1：月曜日の正午，a2：4.25，a3：情報システム部の担当者",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1",
+        "reason-2"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "a1：月曜日の正午，a2：4.25，a3：内部監査室長",
+      "error_span": "a1：月曜日の正午，a2：4.25，a3：内部監査室長",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1",
+        "reason-2"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "a1：月曜日の正午，a2：4.50，a3：CISO",
+      "error_span": "a1：月曜日の正午，a2：4.50，a3：CISO",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1",
+        "reason-2"
+      ]
+    },
+    {
+      "choice_label": "オ",
+      "verdict": "incorrect",
+      "judgement_span": "a1：月曜日の正午，a2：4.50，a3：情報システム部の担当者",
+      "error_span": "a1：月曜日の正午，a2：4.50，a3：情報システム部の担当者",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1",
+        "reason-2"
+      ]
+    },
+    {
+      "choice_label": "カ",
+      "verdict": "incorrect",
+      "judgement_span": "a1：火曜日の正午，a2：4.25，a3：情報システム部の担当者",
+      "error_span": "a1：火曜日の正午，a2：4.25，a3：情報システム部の担当者",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1",
+        "reason-2"
+      ]
+    },
+    {
+      "choice_label": "キ",
+      "verdict": "incorrect",
+      "judgement_span": "a1：火曜日の正午，a2：4.25，a3：内部監査室長",
+      "error_span": "a1：火曜日の正午，a2：4.25，a3：内部監査室長",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1",
+        "reason-2"
+      ]
+    },
+    {
+      "choice_label": "ク",
+      "verdict": "correct",
+      "judgement_span": "a1：火曜日の正午，a2：4.50，a3：CISO",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-1",
+        "reason-2"
+      ]
+    },
+    {
+      "choice_label": "ケ",
+      "verdict": "incorrect",
+      "judgement_span": "a1：火曜日の正午，a2：4.50，a3：情報システム部の担当者",
+      "error_span": "a1：火曜日の正午，a2：4.50，a3：情報システム部の担当者",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1",
+        "reason-2"
+      ]
+    },
+    {
+      "choice_label": "コ",
+      "verdict": "incorrect",
+      "judgement_span": "a1：火曜日の正午，a2：4.50，a3：内部監査室長",
+      "error_span": "a1：火曜日の正午，a2：4.50，a3：内部監査室長",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1",
+        "reason-2"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "q14-figure1",
+      "kind": "diagram",
+      "audio_mode": "full",
+      "gist_note": "",
+      "source_refs": [
+        "conditions[0]",
+        "conditions[1]",
+        "conditions[2]",
+        "conditions[3]",
+        "conditions[4]",
+        "conditions[5]",
+        "conditions[6]",
+        "conditions[7]",
+        "conditions[8]",
+        "conditions[9]",
+        "conditions[10]",
+        "conditions[11]",
+        "conditions[12]",
+        "conditions[13]"
+      ]
+    },
+    {
+      "id": "q14-table1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "",
+      "source_refs": [
+        "conditions[0]",
+        "conditions[1]",
+        "conditions[2]",
+        "conditions[3]",
+        "conditions[4]",
+        "conditions[5]",
+        "conditions[6]",
+        "conditions[7]",
+        "conditions[8]",
+        "conditions[9]",
+        "conditions[10]",
+        "conditions[11]",
+        "conditions[12]",
+        "conditions[13]"
+      ]
+    },
+    {
+      "id": "q14-table2",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "",
+      "source_refs": [
+        "conditions[0]",
+        "conditions[1]",
+        "conditions[2]",
+        "conditions[3]",
+        "conditions[4]",
+        "conditions[5]",
+        "conditions[6]",
+        "conditions[7]",
+        "conditions[8]",
+        "conditions[9]",
+        "conditions[10]",
+        "conditions[11]",
+        "conditions[12]",
+        "conditions[13]"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ISMS",
+      "meaning": "原文の略語・識別子・型番または表記",
+      "reading": "アイエスエムエス"
+    },
+    {
+      "literal": "CISO",
+      "meaning": "原文の略語・識別子・型番または表記",
+      "reading": "シーアイエスオー"
+    },
+    {
+      "literal": "ICT",
+      "meaning": "原文の略語・識別子・型番または表記",
+      "reading": "アイシーティー"
+    },
+    {
+      "literal": "RPO",
+      "meaning": "原文の略語・識別子・型番または表記",
+      "reading": "アールピーオー"
+    },
+    {
+      "literal": "RTO",
+      "meaning": "原文の略語・識別子・型番または表記",
+      "reading": "アールティーオー"
+    },
+    {
+      "literal": "IC",
+      "meaning": "原文の略語・識別子・型番または表記",
+      "reading": "アイシー"
+    },
+    {
+      "literal": "JIS Q 27001:2023",
+      "meaning": "原文の略語・識別子・型番または表記",
+      "reading": "ジス、キュー、二七零零一、コロン、二零二三"
+    },
+    {
+      "literal": "a1",
+      "meaning": "原文の略語・識別子・型番または表記",
+      "reading": "エーの一"
+    },
+    {
+      "literal": "a2",
+      "meaning": "原文の略語・識別子・型番または表記",
+      "reading": "エーの二"
+    },
+    {
+      "literal": "a3",
+      "meaning": "原文の略語・識別子・型番または表記",
+      "reading": "エーの三"
+    },
+    {
+      "literal": "A",
+      "meaning": "会社・人物・案またはフローのラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "会社・人物・案またはフローのラベル",
+      "reading": "ビー"
+    },
+    {
+      "literal": "Q",
+      "meaning": "会社・人物・案またはフローのラベル",
+      "reading": "キュー"
+    },
+    {
+      "literal": "a",
+      "meaning": "会社・人物・案またはフローのラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "〜",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "：",
+      "meaning": "項目と値の区切り",
+      "reading": "は"
+    },
+    {
+      "literal": "\n",
+      "meaning": "行の区切り",
+      "reading": "文の区切り"
+    },
+    {
+      "literal": ".",
+      "meaning": "小数点。後続の零も省略せず読む",
+      "reading": "点"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正答のラベル及び設問・選択肢に基づく理由。数値計算は設問の値からの導出。",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/rcu1hd0000012qj6-att/2026r08_sg_qs.pdf#page=12"
+    },
+    {
+      "claim": "公式正答ラベル",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/rcu1hd0000012qj6-att/2026r08_sg_ans.pdf"
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "question_id": "sc-2025h-am2-q18",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2025h07_1/2025h07h_sc_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_ans.pdf",
+    "verified_paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_qs.pdf"
+  },
+  "title": "問18。セグメント間の通信。",
+  "original": {
+    "prompt": "イーサネットにおいて、ルータで接続された二つのセグメント間でのコリジョンの伝搬と、宛先 MAC アドレスの全てのビットが1であるブロードキャストフレームの中継について、適切な組合せはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "コリジョンの伝搬: 伝搬しない, ブロードキャストフレームの中継: 中継しない"
+      },
+      {
+        "label_official": "イ",
+        "text": "コリジョンの伝搬: 伝搬しない, ブロードキャストフレームの中継: 中継する"
+      },
+      {
+        "label_official": "ウ",
+        "text": "コリジョンの伝搬: 伝搬する, ブロードキャストフレームの中継: 中継しない"
+      },
+      {
+        "label_official": "エ",
+        "text": "コリジョンの伝搬: 伝搬する, ブロードキャストフレームの中継: 中継する"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "ルータを隔てたコリジョンの伝搬とブロードキャストの中継の適切な組合せはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。セグメント間の通信。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "イーサネットにおいて、ルータで接続された二つのセグメント間でのコリジョンの伝搬と、宛先エムエーシーアドレスの全てのビットが1であるブロードキャストフレームの中継について、適切な組合せはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-ア",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。コリジョンの伝搬、伝搬しない、ブロードキャストフレームの中継、中継しない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-イ",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。コリジョンの伝搬、伝搬しない、ブロードキャストフレームの中継、中継する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-ウ",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。コリジョンの伝搬、伝搬する、ブロードキャストフレームの中継、中継しない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-エ",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。コリジョンの伝搬、伝搬する、ブロードキャストフレームの中継、中継する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ルータを隔てたコリジョンの伝搬とブロードキャストの中継の適切な組合せはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。コリジョンの伝搬、伝搬しない、ブロードキャストフレームの中継、中継しない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ルータはコリジョンが伝わる範囲と、イーサネットのブロードキャストが届く範囲を分けます。したがって、どちらも二つのセグメント間を越えません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ルータ越しには、コリジョンもイーサネットのブロードキャストも伝わりません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "コリジョンの伝搬: 伝搬しない, ブロードキャストフレームの中継: 中継しない",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-main"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "コリジョンの伝搬: 伝搬しない, ブロードキャストフレームの中継: 中継する",
+      "error_span": "コリジョンの伝搬: 伝搬しない, ブロードキャストフレームの中継: 中継する",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-main"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "コリジョンの伝搬: 伝搬する, ブロードキャストフレームの中継: 中継しない",
+      "error_span": "コリジョンの伝搬: 伝搬する, ブロードキャストフレームの中継: 中継しない",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-main"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "コリジョンの伝搬: 伝搬する, ブロードキャストフレームの中継: 中継する",
+      "error_span": "コリジョンの伝搬: 伝搬する, ブロードキャストフレームの中継: 中継する",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-main"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "MAC",
+      "meaning": "原文の用語・略号",
+      "reading": "エムエーシー"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正答の判定",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_ans.pdf"
+    },
+    {
+      "claim": "出題の前提・全選択肢",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_qs.pdf"
+    }
+  ]
+}

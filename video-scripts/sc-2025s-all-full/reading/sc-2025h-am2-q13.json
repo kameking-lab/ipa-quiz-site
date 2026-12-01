@@ -1,0 +1,267 @@
+{
+  "question_id": "sc-2025h-am2-q13",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2025h07_1/2025h07h_sc_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_ans.pdf",
+    "verified_paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_qs.pdf"
+  },
+  "title": "問13。情報セキュリティの指標。",
+  "original": {
+    "prompt": "IoC (Indicator of Compromise) に該当するものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "JVN 上で公開されている、あるソフトウェアに関する脆弱性情報"
+      },
+      {
+        "label_official": "イ",
+        "text": "ある認証局が公開している公開鍵証明書の失効リスト"
+      },
+      {
+        "label_official": "ウ",
+        "text": "あるネットワーク機器のログに残されたC&Cサーバとの通信履歴"
+      },
+      {
+        "label_official": "エ",
+        "text": "あるファイアウォールに設定されたパケットフィルタリングルール"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "IoC (Indicator of Compromise) に該当するものはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。情報セキュリティの指標。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アイオーシー、インディケーター、オブ、コンプロマイズ、に該当するものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-ア",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。ジェーブイエヌ上で公開されている、あるソフトウェアに関する脆弱性情報。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-イ",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ある認証局が公開している公開鍵証明書の失効リスト。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-ウ",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。あるネットワーク機器のログに残されたシーアンドシーサーバとの通信履歴。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-エ",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。あるファイアウォールに設定されたパケットフィルタリングルール。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "アイオーシー、インディケーター、オブ、コンプロマイズ、に該当するものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。あるネットワーク機器のログに残されたシーアンドシーサーバとの通信履歴。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "侵害の痕跡は、実際に不正な活動が起きた証拠や兆候です。攻撃者の指令サーバとの通信履歴は、その具体例になります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-ア",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア。脆弱性情報は弱点の情報であり、そのシステムが侵害されたという証拠とは限りません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-イ",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。失効リストは証明書の有効性を確かめる情報です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-エ",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ。フィルタリングルールは通信を制御する設定です。設定だけでは侵害の痕跡になりません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "弱点や対策の情報と、侵害が起きた痕跡を分けます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "JVN 上で公開されている、あるソフトウェアに関する脆弱性情報",
+      "error_span": "JVN 上で公開されている、あるソフトウェアに関する脆弱性情報",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-ア"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "ある認証局が公開している公開鍵証明書の失効リスト",
+      "error_span": "ある認証局が公開している公開鍵証明書の失効リスト",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-イ"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "あるネットワーク機器のログに残されたC&Cサーバとの通信履歴",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-main"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "あるファイアウォールに設定されたパケットフィルタリングルール",
+      "error_span": "あるファイアウォールに設定されたパケットフィルタリングルール",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-エ"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "IoC",
+      "meaning": "原文の用語・略号",
+      "reading": "アイオーシー"
+    },
+    {
+      "literal": "Indicator",
+      "meaning": "原文の用語・略号",
+      "reading": "アイエヌディーアイシーエーティーオーアール"
+    },
+    {
+      "literal": "of",
+      "meaning": "原文の用語・略号",
+      "reading": "オーエフ"
+    },
+    {
+      "literal": "Compromise",
+      "meaning": "原文の用語・略号",
+      "reading": "シーオーエムピーアールオーエムアイエスイー"
+    },
+    {
+      "literal": "JVN",
+      "meaning": "原文の用語・略号",
+      "reading": "ジェーブイエヌ"
+    },
+    {
+      "literal": "C&C",
+      "meaning": "原文の用語・略号",
+      "reading": "シーアンドシー"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正答の判定",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_ans.pdf"
+    },
+    {
+      "claim": "出題の前提・全選択肢",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_qs.pdf"
+    }
+  ]
+}
