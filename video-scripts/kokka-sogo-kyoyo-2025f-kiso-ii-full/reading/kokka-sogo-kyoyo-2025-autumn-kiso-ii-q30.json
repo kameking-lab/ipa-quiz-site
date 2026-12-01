@@ -1,0 +1,422 @@
+{
+  "question_id": "kokka-sogo-kyoyo-2025-autumn-kiso-ii-q30",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000013933.pdf#page=32",
+    "answer_url": "https://www.jinji.go.jp/content/000013933.pdf#page=33"
+  },
+  "original": {
+    "prompt": "次は、データの圧縮に関する記述であるが、［Ａ］、［Ｂ］に当てはまるものの組合せとして最も妥当なのはどれか。\n\n図のような16×16ビットのビット数のモノクロの画像を、次のルールに従って1行ごとに変換して圧縮することを考える。\n\n○最初の1ビット：始まり（一番左のマス）が黒の場合は1、白の場合は0\n○それ以降：始まりから［同色のマスが続く個数-1］を4ビットの2進数で順次つなげる。\n\n例えば、図の画像の2行目は、左から白が1マス、黒が1マス、白が1マス、黒が10マス、白が1マス、黒が1マス、白が1マスなので「0 0000 0000 0000 1001 0000 0000 0000」となり、29ビットに変換される。また、15行目は左から黒が2マス、白が1マス、黒が10マス、白が1マス、黒が2マスなので「1 0001 0000 1001 0000 0001」となり、21ビットに変換される。同様に全ての行について圧縮を行うと、画像全体を圧縮したデータは240ビットとなり、圧縮率（圧縮前のデータのビット数に対する、圧縮後のデータのビット数の割合）は約94％となる。\n\nここで、上のルールに次のルールを追加することを考える。\n\n○周囲8マスが全て自身の色と異なるマスは、周囲8マスと同じ色とみなす。この方法で同じ画像を圧縮すると、圧縮率は約［Ａ］％となる。\n\nこのように、多少のデータの変更を認めることで、完全には元のデータに戻すことができない代わりに、より効率よく圧縮することが可能となる。完全には元のデータに戻すことができない圧縮方式を非可逆圧縮といい、［Ｂ］などのデータによく用いられ、人間の認識に対して影響が小さい部分を削減することで効率的な圧縮を実現している。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Ａ：75、Ｂ：文書やプログラム"
+      },
+      {
+        "label_official": "2",
+        "text": "Ａ：75、Ｂ：映像や音声"
+      },
+      {
+        "label_official": "3",
+        "text": "Ａ：81、Ｂ：文書やプログラム"
+      },
+      {
+        "label_official": "4",
+        "text": "Ａ：81、Ｂ：映像や音声"
+      },
+      {
+        "label_official": "5",
+        "text": "Ａ：87、Ｂ：映像や音声"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "次は、データの圧縮に関する記述であるが、[A]、[B]に当てはまるものの組合せとして最も妥当なのはどれか",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q30.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問30。教養区分。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.c02",
+      "role": "figure_notice",
+      "source_ref": "fig1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次は、データの圧縮に関する記述であるが、空欄エー、空欄ビーに当てはまるものの組合せとして最も妥当なのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.c04",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "図のような16かける16ビットのビット数のモノクロの画像を、次のルールに従って1行ごとに変換して圧縮することを考える。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.c05",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "まる最初の1ビット、始まり、一番左のマス、が黒の場合は1、白の場合は0。まるそれ以降、始まりから、同色のマスが続く個数マイナス1、を4ビットの2進数で順次つなげる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.c06",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "例えば、図の画像の2行目は、左から白が1マス、黒が1マス、白が1マス、黒が10マス、白が1マス、黒が1マス、白が1マスなので「0 0000 0000 0000 1001 0000 0000 0000」となり、29ビットに変換される。また、15行目は左から黒が2マス、白が1マス、黒が10マス、白が1マス、黒が2マスなので「1 0001 0000 1001 0000 0001」となり、21ビットに変換される。同様に全ての行について圧縮を行うと、画像全体を圧縮したデータは240ビットとなり、圧縮率、圧縮前のデータのビット数に対する、圧縮後のデータのビット数の割合、は約94パーセントとなる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.c07",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "ここで、上のルールに次のルールを追加することを考える。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.c08",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "まる周囲8マスが全て自身の色と異なるマスは、周囲8マスと同じ色とみなす。この方法で同じ画像を圧縮すると、圧縮率は約空欄エーパーセントとなる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.c09",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "このように、多少のデータの変更を認めることで、完全には元のデータに戻すことができない代わりに、より効率よく圧縮することが可能となる。完全には元のデータに戻すことができない圧縮方式を非可逆圧縮といい、空欄ビーなどのデータによく用いられ、人間の認識に対して影響が小さい部分を削減することで効率的な圧縮を実現している。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.c10",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "白黒16行16列の図です。行ごとに、左から黒と白のまとまりを数えます。左からの並びの例として、2行目と15行目が示されています。",
+      "transform_codes": [
+        "figure",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.c11",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エー、75、ビー、文書やプログラム。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q30.c12",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エー、75、ビー、映像や音声。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q30.c13",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エー、81、ビー、文書やプログラム。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q30.c14",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エー、81、ビー、映像や音声。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q30.c15",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。エー、87、ビー、映像や音声。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q30.c16",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "次は、データの圧縮に関する記述であるが、空欄エー、空欄ビーに当てはまるものの組合せとして最も妥当なのはどれか。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.c17",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は4番。エー、81、ビー、映像や音声。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q30.c18",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、16行16列、元は256ビットです。途中の圧縮結果は240ビットです。4つの孤立したマスを周囲と同じ色にします。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.c19",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "この圧縮では、同じ色が続く区間を4ビットで表します。両側と色の違うマスを塗り替えると、三つの区間が一つになります。区間が一つのマスにつき2つ減ります。4マスで8区間が減り、節約は32ビットです。残る208ビットを256で割ると約81パーセントです。元の情報を削る方法は非可逆圧縮と呼びます。",
+      "transform_codes": [
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.c20",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、エー、81、ビー、映像や音声。計算した結果に対応する選択肢です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q30.c21",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "色の変わり目を減らすと、記録が必要な同色の区間が少なくなります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "Ａ：75、Ｂ：文書やプログラム",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q30.c20"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "Ａ：75、Ｂ：映像や音声",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q30.c20"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "Ａ：81、Ｂ：文書やプログラム",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q30.c20"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "Ａ：81、Ｂ：映像や音声",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q30.c20"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "Ａ：87、Ｂ：映像や音声",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q30.c20"
+    }
+  ],
+  "imageUrls": [
+    "/questions/kokka-sogo-kyoyo/2025/autumn/kiso-ii/q30.webp"
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "imageUrl": "/questions/kokka-sogo-kyoyo/2025/autumn/kiso-ii/q30.webp"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "アンペア",
+      "reading": "アンペア"
+    },
+    {
+      "literal": "%",
+      "meaning": "パーセント",
+      "reading": "パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q30.c18",
+        "q30.c19"
+      ],
+      "kind": "calc",
+      "title": "教養区分",
+      "rows": [
+        [
+          "減る区間",
+          "4 × 2 = 8区間"
+        ],
+        [
+          "変更後",
+          "240 − 8 × 4 = 208ビット"
+        ],
+        [
+          "倍率",
+          "208 ÷ 256 ≈ 81%"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "元の画像",
+          "16 × 16 = 256ビット"
+        ],
+        [
+          "圧縮途中",
+          "240ビット"
+        ],
+        [
+          "置き換えるマス",
+          "4個"
+        ],
+        [
+          "同色の区間",
+          "1区間を4ビットで記録"
+        ]
+      ],
+      "caption": "教養区分"
+    }
+  ]
+}
