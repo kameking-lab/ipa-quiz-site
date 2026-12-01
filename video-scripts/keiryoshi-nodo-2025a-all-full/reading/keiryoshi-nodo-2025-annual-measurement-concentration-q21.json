@@ -124,7 +124,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。空欄ア、電気伝導度。空欄イ、低下。空欄ウ、高い。",
+      "say": "正解は4番。電気伝導度を測り、溶離液の伝導度を下げ、信号に使うイオンの伝導度を高めます。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "電気伝導度検出器で背景伝導度を下げ、測定イオンの対イオンを伝導度の高いイオンに交換して感度を高める。",
+      "say": "4番の溶離液は、装置の中で成分を運ぶ液です。電気の通しやすさを測るとき、運ぶ液そのものが電気を通すと、成分の信号が分かりにくくなります。サプレッサーはイオンを交換して液の伝導度を下げます。同時に、測るイオンと対になる相手を、電気をより通しやすいイオンに換えます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -142,7 +142,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、背景伝導度は上昇ではなく低下させる。",
+      "say": "1番の電気伝導度検出器は合っています。運ぶ液の伝導度を上げると背景が増えるので、実際は下げます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -150,7 +150,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、検出器は電気伝導度であり、背景も低下させる。",
+      "say": "2番は、電気化学検出器で背景を上げるとしています。この方法では、電気伝導度検出器で背景を下げます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -158,7 +158,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、対イオンを高伝導度側へ交換する。",
+      "say": "3番は、運ぶ液の伝導度を下げる点が合っています。交換する相手のイオンは、伝導度が低いものではなく高いものです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -166,7 +166,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、アは電気化学ではなく電気伝導度である。",
+      "say": "5番も伝導度を下げ、高いイオンに換える点は合っています。機器の種類は電気伝導度検出器です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -174,7 +174,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "電気伝導度検出器で背景伝導度を下げ、測定イオンの対イオンを伝導度の高いイオンに交換して感度を高める。",
+      "say": "成分を運ぶ液の信号を下げ、測りたい成分の信号が目立つようにします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -183,25 +183,25 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "電気伝導度／上昇／低い",
-      "error_span": "電気伝導度／上昇／低い",
-      "reason_mode": "brief",
+      "judgement_span": "上昇／低い",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "電気化学／上昇／高い",
-      "error_span": "電気化学／上昇／高い",
-      "reason_mode": "brief",
+      "judgement_span": "電気化学／上昇",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "電気化学／低下／低い",
-      "error_span": "電気化学／低下／低い",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -215,9 +215,9 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "電気化学／低下／高い",
-      "error_span": "電気化学／低下／高い",
-      "reason_mode": "brief",
+      "judgement_span": "電気化学",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -274,6 +274,25 @@
         "choices[4]",
         "choices[5]"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "サプレッサーで信号を読みやすくする",
+      "rows": [
+        [
+          "背景を下げる",
+          "成分を運ぶ液の伝導度を下げる"
+        ],
+        [
+          "信号を強める",
+          "成分と対になるイオンを高伝導度のものへ交換"
+        ]
+      ],
+      "progressive": true,
+      "caption": "検出器は電気伝導度を測る"
     }
   ]
 }

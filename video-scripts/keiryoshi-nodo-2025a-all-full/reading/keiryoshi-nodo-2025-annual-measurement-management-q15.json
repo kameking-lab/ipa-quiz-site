@@ -125,7 +125,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。同一の測定器であれば、異なる誤差因子を取り上げて二つの別の実験を行っても、それぞれの測定のエスエヌ比の値は同じになる。",
+      "say": "答えは3番。測定器が同じでも、誤差を起こす条件を変えればエスエヌ比は変わり得ます。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "誤差因子やその変動範囲が違えば誤差分散が変わり、同じ機器でもエスエヌ比は変わる。",
+      "say": "3番は、同じ機器なら別の誤差の条件で調べても値が同じだとしています。エスエヌ比は、信号への反応に対して、読みがどれだけばらつくかを表します。温度や振動などの条件を変えれば、読みのばらつきも変わります。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、エスエヌ比は信号、雑音の向きの比である。この設問の測定モデルワイ、イコール、ベータエム、プラス、イプシロンでは、ベータを感度、イプシロンの分散をシグマの2乗とすると、測定のエスエヌ比はイータ、イコール、ベータの2乗、シグマの2乗となる。校正後の誤差の標準偏差はシグマ割る、ベータ、イコール、1割る、平方根、イータなので、エスエヌ比から校正後の測定誤差の大きさを推定できる。",
+      "say": "1番は、校正後の測定誤差の大きさを推定する使い方です。読みのばらつきを感度で割ると、測定対象の単位に戻せます。",
       "transform_codes": [
         "format",
         "formula"
@@ -156,7 +156,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、実使用で起きる環境変動等を誤差因子に含めることが望ましい。",
+      "say": "2番は、実際に起こる環境の違いも試すという説明です。同じ条件で測定を繰り返すだけでは、温度などの影響が入りません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -164,7 +164,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、読みワイ、イコール、ベータエムに対し、測定のエスエヌ比はイータ、イコール、ベータの2乗、シグマの2乗、シグマの2乗は読みの誤差分散、と表せる。単位は括弧読み、信号量括弧閉じの2乗、読みの2乗、イコール、1割る信号量の2乗となるので、エムの添字アイの二乗の逆数と同じ単位である。",
+      "say": "4番は、エスエヌ比の単位が信号量の2乗の逆数という説明です。感度を2乗し、読みの誤差の分散で割ると、読みの単位が消えて信号量の2乗の逆数が残ります。",
       "transform_codes": [
         "format",
         "formula"
@@ -175,7 +175,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、同じ比較条件ではエスエヌ比が大きいほど誤差が小さいと評価できる。",
+      "say": "5番は、同じ条件で比べたとき、エスエヌ比が大きい機器のほうが校正後の誤差が小さいという説明です。",
       "transform_codes": [
         "label"
       ],
@@ -185,7 +185,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "誤差因子やその変動範囲が違えば誤差分散が変わり、同じ機器でもエスエヌ比は変わる。",
+      "say": "エスエヌ比は、測定器と、試験で変化させた条件の両方に依存します。",
       "transform_codes": [
         "label"
       ],
@@ -196,7 +196,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "測定の SN 比を求めることで、測定器の校正後の測定誤差の大きさを推定することができる。",
+      "judgement_span": "校正後の測定誤差の大きさを推定",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -204,23 +204,23 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "測定の SN 比を求める場合、単なる測定の繰返しではなく、測定の環境条件等を誤差因子として取り上げることが望ましい。",
+      "judgement_span": "測定の環境条件等を誤差因子",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "同一の測定器であれば、異なる誤差因子を取り上げて二つの別の実験を行っても、それぞれの測定の SN 比の値は同じになる。",
-      "error_span": "同一の測定器であれば、異なる誤差因子を取り上げて二つの別の実験を行っても、それぞれの測定の SN 比の値は同じになる",
-      "reason_mode": "brief",
+      "judgement_span": "それぞれの測定の SN 比の値は同じ",
+      "error_span": "それぞれの測定の SN 比の値は同じ",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "測定の SN 比は、信号因子の値 Mᵢ の二乗の逆数と同じ単位を持っている。",
+      "judgement_span": "二乗の逆数と同じ単位",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
@@ -228,9 +228,9 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "2 台の測定器の比較において、測定の SN 比の大きい測定器の方が、校正後の測定誤差は小さくなる。",
+      "judgement_span": "校正後の測定誤差は小さくなる",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -324,6 +324,43 @@
       "literal": "）",
       "meaning": "式または演算",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "測定のSN比と校正後の誤差",
+      "rows": [
+        [
+          "測定のSN比",
+          "η = β² ÷ σ²"
+        ],
+        [
+          "SN比の単位",
+          "1 ÷ 信号量²"
+        ],
+        [
+          "校正後の誤差の標準偏差",
+          "σ ÷ β = 1 ÷ √η（βが正の場合）"
+        ]
+      ],
+      "progressive": true,
+      "caption": "感度と読みのばらつきから、校正後の誤差を見積もる",
+      "pinned_numbers": [
+        [
+          "標準の値",
+          "Mᵢ（信号量の単位）"
+        ],
+        [
+          "読みの変化の割合",
+          "β（読み ÷ 信号量）"
+        ],
+        [
+          "読みのばらつき",
+          "σ（読みの単位）"
+        ]
+      ]
     }
   ]
 }

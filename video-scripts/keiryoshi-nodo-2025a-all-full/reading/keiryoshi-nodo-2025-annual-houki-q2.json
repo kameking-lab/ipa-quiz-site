@@ -124,7 +124,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。計量法において、計量器、とは、計量をするための器具、機械又は装置をいい、特定計量器、とは、取引若しくは証明における計量に使用され、又は主として一般消費者の生活の用に供される全ての計量器のことをいう。",
+      "say": "答えは4番。取引などに使う計量器がすべて特定計量器になる、という部分が誤りです。",
       "transform_codes": [
         "format",
         "label"
@@ -135,7 +135,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "令和7年12月、出題時点、の法令に基づく解説。",
+      "say": "4番は、取引や証明に使ったり、家庭で使ったりする器具をすべて特定計量器としています。実際は、器具の構造や使い方などをもとに、政令で指定した種類に限ります。",
       "transform_codes": [
         "format"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、第2条は、省令で定める改造を製造に含め、それ以外の改造を修理に含める。",
+      "say": "1番は、改造の扱いを製造と修理に分けています。経済産業省令で定める改造は製造に入り、ほかの改造は修理に入ります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -153,7 +153,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、取引の定義は有償か無償かを問わず、物又は役務の給付を目的とする業務上の行為である。",
+      "say": "2番は、代金を受け取らなくても取引に当たり得るとしています。物やサービスを渡す仕事上の行為なら、有料か無料かを問いません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -161,7 +161,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、政令指定の危険防止のための計量は、法の適用上、証明とみなされる。",
+      "say": "3番は、車や危険物の安全のために行う計量を、証明として扱っています。政令で指定される計量については、その扱いで合っています。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -169,7 +169,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、量の特定値を付され、計量器の誤差測定に用いるという標準物質の定義に合う。",
+      "say": "5番は、既知の値が付いた物質で計量器の誤差を調べるという説明です。これが標準物質です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -177,7 +177,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "全ての計量器ではなく、その構造又は使用条件等から政令で定めるものに限定されるため誤り。",
+      "say": "計量器のうち、種類や使い方などを踏まえて政令で指定されたものが特定計量器です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -186,41 +186,41 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "計量器の製造には、経済産業省令で定める改造が含まれ、計量器の修理には、当該経済産業省令で定める改造以外の改造が含まれる。",
+      "judgement_span": "改造以外の改造が含まれる",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "計量法において「取引」とは、物又は役務の給付を目的とする業務上の行為をいい、有償であると無償であるとを問わない。",
+      "judgement_span": "有償であると無償であるとを問わない",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "車両若しくは船舶の運行又は火薬、ガスその他の危険物の取扱いに関して人命又は財産に対する危険を防止するためにする計量であって政令で定めるものは、計量法の適用に関しては、証明とみなす。",
+      "judgement_span": "証明とみなす",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "計量法において「計量器」とは、計量をするための器具、機械又は装置をいい、「特定計量器」とは、取引若しくは証明における計量に使用され、又は主として一般消費者の生活の用に供される全ての計量器のことをいう。",
-      "error_span": "計量法において「計量器」とは、計量をするための器具、機械又は装置をいい、「特定計量器」とは、取引若しくは証明における計量に使用され、又は主として一般消費者の生活の用に供される全ての計量器のことをいう",
-      "reason_mode": "brief",
+      "judgement_span": "全ての計量器",
+      "error_span": "全ての計量器",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "計量法において「標準物質」とは、政令で定める物象の状態の量の特定の値が付された物質であって、当該物象の状態の量の計量をするための計量器の誤差の測定に用いるものをいう。",
+      "judgement_span": "計量器の誤差の測定に用いる",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -228,6 +228,25 @@
     {
       "claim": "解説の判断に用いる法令・制度等の参照資料",
       "source": "https://laws.e-gov.go.jp/law/404AC0000000051"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "計量器と特定計量器",
+      "rows": [
+        [
+          "計量器",
+          "測るための器具、機械、装置"
+        ],
+        [
+          "特定計量器",
+          "取引などに使うもののうち、政令で指定した種類"
+        ]
+      ],
+      "progressive": true,
+      "caption": "特定計量器は、政令で指定されたものに限る"
     }
   ]
 }

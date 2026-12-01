@@ -152,7 +152,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。2644キロジュール毎モル。",
+      "say": "答えは4番。格子をばらばらの気体のイオンにするのに、1モルあたり2644キロジュール必要です。",
       "transform_codes": [
         "formula",
         "label"
@@ -163,7 +163,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "エイチイーエスエスの法則から1228、プラス、178、プラス、159、プラス、590、プラス、1145、マイナス、2、掛ける、328、イコール、2644キロジュール毎モル。",
+      "say": "4番では、固体を1モル分、気体のカルシウムイオン1モルと、ふっ化物イオン2モルに分けます。まず固体を作る反応を逆にするので、1228を足します。カルシウムを気体にする178と、ふっ素分子を割る159を足します。カルシウムから電子を2回外す590と1145も足します。最後に、ふっ素原子は2個あるので、電子を受け取るときに出る328を2回引きます。残りは2644です。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -174,7 +174,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、格子を作る向きと分解する向きを区別する必要がある。",
+      "say": "1番の188は、固体の生成の熱を反転せずに引いた値です。固体をばらすので、1228を足します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -182,7 +182,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、CaFの添字2の生成エンタルピーの符号反転を含める。",
+      "say": "2番の516は、生成の向きで計算し、ふっ素の電子付加も1個分だけにすると出ます。両方を直します。",
       "transform_codes": [
         "formula"
       ],
@@ -192,7 +192,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、2個のエフ原子の電子付加とシーエーの2段階の電離を含める。",
+      "say": "3番の1500に近い値は、カルシウムから2個目の電子を外す1145を足さないと出ます。今回は2個外します。",
       "transform_codes": [
         "label"
       ],
@@ -202,7 +202,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、エフの電子付加は2個分を数える必要がある。",
+      "say": "5番の2972は、ふっ素の電子付加を1個分だけ引いた値です。ふっ素は2個あるので、さらに328を引きます。",
       "transform_codes": [
         "label"
       ],
@@ -212,7 +212,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "エイチイーエスエスの法則から1228、プラス、178、プラス、159、プラス、590、プラス、1145、マイナス、2、掛ける、328、イコール、2644キロジュール毎モル。",
+      "say": "固体を作る熱の符号を逆にし、電子を渡す回数と受け取る原子の数を確認して足します。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -226,7 +226,7 @@
       "verdict": "incorrect",
       "judgement_span": "188 kJ mol⁻¹",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -234,7 +234,7 @@
       "verdict": "incorrect",
       "judgement_span": "516 kJ mol⁻¹",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -242,7 +242,7 @@
       "verdict": "incorrect",
       "judgement_span": "1500 kJ mol⁻¹",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -258,7 +258,7 @@
       "verdict": "incorrect",
       "judgement_span": "2972 kJ mol⁻¹",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -392,6 +392,51 @@
       "gist_note": "",
       "source_images": [
         "/images/questions/keiryoshi/kanka-q9.png"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "ふっ化カルシウムの格子を分ける",
+      "rows": [
+        [
+          "生成を逆向きにたどる",
+          "+1,228 kJ/mol"
+        ],
+        [
+          "気体の原子に分け、Caを電離",
+          "178 + 159 + 590 + 1,145 = 2,072"
+        ],
+        [
+          "Fの電子付加は2個分",
+          "−328 × 2 = −656 kJ/mol"
+        ],
+        [
+          "合計",
+          "1,228 + 2,072 − 656 = 2,644 kJ/mol"
+        ]
+      ],
+      "progressive": true,
+      "caption": "各段階の熱を、向きと個数をそろえて合計",
+      "pinned_numbers": [
+        [
+          "CaF₂生成の熱",
+          "−1,228 kJ/mol"
+        ],
+        [
+          "昇華・分子の解離",
+          "178、159 kJ/mol"
+        ],
+        [
+          "Caから電子を外す2段階",
+          "590、1,145 kJ/mol"
+        ],
+        [
+          "Fの電子付加",
+          "−328 kJ/mol、Fは2個"
+        ]
       ]
     }
   ]

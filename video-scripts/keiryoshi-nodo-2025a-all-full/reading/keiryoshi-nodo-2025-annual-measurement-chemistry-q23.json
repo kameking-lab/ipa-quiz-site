@@ -125,7 +125,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。項目ア、誤。項目イ、正。項目ウ、誤。",
+      "say": "正解は4番。アは誤り、イは正しく、ウは誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "エタノール水溶液は中性、酸化でアセトアルデヒドを生じる。",
+      "say": "4番のアは、エタノールの水溶液を弱い酸性としています。普通は中性として扱います。イは、エタノールが酸化されると、アセトアルデヒドになるという説明で、合っています。ウは約130度で主にエテンができるとしています。この場合は、2つのエタノールがつながって水が抜け、主にジエチルエーテルができます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -143,7 +143,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、アが誤り。エタノール水溶液は通常中性として扱う。",
+      "say": "1番は、アの弱酸性を正しいとしています。エタノールは通常、中性です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -151,7 +151,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ウが誤り。約130度では主に分子間脱水によるジエチルエーテルを生じる。",
+      "say": "2番は、ウのエテンが主にできるとしています。示された条件では、エーテルが主になります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -161,7 +161,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、アは誤、イは正、ウは誤なので、この並びとは合わない。",
+      "say": "3番は、弱酸性とエテンを正しく、酸化を誤りとしています。アとウは誤りで、酸化されてアセトアルデヒドを生じるイが正しいです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -169,7 +169,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、イは正しい。エタノールの酸化によりアセトアルデヒドが生じる。",
+      "say": "5番は、3つとも誤りとしています。エタノールを酸化するとアセトアルデヒドができます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -177,7 +177,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "約130度の主生成物はエーテルなので誤・正・誤となる。",
+      "say": "エタノールは水溶液では中性として扱います。酸化と、水が抜ける反応を分けて考えます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -189,7 +189,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "正／正／誤",
-      "error_span": "正／正／誤",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -197,7 +197,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "誤／正／正",
-      "error_span": "誤／正／正",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
@@ -205,8 +205,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "正／誤／正",
-      "error_span": "正／誤／正",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -214,14 +214,14 @@
       "verdict": "correct",
       "judgement_span": "誤／正／誤",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "誤／誤／誤",
-      "error_span": "誤／誤／誤",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
@@ -269,6 +269,29 @@
         "choices[4]",
         "choices[5]"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "エタノールの性質と反応",
+      "rows": [
+        [
+          "ア・水溶液",
+          "通常は中性"
+        ],
+        [
+          "イ・酸化",
+          "アセトアルデヒドができる"
+        ],
+        [
+          "ウ・分子間の脱水",
+          "示された条件では主にジエチルエーテル"
+        ]
+      ],
+      "progressive": true,
+      "caption": "反応の種類によって生成物が変わる"
     }
   ]
 }

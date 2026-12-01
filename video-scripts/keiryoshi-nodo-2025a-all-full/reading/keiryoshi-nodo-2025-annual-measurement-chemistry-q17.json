@@ -124,7 +124,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。11.7。",
+      "say": "答えは3番。ピーエイチは約11.7です。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ピーオーエイチ、イコール、マイナス、10を底とする対数括弧0.0050括弧閉じ、イコール、2.3、ピーエイチ、イコール、14、マイナス、2.3、イコール、11.7である。",
+      "say": "3番では、水酸化ナトリウムが1リットルあたり0.0050モルです。水に溶けると、水酸化物イオンが同じ濃度でできます。0.0050を、10のマイナス2乗を2で割った数と見ると、対数はマイナス2.30です。水のイオン積は10のマイナス14乗なので、水素イオンと水酸化物イオンの負の対数を足すと14です。14から2.30を引いて11.7です。",
       "transform_codes": [
         "formula"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、10.7では水酸化物イオン濃度が約0.00050モル毎リットルとなり、与えられた濃度の10分の1である。",
+      "say": "1番の10.7は、水酸化物イオンが今回の10分の1なら当てはまる値です。",
       "transform_codes": [
         "formula"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、11.2では水酸化物イオン濃度が約0.0016モル毎リットルとなり合わない。",
+      "say": "2番の11.2は、水酸化物イオンが1リットルあたり約0.0016モルの場合です。今回より少ないです。",
       "transform_codes": [
         "formula"
       ],
@@ -164,7 +164,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、12.3はpOHを誤って1.7とした値である。",
+      "say": "4番の12.3は、水酸化物イオン側の負の対数を1.7とした場合です。0.0050の負の対数は2.3です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -172,7 +172,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、12.8では水酸化物イオン濃度が約0.063モル毎リットルとなり合わない。",
+      "say": "5番の12.8では、水酸化物イオンが1リットルあたり約0.063モルとなり、与えた濃度より大きすぎます。",
       "transform_codes": [
         "formula"
       ],
@@ -182,7 +182,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ピーオーエイチ、イコール、マイナス、10を底とする対数括弧0.0050括弧閉じ、イコール、2.3、ピーエイチ、イコール、14、マイナス、2.3、イコール、11.7である。",
+      "say": "水酸化物イオンの濃度を負の対数にし、14から引いてピーエイチを求めます。",
       "transform_codes": [
         "formula"
       ],
@@ -203,7 +203,7 @@
       "verdict": "incorrect",
       "judgement_span": "11.2",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -219,7 +219,7 @@
       "verdict": "incorrect",
       "judgement_span": "12.3",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
@@ -227,7 +227,7 @@
       "verdict": "incorrect",
       "judgement_span": "12.8",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -296,6 +296,43 @@
       "literal": "−",
       "meaning": "式または演算",
       "reading": "、マイナス、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "水酸化ナトリウム水溶液のpH",
+      "rows": [
+        [
+          "水酸化物イオンの濃度",
+          "0.0050 = 10⁻² ÷ 2.0 mol/L"
+        ],
+        [
+          "pOH",
+          "−log₁₀(0.0050) = 2.30"
+        ],
+        [
+          "pH",
+          "14 − 2.30 = 11.70"
+        ]
+      ],
+      "progressive": true,
+      "caption": "水酸化物イオンの濃度から計算する",
+      "pinned_numbers": [
+        [
+          "水酸化ナトリウム濃度",
+          "0.0050 mol/L"
+        ],
+        [
+          "水のイオン積",
+          "1.0 × 10⁻¹⁴ (mol/L)²"
+        ],
+        [
+          "対数の条件",
+          "log₁₀2.0 = 0.30"
+        ]
+      ]
     }
   ]
 }

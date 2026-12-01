@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。光電子増倍管は、入射窓から入射した光電子を増幅し、その強度に応じた電気信号に変換する検出器である。",
+      "say": "答えは5番。光電子増倍管の窓に入るのは、光です。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "入射するのは光であり、光電面で発生した光電子を増倍する。",
+      "say": "5番は、光電子が窓に入り、そのまま増幅されるとしています。窓に入るのは試料から出た光です。光が管の中の面に当たったとき、初めて電子が飛び出します。その電子を段階的に増やして、電気信号として読みます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -141,7 +141,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、大粒径の液滴を除くことでプラズマへの試料導入を安定させる。",
+      "say": "1番のスプレーチャンバーは、霧になった試料から大きな粒を除き、細かい粒をプラズマへ送ります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -149,7 +149,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、三重管の中心から試料エアロゾルを導入する。",
+      "say": "2番のトーチは、試料を高温で光らせる部分です。3重の管の中心を試料が通ります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -157,7 +157,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、横方向と軸方向の観測方式がある。",
+      "say": "3番は、横から光を見る方式と、管の軸に沿って見る方式です。どちらも使われます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -165,7 +165,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、回折格子は波長によって回折角が異なることを利用する。",
+      "say": "4番の回折格子は、細かい溝が並ぶ部品です。波長によって光が広がる角度が違うので、検出する波長を分けられます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -173,7 +173,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "窓から光電子が入るという説明が誤り。",
+      "say": "光は窓から入り、管内で電子に変わります。増倍する対象は、そのあとに生まれた電子です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -182,41 +182,41 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "スプレーチャンバーは、ネブライザーで試料溶液から発生させた霧状の液滴のうち、粒径の大きな液滴を分離除去し、ごく微細な液滴を ICP に導く役割をもつ。",
+      "judgement_span": "粒径の大きな液滴を分離除去",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ICP のトーチは三重管からなり、中心の管から試料が導入される。",
+      "judgement_span": "中心の管から試料が導入",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ICP 発光部からの光の観測方式には、横方向観測方式と軸方向観測方式がある。",
+      "judgement_span": "横方向観測方式と軸方向観測方式",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "回折格子に達した光は、波長に応じた角度に分散されて、検出器に導かれる。",
+      "judgement_span": "波長に応じた角度に分散",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "光電子増倍管は、入射窓から入射した光電子を増幅し、その強度に応じた電気信号に変換する検出器である。",
-      "error_span": "光電子増倍管は、入射窓から入射した光電子を増幅し、その強度に応じた電気信号に変換する検出器である",
-      "reason_mode": "brief",
+      "judgement_span": "入射窓から入射した光電子",
+      "error_span": "入射窓から入射した光電子",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     }
   ],
@@ -225,6 +225,29 @@
       "literal": "ICP",
       "meaning": "ラベルまたは略号",
       "reading": "アイシーピー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "steps",
+      "title": "光電子増倍管で光を測る流れ",
+      "rows": [
+        [
+          "窓から入る",
+          "試料から出た光"
+        ],
+        [
+          "管内の光電面",
+          "光を受けると電子が飛び出す"
+        ],
+        [
+          "増倍部",
+          "電子の数を増やして信号にする"
+        ]
+      ],
+      "progressive": true,
+      "caption": "光から電子を作ってから、電子を増やす"
     }
   ]
 }

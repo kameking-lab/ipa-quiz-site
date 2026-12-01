@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。測定の目的にかかわらず、高精度で高分解能な測定機器を常に選ぶ必要がある。",
+      "say": "答えは4番。測る目的に合わせて、必要な細かさと正確さを備えた機器を選びます。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "目的に必要な精度・分解能と費用等を考えて機器を選ぶ。",
+      "say": "4番は、どんな目的でも最も細かく正確に測れる機器が必要だとしています。物差しで教室の幅を概算するなら、細かい目盛りより扱いやすさが大切です。必要な精度や、区別できる最小の差である分解能を先に決めます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -141,7 +141,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、計測活動全体を目的に合わせて体系的に管理するのが計測管理である。",
+      "say": "1番は、測る目的を達成するため、活動全体を管理するという計測管理の説明です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -149,7 +149,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、計画、実施、結果の活用までが管理の対象になる。",
+      "say": "2番は、測り方を計画し、実際に測り、結果を活用するまでを対象としています。この流れ全体を管理します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -157,7 +157,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、目的を満たす測定対象量の選定は測定計画の出発点である。",
+      "say": "3番は、目的に合った測定対象量を考えるという話です。たとえば部屋が快適かを調べるなら、温度だけで足りるかを最初に検討します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -165,7 +165,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、生産だけでなく、安全を確保する測定にも計測管理を適用できる。",
+      "say": "5番は、安全を確保する測定にも使えるという話です。たとえば危険がないかを決めた手順で点検するときにも役立ちます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -173,7 +173,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "常に最高精度が必要とは限らない。",
+      "say": "何をどのくらい細かく測れば目的を達成できるかを考え、費用や使いやすさも踏まえて機器を選びます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -182,42 +182,65 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "計測管理とは、計測の目的を効率的に達成するため、計測の活動全体を体系的に管理することである。",
+      "judgement_span": "計測の活動全体を体系的に管理",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "計測管理の対象には、測定の計画、測定の実施および測定結果の活用が含まれる。",
+      "judgement_span": "測定の計画、測定の実施および測定結果の活用",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "測定の計画において、何を測定対象量とすれば計測の目的に合致するかを考えることが重要である。",
+      "judgement_span": "何を測定対象量とすれば計測の目的に合致",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "測定の目的にかかわらず、高精度で高分解能な測定機器を常に選ぶ必要がある。",
-      "error_span": "測定の目的にかかわらず、高精度で高分解能な測定機器を常に選ぶ必要がある",
-      "reason_mode": "brief",
+      "judgement_span": "測定の目的にかかわらず",
+      "error_span": "測定の目的にかかわらず",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "安全・安心のための測定が必要な場面においても、計測管理の一連の取り組みを活用することができる。",
+      "judgement_span": "安全・安心のための測定",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "steps",
+      "title": "目的から測定方法を決める",
+      "rows": [
+        [
+          "何を知りたいか",
+          "測る量を決める"
+        ],
+        [
+          "どこまで区別したいか",
+          "必要な精度や分解能を決める"
+        ],
+        [
+          "どう測るか",
+          "目的と費用に合う機器や手順を選ぶ"
+        ]
+      ],
+      "progressive": true,
+      "caption": "必要な測定能力を決めてから機器を選ぶ"
     }
   ]
 }

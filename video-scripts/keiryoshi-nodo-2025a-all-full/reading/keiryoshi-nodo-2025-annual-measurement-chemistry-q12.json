@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。アセトン。",
+      "say": "答えは1番。アセトンはヨードホルム反応で黄色い結晶を作ります。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "アセトンはシーエイチの添字3シーオー、マイナス、を持ち、ヨードホルム反応で黄色のシーエイチアイの添字3を生じる。",
+      "say": "1番のアセトンでは、炭素と酸素が二重に結び付いた部分に、メチル基が隣り合っています。この結び付きがあるため、黄色のヨードホルムができます。",
       "transform_codes": [
         "formula"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、安息香酸はメチルケトン等の反応に必要な構造を持たない。",
+      "say": "2番の安息香酸には、炭素と酸素が二重に結び付く部分がありますが、隣はメチル基ではなくベンゼン環です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -151,7 +151,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、1、オクテンはアルケンであり、ヨードホルム反応を示す官能基がない。",
+      "say": "3番の1オクテンは、炭素どうしの二重結合を持ちます。アセトンのように酸素と二重に結び付く部分がありません。",
       "transform_codes": [
         "label"
       ],
@@ -161,7 +161,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、グリシンはアミノ酸であり、必要なメチルケトン構造等を持たない。",
+      "say": "4番のグリシンは、アミノ酸の一種です。アセトンと同じ構造はありません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -169,7 +169,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、ベンズアルデヒドはシーの添字6Hの添字5CHOで、アセトアルデヒドのような反応性を示さない。",
+      "say": "5番のベンズアルデヒドは、炭素と酸素の二重結合の隣がベンゼン環です。アセトンと同じメチル基の配置にはなりません。",
       "transform_codes": [
         "formula",
         "label"
@@ -180,7 +180,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "アセトンはシーエイチの添字3シーオー、マイナス、を持ち、ヨードホルム反応で黄色のシーエイチアイの添字3を生じる。",
+      "say": "アセトンでは、炭素と酸素の二重結合に直接つながるメチル基が手がかりです。",
       "transform_codes": [
         "formula"
       ],
@@ -193,7 +193,7 @@
       "verdict": "correct",
       "judgement_span": "アセトン",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "安息香酸",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -209,7 +209,7 @@
       "verdict": "incorrect",
       "judgement_span": "1-オクテン",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -217,7 +217,7 @@
       "verdict": "incorrect",
       "judgement_span": "グリシン",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
@@ -225,7 +225,7 @@
       "verdict": "incorrect",
       "judgement_span": "ベンズアルデヒド",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -259,6 +259,29 @@
       "literal": "C",
       "meaning": "ラベルまたは略号",
       "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "ヨードホルム反応を示すアセトン",
+      "rows": [
+        [
+          "アセトンの構造",
+          "CH₃−CO−CH₃"
+        ],
+        [
+          "黄色い結晶",
+          "ヨードホルム CHI₃"
+        ],
+        [
+          "ベンズアルデヒド",
+          "隣がベンゼン環で、同じ構造を持たない"
+        ]
+      ],
+      "progressive": true,
+      "caption": "炭素と酸素の二重結合の隣にメチル基がある"
     }
   ]
 }

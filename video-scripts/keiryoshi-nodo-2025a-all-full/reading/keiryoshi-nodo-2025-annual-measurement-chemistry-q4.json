@@ -125,7 +125,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。空欄オ自然環境。",
+      "say": "答えは5番。水質汚濁防止法の第1条は、生活環境を守るとしています。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "令和7年12月、出題時点、の法令に基づく解説。",
+      "say": "5番は、保全する対象として自然環境を挙げています。第1条は、川や地下水の汚れを防いで、国民の健康を保護し、人々が暮らす生活環境を守るとしています。",
       "transform_codes": [
         "format"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、公共用水域への水の排出の規制は目的条文に含まれる。",
+      "say": "1番は、川などの公共用水域へ工場から水を出すことを規制します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -153,7 +153,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、地下への水の浸透の規制も含まれる。",
+      "say": "2番は、工場から出る水が地下にしみ込むことについても規制するという語句です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -161,7 +161,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、生活排水対策の実施の推進も含まれる。",
+      "say": "3番は、家庭などから出る生活排水への対策を進めるという内容です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -169,7 +169,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、国民の健康の保護は目的条文の語句に合う。",
+      "say": "4番の国民の健康は、水質の汚れを防いで保護する対象です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -177,7 +177,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "条文は自然環境ではなく生活環境の保全とする。",
+      "say": "水質汚濁防止法は、水の汚れを防ぎ、国民の健康と生活環境を守ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -186,41 +186,41 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "（ア）公共用水域に排出される水の排出",
+      "judgement_span": "公共用水域に排出される水の排出",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "（イ）地下に浸透する水の浸透",
+      "judgement_span": "地下に浸透する水の浸透",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "（ウ）生活排水対策の実施",
+      "judgement_span": "生活排水対策の実施",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "（エ）国民の健康",
+      "judgement_span": "国民の健康",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "（オ）自然環境",
-      "error_span": "（オ）自然環境",
-      "reason_mode": "brief",
+      "judgement_span": "自然環境",
+      "error_span": "自然環境",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     }
   ],
@@ -254,6 +254,29 @@
       "literal": "～",
       "meaning": "式または演算",
       "reading": "、から、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "水質汚濁防止法が守るもの",
+      "rows": [
+        [
+          "規制と対策",
+          "排出や地下への浸透を規制し、生活排水対策を推進"
+        ],
+        [
+          "エ・保護する対象",
+          "国民の健康"
+        ],
+        [
+          "オ・保全する対象",
+          "生活環境"
+        ]
+      ],
+      "progressive": true,
+      "caption": "川などの公共用水域と地下水の汚れを防ぐ"
     }
   ]
 }

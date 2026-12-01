@@ -124,7 +124,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。二酸化炭素。",
+      "say": "答えは3番。二酸化炭素は、ここで指定された自動車排出ガスの物質に含まれません。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "令和7年12月、出題時点、の法令に基づく解説。",
+      "say": "3番の二酸化炭素は、燃料が燃えるときに出ます。ただしこの問題は、車から実際に出る物質をすべて答えるものではありません。大気汚染防止法の施行令が指定する物質を選び分けます。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、鉛化合物は自動車排出ガスとして指定されている。",
+      "say": "1番の鉛化合物は、鉛を含む物質です。政令で指定されています。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -152,7 +152,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、炭化水素は指定されている。",
+      "say": "2番の炭化水素は、炭素と水素からなる物質です。政令の指定に含まれます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -160,7 +160,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、窒素酸化物は指定されている。",
+      "say": "4番の窒素酸化物は、窒素と酸素が結び付いた物質です。政令で指定されています。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -168,7 +168,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、粒子状物質は指定されている。",
+      "say": "5番の粒子状物質は、ちりなどの小さな粒です。気体だけでなく、こうした粒も政令の対象です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -176,7 +176,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "二酸化炭素は、この政令の自動車排出ガスの列挙物質に含まれない。",
+      "say": "車から出る物質と、施行令で自動車排出ガスの対象に指定される物質を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "鉛化合物",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -195,15 +195,15 @@
       "verdict": "incorrect",
       "judgement_span": "炭化水素",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
       "judgement_span": "二酸化炭素",
-      "error_span": "二酸化炭素",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
@@ -211,7 +211,7 @@
       "verdict": "incorrect",
       "judgement_span": "窒素酸化物",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
@@ -219,8 +219,27 @@
       "verdict": "incorrect",
       "judgement_span": "粒子状物質",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "自動車排出ガスの政令上の指定",
+      "rows": [
+        [
+          "政令で指定する例",
+          "鉛化合物、炭化水素、窒素酸化物、粒子状物質"
+        ],
+        [
+          "この指定に含まれない",
+          "二酸化炭素"
+        ]
+      ],
+      "progressive": true,
+      "caption": "実際に排出する物質のすべてを指すわけではない"
     }
   ]
 }

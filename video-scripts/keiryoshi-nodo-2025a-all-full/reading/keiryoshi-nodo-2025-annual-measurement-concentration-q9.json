@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。標準添加法を用いることで、検量線が直線でない場合やバックグラウンド吸収が大きい場合にも、それらの影響を補正せずに正しい定量値が得られる。",
+      "say": "答えは4番。標準添加法でも、濃度と信号の関係や背景の吸収を確認します。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "標準添加法も直線性やバックグラウンド補正を不要にはしない。",
+      "say": "4番は、標準添加法なら、検量線が曲がっていたり背景の吸収が大きかったりしても、そのまま正しく測れるとしています。標準添加法は、同じ試料に量が分かった物質を足し、信号の増え方から元の濃度を求める方法です。濃度と信号が直線の関係になり、別の物質が吸う光も補正する必要があります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -141,7 +141,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、装置・条件・操作の適切な選択は結果の信頼性確保の基本である。",
+      "say": "1番は、機器、操作、設定を目的に合わせることです。これらは測定結果の信頼性に関わります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -149,7 +149,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、イオン化により吸収に寄与する基底状態原子が減ると吸光度が低下する。",
+      "say": "2番は、原子が電子を失いイオンになる場合です。光を吸う状態の原子が減るので、吸光度が下がることがあります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -157,7 +157,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、直線域では濃度と応答の関係を適切に扱いやすい。",
+      "say": "3番の検量線は、濃度の分かった試料を使い、信号との関係を表す線です。直線の範囲で使うと濃度が求めやすくなります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -165,7 +165,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、磁場によるスペクトル線の分裂を背景吸収との分離に用いる。",
+      "say": "5番のゼーマン分裂補正は、磁場で原子の吸収線が分かれることを利用して、背景の吸収を分けて測ります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -173,7 +173,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "無条件に正しい定量値が得られるとはいえない。",
+      "say": "標準添加法では、加えた濃度に応じて信号が直線的に増えることを確かめ、背景の吸収は別に補正します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -182,41 +182,41 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "分析結果の信頼性を確保するためには、使用する装置、測定条件、測定操作などを適正に選択することが望ましい。",
+      "judgement_span": "測定操作などを適正に選択",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "フレーム及び電気加熱炉中で原子がイオン化することによって、基底状態の原子数が減少し、吸光度が低下することがある。",
+      "judgement_span": "基底状態の原子数が減少",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "定量方法として検量線法を用いる場合の検量線は、直線を示す範囲での使用が望ましい。",
+      "judgement_span": "直線を示す範囲での使用",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "標準添加法を用いることで、検量線が直線でない場合やバックグラウンド吸収が大きい場合にも、それらの影響を補正せずに正しい定量値が得られる。",
-      "error_span": "標準添加法を用いることで、検量線が直線でない場合やバックグラウンド吸収が大きい場合にも、それらの影響を補正せずに正しい定量値が得られる",
-      "reason_mode": "brief",
+      "judgement_span": "それらの影響を補正せずに正しい定量値が得られる",
+      "error_span": "それらの影響を補正せずに正しい定量値が得られる",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ゼーマン分裂補正方式は、磁場によってゼーマン分裂したスペクトル線を、バックグラウンド補正に用いる光学系の一方式である。",
+      "judgement_span": "バックグラウンド補正",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -230,6 +230,29 @@
       "literal": "K",
       "meaning": "ラベルまたは略号",
       "reading": "ケー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "steps",
+      "title": "標準添加法で濃度を測る条件",
+      "rows": [
+        [
+          "試料に標準を加える",
+          "既知量を段階的に加えて信号を測る"
+        ],
+        [
+          "信号の変化を確認",
+          "濃度と信号の関係が直線になる範囲を使う"
+        ],
+        [
+          "背景を補正する",
+          "目的の物質以外による光の吸収を取り除く"
+        ]
+      ],
+      "progressive": true,
+      "caption": "試料の性質による影響と、背景の吸収を区別"
     }
   ]
 }

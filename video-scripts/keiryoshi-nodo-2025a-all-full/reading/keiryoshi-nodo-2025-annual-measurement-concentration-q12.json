@@ -134,7 +134,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。5.8、掛ける、10のマイナス3乗ミリグラム毎リットル。",
+      "say": "答えは5番。濃度の合成標準不確かさは、1リットルあたり約0.0058ミリグラムです。",
       "transform_codes": [
         "formula",
         "label",
@@ -146,7 +146,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "濃度は1ミリグラム毎リットル。",
+      "say": "5番では、元は1リットルあたり100ミリグラムです。1.00ミリリットルを100.00ミリリットルにするので、濃度は100分の1になり、1リットルあたり1ミリグラムです。器具の誤差の幅は両方0.01ミリリットルです。幅の中でどの値も同じように起こるなら、0.01を3の平方根で割って標準不確かさにします。さらに各体積で割って割合にし、2乗の和の平方根を取ります。その割合を濃度に掛けて、約0.0058です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -156,7 +156,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、公差の単純加算等では合成標準不確かさにならない。",
+      "say": "1番の0.020は、2つの公差の数字を足して求めた値に当たります。各体積に対する割合に直します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -164,7 +164,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、矩形分布の標準不確かさは公差を、平方根、3で割るので、この値にはならない。",
+      "say": "2番の0.017は、矩形分布で3の平方根で割って求める標準不確かさより大きすぎます。",
       "transform_codes": [
         "formula"
       ],
@@ -174,7 +174,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ピペットの相対公差0.01をそのまま標準不確かさとしてはいけない。",
+      "say": "3番の0.010は、ピペットの限界の誤差をそのまま用いる場合に近い値です。標準不確かさに直してから使います。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -182,7 +182,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、独立成分は二乗和平方根で合成する。",
+      "say": "4番の0.0083は、各器具の割合を2乗して足したあとの平方根と一致しません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -190,7 +190,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ユー、イコール、1、掛ける、平方根、括弧括弧0.01割る括弧1、掛ける、平方根、3括弧閉じ括弧閉じの2乗、プラス、括弧0.01割る括弧100、掛ける、平方根、3括弧閉じ括弧閉じの2乗括弧閉じ、ほぼ等しい、5.8、掛ける、10のマイナス3乗ミリグラム毎リットルである。",
+      "say": "公差を標準不確かさに直し、各体積に対する割合の2乗を足してから平方根を取ります。",
       "transform_codes": [
         "format",
         "formula",
@@ -205,7 +205,7 @@
       "verdict": "incorrect",
       "judgement_span": "2.0×10⁻² mg/L",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -213,7 +213,7 @@
       "verdict": "incorrect",
       "judgement_span": "1.7×10⁻² mg/L",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -221,7 +221,7 @@
       "verdict": "incorrect",
       "judgement_span": "1.0×10⁻² mg/L",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -229,7 +229,7 @@
       "verdict": "incorrect",
       "judgement_span": "8.3×10⁻³ mg/L",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
@@ -237,7 +237,7 @@
       "verdict": "correct",
       "judgement_span": "5.8×10⁻³ mg/L",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     }
   ],
@@ -351,6 +351,51 @@
       "literal": "]",
       "meaning": "式または演算",
       "reading": "括弧閉じ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "100倍の希釈で生じる不確かさ",
+      "rows": [
+        [
+          "希釈後の濃度",
+          "100 × 1.00/100.00 = 1.00 mg/L"
+        ],
+        [
+          "標準不確かさの割合",
+          "0.01/√3を1.00、100.00で別々に割る"
+        ],
+        [
+          "2つの割合を合成",
+          "√(0.00578² + 0.0000578²)"
+        ],
+        [
+          "濃度に掛ける",
+          "1.00 × 0.00578 ≈ 0.0058 mg/L"
+        ]
+      ],
+      "progressive": true,
+      "caption": "ピペットとフラスコの公差を割合に直して合成",
+      "pinned_numbers": [
+        [
+          "元の濃度",
+          "100 mg/L"
+        ],
+        [
+          "ピペットとフラスコの体積",
+          "1.00 mL、100.00 mL"
+        ],
+        [
+          "両方の公差",
+          "±0.01 mL"
+        ],
+        [
+          "矩形分布の計算",
+          "√3 = 1.73"
+        ]
+      ]
     }
   ]
 }

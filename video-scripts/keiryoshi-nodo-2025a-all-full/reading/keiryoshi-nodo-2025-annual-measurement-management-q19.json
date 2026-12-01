@@ -130,7 +130,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。空欄ア、いち、ゼロ、いち、いち。空欄イ、ゼロ、いち、いち、いち。空欄ウ、ゼロ、ゼロ、いち、ゼロ。",
+      "say": "正解は1番。アは、いち、ゼロ、いち、いち。イは、ゼロ、いち、いち、いち。ウは、ゼロ、ゼロ、いち、ゼロです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -141,7 +141,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ゼロ、いち、ゼロ、いちのビット反転いち、ゼロ、いち、ゼロに1を足すといち、ゼロ、いち、いち。",
+      "say": "1番は、十進数の7引く5を、4ビットの足し算に変えます。まず5は、ゼロ、いち、ゼロ、いちです。ゼロといちをすべて入れ替え、いち、ゼロ、いち、ゼロに1を足します。その補数に、7を表すゼロ、いち、いち、いちを足します。結果の5桁は、いち、ゼロ、ゼロ、いち、ゼロです。左端のあふれた桁を捨てると、ゼロ、ゼロ、いち、ゼロで、十進数の2です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、アはいち、いち、いち、ゼロではなくいち、ゼロ、いち、いちで、ウもゼロ、ゼロ、いち、ゼロである。",
+      "say": "2番のアは、いち、いち、いち、ゼロです。5を反転して1を足した値は、いち、ゼロ、いち、いちです。ウの答えも合いません。",
       "transform_codes": [
         "number_unit"
       ],
@@ -161,7 +161,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ア・イは合うが、下位4ビットの答えはいち、ゼロ、ゼロ、いちではなくゼロ、ゼロ、いち、ゼロである。",
+      "say": "3番は、アとイが合っています。ウのいち、ゼロ、ゼロ、いちは、足した結果の下4桁と異なります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -171,7 +171,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、アはいち、ゼロ、いち、いち、イはゼロ、いち、いち、いちであり、空欄2か所が異なる。",
+      "say": "4番は、アをいち、いち、いち、ゼロ、イをいち、ゼロ、ゼロ、ゼロとしています。アは反転して1を足した値、イは7の二進数で判断します。",
       "transform_codes": [
         "number_unit"
       ],
@@ -181,7 +181,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、イは十進数7なのでいち、ゼロ、ゼロ、ゼロではなくゼロ、いち、いち、いちである。",
+      "say": "5番は、アとウは合います。イのいち、ゼロ、ゼロ、ゼロは十進数の8で、7ではありません。",
       "transform_codes": [
         "number_unit"
       ],
@@ -191,7 +191,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "7はゼロ、いち、いち、いちで、和いち、ゼロ、ゼロ、いち、ゼロの下位4ビットはゼロ、ゼロ、いち、ゼロとなる。",
+      "say": "引く数のビットをすべて反転して1を足し、それを足して、あふれた桁を捨てます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -204,39 +204,39 @@
       "verdict": "correct",
       "judgement_span": "1011/0111/0010",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "1110/0111/1001",
+      "judgement_span": "1110",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "1011/0111/1001",
+      "judgement_span": "1001",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "1110/1000/0010",
+      "judgement_span": "1110/1000",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "1011/1000/0010",
+      "judgement_span": "1000",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -377,6 +377,47 @@
         "choices[3]",
         "choices[4]",
         "choices[5]"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "4ビットで7から5を引く",
+      "rows": [
+        [
+          "5のビットを反転",
+          "0101 → 1010"
+        ],
+        [
+          "反転した数に1を足す",
+          "1010 + 1 = 1011"
+        ],
+        [
+          "7と5の補数を足す",
+          "0111 + 1011 = 10010"
+        ],
+        [
+          "下の4桁を残す",
+          "0010₂ = 2"
+        ]
+      ],
+      "progressive": true,
+      "caption": "引き算を足し算に変え、左のあふれを捨てる",
+      "pinned_numbers": [
+        [
+          "使用する桁数",
+          "4ビット"
+        ],
+        [
+          "引かれる数",
+          "7 = 0111₂"
+        ],
+        [
+          "引く数",
+          "5 = 0101₂"
+        ]
       ]
     }
   ]

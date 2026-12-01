@@ -130,7 +130,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。空欄ア、より大きい、空欄イ、より大きい、空欄ウ、より大きい、空欄エ。",
+      "say": "正解は1番。水が多くできる順は、アのメタン、イのエタン、ウのプロペン、エのアセチレンです。",
       "transform_codes": [
         "formula",
         "label"
@@ -141,7 +141,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "炭化水素1モルの水生成量は水素原子数の半分。",
+      "say": "1番では、量が順に6、3、2、3モルです。水分子1個に水素原子が2個入るので、燃料1分子の水素の数の半分だけ、水ができます。メタンは水素4個なので、6に2を掛けて12モルです。エタンは6個で、3に3を掛けて9モルです。プロペンも6個で、2に3を掛けて6モルです。アセチレンは2個で、3に1を掛けて3モルです。",
       "transform_codes": [
         "number_unit"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、イ9モルよりア12モルの方が多い。",
+      "say": "2番は、イのエタンを最初にしています。エタンは9モルで、アのメタンの12モルより少ないです。",
       "transform_codes": [
         "number_unit"
       ],
@@ -161,7 +161,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、最多はウ6モルではなくア12モルである。",
+      "say": "3番は、ウのプロペンを最初にしています。6モルなので、アの12モルにもイの9モルにも届きません。",
       "transform_codes": [
         "number_unit"
       ],
@@ -171,7 +171,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ウ6モルはア12モル及びイ9モルより少ない。",
+      "say": "4番は、ウを最初、アを最後にしています。アのメタンが12モルで最も多いです。",
       "transform_codes": [
         "number_unit"
       ],
@@ -181,7 +181,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、エ3モルが最少であり、先頭に置く順番は逆である。",
+      "say": "5番は、エのアセチレンを最初にしています。水は3モルで最も少ないです。",
       "transform_codes": [
         "number_unit"
       ],
@@ -191,7 +191,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ア12モル、イ9モル、ウ6モル、エ3モルなのでこの順である。",
+      "say": "燃料の量に、1分子に含まれる水素原子の数の半分を掛けて、水のできる量を比べます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -204,39 +204,39 @@
       "verdict": "correct",
       "judgement_span": "（ア）＞（イ）＞（ウ）＞（エ）",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "（イ）＞（ア）＞（ウ）＞（エ）",
-      "error_span": "（イ）＞（ア）＞（ウ）＞（エ）",
-      "reason_mode": "brief",
+      "judgement_span": "（イ）＞（ア）",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "（ウ）＞（ア）＞（エ）＞（イ）",
-      "error_span": "（ウ）＞（ア）＞（エ）＞（イ）",
-      "reason_mode": "brief",
+      "judgement_span": "（ウ）＞（ア）",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "（ウ）＞（イ）＞（エ）＞（ア）",
-      "error_span": "（ウ）＞（イ）＞（エ）＞（ア）",
-      "reason_mode": "brief",
+      "judgement_span": "（ウ）＞（イ）",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "（エ）＞（ウ）＞（ア）＞（イ）",
-      "error_span": "（エ）＞（ウ）＞（ア）＞（イ）",
-      "reason_mode": "brief",
+      "judgement_span": "（エ）＞（ウ）",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -300,6 +300,43 @@
       "literal": "12 mol",
       "meaning": "数値・単位",
       "reading": "12モル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "完全燃焼でできる水の量を比べる",
+      "rows": [
+        [
+          "ア・メタン CH₄",
+          "6 × 4/2 = 12 mol"
+        ],
+        [
+          "イ・エタン C₂H₆",
+          "3 × 6/2 = 9 mol"
+        ],
+        [
+          "ウ・プロペン C₃H₆",
+          "2 × 6/2 = 6 mol"
+        ],
+        [
+          "エ・アセチレン C₂H₂",
+          "3 × 2/2 = 3 mol"
+        ]
+      ],
+      "progressive": true,
+      "caption": "水素原子2個で水分子1個ができる",
+      "pinned_numbers": [
+        [
+          "燃料の量",
+          "メタン6 mol、エタン3 mol"
+        ],
+        [
+          "燃料の量",
+          "プロペン2 mol、アセチレン3 mol"
+        ]
+      ]
     }
   ]
 }

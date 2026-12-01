@@ -124,7 +124,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。販売、輸出のための販売を除く。",
+      "say": "答えは4番。販売事業の届け出が必要な種類に、自動はかりを含めた点が誤りです。",
       "transform_codes": [
         "format",
         "label"
@@ -135,7 +135,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "令和7年12月、出題時点、の法令に基づく解説。販売届出の対象に自動はかりを含めた点が誤り。",
+      "say": "4番は、自動で重さを量るはかりも、届け出が必要な販売品に入れています。販売届出の対象は、家庭用の指定品を除く非自動はかりと、分銅、おもりです。",
       "transform_codes": [
         "format"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、適正な計量の確保に支障がある場合、知事は遵守事項の履行を勧告できる。",
+      "say": "1番は、販売事業者が守るべきルールに違反し、計量に支障が出た場合です。知事はルールを守るよう勧告できます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -153,7 +153,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、販売事業者の氏名・名称変更は遅滞なく知事へ届け出る。",
+      "say": "2番は、非輸出向けの対象品を売る事業者の氏名や名称が変わった場合です。変更後に遅れず知事に届けます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -161,7 +161,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、対象特定計量器の販売事業開始前に営業所所在地の知事へ届出が必要である。",
+      "say": "3番は、対象品の販売を新たに始める場合です。営業所の所在地を管轄する知事に、始める前に届けます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -169,7 +169,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、この3種類の医療用計量器は譲渡制限の指定対象である。",
+      "say": "5番は、譲渡が制限される医療用計量器です。ガラス製体温計、抵抗体温計、アネロイド型血圧計が指定されています。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -177,7 +177,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "非自動はかり、分銅及びおもりについての指定を確認する。",
+      "say": "販売事業の届け出が必要な計量器の指定と、体温計などの譲渡の制限は、別々に確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -186,41 +186,41 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "都道府県知事は、政令で定める特定計量器の販売の事業を行う者（以下「販売事業者」という。）が経済産業省令で定める事項を遵守しないため、当該特定計量器に係る適正な計量の実施の確保に支障を生じていると認めるときは、当該販売事業者に対し、これを遵守すべきことを勧告することができる。",
+      "judgement_span": "遵守すべきことを勧告",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "政令で定める特定計量器の販売（輸出のための販売を除く。）の事業を行う者は、氏名又は名称に変更があったときは、遅滞なく、その旨を都道府県知事に届け出なければならない。",
+      "judgement_span": "氏名又は名称に変更",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "政令で定める特定計量器の販売（輸出のための販売を除く。）の事業を行おうとする者は、経済産業省令で定める事業の区分に従い、あらかじめ、氏名又は名称等を、当該特定計量器の販売をしようとする営業所の所在地を管轄する都道府県知事に届け出なければならない。",
+      "judgement_span": "あらかじめ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "販売（輸出のための販売を除く。）の事業の届出が必要となる特定計量器は、非自動はかり（計量法第 53 条第 1 項の政令で定める特定計量器（家庭用特定計量器）を除く。）、自動はかり、分銅及びおもりである。",
-      "error_span": "販売（輸出のための販売を除く",
+      "judgement_span": "、自動はかり、",
+      "error_span": "、自動はかり、",
       "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "計量法第 57 条第 1 項の政令で定める特定計量器として譲渡が制限されている特定計量器は、ガラス製体温計、抵抗体温計及びアネロイド型血圧計の 3 つである。",
+      "judgement_span": "ガラス製体温計、抵抗体温計及びアネロイド型血圧計",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -228,6 +228,25 @@
     {
       "claim": "解説の判断に用いる法令・制度等の参照資料",
       "source": "https://laws.e-gov.go.jp/law/404AC0000000051"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "販売届出と譲渡制限",
+      "rows": [
+        [
+          "販売事業の届け出",
+          "家庭用の指定品を除く非自動はかり、分銅、おもり"
+        ],
+        [
+          "譲渡の制限",
+          "ガラス製体温計、抵抗体温計、アネロイド型血圧計"
+        ]
+      ],
+      "progressive": true,
+      "caption": "それぞれ別の種類の計量器を指定"
     }
   ]
 }

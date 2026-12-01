@@ -125,7 +125,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。適正計量管理事業所の指定を受けた者は、当該適正計量管理事業所において、経済産業省令で定める様式の標識を掲げることができる。",
+      "say": "正解は3番。指定を受けた事業所は、省令で決められた様式の標識を掲げられます。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "令和7年12月、出題時点、の法令に基づく解説。",
+      "say": "3番の適正計量管理事業所は、計量器を適切に管理するものとして指定を受けた事業所です。その事業所には、指定を受けたことを示す決まった様式の標識を掲げられます。",
       "transform_codes": [
         "format"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、計量管理方法の検査主体について、記述された国・その他の区分による扱いではない。",
+      "say": "1番は、国の事業所の検査を経済産業大臣が行うとしています。検査を行うのは、知事か特定市町村の長です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -153,7 +153,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、適正計量管理事業所の指定に、このような定期更新制はない。",
+      "say": "2番は、3年以上の一定期間ごとに指定の更新が必要としています。この指定には定期的な更新の規定がありません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -161,7 +161,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、指定取消しについては、基準不適合だけで直ちに取り消すというこの記述では足りず、適合命令等の手順を区別する必要がある。",
+      "say": "4番は、管理が基準に合わなくなっただけで大臣が指定を取り消せるとしています。基準に合うように命じ、その命令に違反した場合などが取り消しの対象です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -169,7 +169,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、列挙された計量士情報の全てを申請書の必須事項とする規定ではない。",
+      "say": "5番は、担当計量士の住所と登録年月日も申請書に書くとしています。この欄で求められるのは氏名、登録番号、計量士の区分です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -177,7 +177,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "指定を受けた者は、省令の様式による標識を掲げることができる。",
+      "say": "適正計量管理事業所では、指定を受けたことを省令の様式に従って表示できます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -186,41 +186,41 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "適正計量管理事業所の指定の申請をした者は、遅滞なく、当該事業所における計量管理の方法について、国の事業所にあっては経済産業大臣、その他の事業所にあっては当該事業所を管轄する都道府県知事が行う検査を受けなければならない。",
-      "error_span": "適正計量管理事業所の指定の申請をした者は、遅滞なく、当該事業所における計量管理の方法について、国の事業所にあっては経済産業大臣、その他の事業所にあっては当該事業所を管轄する都道府県知事が行う検査を受けなければならない",
-      "reason_mode": "brief",
+      "judgement_span": "国の事業所にあっては経済産業大臣",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "適正計量管理事業所の指定は、3 年を下らない政令で定める期間ごとにその更新を受けなければ、その期間の経過によって、その効力を失う。",
-      "error_span": "適正計量管理事業所の指定は、3 年を下らない政令で定める期間ごとにその更新を受けなければ、その期間の経過によって、その効力を失う",
-      "reason_mode": "brief",
+      "judgement_span": "その更新を受けなければ",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "適正計量管理事業所の指定を受けた者は、当該適正計量管理事業所において、経済産業省令で定める様式の標識を掲げることができる。",
+      "judgement_span": "経済産業省令で定める様式の標識",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "経済産業大臣は、適正計量管理事業所の指定を受けた者が当該事業所で行う計量管理の方法について、経済産業省令で定める基準に適合しなくなったと認めるときは、その指定を取り消すことができる。",
-      "error_span": "経済産業大臣は、適正計量管理事業所の指定を受けた者が当該事業所で行う計量管理の方法について、経済産業省令で定める基準に適合しなくなったと認めるときは、その指定を取り消すことができる",
+      "judgement_span": "基準に適合しなくなったと認めるときは",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "適正計量管理事業所の指定を受けるための申請書に記載することが必要な事項として、当該事業所で使用する特定計量器の検査を行う計量士の氏名、住所、登録番号、登録年月日及び計量士の区分、がある。",
-      "error_span": "適正計量管理事業所の指定を受けるための申請書に記載することが必要な事項として、当該事業所で使用する特定計量器の検査を行う計量士の氏名、住所、登録番号、登録年月日及び計量士の区分、がある",
-      "reason_mode": "brief",
+      "judgement_span": "氏名、住所、登録番号、登録年月日及び計量士の区分",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -235,6 +235,29 @@
     {
       "claim": "解説の判断に用いる法令・制度等の参照資料",
       "source": "https://laws.e-gov.go.jp/law/404AC0000000051"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "適正計量管理事業所の指定",
+      "rows": [
+        [
+          "計量管理方法の検査",
+          "都道府県知事または特定市町村の長"
+        ],
+        [
+          "指定",
+          "経済産業大臣"
+        ],
+        [
+          "指定後の標識",
+          "指定を受けた事業所で所定の様式を掲示できる"
+        ]
+      ],
+      "progressive": true,
+      "caption": "検査を行う人と、指定をする人を区別"
     }
   ]
 }

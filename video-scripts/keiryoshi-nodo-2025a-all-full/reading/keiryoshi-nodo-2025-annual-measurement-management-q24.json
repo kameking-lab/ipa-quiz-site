@@ -130,7 +130,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。シーの添字p の値が大きければ大きいほど、製品の特性値は目標値を中心により広い範囲に広がる。",
+      "say": "答えは1番。規格幅が同じなら、工程能力指数が大きいほど、製品のばらつきは小さくなります。",
       "transform_codes": [
         "formula",
         "label"
@@ -141,7 +141,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "シーの添字ピー、イコール、規格幅、括弧6秒括弧閉じなので、大きいほど規格幅に対するばらつきが小さい。",
+      "say": "1番は、シーピーが大きいほど製品の測定値が広く散らばるとしています。両側に規格がある場合、上限から下限を引いた幅を、標準偏差の推定値エスの6倍で割ります。規格幅が同じなら、分母のばらつきが小さいほど結果は大きくなります。",
       "transform_codes": [
         "format",
         "formula",
@@ -153,7 +153,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、分子は上側規格限界と下側規格限界との差である。",
+      "say": "2番は、計算の分子に製品の規格幅を使う説明です。規格の上限から下限を引きます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -161,7 +161,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、両側規格で分母に用いるのは6秒である。",
+      "say": "3番は、両側に規格があるとき、分母にエスの6倍を使う説明です。工程のばらつきの幅として扱います。",
       "transform_codes": [
         "number_unit"
       ],
@@ -171,7 +171,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、シーの添字ピー、より小さい、1は規格幅より6秒が大きく、工程能力不足の目安となる。",
+      "say": "4番の指数が1未満の場合は、ばらつきが規格幅を超えます。工程能力が不足する目安です。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -182,7 +182,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、シーの添字ピーケーは工程平均と各規格限界の距離も用い、中心のずれを考慮できる。",
+      "say": "5番のシーピーケーは、ばらつきに加え、平均が規格の端にどれくらい近いかも見ます。規格の中心から平均がずれた影響を反映できます。",
       "transform_codes": [
         "formula",
         "label"
@@ -193,7 +193,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "広がりが大きいという記述は逆である。",
+      "say": "シーピーは規格幅とばらつき幅の比です。平均の位置も見る場合はシーピーケーを使います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -202,41 +202,41 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "Cₚ の値が大きければ大きいほど、製品の特性値は目標値を中心により広い範囲に広がる。",
-      "error_span": "Cₚ の値が大きければ大きいほど、製品の特性値は目標値を中心により広い範囲に広がる",
-      "reason_mode": "brief",
+      "judgement_span": "目標値を中心により広い範囲に広がる",
+      "error_span": "目標値を中心により広い範囲に広がる",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "Cₚ の計算において、計算式の分子に製品の規格幅を用いる。",
+      "judgement_span": "分子に製品の規格幅",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "Cₚ の計算において、上下両側に規格限界がある場合は計算式の分母に 6s を用いる。",
+      "judgement_span": "分母に 6s",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "Cₚ の値が 1 未満である場合、工程能力が不足していると判断されることが多い。",
+      "judgement_span": "1 未満",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "製品の特性値のばらつきだけでなく、特性値のかたより(特性値の工程平均と目標値との差)も同時に考慮したい場合は、最小工程能力指数 C_pk という指標を用いると良い。",
+      "judgement_span": "最小工程能力指数 C_pk",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -300,6 +300,43 @@
       "literal": "<",
       "meaning": "式または演算",
       "reading": "、より小さい、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "工程のばらつきと規格幅を比較",
+      "rows": [
+        [
+          "規格幅を出す",
+          "上限 − 下限"
+        ],
+        [
+          "ばらつきの幅を出す",
+          "6 × s"
+        ],
+        [
+          "両側規格の工程能力指数",
+          "Cp = 規格幅 ÷ (6 × s)"
+        ],
+        [
+          "Cpが1未満",
+          "規格幅がばらつきの幅より小さい"
+        ]
+      ],
+      "progressive": true,
+      "caption": "規格幅が同じとき、ばらつきが小さいほどCpは大きい",
+      "pinned_numbers": [
+        [
+          "ばらつき",
+          "s（測定対象の単位）"
+        ],
+        [
+          "規格",
+          "上限と下限"
+        ]
+      ]
     }
   ]
 }

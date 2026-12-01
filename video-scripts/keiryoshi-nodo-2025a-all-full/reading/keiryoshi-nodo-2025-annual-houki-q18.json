@@ -124,7 +124,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。空欄ア、極めて微量。空欄イ、高度の技術。",
+      "say": "正解は4番。極めて微量のものを測るために高度の技術を要する事業です。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "令和7年12月、出題時点、の法令に基づく解説。",
+      "say": "4番は、ごくわずかな量について、測った結果を証明する事業です。測る量が小さければ、わずかな汚れや測り方の違いが結果に影響します。政令で定める、高度な技術を要する事業が対象です。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、極めて微量は合うが、必要なのは条文上、高度の技術、である。",
+      "say": "1番の極めて微量は合っています。第121条の2が挙げるのは、高度の知識ではなく高度の技術です。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、極めて多成分ではなく極めて微量であり、後半も高度の技術である。",
+      "say": "2番は、種類が非常に多く、高度の知識が必要としています。条文は、ごく少量で、高度の技術が必要な場合です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -162,7 +162,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、極めて微量は合うが、豊富な経験ではなく高度の技術である。",
+      "say": "3番の極めて微量は合っています。条文で求めるのは豊富な経験ではなく高度の技術です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -170,7 +170,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、高度の技術は合うが、空欄アは極めて微量である。",
+      "say": "5番の高度の技術は合っています。多くの成分を含むことよりも、量が極めて微量であることを条件にしています。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -178,7 +178,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "極めて微量の計量証明に高度の技術を要する事業が特定計量証明事業である。",
+      "say": "特定計量証明事業の条文では、極めて微量と高度の技術を組み合わせます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -187,25 +187,25 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "極めて微量／高度の知識",
-      "error_span": "極めて微量／高度の知識",
-      "reason_mode": "brief",
+      "judgement_span": "高度の知識",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "極めて多成分／高度の知識",
-      "error_span": "極めて多成分／高度の知識",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "極めて微量／豊富な経験",
-      "error_span": "極めて微量／豊富な経験",
-      "reason_mode": "brief",
+      "judgement_span": "豊富な経験",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -213,15 +213,15 @@
       "verdict": "correct",
       "judgement_span": "極めて微量／高度の技術",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "極めて多成分／高度の技術",
-      "error_span": "極めて多成分／高度の技術",
-      "reason_mode": "brief",
+      "judgement_span": "極めて多成分",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -259,6 +259,25 @@
     {
       "claim": "解説の判断に用いる法令・制度等の参照資料",
       "source": "https://laws.e-gov.go.jp/law/404AC0000000051"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "特定計量証明事業の定義",
+      "rows": [
+        [
+          "ア・測る量",
+          "極めて微量"
+        ],
+        [
+          "イ・必要な力",
+          "高度の技術"
+        ]
+      ],
+      "progressive": true,
+      "caption": "測る量と、それを証明するための技術に注目"
     }
   ]
 }

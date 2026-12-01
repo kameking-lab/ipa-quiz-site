@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。不確かさは、偶然効果による値の広がりを表すものであり、系統効果については取り扱わない。",
+      "say": "答えは4番。一定の方向にずらす系統効果も、不確かさの評価に関わります。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "系統効果の補正に伴う不確かさも評価対象となるため、この記述は誤り。",
+      "say": "4番は、測定ごとに予測できない偶然効果だけを扱うとしています。たとえば温度の影響で測定値が一方向にずれるなら、そのずれを補正します。補正する量にも幅があるので、その幅も不確かさに含めます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -141,7 +141,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、測定値に結び付けられる値の広がりを表すという不確かさの定義に合う。",
+      "say": "1番は、測った量として考えられる値にどれほど幅があるかを表すという説明です。これが不確かさの意味です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -149,7 +149,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、包含確率を指定した区間の半幅は不確かさを表す方法の一つである。",
+      "say": "2番は、一定の確率で値を含む範囲の幅を半分にする表し方です。これは不確かさの表し方の一つです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -157,7 +157,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、エー評価とビー評価は評価方法の区別であり、いずれも標準偏差の形に表せる。",
+      "say": "3番は、タイプエーとタイプビーの両方を標準偏差で表すという説明です。情報の集め方が違っても、どちらもばらつきを表す尺度に直せます。",
       "transform_codes": [
         "label"
       ],
@@ -167,7 +167,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、測定値・測定条件等が変われば、その値に付随する不確かさも変わり得る。",
+      "say": "5番は、測定値が変わると、それに付ける不確かさも変わるという説明です。値や条件ごとに評価します。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -175,7 +175,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "系統効果の補正に伴う不確かさも評価対象となるため、この記述は誤り。",
+      "say": "不確かさには繰り返し測ったときのばらつきも、予測できるずれを補正するときの不確かさも含めます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -184,41 +184,41 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "不確かさとは、測定値に付随する、合理的に測定対象量に結び付けられ得る値の広がりを特徴づけるパラメータである。",
+      "judgement_span": "値の広がりを特徴づけるパラメータ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "不確かさを表すパラメータの例として、明示された包含確率をもつ区間の幅の半分がある。",
+      "judgement_span": "区間の幅の半分",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "不確かさの成分は、タイプ A 評価に基づいた場合も、タイプ B 評価に基づいた場合も、いずれも、標準偏差によって特徴づけられる。",
+      "judgement_span": "いずれも、標準偏差",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "不確かさは、偶然効果による値の広がりを表すものであり、系統効果については取り扱わない。",
-      "error_span": "不確かさは、偶然効果による値の広がりを表すものであり、系統効果については取り扱わない",
-      "reason_mode": "brief",
+      "judgement_span": "系統効果については取り扱わない",
+      "error_span": "系統効果については取り扱わない",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "不確かさは、報告される測定値に付随すると理解されており、異なる測定値を報告する場合、付随する不確かさも変わる。",
+      "judgement_span": "付随する不確かさも変わる",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -242,6 +242,29 @@
       "literal": "B",
       "meaning": "ラベルまたは略号",
       "reading": "ビー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "不確かさに含める影響",
+      "rows": [
+        [
+          "偶然効果",
+          "測るたびに予測できない方向に変動"
+        ],
+        [
+          "系統効果",
+          "一定または予測できるずれを生じる"
+        ],
+        [
+          "補正の不確かさ",
+          "系統的なずれをどれだけ直すかにも幅がある"
+        ]
+      ],
+      "progressive": true,
+      "caption": "ずれの補正を行った後も、その補正の不確かさを評価"
     }
   ]
 }

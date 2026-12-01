@@ -129,7 +129,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。97パーセント。",
+      "say": "答えは4番。試薬に含まれる硝酸銀の質量の割合は約97パーセントです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -140,7 +140,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "塩化ナトリウムは1.17、掛ける、58.5分の0.300、イコール、0.006モル。",
+      "say": "4番では、試薬10.5グラムを溶かし、全体を1リットルにしています。塩化ナトリウムの液は1リットルあたり1.17グラムで、0.300リットル使います。質量は0.351グラムです。塩化ナトリウムは1モル58.5グラムなので、0.0060モルになります。銀のイオンは塩化物イオンと1対1で結び付きます。滴定液100ミリリットルに硝酸銀が0.0060モルなので、全体では10倍です。1モル170グラムを掛けると10.2グラムです。10.5グラムで割ると約97.1パーセントです。",
       "transform_codes": [
         "formula",
         "label",
@@ -152,7 +152,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、10.5グラム全てが硝酸銀なら100パーセントだが、滴定による純分は10.2グラムである。",
+      "say": "1番の100パーセントは、試薬10.5グラム全部が硝酸銀の場合です。滴定では10.2グラムでした。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -163,7 +163,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、純度は約97.1パーセントであり99パーセントより低い。",
+      "say": "2番の99パーセントは、10.2を10.5で割った割合より大きいです。",
       "transform_codes": [
         "number_unit"
       ],
@@ -173,7 +173,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、計算値97.1パーセントに最も近い整数は97パーセントである。",
+      "say": "3番の98パーセントは約97.1パーセントを整数に丸めた値より大きいです。",
       "transform_codes": [
         "number_unit"
       ],
@@ -183,7 +183,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、滴定値からは約97.1パーセントであり96パーセントではない。",
+      "say": "5番の96パーセントは、求めた値から97パーセントより遠いです。",
       "transform_codes": [
         "number_unit"
       ],
@@ -193,7 +193,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "滴定液全体の硝酸銀は0.060、掛ける、170、イコール、10.2グラム、質量分率は10.5分の10.2、ほぼ等しい、97パーセントである。",
+      "say": "終点で反応した塩化物と銀を1対1で結び付け、滴定液全体の硝酸銀を求めます。",
       "transform_codes": [
         "formula",
         "label",
@@ -208,7 +208,7 @@
       "verdict": "incorrect",
       "judgement_span": "100 %",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -216,7 +216,7 @@
       "verdict": "incorrect",
       "judgement_span": "99 %",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -224,7 +224,7 @@
       "verdict": "incorrect",
       "judgement_span": "98 %",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -232,7 +232,7 @@
       "verdict": "correct",
       "judgement_span": "97 %",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
@@ -240,7 +240,7 @@
       "verdict": "incorrect",
       "judgement_span": "96 %",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -349,6 +349,51 @@
       "literal": "≒",
       "meaning": "式または演算",
       "reading": "、ほぼ等しい、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "滴定から試薬の硝酸銀の割合を求める",
+      "rows": [
+        [
+          "NaClの物質量",
+          "1.17 × 0.300 ÷ 58.5 = 0.0060 mol"
+        ],
+        [
+          "滴定液全体のAgNO₃",
+          "0.0060 × 1,000/100 = 0.060 mol"
+        ],
+        [
+          "AgNO₃の質量",
+          "0.060 × 170 = 10.2 g"
+        ],
+        [
+          "試薬に占める割合",
+          "10.2 ÷ 10.5 ≈ 97.1%"
+        ]
+      ],
+      "progressive": true,
+      "caption": "塩化物イオン1個と銀イオン1個が反応する",
+      "pinned_numbers": [
+        [
+          "試薬と調製液の全体",
+          "10.5 g、1,000 mL"
+        ],
+        [
+          "塩化ナトリウム水溶液",
+          "1.17 g/L、300 mL"
+        ],
+        [
+          "終点で使った滴定液",
+          "100 mL"
+        ],
+        [
+          "モル質量 NaCl、AgNO₃",
+          "58.5、170 g/mol"
+        ]
+      ]
     }
   ]
 }

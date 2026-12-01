@@ -156,7 +156,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。空欄ア、大きい。空欄イ、エー1、ビー2、シー3、ディー1、イー2、エフ1、ジー3、エイチ2。空欄ウ、10デシベル。",
+      "say": "正解は1番。エスエヌ比が大きい水準を組み合わせると、現行より10デシベル改善します。",
       "transform_codes": [
         "formula",
         "label",
@@ -168,7 +168,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "各因子でエスエヌ比が最大の水準を選ぶとエーの添字1Bの添字2Cの添字3Dの添字1Eの添字2Fの添字1Gの添字3Hの添字2となる。",
+      "say": "1番では、実験全体の平均は10デシベルで、因子が互いに影響する度合いは小さいとします。各因子のグラフでエスエヌ比が最も大きい水準を選びます。エーは1、ビーは2、シーは3、ディーは1です。イーは2、エフは1、ジーは3、エイチは2です。今は全因子が水準2です。変える因子だけで、エーは2、シーは1、ディーは3、エフは2、ジーは2デシベル上がります。これらを足すと10デシベルです。",
       "transform_codes": [
         "formula",
         "label"
@@ -179,7 +179,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、エスエヌ比が小さい水準を多く選んでおり、最大化する組合せではない。",
+      "say": "2番は、比を大きくする考えは合っていますが、グラフで低い側の水準を選ぶ因子が多く、14デシベルにもなりません。",
       "transform_codes": [
         "label"
       ],
@@ -189,7 +189,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、水準の選択は合うが、改善量は各因子の差を合計した10デシベルであり、93デシベルではない。",
+      "say": "3番は、高い水準の組み合わせは合っています。足すのは各水準の高さでなく、現行との高さの差で、93デシベルにはなりません。",
       "transform_codes": [
         "number_unit"
       ],
@@ -199,7 +199,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、エスエヌ比は小さくするのではなく大きくする。組合せと改善量も合わない。",
+      "say": "4番は、エスエヌ比が小さい水準を使い、14デシベル改善するとしています。ばらつきを減らすには、比が大きい水準を選びます。",
       "transform_codes": [
         "label"
       ],
@@ -209,7 +209,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、組合せと改善量は合うが、選ぶ基準はエスエヌ比が大きい水準である。",
+      "say": "5番は、選んだ水準と10デシベルが合っています。最初の選ぶ条件が小さいになっているのが誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -219,7 +219,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "現行条件との差は2、プラス、0、プラス、1、プラス、3、プラス、0、プラス、2、プラス、2、プラス、0、イコール、10デシベルである。",
+      "say": "グラフで最も高い水準を選び、今の水準との差を因子ごとに足すと、10デシベル改善します。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -233,39 +233,39 @@
       "verdict": "correct",
       "judgement_span": "大きい／A₁-B₂-C₃-D₁-E₂-F₁-G₃-H₂／10 db",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "大きい／A₂-B₃-C₁-D₃-E₁-F₂-G₁-H₃／14 db",
-      "error_span": "大きい／A₂-B₃-C₁-D₃-E₁-F₂-G₁-H₃／14 db",
-      "reason_mode": "brief",
+      "judgement_span": "A₂-B₃-C₁-D₃-E₁-F₂-G₁-H₃／14 db",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "大きい／A₁-B₂-C₃-D₁-E₂-F₁-G₃-H₂／93 db",
-      "error_span": "大きい／A₁-B₂-C₃-D₁-E₂-F₁-G₃-H₂／93 db",
-      "reason_mode": "brief",
+      "judgement_span": "93 db",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "小さい／A₂-B₃-C₁-D₃-E₁-F₂-G₁-H₃／14 db",
-      "error_span": "小さい／A₂-B₃-C₁-D₃-E₁-F₂-G₁-H₃／14 db",
+      "judgement_span": "小さい／A₂",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "小さい／A₁-B₂-C₃-D₁-E₂-F₁-G₃-H₂／10 db",
-      "error_span": "小さい／A₁-B₂-C₃-D₁-E₂-F₁-G₃-H₂／10 db",
-      "reason_mode": "brief",
+      "judgement_span": "小さい／A₁",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -389,6 +389,47 @@
       "gist_note": "",
       "source_images": [
         "/images/questions/keiryoshi/kanri-q16.png"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "最適水準と現行水準の差を足す",
+      "rows": [
+        [
+          "選んだ水準 A〜D",
+          "A1、B2、C3、D1"
+        ],
+        [
+          "選んだ水準 E〜H",
+          "E2、F1、G3、H2"
+        ],
+        [
+          "変更した5因子の差",
+          "2、1、3、2、2 dB"
+        ],
+        [
+          "合計の改善",
+          "2 + 1 + 3 + 2 + 2 = 10 dB"
+        ]
+      ],
+      "progressive": true,
+      "caption": "変えない因子は差が0 dB",
+      "pinned_numbers": [
+        [
+          "設定する因子",
+          "8個"
+        ],
+        [
+          "現行の設定",
+          "すべて水準2"
+        ],
+        [
+          "実験全体のSN比の平均",
+          "10 dB"
+        ]
       ]
     }
   ]

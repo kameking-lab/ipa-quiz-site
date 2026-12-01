@@ -124,7 +124,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。空欄ア、届出製造事業者。空欄イ、技術上の基準に適合するように。空欄ウ、表示。",
+      "say": "正解は4番。届出製造事業者、技術上の基準に適合するように、表示の組み合わせです。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "令和7年12月、出題時点、の法令に基づく解説。",
+      "say": "4番は、計量器の設計や構造などのまとまりである型式を、前もって承認する制度です。製造を届け出た事業者が承認を受け、その型式の器具を技術基準に合わせて作れば、型式に関する表示を付けられます。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、型式承認後の適合対象は技術上の基準であり、この制度で付すのは検定証印ではなく型式の表示である。",
+      "say": "1番の届出製造事業者は合っています。承認された型式に求められるのは技術基準への適合で、付けるのは型式の表示です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -152,7 +152,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、申請主体は届出製造事業者であり、特殊容器製造事業者ではない。",
+      "say": "2番は、特殊容器製造事業者が検定公差に従い検定証印を付ける組み合わせです。型式承認を受ける主体から違っています。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -160,7 +160,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、技術基準と表示は合うが、申請主体が異なる。",
+      "say": "3番の技術基準と表示は合っています。申請できるのは、特殊容器製造事業者ではなく届出製造事業者です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -168,7 +168,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、申請主体と表示は合うが、空欄イは技術上の基準への適合である。",
+      "say": "5番の届出製造事業者と表示は合っています。空欄イは、検定公差ではなく技術上の基準に合わせることです。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -176,7 +176,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "届出製造事業者・技術上の基準への適合・表示が型式承認制度の組合せである。",
+      "say": "型式の承認では、だれが申請し、何を守って製造し、どんな表示を付けるかを順に確かめます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -185,8 +185,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "届出製造事業者／検定公差を超えないように／検定証印",
-      "error_span": "届出製造事業者／検定公差を超えないように／検定証印",
+      "judgement_span": "検定公差を超えないように／検定証印",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -194,16 +194,16 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "特殊容器製造事業者／検定公差を超えないように／検定証印",
-      "error_span": "特殊容器製造事業者／検定公差を超えないように／検定証印",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "特殊容器製造事業者／技術上の基準に適合するように／表示",
-      "error_span": "特殊容器製造事業者／技術上の基準に適合するように／表示",
-      "reason_mode": "brief",
+      "judgement_span": "特殊容器製造事業者",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -211,15 +211,15 @@
       "verdict": "correct",
       "judgement_span": "届出製造事業者／技術上の基準に適合するように／表示",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "届出製造事業者／検定公差を超えないように／表示",
-      "error_span": "届出製造事業者／検定公差を超えないように／表示",
-      "reason_mode": "brief",
+      "judgement_span": "検定公差を超えないように",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -267,6 +267,29 @@
     {
       "claim": "解説の判断に用いる法令・制度等の参照資料",
       "source": "https://laws.e-gov.go.jp/law/404AC0000000051"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "steps",
+      "title": "特定計量器の型式承認",
+      "rows": [
+        [
+          "申請",
+          "届出製造事業者が型式の承認を受ける"
+        ],
+        [
+          "製造",
+          "承認型式の計量器を技術基準に合わせて作る"
+        ],
+        [
+          "表示",
+          "省令に従い型式に関する表示を付けられる"
+        ]
+      ],
+      "progressive": true,
+      "caption": "承認を受ける人、製造する条件、表示の順に確認"
     }
   ]
 }

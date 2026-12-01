@@ -144,7 +144,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ピストンを押し下げた直後に赤褐色が一時的に濃くなるが、その後薄くなる。",
+      "say": "正解は4番。赤褐色が直後に濃くなり、そのあと薄くなります。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "直後は同じ二酸化窒素が半分の体積に入るため濃くなり、その後は2二酸化窒素、から、次に、四酸化二窒素の方向に平衡が移って薄くなる。",
+      "say": "4番では、赤褐色の二酸化窒素と無色の四酸化二窒素が、反応しながらつり合っています。温度を変えずに体積を半分にすると、直後は同じ量の色の付いた気体が半分の空間に入るので、色が濃くなります。そのあと、二酸化窒素2個が無色の分子1個になる反応が進み、色が薄くなります。",
       "transform_codes": [
         "formula",
         "label"
@@ -165,7 +165,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、圧縮した直後の濃度増加による濃色化が抜けている。",
+      "say": "1番は、押したあとの色が薄くなる部分だけです。押した直後は、先に色の付いた気体が濃くなります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -173,7 +173,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、平衡は分子数の少ない四酸化二窒素側へ移り、徐々に薄くなる。",
+      "say": "2番は、そのあと徐々に濃くなるとしています。圧縮後は、分子の数が少ない無色の側へ反応が進みます。",
       "transform_codes": [
         "label"
       ],
@@ -183,7 +183,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、直後は二酸化窒素の濃度が上がるので薄くはならない。",
+      "say": "3番は、先に薄くなってから濃くなるとしています。直後とそのあとの順番が逆です。",
       "transform_codes": [
         "label"
       ],
@@ -193,7 +193,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、濃度変化と平衡移動の両方があるため色は変わる。",
+      "say": "5番は、色の変化がないとしています。体積が変わった直後の濃さと、そのあとの反応を分けて考えます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -201,7 +201,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "直後は同じ二酸化窒素が半分の体積に入るため濃くなり、その後は2二酸化窒素、から、次に、四酸化二窒素の方向に平衡が移って薄くなる。",
+      "say": "体積を変えた直後の濃度と、反応が新しいつり合いに向かう途中の濃度を分けます。",
       "transform_codes": [
         "formula",
         "label"
@@ -213,31 +213,31 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ピストンを押し下げた後に赤褐色が徐々に薄くなる。",
-      "error_span": "ピストンを押し下げた後に赤褐色が徐々に薄くなる",
-      "reason_mode": "brief",
+      "judgement_span": "赤褐色が徐々に薄くなる",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ピストンを押し下げた後に赤褐色が徐々に濃くなる。",
-      "error_span": "ピストンを押し下げた後に赤褐色が徐々に濃くなる",
-      "reason_mode": "brief",
+      "judgement_span": "赤褐色が徐々に濃くなる",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ピストンを押し下げた直後に赤褐色が一時的に薄くなるが、その後濃くなる。",
-      "error_span": "ピストンを押し下げた直後に赤褐色が一時的に薄くなるが、その後濃くなる",
-      "reason_mode": "brief",
+      "judgement_span": "一時的に薄くなるが、その後濃くなる",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "ピストンを押し下げた直後に赤褐色が一時的に濃くなるが、その後薄くなる。",
+      "judgement_span": "一時的に濃くなるが、その後薄くなる",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -245,9 +245,9 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ピストンを押し下げても赤褐色の濃さに変化はない。",
-      "error_span": "ピストンを押し下げても赤褐色の濃さに変化はない",
-      "reason_mode": "brief",
+      "judgement_span": "赤褐色の濃さに変化はない",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -282,6 +282,29 @@
       "source_images": [
         "/images/questions/keiryoshi/kanka-q18.png"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "steps",
+      "title": "圧縮後の色の変化",
+      "rows": [
+        [
+          "直後",
+          "体積が1/2になり、NO₂の濃度が上がる"
+        ],
+        [
+          "そのあと",
+          "NO₂が2個から無色のN₂O₄が1個できる"
+        ],
+        [
+          "見える色",
+          "直後に濃くなり、そこから徐々に薄くなる"
+        ]
+      ],
+      "progressive": true,
+      "caption": "赤褐色のNO₂と無色のN₂O₄を区別"
     }
   ]
 }

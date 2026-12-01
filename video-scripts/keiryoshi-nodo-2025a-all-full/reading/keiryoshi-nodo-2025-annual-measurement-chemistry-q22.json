@@ -129,7 +129,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。9.0モル。",
+      "say": "答えは3番。分解して出るメタンは9.0モルです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -140,7 +140,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "式量よりエヌ、イコール、括弧122.4、マイナス、0.90、掛ける、16括弧閉じ割る18、イコール、6。",
+      "say": "3番では、水が1.08キログラム出て、かごにメタンが入る割合は0.90です。全体1モルの質量は122.4グラムです。そこからメタンの0.90掛ける16グラムを引きます。残り108グラムを水1モルの18グラムで割ると、水は6モル分です。実際に出た水は1080グラムで60モルなので、全体は10モルです。10に0.90を掛けて、メタンが9.0モルです。1番の0.9は、全体1モルから出る量です。2番の1.0は、理想構造でかご全部に入る場合の値です。4番の10は分解した全体の量です。5番の54は水60モルに0.90を掛けていますが、先に6で割って全体の量を出します。",
       "transform_codes": [
         "format",
         "formula"
@@ -151,7 +151,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "水18分の1080、イコール、60モルよりハイドレート10モル、メタン9.0モルである。",
+      "say": "まず式量から水が何モル分あるかを求め、実際の水の量からハイドレートとメタンの量を順に求めます。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -165,7 +165,7 @@
       "verdict": "incorrect",
       "judgement_span": "0.9 mol",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -173,7 +173,7 @@
       "verdict": "incorrect",
       "judgement_span": "1.0 mol",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -181,7 +181,7 @@
       "verdict": "correct",
       "judgement_span": "9.0 mol",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
@@ -189,7 +189,7 @@
       "verdict": "incorrect",
       "judgement_span": "10 mol",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -197,7 +197,7 @@
       "verdict": "incorrect",
       "judgement_span": "54 mol",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     }
   ],
@@ -306,6 +306,47 @@
       "literal": "1080/18",
       "meaning": "式または演算",
       "reading": "18分の1080"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "メタンハイドレートから出るメタン",
+      "rows": [
+        [
+          "1式量に入る水の数",
+          "(122.4 − 0.90 × 16) ÷ 18 = 6"
+        ],
+        [
+          "実際に出た水の量",
+          "1,080 ÷ 18 = 60 mol"
+        ],
+        [
+          "分解したハイドレートの量",
+          "60 ÷ 6 = 10 mol"
+        ],
+        [
+          "出るメタンの量",
+          "10 × 0.90 = 9.0 mol"
+        ]
+      ],
+      "progressive": true,
+      "caption": "1式量に水が何モル分あるかを先に求める",
+      "pinned_numbers": [
+        [
+          "天然の式量と占有率",
+          "122.4、0.90"
+        ],
+        [
+          "メタン、水のモル質量",
+          "16、18 g/mol"
+        ],
+        [
+          "生成した水の質量",
+          "1.08 kg = 1,080 g"
+        ]
+      ]
     }
   ]
 }

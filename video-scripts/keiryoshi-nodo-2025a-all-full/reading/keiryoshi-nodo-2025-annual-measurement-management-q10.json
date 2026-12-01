@@ -141,7 +141,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エフの添字イー 、イコール、エヌ 、マイナス、1。",
+      "say": "答えは3番。繰り返し数から1を引いた値は、1水準分の誤差の自由度です。",
       "transform_codes": [
         "formula",
         "label"
@@ -152,7 +152,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "各水準にエヌ個あるので誤差自由度はエー括弧エヌ、マイナス、1括弧閉じであり、エヌ、マイナス、1ではない。",
+      "say": "3番の式は、誤差の自由度を繰り返し数エヌから1を引いた値としています。水準はエー個あり、それぞれにエヌ回の測定があります。各水準で平均を1つ使うので、自由に変えられる値はエヌから1を引いた個数です。それを全水準分足して、エー掛ける、エヌ引く1、となります。1番は、全体のばらつきに、因子によるばらつきと各水準内の誤差が含まれることを示しています。2番の因子の自由度は、水準がエー個なのでエー引く1です。4番と5番では、因子と誤差それぞれの平方和を、それぞれに対応する自由度で割って平均平方を出します。",
       "transform_codes": [
         "formula"
       ],
@@ -162,7 +162,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "誤差の自由度は、水準ごとの自由度を合計したものです。",
+      "say": "各水準の繰り返しで得た自由度を、すべての水準について足すと、誤差の自由度が求まります。",
       "transform_codes": [
         "format"
       ],
@@ -175,7 +175,7 @@
       "verdict": "incorrect",
       "judgement_span": "S_T = S_A + S_e",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -183,15 +183,15 @@
       "verdict": "incorrect",
       "judgement_span": "f_A = a − 1",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
       "judgement_span": "f_e = n − 1",
-      "error_span": null,
-      "reason_mode": "brief",
+      "error_span": "f_e = n − 1",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
@@ -199,7 +199,7 @@
       "verdict": "incorrect",
       "judgement_span": "V_A = S_A / f_A",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -207,7 +207,7 @@
       "verdict": "incorrect",
       "judgement_span": "V_e = S_e / f_e",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     }
   ],
@@ -266,6 +266,43 @@
       "gist_note": "",
       "source_images": [
         "/images/questions/keiryoshi/kanri-q10.png"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "分散分析で誤差の自由度を数える",
+      "rows": [
+        [
+          "1水準の誤差の自由度",
+          "n − 1"
+        ],
+        [
+          "誤差の自由度",
+          "a × (n − 1)"
+        ],
+        [
+          "因子の自由度",
+          "a − 1"
+        ],
+        [
+          "誤差の平均平方",
+          "Sₑ ÷ fₑ"
+        ]
+      ],
+      "progressive": true,
+      "caption": "1水準ごとの自由度を、全水準について合計",
+      "pinned_numbers": [
+        [
+          "因子の水準数",
+          "a（2以上）"
+        ],
+        [
+          "各水準の繰り返し数",
+          "n（2以上）"
+        ]
       ]
     }
   ]

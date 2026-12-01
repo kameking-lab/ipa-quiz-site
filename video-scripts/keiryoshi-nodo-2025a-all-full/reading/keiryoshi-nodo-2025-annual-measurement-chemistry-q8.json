@@ -126,7 +126,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。NaHCOの添字3。",
+      "say": "答えは2番。炭酸水素ナトリウムの水溶液は弱い塩基性です。",
       "transform_codes": [
         "formula",
         "label"
@@ -137,7 +137,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "炭酸水素ナトリウムは水中で炭酸水素イオンの加水分解等により弱塩基性を示す。",
+      "say": "2番の炭酸水素ナトリウムは、重曹として知られます。水に溶けてできる炭酸水素イオンには、水から水素イオンを受け取るはたらきがあります。水酸化物イオンが増える側に傾くので、弱い塩基性になります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -145,7 +145,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、二酸化炭素が水と反応して生じる炭酸は酸性を示す。",
+      "say": "1番の二酸化炭素は、水に溶けると炭酸ができ、水溶液は酸性です。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、塩素水は塩酸と次亜塩素酸を生じ、酸性を示す。",
+      "say": "3番の塩素は、水に入ると塩酸と次亜塩素酸ができ、酸性を示します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -163,7 +163,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、二酸化窒素は水と反応して酸を生じる。",
+      "say": "4番の二酸化窒素は、水と反応して硝酸などを作るので酸性です。",
       "transform_codes": [
         "label"
       ],
@@ -173,7 +173,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、アンモニウムイオンが酸として働き、硝酸アンモニウム水溶液は酸性を示す。",
+      "say": "5番の硝酸アンモニウムでは、アンモニウムイオンが水に水素イオンを渡すため、酸性になります。",
       "transform_codes": [
         "label"
       ],
@@ -183,7 +183,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "炭酸水素ナトリウムは水中で炭酸水素イオンの加水分解等により弱塩基性を示す。",
+      "say": "水に何ができるかで判断します。炭酸水素ナトリウムは水酸化物イオンが増える側に傾きます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -194,7 +194,7 @@
       "verdict": "incorrect",
       "judgement_span": "CO₂",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -202,7 +202,7 @@
       "verdict": "correct",
       "judgement_span": "NaHCO₃",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
@@ -210,7 +210,7 @@
       "verdict": "incorrect",
       "judgement_span": "Cl₂",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -218,7 +218,7 @@
       "verdict": "incorrect",
       "judgement_span": "NO₂",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
@@ -226,7 +226,7 @@
       "verdict": "incorrect",
       "judgement_span": "NH₄NO₃",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -270,6 +270,29 @@
       "literal": "NH₄⁺",
       "meaning": "ラベルまたは略号",
       "reading": "アンモニウムイオン"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "水に溶けた物質の酸性・塩基性",
+      "rows": [
+        [
+          "炭酸水素ナトリウム",
+          "水酸化物イオンが増え、弱い塩基性"
+        ],
+        [
+          "二酸化炭素",
+          "水との反応で炭酸ができ、酸性"
+        ],
+        [
+          "硝酸アンモニウム",
+          "アンモニウムイオンが水素イオンを渡し、酸性"
+        ]
+      ],
+      "progressive": true,
+      "caption": "溶けたとき、どんなイオンや酸ができるかを見る"
     }
   ]
 }

@@ -148,7 +148,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。信頼度関数アールのティーと故障分布関数エフのティーの間には、エフのティー、イコール、マイナス、アールのティーの関係がある。",
+      "say": "答えは3番。故障した確率は、1から生き残っている確率を引いて求めます。",
       "transform_codes": [
         "formula",
         "label"
@@ -159,7 +159,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "正しくはエフのティー、イコール、1、マイナス、アールのティーである。",
+      "say": "3番は、故障した確率を、信頼度にマイナスを付けただけの値としています。修理しない機器は、時刻ティーまでに故障したか、そこでまだ働いているかのどちらかです。2つの確率を足すと1なので、故障した確率は1から信頼度を引いた値です。",
       "transform_codes": [
         "formula",
         "label"
@@ -170,7 +170,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、信頼度は時刻tまで機能を遂行できる生存確率である。",
+      "say": "1番の信頼度関数は、その時刻でも機器が機能する確率です。生存関数とも呼びます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -178,7 +178,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、故障分布関数は時刻tまでに故障した確率を表す累積分布関数である。",
+      "say": "2番の故障分布関数は、その時刻までに故障した確率です。時刻が遅くなるにつれて、故障した分を積み上げます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -186,7 +186,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、故障密度はエフの導関数で、微小区間の故障確率を小文字のエフのティーデルタtで近似できる。",
+      "say": "4番は、ごく短い時間内に故障する確率です。その時刻の確率密度に時間の幅を掛けて近似できます。",
       "transform_codes": [
         "formula",
         "label"
@@ -197,7 +197,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、生存を条件とする単位時間当たりの故障の発生率は小文字のエフのティー割るアールのティーである。",
+      "say": "5番は、今も機能する機器が次の瞬間に故障する発生率です。確率密度を、同じ時刻の生存確率で割ります。",
       "transform_codes": [
         "format",
         "formula",
@@ -209,7 +209,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "マイナス、アールのティーでは確率が負になる。",
+      "say": "時刻ティーまでに故障した確率と、時刻ティーで稼働している確率を足すと1です。",
       "transform_codes": [
         "formula",
         "label"
@@ -221,41 +221,41 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "信頼度関数R(t)は生存関数とも呼ばれ、与えられた条件の下で、動作時間tの時点でアイテムが要求どおりに機能を遂行できる確率を表す。",
+      "judgement_span": "アイテムが要求どおりに機能を遂行できる確率",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "故障分布関数F(t)は不信頼度関数とも呼ばれ、動作時間tの時点までのどこかで故障が発生する確率を表す。この関数は、アイテムの故障寿命を確率変数とみなすときの累積分布関数である。",
+      "judgement_span": "時点までのどこかで故障が発生する確率",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "信頼度関数R(t)と故障分布関数F(t)の間には、F(t)＝−R(t)の関係がある。",
-      "error_span": "信頼度関数R(t)と故障分布関数F(t)の間には、F(t)＝−R(t)の関係がある",
-      "reason_mode": "brief",
+      "judgement_span": "F(t)＝−R(t)",
+      "error_span": "F(t)＝−R(t)",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "故障の確率密度関数f(t)は故障分布関数F(t)のtについての導関数であり、動作時間がtからt＋Δt（ただしΔtは限りなくゼロに近い微小時間）の間に故障が発生する確率は、これを用いてf(t)Δtと表すことができる。",
+      "judgement_span": "f(t)Δt",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "故障の確率密度関数f(t)と信頼度関数R(t)を用いてλ(t)＝f(t)/R(t)で定義される故障率関数λ(t)は、動作時間tの時点で要求通りの機能を遂行できるアイテムが次の瞬間に故障する事象の単位時間当たりの発生率（瞬間故障率）を表す。",
+      "judgement_span": "瞬間故障率",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -350,6 +350,29 @@
       "source_images": [
         "/images/questions/keiryoshi/kanri-q20.png"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "故障分布関数と信頼度関数",
+      "rows": [
+        [
+          "F(t)",
+          "時刻tまでに故障している確率"
+        ],
+        [
+          "R(t)",
+          "時刻tでまだ稼働している確率"
+        ],
+        [
+          "関係式",
+          "F(t) + R(t) = 1"
+        ]
+      ],
+      "progressive": true,
+      "caption": "修理しない機器は、故障済みと稼働中に分かれる"
     }
   ]
 }

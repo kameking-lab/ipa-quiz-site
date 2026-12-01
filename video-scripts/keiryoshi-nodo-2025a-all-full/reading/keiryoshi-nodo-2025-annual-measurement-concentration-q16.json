@@ -124,7 +124,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。項目ア、正。項目イ、正。項目ウ、正。",
+      "say": "正解は4番。吸引採取、捕集バッグ、測定範囲に入るように薄めることは、いずれも正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "3記述とも規定された容器採取法の手順に合う。",
+      "say": "4番の方法は、空気中へ蒸発しやすい有機化合物を、排ガスから測る方法です。アで排ガスを吸い取り、イで気体を集める袋に入れます。機器が測れる範囲を濃さが超えていたら、ウで薄めて、測れる範囲に入れてから測定します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -142,7 +142,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、吸引採取、捕集バッグ、測定範囲内への希釈はいずれも正しい。",
+      "say": "1番は、ガスを吸い取ること、袋を使うこと、薄めることをすべて誤りとしています。3つとも規格の手順です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -150,7 +150,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、吸引採取と希釈も正しい。",
+      "say": "2番は、袋を使う点は合っています。ガスを吸い取ることと、測れる範囲まで薄めることも合っています。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -158,7 +158,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、捕集バッグを用いるイも正しい。",
+      "say": "3番は、ガスを入れる捕集バッグを誤りとしています。排ガスを集める容器に使います。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -166,7 +166,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、測定範囲を超える試料を希釈するウも正しい。",
+      "say": "5番は、測れる範囲を超えたとき薄めることを誤りとしています。濃さが高すぎる場合は、薄めて測ります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -174,7 +174,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "3記述とも規定された容器採取法の手順に合う。",
+      "say": "排ガスを吸い取って袋に集め、測定範囲を超えるなら薄めてから測ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -184,24 +184,24 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "誤／誤／誤",
-      "error_span": "誤／誤／誤",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "誤／正／誤",
-      "error_span": "誤／正／誤",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "正／誤／正",
-      "error_span": "正／誤／正",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -209,15 +209,15 @@
       "verdict": "correct",
       "judgement_span": "正／正／正",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "正／正／誤",
-      "error_span": "正／正／誤",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -274,6 +274,29 @@
         "choices[4]",
         "choices[5]"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "steps",
+      "title": "捕集バッグで排ガスを採取して測る",
+      "rows": [
+        [
+          "ア・採取",
+          "排出口から吸い取る"
+        ],
+        [
+          "イ・容器",
+          "捕集バッグに気体を集める"
+        ],
+        [
+          "ウ・測定前",
+          "範囲を超える場合は希釈する"
+        ]
+      ],
+      "progressive": true,
+      "caption": "試料の濃さを機器で測れる範囲に合わせる"
     }
   ]
 }

@@ -130,7 +130,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。1.8、掛ける、10のマイナス2乗ジー。",
+      "say": "答えは1番。銅板に付くニッケルは、約0.018グラムです。",
       "transform_codes": [
         "formula",
         "label"
@@ -141,7 +141,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "電気量60クーロン、エヌアイの2プラス乗1モルに2ファラドが必要なので58.7、掛ける、60割る括弧2、掛ける、96500括弧閉じ、ほぼ等しい、0.018グラムとなる。",
+      "say": "1番では、0.10アンペアを10分流し、ニッケル1モルは58.7グラムです。まず10分を600秒に直し、電流を掛けると60クーロンです。電子1モル分は9万6500クーロンなので、60をこの数で割ります。ニッケルイオン1個が金属になるには電子2個が必要です。電子の量をさらに2で割り、58.7を掛けると約0.018グラムです。",
       "transform_codes": [
         "format",
         "formula",
@@ -153,7 +153,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、0.027グラムは電気量と2電子還元の量関係を満たさない。",
+      "say": "2番の0.027グラムは、電子2個が必要なことを使って求めた量より大きすぎます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -163,7 +163,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、0.036グラムは2電子還元に必要な係数2を忘れた値である。",
+      "say": "3番の0.036グラムは、電子のモル数をそのままニッケルのモル数とした値です。電子は2個ずつ使います。",
       "transform_codes": [
         "number_unit"
       ],
@@ -173,7 +173,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、0.054グラムは2電子還元から求めた値の約3倍である。",
+      "say": "4番の0.054グラムは、60クーロンから求めたニッケルの量の約3倍です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -183,7 +183,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、0.091グラムは2電子還元から求めた値の約5倍である。",
+      "say": "5番の0.091グラムは、0.10アンペアを10分流した電気量から作れる量の約5倍です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -193,7 +193,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "電気量60クーロン、エヌアイの2プラス乗1モルに2ファラドが必要なので58.7、掛ける、60割る括弧2、掛ける、96500括弧閉じ、ほぼ等しい、0.018グラムとなる。",
+      "say": "電流と時間から電子の量を出し、ニッケルに必要な電子2個分で割ってから質量に直します。",
       "transform_codes": [
         "format",
         "formula",
@@ -216,7 +216,7 @@
       "verdict": "incorrect",
       "judgement_span": "2.7×10⁻² g",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -224,7 +224,7 @@
       "verdict": "incorrect",
       "judgement_span": "3.6×10⁻² g",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -232,7 +232,7 @@
       "verdict": "incorrect",
       "judgement_span": "5.4×10⁻² g",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
@@ -240,7 +240,7 @@
       "verdict": "incorrect",
       "judgement_span": "9.1×10⁻² g",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -339,6 +339,47 @@
       "literal": "0.091 g",
       "meaning": "数値・単位",
       "reading": "0.091グラム"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "電気量からめっきの質量を求める",
+      "rows": [
+        [
+          "流れた電気量",
+          "0.10 × 600 = 60 C"
+        ],
+        [
+          "電子の物質量",
+          "60 ÷ 96,500 mol"
+        ],
+        [
+          "ニッケルの物質量",
+          "60 ÷ (2 × 96,500) mol"
+        ],
+        [
+          "質量に換算",
+          "58.7 × 60 ÷ (2 × 96,500) ≈ 0.018 g"
+        ]
+      ],
+      "progressive": true,
+      "caption": "ニッケルイオン1個は電子2個を受け取る",
+      "pinned_numbers": [
+        [
+          "電流と時間",
+          "0.10 A、10分 = 600 s"
+        ],
+        [
+          "ファラデー定数",
+          "9.65 × 10⁴ C/mol"
+        ],
+        [
+          "ニッケルのモル質量",
+          "58.7 g/mol"
+        ]
+      ]
     }
   ]
 }

@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。3種類。",
+      "say": "正解は3番。炭素4個のアルコールのうち、不斉炭素を持たないものは3種類です。",
       "transform_codes": [
         "format",
         "label"
@@ -134,7 +134,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "1、ブタノール、2、メチル、1、プロパノール、2、メチル、2、プロパノールの3種類である。",
+      "say": "3番の不斉炭素は、4種類の異なるものが付いた炭素です。炭素4個を直線につなぐと、水酸基を端に置く形と中に置く形があります。枝分かれさせた場合も、外側に水酸基を置く形と中心に置く形があります。4種類のうち、直線の中に水酸基が付く2ブタノールだけ、1つの炭素に異なる4種類が付きます。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、不斉炭素がないものは1種類に限られず、1、ブタノール等3種類ある。",
+      "say": "1番の1種類は、不斉炭素がある2ブタノールのほうの数です。聞かれているのは、それを持たない数です。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、4種類の構造異性体中、不斉炭素を持つのは2、ブタノールだけなので、残りは3種類である。",
+      "say": "2番の2種類では、直線型で水酸基が端に付く形と、枝分かれした2つの形のすべてを数えられません。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、構造異性体は4種類あるが、2、ブタノールには不斉炭素があるので除く。",
+      "say": "4番の4種類は、炭素4個のアルコール全体の数です。不斉炭素がある1種類を除きます。",
       "transform_codes": [
         "label"
       ],
@@ -174,7 +174,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、アルコールの構造異性体自体が4種類であり、5種類にはならない。",
+      "say": "5番の5種類は、炭素のつなぎ方と水酸基の位置を整理したときの全体の数より多くなります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -182,7 +182,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "1、ブタノール、2、メチル、1、プロパノール、2、メチル、2、プロパノールの3種類である。",
+      "say": "直線と枝分かれに分けて4種類を書き、不斉炭素がある2ブタノールを除きます。",
       "transform_codes": [
         "label"
       ],
@@ -195,7 +195,7 @@
       "verdict": "incorrect",
       "judgement_span": "1 種類",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -203,7 +203,7 @@
       "verdict": "incorrect",
       "judgement_span": "2 種類",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -219,7 +219,7 @@
       "verdict": "incorrect",
       "judgement_span": "4 種類",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
@@ -227,7 +227,7 @@
       "verdict": "incorrect",
       "judgement_span": "5 種類",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -241,6 +241,33 @@
       "literal": "-",
       "meaning": "ラベルまたは略号",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "炭素4個のアルコールの4つの形",
+      "rows": [
+        [
+          "1-ブタノール",
+          "不斉炭素なし"
+        ],
+        [
+          "2-ブタノール",
+          "不斉炭素あり"
+        ],
+        [
+          "2-メチル-1-プロパノール",
+          "不斉炭素なし"
+        ],
+        [
+          "2-メチル-2-プロパノール",
+          "不斉炭素なし"
+        ]
+      ],
+      "progressive": true,
+      "caption": "印を付けるのは、4種類の異なる基が付いた炭素"
     }
   ]
 }

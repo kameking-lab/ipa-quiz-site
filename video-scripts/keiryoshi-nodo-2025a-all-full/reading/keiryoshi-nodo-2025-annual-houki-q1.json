@@ -124,7 +124,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。空欄ア、計量。空欄イ、経済。空欄ウ、文化の向上。",
+      "say": "正解は3番。計量の基準を定め、経済の発展と文化の向上に役立てます。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "令和7年12月、出題時点、の法令に基づく解説。",
+      "say": "3番の計量は、重さや長さを測って数で表すことです。たとえば店と客が同じ基準で重さを測れれば、安心して売り買いできます。第1条は、こうした適正な計量を経済の発展と文化の向上につなげるとしています。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、計量、は合うが、目的条文は社会の発展ではなく経済の発展とする。",
+      "say": "1番の計量と文化の向上は合っています。発展するものは、条文では社会でなく経済です。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、経済の発展及び文化の向上が目的であり、社会・消費者の保護ではない。",
+      "say": "2番は社会の発展と消費者の保護を挙げています。第1条の言葉は、経済の発展と文化の向上です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -162,7 +162,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、基準を定める対象は計量であり、後半の社会・消費者の保護も条文と異なる。",
+      "say": "4番は計量器の基準としています。第1条は測る行為を含む計量の基準を定め、経済の発展と文化の向上につなげます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -170,7 +170,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、経済・文化の向上は合うが、最初の空欄は計量器ではなく計量である。",
+      "say": "5番の経済と文化の向上は合っています。最初は、道具を指す計量器より広い、計量です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -178,7 +178,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "第1条の語句は、計量・経済・文化の向上である。",
+      "say": "第1条は、計量の基準を定め、適正な計量を通じて経済の発展と文化の向上に役立てます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -187,17 +187,17 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "計量／社会／文化の向上",
-      "error_span": "計量／社会／文化の向上",
-      "reason_mode": "brief",
+      "judgement_span": "社会",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "計量／社会／消費者の保護",
-      "error_span": "計量／社会／消費者の保護",
-      "reason_mode": "brief",
+      "judgement_span": "社会／消費者の保護",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -205,23 +205,23 @@
       "verdict": "correct",
       "judgement_span": "計量／経済／文化の向上",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "計量器／社会／消費者の保護",
-      "error_span": "計量器／社会／消費者の保護",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "計量器／経済／文化の向上",
-      "error_span": "計量器／経済／文化の向上",
-      "reason_mode": "brief",
+      "judgement_span": "計量器",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -269,6 +269,29 @@
     {
       "claim": "解説の判断に用いる法令・制度等の参照資料",
       "source": "https://laws.e-gov.go.jp/law/404AC0000000051"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "steps",
+      "title": "計量法第1条の目的",
+      "rows": [
+        [
+          "ア",
+          "計量の基準を定める"
+        ],
+        [
+          "イ",
+          "経済の発展に寄与"
+        ],
+        [
+          "ウ",
+          "文化の向上に寄与"
+        ]
+      ],
+      "progressive": true,
+      "caption": "測る基準をそろえて適正な計量を確保"
     }
   ]
 }

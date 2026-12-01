@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ナフタレン。",
+      "say": "答えは2番。ナフタレンは、分子が集まってできる分子結晶です。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ナフタレン分子が分子間力で集まって作る分子結晶である。",
+      "say": "2番では、ナフタレン分子の中で原子が結び付き、分子どうしは比較的弱い引力で集まります。このように分子が並んでできる固体を分子結晶と呼びます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -141,7 +141,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、塩化ナトリウムはイオン結晶である。",
+      "say": "1番の塩化ナトリウムは、プラスのナトリウムイオンとマイナスの塩化物イオンが並ぶイオン結晶です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -149,7 +149,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、けい素は共有結合で連続した結晶を作る。",
+      "say": "3番のけい素は、原子が電子を共有し、結晶全体に結合が続きます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -157,7 +157,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ダイヤモンドは炭素原子の共有結合の網目構造である。",
+      "say": "4番のダイヤモンドも、炭素原子が電子を共有し、網の目のように全体につながります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -165,7 +165,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、硝酸カリウムはケーのプラス乗と硝酸イオンによるイオン結晶である。",
+      "say": "5番の硝酸カリウムは、カリウムイオンと硝酸イオンが引き合うイオン結晶です。",
       "transform_codes": [
         "formula",
         "label"
@@ -176,7 +176,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ナフタレン分子が分子間力で集まって作る分子結晶である。",
+      "say": "結晶を作っているものが分子、イオン、結合した原子のどれかを考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "塩化ナトリウム",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -195,7 +195,7 @@
       "verdict": "correct",
       "judgement_span": "ナフタレン",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
@@ -203,7 +203,7 @@
       "verdict": "incorrect",
       "judgement_span": "けい素",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -211,7 +211,7 @@
       "verdict": "incorrect",
       "judgement_span": "ダイヤモンド",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
@@ -219,7 +219,7 @@
       "verdict": "incorrect",
       "judgement_span": "硝酸カリウム",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -238,6 +238,29 @@
       "literal": "K",
       "meaning": "ラベルまたは略号",
       "reading": "ケー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "何が集まって結晶になるか",
+      "rows": [
+        [
+          "分子結晶",
+          "ナフタレン分子が分子間力で集まる"
+        ],
+        [
+          "イオン結晶",
+          "塩化ナトリウムなどで正負のイオンが引き合う"
+        ],
+        [
+          "共有結合の結晶",
+          "けい素やダイヤモンドで原子の結合が連続"
+        ]
+      ],
+      "progressive": true,
+      "caption": "構成する粒と、それをつなぐ力で見分ける"
     }
   ]
 }

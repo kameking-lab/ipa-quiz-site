@@ -124,7 +124,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。併行精度、繰り返し精度、同一と見なせるような測定試料について、異なる方法を用い、同じ試験室で、同じオペレータが、同じ装置を用いて、短時間のうちに独立な測定を行ったときに得られる測定結果の精度。",
+      "say": "答えは1番。併行精度を調べるときは、測る方法も同じにします。",
       "transform_codes": [
         "format",
         "label"
@@ -135,7 +135,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "併行条件では同じ測定方法を用いる。",
+      "say": "1番の併行精度は、同じ条件で短い時間に繰り返し測り、結果の近さを見ることです。試験室、人、装置とともに、測定方法もそろえます。異なる方法を使うという点が誤りです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -143,7 +143,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、異なる試験室・オペレータ・装置で同じ方法を用いるのは室間再現精度の条件である。",
+      "say": "2番の室間再現精度は、試験室、人、装置を変えても結果が近いかを調べます。測定方法は同じものを使います。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -151,7 +151,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、精度は独立な測定結果同士の一致を表し、真値との差であるかたよりとは区別される。",
+      "say": "3番の精度は、繰り返し測った結果どうしのばらつきです。結果が真の値に近いかは、別に調べます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -159,7 +159,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、真度は多数測定の平均値と参照値の一致に関係し、かたよりで表される。",
+      "say": "4番の真度は、たくさん測った平均が、参照する値にどれだけ近いかです。平均のずれが小さいと、真度は高くなります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -167,7 +167,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、精確さは個々の測定結果と採択された参照値との一致を表す。",
+      "say": "5番の精確さは、個々の測定値が参照値にどれだけ近いかです。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -175,7 +175,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "異なる方法、とする点が誤り。",
+      "say": "精度は結果どうしの近さです。併行精度も室間再現精度も、同じ測定方法で調べます。",
       "transform_codes": [
         "format"
       ],
@@ -186,41 +186,41 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "併行精度（繰り返し精度）：同一と見なせるような測定試料について、異なる方法を用い、同じ試験室で、同じオペレータが、同じ装置を用いて、短時間のうちに独立な測定を行ったときに得られる測定結果の精度。",
-      "error_span": "併行精度（繰り返し精度）：同一と見なせるような測定試料について、異なる方法を用い、同じ試験室で、同じオペレータが、同じ装置を用いて、短時間のうちに独立な測定を行ったときに得られる測定結果の精度",
-      "reason_mode": "brief",
+      "judgement_span": "異なる方法を用い",
+      "error_span": "異なる方法を用い",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "室間再現精度：同一と見なせるような測定試料について、同じ方法を用い、異なる試験室で、異なるオペレータが、異なる装置を用いて、独立な測定を行ったときに得られる測定結果の精度。",
+      "judgement_span": "異なる試験室で、異なるオペレータ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "精度：定められた条件の下で繰り返された独立な測定結果の間の一致の程度で、精度は偶然誤差の分布のみに依存し、真の値や特定の値には関係しない。",
+      "judgement_span": "独立な測定結果の間の一致",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "真度：十分多数の測定結果から得られた平均値と採択された参照値との一致の程度で、ふつう真度はかたよりによって表される。",
+      "judgement_span": "平均値と採択された参照値との一致",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "精確さ：個々の測定結果と採択された参照値との一致の程度。",
+      "judgement_span": "個々の測定結果と採択された参照値との一致",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -259,6 +259,25 @@
       "literal": "」",
       "meaning": "式または演算",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "併行精度と室間再現精度",
+      "rows": [
+        [
+          "併行精度",
+          "試験室、人、装置もそろえる"
+        ],
+        [
+          "室間再現精度",
+          "試験室、人、装置を変えて比べる"
+        ]
+      ],
+      "progressive": true,
+      "caption": "どちらも測定方法は変えない"
     }
   ]
 }

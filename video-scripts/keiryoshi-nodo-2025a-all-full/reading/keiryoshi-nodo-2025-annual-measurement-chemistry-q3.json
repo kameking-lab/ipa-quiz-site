@@ -125,7 +125,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。空欄イ天候により。",
+      "say": "答えは2番。燃料を使う量が大きく変わる理由は、条文では季節です。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "令和7年12月、出題時点、の法令に基づく解説。条文は季節により燃料使用量に著しい変動がある施設とする。",
+      "say": "2番は、その日の天候で燃料の使用量が大きく変わるとしています。第15条が対象にするのは、たとえば暖房の時期のように、季節によって燃料の使用が大きく変わる施設です。",
       "transform_codes": [
         "format"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、燃料使用基準について勧告を行う主体は都道府県知事である。",
+      "say": "1番は、都道府県知事を勧告する人としています。この規定で対応するのは知事です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -153,7 +153,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、施設が密集して設置されている地域という条件に合う。",
+      "say": "3番は、対象の施設が集まって設置されている地域です。政令で指定する地域の条件です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -161,7 +161,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、従うべき基準は燃料使用基準である。",
+      "say": "4番は、燃料使用基準に合うかを見ています。知事が改善を求めるときの基準です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -169,7 +169,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、期間を定めて基準に従うべきことを勧告できる規定である。",
+      "say": "5番は、期限を示して基準に従うよう勧める、勧告をすることができるという規定です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -177,7 +177,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "天候により、は誤り。",
+      "say": "季節で燃料の使用が増減する施設が密集する地域では、知事が燃料使用基準に従うよう勧告できます。",
       "transform_codes": [
         "format"
       ],
@@ -188,41 +188,41 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "（ア）都道府県知事",
+      "judgement_span": "都道府県知事",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "（イ）天候により",
-      "error_span": "（イ）天候により",
+      "judgement_span": "天候により",
+      "error_span": "天候により",
       "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "（ウ）密集して設置されている地域",
+      "judgement_span": "密集して設置されている地域",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "（エ）燃料使用基準",
+      "judgement_span": "燃料使用基準",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "（オ）勧告することができる",
+      "judgement_span": "勧告することができる",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -256,6 +256,29 @@
       "literal": "～",
       "meaning": "式または演算",
       "reading": "、から、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "steps",
+      "title": "燃料使用基準に関する勧告",
+      "rows": [
+        [
+          "施設と地域",
+          "燃料使用が季節で大きく変わる施設が密集"
+        ],
+        [
+          "確認する内容",
+          "燃料が使用基準に合っているか"
+        ],
+        [
+          "知事の対応",
+          "期間を決めて基準に従うよう勧告できる"
+        ]
+      ],
+      "progressive": true,
+      "caption": "季節によって燃料の使用量が変わる施設が対象"
     }
   ]
 }

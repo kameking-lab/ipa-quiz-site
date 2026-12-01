@@ -126,7 +126,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。硫酸銅、2、の水に対する溶解度は、飽和溶液中の水 100グラムに溶けている無水硫酸銅、2、の質量、g、の数値で表される。",
+      "say": "正解は3番。硫酸銅の溶解度は、水100グラムあたりに溶けた無水物の質量で表します。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -137,7 +137,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "溶解度は水100グラムに対する溶質の質量で表し、硫酸銅は無水物換算を用いる。",
+      "say": "3番の飽和溶液は、その温度で溶けるだけの硫酸銅が溶けた液です。水100グラムにその時点で何グラム溶けているかを表します。結晶に水が付く場合でも、溶質の量は水を除いた無水物にそろえます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -147,7 +147,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、100度では水和水の全ては失われず、無水物になるには更に加熱が必要である。",
+      "say": "1番は、100度で結晶の水が全部外れるとしています。その温度では結晶に水が残ります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -157,7 +157,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、無水硫酸銅は水分を取り込むと青色の水和物となる。",
+      "say": "2番は、白い無水物が湿った空気に触れても青くならないとしています。水分を取り込むと青い水和物になります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -165,7 +165,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、この温度域で冷却すると析出するのは五水和物であり、先に無水物が析出する説明は誤り。",
+      "say": "4番は、冷やす途中で無水物が先に出るとしています。この温度域で析出する結晶は、硫酸銅の5水和物です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -173,7 +173,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、両者の水溶液には同じ銅イオンが含まれ、炎色反応の色は同じである。",
+      "say": "5番は、元の結晶によって炎の色が変わるとしています。水に溶かすと、どちらにも同じ銅イオンがあるので、炎の色は同じです。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -181,7 +181,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "溶解度は水100グラムに対する溶質の質量で表し、硫酸銅は無水物換算を用いる。",
+      "say": "結晶として出てくる形と、溶解度を表すために使う無水物の質量を区別します。",
       "transform_codes": [
         "number_unit"
       ],
@@ -192,41 +192,41 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "大気圧下、硫酸銅(Ⅱ)五水和物を加熱すると、100 ℃ で水和水はすべて失われて無水硫酸銅(Ⅱ)となる。",
-      "error_span": "大気圧下、硫酸銅(Ⅱ)五水和物を加熱すると、100 ℃ で水和水はすべて失われて無水硫酸銅(Ⅱ)となる",
-      "reason_mode": "brief",
+      "judgement_span": "100 ℃ で水和水はすべて失われ",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "白色の無水硫酸銅(Ⅱ)は、水蒸気を含む空気にさらしても青色に戻ることはない。",
-      "error_span": "白色の無水硫酸銅(Ⅱ)は、水蒸気を含む空気にさらしても青色に戻ることはない",
-      "reason_mode": "brief",
+      "judgement_span": "青色に戻ることはない",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "硫酸銅(Ⅱ)の水に対する溶解度は、飽和溶液中の水 100 g に溶けている無水硫酸銅(Ⅱ)の質量(g)の数値で表される。",
+      "judgement_span": "水 100 g に溶けている無水硫酸銅(Ⅱ)の質量",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "60 ℃の硫酸銅(Ⅱ)の飽和水溶液を 30 ℃ に冷却すると無水硫酸銅(Ⅱ)が析出し、さらに 10 ℃ まで冷却すると硫酸銅(Ⅱ)五水和物の結晶が析出する。",
-      "error_span": "60 ℃の硫酸銅(Ⅱ)の飽和水溶液を 30 ℃ に冷却すると無水硫酸銅(Ⅱ)が析出し、さらに 10 ℃ まで冷却すると硫酸銅(Ⅱ)五水和物の結晶が析出する",
-      "reason_mode": "brief",
+      "judgement_span": "無水硫酸銅(Ⅱ)が析出",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "硫酸銅(Ⅱ)五水和物の水溶液と無水硫酸銅(Ⅱ)の水溶液の炎色反応は、互いに異なる色を呈する。",
-      "error_span": "硫酸銅(Ⅱ)五水和物の水溶液と無水硫酸銅(Ⅱ)の水溶液の炎色反応は、互いに異なる色を呈する",
-      "reason_mode": "brief",
+      "judgement_span": "互いに異なる色",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -260,6 +260,29 @@
       "literal": "10 ℃",
       "meaning": "数値・単位",
       "reading": "10度"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "硫酸銅の結晶と溶解度",
+      "rows": [
+        [
+          "青い結晶",
+          "水を含む5水和物"
+        ],
+        [
+          "白い粉末",
+          "水を含まない無水物"
+        ],
+        [
+          "溶解度の表し方",
+          "水100 gあたりの無水物換算の質量"
+        ]
+      ],
+      "progressive": true,
+      "caption": "水を含む結晶と、溶けた硫酸銅の量を区別"
     }
   ]
 }

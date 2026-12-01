@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "公式の扱いは全員正解です。どの選択肢を一つ選んでも正解です。",
+      "say": "経済産業省の訂正で、この問は全員正解です。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "訂正版の公式正答表はこの設問を全員正解としています。特定の一肢を誤りとして指定していません。",
+      "say": "理論段相当高さは、管の中で成分がどれだけ効率よく分かれるかを示します。同じ長さの管では、値が小さいほど分離の効率が高いです。1番の管の内径、2番の詰め物の粒の大きさ、3番の膜の厚さは、成分の広がり方に関わります。4番のガスの速さは、成分が流れる時間や管の中で広がる時間を変えます。5番の注入口の温度も測定の条件に関わるため、試験実施機関は、当初の正解番号を全員正解に訂正しました。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -141,7 +141,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "公式採点では、選択肢のいずれか一つを選べば得点になります。",
+      "say": "この設問は、経済産業省の訂正に従って全員正解として扱います。",
       "transform_codes": [
         "format"
       ],
@@ -153,41 +153,64 @@
       "choice_label": "1",
       "verdict": "correct",
       "judgement_span": "カラムの内径",
-      "error_span": "カラムの内径",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
       "judgement_span": "充てん剤粒子の粒径",
-      "error_span": "充てん剤粒子の粒径",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
       "judgement_span": "固定相膜厚",
-      "error_span": "固定相膜厚",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
       "judgement_span": "キャリヤーガスの線速度",
-      "error_span": "キャリヤーガスの線速度",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
       "judgement_span": "注入口温度",
-      "error_span": "注入口温度",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
       "covered_by": "reason-main"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "成分を分ける装置で見る条件",
+      "rows": [
+        [
+          "カラム内部",
+          "内径、充てん剤の粒の大きさ、固定相の膜の厚さ"
+        ],
+        [
+          "成分を運ぶ条件",
+          "キャリヤーガスの速さ"
+        ],
+        [
+          "試料を入れる条件",
+          "注入口の温度"
+        ]
+      ],
+      "progressive": true,
+      "caption": "公式採点では全員正解"
     }
   ]
 }

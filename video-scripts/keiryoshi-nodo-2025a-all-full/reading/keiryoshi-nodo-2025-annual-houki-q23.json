@@ -124,7 +124,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。空欄ア、経済産業大臣。空欄イ、物象。空欄ウ、製造。",
+      "say": "正解は4番。経済産業大臣、物象、製造の組み合わせです。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "令和7年12月、出題時点、の法令に基づく解説。",
+      "say": "4番は、長さや温度のような量を測るときの基準を統一する規定です。経済産業大臣は、基準となる特定の物象の量を示す計量器や、その量を示す標準物質を製造する装置を指定します。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、指定主体は経済産業大臣であり、空欄は物象・製造である。",
+      "say": "1番は、指定校正機関が、物質の状態を校正するとしています。指定するのは大臣で、物象の量を示す器具や標準物質を製造する装置が対象です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -152,7 +152,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、物象・製造は合うが、指定主体は指定校正機関ではなく経済産業大臣である。",
+      "say": "2番の物象と製造は合っています。指定するのは指定校正機関ではなく経済産業大臣です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -160,7 +160,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、経済産業大臣は合うが、物象の状態の量・製造が正しい。",
+      "say": "3番の経済産業大臣は合っています。条文は物質でなく物象の量を扱い、標準物質を製造する装置を指定します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -168,7 +168,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、経済産業大臣・物象は合うが、標準物質を製造する装置の指定についての記述である。",
+      "say": "5番の経済産業大臣と物象は合っています。末尾には、標準物質を作るという意味の製造が入ります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -176,7 +176,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "経済産業大臣・物象・製造が第134条の語句である。",
+      "say": "第134条は、経済産業大臣が、特定の物象の量を示す計量器や標準物質を製造する装置を指定する規定です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -186,24 +186,24 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "指定校正機関／物質／校正",
-      "error_span": "指定校正機関／物質／校正",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "指定校正機関／物象／製造",
-      "error_span": "指定校正機関／物象／製造",
-      "reason_mode": "brief",
+      "judgement_span": "指定校正機関",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "経済産業大臣／物質／校正",
-      "error_span": "経済産業大臣／物質／校正",
-      "reason_mode": "brief",
+      "judgement_span": "物質／校正",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -211,15 +211,15 @@
       "verdict": "correct",
       "judgement_span": "経済産業大臣／物象／製造",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "経済産業大臣／物象／校正",
-      "error_span": "経済産業大臣／物象／校正",
-      "reason_mode": "brief",
+      "judgement_span": "／校正",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -268,5 +268,6 @@
       "claim": "解説の判断に用いる法令・制度等の参照資料",
       "source": "https://laws.e-gov.go.jp/law/404AC0000000051"
     }
-  ]
+  ],
+  "visuals": []
 }
