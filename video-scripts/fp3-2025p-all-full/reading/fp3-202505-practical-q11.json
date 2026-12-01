@@ -1,0 +1,232 @@
+{
+  "question_id": "fp3-202505-practical-q11",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jafp.or.jp/exam/mohan/files/j3_202505_q.pdf#page=8",
+    "answer_url": "https://www.jafp.or.jp/exam/mohan/files/j3_202505_a.pdf",
+    "law_reference_date": "2024-04-01"
+  },
+  "original": {
+    "prompt": "鍋島さんは、所有しているマンションを賃貸している。賃貸マンションに係る当年分の収入および支\n出等が下記<資料>のとおりである場合、当年分の所得税に係る不動産所得の金額として、正しいもの\nはどれか。なお、記載のない事項については一切考慮しないこととする。\n\n<資料>\n\n・ 賃料収入(総収入金額):180万円\n・ 支出等\n銀行からの借入金に係る利息:40万円\n管理費等:46万円\n減価償却費:35万円\n※支出等のうち必要経費となるものは、すべて当年分の不動産所得に係る必要経費に該当するもの\nとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "59万円"
+      },
+      {
+        "label_official": "2",
+        "text": "94万円"
+      },
+      {
+        "label_official": "3",
+        "text": "99万円"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "はどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q11.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。土地建物の取扱い。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q11.figure_notice",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "鍋島さんは、所有しているマンションを賃貸している。賃貸マンションに係る当年分の収入および支出等がこのあと読む、資料、のとおりである場合、当年分の所得税に係る不動産所得の金額として、正しいものはどれか。なお、記載のない事項については一切考慮しないこととする。資料。賃料収入、総収入金額、180万円。支出等銀行からの借入金に係る利息、40万円管理費等、46万円減価償却費、35万円。なお、支出等のうち必要経費となるものは、すべて当年分の不動産所得に係る必要経費に該当するものとする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.figure_overview",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "設問に続いて読み上げる資料には、問題の対象となる項目と、その条件が示されています。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.choice1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、59万円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q11.choice2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、94万円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q11.choice3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、99万円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q11.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。59万円です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q11.reason1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、59万円、という内容でした。条件を確認します。180万円、利息は40万円、管理費等は46万円、減価償却費は35万円。不動産所得イコール総収入180万円-必要経費、利息40万足す管理費46万足す減価償却35万イコール121万円、イコール59万円。全支出が必要経費に算入される。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q11.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "求める値は59万円です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "59万円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q11.reason1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "94万円",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q11.reason1"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "99万円",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q11.reason1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "※",
+      "meaning": "注記",
+      "reading": "なお、"
+    },
+    {
+      "literal": "=",
+      "meaning": "資料の表記",
+      "reading": "イコール"
+    },
+    {
+      "literal": "+",
+      "meaning": "資料の表記",
+      "reading": "足す"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ],
+  "imageUrls": [
+    "/fp3/practical/202505/q11-1.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "q11.reason1",
+      "kind": "calc",
+      "title": "土地建物の取扱い",
+      "rows": [
+        [
+          "1段階目",
+          "全支出が必要経費に算入される"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "設問の数値",
+          "180万円"
+        ],
+        [
+          "利息",
+          "40万円"
+        ],
+        [
+          "管理費等",
+          "46万円"
+        ],
+        [
+          "減価償却費",
+          "35万円"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}

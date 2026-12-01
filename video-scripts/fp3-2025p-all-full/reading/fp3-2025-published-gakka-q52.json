@@ -1,0 +1,213 @@
+{
+  "question_id": "fp3-2025-published-gakka-q52",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jafp.or.jp/exam/mohan/files/g3_202505_qa.pdf",
+    "answer_url": "https://www.jafp.or.jp/exam/mohan/files/g3_202505_qa.pdf",
+    "law_reference_date": "2024-04-01"
+  },
+  "original": {
+    "prompt": "下記の200m2の土地に建築面積100m2、延べ面積150m2の2階建ての住宅を建築した場合、\n当該建物の建蔽率は、( )である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "50%"
+      },
+      {
+        "label_official": "2",
+        "text": "75%"
+      },
+      {
+        "label_official": "3",
+        "text": "100%"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "不動産で、空欄に当てはまるものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q52.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問52。不動産。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q52.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の200平方メートルの土地に建築面積100平方メートル、延べ面積150平方メートルの2階建ての住宅を建築した場合。当該建物の建蔽率は、空欄である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q52.choice1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、50パーセント。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q52.choice2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、75パーセント。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q52.choice3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、100パーセント。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q52.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "不動産で、空欄に当てはまるものはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q52.reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。50パーセントです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q52.reason1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、50パーセント、という内容でした。条件を確認します。200平方メートル、建築面積は100平方メートル、面積は150平方メートル。建蔽率は建築面積割る敷地面積で算出し、100平方メートル割る200平方メートルイコール50パーセントとなります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q52.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "求める値は50パーセントです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "50%",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q52.reason1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "75%",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q52.reason1"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "100%",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q52.reason1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m2",
+      "meaning": "資料の表記",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": "%",
+      "meaning": "割合の単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "÷",
+      "meaning": "除算",
+      "reading": "割る"
+    },
+    {
+      "literal": "=",
+      "meaning": "資料の表記",
+      "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q52.reason1",
+      "kind": "calc",
+      "title": "不動産",
+      "rows": [
+        [
+          "1段階目",
+          "建蔽率は建築面積÷敷地面積で算出し"
+        ],
+        [
+          "2段階目",
+          "100m2÷200m2=50%となります"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "設問の数値",
+          "200m2"
+        ],
+        [
+          "建築面積",
+          "100m2"
+        ],
+        [
+          "面積",
+          "150m2"
+        ]
+      ],
+      "progressive": true
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "建築面積100m2を敷地面積200m2で除すと50%となり、設問の数値と一致します。",
+      "source": "https://laws.e-gov.go.jp/law/325AC0000000201?occasion_date=20240401"
+    }
+  ]
+}

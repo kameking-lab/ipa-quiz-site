@@ -1,0 +1,223 @@
+{
+  "question_id": "fp3-202505-practical-q19",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jafp.or.jp/exam/mohan/files/j3_202505_q.pdf#page=13",
+    "answer_url": "https://www.jafp.or.jp/exam/mohan/files/j3_202505_a.pdf",
+    "law_reference_date": "2024-04-01"
+  },
+  "original": {
+    "prompt": "藤田信二さん(被相続人)の<親族関係図>および信二さんの死亡に伴う<遺族が受け取った生命保\n険の死亡保険金>が下記のとおりである場合、この死亡保険金のうち信二さんの相続に係る各相続人の\n相続税の課税価格に算入される金額の合計額(生命保険金等の非課税金額控除後の金額)として、正し\nいものはどれか。なお、記載のない事項については一切考慮しないこととする。\n\n<親族関係図>\n\n<遺族が受け取った生命保険の死亡保険金>\n保険契約者\n(保険料負担者)\n被保険者\n死亡保険金受取人\n金額\n信二さん\n信二さん\n良枝さん\n3,000万円",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "600万円"
+      },
+      {
+        "label_official": "2",
+        "text": "1,000万円"
+      },
+      {
+        "label_official": "3",
+        "text": "2,000万円"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "いものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q19.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。相続税の計算。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q19.figure_notice",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "藤田信二さん、被相続人、の、親族関係図、および信二さんの死亡に伴う、遺族が受け取った生命保険の死亡保険金、がこのあと読むのとおりである場合、この死亡保険金のうち信二さんの相続に係る各相続人の相続税の課税価格に算入される金額の合計額、生命保険金等の非課税金額控除後の金額、として、正しいものはどれか。なお、記載のない事項については一切考慮しないこととする。親族関係図。遺族が受け取った生命保険の死亡保険金。保険契約者。保険料負担者。被保険者死亡保険金受取人金額信二さん信二さん良枝さん。3,000万円。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.figure_overview",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "亡くなった藤田信二さんの配偶者は良枝さんです。子は咲江さん、誠也さん、桜子さんです。死亡保険金は3000万円で、契約者と被保険者は信二さん、受取人は良枝さんです。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.choice1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、600万円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q19.choice2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、1,000万円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q19.choice3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、2,000万円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q19.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "いものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。1,000万円です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q19.reason2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、1,000万円、という内容でした。条件を確認します。3,000万円、死亡保険金は3000万円。非課税限度額イコール500万円掛ける法定相続人4人、良枝、誠也、桜子、咲江、イコール2,000万円。3,000万円-2,000万円イコール1,000万円が課税価格に算入。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q19.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "求める値は1,000万円です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "600万円",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q19.reason2"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "1,000万円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q19.reason2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "2,000万円",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q19.reason2"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "掛ける"
+    },
+    {
+      "literal": "=",
+      "meaning": "資料の表記",
+      "reading": "イコール"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "imageUrls": [
+    "/fp3/practical/202505/q19-1.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "q19.reason2",
+      "kind": "calc",
+      "title": "相続税の計算",
+      "rows": [
+        [
+          "1段階目",
+          "非課税限度額=500万円×法定相続人4人(良枝・誠也・桜子・咲江)=2,000万円"
+        ],
+        [
+          "2段階目",
+          "3,000万円-2,000万円=1,000万円が課税価格に算入"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "設問の数値",
+          "3,000万円"
+        ],
+        [
+          "死亡保険金",
+          "3000万円"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}

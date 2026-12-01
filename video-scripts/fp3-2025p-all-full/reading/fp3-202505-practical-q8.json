@@ -1,0 +1,215 @@
+{
+  "question_id": "fp3-202505-practical-q8",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jafp.or.jp/exam/mohan/files/j3_202505_q.pdf#page=6",
+    "answer_url": "https://www.jafp.or.jp/exam/mohan/files/j3_202505_a.pdf",
+    "law_reference_date": "2024-04-01"
+  },
+  "original": {
+    "prompt": "ドルコスト平均法により、1回当たり3万円の投資金額でYK株式会社の株式を下記<資料>に記載\nの株価で買い付けた場合の平均取得単価(株価)として、正しいものはどれか。なお、税金や手数料等\nについては考慮しないこととする。\n\n<資料>\n\n株価(1株当たり)\n第1回\n1,200円\n第2回\n2,000円\n第3回\n2,000円\n第4回\n1,500円",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1,500円"
+      },
+      {
+        "label_official": "2",
+        "text": "1,600円"
+      },
+      {
+        "label_official": "3",
+        "text": "1,675円"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "の株価で買い付けた場合の平均取得単価(株価)として、正しいものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q8.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。投資額と収益。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q8.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ドルコスト平均法により、1回当たり3万円の投資金額でワイケー株式会社の株式を次、資料、に記載の株価で買い付けた場合の平均取得単価、株価、として、正しいものはどれか。なお、税金や手数料等については考慮しないこととする。資料。株価、1株当たり。第1回。1,200円第2回。2,000円第3回。2,000円第4回。1,500円。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.choice1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、1,500円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q8.choice2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、1,600円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q8.choice3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、1,675円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q8.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "の株価で買い付けた場合の平均取得単価、株価、として、正しいものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。1,600円です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q8.reason2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、1,600円、という内容でした。条件を確認します。3万円、1株、1,200円、2,000円、1,500円。各回3万円ずつ購入し取得株数は25足す15足す15足す20イコール75株、投資額合計12万円割る75株イコール1,600円となり正しい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q8.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "求める値は1,600円です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1,500円",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q8.reason2"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "1,600円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q8.reason2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "1,675円",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q8.reason2"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "YK",
+      "meaning": "アルファベット表記",
+      "reading": "ワイケー"
+    },
+    {
+      "literal": "÷",
+      "meaning": "除算",
+      "reading": "割る"
+    },
+    {
+      "literal": "=",
+      "meaning": "資料の表記",
+      "reading": "イコール"
+    },
+    {
+      "literal": "+",
+      "meaning": "資料の表記",
+      "reading": "足す"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q8.reason2",
+      "kind": "calc",
+      "title": "投資額と収益",
+      "rows": [
+        [
+          "1段階目",
+          "各回3万円ずつ購入し取得株数は25+15+15+20=75株"
+        ],
+        [
+          "2段階目",
+          "投資額合計12万円÷75株=1,600円となり正しい"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "設問の数値",
+          "3万円"
+        ],
+        [
+          "設問の数値",
+          "1株"
+        ],
+        [
+          "設問の数値",
+          "1,200円"
+        ],
+        [
+          "設問の数値",
+          "2,000円"
+        ],
+        [
+          "設問の数値",
+          "1,500円"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}

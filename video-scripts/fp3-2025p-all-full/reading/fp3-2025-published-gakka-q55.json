@@ -1,0 +1,192 @@
+{
+  "question_id": "fp3-2025-published-gakka-q55",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jafp.or.jp/exam/mohan/files/g3_202505_qa.pdf",
+    "answer_url": "https://www.jafp.or.jp/exam/mohan/files/g3_202505_qa.pdf",
+    "law_reference_date": "2024-04-01"
+  },
+  "original": {
+    "prompt": "被相続人の居住用家屋およびその敷地を単独で相続した被相続人の子が、当該家屋お\nよびその敷地を譲渡し、「被相続人の居住用財産(空き家)に係る譲渡所得の特別控除の\n特例」の適用を受けた場合、譲渡所得の金額の計算上、最高で( )を控除するこ\nとができる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1,000万円"
+      },
+      {
+        "label_official": "2",
+        "text": "2,000万円"
+      },
+      {
+        "label_official": "3",
+        "text": "3,000万円"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "不動産で、空欄に当てはまるものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q55.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問55。不動産。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q55.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "被相続人の居住用家屋およびその敷地を単独で相続した被相続人の子が、当該家屋およびその敷地を譲渡し、被相続人の居住用財産、空き家、に係る譲渡所得の特別控除の特例、の適用を受けた場合、譲渡所得の金額の計算上、最高で空欄を控除することができる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q55.choice1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、1,000万円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q55.choice2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、2,000万円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q55.choice3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、3,000万円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q55.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "不動産で、空欄に当てはまるものはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q55.reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。3,000万円です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q55.reason3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、3,000万円、という内容でした。被相続人居住用財産の譲渡特例により、要件を満たせば最高3,000万円を控除できます。正しい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q55.reason1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、1,000万円、という内容でした。1,000万円という控除額の規定はなく、単独相続時の正しい上限は3,000万円です。誤り。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q55.reason2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、2,000万円、という内容でした。2,000万円は相続人等が3人以上いる場合の上限額であり、単独相続の本問には当たらない。誤り。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q55.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "被相続人居住用財産の譲渡特例により、要件を満たせば最高3,000万円を控除できます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1,000万円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q55.reason1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "2,000万円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q55.reason2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "3,000万円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q55.reason3"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q55.reason3",
+      "kind": "table",
+      "title": "不動産",
+      "rows": [
+        [
+          "ポイント",
+          "被相続人居住用財産の譲渡特例により、要件を満たせば最高3,000万円を控除できます"
+        ]
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "被相続人居住用財産の譲渡特例により、要件を満たせば最高3,000万円を控除できます。",
+      "source": "https://laws.e-gov.go.jp/law/340AC0000000033?occasion_date=20240401"
+    }
+  ]
+}

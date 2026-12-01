@@ -1,0 +1,186 @@
+{
+  "question_id": "fp3-2025-published-gakka-q37",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jafp.or.jp/exam/mohan/files/g3_202505_qa.pdf",
+    "answer_url": "https://www.jafp.or.jp/exam/mohan/files/g3_202505_qa.pdf",
+    "law_reference_date": "2024-04-01"
+  },
+  "original": {
+    "prompt": "生命保険会社が( )を引き下げた場合、通常、その後の終身保険の新規契約\nの保険料は高くなる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "予定利率"
+      },
+      {
+        "label_official": "2",
+        "text": "予定死亡率"
+      },
+      {
+        "label_official": "3",
+        "text": "予定事業費率"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "リスク管理で、空欄に当てはまるものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q37.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問37。リスク管理。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q37.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "生命保険会社が空欄を引き下げた場合、通常、その後の終身保険の新規契約の保険料は高くなる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q37.choice1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、予定利率。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q37.choice2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、予定死亡率。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q37.choice3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、予定事業費率。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q37.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "リスク管理で、空欄に当てはまるものはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q37.reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。予定利率です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q37.reason1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、予定利率、という内容でした。予定利率引下げは想定運用収益の減少を意味し、その分保険料が高くなるため正しい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q37.reason2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、予定死亡率、という内容でした。予定死亡率は死亡保険料に影響するが、設問の保険料上昇要因は予定利率であり誤り。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q37.reason3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、予定事業費率、という内容でした。予定事業費率の引下げは保険料を下げる方向に働くため誤り。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q37.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "予定利率引下げは想定運用収益の減少を意味し、その分保険料が高くなるため正しい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "予定利率",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q37.reason1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "予定死亡率",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q37.reason2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "予定事業費率",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q37.reason3"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q37.reason1",
+      "kind": "table",
+      "title": "リスク管理",
+      "rows": [
+        [
+          "ポイント",
+          "予定利率引下げは想定運用収益の減少を意味し、その分保険料が高くなるため正しい"
+        ]
+      ]
+    }
+  ]
+}

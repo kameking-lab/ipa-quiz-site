@@ -1,0 +1,192 @@
+{
+  "question_id": "fp3-2025-published-gakka-q34",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jafp.or.jp/exam/mohan/files/g3_202505_qa.pdf",
+    "answer_url": "https://www.jafp.or.jp/exam/mohan/files/g3_202505_qa.pdf",
+    "law_reference_date": "2024-04-01"
+  },
+  "original": {
+    "prompt": "遺族厚生年金を受給することができる遺族の範囲は、厚生年金保険の被保険者等の死\n亡の当時、その者によって生計を維持され、かつ、所定の要件を満たす( )とさ\nれ、そのうち最も優先順位の高い者に遺族厚生年金が支給される。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "配偶者、子、父母"
+      },
+      {
+        "label_official": "2",
+        "text": "配偶者、子、父母、孫、祖父母"
+      },
+      {
+        "label_official": "3",
+        "text": "配偶者、子、父母、孫、祖父母、兄弟姉妹"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "ライフプランニングと資金計画で、空欄に当てはまるものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q34.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問34。ライフプランニングと資金計画。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q34.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "遺族厚生年金を受給することができる遺族の範囲は、厚生年金保険の被保険者等の死亡の当時、その者によって生計を維持され、かつ、所定の要件を満たす空欄とされ、そのうち最も優先順位の高い者に遺族厚生年金が支給される。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q34.choice1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、配偶者、子、父母。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q34.choice2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、配偶者、子、父母、孫、祖父母。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q34.choice3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、配偶者、子、父母、孫、祖父母、兄弟姉妹。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q34.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ライフプランニングと資金計画で、空欄に当てはまるものはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q34.reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。配偶者、子、父母、孫、祖父母です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q34.reason2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、配偶者、子、父母、孫、祖父母、という内容でした。配偶者、子、父母、孫、祖父母が遺族厚生年金の受給対象範囲であり、正しい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q34.reason1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、配偶者、子、父母、という内容でした。配偶者、子、父母のみで、遺族厚生年金の対象に含まれる孫、祖父母が抜けているため誤り。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q34.reason3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、配偶者、子、父母、孫、祖父母、兄弟姉妹、という内容でした。兄弟姉妹は遺族厚生年金の受給対象に含まれないため誤り。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q34.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "配偶者、子、父母、孫、祖父母が遺族厚生年金の受給対象範囲であり、正しい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "配偶者、子、父母",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q34.reason1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "配偶者、子、父母、孫、祖父母",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q34.reason2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "配偶者、子、父母、孫、祖父母、兄弟姉妹",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q34.reason3"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q34.reason2",
+      "kind": "table",
+      "title": "ライフプランニングと資金計画",
+      "rows": [
+        [
+          "ポイント",
+          "配偶者・子・父母・孫・祖父母が遺族厚生年金の受給対象範囲であり、正しい"
+        ]
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "配偶者・子・父母・孫・祖父母が遺族厚生年金の受給対象範囲であり、正しい。",
+      "source": "https://laws.e-gov.go.jp/law/329AC0000000115?occasion_date=20240401"
+    }
+  ]
+}

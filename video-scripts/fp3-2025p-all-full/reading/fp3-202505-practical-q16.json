@@ -1,0 +1,212 @@
+{
+  "question_id": "fp3-202505-practical-q16",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jafp.or.jp/exam/mohan/files/j3_202505_q.pdf#page=11",
+    "answer_url": "https://www.jafp.or.jp/exam/mohan/files/j3_202505_a.pdf",
+    "law_reference_date": "2024-04-01"
+  },
+  "original": {
+    "prompt": "会社員の近藤敏彦さんの生計を一にしている家族に関するデータは下記<資料>のとおりである。敏\n彦さんの当年分の所得税における扶養控除額として、正しいものはどれか。なお、<資料>に記載のあ\nるデータ以外の扶養控除の要件はすべて満たしているものとする。\n\n<資料>\n氏名\n続柄\n年齢(※)\n収入等\n近藤 敏彦\n本人\n47歳\n給与収入700万円\n陽子\n妻\n48歳\nパート収入80万円\n早紀\n長女\n20歳\nなし\n賢一\n長男\n15歳\nなし\n(※)当年12月31日時点の年齢である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "38万円"
+      },
+      {
+        "label_official": "2",
+        "text": "63万円"
+      },
+      {
+        "label_official": "3",
+        "text": "76万円"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "彦さんの当年分の所得税における扶養控除額として、正しいものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q16.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。所得税の計算。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q16.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "会社員の近藤敏彦さんの生計を一にしている家族に関するデータは次、資料、のとおりである。敏彦さんの当年分の所得税における扶養控除額として、正しいものはどれか。なお、資料、に記載のあるデータ以外の扶養控除の要件はすべて満たしているものとする。資料。氏名続柄年齢、なお、。収入等近藤敏彦本人。47歳給与収入700万円陽子妻。48歳パート収入80万円早紀長女。20歳なし賢一長男。15歳なし。なお、、当年12月31日時点の年齢である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.choice1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、38万円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q16.choice2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、63万円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q16.choice3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、76万円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q16.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "彦さんの当年分の所得税における扶養控除額として、正しいものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。63万円です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q16.reason2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、63万円、という内容でした。正しい。長女早紀、20歳、は31分の12時点で特定扶養親族、19歳以上23歳未満、に該当し控除額63万円。妻は配偶者控除の対象で扶養控除外、長男、15歳、は年少扶養親族で対象外。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q16.reason1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、38万円、という内容でした。長女、20歳、を特定扶養親族、63万円、ではなく一般の控除対象扶養親族、38万円、として計算した誤答。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q16.reason3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、76万円、という内容でした。長男、15歳、を年少扶養親族として除外せず一般扶養親族、38万円、に含め、早紀の特定扶養親族分と合算した誤答、38万円掛ける2イコール76万円。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q16.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "正しい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "38万円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q16.reason1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "63万円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q16.reason2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "76万円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q16.reason3"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "※",
+      "meaning": "注記",
+      "reading": "なお、"
+    },
+    {
+      "literal": "12/31",
+      "meaning": "分数",
+      "reading": "31分の12"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "掛ける"
+    },
+    {
+      "literal": "=",
+      "meaning": "資料の表記",
+      "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q16.reason2",
+      "kind": "table",
+      "title": "所得税の計算",
+      "rows": [
+        [
+          "ポイント",
+          "長女早紀(20歳)は12/31時点で特定扶養親族(19歳以上23歳未満)に該当し控除額63万円"
+        ],
+        [
+          "補足",
+          "妻は配偶者控除の対象で扶養控除外、長男(15歳)は年少扶養親族で対象外"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "question_id": "fp3-202505-practical-q6",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jafp.or.jp/exam/mohan/files/j3_202505_q.pdf#page=5",
+    "answer_url": "https://www.jafp.or.jp/exam/mohan/files/j3_202505_a.pdf",
+    "law_reference_date": "2024-04-01"
+  },
+  "original": {
+    "prompt": "下記<資料>に基づくWA株式会社の投資指標に関する次の記述のうち、誤っているものはどれか。\nなお、記載のない事項については一切考慮しないこととし、計算結果については表示単位の小数点以下\n第3位を四捨五入すること。\n\n<資料:WA株式会社に関するデータ>\n株価\n1,500円\n1株当たり当期純利益\n200円\n1株当たり純資産(自己資本)\n1,800円\n1株当たり年間配当金\n25円",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "株価収益率(PER)は60倍である。"
+      },
+      {
+        "label_official": "2",
+        "text": "株価純資産倍率(PBR)は0.83倍である。"
+      },
+      {
+        "label_official": "3",
+        "text": "配当性向は12.50%である。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "下記<資料>に基づくWA株式会社の投資指標に関する次の記述のうち、誤っているものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q6.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。株式の投資指標。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q6.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次、資料、に基づくダブリューエー株式会社の投資指標に関する次の記述のうち、誤っているものはどれか。なお、記載のない事項については一切考慮しないこととし、計算結果については表示単位の小数点以下第3位を四捨五入すること。資料、ダブリューエー株式会社に関するデータ。株価。1,500円。1株当たり当期純利益。200円。1株当たり純資産、自己資本。1,800円。1株当たり年間配当金。25円。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.choice1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、株価収益率、ピーイーアール、は60倍である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q6.choice2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、株価純資産倍率、ピービーアール、は0.83倍である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q6.choice3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、配当性向は12.50パーセントである。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q6.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "下記、資料、に基づくダブリューエー株式会社の投資指標に関する次の記述のうち、誤っているものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。株価収益率、ピーイーアール、は60倍であるです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q6.reason1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、株価収益率、ピーイーアール、は60倍である、という内容でした。条件を確認します。1,500円、1株、200円、1,800円、25円。ピーイーアールイコール株価1,500円割るイーピーエス200円イコール7.5倍であり、選択肢アの60倍は誤りです。ピービーアール、配当性向の記述は正しい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q6.reason2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、株価純資産倍率、ピービーアール、は0.83倍である、という内容でした。ピービーアールは株価1,500円割る1株当たり純資産1,800円イコール約0.83倍であり、記述どおり正しい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q6.reason3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、配当性向は12.50パーセントである、という内容でした。配当性向は1株当たり配当金25円割るイーピーエス200円掛ける100イコール12.50パーセントであり、記述どおり正しい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q6.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ピーイーアールイコール株価1,500円割るイーピーエス200円イコール7.5倍であり、選択肢アの60倍は誤りです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "株価収益率(PER)は60倍である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q6.reason1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "株価純資産倍率(PBR)は0.83倍である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q6.reason2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "配当性向は12.50%である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q6.reason3"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "WA",
+      "meaning": "アルファベット表記",
+      "reading": "ダブリューエー"
+    },
+    {
+      "literal": "PER",
+      "meaning": "資料の表記",
+      "reading": "ピーイーアール"
+    },
+    {
+      "literal": "PBR",
+      "meaning": "資料の表記",
+      "reading": "ピービーアール"
+    },
+    {
+      "literal": "%",
+      "meaning": "割合の単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "EPS",
+      "meaning": "資料の表記",
+      "reading": "イーピーエス"
+    },
+    {
+      "literal": "÷",
+      "meaning": "除算",
+      "reading": "割る"
+    },
+    {
+      "literal": "=",
+      "meaning": "資料の表記",
+      "reading": "イコール"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "掛ける"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q6.reason1",
+      "kind": "calc",
+      "title": "株式の投資指標",
+      "rows": [
+        [
+          "1段階目",
+          "PER=株価1,500円÷EPS200円=7.5倍であり、選択肢アの60倍は誤りです"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "設問の数値",
+          "1,500円"
+        ],
+        [
+          "設問の数値",
+          "1株"
+        ],
+        [
+          "設問の数値",
+          "200円"
+        ],
+        [
+          "設問の数値",
+          "1,800円"
+        ],
+        [
+          "設問の数値",
+          "25円"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}
