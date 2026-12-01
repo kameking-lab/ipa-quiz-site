@@ -1,0 +1,362 @@
+{
+  "question_id": "gijutsushi1-kikai-2025-basis-I-4-1",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.engineer.or.jp/c_topics/011/attached/attach_11457_1.pdf",
+    "answer_url": "https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf"
+  },
+  "original": {
+    "prompt": "次の物質のうち、下線を付けた原子の酸化数が最大なものとして、最も適切なものはどれか。\n下線を付けた原子は各選択肢で明示する。",
+    "conditions": [
+      "公式問番号：Ⅰ－4－1。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "H₂SO₄（下線原子：S）"
+      },
+      {
+        "label_official": "2",
+        "text": "MnO₄⁻（下線原子：Mn）"
+      },
+      {
+        "label_official": "3",
+        "text": "Cr₂O₇²⁻（下線原子：Cr）"
+      },
+      {
+        "label_official": "4",
+        "text": "HNO₃（下線原子：N）"
+      },
+      {
+        "label_official": "5",
+        "text": "NO₂（下線原子：N）"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "指定した原子の酸化数が最大となる物質として、最も適切なものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問一の四の一。化合物の酸化数。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "公式問番号、一の四の一。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "各選択肢で指定する原子の酸化数が最大となる物質として、最も適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番、硫酸、対象の原子は硫黄。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番、過マンガン酸イオン、対象の原子はマンガン。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番、二クロム酸イオン、対象の原子はクロム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番、硝酸、対象の原子は窒素。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "五番、二酸化窒素、対象の原子は窒素。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-9",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "指定した原子の酸化数が最大となる物質として、最も適切なものはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-10",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は二番。過マンガン酸イオン、対象の原子はマンガンです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "水素をプラス一、酸素をマイナス二として、酸化数の和を全体の電荷に等しく置きます。硫黄はプラス六、過マンガン酸イオンのマンガンはプラス七、クロムはプラス六、硝酸の窒素はプラス五、二酸化窒素の窒素はプラス四です。最大はマンガンです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "一番は、エスプラス二ばつ一プラス四ばつ、マイナス二、イコールゼロよりエスはプラス六であり、最大のプラス七ではありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "三番は、二シー・アールプラス七ばつ、マイナス二、イコールマイナス二よりシー・アールはプラス六です。二つのシー・アール原子の合計値と区別します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "四番は、一プラスエヌプラス三ばつ、マイナス二、イコールゼロよりエヌはプラス五です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "五番は、エヌプラス二ばつ、マイナス二、イコールゼロよりエヌはプラス四です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "各原子の酸化数を足すと、分子やイオン全体の電荷になります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "H₂SO₄（下線原子：S）",
+      "error_span": "H₂SO₄（下線原子：S）",
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "MnO₄⁻（下線原子：Mn）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "Cr₂O₇²⁻（下線原子：Cr）",
+      "error_span": "Cr₂O₇²⁻（下線原子：Cr）",
+      "reason_mode": "detailed",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "HNO₃（下線原子：N）",
+      "error_span": "HNO₃（下線原子：N）",
+      "reason_mode": "brief",
+      "covered_by": "reason-14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "NO₂（下線原子：N）",
+      "error_span": "NO₂（下線原子：N）",
+      "reason_mode": "brief",
+      "covered_by": "reason-15"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Ⅰ",
+      "meaning": "ローマ数字",
+      "reading": "一"
+    },
+    {
+      "literal": ":",
+      "meaning": "区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "-",
+      "meaning": "識別番号・結合",
+      "reading": "の"
+    },
+    {
+      "literal": "H₂SO₄",
+      "meaning": "原文の記号・式・書面参照",
+      "reading": "硫酸"
+    },
+    {
+      "literal": "MnO₄⁻",
+      "meaning": "原文の記号・式・書面参照",
+      "reading": "過マンガン酸イオン"
+    },
+    {
+      "literal": "Cr₂O₇²⁻",
+      "meaning": "原文の記号・式・書面参照",
+      "reading": "二クロム酸イオン"
+    },
+    {
+      "literal": "HNO₃",
+      "meaning": "原文の記号・式・書面参照",
+      "reading": "硝酸"
+    },
+    {
+      "literal": "NO₂",
+      "meaning": "原文の記号・式・書面参照",
+      "reading": "二酸化窒素"
+    },
+    {
+      "literal": "×",
+      "meaning": "原文の記号・式・書面参照",
+      "reading": "ばつ"
+    },
+    {
+      "literal": "S",
+      "meaning": "英字の変数・ラベル・略号",
+      "reading": "エス"
+    },
+    {
+      "literal": "−",
+      "meaning": "符号・減算",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "=",
+      "meaning": "等式",
+      "reading": "イコール"
+    },
+    {
+      "literal": "+",
+      "meaning": "符号・加算",
+      "reading": "プラス"
+    },
+    {
+      "literal": "Cr",
+      "meaning": "英字の変数・ラベル・略号",
+      "reading": "シー・アール"
+    },
+    {
+      "literal": "N",
+      "meaning": "英字の変数・ラベル・略号",
+      "reading": "エヌ"
+    }
+  ]
+}

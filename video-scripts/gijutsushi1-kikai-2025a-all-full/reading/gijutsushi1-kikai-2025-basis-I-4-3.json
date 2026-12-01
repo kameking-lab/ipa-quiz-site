@@ -1,0 +1,303 @@
+{
+  "question_id": "gijutsushi1-kikai-2025-basis-I-4-3",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.engineer.or.jp/c_topics/011/attached/attach_11457_1.pdf",
+    "answer_url": "https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf"
+  },
+  "original": {
+    "prompt": "金属材料に関する次の記述のうち、最も不適切なものはどれか。",
+    "conditions": [
+      "公式問番号：Ⅰ－4－3。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "硫黄を質量分率で0.3%含有する鋼材は、硫黄を質量分率で0.005%含有する鋼材に比べ被削性に優れる。"
+      },
+      {
+        "label_official": "2",
+        "text": "体心立方構造を有する金属は、結晶の単位胞に含まれる原子の数が2個である。"
+      },
+      {
+        "label_official": "3",
+        "text": "鋼材は、結晶粒を粗大化させることにより、強度を向上させることができる。"
+      },
+      {
+        "label_official": "4",
+        "text": "加工硬化した金属材料を加熱し再結晶させると、延性を増加させることができる。"
+      },
+      {
+        "label_official": "5",
+        "text": "シャルピー衝撃試験は、金属材料のじん性を評価することができる。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "金属材料について、最も不適切な記述はどれですか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問一の四の三。金属材料の性質。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "公式問番号、一の四の三。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "金属材料に関する次の記述のうち、最も不適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番、硫黄を質量分率でゼロ点三パーセント含有する鋼材は、硫黄を質量分率でゼロ点ゼロゼロ五パーセント含有する鋼材に比べ被削性に優れる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番、体心立方構造を有する金属は、結晶の単位胞に含まれる原子の数が二個である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番、鋼材は、結晶粒を粗大化させることにより、強度を向上させることができる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番、加工硬化した金属材料を加熱し再結晶させると、延性を増加させることができる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "五番、シャルピー衝撃試験は、金属材料のじん性を評価することができる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-9",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "金属材料について、最も不適切な記述はどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-10",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は三番。鋼材は、結晶粒を粗大化させることにより、強度を向上させることができる、という記述です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "一般に鋼の結晶粒を微細化すると、粒界が転位の運動を妨げて強度が向上します。粗大化によって強度が向上するという記述は逆です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "一番は、適切です。硫黄による硫化物介在物などを利用して切りくずの破断を促し、被削性を改善する快削鋼があります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "二番は、適切です。八頂点の原子の寄与八ばつ一、八と体心の一個を合わせて二個です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "四番は、適切です。再結晶により転位密度の低い組織となり、加工硬化で低下した延性を回復できます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "五番は、適切です。衝撃吸収エネルギーなどから衝撃に対するじん性を評価します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "通常の鋼材では、細かな結晶粒の境界が変形の進行を妨げます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "硫黄を質量分率で0.3%含有する鋼材は、硫黄を質量分率で0.005%含有する鋼材に比べ被削性に優れる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "体心立方構造を有する金属は、結晶の単位胞に含まれる原子の数が2個である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "鋼材は、結晶粒を粗大化させることにより、強度を向上させることができる。",
+      "error_span": "鋼材は、結晶粒を粗大化させることにより、強度を向上させることができる。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "加工硬化した金属材料を加熱し再結晶させると、延性を増加させることができる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "シャルピー衝撃試験は、金属材料のじん性を評価することができる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-15"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Ⅰ",
+      "meaning": "ローマ数字",
+      "reading": "一"
+    },
+    {
+      "literal": ":",
+      "meaning": "区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "-",
+      "meaning": "識別番号・結合",
+      "reading": "の"
+    },
+    {
+      "literal": "%",
+      "meaning": "百分率",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "×",
+      "meaning": "原文の記号・式・書面参照",
+      "reading": "ばつ"
+    },
+    {
+      "literal": "/",
+      "meaning": "区切り",
+      "reading": "、"
+    }
+  ]
+}

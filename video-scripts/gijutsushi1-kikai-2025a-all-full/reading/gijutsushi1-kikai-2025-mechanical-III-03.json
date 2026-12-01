@@ -1,0 +1,305 @@
+{
+  "question_id": "gijutsushi1-kikai-2025-mechanical-III-03",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.engineer.or.jp/c_topics/011/attached/attach_11457_3.pdf",
+    "answer_url": "https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf"
+  },
+  "original": {
+    "prompt": "下図に示すように、円柱（長さ l、断面積 A₁、縦弾性係数 E₁、線膨張係数 α₁）と円筒（長さ l、断面積 A₂、縦弾性係数 E₂、線膨張係数 α₂）を同軸で組み合わせて、両端を剛体板で接合している。円柱と円筒の両方に応力が生じていない状態から、温度が ΔT だけ上昇したとき、円柱と円筒の伸び量 Δl として、最も適切なものはどれか。ただし、α₁＜α₂ とし、円柱と円筒の半径方向の変形は無視できるものとする。",
+    "conditions": [
+      "公式問番号：Ⅲ－3。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Δl＝[(E₁A₁α₁−E₂A₂α₂)/(E₁A₁−E₂A₂)]lΔT"
+      },
+      {
+        "label_official": "2",
+        "text": "Δl＝[(E₁A₁α₁＋E₂A₂α₂)/(E₁A₁＋E₂A₂)]lΔT"
+      },
+      {
+        "label_official": "3",
+        "text": "Δl＝[(E₁A₁−E₂A₂)/(E₁A₁α₁−E₂A₂α₂)]α₁α₂lΔT"
+      },
+      {
+        "label_official": "4",
+        "text": "Δl＝[(E₁A₁＋E₂A₂)/(E₁A₁α₁＋E₂A₂α₂)]α₁α₂lΔT"
+      },
+      {
+        "label_official": "5",
+        "text": "Δl＝[(E₁A₁α₁＋2E₂A₂α₂)/(E₁A₁＋2E₂A₂)]lΔT"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "両端を接合した円柱と円筒の温度が上がるとき、共通の伸び量として最も適切なものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問三の三。円柱と円筒の熱膨張。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-3",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "内側の円柱と外側の円筒が同じ軸を持ち、左右の端面が二枚の剛体板でそれぞれつながれています。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "公式問番号、三の三。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-5",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "円柱と円筒を同軸に組み合わせ、両端を剛体板で接合します。円柱は長さエル、断面積エーの添字一、縦弾性係数イーの添字一、線膨張係数アルファの添字一です。円筒は長さエルで、断面積、縦弾性係数、線膨張係数はそれぞれ添字二です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-6",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "両方に応力がない状態から温度がデルタティー上昇したとき、円柱と円筒の伸び量デルタエルとして、最も適切なものはどれか。ただし線膨張係数の添字一は添字二より小さく、半径方向の変形は無視できるものとします。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番、デルタ小文字のエルは、イーの添字一と、エーの添字一と、アルファの添字一の積から、イーの添字二と、エーの添字二と、アルファの添字二の積を引いた値を、イーの添字一と、エーの添字一の積から、イーの添字二と、エーの添字二の積を引いた値で割った値と、小文字のエルと、デルタティーの積。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番、デルタ小文字のエルは、イーの添字一と、エーの添字一と、アルファの添字一の積と、イーの添字二と、エーの添字二と、アルファの添字二の積の和を、イーの添字一と、エーの添字一の積と、イーの添字二と、エーの添字二の積の和で割った値と、小文字のエルと、デルタティーの積。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番、デルタ小文字のエルは、イーの添字一と、エーの添字一の積から、イーの添字二と、エーの添字二の積を引いた値を、イーの添字一と、エーの添字一と、アルファの添字一の積から、イーの添字二と、エーの添字二と、アルファの添字二の積を引いた値で割った値と、アルファの添字一と、アルファの添字二と、小文字のエルと、デルタティーの積。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-10",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番、デルタ小文字のエルは、イーの添字一と、エーの添字一の積と、イーの添字二と、エーの添字二の積の和を、イーの添字一と、エーの添字一と、アルファの添字一の積と、イーの添字二と、エーの添字二と、アルファの添字二の積の和で割った値と、アルファの添字一と、アルファの添字二と、小文字のエルと、デルタティーの積。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-11",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "五番、デルタ小文字のエルは、イーの添字一と、エーの添字一と、アルファの添字一の積と、二と、イーの添字二と、エーの添字二と、アルファの添字二の積の和を、イーの添字一と、エーの添字一の積と、二と、イーの添字二と、エーの添字二の積の和で割った値と、小文字のエルと、デルタティーの積。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-12",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "両端を接合した円柱と円筒の温度が上がるとき、共通の伸び量として最も適切なものはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-13",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は二番。デルタ小文字のエルは、イーの添字一と、エーの添字一と、アルファの添字一の積と、イーの添字二と、エーの添字二と、アルファの添字二の積の和を、イーの添字一と、エーの添字一の積と、イーの添字二と、エーの添字二の積の和で割った値と、小文字のエルと、デルタティーの積、と表す式です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "両端が剛体板で接合されているので、実際の伸びは両方とも同じです。自由に伸びる場合との差が軸力を生みます。外力がないので二つの軸力の和がゼロです。この条件を解くと、共通の線膨張係数は各部材の係数を縦弾性係数と断面積の積で重み付けした平均になります。これに長さと温度上昇を掛けます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "両方の伸びは等しく、軸方向の内力は相殺します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "Δl＝[(E₁A₁α₁−E₂A₂α₂)/(E₁A₁−E₂A₂)]lΔT",
+      "error_span": "Δl＝[(E₁A₁α₁−E₂A₂α₂)/(E₁A₁−E₂A₂)]lΔT",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-14"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "Δl＝[(E₁A₁α₁＋E₂A₂α₂)/(E₁A₁＋E₂A₂)]lΔT",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-14"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "Δl＝[(E₁A₁−E₂A₂)/(E₁A₁α₁−E₂A₂α₂)]α₁α₂lΔT",
+      "error_span": "Δl＝[(E₁A₁−E₂A₂)/(E₁A₁α₁−E₂A₂α₂)]α₁α₂lΔT",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "Δl＝[(E₁A₁＋E₂A₂)/(E₁A₁α₁＋E₂A₂α₂)]α₁α₂lΔT",
+      "error_span": "Δl＝[(E₁A₁＋E₂A₂)/(E₁A₁α₁＋E₂A₂α₂)]α₁α₂lΔT",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "Δl＝[(E₁A₁α₁＋2E₂A₂α₂)/(E₁A₁＋2E₂A₂)]lΔT",
+      "error_span": "Δl＝[(E₁A₁α₁＋2E₂A₂α₂)/(E₁A₁＋2E₂A₂)]lΔT",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Ⅲ",
+      "meaning": "ローマ数字",
+      "reading": "三"
+    },
+    {
+      "literal": ":",
+      "meaning": "区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "-",
+      "meaning": "識別番号・結合",
+      "reading": "の"
+    },
+    {
+      "literal": "Δl＝[(E₁A₁α₁−E₂A₂α₂)/(E₁A₁−E₂A₂)]lΔT",
+      "meaning": "選択肢の式",
+      "reading": "デルタ小文字のエルは、イーの添字一と、エーの添字一と、アルファの添字一の積から、イーの添字二と、エーの添字二と、アルファの添字二の積を引いた値を、イーの添字一と、エーの添字一の積から、イーの添字二と、エーの添字二の積を引いた値で割った値と、小文字のエルと、デルタティーの積"
+    },
+    {
+      "literal": "Δl＝[(E₁A₁α₁＋E₂A₂α₂)/(E₁A₁＋E₂A₂)]lΔT",
+      "meaning": "選択肢の式",
+      "reading": "デルタ小文字のエルは、イーの添字一と、エーの添字一と、アルファの添字一の積と、イーの添字二と、エーの添字二と、アルファの添字二の積の和を、イーの添字一と、エーの添字一の積と、イーの添字二と、エーの添字二の積の和で割った値と、小文字のエルと、デルタティーの積"
+    },
+    {
+      "literal": "Δl＝[(E₁A₁−E₂A₂)/(E₁A₁α₁−E₂A₂α₂)]α₁α₂lΔT",
+      "meaning": "選択肢の式",
+      "reading": "デルタ小文字のエルは、イーの添字一と、エーの添字一の積から、イーの添字二と、エーの添字二の積を引いた値を、イーの添字一と、エーの添字一と、アルファの添字一の積から、イーの添字二と、エーの添字二と、アルファの添字二の積を引いた値で割った値と、アルファの添字一と、アルファの添字二と、小文字のエルと、デルタティーの積"
+    },
+    {
+      "literal": "Δl＝[(E₁A₁＋E₂A₂)/(E₁A₁α₁＋E₂A₂α₂)]α₁α₂lΔT",
+      "meaning": "選択肢の式",
+      "reading": "デルタ小文字のエルは、イーの添字一と、エーの添字一の積と、イーの添字二と、エーの添字二の積の和を、イーの添字一と、エーの添字一と、アルファの添字一の積と、イーの添字二と、エーの添字二と、アルファの添字二の積の和で割った値と、アルファの添字一と、アルファの添字二と、小文字のエルと、デルタティーの積"
+    },
+    {
+      "literal": "Δl＝[(E₁A₁α₁＋2E₂A₂α₂)/(E₁A₁＋2E₂A₂)]lΔT",
+      "meaning": "選択肢の式",
+      "reading": "デルタ小文字のエルは、イーの添字一と、エーの添字一と、アルファの添字一の積と、二と、イーの添字二と、エーの添字二と、アルファの添字二の積の和を、イーの添字一と、エーの添字一の積と、二と、イーの添字二と、エーの添字二の積の和で割った値と、小文字のエルと、デルタティーの積"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "source_url": "/images/questions/batch1/eef28819f9ef515d18bf6f6fca3248f4fe1496c2198999a147c84ec539a12ad8.png"
+    }
+  ]
+}
