@@ -1,0 +1,231 @@
+{
+  "question_id": "kenchiku-bankin-duct2-2024-early-gakka-b-001",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-1-B24-%E5%BB%BA%E7%AF%89%E6%9D%BF%E9%87%91%EF%BC%88%E3%83%80%E3%82%AF%E3%83%88%E6%9D%BF%E9%87%91%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=4",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-1-B24-%E5%BB%BA%E7%AF%89%E6%9D%BF%E9%87%91%EF%BC%88%E3%83%80%E3%82%AF%E3%83%88%E6%9D%BF%E9%87%91%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "金切りのこに関する記述として、適切でないものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "刃を取り付けるフレームには、固定式と調整式がある。"
+      },
+      {
+        "label_official": "ロ",
+        "text": "のこ刃の粗さは、25.4mm(1インチ)当たりの刃数で表される。"
+      },
+      {
+        "label_official": "ハ",
+        "text": "軟らかい材質の切断には、刃数の多いのこ刃を使用する。"
+      },
+      {
+        "label_official": "ニ",
+        "text": "のこ刃は、適度な張りを持つようにねじで締め付ける。"
+      }
+    ],
+    "answer_official_label": "ハ"
+  },
+  "ask": {
+    "text": "金切りのこに関する記述として、適切でないものはどれか。1つ選びます。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問26。金切りのこ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "金切りのこに関する記述として、適切でないものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。刃を取り付けるフレームには、固定式と調整式がある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "04",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。のこ刃の粗さは、25.4ミリメートル、1インチ、当たりの刃数で表される。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "05",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。軟らかい材質の切断には、刃数の多いのこ刃を使用する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "06",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。のこ刃は、適度な張りを持つようにねじで締め付ける。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "金切りのこに関する記述として、適切でないものはどれか。1つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08",
+      "role": "reveal",
+      "source_ref": "choices[ハ]",
+      "say": "正解はハ。軟らかい材質の切断には、刃数の多いのこ刃を使用する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "09",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "軟らかい材料には一般に粗い刃を選びます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。固定長のフレームと長さを調整できるフレームがあります。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "11",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。1インチ当たりの山数で刃の細かさを表します。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "12",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。刃がたわまないよう適切な張力で取り付けます。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "13",
+      "role": "summary",
+      "source_ref": "choices[ハ]",
+      "say": "刃数を多くするという対応が逆です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "刃を取り付けるフレームには、固定式と調整式がある。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "のこ刃の粗さは、25.4mm(1インチ)当たりの刃数で表される。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "correct",
+      "judgement_span": "軟らかい材質の切断には、刃数の多いのこ刃を使用する。",
+      "error_span": "軟らかい材質の切断には、刃数の多いのこ刃を使用する。",
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "のこ刃は、適度な張りを持つようにねじで締め付ける。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mm",
+      "meaning": "単位",
+      "reading": "ミリメートル"
+    }
+  ]
+}

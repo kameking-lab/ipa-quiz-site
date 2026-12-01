@@ -1,0 +1,251 @@
+{
+  "question_id": "kenchiku-bankin-duct2-2024-early-gakka-b-012",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-1-B24-%E5%BB%BA%E7%AF%89%E6%9D%BF%E9%87%91%EF%BC%88%E3%83%80%E3%82%AF%E3%83%88%E6%9D%BF%E9%87%91%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=6",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-1-B24-%E5%BB%BA%E7%AF%89%E6%9D%BF%E9%87%91%EF%BC%88%E3%83%80%E3%82%AF%E3%83%88%E6%9D%BF%E9%87%91%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "次図の屋根形状の名称として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "寄棟"
+      },
+      {
+        "label_official": "ロ",
+        "text": "方形"
+      },
+      {
+        "label_official": "ハ",
+        "text": "入母屋"
+      },
+      {
+        "label_official": "ニ",
+        "text": "切妻"
+      }
+    ],
+    "answer_official_label": "ロ"
+  },
+  "ask": {
+    "text": "説明した屋根の形状の名称として、適切なものはどれか。1つ選びます。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問37。屋根の形状。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "屋根の外周は四角形で、四つの屋根面が中央の一つの頂点で合わさっています。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "説明した屋根の形状の名称として、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "05",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。寄棟。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "06",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。方形。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "07",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。入母屋。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "08",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。切妻。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "説明した屋根の形状の名称として、適切なものはどれか。1つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "10",
+      "role": "reveal",
+      "source_ref": "choices[ロ]",
+      "say": "正解はロ。方形です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "11",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "四方の三角形の屋根面が一つの頂点に集まる方形屋根です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "12",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。寄棟は通常、長さのある棟と隅棟を持ちます。図は一つの頂点に集まります。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "13",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。切妻部を含む複合した屋根形状ではありません。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "14",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。二つの屋根面だけで構成する切妻ではありません。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "15",
+      "role": "summary",
+      "source_ref": "choices[ロ]",
+      "say": "四方の三角形の屋根面が一つの頂点に集まる方形屋根です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "寄棟",
+      "error_span": "寄棟",
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "correct",
+      "judgement_span": "方形",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "入母屋",
+      "error_span": "入母屋",
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "切妻",
+      "error_span": "切妻",
+      "reason_mode": "brief",
+      "covered_by": null
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ]
+}
