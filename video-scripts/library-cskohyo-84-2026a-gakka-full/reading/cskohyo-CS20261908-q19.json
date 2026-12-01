@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。イ、ロ、ニです。",
+      "say": "正解は3番。適切なのは、イ、ロ、ニです。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "均一な分布では濃度のばらつきが小さくなります。",
+      "say": "3番は、濃度が均一ならばらつきが小さいイ、1日分の幾何平均値を使うロ、第1評価値を説明するニです。幾何標準偏差は、濃度が何倍くらい散らばっているかの目安です。1日分だけの測定では日ごとの変動が分からないため、これを見込む補正があります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。イとロ、ニは適切です。1日だけのエー測定でも日間変動を見込む補正があるため、シグマの添字1をそのまま使うハは該当しません。",
+      "say": "1番の全項目を選んでいますが、ハは1日分の幾何標準偏差をそのまま使うとしている点が違います。",
       "transform_codes": [
         "format",
         "label",
@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。イとロは適切です。幾何標準偏差の扱いが誤っているハを含み、第1評価値の定義を述べるニを含まないため該当しません。",
+      "say": "2番のイとロは適切です。ハの代わりに、高濃度側の境目を示す第1評価値を説明するニが入ります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -172,7 +172,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。イとニは適切ですが、1日の幾何標準偏差を補正せず使うとするハは該当せず、幾何平均の扱いを示すロが必要です。",
+      "say": "4番のイとニは適切ですが、ハはばらつきの補正を見落とし、幾何平均についてのロが抜けています。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -180,7 +180,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。ロとニは適切です。均一なときはばらつきが小さいとするイも正しく、幾何標準偏差について述べたハは誤りです。",
+      "say": "5番のロとニは適切です。均一なら濃度のばらつきは小さいので、ハではなくイを選びます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -188,7 +188,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "1日測定の幾何平均はその日の値を用い、第1評価値は高濃度側から5パーセントに当たる濃度の推定値です。",
+      "say": "1日分の幾何平均値は使えますが、幾何標準偏差には日ごとの濃度の変動も見込みます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -200,15 +200,15 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "イロハニ",
-      "error_span": "イロハニ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "イロハ",
-      "error_span": "イロハ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s13"
     },
@@ -217,14 +217,14 @@
       "verdict": "correct",
       "judgement_span": "イロニ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "イハニ",
-      "error_span": "イハニ",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     },
@@ -232,8 +232,8 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ロハニ",
-      "error_span": "ロハニ",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s15"
     }
   ],
@@ -273,6 +273,34 @@
     {
       "claim": "均一な分布では濃度のばらつきが小さくなります。1日測定の幾何平均はその日の値を用い、第1評価値は高濃度側から5％に当たる濃度の推定値です。",
       "source": "https://www.mhlw.go.jp/web/t_doc?dataId=74088000&dataType=0&pageNo=1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "compare",
+      "title": "1日だけA測定したとき",
+      "rows": [
+        [
+          "幾何平均値 M",
+          "その日の M₁ を使う"
+        ],
+        [
+          "幾何標準偏差 σ",
+          "日間変動分を見込む"
+        ],
+        [
+          "第1評価値 EA₁",
+          "高濃度側5%の境目の推定値"
+        ]
+      ]
     }
   ]
 }

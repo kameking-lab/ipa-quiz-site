@@ -123,7 +123,7 @@
       "id": "s9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ロ、ハです。",
+      "say": "正解は4番。統計と合うのは、ロの健診とハの精神障害等の労災補償です。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "令和6年の法定特殊健康診断の有所見率は約3点5パーセントです。",
+      "say": "4番は、ロの有所見率は約3.5パーセントです。有所見とは、健診で何らかの異常が見つかったことです。ハの精神障害などの支給決定は、令和6年度で約1000件です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -143,7 +143,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ロの特殊健康診断の有所見率は公表値と整合しますが、休業4日以上の死傷者数が年々減少したとするイは推移と合いません。",
+      "say": "1番のイとロでは、死傷者数が10年間、年々減少したとするイが違います。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -151,7 +151,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。精神障害に係る支給決定件数の記述は合っています。死傷者数の年々減少と全対象物の実施割合を約30パーセントとする記述は合いません。",
+      "say": "2番のイ、ハ、ニのうち、死傷者数の推移と、全対象物を評価した割合の記述が合いません。",
       "transform_codes": [
         "number_unit"
       ],
@@ -161,7 +161,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。イは休業4日以上の死傷者数の増減を正しく述べておらず、ニはすべての対象物で実施した事業所の割合が調査と合いません。",
+      "say": "3番のイとニでは、死傷者数の減少傾向と、全対象物の評価をした事業所が約30パーセントという数値の両方が違います。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -169,7 +169,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。ロとハは公表値と合いますが、すべての対象物についてリスクアセスメントを行った事業所を約30パーセントとするニは合いません。",
+      "say": "5番のロとハは適切ですが、ニの約30パーセントは、全ての対象物で評価を行った事業所の割合と合いません。",
       "transform_codes": [
         "number_unit"
       ],
@@ -179,7 +179,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "令和6年度に精神障害等で労災補償の支給が決定した件数は約1000件です。",
+      "say": "統計では、調査した年や対象に加え、数値が何を数えたものかを確かめます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -191,24 +191,24 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "イロ",
-      "error_span": "イロ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "イハニ",
-      "error_span": "イハニ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イニ",
-      "error_span": "イニ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -216,15 +216,15 @@
       "verdict": "correct",
       "judgement_span": "ロハ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ロハニ",
-      "error_span": "ロハニ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s14"
     }
   ],
@@ -259,6 +259,34 @@
     {
       "claim": "令和6年の法定特殊健康診断の有所見率は約3.5％です。令和6年度に精神障害等で労災補償の支給が決定した件数は約1,000件です。",
       "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/anzen/toukei.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "令和6年の労働衛生統計",
+      "rows": [
+        [
+          "ロ：特殊健康診断",
+          "有所見率 約3.5%"
+        ],
+        [
+          "ハ：精神障害等",
+          "労災の支給決定 約1,000件"
+        ],
+        [
+          "イ・ニ",
+          "推移や割合が統計と異なる"
+        ]
+      ]
     }
   ]
 }

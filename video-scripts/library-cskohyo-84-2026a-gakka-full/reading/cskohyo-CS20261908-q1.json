@@ -128,7 +128,7 @@
       "id": "s9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。作業環境管理はロ、作業管理はニ、健康管理はハです。",
+      "say": "正解は3番。遮蔽物を設けるロ、標識を出すニ、心身の機能に応じて配置するハです。",
       "transform_codes": [
         "format",
         "label"
@@ -139,7 +139,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "遮蔽物で作業場所の放射線を抑えるロは作業環境管理、注意標識を掲示するニは作業管理、心身の機能に応じて配置するハは健康管理です。",
+      "say": "3番は、遮蔽物を設けるロ、標識で注意を促すニ、心身の機能に応じて配置するハです。作業環境管理は設備などで職場の有害な要因を減らします。作業管理は働き方や保護具の使い方を整えます。健康管理では、働く人の体や心の状態に合わせます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -147,7 +147,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。標識は作業者への注意喚起で作業管理、注水設備は粉じんの発散源を抑える作業環境管理です。イも保護具の着用に関わる作業管理です。",
+      "say": "1番のニの注意標識とイのフィットテストは作業管理、ヘの注水設備は作業環境管理です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -155,7 +155,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。注水設備と巡視時の健康状態の確認はそれぞれ作業環境管理、健康管理です。心身の機能に応じた配置も健康管理です。",
+      "say": "2番のヘの注水設備とホの健康確認は、それぞれ作業環境管理と健康管理ですが、ハの配置も健康管理です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -163,7 +163,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。フィットテストは保護具を適切に使うための作業管理、心身の機能に応じた配置は健康管理です。注意標識の掲示も作業管理に当たります。",
+      "say": "4番のイのフィットテストとハの配置はそれぞれ作業管理と健康管理ですが、ニの標識も作業管理です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -171,7 +171,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。注水設備は作業環境管理です。作業者の健康状態の確認は健康管理、放射線の遮蔽は作業環境管理に当たります。",
+      "say": "5番のヘの注水設備は作業環境管理、ホの声がけは健康管理です。ロの放射線を抑える設備は作業環境管理です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -179,7 +179,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "遮蔽物で作業場所の放射線を抑えるロは作業環境管理、注意標識を掲示するニは作業管理、心身の機能に応じて配置するハは健康管理です。",
+      "say": "職場そのものを改善するか、作業時の行動を整えるか、働く人の健康に着目するかで、三管理を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -189,15 +189,15 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "作業環境管理：ニ／作業管理：ヘ／健康管理：イ",
-      "error_span": "作業環境管理：ニ／作業管理：ヘ／健康管理：イ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "作業環境管理：ヘ／作業管理：ハ／健康管理：ホ",
-      "error_span": "作業環境管理：ヘ／作業管理：ハ／健康管理：ホ",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -213,16 +213,16 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "作業環境管理：ニ／作業管理：イ／健康管理：ハ",
-      "error_span": "作業環境管理：ニ／作業管理：イ／健康管理：ハ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "作業環境管理：ヘ／作業管理：ホ／健康管理：ロ",
-      "error_span": "作業環境管理：ヘ／作業管理：ホ／健康管理：ロ",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s14"
     }
   ],
@@ -247,6 +247,34 @@
     {
       "claim": "遮蔽物で作業場所の放射線を抑えるロは作業環境管理、注意標識を掲示するニは作業管理、心身の機能に応じて配置するハは健康管理です。",
       "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/anzen/anzeneisei02.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "労働衛生の三管理",
+      "rows": [
+        [
+          "作業環境管理",
+          "ロ：遮蔽物、ヘ：注水設備"
+        ],
+        [
+          "作業管理",
+          "イ：マスクの適合、ニ：標識"
+        ],
+        [
+          "健康管理",
+          "ハ：適正配置、ホ：健康確認"
+        ]
+      ]
     }
   ]
 }

@@ -124,7 +124,7 @@
       "id": "s9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。イ、ハです。",
+      "say": "正解は2番。適切なのは、イの特異度と、ハの横断研究です。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "特異度と偽陽性率の和は1であり、特異度が低ければ偽陽性が増えます。",
+      "say": "2番は、特異度が低いと偽陽性が多くなるイと、今の状態を調べる横断研究のハです。特異度は、病気がない人を正しく陰性とできる割合です。その割合が下がると、病気がないのに陽性と出る割合が上がります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。特異度が低いと偽陽性率は高くなりますが、極めてまれな疾患ではコホート研究に多数の対象を要し、標準誤差はシグマ、平方根エヌです。",
+      "say": "1番のイは正しいですが、ロの非常にまれな病気には長く大人数を追う必要があり、ニの標本平均のばらつきには人数の平方根を使います。",
       "transform_codes": [
         "formula",
         "label",
@@ -154,7 +154,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。イとハは正しい記述です。標本平均の標準誤差は独立な抽出ではシグマ、平方根エヌとなるため、ニのシグマ、エヌとは異なります。",
+      "say": "3番のイとハは合いますが、ニは標準偏差を標本の大きさそのもので割っています。独立に抽出する場合はその平方根で割ります。",
       "transform_codes": [
         "formula",
         "label",
@@ -166,7 +166,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。横断研究の説明は正しいですが、非常にまれな疾患を調べる場合は症例対照研究が有力で、コホート研究では多数を追跡する必要があります。",
+      "say": "4番のハは正しいです。ロのように非常にまれな病気を調べるには、病気のある人とない人を先に集めて比べる方法が向いています。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -174,7 +174,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。非常にまれな疾患では追跡中に症例が得られにくく、また、標本平均の標準偏差には標本数の平方根を使います。",
+      "say": "5番のロは非常にまれな病気への研究方法が、ニは標本平均の標準偏差の式が違います。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -182,7 +182,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "横断研究では疾患と危険因子を同じ時点で調べます。",
+      "say": "検査の当たりやすさと、研究で対象をどの時点で観察するかは別々に確かめます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -192,8 +192,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "イロニ",
-      "error_span": "イロニ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -201,22 +201,22 @@
       "verdict": "correct",
       "judgement_span": "イハ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イハニ",
-      "error_span": "イハニ",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s12"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ロハ",
-      "error_span": "ロハ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s13"
     },
@@ -224,7 +224,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ロニ",
-      "error_span": "ロニ",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     }
@@ -265,6 +265,38 @@
     {
       "claim": "特異度と偽陽性率の和は1であり、特異度が低ければ偽陽性が増えます。横断研究では疾患と危険因子を同じ時点で調べます。",
       "source": "https://www.ejim.mhlw.go.jp/public/hint2/c02.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "検査と疫学研究の基礎",
+      "rows": [
+        [
+          "特異度",
+          "病気のない人を陰性と判定する割合"
+        ],
+        [
+          "横断研究",
+          "ある時点の病気と要因を調べる"
+        ],
+        [
+          "コホート研究",
+          "対象集団を追跡する"
+        ],
+        [
+          "標本平均の標準偏差",
+          "独立な抽出では σ ÷ √n"
+        ]
+      ]
     }
   ]
 }

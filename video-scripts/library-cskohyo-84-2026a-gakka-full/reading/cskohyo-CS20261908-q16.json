@@ -121,7 +121,7 @@
       "id": "s9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。アルドステロンを分泌し、体液量を調整する。",
+      "say": "正解は2番。誤りは、腎臓がアルドステロンを分泌するという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "アルドステロンを分泌するのは副腎皮質です。",
+      "say": "2番は、アルドステロンを腎臓が分泌するとしています。これは体の塩分や水分の量を調整するホルモンです。作るのは腎臓の上にある副腎の外側で、腎臓はホルモンの指示を受ける側です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。腎の傍糸球体細胞はレニンを分泌します。レニンはアンジオテンシンを介した血圧の調節に関わります。",
+      "say": "1番のレニンを腎臓が出すと、血圧を調節する一連の反応が始まります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。腎臓から分泌されるエリスロポエチンは、骨髄での赤血球の産生を促し、腎機能低下では分泌が減ることがあります。",
+      "say": "3番のエリスロポエチンは腎臓から出て、骨髄に赤血球を作るよう働きかけます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。腎臓はビタミンディーを活性化します。活性型ビタミンディーは腸管でのカルシウムの吸収などを促進します。",
+      "say": "4番の腎臓はビタミンディーを活性型に変えます。活性型は腸でのカルシウム吸収を助けます。",
       "transform_codes": [
         "label"
       ],
@@ -165,7 +165,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。腎臓は尿へのカリウム排泄量を調節し、血中濃度を保ちます。腎機能の低下などでこの調節が崩れます。",
+      "say": "5番の腎臓は尿へ出すカリウムの量を調節して、血液中の濃度を保ちます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -173,7 +173,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "腎臓はこのホルモンの作用を受けてナトリウムや水分などを調節します。",
+      "say": "ホルモンが働く臓器と、ホルモンを出す臓器を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -190,9 +190,9 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "アルドステロンを分泌し、体液量を調整する。",
-      "error_span": "アルドステロンを分泌し、体液量を調整する。",
-      "reason_mode": "brief",
+      "judgement_span": "アルドステロンを分泌",
+      "error_span": "アルドステロンを分泌",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
@@ -208,7 +208,7 @@
       "verdict": "incorrect",
       "judgement_span": "ビタミンＤを活性化し、カルシウムの吸収を増加させる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s13"
     },
     {
@@ -231,6 +231,34 @@
     {
       "claim": "アルドステロンを分泌するのは副腎皮質です。腎臓はこのホルモンの作用を受けてナトリウムや水分などを調節します。",
       "source": "https://www.mhlw.go.jp/shingi/2007/07/dl/s0701-1b.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "腎臓と副腎の分泌",
+      "rows": [
+        [
+          "副腎皮質",
+          "アルドステロンを分泌"
+        ],
+        [
+          "腎臓",
+          "レニン、エリスロポエチンを分泌"
+        ],
+        [
+          "腎臓での作用",
+          "塩分・水分やカリウムの調節"
+        ]
+      ]
     }
   ]
 }

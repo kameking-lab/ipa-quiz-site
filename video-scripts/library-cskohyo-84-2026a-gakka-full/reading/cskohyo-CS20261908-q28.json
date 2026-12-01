@@ -122,7 +122,7 @@
       "id": "s9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。イ、ロ、ハです。",
+      "say": "正解は2番。適切なのは、安全提案のイ、ライン型のロ、災害の直接原因を述べたハです。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "安全提案は意識向上に役立ちます。ライン型管理は生産ラインを通じて行い、災害の直接原因は人の行動や設備等の状態から分析できます。",
+      "say": "2番は、安全提案で意識を高める取組、生産ラインを通じた管理、事故に直結した行動や設備の確認です。ヒヤリハットは事故になりかけた出来事で、報告をきっかけに早めに対策を進めます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。イ、ロ、ハは適切です。ヒヤリハット活動では、件数を集めること自体よりも、集めた情報を速やかな防止対策につなげます。",
+      "say": "1番の全項目を選んでいますが、ニの件数を主な目的とし、中長期で対策するという説明が違います。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。安全提案とライン型管理の説明は適切です。ニのように報告件数の確保を主眼とせず、ハの直接原因の分類も適切です。",
+      "say": "3番のイとロは適切です。ヒヤリハットの件数を優先するニの代わりに、事故の直接原因を扱うハを選びます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。イとハは適切ですが、ニのように件数の多さや中長期の対策に重点を置きません。ライン型管理を述べるロも適切です。",
+      "say": "4番のイとハは合います。ニは対策を取る時期が違い、生産ラインでの管理を示すロも必要です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -164,7 +164,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。ロとハは適切です。ヒヤリハットは迅速な改善につなげる活動で、イの安全提案による安全意識の向上も適切です。",
+      "say": "5番のロとハは合います。ヒヤリハット報告の数を集めるニではなく、安全提案を扱うイを選びます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -172,7 +172,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ライン型管理は生産ラインを通じて行い、災害の直接原因は人の行動や設備等の状態から分析できます。",
+      "say": "ヒヤリハットは、報告を受けたら危険につながる原因を見つけ、被害が起こる前の対策に使います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -182,8 +182,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "イロハニ",
-      "error_span": "イロハニ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -198,24 +198,24 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イロニ",
-      "error_span": "イロニ",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s12"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "イハニ",
-      "error_span": "イハニ",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ロハニ",
-      "error_span": "ロハニ",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s14"
     }
   ],
@@ -235,6 +235,38 @@
     {
       "claim": "安全提案は意識向上に役立ちます。ライン型管理は生産ラインを通じて行い、災害の直接原因は人の行動や設備等の状態から分析できます。",
       "source": "https://anzeninfo.mhlw.go.jp/yougo/yougo26_1.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "職場の安全管理",
+      "rows": [
+        [
+          "イ：安全提案",
+          "対策案と安全意識につながる"
+        ],
+        [
+          "ロ：ライン型",
+          "生産ラインを通じて実施"
+        ],
+        [
+          "ハ：直接原因",
+          "行動と設備などの状態"
+        ],
+        [
+          "ニ：ヒヤリハット",
+          "事故を防ぐため早めに対策"
+        ]
+      ]
     }
   ]
 }

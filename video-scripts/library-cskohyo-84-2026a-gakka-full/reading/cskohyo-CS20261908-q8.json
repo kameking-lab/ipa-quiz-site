@@ -120,7 +120,7 @@
       "id": "s9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。潜降の途中で耳が痛くなるのは、外耳と内耳との間に圧力差が生じるためである。",
+      "say": "正解は5番。適切でないのは、潜降時の痛みを外耳と内耳の圧力差とする記述です。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "潜降中に生じる耳の痛みは、鼓膜を隔てた外耳と中耳の圧力差によるものです。",
+      "say": "5番は、水に潜る途中で、外耳と内耳の間に差ができるとしています。鼓膜は外耳と中耳の境にあります。水圧が上がったときに中耳の圧力が追いつかないと、鼓膜が押されて痛みが生じます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -138,7 +138,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。肺の圧外傷では胸痛や咳、血痰がみられます。肺から血管内に空気が入り、重い動脈ガス塞栓症を起こすこともあります。",
+      "say": "1番の肺の圧外傷では胸痛や血の混じったたんなどが出て、血管に空気が入る重い状態につながる場合もあります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -146,7 +146,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。二酸化炭素が体内に過剰にたまると、頭痛やめまい、皮膚のほてり、呼吸困難などの症状を生じます。",
+      "say": "2番の二酸化炭素が体にたまりすぎると、頭痛やめまい、息苦しさなどが出ます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -154,7 +154,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。酸素分圧の高い環境での呼吸では酸素中毒が起こり得ます。中枢神経系と肺に現れる影響が代表的です。",
+      "say": "3番の酸素分圧が高い気体を吸って生じる酸素中毒では、主に脳と肺に症状が出ます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -162,7 +162,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。脱水、加齢、外傷などは減圧症のリスクに関わる要因です。潜水作業では作業前の体調も管理します。",
+      "say": "4番の高齢、最近の外傷、脱水は、減圧症が起きやすくなる要因です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -170,7 +170,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "問題文の内耳ではありません。",
+      "say": "耳の圧外傷では、外耳と中耳を隔てる鼓膜の両側の圧力を考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -181,7 +181,7 @@
       "verdict": "incorrect",
       "judgement_span": "肺の圧外傷による症状は、胸痛、咳、血痰などであり、重篤な空気塞栓症を引き起こすこともある。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -211,9 +211,9 @@
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "潜降の途中で耳が痛くなるのは、外耳と内耳との間に圧力差が生じるためである。",
-      "error_span": "潜降の途中で耳が痛くなるのは、外耳と内耳との間に圧力差が生じるためである。",
-      "reason_mode": "brief",
+      "judgement_span": "外耳と内耳",
+      "error_span": "外耳と内耳",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     }
   ],
@@ -221,6 +221,34 @@
     {
       "claim": "潜降中に生じる耳の痛みは、鼓膜を隔てた外耳と中耳の圧力差によるものです。問題文の内耳ではありません。",
       "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000071152.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "潜降時に耳が痛むしくみ",
+      "rows": [
+        [
+          "外耳",
+          "深く潜ると圧力が上がる"
+        ],
+        [
+          "中耳",
+          "圧力が追いつかない場合がある"
+        ],
+        [
+          "鼓膜",
+          "圧力差で押される"
+        ]
+      ]
     }
   ]
 }

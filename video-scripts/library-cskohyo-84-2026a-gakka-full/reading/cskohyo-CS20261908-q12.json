@@ -120,7 +120,7 @@
       "id": "s9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。遠視では、遠くの物ははっきり見えるが、近くの物は見えにくいです。",
+      "say": "正解は5番。適切でないのは、遠視なら遠くの物がはっきり見えるという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "遠視では調節を休めていると遠くからの光も網膜の後方に焦点を結びます。",
+      "say": "5番は、遠視では遠くははっきりして、近くが見えにくいとしています。遠視の目は、ピントを調節しないと、遠くの物から来た光も網膜より後ろで集まります。近くを見るときほど強く調節が必要ですが、遠くも調節力によってはぼやけます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -138,7 +138,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。視野は視線を固定したまま見える範囲を指し、一般に加齢に伴って視野や周辺部を認識する能力が低下します。",
+      "say": "1番の視野は目を動かさず見える範囲で、年を重ねると狭くなる傾向があります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -146,7 +146,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。加齢で水晶体が硬くなるなどして屈折力を変えにくくなり、近距離に焦点を合わせる調節能力が落ちます。",
+      "say": "2番の水晶体は目のレンズです。年を重ねて弾力や調節機能が弱ると、近くにピントを合わせづらくなります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -154,7 +154,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。中心窩は錐体細胞が密なところで細部をよく見分けられます。中心窩から離れると細部を分解する能力が下がります。",
+      "say": "3番の網膜の中心窩は、像の細部を見分ける力が最も高い部分です。周りへ外れると視力は低くなります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -162,7 +162,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。暗い場所に慣れる暗順応は、暗い場所から明るい場所へ移ったときに起こる明順応より時間を要します。",
+      "say": "4番の暗いところに目が慣れるまでの方が、明るいところに慣れるまでより時間がかかります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -170,7 +170,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "遠くが常にはっきり見えるとは限りません。",
+      "say": "遠視は、名前から遠くが必ず見えると判断せず、光が網膜のどこに集まるかで考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -189,7 +189,7 @@
       "verdict": "incorrect",
       "judgement_span": "加齢に伴う眼の調節機能の衰えは、毛様体の筋力低下に加え、水晶体の弾性低下により生じる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
     },
     {
@@ -197,7 +197,7 @@
       "verdict": "incorrect",
       "judgement_span": "視力は、網膜の中心窩で高いが、そこから外れると急激に低下する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s13"
     },
     {
@@ -211,9 +211,9 @@
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "遠視では、遠くの物ははっきり見えるが、近くの物は見えにくい。",
-      "error_span": "遠視では、遠くの物ははっきり見えるが、近くの物は見えにくい。",
-      "reason_mode": "brief",
+      "judgement_span": "遠くの物ははっきり見える",
+      "error_span": "遠くの物ははっきり見える",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     }
   ],
@@ -221,6 +221,34 @@
     {
       "claim": "遠視では調節を休めていると遠くからの光も網膜の後方に焦点を結びます。遠くが常にはっきり見えるとは限りません。",
       "source": "https://www.mhlw.go.jp/content/000580827.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "遠視のピント",
+      "rows": [
+        [
+          "調節していない遠視の目",
+          "網膜より後ろに焦点"
+        ],
+        [
+          "遠くを見るとき",
+          "調節が必要な場合がある"
+        ],
+        [
+          "近くを見るとき",
+          "より強い調節が必要"
+        ]
+      ]
     }
   ]
 }

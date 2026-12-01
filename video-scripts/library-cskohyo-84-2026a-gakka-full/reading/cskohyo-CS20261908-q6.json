@@ -121,7 +121,7 @@
       "id": "s9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。確立した根治療法があり、抗線維化薬が有効である。",
+      "say": "正解は5番。適切でないのは、じん肺に確立した根治療法があるという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "じん肺で生じた線維化を元に戻す確立した根治療法はありません。",
+      "say": "5番は、抗線維化薬で根本から治せるとしています。じん肺は、吸い込んだ粉じんにより肺の組織が変わる病気です。硬く変わった肺を元に戻す治療は確立しておらず、症状や合併症への治療と、これ以上粉じんを吸わない対策が重要です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。作業によって粉じんを長期に吸入すると、肺内に蓄積した粒子によって肺に慢性的な変化が起こり、じん肺を発症します。",
+      "say": "1番の粉じんを長い間吸い込むと、肺にたまって発症の原因になります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。肺内の線維化により肺が硬くなると、呼吸に必要な肺の拡張が妨げられ、息切れなどの症状が現れることがあります。",
+      "say": "2番の線維増殖とは、肺の中に硬い組織が増えることです。肺が膨らみにくくなり、呼吸が苦しくなります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ばく露が終わっても肺に残った粉じんによる反応が続くため、線維化や呼吸機能低下が進行することがあります。",
+      "say": "3番の粉じんを吸う仕事を離れても、肺に残った粉じんの影響で症状が進むことがあります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -163,7 +163,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。胸部エックス線写真はじん肺の評価に用いられます。必要に応じてCTでも病変の有無や分布を確認します。",
+      "say": "4番の胸部エックス線やシーティーは、肺にできた影や組織の変化を確認するために使います。",
       "transform_codes": [
         "label"
       ],
@@ -173,7 +173,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "粉じんばく露の防止や合併症の管理などが中心です。",
+      "say": "じん肺は作業を離れた後も進むことがあるため、粉じんの吸入を防ぎ、健康状態を継続して確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -184,7 +184,7 @@
       "verdict": "incorrect",
       "judgement_span": "長期間にわたり粉じんを吸入することで発症する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -192,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "肺内で線維増殖が起こり、肺が硬くなって呼吸が困難になる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
     },
     {
@@ -214,9 +214,9 @@
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "確立した根治療法があり、抗線維化薬が有効である。",
-      "error_span": "確立した根治療法があり、抗線維化薬が有効である。",
-      "reason_mode": "brief",
+      "judgement_span": "確立した根治療法があり",
+      "error_span": "確立した根治療法があり",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     }
   ],
@@ -231,6 +231,34 @@
     {
       "claim": "じん肺で生じた線維化を元に戻す確立した根治療法はありません。粉じんばく露の防止や合併症の管理などが中心です。",
       "source": "https://www.mhlw.go.jp/content/11201250/001640056.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "じん肺の経過",
+      "rows": [
+        [
+          "原因",
+          "粉じんを長期に吸入"
+        ],
+        [
+          "肺の変化",
+          "線維化で硬くなる"
+        ],
+        [
+          "治療",
+          "症状や合併症に対応"
+        ]
+      ]
     }
   ]
 }

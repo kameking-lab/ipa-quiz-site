@@ -122,7 +122,7 @@
       "id": "s9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。イ、ロ、ニです。",
+      "say": "正解は2番。正しいのは、局所振動のイ、血管と神経の障害のロ、振動ばく露量のニです。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "手持ち工具による局所振動で末梢循環や末梢神経に障害が起こります。",
+      "say": "2番は、手などへの局所振動と、末梢の血行や神経の障害、日振動ばく露量による管理です。レイノー現象では、指の血管が縮んで血流が減り、指が白くなります。骨の障害とするハが違います。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。イ、ロは局所振動障害の説明です。ハはレイノー現象を骨障害としており、正しいニを含んでいません。",
+      "say": "1番のイとロは適切ですが、レイノー現象を骨の障害とするハを含み、ばく露量を管理するニがありません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。レイノー現象は末梢循環の障害であり骨障害ではありません。末梢神経障害や日振動ばく露量に触れたロとニも正しい記述です。",
+      "say": "3番のイの局所振動は合いますが、ハの骨障害という説明が違い、ロとニも必要です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。末梢循環、神経の障害とばく露量による管理は正しいですが、局所振動によるとするイも正しい記述です。",
+      "say": "4番の血流と神経のロ、ばく露量のニは合います。工具を持つ手などに振動が伝わるイも必要です。",
       "transform_codes": [
         "format"
       ],
@@ -166,7 +166,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。日振動ばく露量での管理は適切です。レイノー現象は末梢循環の障害で、局所振動や末梢障害に関するイとロも該当します。",
+      "say": "5番のニは合いますが、ハはレイノー現象の説明が違い、イとロも必要です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -174,7 +174,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "作業では日振動ばく露量エー、8を基に時間を管理します。",
+      "say": "振動障害では、指の色の変化は血流、しびれは神経に注目し、作業では1日当たりの振動ばく露量を把握します。",
       "transform_codes": [
         "label",
         "format"
@@ -187,7 +187,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "イロハ",
-      "error_span": "イロハ",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -196,31 +196,31 @@
       "verdict": "correct",
       "judgement_span": "イロニ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イハ",
-      "error_span": "イハ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ロニ",
-      "error_span": "ロニ",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ハニ",
-      "error_span": "ハニ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s14"
     }
   ],
@@ -245,6 +245,38 @@
     {
       "claim": "手持ち工具による局所振動で末梢循環や末梢神経に障害が起こります。作業では日振動ばく露量A(8)を基に時間を管理します。",
       "source": "https://www.mhlw.go.jp/web/t_doc?dataId=00tb5544&dataType=1&pageNo=1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "振動工具による障害",
+      "rows": [
+        [
+          "イ：振動の届く範囲",
+          "手や腕への局所振動"
+        ],
+        [
+          "ロ：末梢の障害",
+          "血流低下、しびれ"
+        ],
+        [
+          "ハ：レイノー現象",
+          "血管が縮み指が白くなる"
+        ],
+        [
+          "ニ：作業管理",
+          "日振動ばく露量 A(8)"
+        ]
+      ]
     }
   ]
 }

@@ -120,7 +120,7 @@
       "id": "s9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。電離放射線による白内障は、確定的影響であり、急性障害に分類されるです。",
+      "say": "正解は2番。誤りは、放射線による白内障を急性障害とする記述です。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "放射線白内障はしきい線量のある組織反応に当たりますが、発症は被ばくから時間を経て起こるため晩発影響です。",
+      "say": "2番は、白内障はしきい値のある影響ですが、被ばく直後の急性障害と分類しています。白内障は目の水晶体が濁る症状で、被ばくして時間がたってから現れる晩発障害に分類します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -138,7 +138,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。リンパ球は放射線感受性が高い細胞の一つです。放射線被ばくの影響で末梢血のリンパ球数が減少することがあります。",
+      "say": "1番のリンパ球は免疫を担う細胞です。放射線の影響を受けやすい細胞の一つです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -146,7 +146,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。白血病は放射線被ばくによって増加し得る悪性新生物です。放射線防護上は確率的影響に分類されます。",
+      "say": "3番の悪性新生物とは、がんのことです。白血病には放射線被ばくによって起きるものがあります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -154,7 +154,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。放射線防護では、がんなどの確率的影響にしきい値を設けず、線量の増加に応じて発生確率が高まると扱います。",
+      "say": "4番の放射線防護では、がんなどの確率的影響は、ここから下なら起きないというしきい値を設けずに考えます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -162,7 +162,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。胎児は組織が発達する時期にあり、発育段階により影響は異なりますが、放射線の影響を受けやすい時期があります。",
+      "say": "5番の胎児は細胞の分裂や成長が盛んなため、放射線の影響を受けやすくなります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -170,7 +170,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "放射線白内障はしきい線量のある組織反応に当たりますが、発症は被ばくから時間を経て起こるため晩発影響です。",
+      "say": "しきい値があるかと、症状が早く出るかは、放射線の影響を分ける別々の基準です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -181,15 +181,15 @@
       "verdict": "incorrect",
       "judgement_span": "電離放射線に対する感受性が高い細胞として、リンパ球などの免疫細胞が挙げられる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "電離放射線による白内障は、確定的影響であり、急性障害に分類される。",
-      "error_span": "電離放射線による白内障は、確定的影響であり、急性障害に分類される。",
-      "reason_mode": "brief",
+      "judgement_span": "急性障害",
+      "error_span": "急性障害",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
@@ -197,7 +197,7 @@
       "verdict": "incorrect",
       "judgement_span": "被ばくにより引き起こされる悪性新生物の一つとして、白血病が挙げられる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
     },
     {
@@ -221,6 +221,34 @@
     {
       "claim": "放射線白内障はしきい線量のある組織反応に当たりますが、発症は被ばくから時間を経て起こるため晩発影響です。",
       "source": "https://www.env.go.jp/chemi/rhm/basic_data.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "放射線による白内障",
+      "rows": [
+        [
+          "影響を受ける部位",
+          "水晶体"
+        ],
+        [
+          "線量に着目",
+          "しきい値のある組織反応"
+        ],
+        [
+          "発症時期に着目",
+          "晩発障害"
+        ]
+      ]
     }
   ]
 }

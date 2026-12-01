@@ -122,7 +122,7 @@
       "id": "s9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。面体内の試験物質の濃度、ビー、の比、ビー割るエーである。",
+      "say": "正解は4番。適切でないのは、フィットファクタを面体の内側の濃度割る外側の濃度とする記述です。",
       "transform_codes": [
         "formula",
         "label",
@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "フィットファクタは、面体外の濃度エーを面体内の濃度ビーで割ったエー割るビーです。",
+      "say": "4番は、内側のビーを外側のエーで割るとしています。フィットファクタは外側の濃度を内側の濃度で割った値です。マスクがよく密着するほど内側に入る量が減るので、値は大きくなります。",
       "transform_codes": [
         "formula",
         "label"
@@ -145,7 +145,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。フィットテストは顔に密着して使う面体が、その着用者の顔に十分に密着し、漏れを抑えられるか評価する検査です。",
+      "say": "1番の面体が顔に密着しているか、人の感覚だけでなく一定の手順で調べるのがフィットテストです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -153,7 +153,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ルーズフィット形のフードやフェイスシールドには、顔との密着を前提とする面体に対するフィットテストを行いません。",
+      "say": "2番のフードやフェイスシールドは、顔に密着する面体の検査の対象外です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -161,7 +161,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。定量的フィットテストでは濃度を機器で測定し、定性的フィットテストでは甘味や苦味などを知覚するかで漏れを確認します。",
+      "say": "3番の定量的試験は装置で漏れを測り、定性的試験では甘味や苦味などを感じるかで漏れを調べます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -169,7 +169,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。定量的フィットテストでは、測定したフィットファクタが、保護具の種類などに応じた要求値を満たすかで判定します。",
+      "say": "5番の定量的試験では、得られた値が要求フィットファクタ以上のときに合格します。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -177,7 +177,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "外の濃度に比べ内が低いほど値は大きくなります。",
+      "say": "外側に対して内側がどれだけ低いかを、外側を分子にした比で表します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -196,7 +196,7 @@
       "verdict": "incorrect",
       "judgement_span": "フード又はフェイスシールドからなる呼吸用保護具は、フィットテストの対象外である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -204,15 +204,15 @@
       "verdict": "incorrect",
       "judgement_span": "フィットテストには、試験物質の漏れ量を計測装置で測定する定量的フィットテストと、試験物質の甘味、苦味等を利用し、漏れを被験者の感覚で測定する定性的フィットテストがある。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "フィットファクタとは、面体外の試験物質の濃度（A）に対する、面体内の試験物質の濃度（B）の比（B / A）である。",
-      "error_span": "フィットファクタとは、面体外の試験物質の濃度（A）に対する、面体内の試験物質の濃度（B）の比（B / A）である。",
-      "reason_mode": "brief",
+      "judgement_span": "比（B / A）",
+      "error_span": "比（B / A）",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
@@ -250,6 +250,43 @@
     {
       "claim": "フィットファクタは、面体外の濃度Aを面体内の濃度Bで割ったA/Bです。外の濃度に比べ内が低いほど値は大きくなります。",
       "source": "https://www.mhlw.go.jp/content/11300000/001100842.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "calc",
+      "title": "フィットファクタの式",
+      "rows": [
+        [
+          "A",
+          "面体の外の濃度"
+        ],
+        [
+          "B",
+          "面体の中の濃度"
+        ],
+        [
+          "フィットファクタ",
+          "A ÷ B"
+        ],
+        [
+          "合格",
+          "要求フィットファクタ以上"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "A：面体の外",
+        "B：面体の中"
+      ]
     }
   ]
 }

@@ -120,7 +120,7 @@
       "id": "s9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。ヒュームは、粒径が極めて小さいために、空気中の濃度が高いときであっても凝集しない。",
+      "say": "正解は5番。誤りは、ヒュームの粒子は空気中で凝集しないという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "ヒュームの一次粒子は細かく、空中で衝突すれば凝集します。",
+      "say": "5番は、とても小さい粒子なので、濃度が高くてもまとまらないとしています。ヒュームは蒸気が冷えてできた細かい固体の粒子です。粒子が多いと衝突する機会が増え、くっついて大きな粒になることがあります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -138,7 +138,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ガスは拡散して薄まりますが、空気の入れ替わりが乏しい場所に漏れると、作業者がいる空間に滞留するおそれがあります。",
+      "say": "1番の漏れたガスは空気に広がりますが、風が通りにくい場所では外へ出にくく、たまることがあります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -146,7 +146,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。一般的な有機溶剤蒸気は空気より重いものが多く、通風の状態や発散源の位置によっては低い場所にたまりやすくなります。",
+      "say": "2番の有機溶剤の蒸気は、一般に同じ体積の空気より重くなります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -154,7 +154,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ミストは液体の微粒子です。粒径が大きい粒子は沈降し、小さな粒子は浮遊した後に凝集したり蒸発したりする場合があります。",
+      "say": "3番のミストは液の粒です。大きい粒は落ちやすく、小さい粒は浮いている間にまとまったり、蒸発したりします。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -162,7 +162,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。風などの影響が小さいと、大きな粉じんは発生源の近くで沈降しやすく、小さな粉じんはより遠くまで運ばれます。",
+      "say": "4番の粉じんでは大きな粒が近くに落ちやすく、細かい粒が遠くまで運ばれます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -170,7 +170,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "濃度が高いと粒子どうしが出会う頻度も高くなります。",
+      "say": "空気中の粒は、落ちるほかに、粒同士が衝突してまとまることもあります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -181,7 +181,7 @@
       "verdict": "incorrect",
       "judgement_span": "ガスは、発散後比較的速やかに拡散して希釈されるが、設備に囲まれた場所など通風の良くないところで漏えいが起きると滞留する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -189,7 +189,7 @@
       "verdict": "incorrect",
       "judgement_span": "有機溶剤の蒸気は、一般に、空気より比重が大きい。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -211,9 +211,9 @@
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "ヒュームは、粒径が極めて小さいために、空気中の濃度が高いときであっても凝集しない。",
-      "error_span": "ヒュームは、粒径が極めて小さいために、空気中の濃度が高いときであっても凝集しない。",
-      "reason_mode": "brief",
+      "judgement_span": "凝集しない",
+      "error_span": "凝集しない",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     }
   ],
@@ -221,6 +221,34 @@
     {
       "claim": "ヒュームの一次粒子は細かく、空中で衝突すれば凝集します。濃度が高いと粒子どうしが出会う頻度も高くなります。",
       "source": "https://anzeninfo.mhlw.go.jp/user/anzen/kag/kagaku_index.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "空気中の有害物質",
+      "rows": [
+        [
+          "ガス",
+          "通風が弱いとたまることがある"
+        ],
+        [
+          "ミスト",
+          "液体の粒。沈降・凝集・蒸発"
+        ],
+        [
+          "ヒューム",
+          "細かい固体の粒。凝集する場合がある"
+        ]
+      ]
     }
   ]
 }

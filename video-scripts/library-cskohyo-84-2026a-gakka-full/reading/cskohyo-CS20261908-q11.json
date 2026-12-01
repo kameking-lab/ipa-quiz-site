@@ -122,7 +122,7 @@
       "id": "s9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ロ、ハ、ニです。",
+      "say": "正解は4番。公式正答は、暑熱順化のロ、水分と塩分の補給のハ、報告体制のニです。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "公式正答はロ、ハ、ニです。暑熱順化の有無によって基準値が異なり、水分と塩分の補給や熱中症を早く報告できる体制が予防につながります。",
+      "say": "4番は、ロ、ハ、ニの組合せです。暑熱順化は、体が暑い環境に慣れることです。汗で失う水分と塩分を補い、対象の暑い作業では、症状を早く伝える体制を整えます。",
       "transform_codes": [
         "format"
       ],
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。公式正答はイを含みません。ダブリュービージーティーの算定には自然湿球温度と黒球温度を用い、日射がある場合には乾球温度も用います。",
+      "say": "1番のイは暑さ指数を3要素で構成するとしています。試験ではイを含めません。実際の算定には自然湿球温度と黒球温度を使い、日射がある場合には乾球温度も加えます。",
       "transform_codes": [
         "label"
       ],
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。熱痙攣の予防に関するハは適切ですが、暑熱順化に関するロと、報告体制を整えるべき作業を示したニも選びます。",
+      "say": "2番のイとハでは、水分と塩分を補うハに加えて、暑さに慣れているかで基準が変わるロと、報告体制のニが必要です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -160,7 +160,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ニは対象作業で報告体制の整備が求められることを示します。暑熱順化の扱いと熱痙攣の予防に関するロ、ハも適切です。",
+      "say": "3番のイとニでは、報告体制を求めるニに加えて、暑熱順化のロと熱けいれんを予防するハも必要です。",
       "transform_codes": [
         "format"
       ],
@@ -170,7 +170,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。ロとニは適切です。発汗などで失われた水分、塩分を補うことも、熱痙攣を防ぐ対策の一つです。",
+      "say": "5番のロとニは適切です。汗で失った水分と塩分を補うハも選びます。",
       "transform_codes": [
         "format"
       ],
@@ -180,7 +180,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "暑熱順化の有無によって基準値が異なり、水分と塩分の補給や熱中症を早く報告できる体制が予防につながります。",
+      "say": "暑さへの慣れ、汗で失ったものの補給、症状に気づいたときの報告を、それぞれ熱中症対策に結び付けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -190,7 +190,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "イロハ",
-      "error_span": "イロハ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s11"
     },
@@ -198,7 +198,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "イハ",
-      "error_span": "イハ",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -206,8 +206,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イニ",
-      "error_span": "イニ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -222,8 +222,8 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ロニ",
-      "error_span": "ロニ",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s14"
     }
   ],
@@ -248,6 +248,38 @@
     {
       "claim": "公式正答はロ・ハ・ニです。暑熱順化の有無によって基準値が異なり、水分と塩分の補給や熱中症を早く報告できる体制が予防につながります。",
       "source": "https://www.mhlw.go.jp/bunya/roudoukijun/anzeneisei33/"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "熱中症の予防と報告",
+      "rows": [
+        [
+          "ロ：暑熱順化",
+          "暑さへの慣れで基準値が異なる"
+        ],
+        [
+          "ハ：熱けいれん",
+          "水分と塩分を補給"
+        ],
+        [
+          "ニ：暑さの条件",
+          "WBGT 28 ℃以上 または 気温31 ℃以上"
+        ],
+        [
+          "ニ：作業時間",
+          "連続1時間以上 または 1日4時間超"
+        ]
+      ]
     }
   ]
 }

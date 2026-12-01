@@ -122,7 +122,7 @@
       "id": "s9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ロ、ハ、ニです。",
+      "say": "正解は4番。指針と合うのは、ロ、ハ、ニです。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "衛生委員会で受検しない選択や不利益防止を審議し、医師に勤務情報を提供します。",
+      "say": "4番は、受検の選択や不利益の防止を審議するロ、医師へ勤務情報を渡すハ、集団分析の扱いを述べたニです。ストレスチェックの主な目的は、本人の気づきと職場の改善で、不調が起きる前に予防することです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ストレスチェックの目的を二次予防とするイは適切ではありません。制度は本人の気付きや職場改善による一次予防を重視します。",
+      "say": "1番の全項目を選んでいますが、イは早期発見を目的とする二次予防が中心としています。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ロとハは適切ですが、二次予防を目的とするイは該当しません。また、集計結果の提供に関するニも適切です。",
+      "say": "2番のイ、ロ、ハでは、二次予防を中心とするイが違い、集団分析を述べるニも必要です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。集団の分析結果に関するニは適切ですが、制度は一次予防を重視します。衛生委員会での審議と医師への情報提供も必要です。",
+      "say": "3番のイとニでは、イが制度の目的を取り違え、委員会の審議や医師に渡す勤務情報も抜けています。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -164,7 +164,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。調査審議と面接指導医への情報提供の記述は適切です。10人以上の集団分析結果の取扱いに関するニも該当します。",
+      "say": "5番のロとハに加え、集計の単位が10人以上であれば個人の同意を取得する必要はないとするニも適切です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -172,7 +172,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "原則10人以上の集団分析結果の提供には個人の同意は不要です。",
+      "say": "本人の気づきと職場の改善を中心に据え、受検の選択や結果を扱うときのルールを守ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -182,15 +182,15 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "イロハニ",
-      "error_span": "イロハニ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "イロハ",
-      "error_span": "イロハ",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -198,8 +198,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イニ",
-      "error_span": "イニ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -207,14 +207,14 @@
       "verdict": "correct",
       "judgement_span": "ロハニ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ロハ",
-      "error_span": "ロハ",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     }
@@ -235,6 +235,38 @@
     {
       "claim": "衛生委員会で受検しない選択や不利益防止を審議し、医師に勤務情報を提供します。原則10人以上の集団分析結果の提供には個人の同意は不要です。",
       "source": "https://www.mhlw.go.jp/bunya/roudoukijun/anzeneisei12/"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "ストレスチェック指針",
+      "rows": [
+        [
+          "制度の中心",
+          "不調を防ぐ1次予防"
+        ],
+        [
+          "ロ：審議",
+          "受検の選択、不利益取扱いの防止"
+        ],
+        [
+          "ハ：医師への情報",
+          "労働時間や作業負荷など"
+        ],
+        [
+          "ニ：集団分析",
+          "10人以上なら個別同意は不要"
+        ]
+      ]
     }
   ]
 }
