@@ -1777,7 +1777,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "経理とITの知識を有する経営者直轄組織の従業員"
     },
     "answer": "エ",
-    "explanation": "正解はエ。監査人には対象業務を理解する能力と、監査対象から独立した立場が必要である。開発・運用・利用に直接関わる人より、経理とITの知識をもち、対象部門と独立した組織の人が適切である。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=23)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "エは経理とITの知識があり、監査対象から独立した経営者直轄の組織に所属しているため適切です。アは監査するシステムを運用し、イはそのシステムを開発した委託会社に所属し、ウは業務でそのシステムを利用しています。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=23)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q051.webp"
@@ -1812,7 +1812,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "会計システムの再構築を担当するB社の品質管理責任者"
     },
     "answer": "ア",
-    "explanation": "正解はア。品質管理手続を監査する人は、その手続の実施を担う人から独立している必要がある。再構築に関与しないA社の管理部門のリーダーが該当する。発注側のプロジェクト責任者も監査対象の当事者である。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=24)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "品質管理の手続を客観的に検証するには、再構築プロジェクトに関与していないアが適切です。イは発注側の管理責任者、ウは委託先の開発責任者、エは委託先の品質管理の責任者です。いずれも監査対象のプロジェクトに関わっています。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=24)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q052.webp"
@@ -1847,7 +1847,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "組織の業務がITに大きく依存すると，内部統制の目的を達成することが難しくなる。"
     },
     "answer": "イ",
-    "explanation": "正解はイ。ITへの対応は組織の目標や業務に合わせて行うもので、新規システムの導入を一律に求めるものではない。ITによって全てのミスがなくなるわけではなく、自動化だけで業務変更が容易になるとも限らない。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=24)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "イのように、既存のITの用途や利用範囲を変えて組織の目的を達成できるなら、新規導入や更新が必須とは限りません。アのように全てのミスを防げるわけではなく、ウのように自動化で変更が容易になる保証もありません。エのようにITへの依存だけで内部統制の目的を達成しにくいとは判断できず、依存に応じて統制を設計します。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=24)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q053.webp"
@@ -1882,7 +1882,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "60"
     },
     "answer": "ア",
-    "explanation": "正解はア。導入前の総対応時間を100とすると、グループAは60、Bは40である。Aだけが50%短縮するので導入後は30＋40＝70になる。総時間は100から70へ減るため、短縮率は30%である。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=25)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "導入前の時間を100とするとAが60、Bが40です。導入後はAが60×(1－0.50)＝30、Bは40のままなので、全体で70です。短縮率は(100－70)÷100×100＝30%でアです。イの40%はAの件数割合80%を使った値、ウの50%はAだけの短縮率、エの60%は導入前にAが占める時間の割合です。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=25)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q054.webp"
@@ -1918,7 +1918,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "c"
     },
     "answer": "ア",
-    "explanation": "正解はア。必要な技能に不足があれば、教育・訓練を計画して補うaが適切である。必要技能より人数確保を常に優先するbは不適切。役割と責任は計画段階で明確にする必要があるため、開始後まで決めないcも適切ではない。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=26)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "必要な技能を持たない要員には教育・訓練を計画するaが適切なのでアです。bは人数を常に優先して必要な技能を確保できないおそれがあり、cは着手前に決めるべき役割と責任の確定を先送りします。イはbとc、ウはcを含み、エは不適切なcだけです。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=26)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q055.webp"
@@ -1953,7 +1953,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "PLC"
     },
     "answer": "ア",
-    "explanation": "正解はア。BLEはBluetooth Low Energyで、省電力通信に向く仕様である。IrDAは赤外線、NFCは近距離無線通信、PLCは電力線通信であり、Bluetoothの省電力仕様ではない。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=27)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "アのBLEはBluetooth Low Energyの略で、センサーなどが少ない電力で通信するためのBluetoothの仕様です。イのIrDAは赤外線、ウのNFCはごく近距離の無線通信、エのPLCは電力線を使う通信方式です。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=27)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q056.webp"
@@ -1988,7 +1988,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "Webサーバのコンテンツが検索結果の上位に表示されるように，そのWebサーバが管理するコンテンツを書き換える。"
     },
     "answer": "イ",
-    "explanation": "正解はイ。HTTPプロキシは、クライアントに代わってWebサーバへ接続し、要求と応答を中継する。IPアドレスの割当てはDHCP、名前からIPアドレスを調べるのはDNSの役割である。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=27)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "イのHTTPプロキシは、クライアントに代わってWebサーバに接続し、HTTPの要求と応答を中継します。アはIPアドレスの割当て、ウはURLに含まれる名前からIPアドレスを調べる名前解決、エは検索順位を意識したWebコンテンツの調整です。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=27)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q057.webp"
@@ -2023,7 +2023,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "ホスト名やドメイン名と，MACアドレスを対応付ける仕組みである。"
     },
     "answer": "ウ",
-    "explanation": "正解はウ。DNSは、ドメイン名やホスト名をIPアドレスなどの情報に対応付ける仕組みである。アはDHCP、イは通信の暗号化の説明である。MACアドレスへの対応付けとは異なる。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=28)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "ウのDNSは、ホスト名やドメイン名をIPアドレスなどの情報に対応付けます。アのIPアドレスなどの自動割当てはDHCPです。イはHTTPSによるWeb通信の保護で、エのMACアドレスは設問のDNSが名前に対応付けるIPアドレスとは異なります。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=28)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q058.webp"
@@ -2058,7 +2058,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "不定期かつ抜き打ちでの実施を原則とする。"
     },
     "answer": "ア",
-    "explanation": "正解はア。内部監査では、規格と組織自身の要求事項への適合性に加え、有効に運用されているかを確認する。前回の結果も監査計画に生かす。抜き打ちだけを原則とするものではない。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=28)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "アの内部監査では、JIS Q 27001と組織自身の要求事項への適合性を確認し、ISMSが有効に運用されているかも評価します。イは規格の要求を除外しており、ウは監査計画で前回の結果を利用しない点が誤りです。エの抜き打ち監査だけを原則とするのではなく、計画した間隔で行います。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=28)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q059.webp"
@@ -2093,7 +2093,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "ファイルをPC間で転送する。"
     },
     "answer": "エ",
-    "explanation": "正解はエ。FTPはFile Transfer Protocolで、ネットワーク上でファイルを転送する。時刻同期はNTP、電子メールの転送はSMTP、接続設定の自動割当てはDHCPの役割である。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=28)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "エのFTPはFile Transfer Protocolの略で、ネットワークを通じてファイルを送受信します。アの時刻同期にはNTP、イの電子メールの転送にはSMTP、ウのIPアドレスなどの自動割当てにはDHCPを使います。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=28)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q060.webp"
@@ -2128,7 +2128,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "データベースの表の索引を作成し，検索時には索引を使用する。"
     },
     "answer": "ウ",
-    "explanation": "正解はウ。トランザクションは一まとまりの処理であり、全部成功すればコミット、失敗すればロールバックする。複製はレプリケーション、操作の記録はログ、索引は検索を高速化する仕組みである。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=29)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "ウのトランザクションは、一連の処理をひとまとまりとして扱い、すべて成功すれば確定し、途中で失敗すれば巻き戻します。アはレプリケーション、イは操作のログ記録、エは検索を高速化するインデックスの利用です。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=29)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q061.webp"
@@ -2163,7 +2163,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "a：補助記憶，b：論理的，c：物理的"
     },
     "answer": "ア",
-    "explanation": "正解はア。仮想記憶は、主記憶装置の物理的な容量だけに縛られない論理的なアドレス空間をプログラムに提供する。必要な部分を補助記憶との間で入れ替えるなどして、論理上の空間と実際の配置を対応付ける。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=29)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "仮想記憶は、搭載された主記憶の物理的な容量に直接制約されない論理的なアドレス空間を、プログラムに提供します。よってアです。イとエは物理的な容量と論理的な空間の関係を逆にしています。ウとエの補助記憶装置は、主記憶に収まりきらない内容を退避させる先などに使います。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=29)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q062.webp"
@@ -2198,7 +2198,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "睡眠時間"
     },
     "answer": "ウ",
-    "explanation": "正解はウ。時刻は差に意味がある間隔尺度である。血液型は分類だけの名義尺度、学年は順序尺度、睡眠時間は0を基準に比も解釈できる比例尺度に当たる。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=30)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "同じ日の時刻なら10時と12時の差は2時間と読めますが、12時が6時の2倍という意味はありません。ウの時刻は間隔尺度です。アの学年は順序尺度、イの血液型は名義尺度、エの睡眠時間は0時間を基準に比を考えられる比例尺度です。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=30)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q063.webp"
@@ -2233,7 +2233,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "ブラウザとWebサーバ間で，データを暗号化して安全に送受信するためのプロトコル"
     },
     "answer": "イ",
-    "explanation": "正解はイ。RSSはWebサイトの見出し、要約、リンクなどを配信するための形式で、更新情報の取得に利用する。デザインを定めるCSSや、暗号化通信の仕組みとは異なる。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=30)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "イのRSSは、Webページの更新情報を見出し、リンク、要約などの形で配信する書式です。アは表示の体裁を指定するCSS、ウはブックマークを他者と共有するサービス、エはHTTPSなどで通信を保護する説明です。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=30)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q064.webp"
@@ -2268,7 +2268,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "スキーマ"
     },
     "answer": "ア",
-    "explanation": "正解はア。インデックスは、検索対象の値と格納位置などをまとめた索引であり、表全体を調べる負担を減らす。主キーは行の一意識別、外部キーは表間の参照関係、スキーマはデータ構造の定義である。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=30)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "アのインデックスは、列の値をもとに該当する行の位置を探せるようにした索引で、検索の負担を減らします。イの外部キーは他の表との参照関係、ウの主キーは行の一意な識別、エのスキーマは表や列などの構造を定義します。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=30)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q065.webp"
@@ -2303,7 +2303,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "システム部，人事部"
     },
     "answer": "イ",
-    "explanation": "正解はイ。条件は「失敗したことがある」又は「指定時刻以前に成功したことがある」であり、両方を満たす必要はない。該当するログから従業員の部署番号を取り出し、部署表へ対応付けて重複を除くと、三つの部署が全て残る。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=31)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "失敗は時刻を問わないので、10:00:02の001（営業部）と08:50:42などの003（人事部）が該当します。09:00:00以前の成功には、08:55:48の002（システム部）と08:53:15の003が該当します。重複を除くと三部署のイです。アは人事部、ウはシステム部、エは営業部が抜けています。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=31)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q066.webp"
@@ -2338,7 +2338,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "UPS"
     },
     "answer": "イ",
-    "explanation": "正解はイ。GPUは画像の描画や並列計算を得意とする演算装置である。CGIはWebサーバ側のプログラム連携の仕組み、GUIは画面を使った操作方式、UPSは無停電電源装置を指す。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=32)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "イのGPUは多数の計算を並行して処理でき、画像を描画するための演算を担います。アのCGIはWebサーバと外部プログラムの連携、ウのGUIは画面上の部品を使う操作方式、エのUPSは停電時の電力供給を担う装置です。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=32)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q067.webp"
@@ -2373,7 +2373,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "保守業者がサーバ室で作業した日に，作業員の入退出が適切に記録されていたことを監査する。"
     },
     "answer": "ウ",
-    "explanation": "正解はウ。CSIRTはセキュリティインシデントに対応する組織で、状況分析、影響調査、関係者との調整、被害拡大の防止などを担う。通常の更新作業や独立した監査そのものとは役割が異なる。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=32)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "ウのように、セキュリティ事故が起きたときに影響範囲を調べ、被害の拡大防止を支援するのがCSIRTの活動です。アは日常のシステム保守、イは組織全体の事業継続計画、エは入退室管理に関する独立した監査です。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=32)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q068.webp"
@@ -2408,7 +2408,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "a：利便性，b：可用性"
     },
     "answer": "イ",
-    "explanation": "正解はイ。他人受入率を下げるため判定を厳しくすると、本人を拒否しやすくなり安全性が高まる。本人拒否率を下げるため緩くすると、本人が通りやすくなり利便性が高まる。二つの誤りの率にはトレードオフがある。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=32)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "他人受入率が低いと他人を本人と誤認することが減り、安全性が高まります。本人拒否率が低いと本人が拒否されにくく、利便性が高まるのでイです。アは誤って拒否されにくいことを可用性とし、ウは二つの効果を逆にしています。エはその両方を取り違えています。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=32)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q069.webp"
@@ -2443,7 +2443,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "バッファオーバーフロー"
     },
     "answer": "エ",
-    "explanation": "正解はエ。バッファオーバーフローは、入力を適切に扱えないなどのソフトウェアの欠陥を悪用する。欠陥を修正するパッチの適用が対策になる。他の選択肢には認証の強化や人への対策なども必要である。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=33)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "エのバッファオーバーフローは、ソフトウェアが用意した領域を超えるデータを適切に扱えない欠陥に関わるため、修正パッチの適用で対処できます。アの総当たりとウのパスワードリスト攻撃は認証を保護する対策、イのソーシャルエンジニアリングは人へのなりすましなどへの対策が必要です。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=33)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q070.webp"
@@ -2478,7 +2478,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "a：低い，b：MHz"
     },
     "answer": "エ",
-    "explanation": "正解はエ。周波数が低い電波は障害物の裏側へ回り込みやすい性質をもつ。問題文の700～900という値に対応する単位はMHzであり、この帯域をプラチナバンドと呼んでいる。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=33)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "周波数が低いほど障害物の裏に回り込みやすく、設問のプラチナバンドは700～900MHz帯なのでエです。アとイの「高い」は周波数と回り込みの関係が逆です。アとウのGHzでは700～900MHzを1,000倍した範囲になってしまいます。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=33)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q071.webp"
@@ -2513,7 +2513,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "a：操作，b：対比"
     },
     "answer": "イ",
-    "explanation": "正解はイ。要素を一定のルールに沿ってそろえるのが整列、大きさや強さの差を明確にするのが対比である。関連をまとめる近接、共通の見た目を繰り返す反復と合わせて、情報を伝わりやすくする。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=34)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "一定のルールに沿って要素をそろえるaは整列、大小や強弱の違いを際立たせるbは対比なのでイです。アとウの「価値」は強弱を付ける原則の名称ではなく、ウとエの「操作」は要素を規則的に配置する原則を表していません。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=34)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q072.webp"
@@ -2548,7 +2548,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "a：ゼロデイ攻撃，b：ブルートフォース攻撃，c：DDoS攻撃"
     },
     "answer": "ウ",
-    "explanation": "正解はウ。修正が提供される前の脆弱性を突くaはゼロデイ攻撃。複数端末から大量の通信を送るbはDDoS攻撃。パスワードの候補を網羅的に試すcはブルートフォース攻撃である。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=35)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "aの修正前の脆弱性を狙う攻撃はゼロデイ、bの大量通信で提供を妨げる攻撃はDDoS、cの候補を網羅する攻撃はブルートフォースなのでウです。アとイはaをDDoSとしています。イとエはbをパスワードの試行であるブルートフォースと取り違えています。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=35)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q073.webp"
@@ -2583,7 +2583,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "電子メールやファイルなどのハッシュデータを本人の秘密鍵で暗号化すること"
     },
     "answer": "ア",
-    "explanation": "正解はア。デジタルフォレンジックスは、電子的な証拠を収集・保全・分析する活動である。イは侵入テスト、ウはVPN、エはデジタル署名に関係する説明であり、証拠の調査・保全とは目的が異なる。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=35)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "アのデジタルフォレンジックスは、事件や紛争に備え、削除された記録などの電子的な証拠を収集・保全して分析します。イは脆弱性を検証する侵入テスト、ウは公衆回線を使う仮想専用網、エはデジタル署名に関する説明です。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=35)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q074.webp"
@@ -2618,7 +2618,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "c，e"
     },
     "answer": "ウ",
-    "explanation": "正解はウ。RAM、SSD、USBメモリは半導体メモリを使う。CD-ROMとDVD-RAMは光ディスクである。名称にRAMが入るDVD-RAMを、半導体のRAMと取り違えないようにする。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=36)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "半導体の記憶素子を使うのはRAM（c）、SSD（d）、USBメモリ（e）なのでウです。アとイに含まれるCD-ROM（a）とDVD-RAM（b）はディスクを光学的に読み取る記憶媒体です。エは半導体メモリを使うSSDが抜けています。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=36)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q075.webp"
@@ -2653,7 +2653,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "B4＊(1＋B1)"
     },
     "answer": "ウ",
-    "explanation": "正解はウ。税抜価格は行ごとに変わるのでB4を相対参照にする。税率は複写後も1行目を参照する必要があるため、B$1とする。税込価格は税抜価格×（1＋税率）なので、B4＊(1＋B$1)となる。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=36)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "税込価格は税抜価格×(1＋税率)です。C4から下へ複写するとき、価格のB4はB5、B6と移動し、税率のB$1は1行目のままである必要があるのでウです。アとイは価格の行を4に固定しており、イとエは複写すると税率の参照先も移動します。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=36)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q076.webp"
@@ -2689,7 +2689,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "ボット"
     },
     "answer": "イ",
-    "explanation": "正解はイ。IDSは通信やホストの状態を監視し、侵入の兆候を検知・報告する仕組みである。DMZはネットワークの領域、アンチパスバックは入退室の不正を防ぐ仕組み、ボットは自動動作するプログラムなどを指す。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=37)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "イのIDSはネットワーク通信などを監視し、侵入の兆候を検知して通知します。アのDMZはインターネットと内部ネットワークの間に置く領域、ウのアンチパスバックは入退室の権限の使い回しを抑える仕組み、エのボットは自動で処理を実行するプログラムです。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=37)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q077.webp"
@@ -2724,7 +2724,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "9"
     },
     "answer": "エ",
-    "explanation": "正解はエ。iを1から7まで増やし、3で割った余りが0の値だけを加算する。該当するのは3と6なので、totalValueは0＋3＋6＝9となり、最後に9を出力する。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=37)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "iを1から7まで増やし、3で割った余りが0のときだけ加えます。加えるのはi＝3とi＝6で、0＋3＋6＝9を最後に出力するためエです。アの2は条件を満たす回数、イの3は途中の合計です。ウの7は最後に調べる値ですが、3で割り切れません。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=37)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q078.webp"
@@ -2760,7 +2760,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "複数のファイルを一つのファイルにまとめたもの"
     },
     "answer": "ア",
-    "explanation": "正解はア。サムネイルは元の画像や文書を小さく表示した見本であり、内容を一覧で把握するために使う。イはアイコン、ウはアバター、エはアーカイブの説明である。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=37)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "アのサムネイルは、画像や文書の中身を縮小した見本です。イのアイコンはファイルや機能を示す記号、ウのアバターは利用者の分身となるキャラクター、エのアーカイブは複数のファイルを一つにまとめたものです。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=37)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q079.webp"
@@ -2795,7 +2795,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "畳み込みニューラルネットワーク"
     },
     "answer": "ウ",
-    "explanation": "正解はウ。基盤モデルは大規模で幅広いデータで学習され、追加学習や指示によって様々な用途へ適応できるモデルである。アノテーションはデータへのラベル付け、畳み込みニューラルネットワークはモデル構造の一つを指す。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=38)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "ウの基盤モデルは、大規模かつ幅広いデータで事前に学習し、指示や追加学習などで複数の用途に適応できます。アはデータへの注釈付け、イは専門家の知識などを用いて特定分野で判断するシステム、エは画像処理などに使われるニューラルネットワークの構造です。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=38)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q080.webp"
@@ -2830,7 +2830,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "OCR"
     },
     "answer": "エ",
-    "explanation": "正解はエ。OCRは画像に含まれる文字を認識し、編集や検索のできるテキストへ変換する技術である。CCDは撮像素子、DVIは映像接続の規格、GPUは画像処理などの演算装置を指す。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=38)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "エのOCRは、画像中の文字を認識し、編集や検索ができる文字データに変換します。アのCCDは光を受けて画像を取り込む撮像素子、イのDVIは映像を接続する規格、ウのGPUは画像処理などのための演算装置です。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=38)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q081.webp"
@@ -2865,7 +2865,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "ロールバック"
     },
     "answer": "ウ",
-    "explanation": "正解はウ。レプリケーションはデータを別のデータベースへ複製し、更新を反映して内容を同期させる機能である。バックアップは復旧用の保存、ロールバックは処理前の状態への取消しであり、継続的な同期とは異なる。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=38)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "ウのレプリケーションは、別のデータベースに複製し、その後の更新も反映して内容を同期します。アのアーカイブはデータの長期保管、イのバックアップは障害時に復元するための保存、エのロールバックは処理前の状態への巻戻しです。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=38)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q082.webp"
@@ -2900,7 +2900,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "P：(1)，D：(3)，C：(4)，A：(2)"
     },
     "answer": "ウ",
-    "explanation": "正解はウ。目的と手順を定める(1)がPlan、監視を実行する(3)がDo、第三者が評価する(2)がCheck、問題を是正して方法を変える(4)がActである。実行と評価を取り違えずに対応付ける。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=39)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "目的と手順を定める(1)がPlan、それに従って監視する(3)がDo、結果を客観的に評価する(2)がCheck、問題を是正して監視方法を変える(4)がActなのでウです。アとイは評価を実行段階に置き、イとエは是正を評価段階に置いています。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=39)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q083.webp"
@@ -2935,7 +2935,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "ボトムアップを前提としているので，各職場の管理者によって承認される必要がある。"
     },
     "answer": "イ",
-    "explanation": "正解はイ。方針には、ISMSを継続的に改善する意思を含める。方針は組織の経営として定めるもので、各職場の管理者だけが承認するものではない。必要な利害関係者への伝達も社内だけに限定されない。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=39)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "イのように情報セキュリティ方針には、ISMSを継続的に改善するという約束を含めます。アは必要な外部の利害関係者への伝達を除外しています。ウは適用する組織全体に対する方針を部門だけに限定し、エは経営層が定める方針を現場だけで承認するとしています。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=39)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q084.webp"
@@ -2970,7 +2970,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "4"
     },
     "answer": "イ",
-    "explanation": "正解はイ。初期の誤り率は70%。1回後は70%×0.95＝66.5%なので正解率は33.5%である。2回後は誤り率63.175%、正解率36.825%となり35%を超える。必要な追加学習は最少2回である。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=40)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "初期の誤り率は100%－30%＝70%です。1回後は70%×0.95＝66.5%で正解率33.5%なので、アの1回では不足します。2回後は66.5%×0.95＝63.175%で正解率36.825%となり、35%を超えるのでイです。ウの3回とエの4回は最少回数を超えます。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=40)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q085.webp"
@@ -3006,7 +3006,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "ディープラーニング"
     },
     "answer": "エ",
-    "explanation": "正解はエ。ディープラーニングは、多層のニューラルネットワークを使い、画像などのデータから特徴を学習する。人が特徴を一つずつ設計する代わりに、学習によって識別に有効な表現を獲得できる。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=40)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "エのディープラーニングは、多層のニューラルネットワークを用い、画像の識別に役立つ特徴も学習します。アのラーニングは学習一般を表します。イのアクティブラーニングとウのアダプティブラーニングは、設問の多層モデルによる特徴抽出を指す名称ではありません。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=40)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q086.webp"
@@ -3041,7 +3041,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "有効期間を延長している。"
     },
     "answer": "ウ",
-    "explanation": "正解はウ。CRLは証明書失効リストで、有効期間の途中で失効した証明書を確認するために使う。単に有効期間が満了した証明書の一覧ではなく、期間が残っていても信頼してはいけない証明書を示す。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=40)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "ウのように有効期限が残っていても失効させた証明書が、CRLに載ります。例えば対応する秘密鍵の漏えいが判明した場合です。アの有効期限切れは証明書の記載で確認でき、イの有効期間が無期限であることやエの有効期間の延長は失効リストへの掲載条件ではありません。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=40)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q087.webp"
@@ -3076,7 +3076,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "退職者が，在籍中のアカウントを用いた不正アクセスを行わないように，従業員の退職時にアカウントを削除する。"
     },
     "answer": "イ",
-    "explanation": "正解はイ。部屋への立入りをICカードで管理するイは、物理的な場所への接近を制限する対策である。通信制御やアカウント削除は技術的対策、契約や教育は人的対策に分類できる。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=41)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "イはICカードで部屋に入れる人を制御するため、場所への接近を制限する物理的対策です。アは通信の監視や遮断、エはアカウントの削除という技術的対策です。ウは守秘契約や教育による人的対策です。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=41)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q088.webp"
@@ -3111,7 +3111,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "c，d"
     },
     "answer": "ア",
-    "explanation": "正解はア。aは共通鍵で、bはAさんの秘密鍵で復号できる。dはBさんの公開鍵に対応するためAさんも読める。一方、Bさんの公開鍵で暗号化したcにはBさんの秘密鍵が必要で、Aさんは復号できない。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=41)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "設問の鍵の対応では、aはAさんも持つ共通鍵、bはAさん自身の秘密鍵、dはBさんの公開鍵で処理できるのでアです。イとエに含まれるcにはBさんの秘密鍵が必要で、Aさんは持っていません。ウは処理できるaを落としています。dのような鍵の向きは署名の検証に対応し、内容を秘密にするものではありません。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=41)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q089.webp"
@@ -3146,7 +3146,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "WPA2は，WEPよりも高い信頼性をもつ，無線通信の暗号化技術である。"
     },
     "answer": "エ",
-    "explanation": "正解はエ。この問題では、WEPより強い保護を提供する無線LANの方式としてWPA2を選ぶ。APIやSSHを無線LANの識別子・非表示機能とする説明は誤り。登録した機器だけを許可する機能はMACアドレスフィルタリングである。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=42)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "エのWPA2は無線通信を暗号化し、WEPより強い保護を提供します。アのAPIはソフトウェア間のインタフェースで、無線LANの識別名はSSIDです。イのSSHは遠隔操作などの通信を保護する仕組みです。ウの接続制限はMACアドレスフィルタリングで、VPNは仮想専用網を構成します。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=42)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q090.webp"
@@ -3181,7 +3181,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "リスク対応の選択肢であり，ノートPCの紛失や盗難に備えて社外への持出しをより厳重に管理することは，リスク低減に該当する。"
     },
     "answer": "エ",
-    "explanation": "正解はエ。四つは順番に進める工程ではなく、リスクに応じて選ぶ対応である。持出し管理の強化は発生確率を抑えるリスク低減に当たる。保険によって損失を分担するのは、回避ではなく移転である。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=42)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "PCの持出しを厳しく管理して紛失や盗難の可能性を下げるエは、リスク低減です。アとイの四つの対応は状況に応じて選ぶもので、決まった順序はありません。ウの保険は、損失の負担を保険会社に移すリスク移転です。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=42)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q091.webp"
@@ -3216,7 +3216,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "PCへのログイン時に，パスワードを複数回間違えたら，当該IDをロックする。"
     },
     "answer": "ア",
-    "explanation": "正解はア。ネットワークから切り離したバックアップなら、感染が広がっても復元元を守りやすい。認証強化は侵入防止に役立つが、感染後に暗号化されたデータを元へ戻す手段そのものではない。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=43)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "アではネットワークから切り離したバックアップを確保するため、被害を受けたファイルサーバを復元できます。イの多要素認証とエのログイン失敗時のロックは認証の保護、ウのディスク暗号化はデータの機密性を高める対策で、使えなくなったファイルの復元には使えません。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=43)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q092.webp"
@@ -3251,7 +3251,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "情報システムの弱点を利用した攻撃によって被害を受ける可能性"
     },
     "answer": "ウ",
-    "explanation": "正解はウ。脅威は攻撃や災害など損害を引き起こす原因である。アの弱点は脆弱性、イの確率と規模の組合せはリスクを説明している。原因と弱点、起こり得る損失を分けて考える。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=43)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "ウの脅威は、情報資産に損害をもたらす原因となるものです。アの攻撃者が付け込む弱点は脆弱性です。イは被害の確率と規模で捉えるリスク、エは攻撃によって損害が生じる可能性に着目した記述です。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=43)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q093.webp"
@@ -3286,7 +3286,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "5"
     },
     "answer": "イ",
-    "explanation": "正解はイ。1台の不稼働率は1－0.9＝0.1である。各装置が独立して故障する前提では、n台全て停止する確率は0.1のn乗、システムの稼働率は1－0.1のn乗となる。2台は0.99、3台は0.999なので最少3台である。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=43)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "各装置の故障が独立なら、1台が止まる確率は1－0.9＝0.1で、n台並列の稼働率は1－0.1のn乗です。アの2台では1－0.01＝0.99、イの3台では1－0.001＝0.999です。ウの4台とエの5台は目標を上回りますが、必要な最少台数は3台です。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=43)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q094.webp"
@@ -3322,7 +3322,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "膨大な情報から統計的手法などを用いて，ビジネスに活用できる情報を探索する。"
     },
     "answer": "ウ",
-    "explanation": "正解はウ。設計段階のデータ分析では、業務で必要な項目と、その項目や実体間の関係を整理する。蓄積済みのデータから条件に合う行を検索する処理や、統計的な知見を発見する分析とは目的が異なる。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=44)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "ウは業務に必要なデータ項目とその関連を整理するため、データベースの設計におけるデータ分析です。アは蓄積済みのデータからの情報抽出、イは条件に合う行を選ぶ検索、エは大量のデータから知見を発見する分析です。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=44)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q095.webp"
@@ -3357,7 +3357,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "b，c"
     },
     "answer": "ウ",
-    "explanation": "正解はウ。OSSは個人に限らず企業や団体も開発する。著作権を放棄するものではなく、ライセンスに基づき利用・改変・再配布が認められる。したがってaとcが該当する。再配布時には個々のライセンスの条件も守る。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=44)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "企業や団体が開発したOSSもあるaと、ライセンス条件に従い再配布できるcが適切なのでウです。著作権者がライセンスで利用や再配布を許諾しており、著作権を放棄するbは誤りです。ア、イ、エにはいずれもbが含まれます。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=44)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q096.webp"
@@ -3392,7 +3392,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "c"
     },
     "answer": "ア",
-    "explanation": "正解はア。DoS攻撃で決済処理ができないaは、必要なときにサービスを使えないため可用性の問題である。誤った顧客情報を使うbは完全性、社外秘の漏えいcは機密性が損なわれた事象である。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=44)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "aは決済システムが使えなくなっており、利用できることを指す可用性が損なわれています。aだけのアが適切です。イとウのbは誤ったデータによる完全性の問題、ウとエのcは社外秘の漏えいによる機密性の問題です。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=44)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q097.webp"
@@ -3427,7 +3427,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "5"
     },
     "answer": "ウ",
-    "explanation": "正解はウ。1回の処理で最大の要素を末尾へ移し、対象を1個減らす。問題の終了条件は「要素が残っていない」なので、対象が4個、3個、2個、1個の各場合に処理する。最後の1個でも手順を実行し、合計4回となる。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=45)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "最大値を対象の末尾に移すと、並びは1回目に[27, 12, 33, 42]、2回目は33が既に末尾なので同じ並び、3回目に[12, 27, 33, 42]となります。1個残っていても実行する条件なので4回目を行い、ウです。アの2回とイの3回では対象が残り、エの5回目に入る時点では対象がありません。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=45)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q098.webp"
@@ -3463,7 +3463,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "5,500"
     },
     "answer": "ウ",
-    "explanation": "正解はウ。改善額20万円は10万円以上、短縮3日は7日未満なので賞金は2,000円となる。改善額5万円は10万円未満、短縮14日は7日以上なので1,000円。二つを足した賞金は3,000円である。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=46)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "20万円は10万円以上で、3日は7日未満なので2,000円です。5万円は10万円未満で、14日は7日以上なので1,000円です。合計は2,000＋1,000＝3,000円でウです。アは後者だけ、イは20万円側を10万円未満と誤って判定し500円にした場合で、エは2件の短縮期間を逆に判定したときの合計です。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=46)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q099.webp"
@@ -3499,7 +3499,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "本人が事前に設定した質問とそれに対する答えを用いた認証"
     },
     "answer": "ア",
-    "explanation": "正解はア。SMSを受信できる端末を持っていることを使う認証は、所有物の要素である。虹彩や筆跡・筆圧などの身体・行動の特徴はバイオメトリクス、秘密の質問への答えは知識の要素に分類する。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=47)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "アのSMS認証では、登録した電話番号宛てのコードを受け取れる機器の所持を確認します。イの虹彩は身体的特徴、ウの筆跡や筆圧は行動的特徴を使う生体認証です。エは利用者が覚えている答えを使う知識による認証です。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=47)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q100.webp"
