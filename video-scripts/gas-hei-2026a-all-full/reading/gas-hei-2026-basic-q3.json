@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、2番。ブタンです。",
+      "say": "正解は2番、ブタンです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -129,7 +129,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "同じ1グラムなら分子数はモル質量に反比例する。モル質量はプロパン44、ブタン58、二酸化炭素44、水18、酸素32グラム毎モルで、最大のブタンが最も少ない。",
+      "say": "2番の「ブタン」は、1モルの重さが約58グラムです。同じ1グラムに入る分子の数は、1個が重いほど少なくなります。1番のプロパンと3番の二酸化炭素は約44グラム毎モルです。4番の水は約18、5番の酸素は約32です。これらはブタンより1個が軽く、同じ重さにたくさん入ります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "同じ質量なら、モル質量が大きいほど分子の数は少なくなります。",
+      "say": "同じ質量で分子の数を比べるときは、1モルの質量の大きいほうが少なくなります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -150,7 +150,7 @@
       "verdict": "incorrect",
       "judgement_span": "プロパン",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s10"
       ]
@@ -170,7 +170,7 @@
       "verdict": "incorrect",
       "judgement_span": "二酸化炭素",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s10"
       ]
@@ -180,7 +180,7 @@
       "verdict": "incorrect",
       "judgement_span": "水",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s10"
       ]
@@ -190,7 +190,7 @@
       "verdict": "incorrect",
       "judgement_span": "酸素",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s10"
       ]
@@ -206,6 +206,32 @@
       "literal": "g/mol",
       "meaning": "単位",
       "reading": "グラム毎モル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "分子1 molの質量を比較",
+      "rows": [
+        [
+          "ブタン",
+          "58 g/mol"
+        ],
+        [
+          "プロパン・二酸化炭素",
+          "44 g/mol"
+        ],
+        [
+          "水",
+          "18 g/mol"
+        ],
+        [
+          "酸素",
+          "32 g/mol"
+        ]
+      ],
+      "caption": "どれも1 gで比べる"
     }
   ]
 }

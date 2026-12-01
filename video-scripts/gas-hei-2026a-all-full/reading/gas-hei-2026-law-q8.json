@@ -149,7 +149,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、4番。空欄イ、温度、空欄ロ、規模、空欄ハ、荷重、空欄ニ、溶込みが十分、空欄ホ、設計です。",
+      "say": "正解は4番です。温度、規模、荷重、溶込みが十分、設計です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -157,7 +157,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "五つの語句すべてが技術基準の記述に合う。",
+      "say": "4番の「温度」と「規模」は材料を選ぶ条件です。最高と最低の使用温度で、規模に応じた安全な性質が必要です。「荷重」は使っている間に加わる力で、管などが耐える構造にします。溶接部は「溶込みが十分」で、「設計」で求める強度を満たします。溶込みとは、溶接で母材の内側まで一体化することです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -165,7 +165,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ハとホは合うが、イは温度、ロは規模、ニは溶込みが十分である。",
+      "say": "1番の「最高使用圧力、最低使用圧力」は、ここでの材料の条件が違います。最高と最低の使用温度で判断します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -173,7 +173,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、イは合うが、ロは規模、ハは荷重、ニは溶込みが十分、ホは設計である。",
+      "say": "2番の「最大流量」は違います。構造では使っている間の荷重に耐えることを確認します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -181,7 +181,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、イとロは合うが、ハ、ニ、ホが違う。",
+      "say": "3番の「適切な形状、構造上」は違います。溶込みを十分にし、設計で求める強度以上にします。",
       "transform_codes": [
         "format"
       ],
@@ -191,7 +191,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、ロ、ニ、ホは合うが、イは温度、ハは荷重である。",
+      "say": "5番の「圧力と最大流量」は空欄に合いません。そこには温度と荷重が入ります。",
       "transform_codes": [
         "format"
       ],
@@ -201,7 +201,7 @@
       "id": "s18",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "材料は、実際に使用する条件で安全性を満たす必要があります。",
+      "say": "導管は温度や力に耐える構造とし、溶接部には設計上必要な強度を確保します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -210,8 +210,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "イ：圧力、ロ：設置の場所、ハ：荷重、ニ：適切な形状、ホ：設計",
-      "error_span": "イ：圧力、ロ：設置の場所、ハ：荷重、ニ：適切な形状、ホ：設計",
+      "judgement_span": "イ：圧力",
+      "error_span": "イ：圧力",
       "reason_mode": "brief",
       "covered_by": [
         "s14"
@@ -220,8 +220,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "イ：温度、ロ：設置の場所、ハ：最大流量、ニ：適切な形状、ホ：構造",
-      "error_span": "イ：温度、ロ：設置の場所、ハ：最大流量、ニ：適切な形状、ホ：構造",
+      "judgement_span": "ハ：最大流量",
+      "error_span": "ハ：最大流量",
       "reason_mode": "brief",
       "covered_by": [
         "s15"
@@ -230,8 +230,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "イ：温度、ロ：規模、ハ：最大流量、ニ：適切な形状、ホ：構造",
-      "error_span": "イ：温度、ロ：規模、ハ：最大流量、ニ：適切な形状、ホ：構造",
+      "judgement_span": "ニ：適切な形状、ホ：構造",
+      "error_span": "ニ：適切な形状、ホ：構造",
       "reason_mode": "brief",
       "covered_by": [
         "s16"
@@ -250,8 +250,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "イ：圧力、ロ：規模、ハ：最大流量、ニ：溶込みが十分、ホ：設計",
-      "error_span": "イ：圧力、ロ：規模、ハ：最大流量、ニ：溶込みが十分、ホ：設計",
+      "judgement_span": "イ：圧力、ロ：規模、ハ：最大流量",
+      "error_span": "イ：圧力、ロ：規模、ハ：最大流量",
       "reason_mode": "brief",
       "covered_by": [
         "s17"
@@ -304,6 +304,28 @@
       "literal": "［ロ］",
       "meaning": "空欄のラベル",
       "reading": "空欄ロ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s13",
+      "kind": "table",
+      "title": "ガス工作物の材料と構造",
+      "rows": [
+        [
+          "材料",
+          "最高・最低使用温度、設備の規模に応じる"
+        ],
+        [
+          "構造",
+          "使用中の荷重と圧力に耐える"
+        ],
+        [
+          "溶接",
+          "十分な溶込み、設計上必要な強度"
+        ]
+      ],
+      "caption": "材料・構造・接合で確認することが違う"
     }
   ]
 }

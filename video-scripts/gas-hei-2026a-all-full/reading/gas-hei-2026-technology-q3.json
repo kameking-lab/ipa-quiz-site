@@ -122,7 +122,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、5番。貯槽、ストレージタンク、において、その貯槽の周囲の安全な場所に能力単位ビーー10以上の消火器を3個以上設置したため、防火設備を設けなかったです。",
+      "say": "正解は5番です。消火器があっても、貯槽の防火設備は省けません。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "正答。消火器を3個置くことと貯槽の防火設備を備えることは別の要求であり、防火設備を省略できない。",
+      "say": "5番の「消火器を3個以上置けば防火設備は省ける」は誤りです。持ち運べる消火器を備える条件と、貯槽を火災から守る設備の条件は別です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -138,7 +138,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、この肢は正答ではない。施錠できる障壁構造のボンベハウスは立入防止の措置に該当する。",
+      "say": "1番の「障壁のあるボンベハウスを施錠し、別に柵は設けない」は妥当です。人が自由に入れないようにしています。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -146,7 +146,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、この肢は正答ではない。表示は保安上必要な連絡事項を示せばよく、主任技術者の自宅住所まで要しない。",
+      "say": "2番の「表示に主任技術者の自宅住所を書かない」は妥当です。保安上の連絡に必要なことを示すのが目的です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -154,7 +154,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、この肢は正答ではない。床面積と容器数に応じたビーマイナス10以上の消火器2個を入口付近に備えている。",
+      "say": "3番の「示された容器数と床面積で所定の消火器を2個」は妥当です。この条件で入口近くに備えます。",
       "transform_codes": [
         "format",
         "label"
@@ -165,7 +165,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、この肢は正答ではない。貯槽表面積当たり5リットル割るエムアイエヌ以上の散水能力を備える場合の措置である。",
+      "say": "4番の「貯槽の表面積あたり所定の水量を散水する設備を備え、水消火栓を設けない」は、この条件で認められる扱いです。",
       "transform_codes": [
         "formula",
         "label",
@@ -177,7 +177,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "消火器を3個置くことと貯槽の防火設備を備えることは別の要求であり、防火設備を省略できない。",
+      "say": "消火器を置くことと、貯槽そのものを火災から守ることを分けて考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -186,9 +186,9 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "特定ガス発生設備と調整装置を障壁構造のボンベハウス内に設置し、入口を施錠できるようにしたので、さく、塀等を設けなかった。",
+      "judgement_span": "入口を施錠できるようにした",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s11"
       ]
@@ -196,9 +196,9 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "特定製造所の表示に、ガス主任技術者の自宅住所を記載しなかった。",
+      "judgement_span": "ガス主任技術者の自宅住所を記載しなかった",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s12"
       ]
@@ -206,9 +206,9 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "50kg容器29本2系列を貯蔵する床面積70m2の特定製造所の入口近くに、能力単位Bー10以上の消火器を2個設置した。",
+      "judgement_span": "能力単位Bー10以上の消火器を2個設置",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s13"
       ]
@@ -216,9 +216,9 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "貯蔵能力3tのバルク貯槽に、バルク貯槽の表面積1m²あたり5L/min以上の水量を散水できる散水設備を設置したため、水消火栓は設けなかった。",
+      "judgement_span": "5L/min以上の水量を散水",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s14"
       ]
@@ -226,8 +226,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "貯槽(ストレージタンク)において、その貯槽の周囲の安全な場所に能力単位Bー10以上の消火器を3個以上設置したため、防火設備を設けなかった。",
-      "error_span": "貯槽(ストレージタンク)において、その貯槽の周囲の安全な場所に能力単位Bー10以上の消火器を3個以上設置したため、防火設備を設けなかった。",
+      "judgement_span": "防火設備を設けなかった",
+      "error_span": "防火設備を設けなかった",
       "reason_mode": "detailed",
       "covered_by": [
         "s10"
@@ -279,6 +279,24 @@
       "literal": "t",
       "meaning": "単位",
       "reading": "トン"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "compare",
+      "title": "貯槽の防火",
+      "rows": [
+        [
+          "消火器",
+          "初期消火に使う"
+        ],
+        [
+          "貯槽の防火設備",
+          "火災から貯槽を守る"
+        ]
+      ],
+      "caption": "消火器を備えても防火設備の代用にはできない"
     }
   ]
 }

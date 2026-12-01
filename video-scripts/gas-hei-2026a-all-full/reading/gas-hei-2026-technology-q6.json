@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、3番。調整器容量の選定は、ピーク時平均ガス需要量の1.3倍以上のものを使用するという選択肢です。",
+      "say": "正解は3番です。調整器の容量を、平均需要量の1.3倍とする記述が誤りです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "正答。調整器の能力選定は最高ピーク時の需要量を基準に余裕を持たせるので、ピーク時平均需要量の1.3倍とする記述は誤り。",
+      "say": "3番の「ピーク時の平均の1.3倍を選ぶ」は違います。調整器はガスを必要な圧力まで下げる装置です。平均だけでなく、最も多く使うときの需要を見込んで必要な容量を選びます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、この肢は正答ではない。分離型の一次、二次調整器は中間圧での送出に対応する。",
+      "say": "1番の「一次と二次が分かれた型は中間圧で供給できる」は妥当です。一次で下げた圧力のまま、二次の装置までガスを送れます。",
       "transform_codes": [
         "format"
       ],
@@ -146,7 +146,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、この肢は正答ではない。一体型は二次側で使用圧力まで減圧するため出口は低圧。",
+      "say": "2番の「一体型の出口は低圧」は妥当です。一体になった二次側で、使う圧力まで下げます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -154,7 +154,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、この肢は正答ではない。両型式の出口圧力設定範囲を示した記述である。",
+      "say": "4番の「出口の上限は3.30、下限は2.55キロパスカル」は、示された2種類の一体型の条件に合います。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -162,7 +162,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、この肢は正答ではない。自動切替で残ガスを減らせるため、必要な容器設置本数の抑制につながる。",
+      "say": "5番の「自動で容器を切り替えるので残ガスが少ない」も妥当です。容器を効率よく使えるため、必要な本数を抑えられます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -170,7 +170,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "調整器の能力選定は最高ピーク時の需要量を基準に余裕を持たせるので、ピーク時平均需要量の1.3倍とする記述は誤り。",
+      "say": "圧力を何段で下げるかに加え、ピークに必要な容量を確かめます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -179,7 +179,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "分離型調整器は、一次用調整器と二次用調整器が分離しているため、中間圧による供給方式に使用することができる。",
+      "judgement_span": "中間圧による供給方式に使用",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -189,7 +189,7 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "自動切替式一体型調整器は、二次用調整器が一次用調整器の出口側に直接連結されているか、又は一体に構成されているため、その出口圧力は低圧である。",
+      "judgement_span": "出口圧力は低圧",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -199,8 +199,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "調整器容量の選定は、ピーク時平均ガス需要量の1.3倍以上のものを使用する。",
-      "error_span": "調整器容量の選定は、ピーク時平均ガス需要量の1.3倍以上のものを使用する。",
+      "judgement_span": "ピーク時平均ガス需要量の1.3倍以上",
+      "error_span": "ピーク時平均ガス需要量の1.3倍以上",
       "reason_mode": "detailed",
       "covered_by": [
         "s10"
@@ -209,7 +209,7 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "二段式一体型調整器と自動切替式一体型調整器は、ともに出口圧力の上限値が3.30kPa、下限値が2.55kPaに設定されている。",
+      "judgement_span": "3.30kPa、下限値が2.55kPa",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -219,9 +219,9 @@
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "自動切替式調整器を使用すると、残ガスが極めて少ないことから容器設置本数も少なくてすむ利点がある。",
+      "judgement_span": "残ガスが極めて少ない",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s14"
       ]
@@ -237,6 +237,34 @@
       "literal": "・",
       "meaning": "式・表記の記号",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "compare",
+      "title": "調整器の選定と出口圧力",
+      "rows": [
+        [
+          "容量",
+          "最大の需要を見込む"
+        ],
+        [
+          "分離型",
+          "中間圧で送れる"
+        ],
+        [
+          "所定の一体型の出口",
+          "2.55〜3.30 kPa"
+        ]
+      ],
+      "caption": "容量と出口圧力は別の条件"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "最大ガス消費量を用いた圧力調整器の選定",
+      "source": "https://jlia-spa.or.jp/files/libs/1018/202411111714401789.pdf"
     }
   ]
 }

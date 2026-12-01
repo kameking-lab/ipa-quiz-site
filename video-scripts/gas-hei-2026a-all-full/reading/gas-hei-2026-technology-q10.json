@@ -122,7 +122,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、3番。使用者が所有又は占有する土地と道路との境界線からガスメーターの出側までの導管を灯外内管というという選択肢です。",
+      "say": "正解は3番です。灯外内管は、敷地の境界からメーター手前のガス栓までです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "正答。敷地境界からガスメーター出側まで一括して灯外内管とは呼ばず、灯外内管と灯内内管の境界を区別する。",
+      "say": "3番の「敷地の境界からガスメーターの出側までが灯外内管」は誤りです。灯外内管は、メーターの手前にあるメーターガス栓までです。そこから先の管は、同じ名前では呼びません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -138,7 +138,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、この肢は正答ではない。低圧の区分は0.1メガパスカル未満である。",
+      "say": "1番の「低圧は0.1メガパスカル未満」は正しいです。0.1メガパスカルは100キロパスカルです。",
       "transform_codes": [
         "number_unit"
       ],
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、この肢は正答ではない。特定製造所から中間圧で送り、地点群の整圧器で低圧にする二段減圧の説明である。",
+      "say": "2番の「中間圧で送り、供給先の近くで低圧に下げる」は正しいです。離れた場所で二段階に分けて圧力を下げます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、この肢は正答ではない。使用機器が判明している家庭用の器具別同時使用率の設定である。",
+      "say": "4番の「機器が分かっている場合の器具別同時使用率は0.7」は、家庭用ガス需要を見積もる設問の値に合います。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -164,7 +164,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、この肢は正答ではない。500戸以上の需要家同時使用率の設定値である。",
+      "say": "5番の「500戸以上なら需要家同時使用率27パーセント」も、最大需要量を見積もる設問の値に合います。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -172,7 +172,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "敷地境界からガスメーター出側まで一括して灯外内管とは呼ばず、灯外内管と灯内内管の境界を区別する。",
+      "say": "管の区分の境目は、メーターの手前のガス栓です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -181,7 +181,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "ガスの供給圧力は、高圧、中圧、低圧に3区分され、低圧は0.1MPa(100kPa)未満の圧力をいう。",
+      "judgement_span": "0.1MPa(100kPa)未満",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -191,9 +191,9 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "中間圧(二段減圧)供給方式とは、特定製造所で一次減圧した後、低圧供給方式より高い圧力で送出し、地点群内の整圧器により低圧まで減圧して供給する方式である。",
+      "judgement_span": "地点群内の整圧器により低圧まで減圧",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s12"
       ]
@@ -201,8 +201,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "使用者が所有又は占有する土地と道路との境界線からガスメーターの出側までの導管を灯外内管という。",
-      "error_span": "使用者が所有又は占有する土地と道路との境界線からガスメーターの出側までの導管を灯外内管という。",
+      "judgement_span": "ガスメーターの出側まで",
+      "error_span": "ガスメーターの出側まで",
       "reason_mode": "detailed",
       "covered_by": [
         "s10"
@@ -211,9 +211,9 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "家庭用ガス需要量の算出において用いる器具別同時使用率は、使用ガス機器が判明している場合、0.7とする。",
+      "judgement_span": "使用ガス機器が判明している場合、0.7",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s13"
       ]
@@ -221,7 +221,7 @@
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "最大ガス需要量の算出において用いる需要家同時使用率は、戸数が500以上の場合、27%とする。",
+      "judgement_span": "戸数が500以上の場合、27%",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -244,6 +244,34 @@
       "literal": "kPa",
       "meaning": "単位",
       "reading": "キロパスカル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "steps",
+      "title": "灯外内管の範囲",
+      "rows": [
+        [
+          "始点",
+          "道路と需要家の敷地の境界"
+        ],
+        [
+          "終点",
+          "メーターガス栓"
+        ],
+        [
+          "ガス栓の位置",
+          "メーターの入側"
+        ]
+      ],
+      "caption": "メーター出側までではない"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "敷地境界からメーターガス栓までの灯外内管",
+      "source": "https://www.okagas.co.jp/okagas/wp-content/uploads/2020/12/53756c259809bcd78834d7d7b7a01e9c.pdf#page=4"
     }
   ]
 }

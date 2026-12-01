@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、5番。必要な空気量は、シー がエー がビーの順に多いです。",
+      "say": "正解は5番です。必要な空気が多い順はシー、エー、ビーです。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "必要酸素量7.5大なり5大なり4立方メートルなのでシー大なりエー大なりビー。",
+      "say": "5番の「シー、エー、ビーの順」を確かめます。条件は水素10、メタン2、プロパン1.5立方メートルです。同じ温度と圧力では、反応する分子の数の比を体積比に使えます。水素は体積の半分の酸素が必要で、5立方メートルです。メタンは2倍で4立方メートルです。プロパンは5倍で7.5立方メートルです。空気中の酸素の割合は共通なので、多い順も同じです。",
       "transform_codes": [
         "formula",
         "label",
@@ -154,7 +154,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、エーよりシーの必要酸素量が大きく、ビーはシーより小さい。",
+      "say": "1番の「エーが最大、シーが最小」は違います。プロパンのシーが最も多くなります。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、シーイコール7.5立方メートルがエーイコール5立方メートルを上回る。",
+      "say": "2番の「エーがシーより多い」は逆です。水素のエーは酸素5、プロパンのシーは7.5です。",
       "transform_codes": [
         "formula",
         "label",
@@ -176,7 +176,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ビーイコール4立方メートルはエーイコール5立方メートルより小さい。",
+      "say": "3番の「ビーがエーより多い」は逆です。ビーの必要な酸素は4で、エーの5より少ないです。",
       "transform_codes": [
         "formula",
         "label",
@@ -188,7 +188,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ビーイコール4立方メートルはエーとシーの両方より小さい。",
+      "say": "4番の「ビーがシーより多い」も逆です。ビーは必要な酸素が最も少ない組です。",
       "transform_codes": [
         "formula",
         "label",
@@ -200,7 +200,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "完全燃焼に必要な酸素を先に求めれば、空気量の大小を比較できます。",
+      "say": "まず必要な酸素を、それぞれの気体の体積と反応の比から求めます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -219,8 +219,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "A ＞ C ＞ B",
-      "error_span": "A ＞ C ＞ B",
+      "judgement_span": "A ＞ C",
+      "error_span": "A ＞ C",
       "reason_mode": "brief",
       "covered_by": [
         "s13"
@@ -229,8 +229,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "B ＞ A ＞ C",
-      "error_span": "B ＞ A ＞ C",
+      "judgement_span": "B ＞ A",
+      "error_span": "B ＞ A",
       "reason_mode": "brief",
       "covered_by": [
         "s14"
@@ -239,8 +239,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "B ＞ C ＞ A",
-      "error_span": "B ＞ C ＞ A",
+      "judgement_span": "B ＞ C",
+      "error_span": "B ＞ C",
       "reason_mode": "brief",
       "covered_by": [
         "s15"
@@ -297,6 +297,39 @@
       "literal": "℃",
       "meaning": "単位",
       "reading": "度"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "calc",
+      "title": "完全燃焼に必要な酸素を比較",
+      "rows": [
+        [
+          "A 水素",
+          "10 × 0.5 = 5 m³"
+        ],
+        [
+          "B メタン",
+          "2 × 2 = 4 m³"
+        ],
+        [
+          "C プロパン",
+          "1.5 × 5 = 7.5 m³"
+        ],
+        [
+          "必要空気量の順",
+          "C ＞ A ＞ B"
+        ]
+      ],
+      "caption": "酸素の割合はどれも同じ",
+      "progressive": true,
+      "pinned_numbers": [
+        "A 水素10 m³",
+        "B メタン2 m³",
+        "C プロパン1.5 m³",
+        "0 ℃・0.1 MPa"
+      ]
     }
   ]
 }

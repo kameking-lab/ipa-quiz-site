@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、3番。管内の流れ方には、乱れなくゆっくりと流れている場合と、渦巻きながら速く流れている場合とがあり、前者を整流といい、後者を乱流というという選択肢です。",
+      "say": "正解は3番です。乱れのない流れは層流といいます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "前者は整流ではなく層流。後者の乱流という記述は合う。",
+      "say": "3番の「乱れのない流れを整流と呼ぶ」は違います。流体が層のように流れて混ざりにくいのが層流です。渦ができて不規則に混ざるのが乱流です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、絶対零度は熱力学温度の下限である。",
+      "say": "1番の「絶対零度より低くならない」は、ここで扱う一般の熱力学温度では正しいです。絶対零度は0ケルビンです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、1グラムを1度上げる熱量という比熱の定義に合う。",
+      "say": "2番の「1グラムを1度上げるのに必要な熱が比熱」も妥当です。同じ質量と温度差で、物質ごとに必要な熱を比べます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -154,7 +154,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ふく射は媒質なしで伝わるため真空中でも生じる。",
+      "say": "4番の「ふく射は熱を運ぶ物質を介さない」は正しいです。太陽の熱は、真空の宇宙を通っても伝わります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -162,7 +162,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、真空を基準に測る圧力は絶対圧力である。",
+      "say": "5番の「真空をゼロとする圧力は絶対圧力」も正しいです。大気圧をゼロとするゲージ圧と区別します。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -170,7 +170,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "温度と、温度を変えるために必要な熱量は分けて考えましょう。",
+      "say": "流れの乱れを見て判断する名称は、層流と乱流です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -179,7 +179,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "物質の温度は、絶対零度より低くなることはない。",
+      "judgement_span": "絶対零度より低くなることはない",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -189,7 +189,7 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "ある物質1 gの温度を1 ℃上昇させるのに必要な熱量を、その物質の比熱という。",
+      "judgement_span": "1 gの温度を1 ℃上昇",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -199,8 +199,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "管内の流れ方には、乱れなくゆっくりと流れている場合と、渦巻きながら速く流れている場合とがあり、前者を整流といい、後者を乱流という。",
-      "error_span": "管内の流れ方には、乱れなくゆっくりと流れている場合と、渦巻きながら速く流れている場合とがあり、前者を整流といい、後者を乱流という。",
+      "judgement_span": "前者を整流",
+      "error_span": "前者を整流",
       "reason_mode": "detailed",
       "covered_by": [
         "s10"
@@ -209,7 +209,7 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "ふく射伝熱は、熱媒体を介しない伝熱である。",
+      "judgement_span": "熱媒体を介しない",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -219,7 +219,7 @@
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "完全な真空を0点とした測定圧力を、絶対圧力という。",
+      "judgement_span": "完全な真空を0点",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -237,6 +237,24 @@
       "literal": "℃",
       "meaning": "単位",
       "reading": "度"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "compare",
+      "title": "管の中の流れ",
+      "rows": [
+        [
+          "層流",
+          "層のようにそろって流れる"
+        ],
+        [
+          "乱流",
+          "渦ができ、不規則に混ざる"
+        ]
+      ],
+      "caption": "流れの状態を表す"
     }
   ]
 }

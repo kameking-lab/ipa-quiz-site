@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、4番。200モルです。",
+      "say": "正解は4番、200モルです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -129,7 +129,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "150プラス50イコール200モルで一致する。",
+      "say": "4番の「200モル」を求めます。モルは、分子を決まった数ずつまとめて数える単位です。プロパン6.6キロは6600グラムです。1モルの44グラムで割ると、150モルです。ブタン2.9キロは2900グラムです。1モルの58グラムで割ると50モルです。150と50を足して200モルです。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、50モルはブタンだけの物質量で、プロパン150モルを足していない。",
+      "say": "1番の「50モル」は、ブタンの分だけです。プロパン150モルを加えます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -150,7 +150,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、合計は200モルであり100モルではない。",
+      "say": "2番の「100モル」では、プロパンだけの150モルにも届きません。",
       "transform_codes": [
         "number_unit"
       ],
@@ -160,7 +160,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、150モルはプロパンだけの物質量である。",
+      "say": "3番の「150モル」は、プロパンの分だけです。ブタンの分も必要です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -170,7 +170,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、200モルであり250モルではない。",
+      "say": "5番の「250モル」は、2種類を足した200モルより50モル多くなっています。",
       "transform_codes": [
         "number_unit"
       ],
@@ -180,7 +180,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "質量をモル質量で割ってから、物質量を足し合わせます。",
+      "say": "物質ごとに質量を1モルの質量で割り、モルに直してから足します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -257,6 +257,33 @@
       "literal": "mol",
       "meaning": "単位",
       "reading": "モル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "calc",
+      "title": "2種類の燃料の物質量",
+      "rows": [
+        [
+          "プロパン",
+          "6600 ÷ 44 = 150 mol"
+        ],
+        [
+          "ブタン",
+          "2900 ÷ 58 = 50 mol"
+        ],
+        [
+          "合計",
+          "150 ＋ 50 = 200 mol"
+        ]
+      ],
+      "caption": "物質ごとにモルへ直す",
+      "progressive": true,
+      "pinned_numbers": [
+        "プロパン6.6 kg・44 g/mol",
+        "ブタン2.9 kg・58 g/mol"
+      ]
     }
   ]
 }

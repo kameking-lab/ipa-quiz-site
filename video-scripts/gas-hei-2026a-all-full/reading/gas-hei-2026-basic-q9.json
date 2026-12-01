@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、1番。10度です。",
+      "say": "正解は1番、10度です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "40マイナス30イコール10度で一致する。",
+      "say": "1番の「10度」を求めます。ガスは0.5キロで、1キロあたり50400キロジュールです。かけると25200キロジュールです。水200キロ全体を1度上げるには、4.2に200をかけた840キロジュールが要ります。熱を全部使うので、25200を840で割って30度上がります。加熱後は40度だったので、初めは10度です。2番の15度と3番の20度は、それぞれ25度と20度の上昇になります。4番の25度と5番の30度では、上がる温度がさらに小さすぎます。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -143,7 +143,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "燃焼で得た熱量から水温の上昇分を出し、加熱後の温度から引きます。",
+      "say": "燃料が出す熱を水全体の1度分で割り、上昇分を最後の温度から引きます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -164,7 +164,7 @@
       "verdict": "incorrect",
       "judgement_span": "15",
       "error_span": "15",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s10"
       ]
@@ -174,7 +174,7 @@
       "verdict": "incorrect",
       "judgement_span": "20",
       "error_span": "20",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s10"
       ]
@@ -184,7 +184,7 @@
       "verdict": "incorrect",
       "judgement_span": "25",
       "error_span": "25",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s10"
       ]
@@ -194,7 +194,7 @@
       "verdict": "incorrect",
       "judgement_span": "30",
       "error_span": "30",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s10"
       ]
@@ -245,6 +245,40 @@
       "literal": "・",
       "meaning": "式・表記の記号",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "calc",
+      "title": "熱量から初めの水温を求める",
+      "rows": [
+        [
+          "発生した熱",
+          "0.5 × 50400 = 25200 kJ"
+        ],
+        [
+          "水全体を1 ℃上げる熱",
+          "200 × 4.2 = 840 kJ"
+        ],
+        [
+          "温度の上昇",
+          "25200 ÷ 840 = 30 ℃"
+        ],
+        [
+          "加熱前",
+          "40 − 30 = 10 ℃"
+        ]
+      ],
+      "caption": "発生した熱は全部水に入る",
+      "progressive": true,
+      "pinned_numbers": [
+        "LPガス0.5 kg",
+        "50400 kJ/kg",
+        "水200 kg",
+        "比熱4.2 kJ/(kg·℃)",
+        "加熱後40 ℃"
+      ]
     }
   ]
 }

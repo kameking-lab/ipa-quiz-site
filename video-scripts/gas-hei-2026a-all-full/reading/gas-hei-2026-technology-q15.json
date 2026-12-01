@@ -122,7 +122,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、3番。供給管の取出しは建物に1箇所とし、維持管理を容易にするため本支管から平行に取出すです。",
+      "say": "正解は3番です。供給管は、本支管から原則として直角に取り出します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "正答。供給管は本支管から原則直角方向に取り出し、平行に取り出すという部分が誤り。",
+      "say": "3番の「供給管を本支管と平行に取り出す」は誤りです。本支管はガスを地域に運ぶ管です。建物へ向かう供給管は、そこから原則として直角に分けます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -138,7 +138,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、この肢は正答ではない。他埋設物との平行、交差部の離隔を確保する。",
+      "say": "1番の「平行で30センチ、交差で15センチ以上が望ましい」は、口径が50エーを超える本支管の条件に合います。",
       "transform_codes": [
         "format"
       ],
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、この肢は正答ではない。常時高温となる場所はポリエチレン管の使用条件を外れる。",
+      "say": "2番の「ポリエチレン管は埋設しても常時40度以上の場所には使わない」は妥当です。温度は材料を選ぶ条件です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、この肢は正答ではない。低圧、小容積の水柱ゲージ試験に対応する保持時間である。",
+      "say": "4番の「低圧で1立方メートル未満を水柱ゲージで試験すると1分間」は、示された条件での時間です。",
       "transform_codes": [
         "format"
       ],
@@ -166,7 +166,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、この肢は正答ではない。良質土で管側面を締め、層ごとに突き固めることで沈下を防ぐ。",
+      "say": "5番の「良質の土で何度かに分けて埋め戻し、その都度固める」も妥当です。管の周りを十分に支え、沈みにくくします。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -174,7 +174,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "供給管は本支管から原則直角方向に取り出し、平行に取り出すという部分が誤り。",
+      "say": "管をどちらへ分けるか、周囲の埋設物とどれだけ離すかを区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -183,7 +183,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "口径が50Aを超える本支管と他埋設物との離隔距離(外表面間距離)は、平行部では30cm以上、交差部では15cm以上とすることが望ましい。",
+      "judgement_span": "平行部では30cm以上、交差部では15cm以上",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -193,7 +193,7 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "ポリエチレン管は、埋設部であっても常時40℃以上となる場所では使用してはならない。",
+      "judgement_span": "常時40℃以上となる場所",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -203,8 +203,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "供給管の取出しは建物に1箇所とし、維持管理を容易にするため本支管から平行に取出す。",
-      "error_span": "供給管の取出しは建物に1箇所とし、維持管理を容易にするため本支管から平行に取出す。",
+      "judgement_span": "本支管から平行に取出す",
+      "error_span": "本支管から平行に取出す",
       "reason_mode": "detailed",
       "covered_by": [
         "s10"
@@ -213,7 +213,7 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "最高使用圧力が低圧で管内容積が1m³未満の部分に水柱ゲージを用いて気密試験を行う場合、気密保持時間は1分間である。",
+      "judgement_span": "気密保持時間は1分間",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -223,9 +223,9 @@
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "埋戻しは、良質な土砂を用い、管の両側の胴締めを十分に行い、数回に分けて埋戻し、その都度十分突き固める。",
+      "judgement_span": "数回に分けて埋戻し",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s14"
       ]
@@ -256,6 +256,28 @@
       "literal": "・",
       "meaning": "式・表記の記号",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "ガス導管の配置",
+      "rows": [
+        [
+          "本支管から供給管",
+          "原則として直角に取り出す"
+        ],
+        [
+          "他の埋設物と平行",
+          "30 cm以上が望ましい"
+        ],
+        [
+          "他の埋設物と交差",
+          "15 cm以上が望ましい"
+        ]
+      ],
+      "caption": "離隔の条件は口径50A超の本支管"
     }
   ]
 }

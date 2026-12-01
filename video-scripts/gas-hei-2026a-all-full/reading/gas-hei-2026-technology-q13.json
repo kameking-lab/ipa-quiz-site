@@ -122,7 +122,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、5番。マイコンメーターは、上流側ガス供給圧力が1.4キロパスカル以下になった場合、遮断するという選択肢です。",
+      "say": "正解は5番です。マイコンメーターの遮断を、上流側1.4キロパスカル以下と一律にした点が違います。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "正答。遮断対象の低圧判定は所定の圧力低下基準による。1.4キロパスカル以下という一律の上流側圧力条件ではない。",
+      "say": "5番の「上流側の供給圧が1.4キロパスカル以下で遮断」は誤りです。圧力低下で遮断する機能は、所定の条件で異常な低下を検知する仕組みです。上流側のこの値だけで一律には決まりません。",
       "transform_codes": [
         "number_unit"
       ],
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、この肢は正答ではない。検定期間はメーターの計量対象と最大流量に応じて区分される。",
+      "say": "1番の「検定証印の有効期間には7年と10年」は妥当です。測るガスの発熱量と、計器が測れる最大の流量で区分されます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、この肢は正答ではない。回転子の潤滑とストレーナー清掃は計量性能維持に必要。",
+      "say": "2番の「回転子式は油の交換とストレーナーの清掃が必要」は妥当です。回転部を守り、異物を取る部品を清潔に保ちます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、この肢は正答ではない。膜式は大流量用で回転子式より大きな設置空間を要する。",
+      "say": "3番の「大流量では膜式のほうが大きな場所を取る」も妥当です。膜を動かして体積を測る部分が大きくなります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -164,7 +164,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、この肢は正答ではない。超音波の伝播時間差を利用して流量を計測する。",
+      "say": "4番の「超音波が相手のセンサーに届く時間で流量を出す」も正しいです。流れに沿う方向と逆らう方向で、届くまでの時間が違います。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -172,7 +172,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "1.4キロパスカル以下という一律の上流側圧力条件ではない。",
+      "say": "メーターを選ぶときは、計量の仕組みと異常時の遮断の仕組みを分けて考えます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -183,9 +183,9 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "ガスメーターの検定証印の有効期間は、計ることができるガスの総発熱量と使用最大流量により、7年と10年がある。",
+      "judgement_span": "7年と10年",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s11"
       ]
@@ -193,7 +193,7 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "回転子式ガスメーターは、設置後に潤滑油の交換、ストレーナーの清掃等の維持管理が必要である。",
+      "judgement_span": "潤滑油の交換、ストレーナーの清掃",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -203,7 +203,7 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "大流量を計測する場合、膜式ガスメーターは回転子式ガスメーターに比べて設置スペースが大きくなる。",
+      "judgement_span": "回転子式ガスメーターに比べて設置スペースが大きく",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -213,7 +213,7 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "超音波式ガスメーターは、ガス流路を挟んで対向して取り付けられているそれぞれの超音波センサーから送信する超音波を受信する時間からガス流路内のガス流量を算出する。",
+      "judgement_span": "超音波を受信する時間",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -223,8 +223,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "マイコンメーターは、上流側ガス供給圧力が1.4kPa以下になった場合、遮断する。",
-      "error_span": "マイコンメーターは、上流側ガス供給圧力が1.4kPa以下になった場合、遮断する。",
+      "judgement_span": "上流側ガス供給圧力が1.4kPa以下",
+      "error_span": "上流側ガス供給圧力が1.4kPa以下",
       "reason_mode": "detailed",
       "covered_by": [
         "s10"
@@ -241,6 +241,28 @@
       "literal": "kPa",
       "meaning": "単位",
       "reading": "キロパスカル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "compare",
+      "title": "ガスメーターの測り方",
+      "rows": [
+        [
+          "膜式",
+          "膜を動かして体積を計る"
+        ],
+        [
+          "回転子式",
+          "回転する部品で計量"
+        ],
+        [
+          "超音波式",
+          "音が届く時間の差で流量を出す"
+        ]
+      ],
+      "caption": "検定有効期間は計量条件により7年または10年"
     }
   ]
 }

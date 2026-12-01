@@ -151,7 +151,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、5番。空欄イ、最低値、空欄ロ、標準値、空欄ハ、成分、空欄ニ、保存、空欄ホ、毎日1回です。",
+      "say": "正解は5番です。最低値と標準値、成分、保存、毎日1回です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "最低値、標準値、成分、保存、毎日1回がすべて条文の語句と一致する。",
+      "say": "5番の「最低値と標準値」は、契約前に説明するガスの熱量です。「成分」なども利用者へ説明します。熱量や圧力、燃焼性を測った結果は「保存」します。熱量は指定された事業場などの出口で「毎日1回」測ります。",
       "transform_codes": [
         "format"
       ],
@@ -169,7 +169,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、イ、ロ、ニは合うが、ハは、成分、ホは、毎日1回、であり、燃焼性、常時ではない。",
+      "say": "1番の「ハは燃焼性」は違います。契約前の説明でここに入るのは成分です。「ホは常時」も違います。",
       "transform_codes": [
         "format"
       ],
@@ -179,7 +179,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、熱量は最低値、標準値、対象は成分、結果は保存である。毎日1回だけが合う。",
+      "say": "2番の「最高値」と「報告」は違います。説明するのは最低値と標準値で、測った結果は保存します。",
       "transform_codes": [
         "format"
       ],
@@ -189,7 +189,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、成分と保存は合うが、熱量は最低値、標準値で、測定頻度は毎日1回である。",
+      "say": "3番の「常時」は違います。示された場所で熱量を測る頻度は毎日1回です。",
       "transform_codes": [
         "format"
       ],
@@ -199,7 +199,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、最低値と成分は合うが、ロは標準値、ニは保存、ホは毎日1回である。",
+      "say": "4番の「ニは報告」は違います。測定結果を記録して保存します。",
       "transform_codes": [
         "format"
       ],
@@ -209,7 +209,7 @@
       "id": "s18",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "契約前の説明と、供給開始後の測定、記録の義務を区別しましょう。",
+      "say": "契約前に説明する内容と、供給中に測って保存する内容を分けます。",
       "transform_codes": [
         "format"
       ],
@@ -220,9 +220,9 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "イ：最低値、ロ：標準値、ハ：燃焼性、ニ：保存、ホ：常時",
-      "error_span": "イ：最低値、ロ：標準値、ハ：燃焼性、ニ：保存、ホ：常時",
-      "reason_mode": "detailed",
+      "judgement_span": "ハ：燃焼性",
+      "error_span": "ハ：燃焼性",
+      "reason_mode": "brief",
       "covered_by": [
         "s14"
       ]
@@ -230,8 +230,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "イ：標準値、ロ：最高値、ハ：燃焼性、ニ：報告、ホ：毎日１回",
-      "error_span": "イ：標準値、ロ：最高値、ハ：燃焼性、ニ：報告、ホ：毎日１回",
+      "judgement_span": "ロ：最高値",
+      "error_span": "ロ：最高値",
       "reason_mode": "brief",
       "covered_by": [
         "s15"
@@ -240,8 +240,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "イ：標準値、ロ：最高値、ハ：成分、ニ：保存、ホ：常時",
-      "error_span": "イ：標準値、ロ：最高値、ハ：成分、ニ：保存、ホ：常時",
+      "judgement_span": "ホ：常時",
+      "error_span": "ホ：常時",
       "reason_mode": "brief",
       "covered_by": [
         "s16"
@@ -250,8 +250,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "イ：最低値、ロ：最高値、ハ：成分、ニ：報告、ホ：常時",
-      "error_span": "イ：最低値、ロ：最高値、ハ：成分、ニ：報告、ホ：常時",
+      "judgement_span": "ニ：報告",
+      "error_span": "ニ：報告",
       "reason_mode": "brief",
       "covered_by": [
         "s17"
@@ -309,6 +309,28 @@
       "literal": "［ロ］",
       "meaning": "空欄のラベル",
       "reading": "空欄ロ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s13",
+      "kind": "table",
+      "title": "小売ガスの説明と測定",
+      "rows": [
+        [
+          "契約前",
+          "熱量の最低値・標準値、成分などを説明"
+        ],
+        [
+          "供給時",
+          "熱量・圧力・燃焼性を測定し保存"
+        ],
+        [
+          "熱量を測る頻度",
+          "所定の場所で毎日1回"
+        ]
+      ],
+      "caption": "説明先と記録の扱いを確認"
     }
   ]
 }

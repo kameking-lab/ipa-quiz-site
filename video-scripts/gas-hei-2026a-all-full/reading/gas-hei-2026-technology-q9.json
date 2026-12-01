@@ -167,7 +167,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、1番。空欄イ、2年、空欄ロ、6ヶ月、空欄ハ、1年、空欄ニ、6ヶ月、空欄ホ、5年間です。",
+      "say": "正解は1番です。2年、6か月、1年、6か月、5年間です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -175,7 +175,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "正答。イ2年、ロ6ヶ月、ハ1年、ニ6ヶ月、ホ5年間の組合せが維持管理の期間と一致する。",
+      "say": "1番の「2年」は、製造から20年以上の溶接容器の再検査です。ポンプと圧縮機の検査は「6か月」です。調整器などの点検は7日に1回以上で、検査は「1年」に1回以上です。散水設備の検査は「6か月」ごとです。気密を確かめた記録は「5年間」保存します。",
       "transform_codes": [
         "format"
       ],
@@ -185,7 +185,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、この肢は正答ではない。イを5年、ロを1年、ハを6ヶ月、ニを1年、ホを3年としており各期間が一致しない。",
+      "say": "2番の「容器の再検査を5年」は違います。この年数を経た容器は2年です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -193,7 +193,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、この肢は正答ではない。ニは6ヶ月、ホは5年間であり、1年、3年間ではない。",
+      "say": "3番の「散水検査1年、記録3年」は違います。散水は6か月ごと、気密試験の記録は5年間です。",
       "transform_codes": [
         "format"
       ],
@@ -203,7 +203,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、この肢は正答ではない。イは2年、ホは5年間であり、5年、3年間ではない。",
+      "say": "4番の「記録は3年間」は違います。気密試験の記録は5年間です。",
       "transform_codes": [
         "format"
       ],
@@ -213,7 +213,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、この肢は正答ではない。ロは6ヶ月、ハは1年、ニは6ヶ月であり、各期間が異なる。",
+      "say": "5番の「ポンプ1年、調整器6か月」は、間隔が逆です。散水設備も1年ではなく6か月です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -221,7 +221,7 @@
       "id": "s20",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "イ2年、ロ6ヶ月、ハ1年、ニ6ヶ月、ホ5年間の組合せが維持管理の期間と一致する。",
+      "say": "日々の点検、定期の検査、結果の保存は、別の期間として覚えます。",
       "transform_codes": [
         "format"
       ],
@@ -242,9 +242,9 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "イ：5年、ロ：1年、ハ：6ヶ月、ニ：1年、ホ：3年間",
-      "error_span": "イ：5年、ロ：1年、ハ：6ヶ月、ニ：1年、ホ：3年間",
-      "reason_mode": "detailed",
+      "judgement_span": "イ：5年",
+      "error_span": "イ：5年",
+      "reason_mode": "brief",
       "covered_by": [
         "s16"
       ]
@@ -252,8 +252,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "イ：2年、ロ：6ヶ月、ハ：1年、ニ：1年、ホ：3年間",
-      "error_span": "イ：2年、ロ：6ヶ月、ハ：1年、ニ：1年、ホ：3年間",
+      "judgement_span": "ニ：1年、ホ：3年間",
+      "error_span": "ニ：1年、ホ：3年間",
       "reason_mode": "brief",
       "covered_by": [
         "s17"
@@ -262,8 +262,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "イ：5年、ロ：6ヶ月、ハ：1年、ニ：6ヶ月、ホ：3年間",
-      "error_span": "イ：5年、ロ：6ヶ月、ハ：1年、ニ：6ヶ月、ホ：3年間",
+      "judgement_span": "ホ：3年間",
+      "error_span": "ホ：3年間",
       "reason_mode": "brief",
       "covered_by": [
         "s18"
@@ -272,8 +272,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "イ：2年、ロ：1年、ハ：6ヶ月、ニ：1年、ホ：5年間",
-      "error_span": "イ：2年、ロ：1年、ハ：6ヶ月、ニ：1年、ホ：5年間",
+      "judgement_span": "ロ：1年、ハ：6ヶ月",
+      "error_span": "ロ：1年、ハ：6ヶ月",
       "reason_mode": "brief",
       "covered_by": [
         "s19"
@@ -315,6 +315,32 @@
       "literal": "・",
       "meaning": "式・表記の記号",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s15",
+      "kind": "table",
+      "title": "設備の維持管理の間隔",
+      "rows": [
+        [
+          "溶接容器・20年以上",
+          "2年で再検査"
+        ],
+        [
+          "液送ポンプ・圧縮機、散水設備",
+          "6か月に1回以上の検査"
+        ],
+        [
+          "調整器・自動切替装置",
+          "点検は7日に1回以上、検査は1年に1回以上"
+        ],
+        [
+          "気密試験の記録",
+          "5年間保存"
+        ]
+      ],
+      "caption": "点検・検査・保存を区別"
     }
   ]
 }

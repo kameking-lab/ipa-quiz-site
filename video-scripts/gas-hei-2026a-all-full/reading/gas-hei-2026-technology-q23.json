@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、3番。吸収式を利用した冷暖房方式として、冷温水機、冷凍機があるが、ヒートポンプはないという選択肢です。",
+      "say": "正解は3番です。吸収式には、ヒートポンプもあります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "正答。吸収式の冷暖房方式には吸収式ヒートポンプもあるため、ない、が誤り。",
+      "say": "3番の「吸収式のヒートポンプはない」は誤りです。ヒートポンプは、熱を低い温度の側から高い温度の側へ移します。冷媒を別の液に吸収させる原理を使う方式もあります。",
       "transform_codes": [
         "format"
       ],
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、この肢は正答ではない。中華レンジの高入力バーナーの用途、規模に合う。",
+      "say": "1番の「中華レンジには40から50キロワット程度のものもある」は妥当です。強い火力を必要とする業務用の機器です。",
       "transform_codes": [
         "format"
       ],
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、この肢は正答ではない。貯湯湯沸器の沸き上げ方式の分類に合う。",
+      "say": "2番の「湯をためる湯沸器には立管式など3方式がある」も妥当です。どのように水を暖めて貯めるかで分けます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -160,7 +160,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、この肢は正答ではない。液体の蒸発潜熱で冷水を得る原理である。",
+      "say": "4番の「吸収式冷凍機は液が蒸発するときに熱を奪う」は正しいです。水を冷やすために、この熱の移動を使います。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -168,7 +168,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、この肢は正答ではない。シージーエスは発電排熱を給湯、空調等で利用する。",
+      "say": "5番の「発電と同時に余った熱も使う」も正しいです。コージェネレーションは、電気と熱を一緒に活用します。",
       "transform_codes": [
         "format",
         "label"
@@ -179,7 +179,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "吸収式の冷暖房方式には吸収式ヒートポンプもあるため、ない、が誤り。",
+      "say": "吸収式でも熱を運べます。冷たさを得る機器と、温かさを得る機器があります。",
       "transform_codes": [
         "format"
       ],
@@ -190,7 +190,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "中華レンジには、ブラストバーナーを採用しインプットが40~50kW程度の高火力のものもある。",
+      "judgement_span": "40~50kW程度の高火力",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -200,7 +200,7 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "貯湯湯沸器の沸き上げ方式には、立管式、ピストンフロー式、瞬間貯湯式(半貯湯式)の3つの方式がある。",
+      "judgement_span": "立管式、ピストンフロー式、瞬間貯湯式",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -210,8 +210,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "吸収式を利用した冷暖房方式として、冷温水機、冷凍機があるが、ヒートポンプはない。",
-      "error_span": "吸収式を利用した冷暖房方式として、冷温水機、冷凍機があるが、ヒートポンプはない。",
+      "judgement_span": "ヒートポンプはない",
+      "error_span": "ヒートポンプはない",
       "reason_mode": "detailed",
       "covered_by": [
         "s10"
@@ -220,7 +220,7 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "吸収式冷凍機は、液体が気化(蒸発)するときに周囲から熱を奪う原理を利用して冷水をつくるものである。",
+      "judgement_span": "液体が気化(蒸発)するときに周囲から熱を奪う",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -230,7 +230,7 @@
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "CGSは、ガスによる発電と同時に、排熱を給湯や空調、蒸気等の形で有効利用するシステムである。",
+      "judgement_span": "発電と同時に、排熱を給湯や空調、蒸気等の形で有効利用",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -258,6 +258,28 @@
       "literal": "・",
       "meaning": "式・表記の記号",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "compare",
+      "title": "熱を利用する機器",
+      "rows": [
+        [
+          "吸収式冷凍機",
+          "蒸発で周囲から熱を奪って冷水をつくる"
+        ],
+        [
+          "吸収式ヒートポンプ",
+          "吸収式を利用して熱を移す"
+        ],
+        [
+          "CGS",
+          "発電と排熱利用を組み合わせる"
+        ]
+      ],
+      "caption": "装置が熱をどこへ渡すか"
     }
   ]
 }

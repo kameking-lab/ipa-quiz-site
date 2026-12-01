@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、2番。ウォッペ指数は、ガスの組成のみによって定まり、ガスの発熱量をガスの比重で除した値であるという選択肢です。",
+      "say": "正解は2番です。ウォッベ指数は、発熱量を比重の平方根で割ります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "正答。ウォッベ指数は発熱量をガス比重の平方根で除した値で、比重そのもので除さない。",
+      "say": "2番の「発熱量を比重でそのまま割る」は誤りです。ウォッベ指数は、同じ機器で燃やしたときの熱の出方を比べる指標です。ガスの比重の平方根で、発熱量を割ります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、この肢は正答ではない。成分と燃焼方程式から理論燃焼ガス量を計算できる。",
+      "say": "1番の「燃焼後のガス量を化学式で計算できる」は正しいです。ガスの成分が決まれば、反応で生じる分子の数を求められます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、この肢は正答ではない。ふく射による加熱では赤外線が中心となる。",
+      "say": "3番の「放射で物を暖めるときは赤外線が主に効く」は正しいです。熱を持つ物から出た電磁波が別の物に吸収されます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -152,7 +152,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、この肢は正答ではない。一次空気不足等で炎端が黄赤色になる現象である。",
+      "say": "4番の「最初に混ぜる空気が足りないと、炎の先が赤黄色になる」も妥当です。この現象をイエローチップと呼びます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -160,7 +160,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、この肢は正答ではない。一次空気過多は火炎の火移りを妨げ得る。",
+      "say": "5番の「空気の入口を開きすぎると火移りが悪くなる」も妥当です。最初に混ざる空気が多い状態も、炎がうまく伝わらない原因になります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -168,7 +168,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ウォッベ指数は発熱量をガス比重の平方根で除した値で、比重そのもので除さない。",
+      "say": "ウォッベ指数の式には、比重の平方根が入ることを押さえます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -177,7 +177,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "理論燃焼ガス量は、LPガスの成分が決まれば燃焼の化学方程式により、計算で求められる。",
+      "judgement_span": "燃焼の化学方程式",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -187,8 +187,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ウォッペ指数は、ガスの組成のみによって定まり、ガスの発熱量をガスの比重で除した値である。",
-      "error_span": "ウォッペ指数は、ガスの組成のみによって定まり、ガスの発熱量をガスの比重で除した値である。",
+      "judgement_span": "ガスの比重で除した値",
+      "error_span": "ガスの比重で除した値",
       "reason_mode": "detailed",
       "covered_by": [
         "s10"
@@ -197,7 +197,7 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "放射(ふく射)による伝熱は、高温物体が発する電磁波により加熱するものであり、物の加熱に主として効果がある電磁波は赤外線である。",
+      "judgement_span": "主として効果がある電磁波は赤外線",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -207,7 +207,7 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "イエローチップは、炎の先端が赤黄色になって燃えている現象で、一次空気が不足した場合等に起こる。",
+      "judgement_span": "一次空気が不足した場合",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -217,7 +217,7 @@
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "火移り不良が起きる原因の一つに、バーナーのダンパーの開き過ぎで一次空気が多いことがあげられる。",
+      "judgement_span": "ダンパーの開き過ぎで一次空気が多い",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -230,6 +230,28 @@
       "literal": "LP",
       "meaning": "英字・変数",
       "reading": "エルピー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "ウォッベ指数の分母",
+      "rows": [
+        [
+          "分子",
+          "ガスの発熱量"
+        ],
+        [
+          "分母",
+          "ガス比重の平方根"
+        ],
+        [
+          "用途",
+          "同じ機器での熱の出方の比較"
+        ]
+      ],
+      "caption": "比重をそのまま使わない"
     }
   ]
 }

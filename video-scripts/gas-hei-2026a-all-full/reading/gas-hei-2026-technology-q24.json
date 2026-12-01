@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、2番。機械換気の第3種換気、排気法、では室内が正圧になるという選択肢です。",
+      "say": "正解は2番です。第3種換気では、室内の圧力は外より低くなります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "正答。第3種は排気ファンで室内が負圧になり、正圧ではない。",
+      "say": "2番の「第3種換気では室内が正圧」は逆です。第3種は、ファンで室内の空気を外に出す方式です。室内の圧力が外より低い負圧になり、給気口から空気が入ります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、この肢は正答ではない。換気回数3回は1時間に室容積の3倍の空気が入れ替わる意味。",
+      "say": "1番の「換気回数3回は1時間に部屋3つ分の空気量」は正しいです。部屋の容積を基準に、何倍の量が出入りするかを表します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、この肢は正答ではない。全体換気と局所換気は換気範囲による区分。",
+      "say": "3番の「部屋全体を換気する方式と、限られた場所の換気」が正しいです。取り除きたい汚れの場所で使い分けます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、この肢は正答ではない。シーオーがヘモグロビンと結合し酸素運搬を妨げる。",
+      "say": "4番の「一酸化炭素が血液の酸素運搬を妨げる」は正しいです。酸素を運ぶヘモグロビンに一酸化炭素が結び付きます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -166,7 +166,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、この肢は正答ではない。燃焼不良、換気不足はシーオー発生要因である。",
+      "say": "5番の「バーナーの汚れや破損、換気不足などに注意」も正しいです。正常に燃えないと、一酸化炭素の危険があります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -177,7 +177,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "第3種は排気ファンで室内が負圧になり、正圧ではない。",
+      "say": "換気の種類は、ファンで空気を入れるのか、外に出すのかで判断します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -186,9 +186,9 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "自然換気回数3回の部屋では1時間に3回、部屋の容積分の空気量が入れ替わる。",
+      "judgement_span": "1時間に3回、部屋の容積分の空気量",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s11"
       ]
@@ -196,8 +196,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "機械換気の第3種換気(排気法)では室内が正圧になる。",
-      "error_span": "機械換気の第3種換気(排気法)では室内が正圧になる。",
+      "judgement_span": "室内が正圧になる",
+      "error_span": "室内が正圧になる",
       "reason_mode": "detailed",
       "covered_by": [
         "s10"
@@ -206,7 +206,7 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "機械換気には、部屋全体の空気を入れ替える全体換気方式と、局所的に換気を行う局所換気方式がある。",
+      "judgement_span": "全体換気方式と、局所的に換気を行う局所換気方式",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -216,7 +216,7 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "CO中毒は、COが血液中のヘモグロビンと結合することで、ヘモグロビンが酸素を体内の各組織に運搬できなくなるために引き起こされる。",
+      "judgement_span": "ヘモグロビンが酸素を体内の各組織に運搬できなくなる",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -226,7 +226,7 @@
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "COは、バーナーの汚れや破損、空気調節不良及び換気不足等により、容易に発生するので注意が必要である。",
+      "judgement_span": "バーナーの汚れや破損",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -244,6 +244,28 @@
       "literal": "・",
       "meaning": "式・表記の記号",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "steps",
+      "title": "第3種換気の流れ",
+      "rows": [
+        [
+          "排気",
+          "ファンで外へ送る"
+        ],
+        [
+          "室内の圧力",
+          "外より低い負圧になる"
+        ],
+        [
+          "給気",
+          "外気が給気口から入る"
+        ]
+      ],
+      "caption": "正圧とは逆"
     }
   ]
 }

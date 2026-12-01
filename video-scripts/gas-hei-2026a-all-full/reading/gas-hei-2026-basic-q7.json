@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、4番。147度です。",
+      "say": "正解は4番、約147度です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -129,7 +129,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "300 ケーかける1.4イコール420 ケー、摂氏に戻すと約147度。",
+      "say": "4番の「147度」を求めます。密閉容器の大きさは変わりません。加熱前は27度で、圧力は0.2から0.28メガパスカルへ上がります。27度は約300ケルビンです。容積が一定なら、圧力と絶対温度は同じ倍率で変わります。圧力は1.4倍なので、温度は約420ケルビンです。273を引いて約147度です。1番の「38度」は摂氏の27をそのまま1.4倍した値に近く、基準が違います。",
       "transform_codes": [
         "formula",
         "label",
@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、51度は最終絶対温度420 ケーに相当しない。",
+      "say": "2番の「51度」は約324ケルビンです。約300ケルビンの1.4倍には足りません。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、107度イコール380 ケーで、必要な420 ケーより低い。",
+      "say": "3番の「107度」は約380ケルビンで、必要な420ケルビンより低い値です。",
       "transform_codes": [
         "formula",
         "label",
@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、267度イコール540 ケーで、圧力比1.4を超える。",
+      "say": "5番の「267度」は約540ケルビンで、加熱後の温度として高すぎます。",
       "transform_codes": [
         "formula",
         "label",
@@ -176,7 +176,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "体積が一定のときは、圧力と絶対温度の比を使います。",
+      "say": "圧力との比を使うときは、先に摂氏から絶対温度へ直します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "38",
       "error_span": "38",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s10"
       ]
@@ -258,6 +258,38 @@
       "literal": "℃",
       "meaning": "単位",
       "reading": "度"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "calc",
+      "title": "密閉容器の圧力と温度",
+      "rows": [
+        [
+          "加熱前",
+          "27 ℃ ≈ 300 K"
+        ],
+        [
+          "圧力の倍率",
+          "0.28 ÷ 0.20 = 1.4"
+        ],
+        [
+          "加熱後",
+          "300 × 1.4 ≈ 420 K"
+        ],
+        [
+          "摂氏に戻す",
+          "420 − 273 ≈ 147 ℃"
+        ]
+      ],
+      "caption": "容積と物質量は一定",
+      "progressive": true,
+      "pinned_numbers": [
+        "加熱前27 ℃",
+        "加熱前0.20 MPa",
+        "加熱後0.28 MPa"
+      ]
     }
   ]
 }

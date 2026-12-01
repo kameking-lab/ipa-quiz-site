@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、2番。毎年度末の導管改修実施状況の報告書は、当該年度の翌年度6月末日までに提出しなければならないという選択肢です。",
+      "say": "正解は2番です。導管の改修状況は翌年度の6月末日までに報告します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -129,7 +129,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "導管改修実施状況の翌年度6月末日という期限は報告規則第3条と一致する。",
+      "say": "2番の「毎年度末の導管改修を翌年度の6月末までに報告」は正しいです。導管とはガスを運ぶ管で、改修がどこまで進んだかを報告します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、年次ガス事故報告の期限は翌年3月末日ではなく2月末日。",
+      "say": "1番の「年ごとのガス事故の報告は翌年3月末」は違います。翌年2月末日です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -145,7 +145,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、速報期限は発生から48時間以内ではなく24時間以内可能な限り速やかに、である。",
+      "say": "3番の「事故速報は48時間以内」は誤りです。24時間以内で、可能な限り速やかに報告します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -153,7 +153,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、300戸は100戸以上500戸未満なので速報、詳報は必要。ただし報告先は所轄産業保安監督部長のみで、大臣を含む点が誤り。",
+      "say": "4番の「300戸の供給支障を大臣と監督部長の両方に報告」は違います。この条件では所轄の監督部長へ報告します。",
       "transform_codes": [
         "format"
       ],
@@ -163,7 +163,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、10時間は10時間以上24時間未満なので速報、詳報は必要。ただし報告先は所轄産業保安監督部長のみで、大臣を含む点が誤り。",
+      "say": "5番の「10時間の製造支障を大臣と監督部長に報告」も違います。この条件では所轄の監督部長へ報告します。",
       "transform_codes": [
         "format"
       ],
@@ -173,7 +173,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "報告の期限は、事故の種類や報告する事項によって異なります。",
+      "say": "事故の速報、年ごとの事故報告、年度ごとの導管改修報告では、期限が異なります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -182,8 +182,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "毎年のガス事故の報告書は、当該年の翌年3月末日までに提出しなければならない。",
-      "error_span": "毎年のガス事故の報告書は、当該年の翌年3月末日までに提出しなければならない。",
+      "judgement_span": "翌年3月末日",
+      "error_span": "翌年3月末日",
       "reason_mode": "brief",
       "covered_by": [
         "s11"
@@ -192,7 +192,7 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "毎年度末の導管改修実施状況の報告書は、当該年度の翌年度6月末日までに提出しなければならない。",
+      "judgement_span": "当該年度の翌年度6月末日まで",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
@@ -202,8 +202,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ガス事故速報は、事故が発生した時から48時間以内可能な限り速やかに、所轄産業保安監督部長へ報告しなければならない。",
-      "error_span": "ガス事故速報は、事故が発生した時から48時間以内可能な限り速やかに、所轄産業保安監督部長へ報告しなければならない。",
+      "judgement_span": "48時間以内",
+      "error_span": "48時間以内",
       "reason_mode": "brief",
       "covered_by": [
         "s12"
@@ -212,9 +212,9 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "供給支障事故であって、供給支障戸数が300のものは、速報及び詳報を経済産業大臣及び所轄産業保安監督部長へ報告しなければならない。",
-      "error_span": "供給支障事故であって、供給支障戸数が300のものは、速報及び詳報を経済産業大臣及び所轄産業保安監督部長へ報告しなければならない。",
-      "reason_mode": "detailed",
+      "judgement_span": "経済産業大臣及び所轄産業保安監督部長",
+      "error_span": "経済産業大臣及び所轄産業保安監督部長",
+      "reason_mode": "brief",
       "covered_by": [
         "s13"
       ]
@@ -222,9 +222,9 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "製造支障事故であって、製造支障時間が10時間のものは、速報及び詳報を経済産業大臣及び所轄産業保安監督部長へ報告しなければならない。",
-      "error_span": "製造支障事故であって、製造支障時間が10時間のものは、速報及び詳報を経済産業大臣及び所轄産業保安監督部長へ報告しなければならない。",
-      "reason_mode": "detailed",
+      "judgement_span": "経済産業大臣及び所轄産業保安監督部長",
+      "error_span": "経済産業大臣及び所轄産業保安監督部長",
+      "reason_mode": "brief",
       "covered_by": [
         "s14"
       ]
@@ -234,6 +234,14 @@
     {
       "claim": "ガス事業の義務及び用語の定義",
       "source": "https://laws.e-gov.go.jp/law/329AC0000000051"
+    },
+    {
+      "claim": "事故報告と導管改修実施状況の報告の期限",
+      "source": "https://laws.e-gov.go.jp/law/429M60000400016"
+    },
+    {
+      "claim": "事故と導管改修実施状況の報告期限",
+      "source": "https://laws.e-gov.go.jp/law/429M60000400016"
     }
   ],
   "symbols": [
@@ -241,6 +249,28 @@
       "literal": "・",
       "meaning": "式・表記の記号",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "ガス事故と導管改修の報告期限",
+      "rows": [
+        [
+          "導管改修",
+          "翌年度6月末日"
+        ],
+        [
+          "年ごとのガス事故",
+          "翌年2月末日"
+        ],
+        [
+          "事故速報",
+          "24時間以内・可能な限り速やかに"
+        ]
+      ],
+      "caption": "報告の種類で期限が違う"
     }
   ]
 }

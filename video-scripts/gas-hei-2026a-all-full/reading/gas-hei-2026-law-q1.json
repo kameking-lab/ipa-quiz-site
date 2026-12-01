@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、3番。ガス事業、とは、ガス小売事業、一般ガス導管事業、託送供給事業及びガス製造事業をいうという選択肢です。",
+      "say": "正解は3番です。ガス事業の種類に入るのは、特定ガス導管事業です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "託送供給事業、ではなく、特定ガス導管事業、がガス事業の列挙に含まれる。",
+      "say": "3番の「ガス事業に託送供給事業が入る」は誤りです。託送供給とは、導管を使って他の事業者などのガスを届けることです。法律が事業の種類として挙げるのは、特定ガス導管事業です。",
       "transform_codes": [
         "format"
       ],
@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、特定ガス発生設備を用いる場合の供給地点数70以上という限定を含め、小売供給の定義に合う。",
+      "say": "1番の「団地で特定の発生設備を使う場合は70地点以上」は正しいです。この方式で小売供給に当たるための条件です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -149,7 +149,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、液化ガス貯蔵設備等を用いるガス製造事業の定義に合う。",
+      "say": "2番の「自ら管理する液化ガス貯蔵設備などでガスを製造」は定義に合います。その貯蔵設備は、省令の要件を満たす必要があります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -157,7 +157,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ガス供給用設備と附属設備を含むガス工作物の定義に合う。",
+      "say": "4番の「ガスを送る装置やその附属設備」が、ガス工作物の範囲です。ガス事業のために使うものです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -165,7 +165,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、ガス小売事業には経済産業大臣の登録が必要である。",
+      "say": "5番の「小売を営むには経済産業大臣の登録」も正しいです。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -173,7 +173,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "定義では供給の方法、対象、規模の条件を確認しましょう。",
+      "say": "ガス事業は、小売、一般導管、特定導管、製造の4種類です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -182,9 +182,9 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "『小売供給』とは、一般の需要に応じ導管によりガスを供給すること（特定ガス発生設備においてガスを発生させ、導管によりこれを供給するものにあっては、一の団地内におけるガスの供給地点の数が70以上のものに限る。）をいう。",
+      "judgement_span": "供給地点の数が70以上",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s11"
       ]
@@ -192,7 +192,7 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "『ガス製造事業』とは、自らが維持し、及び運用する液化ガス貯蔵設備等を用いてガスを製造する事業であって、その事業の用に供する液化ガス貯蔵設備が経済産業省令で定める要件に該当するものをいう。",
+      "judgement_span": "自らが維持し、及び運用する液化ガス貯蔵設備",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -202,8 +202,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "『ガス事業』とは、ガス小売事業、一般ガス導管事業、託送供給事業及びガス製造事業をいう。",
-      "error_span": "『ガス事業』とは、ガス小売事業、一般ガス導管事業、託送供給事業及びガス製造事業をいう。",
+      "judgement_span": "託送供給事業",
+      "error_span": "託送供給事業",
       "reason_mode": "detailed",
       "covered_by": [
         "s10"
@@ -212,7 +212,7 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "『ガス工作物』とは、ガスの供給のために施設するガス発生設備、ガスホルダー、ガス精製設備、排送機、圧送機、整圧器、導管、受電設備その他の工作物及びこれらの附属設備であって、ガス事業の用に供するものをいう。",
+      "judgement_span": "これらの附属設備",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -222,7 +222,7 @@
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "ガス小売事業を営もうとする者は、経済産業大臣の登録を受けなければならない。",
+      "judgement_span": "経済産業大臣の登録",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -234,6 +234,32 @@
     {
       "claim": "ガス事業の義務及び用語の定義",
       "source": "https://laws.e-gov.go.jp/law/329AC0000000051"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "法律上のガス事業",
+      "rows": [
+        [
+          "小売",
+          "ガスの小売供給"
+        ],
+        [
+          "一般ガス導管",
+          "一般の需要に対応する導管事業"
+        ],
+        [
+          "特定ガス導管",
+          "特定の供給先に対応する導管事業"
+        ],
+        [
+          "製造",
+          "所定の設備でガスを製造"
+        ]
+      ],
+      "caption": "事業の種類に特定ガス導管が入る"
     }
   ]
 }
