@@ -1,0 +1,269 @@
+{
+  "question_id": "chori-nagano-2024-annual-gakka-q47",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.nagano.lg.jp/shokusei/sangyo/shiken/chorishi/documents/6chtest.pdf#page=15",
+    "answer_url": "https://www.pref.nagano.lg.jp/shokusei/sangyo/shiken/chorishi/documents/6chseitou.pdf#page=1",
+    "law_reference_date": "2024-09-11"
+  },
+  "original": {
+    "prompt": "次のゼラチンの調理に関する記述のうち、正しいものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ゼラチンの主成分は、炭水化物である。"
+      },
+      {
+        "label_official": "2",
+        "text": "ゼラチンゼリーのゲル化温度は、約40℃である。"
+      },
+      {
+        "label_official": "3",
+        "text": "ゼラチン濃度が高いほど、ゼラチンゼリーはくずれやすい。"
+      },
+      {
+        "label_official": "4",
+        "text": "ゼラチン液は、たんぱく質分解酵素が含まれる生パインアップル汁を加えると分解し固まらなくなる。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "ゼラチンの調理について、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問47。ゼラチンの調理。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のゼラチンの調理に関する記述のうち、正しいものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ゼラチンの主成分は、炭水化物である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ゼラチンゼリーのゲル化温度は、約40度である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ゼラチン濃度が高いほど、ゼラチンゼリーはくずれやすい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ゼラチン液は、たんぱく質分解酵素が含まれる生パインアップル汁を加えると分解し固まらなくなる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ゼラチンの調理について、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。ゼラチン液は、たんぱく質分解酵素が含まれる生パインアップル汁を加えると分解し固まらなくなる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、ゼラチン液は、たんぱく質分解酵素が含まれる生パインアップル汁を加えると分解し固まらなくなる、という内容でした。生のパインアップルに含まれるブロメラインがゼラチンを分解し、ゲル化を妨げる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、ゼラチンの主成分は、炭水化物である、という内容でした。ゼラチンはコラーゲン由来のたんぱく質です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、ゼラチンゼリーのゲル化温度は、約40度である、という内容でした。ゼラチン液は一般に40度より低い温度で冷やすとゲル化します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、ゼラチン濃度が高いほど、ゼラチンゼリーはくずれやすい、という内容でした。他の条件が同じなら、ゼラチン濃度が高いほど強いゲルになりやすい。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "生のパインアップルに含まれるブロメラインがゼラチンを分解し、ゲル化を妨げる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ゼラチンの主成分は、炭水化物である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ゼラチンゼリーのゲル化温度は、約40℃である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ゼラチン濃度が高いほど、ゼラチンゼリーはくずれやすい。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "ゼラチン液は、たんぱく質分解酵素が含まれる生パインアップル汁を加えると分解し固まらなくなる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    }
+  ],
+  "title": "問47。ゼラチンの調理。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "ゼラチンの調理",
+      "rows": [
+        [
+          "4番",
+          "生のパインアップルに含まれるブロメラインがゼラチンを分解し、ゲル化を妨げる"
+        ],
+        [
+          "1番",
+          "ゼラチンはコラーゲン由来のたんぱく質である"
+        ],
+        [
+          "2番",
+          "ゼラチン液は一般に40℃より低い温度で冷やすとゲル化する"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      },
+      "caption": "ゼラチンの調理"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "℃",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "度"
+    }
+  ]
+}

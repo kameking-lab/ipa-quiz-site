@@ -1,0 +1,284 @@
+{
+  "question_id": "chori-nagano-2024-annual-gakka-q21",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.nagano.lg.jp/shokusei/sangyo/shiken/chorishi/documents/6chtest.pdf#page=7",
+    "answer_url": "https://www.pref.nagano.lg.jp/shokusei/sangyo/shiken/chorishi/documents/6chseitou.pdf#page=1",
+    "law_reference_date": "2024-09-11"
+  },
+  "original": {
+    "prompt": "次のビタミンの性質と欠乏症に関する組み合わせのうち、正しいものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ビタミンA ― 脂溶性 ― 夜盲症"
+      },
+      {
+        "label_official": "2",
+        "text": "ビタミンD ― 水溶性 ― くる病"
+      },
+      {
+        "label_official": "3",
+        "text": "ビタミンB₁ ― 水溶性 ― 壊血病"
+      },
+      {
+        "label_official": "4",
+        "text": "ビタミンC ― 水溶性 ― 脚 気"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "ビタミンの性質と欠乏症について、正しい組み合わせを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。ビタミンの性質と欠乏症。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のビタミンの性質と欠乏症に関する組み合わせのうち、正しいものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ビタミンエー、組み合わせは、脂溶性、組み合わせは、夜盲症。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ビタミンディー、組み合わせは、水溶性、組み合わせは、くる病。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ビタミンビーの下付き1、組み合わせは、水溶性、組み合わせは、壊血病。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ビタミンシー、組み合わせは、水溶性、組み合わせは、脚気。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ビタミンの性質と欠乏症について、正しい組み合わせを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。ビタミンエー、組み合わせは、脂溶性、組み合わせは、夜盲症。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、ビタミンエー、組み合わせは、脂溶性、組み合わせは、夜盲症、という内容でした。脂溶性とは、油に溶けやすい性質です。ビタミンエーは脂溶性で、欠乏すると暗い所で見えにくくなります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、ビタミンディー、組み合わせは、水溶性、組み合わせは、くる病、という内容でした。ビタミンディーの不足はくる病の原因になるが、ビタミンディーは脂溶性です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、ビタミンビーの下付き1、組み合わせは、水溶性、組み合わせは、壊血病、という内容でした。水溶性とは、水に溶けやすい性質です。ビタミンビー1は水溶性で、主な欠乏症は脚気です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、ビタミンシー、組み合わせは、水溶性、組み合わせは、脚気、という内容でした。ビタミンシーは水溶性で、欠乏すると壊血病が起こる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ビタミンエーは脂溶性で、欠乏すると暗い所で見えにくくなります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "ビタミンA ― 脂溶性 ― 夜盲症",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ビタミンD ― 水溶性 ― くる病",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ビタミンB₁ ― 水溶性 ― 壊血病",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ビタミンC ― 水溶性 ― 脚 気",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "title": "問21。ビタミンの性質と欠乏症。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "ビタミンの性質と欠乏症",
+      "rows": [
+        [
+          "1番",
+          "ビタミンAは脂溶性で、欠乏すると暗い所で見えにくくなる"
+        ],
+        [
+          "2番",
+          "ビタミンDの不足はくる病の原因になるが、ビタミンDは脂溶性である"
+        ],
+        [
+          "3番",
+          "ビタミンB1は水溶性で、主な欠乏症は脚気である"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      },
+      "caption": "ビタミンの性質と欠乏症"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "エー"
+    },
+    {
+      "literal": "D",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "ディー"
+    },
+    {
+      "literal": "B",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "シー"
+    }
+  ]
+}
