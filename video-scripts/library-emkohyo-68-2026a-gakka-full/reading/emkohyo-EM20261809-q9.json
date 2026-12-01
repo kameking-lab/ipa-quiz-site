@@ -1,0 +1,271 @@
+{
+  "question_id": "emkohyo-EM20261809-q9",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.exam.or.jp/wp-content/uploads/2026/08/EM20261809.pdf#page=6",
+    "answer_url": "https://www.exam.or.jp/wp-content/uploads/2026/08/EM20261809.pdf#page=6"
+  },
+  "original": {
+    "prompt": "放射能測定において、試料の1000秒間測定で3600カウント、バックグラウンドの3000秒間測定で900カウントであるとき、試料の正味計数率の標準偏差の値に最も近いものは次のうちどれか。\nただし、これらの測定において測定時間以外の測定条件は同じとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "2.0×10⁻²s⁻¹"
+      },
+      {
+        "label_official": "2",
+        "text": "6.0×10⁻²s⁻¹"
+      },
+      {
+        "label_official": "3",
+        "text": "2.0×10⁻¹s⁻¹"
+      },
+      {
+        "label_official": "4",
+        "text": "6.0×10⁻¹s⁻¹"
+      },
+      {
+        "label_official": "5",
+        "text": "2.0×10⁰ s⁻¹"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "試料の正味計数率の標準偏差に最も近い値はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。正味計数率の標準偏差。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "放射能測定において、試料の千秒間測定で三千六百カウント、バックグラウンドの三千秒間測定で九百カウントであるとき、試料の正味計数率の標準偏差の値に最も近いものは次のうちどれか。ただし、これらの測定において測定時間以外の測定条件は同じとする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番。二点ゼロ掛ける十のマイナス二乗毎秒。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番。六点ゼロ掛ける十のマイナス二乗毎秒。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番。二点ゼロ掛ける十のマイナス一乗毎秒。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番。六点ゼロ掛ける十のマイナス一乗毎秒。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "五番。二点ゼロ掛ける十のゼロ乗毎秒。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "試料の正味計数率の標準偏差に最も近い値はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は二番。六点ゼロ掛ける十のマイナス二乗毎秒です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "独立した計数率の差では、それぞれの分散を足します。試料は三千六百を千の二乗で割った〇点〇〇三六、背景は九百を三千の二乗で割った〇点〇〇〇一です。合計の〇点〇〇三七の平方根を取ると、約〇点〇六一毎秒です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "二つの計数の測定時間が違うときは、各分散をそれぞれの測定時間で計算します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "2.0×10⁻²s⁻¹",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "6.0×10⁻²s⁻¹",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "2.0×10⁻¹s⁻¹",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "6.0×10⁻¹s⁻¹",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "2.0×10⁰ s⁻¹",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "s⁻¹",
+      "meaning": "式または規格の読み",
+      "reading": "毎秒"
+    },
+    {
+      "literal": "⁻²",
+      "meaning": "指数",
+      "reading": "のマイナス二乗"
+    },
+    {
+      "literal": "×",
+      "meaning": "演算・範囲・単位を示す記号",
+      "reading": "掛ける"
+    },
+    {
+      "literal": "⁻¹",
+      "meaning": "指数",
+      "reading": "のマイナス一乗"
+    },
+    {
+      "literal": "⁰",
+      "meaning": "指数",
+      "reading": "のゼロ乗"
+    },
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "一番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "二番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "三番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "四番"
+    },
+    {
+      "literal": "5",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "五番"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "解説の判定に用いた資料",
+      "source": "https://www.envraddb.go.jp/wp-content/uploads/2020/12/No2.pdf"
+    }
+  ]
+}
