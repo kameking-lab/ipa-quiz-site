@@ -111,7 +111,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。クロルヘキシジングルコン酸塩です。",
+      "say": "正解は2番。皮膚の消毒に使える非アルコール系の成分を選びます。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "アルコール系が使えない場合、皮膚、施術部位、に使用できる非アルコール系の消毒薬を選びます。クロルヘキシジングルコン酸塩は低毒性で、皮膚の消毒に使用できます。",
+      "say": "クロルヘキシジングルコン酸塩です。アルコールが使えない例では、アルコールを含まず皮膚に使える製剤に注目します。この成分には、その条件に合う皮膚消毒用の製剤があります。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。イソプロパノールはアルコール系消毒薬なので、使用できません。",
+      "say": "1番のイソプロパノールはアルコールの一種です。アルコール系を避けるこの例には使えません。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。次亜塩素酸ナトリウムは粘膜や皮膚への刺激が強く、主に器具や環境の消毒に用います。施術部位には適しません。",
+      "say": "3番の次亜塩素酸ナトリウムは、器具などの消毒に用いられます。ここで問う施術部位の皮膚には適しません。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ホルムアルデヒドは毒性、刺激性が強く、生体、皮膚、の消毒には用いません。",
+      "say": "4番のホルムアルデヒドは刺激の強い物質で、施術する皮膚の消毒には用いません。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -168,7 +168,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "アルコール系が使えない場合、皮膚、施術部位、に使用できる非アルコール系の消毒薬を選びます。",
+      "say": "消毒薬は物を拭く用途と皮膚に使う用途を分け、使えない成分も確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,7 +180,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "イソプロパノール",
-      "error_span": "イソプロパノール",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-10"
@@ -200,8 +200,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "次亜塩素酸ナトリウム",
-      "error_span": "次亜塩素酸ナトリウム",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-11"
       ]
@@ -210,11 +210,33 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ホルムアルデヒド",
-      "error_span": "ホルムアルデヒド",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "施術する皮膚と消毒薬",
+      "caption": "アルコール系を使えない場合",
+      "rows": [
+        [
+          "クロルヘキシジングルコン酸塩",
+          "皮膚用の非アルコール製剤がある"
+        ],
+        [
+          "イソプロパノール",
+          "アルコール系"
+        ],
+        [
+          "次亜塩素酸ナトリウム",
+          "器具などの消毒に用いる"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

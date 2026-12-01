@@ -111,7 +111,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。身柱肩甲骨上角です。",
+      "say": "正解は1番。身柱の目印は、第3胸椎の高さです。肩甲骨の上の角は、その高さとは異なります。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "身柱は第3胸椎棘突起下に取り、高さは肩甲棘内端と同じです。肩甲骨上角の高さは第2胸椎レベルなので、1が誤りです。",
+      "say": "「身柱と肩甲骨上角」が誤りです。身柱は第3胸椎の突起の下で、肩甲骨を横に走る肩甲棘の内端とほぼ同じ高さです。肩甲骨上角はこれより上です。至陽には肩甲骨下角、命門には第12肋骨、腰陽関には骨盤上端の高さが目印になります。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -132,7 +132,7 @@
       "id": "summary-10",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "身柱は第3胸椎棘突起下に取り、高さは肩甲棘内端と同じです。",
+      "say": "肩甲骨の角や肋骨などを、高さの目印としてどの背骨に対応するか確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -143,8 +143,8 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "身 柱 肩甲骨上角",
-      "error_span": "身 柱 肩甲骨上角",
+      "judgement_span": "肩甲骨上角",
+      "error_span": "肩甲骨上角",
       "reason_mode": "detailed",
       "covered_by": [
         "reason-9"
@@ -155,7 +155,7 @@
       "verdict": "incorrect",
       "judgement_span": "至 陽 肩甲骨下角",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-9"
       ]
@@ -165,7 +165,7 @@
       "verdict": "incorrect",
       "judgement_span": "命 門 第12 肋骨先端",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-9"
       ]
@@ -175,10 +175,32 @@
       "verdict": "incorrect",
       "judgement_span": "腰陽関 腸骨稜最高点",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-9"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "身柱の高さを見つける目印",
+      "caption": "肩甲骨の上角と横の出っ張りを区別",
+      "rows": [
+        [
+          "身柱",
+          "第3胸椎の突起の下"
+        ],
+        [
+          "目印",
+          "肩甲棘の内端の高さ"
+        ],
+        [
+          "肩甲骨上角",
+          "それより上"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

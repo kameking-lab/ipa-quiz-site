@@ -111,7 +111,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。内庭行間です。",
+      "say": "正解は3番。胃経の内庭と肝経の行間で、胃と肝の両方に対応します。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "病証は肝胃不和です。胃経の滎穴である内庭で胃の熱や気の上逆を整えます。肝経の滎穴である行間で肝気の鬱滞を疏通します。この肝と胃の両方を治療する組合せが適切です。",
+      "say": "内庭と行間です。内庭は胃経、行間は肝経で、どちらも滎穴という種類です。胃の熱や上へ逆らう気と、肝の気の滞りを合わせて考えます。足三里も内庭と同じ胃経で、陥谷と豊隆も胃経です。太衝は肝経ですが、陰陵泉は脾経です。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -132,7 +132,7 @@
       "id": "summary-10",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "胃経の滎穴である内庭で胃の熱や気の上逆を整えます。",
+      "say": "肝胃不和では肝と胃を組にして考え、両方の経脈の穴を選びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -144,8 +144,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "内 庭 足三里",
-      "error_span": "内 庭 足三里",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-9"
       ]
@@ -154,8 +154,8 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "陥 谷 豊 隆",
-      "error_span": "陥 谷 豊 隆",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-9"
       ]
@@ -174,11 +174,29 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "太 衝 陰陵泉",
-      "error_span": "太 衝 陰陵泉",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-9"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "肝胃不和で組み合わせる経穴",
+      "caption": "胃経と肝経から1つずつ選ぶ",
+      "rows": [
+        [
+          "胃の症状",
+          "胃経の内庭"
+        ],
+        [
+          "肝の気の滞り",
+          "肝経の行間"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

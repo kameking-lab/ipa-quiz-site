@@ -111,7 +111,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。侵害受容器の興奮です。",
+      "say": "正解は3番。最初に熱を受け取り、傷害につながる刺激を感じる受容器が興奮します。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "フレア、発赤、は軸索反射によって起こります。まず熱刺激で侵害受容器、ポリモーダル受容器のシー線維終末、が興奮します。次に興奮が分枝を逆行性に伝わり、さらに隣接する終末へ向かいます。その終末の末端から神経ペプチド、シージーアールピーやサブスタンスピーなど、が遊離し、血管拡張が起こります。最も早い段階は侵害受容器の興奮なのでです。",
+      "say": "侵害受容器の興奮です。侵害受容器は、強い熱など組織を傷つけるおそれがある刺激を受け取ります。刺激を受けてまず信号が生じ、続いて神経の枝を信号が伝わり、物質が放出されて周囲が赤くなります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -135,7 +135,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。逆行性伝導は、侵害受容器が興奮した後に、興奮が神経の分枝を伝わる過程です。最初の段階ではありません。",
+      "say": "1番の逆行性伝導は、信号が神経の枝の末端へ向かうことです。信号が起きたあとの段階です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。順行性伝導は、中枢へ向かう通常の伝導です。軸索反射でいうフレアの起点となる最初の事象ではありません。",
+      "say": "2番の順行性伝導は、信号が通常の向きへ伝わることです。これも受容器が活動したあとです。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -159,7 +159,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。神経ペプチドの遊離は、興奮が逆行性に伝わって終末に達した後に起こる、後の段階です。",
+      "say": "4番の神経ペプチドの遊離は、神経の末端から物質が外へ出ることです。神経の信号が届いてから起こります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -171,7 +171,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "まず熱刺激で侵害受容器、ポリモーダル受容器のシー線維終末、が興奮します。",
+      "say": "赤くなる反応は、熱の受け取り、神経内の伝達、物質の放出、血管の変化の順です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,8 +183,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "逆行性伝導",
-      "error_span": "逆行性伝導",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -193,8 +193,8 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "順行性伝導",
-      "error_span": "順行性伝導",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-11"
       ]
@@ -213,8 +213,8 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "神経ペプチドの遊離",
-      "error_span": "神経ペプチドの遊離",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -235,6 +235,32 @@
       "literal": "P",
       "meaning": "略語・変数・ラベルの読み",
       "reading": "ピー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "timeline",
+      "title": "灸のあと皮膚が赤くなる順序",
+      "caption": "最初は熱で侵害受容器が興奮する",
+      "rows": [
+        [
+          "熱を受ける",
+          "侵害受容器が興奮"
+        ],
+        [
+          "神経の枝",
+          "興奮が伝わる"
+        ],
+        [
+          "神経の末端",
+          "物質が放出される"
+        ],
+        [
+          "皮膚",
+          "血管が広がり赤くなる"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

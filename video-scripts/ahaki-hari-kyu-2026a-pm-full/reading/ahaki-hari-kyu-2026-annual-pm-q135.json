@@ -111,7 +111,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。閉塞性動脈硬化症です。",
+      "say": "正解は3番。脚の動脈が狭くなり、血が流れにくくなる閉塞性動脈硬化症です。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "フォンテイン分類は、下肢の慢性動脈閉塞症の重症度を、無症状、冷感やしびれ、Ⅰ度、間欠性跛行、Ⅱ度、安静時疼痛、Ⅲ度、潰瘍、壊死、Ⅳ度、の4段階で評価する分類です。閉塞性動脈硬化症の評価に用います。",
+      "say": "閉塞性動脈硬化症です。脚の動脈が狭まると、運動するときに血が足りず、歩くと痛みます。さらに進むと休んでいても痛みます。フォンテイン分類は、このような脚の慢性的な血流不足を段階に分けます。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。深部静脈血栓症は静脈の病態で、フォンテイン分類は用いません。",
+      "say": "1番の深部静脈血栓症は、脚の奥の静脈に血のかたまりができる病気です。分類が見るのは動脈の血流不足です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。腰部脊柱管狭窄症にも間欠性跛行はありますが、重症度の評価にフォンテイン分類は用いません。",
+      "say": "2番の腰部脊柱管狭窄症も、歩くと痛んで休むと改善する場合があります。こちらは背骨の中の神経が圧迫されます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。腰椎椎間板ヘルニアは神経根症状による疾患で、フォンテイン分類の対象ではありません。",
+      "say": "4番の腰椎椎間板ヘルニアは、背骨の間の組織が飛び出し、神経を圧迫する病気です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -168,7 +168,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "フォンテイン分類は、下肢の慢性動脈閉塞症の重症度を、無症状、冷感やしびれ、Ⅰ度、間欠性跛行、Ⅱ度、安静時疼痛、Ⅲ度、潰瘍、壊死、Ⅳ度、の4段階で評価する分類です。",
+      "say": "フォンテイン分類では、歩いたとき、休んでいるとき、皮膚に傷ができたときの変化を段階で考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,8 +180,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "深部静脈血栓症",
-      "error_span": "深部静脈血栓症",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -190,8 +190,8 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "腰部脊柱管狭窄症",
-      "error_span": "腰部脊柱管狭窄症",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-11"
       ]
@@ -210,11 +210,37 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "腰椎椎間板ヘルニア",
-      "error_span": "腰椎椎間板ヘルニア",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "timeline",
+      "title": "フォンテイン分類の4段階",
+      "caption": "脚の慢性的な動脈の血流不足を評価",
+      "rows": [
+        [
+          "1",
+          "症状なし、または冷感など"
+        ],
+        [
+          "2",
+          "歩くときの痛み"
+        ],
+        [
+          "3",
+          "安静にしていても痛い"
+        ],
+        [
+          "4",
+          "潰瘍や壊死"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

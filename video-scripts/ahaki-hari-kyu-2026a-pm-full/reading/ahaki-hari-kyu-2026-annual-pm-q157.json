@@ -114,7 +114,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。眼球結膜の黄染です。",
+      "say": "正解は1番。胆汁が流れにくくなると、眼の白い部分が黄色になることがあります。",
       "transform_codes": [
         "label"
       ],
@@ -124,7 +124,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "症例は、心窩部右側の強い痛みと悪心、右肩への放散痛、マーフィー徴候陽性、高コレステロール、高中性脂肪、ビーエムアイ27で、背部叩打痛と便通異常はないというものです。右上腹部痛、右肩への放散痛、マーフィー徴候陽性は胆嚢、胆道系の病変を示す所見です。胆道系の病変では胆汁の流れが障害されることがあり、ビリルビンが増えて眼球結膜の黄染、黄疸、が合併しうるため、1が最も考えられます。",
+      "say": "眼球結膜の黄染です。右の上腹部を押さえて息を吸うと痛むマーフィー徴候は、胆のうの病気の手掛かりです。胆汁の流れも妨げられると、黄色い色素が血に増え、白眼の部分が黄色になります。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -135,7 +135,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。肋間部の発疹は帯状疱疹などで見られる所見で、この症例の胆嚢、胆道系の所見とは結びつきません。",
+      "say": "2番の肋間部の発疹は、帯状疱疹などで片側に出ることがあります。この問では胆のう周辺を示す徴候があります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。グル音、腸雑音、の亢進は腸管の蠕動亢進や腸閉塞初期などで見られます。便通異常がないとされており、この症例には合致しません。",
+      "say": "3番のグル音の亢進は、腸が動く音が増えることです。この例では便通の異常はありません。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -159,7 +159,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。血尿は尿路系の異常で見られる症状です。背部叩打痛がないとされており、尿路系の病変を示す条件はありません。",
+      "say": "4番の血尿は、尿に血が混じる状態です。尿路結石などでも見られますが、この例は胆のう周辺の病気を考えます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -171,7 +171,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "症例は、心窩部右側の強い痛みと悪心、右肩への放散痛、マーフィー徴候陽性、高コレステロール、高中性脂肪、ビーエムアイ27で、背部叩打痛と便通異常はないというものです。",
+      "say": "右上腹部の痛みと右肩へ広がる痛みを手掛かりに、胆のうや胆汁の通り道を考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,8 +193,8 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "肋間部の発疹",
-      "error_span": "肋間部の発疹",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -203,8 +203,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "グル音の亢進",
-      "error_span": "グル音の亢進",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-11"
       ]
@@ -213,8 +213,8 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "血 尿",
-      "error_span": "血 尿",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -225,6 +225,24 @@
       "literal": "BMI",
       "meaning": "略語・変数・ラベルの読み",
       "reading": "ビーエムアイ"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "胆のう周辺の病気と黄疸",
+      "caption": "右上腹部の痛みとマーフィー徴候が手掛かり",
+      "rows": [
+        [
+          "胆汁が流れにくくなる",
+          "ビリルビンという黄色い色素が血に増える"
+        ],
+        [
+          "見た目の変化",
+          "眼の白い部分が黄色く見える"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

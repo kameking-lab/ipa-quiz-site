@@ -111,7 +111,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。頸椎症性脊髄症です。",
+      "say": "正解は2番。手の細かな動きと歩行が悪くなり、脚の反射も強いので、首の脊髄の障害を考えます。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "両手のしびれ、物をつかみにくい症状、巧緻運動障害、歩行のぎこちなさ、両側下肢の腱反射亢進があります。これらは脊髄の障害を示す所見で、頸椎症性脊髄症が最も考えられます。",
+      "say": "頸椎症性脊髄症です。首の背骨などの変化で、その中を通る脊髄が圧迫される病気です。両手のしびれ、つかみにくさ、歩きにくさ、両脚の反射の強さをまとめて説明できます。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。胸郭出口症候群は、腕神経叢や鎖骨下血管の圧迫による上肢の症状が中心です。下肢の腱反射亢進や歩行障害は説明しにくいです。",
+      "say": "1番の胸郭出口症候群では、首から腕へ向かう神経などが圧迫され、腕のしびれなどが出ます。脚の反射の変化は説明しにくいです。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。頸椎症性神経根症は、通常は片側の神経根支配領域の症状が中心です。両側下肢の腱反射亢進や歩行障害といった脊髄症状は説明できません。",
+      "say": "3番の神経根症では、首から枝分かれする神経に沿って、腕や手に症状が出ます。両脚までの変化は脊髄の障害が合います。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。外傷性頸部症候群は外傷が原因となります。本症例は特に誘因がなく、緩徐に進行しているため合いません。",
+      "say": "4番の外傷性頸部症候群は、交通事故など首に急な力がかかったあとに起こります。この例ではきっかけとなる外傷がありません。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -168,7 +168,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "両手のしびれ、物をつかみにくい症状、巧緻運動障害、歩行のぎこちなさ、両側下肢の腱反射亢進があります。",
+      "say": "手だけでなく歩き方や脚の反射まで変わると、首から手足へ信号を送る脊髄に注目します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,8 +180,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "胸郭出口症候群",
-      "error_span": "胸郭出口症候群",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -200,8 +200,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "頸椎症性神経根症",
-      "error_span": "頸椎症性神経根症",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-11"
       ]
@@ -210,11 +210,29 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "外傷性頸部症候群",
-      "error_span": "外傷性頸部症候群",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "腕の神経と首の脊髄の障害",
+      "caption": "手足の両方に症状があるかを見る",
+      "rows": [
+        [
+          "脊髄の障害",
+          "両手の使いにくさ、歩行障害、脚の反射亢進"
+        ],
+        [
+          "神経根の障害",
+          "枝分かれした神経に沿う腕や手の症状"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

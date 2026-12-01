@@ -113,7 +113,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。シーオーピーディーです。",
+      "say": "正解は2番。息を吐き出しにくく、肺に空気が残りやすい慢性閉塞性肺疾患です。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "症例は、動作時の呼吸困難、痩せ、樽状胸郭、1秒率の低下、閉塞性換気障害、胸部エックス線での肺野の透過性亢進、過膨張、ブリンクマン指数940、高度の喫煙歴、です。これらはシーオーピーディー、慢性閉塞性肺疾患、の典型像です。",
+      "say": "シーオーピーディー、慢性閉塞性肺疾患です。1秒率の低下は、息を最初の1秒で吐き出しにくいことを示します。肺に空気が残りやすいため、胸が樽のように広がります。喫煙歴が長いことも手掛かりです。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -134,7 +134,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。気管支拡張症は慢性の咳や多量の喀痰が特徴で、画像上は気管支壁の肥厚や拡張が主体です。この症例の樽状胸郭や肺野の透過性亢進、喫煙歴の組み合わせとは一致しません。",
+      "say": "1番の気管支拡張症は、気管支が広がったままになり、せきやたんを繰り返すことが手掛かりです。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -146,7 +146,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。肺結核では発熱、寝汗、血痰、浸潤影や空洞などが典型です。この症例にそうした条件はありません。",
+      "say": "3番の肺結核では菌による感染が起きます。長引くせきや発熱なども手掛かりにします。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -158,7 +158,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。間質性肺炎は拘束性換気障害、1秒率は正常かむしろ高め、と、線維化による網状影、すりガラス影が特徴です。1秒率の低下や透過性亢進とは合いません。",
+      "say": "4番の間質性肺炎は、肺が硬くなって膨らみにくくなる病気です。この例では肺が広がり、空気が残り過ぎています。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -170,7 +170,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "症例は、動作時の呼吸困難、痩せ、樽状胸郭、1秒率の低下、閉塞性換気障害、胸部エックス線での肺野の透過性亢進、過膨張、ブリンクマン指数940、高度の喫煙歴、です。",
+      "say": "動くと息苦しいこと、吐く力の低下、肋骨に囲まれた胸の広がりを合わせて考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -182,8 +182,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "気管支拡張症",
-      "error_span": "気管支拡張症",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -202,8 +202,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "肺結核",
-      "error_span": "肺結核",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-11"
       ]
@@ -212,8 +212,8 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "間質性肺炎",
-      "error_span": "間質性肺炎",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -224,6 +224,24 @@
       "literal": "COPD",
       "meaning": "略語・変数・ラベルの読み",
       "reading": "シーオーピーディー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "空気が残りやすい肺と膨らみにくい肺",
+      "caption": "呼吸機能検査と胸の形を一緒に見る",
+      "rows": [
+        [
+          "COPD",
+          "吐き出しにくく、胸が樽状に広がる"
+        ],
+        [
+          "間質性肺炎",
+          "肺が硬くなり、膨らみにくい"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

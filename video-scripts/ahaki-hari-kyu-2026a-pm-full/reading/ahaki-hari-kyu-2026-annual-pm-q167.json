@@ -111,7 +111,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。Ⅳ群線維の興奮です。",
+      "say": "正解は1番。刺激が入ると、まず感覚の信号を送る第4群線維が興奮します。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "刺鍼刺激ではまず受容器、求心性線維、感覚神経、が興奮し、その後に中枢や効果器での反応が起こります。したがって、最も早期に起こるのはⅣ群線維の興奮です。",
+      "say": "第4群線維の興奮です。神経線維の興奮は、信号が生じることです。刺激が加わると、最初にそれを受け取る神経が活動します。その後、ほかの神経や血管などに反応が起こります。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。疼痛閾値の上昇は、求心性入力を受けて中枢で抑制機構が働いた結果であり、遅れて起こります。",
+      "say": "2番の疼痛閾値の上昇は、痛みと感じるのに、より強い刺激が必要になることです。刺激が伝わったあとの反応です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。自律神経の興奮は、求心性入力が中枢を介して反射的に生じるため、線維の興奮より後です。",
+      "say": "3番の自律神経の興奮は、刺激の信号が反射の途中を伝わったあとに起きます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。刺鍼局所の血管拡張は、神経の興奮や物質放出を経て起こる反応であり、より後に生じます。",
+      "say": "4番の血管拡張は、血管が広がる反応です。刺激を受け取って信号が生じることよりあとです。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -168,7 +168,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "刺鍼刺激ではまず受容器、求心性線維、感覚神経、が興奮し、その後に中枢や効果器での反応が起こります。",
+      "say": "感覚が入る、信号が伝わる、血管などが反応する、という順で考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -190,8 +190,8 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "疼痛閾値の上昇",
-      "error_span": "疼痛閾値の上昇",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -200,8 +200,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "自律神経の興奮",
-      "error_span": "自律神経の興奮",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-11"
       ]
@@ -210,11 +210,33 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "刺鍼局所の血管拡張",
-      "error_span": "刺鍼局所の血管拡張",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "timeline",
+      "title": "刺激を受けてから反応が起こるまで",
+      "caption": "最も早いのは感覚の神経線維の興奮",
+      "rows": [
+        [
+          "最初",
+          "第4群線維が刺激を受けて興奮"
+        ],
+        [
+          "その後",
+          "反射などの信号が伝わる"
+        ],
+        [
+          "結果",
+          "血管や感覚の反応が変わる"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

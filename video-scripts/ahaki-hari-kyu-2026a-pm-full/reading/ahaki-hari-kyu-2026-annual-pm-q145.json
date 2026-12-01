@@ -111,7 +111,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。大陵外関です。",
+      "say": "正解は1番。先に病んだ心包経の原穴と、次に病んだ三焦経の絡穴を組み合わせます。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "原絡配穴法は、先に病んだ経の原穴と、表裏関係にある経、後から病んだ経、の絡穴を組み合わせる方法である。動悸、胸苦しさ、上肢痛が先に出ているので、手の厥陰心包経の病証と考えられ、原穴は大陵になる。その後に出た耳鳴りと難聴は、表裏関係にある手の少陽三焦経の病証にあたり、絡穴は外関である。したがって、大陵と外関の組合せが正しい。",
+      "say": "大陵と外関です。先に動悸や胸苦しさ、腕の痛みが出たため、心包経の原穴の大陵を選びます。あとから耳鳴りや難聴が出たので、対になる三焦経の絡穴の外関を合わせます。神門と支正は心経と小腸経の組です。大陵と内関は同じ心包経、神門と通里は同じ心経です。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -132,7 +132,7 @@
       "id": "summary-10",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "原絡配穴法は、先に病んだ経の原穴と、表裏関係にある経、後から病んだ経、の絡穴を組み合わせる方法である。",
+      "say": "原絡配穴では、症状が出た順序から、先の経の原穴と表裏の相手の絡穴を選びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -154,8 +154,8 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "神門 支正",
-      "error_span": "神門 支正",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-9"
       ]
@@ -164,8 +164,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "大陵 内関",
-      "error_span": "大陵 内関",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-9"
       ]
@@ -174,11 +174,29 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "神門 通里",
-      "error_span": "神門 通里",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-9"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "症状が出た順序と穴の種類",
+      "caption": "心包経と三焦経は表裏の関係",
+      "rows": [
+        [
+          "先・動悸や胸苦しさ",
+          "心包経の原穴、大陵"
+        ],
+        [
+          "後・耳鳴りや難聴",
+          "三焦経の絡穴、外関"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

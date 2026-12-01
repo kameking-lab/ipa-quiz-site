@@ -111,7 +111,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。脊髄後角広作動域ニューロンです。",
+      "say": "正解は1番。内臓と皮膚などからの信号が、脊髄後角の同じ神経細胞に集まります。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "関連痛は、内臓などからの求心性入力と皮膚などの体性からの入力が脊髄後角で同じニューロンに収束するために起こります。大脳はその興奮を体性の痛みと解釈し、離れた皮膚領域の痛みとして感じます。この収束が起こる代表的なニューロンが、脊髄後角の広作動域、ダブリューディーアール、ニューロンです。よって正解は1です。",
+      "say": "脊髄後角の広作動域ニューロンです。関連痛は、原因のある所とは離れた所に痛みを感じることです。内臓と皮膚などからの信号が脊髄の後ろ側の同じ神経細胞に入ると、脳が皮膚などからの痛みとして受け取る場合があります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -135,7 +135,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。マイスネル小体は皮膚の触圧覚、速順応性、の機械受容器です。痛みの伝達や、内臓と体性の入力の収束には関与しません。",
+      "say": "2番のマイスネル小体は、皮膚にそっと触れる刺激などを感じ取ります。内臓と皮膚の信号が集まる所ではありません。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。Ⅱ群求心性線維は筋紡錘の二次終末や皮膚の機械受容器に由来する、太い有髄の線維です。主に触圧覚や固有感覚を伝え、関連痛の主要因ではありません。",
+      "say": "3番の第2群求心性線維は、筋の長さなどの情報を脊髄の方へ送ります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -159,7 +159,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。前脊髄視床路は粗大な触圧覚を伝える上行路です。関連痛の成立の場である脊髄後角での入力の収束とは別の話です。",
+      "say": "4番の前脊髄視床路は、主に触れたり押されたりする感覚を送ります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -171,7 +171,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "関連痛は、内臓などからの求心性入力と皮膚などの体性からの入力が脊髄後角で同じニューロンに収束するために起こります。",
+      "say": "内臓からの信号が皮膚などの信号と同じ通り道に入ると、離れた場所の痛みとして感じる場合があります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,8 +193,8 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "マイスネル小体",
-      "error_span": "マイスネル小体",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -203,8 +203,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "Ⅱ群求心性線維",
-      "error_span": "Ⅱ群求心性線維",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-11"
       ]
@@ -213,8 +213,8 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "前脊髄視床路",
-      "error_span": "前脊髄視床路",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -225,6 +225,28 @@
       "literal": "WDR",
       "meaning": "略語・変数・ラベルの読み",
       "reading": "ダブリューディーアール"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "関連痛が起きる仕組み",
+      "caption": "痛みの原因と感じる場所がずれる",
+      "rows": [
+        [
+          "内臓と皮膚など",
+          "それぞれの信号が脊髄に入る"
+        ],
+        [
+          "脊髄後角",
+          "同じ広作動域ニューロンに信号が集まる"
+        ],
+        [
+          "脳",
+          "皮膚などからの痛みとして感じることがある"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

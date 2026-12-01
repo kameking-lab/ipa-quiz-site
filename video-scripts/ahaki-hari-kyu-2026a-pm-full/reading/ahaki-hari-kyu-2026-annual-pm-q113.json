@@ -111,7 +111,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。3寸5分です。",
+      "say": "正解は4番。眉の間から髪際までの3寸と、髪際から神庭までの5分を足します。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "手順、神庭は前髪際の後方5分に取ります。前髪際から眉間の中点までは3寸です。したがって神庭から眉間の中点までは5分プラス3寸イコール3寸5分で、正解は4です。",
+      "say": "3寸5分です。眉間の中点から前の髪の生え際までは3寸と定めます。神庭は、その髪の生え際より頭の後ろ側へ5分です。2つの区間を足すと3寸5分になります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -135,7 +135,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。5分は神庭と前髪際との距離にすぎず、眉間の中点までの長さではありません。",
+      "say": "1番の5分は髪の生え際から神庭までの距離だけです。眉間から髪際までの3寸も足します。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。1寸5分では眉間の中点まで届きません。",
+      "say": "2番の1寸5分は、眉間から前の髪際までの3寸にも届きません。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -159,7 +159,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。2寸5分では、前髪際から眉間の中点までの3寸に5分を加えた長さより短くなります。",
+      "say": "3番の2寸5分も髪際より手前になります。神庭は髪際のさらに5分先です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -171,7 +171,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "手順、神庭は前髪際の後方5分に取ります。",
+      "say": "神庭までの距離は、眉間から髪際、髪際から神庭の順で足せます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -230,6 +230,33 @@
       "literal": "=",
       "meaning": "等号",
       "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "眉間から神庭までの距離",
+      "caption": "前髪際を途中の目印にする",
+      "rows": [
+        [
+          "眉間の中点から前髪際",
+          "3寸"
+        ],
+        [
+          "前髪際から神庭",
+          "5分"
+        ],
+        [
+          "合計",
+          "3寸 + 5分 = 3寸5分"
+        ]
+      ],
+      "pinned_numbers": [
+        "3寸（眉間から前髪際）",
+        "5分（前髪際から神庭）"
+      ],
+      "progressive": true,
+      "after_segment": "reason-9"
     }
   ]
 }

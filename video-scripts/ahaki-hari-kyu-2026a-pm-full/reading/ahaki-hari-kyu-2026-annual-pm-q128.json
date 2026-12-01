@@ -111,7 +111,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。緊張型頭痛です。",
+      "say": "正解は2番。頭の両側が締め付けられ、首の後ろにも及ぶ緊張型頭痛です。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "両側性で後頸部にも及ぶ締め付けられる痛みが、午後や夕方に多く、頻度も高いことから、緊張型頭痛が最も考えられます。鎮痛薬の服用は月に4、5回にとどまります。",
+      "say": "緊張型頭痛です。頭の両側や首の後ろを締め付けられるように痛むのが特徴です。この例では、午後や夕方にそのような痛みが繰り返されています。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。群発頭痛は、片側の眼窩周囲に強い痛みが一定期間集中して起こるのが特徴です。本症例の両側性の締め付け痛とは合いません。",
+      "say": "1番の群発頭痛は、片側の目の奥などがとても強く痛み、涙が出るなどの症状を伴います。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。薬物使用過多による頭痛は、鎮痛薬を頻回、月10日以上など、に使う場合に問題となります。本症例の服用は月に4、5回で、該当しません。",
+      "say": "3番の薬物使用過多による頭痛は、頭痛薬を頻繁に使い続けることが手掛かりです。月に4回から5回の使用は一般的な基準を下回ります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。片頭痛は片側性で拍動性の痛みが典型です。本症例の両側性で締め付けられる痛みとは合いません。",
+      "say": "4番の片頭痛では、脈打つように痛み、吐き気や光への過敏を伴う場合があります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -168,7 +168,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "両側性で後頸部にも及ぶ締め付けられる痛みが、午後や夕方に多く、頻度も高いことから、緊張型頭痛が最も考えられます。",
+      "say": "締め付ける感じが両側にあり、午後や夕方に出やすいことが手掛かりです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,8 +180,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "群発頭痛",
-      "error_span": "群発頭痛",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -200,8 +200,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "薬物使用過多による頭痛",
-      "error_span": "薬物使用過多による頭痛",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-11"
       ]
@@ -210,11 +210,33 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "片頭痛",
-      "error_span": "片頭痛",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "頭痛の手掛かりを比べる",
+      "caption": "痛みの場所、質、薬の使用頻度を見る",
+      "rows": [
+        [
+          "緊張型頭痛",
+          "両側が締め付けられるように痛む"
+        ],
+        [
+          "群発頭痛",
+          "片側の目の奥などに強い痛み"
+        ],
+        [
+          "片頭痛",
+          "脈打つような痛みや吐き気など"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

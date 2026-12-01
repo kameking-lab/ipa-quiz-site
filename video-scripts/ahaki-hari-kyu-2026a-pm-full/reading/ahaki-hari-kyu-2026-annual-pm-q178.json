@@ -111,7 +111,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。延髄網様体です。",
+      "say": "正解は4番。熱の刺激が、自律神経の反射をまとめる延髄網様体へ伝わります。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "侵害性の熱刺激による発汗は、痛みを契機とする自律神経反射です。侵害情報は脊髄から上行し、延髄網様体などの脳幹の自律神経中枢に伝わります。そこから交感神経を介して汗腺に出力が送られます。よって正解は4です。",
+      "say": "延髄網様体です。延髄は、脳と脊髄のつなぎ目にある部分です。強い熱を皮膚で受け取ると、その情報が延髄網様体などの脳幹に届きます。そこから自律神経の信号が汗腺に届き、発汗が起こります。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。脊髄前角は体性運動ニューロンの存在する部位です。交感神経の節前ニューロンは側角にあり、前角ではありません。",
+      "say": "1番の脊髄前角には、骨格筋を動かす神経細胞などがあります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。楔状束核は、後索路、触圧覚、深部感覚、の中継核です。侵害性刺激による発汗の反射には関与しません。",
+      "say": "2番の楔状束核は、触れた感覚や腕などの位置の感覚を次へ伝える場所です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。内側毛帯は、後索核から視床へ向かう識別性触覚や深部感覚の上行路です。侵害刺激による発汗の中枢とは異なります。",
+      "say": "3番の内側毛帯は、触れた感覚などの信号を上へ運ぶ通り道です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -168,7 +168,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "侵害性の熱刺激による発汗は、痛みを契機とする自律神経反射です。",
+      "say": "皮膚からの熱の信号が脳幹に伝わると、交感神経を通じて汗腺が働きます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,8 +180,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "脊髄前角",
-      "error_span": "脊髄前角",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -190,8 +190,8 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "楔状束核",
-      "error_span": "楔状束核",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-11"
       ]
@@ -200,8 +200,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "内側毛帯",
-      "error_span": "内側毛帯",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -215,6 +215,28 @@
       "covered_by": [
         "reason-9"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "強い熱で汗をかく反射",
+      "caption": "刺激の入り口と汗腺への指令をつなぐ",
+      "rows": [
+        [
+          "皮膚",
+          "強い熱を受け取る"
+        ],
+        [
+          "脳幹",
+          "延髄網様体などで反射に関わる"
+        ],
+        [
+          "汗腺",
+          "交感神経の指令で発汗する"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }
