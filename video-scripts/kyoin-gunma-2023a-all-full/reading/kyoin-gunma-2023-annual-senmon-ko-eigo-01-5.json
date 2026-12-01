@@ -1,0 +1,252 @@
+{
+  "question_id": "kyoin-gunma-2023-annual-senmon-ko-eigo-01-5",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.gunma.jp/uploaded/life/612847_618263_misc.pdf",
+    "answer_url": "https://www.pref.gunma.jp/uploaded/life/612847_618263_misc.pdf#page=11"
+  },
+  "original": {
+    "prompt": "次の会話が成り立つように、（　）に当てはまる最も適当なものを、ア〜エから1つ選び、記号で答えなさい。\nA: I want to buy this new model car.\nB: If you (　) aside a little money each month, soon you will be able to buy one.",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "back"
+      },
+      {
+        "label_official": "イ",
+        "text": "get"
+      },
+      {
+        "label_official": "ウ",
+        "text": "go"
+      },
+      {
+        "label_official": "エ",
+        "text": "put"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "会話の空欄に当てはまる最も適当な語句を選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q5.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。車を買う相談。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の会話が成り立つように、空欄に当てはまる最も適当なものを、アからエまでの中から1つ選び、記号で答えなさい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q5.03",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "エーさん。 I want to buy this new model car.。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q5.04",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "ビーさん。 If you 空欄 aside a little money each month, soon you will be able to buy one.。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。back。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q5.06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。get。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q5.07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。go。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q5.08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。put。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q5.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "会話の空欄に当てはまる最も適当な語句を選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.10",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。put。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q5.11",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エの内容は、putです。put aside money は、お金を取っておく、貯金する、という意味です。車を買うため毎月少しずつ貯めるという助言に合う。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q5.12",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アの内容は、backです。back は、後退する、支援する、などの意味で、back aside でお金を貯めるとは言わない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q5.13",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イの内容は、getです。get aside では、この文のように金額を目的語に取って資金を取り分けるという定型表現にならない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q5.14",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウの内容は、goです。go aside は脇へ移動する意味に取れるが、a little money を目的語に取り、貯蓄することは表せない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q5.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "車を買うため毎月少しずつ貯めるという助言に合う。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "back",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q5.12"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "get",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q5.13"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "go",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q5.14"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "put",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q5.11"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q5.11",
+        "q5.15"
+      ],
+      "kind": "compare",
+      "title": "車を買う相談",
+      "rows": [
+        [
+          "判断のポイント",
+          "put aside money は「お金を取っておく」「貯金する」という意味です"
+        ],
+        [
+          "該当する選択肢",
+          "エ put"
+        ]
+      ]
+    }
+  ]
+}

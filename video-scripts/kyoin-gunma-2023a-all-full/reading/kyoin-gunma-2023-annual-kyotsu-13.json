@@ -1,0 +1,312 @@
+{
+  "question_id": "kyoin-gunma-2023-annual-kyotsu-13",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.gunma.jp/uploaded/life/612847_618232_misc.pdf",
+    "answer_url": "https://www.pref.gunma.jp/uploaded/life/612847_618232_misc.pdf#page=16"
+  },
+  "original": {
+    "prompt": "√3＜n＜√19を満たす整数nをすべて示したものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "3"
+      },
+      {
+        "label_official": "2",
+        "text": "2、3"
+      },
+      {
+        "label_official": "3",
+        "text": "2、3、4"
+      },
+      {
+        "label_official": "4",
+        "text": "3、4"
+      },
+      {
+        "label_official": "5",
+        "text": "3、4、5"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "ルート3より大きく、ルート19より小さい整数をすべて選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q13.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。平方根と整数の範囲。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ルート3小なりエヌ小なりルート19を満たす整数エヌをすべて示したものは次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。3。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q13.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。2、3。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q13.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。2、3、4。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q13.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。3、4。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q13.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。3、4、5。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q13.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ルート3より大きく、ルート19より小さい整数をすべて選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。2、3、4。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q13.10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の内容は、2、3、4です。条件はエヌがルート3より大きく、ルート19より小さい整数です。ルートは、2乗すると中の数になる正の数です。1の2乗は1、2の2乗は4です。ルート3はその間です。4の2乗は16、5の2乗は25です。ルート19は4と5の間です。条件を満たす整数は2、3、4です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q13.11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の内容は、2、3です。2と3は合う。4の2乗イコール16も19より小さいので、4も含める。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q13.12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の内容は、3、4です。3と4は合う。2の2乗イコール4は3より大きいので、2も範囲内にある。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q13.13",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の内容は、3、4、5です。5の2乗イコール25は19より大きく、5は入らない。2の2乗イコール4は条件を満たすので2が入る。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q13.14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "条件を満たす整数は2、3、4です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "3",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q13.10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "2、3",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q13.11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "2、3、4",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q13.10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "3、4",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q13.12"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "3、4、5",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q13.13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "√3",
+      "meaning": "平方根",
+      "reading": "ルート3"
+    },
+    {
+      "literal": "√19",
+      "meaning": "平方根",
+      "reading": "ルート19"
+    },
+    {
+      "literal": "<",
+      "meaning": "演算・関係・移動",
+      "reading": "小なり"
+    },
+    {
+      "literal": "n",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "エヌ"
+    },
+    {
+      "literal": "4²",
+      "meaning": "累乗",
+      "reading": "4の2乗"
+    },
+    {
+      "literal": "=",
+      "meaning": "演算・関係・移動",
+      "reading": "イコール"
+    },
+    {
+      "literal": "2²",
+      "meaning": "累乗",
+      "reading": "2の2乗"
+    },
+    {
+      "literal": "5²",
+      "meaning": "累乗",
+      "reading": "5の2乗"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q13.10",
+      "kind": "calc",
+      "title": "平方根と整数の範囲",
+      "rows": [
+        [
+          "下限の位置",
+          "1² ＜ 3 ＜ 2²"
+        ],
+        [
+          "上限の位置",
+          "4² ＜ 19 ＜ 5²"
+        ],
+        [
+          "間にある整数",
+          "2、3、4"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "下限",
+          "√3 より大きい"
+        ],
+        [
+          "上限",
+          "√19 より小さい"
+        ]
+      ]
+    }
+  ]
+}
