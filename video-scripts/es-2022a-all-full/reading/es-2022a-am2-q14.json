@@ -1,0 +1,273 @@
+{
+  "question_id": "es-2022a-am2-q14",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_es_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_es_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "内蔵 ROM 又は外部 ROM に置いたプログラムを実行できるMPUがある。このMPUのバス幅,アクセスサイクル,クロック周波数の仕様を表に示す。このMPUで、外部 ROM に置かれたある命令を実行したところ、処理時間は1マイクロ秒だった。同じ命令を内蔵 ROM に置いて処理した場合,処理時間は何ナノ秒か。ここで、この命令はバスアクセス時間内に実行が完了し、命令は4バイトバウンダリで配置されているものとする。\n\n〔項目／内蔵ROM／外部ROM〕\nバス幅（ビット）／32／8\nアクセスサイクル（クロック）／2／4\nクロック周波数（MHz）／16／16",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "62.5"
+      },
+      {
+        "label_official": "イ",
+        "text": "125"
+      },
+      {
+        "label_official": "ウ",
+        "text": "250"
+      },
+      {
+        "label_official": "エ",
+        "text": "500"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "当てはまるものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。ハードウェア設計。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "内蔵 アールオーエム 又は外部 アールオーエム に置いたプログラムを実行できるエムピーユーがある。このエムピーユーのバス幅、アクセスサイクル、クロック周波数の仕様を表に示す。このエムピーユーで、外部 アールオーエム に置かれたある命令を実行したところ、処理時間は1マイクロ秒だった。同じ命令を内蔵 アールオーエム に置いて処理した場合、処理時間は何ナノ秒か。ここで、この命令はバスアクセス時間内に実行が完了し、命令は4バイトバウンダリで配置されているものとする。 〔項目、次に、内蔵アールオーエム、次に、外部アールオーエム〕 バス幅、ビット、次に、8分の32 アクセスサイクル、クロック、次に、4分の2 クロック周波数、MHz、次に、16分の16。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、62.5。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、125。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、250。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、500。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "当てはまるものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。125です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「125」という内容でした。外部は1回250ナノ秒なので、1マイクロ秒で4バイト読んでいます。内蔵は32ビット幅で一度に読めるため、2割る16MHzイコール125ナノ秒です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「62.5」という内容でした。62．5ナノ秒は16MHzの1クロック分です。内蔵アールオーエムへのアクセスには2クロック必要なので、1回の読出しに125ナノ秒掛かります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「250」という内容でした。250ナノ秒は外部アールオーエムの1回分のアクセス時間です。内蔵アールオーエムは同じ周波数で2クロック、しかも32ビット幅なので、必要な読出しは125ナノ秒です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「500」という内容でした。バス幅の4倍化だけなら外部の4回が1回になりますが、アクセスクロック数も4から2へ半減します。両方を反映すると1マイクロ秒の8分の1です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "16MHzの1クロックは62.5ナノ秒です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "125",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "62.5",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "250",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "500",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "32／8",
+      "meaning": "8分の32",
+      "reading": "8分の32"
+    },
+    {
+      "literal": "2／4",
+      "meaning": "4分の2",
+      "reading": "4分の2"
+    },
+    {
+      "literal": "16／16",
+      "meaning": "16分の16",
+      "reading": "16分の16"
+    },
+    {
+      "literal": "／",
+      "meaning": "、次に、",
+      "reading": "、次に、"
+    },
+    {
+      "literal": "ROM",
+      "meaning": "アールオーエム",
+      "reading": "アールオーエム"
+    },
+    {
+      "literal": "MPU",
+      "meaning": "エムピーユー",
+      "reading": "エムピーユー"
+    },
+    {
+      "literal": "＝",
+      "meaning": "イコール",
+      "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "ハードウェア設計",
+      "rows": [
+        [
+          "判断のポイント",
+          "外部は１回２５０ナノ秒なので、１マイクロ秒で４バイト読んでいます"
+        ]
+      ],
+      "caption": "外部は１回２５０ナノ秒なので、１マイクロ秒で４バイト読んでいます"
+    }
+  ]
+}

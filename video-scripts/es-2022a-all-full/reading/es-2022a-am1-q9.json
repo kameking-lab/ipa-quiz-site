@@ -1,0 +1,251 @@
+{
+  "question_id": "es-2022a-am1-q9",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "チェックポイントを取得するDBMSにおいて、図のような時間経過でシステム障害が発生した。前進復帰(ロールフォワード)によって障害回復できるトランザクションだけを全て挙げたものはどれか。\n〔時間関係〕T1：チェックポイント前に開始・コミット。T2：チェックポイント前に開始し、障害時に未完了。T3：チェックポイント後に開始し、障害時に未完了。T4：チェックポイント前に開始し、チェックポイント後かつ障害前にコミット。T5：チェックポイント後に開始し、障害前にコミット。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "T1"
+      },
+      {
+        "label_official": "イ",
+        "text": "T2 と T3"
+      },
+      {
+        "label_official": "ウ",
+        "text": "T4 と T5"
+      },
+      {
+        "label_official": "エ",
+        "text": "T5"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "当てはまるものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。データベース。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "チェックポイントを取得するディービーエムエスにおいて、図のような時間経過でシステム障害が発生した。前進復帰、ロールフォワード、によって障害回復できるトランザクションだけを全て挙げたものはどれか。 〔時間関係〕ティー1、チェックポイント前に開始、コミット。ティー2、チェックポイント前に開始し、障害時に未完了。ティー3、チェックポイント後に開始し、障害時に未完了。ティー4、チェックポイント前に開始し、チェックポイント後かつ障害前にコミット。ティー5、チェックポイント後に開始し、障害前にコミット。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "横軸は時間です。左にチェックポイント、右に障害発生時刻があり、5つの処理の開始と確定の時刻が示されています。",
+      "transform_codes": [
+        "figure",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、ティー1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、ティー2 と ティー3。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、ティー4 と ティー5。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、ティー5。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "当てはまるものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。ティー4 と ティー5です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「ティー4 と ティー5」という内容でした。ロールフォワードは、更新後の情報をログから再適用し、コミット済みの更新を回復する処理です。図ではティー4とティー5がチェックポイント後、障害発生前にコミットしているので、両者が対象となりウが正解です。ティー1はチェックポイント前にコミット済みで、チェックポイント時点の状態に反映されているため再適用の対象ではありません。ティー2とティー3は障害時点で未コミットなので、更新を確定させず取り消す側の処理が必要です。開始時刻だけでなく、コミットの位置で区別します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ロールフォワードは、更新後の情報をログから再適用し、コミット済みの更新を回復する処理です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "T4 と T5",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "T1",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "T2 と T3",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "T5",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "DBMS",
+      "meaning": "ディービーエムエス",
+      "reading": "ディービーエムエス"
+    },
+    {
+      "literal": "T",
+      "meaning": "ティー",
+      "reading": "ティー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "compare",
+      "title": "データベース",
+      "rows": [
+        [
+          "判断のポイント",
+          "ロールフォワードは、更新後の情報をログから再適用し、コミット済みの更新を回復する処理です"
+        ]
+      ],
+      "caption": "ロールフォワードは、更新後の情報をログから再適用し、コミット済みの更新を回復する処理です"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/es-2022a-am1-q9.png"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "横軸は時間です。左にチェックポイント、右に障害発生時刻があり、5つの処理の開始と確定の時刻が示されています。"
+    }
+  ]
+}
