@@ -1,0 +1,188 @@
+{
+  "question_id": "biyoshi-2026-second-gakka-q19",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.rbc.or.jp/wp-content/uploads/2026/09/54bhikki.pdf#page=10",
+    "answer_url": "https://www.rbc.or.jp/wp-content/uploads/2026/09/54bhikki.pdf#page=10"
+  },
+  "original": {
+    "prompt": "次の感染症のうち、患者や病原体保有者によって汚染されたタオルなどとの接触により感染するものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "デング熱"
+      },
+      {
+        "label_official": "2",
+        "text": "伝染性膿痂疹"
+      },
+      {
+        "label_official": "3",
+        "text": "破傷風"
+      },
+      {
+        "label_official": "4",
+        "text": "日本脳炎"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "患者や病原体保有者が汚染したタオルなどとの接触で感染するものを一つ選びなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。タオルを介する感染。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の感染症のうち、患者や病原体保有者によって汚染されたタオルなどとの接触により感染するものはどれか。",
+      "transform_codes": []
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、デング熱。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、伝染性膿痂疹。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、破傷風。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、日本脳炎。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "患者や病原体保有者が汚染したタオルなどとの接触で感染するものを一つ選びなさい。",
+      "transform_codes": []
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番、伝染性膿痂疹です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、伝染性膿痂疹は、患者の皮膚や、汚染されたタオルなどとの接触で感染する接触感染の代表的な疾患です。よって正しい選択肢です。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、デング熱は、蚊、媒介動物、に刺されることで感染します。タオルなどとの接触による感染ではないため誤りです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、破傷風は、土壌などにいる菌が傷口から体内に入って起こります。患者のタオルなどとの接触で感染するものではないため誤りです。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、日本脳炎は、蚊に刺されることで感染します。タオルなどとの接触による感染ではないため誤りです。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "タオルなどの汚染物との接触によって感染するのは、接触感染をとる伝染性膿痂疹、とびひ、です。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "デング熱",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "伝染性膿痂疹",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "破傷風",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "日本脳炎",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ]
+}

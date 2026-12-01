@@ -1,0 +1,212 @@
+{
+  "question_id": "kanri-eiyoshi-2026-r40-q97",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/content/10900000/001663681.pdf#page=38",
+    "answer_url": "https://www.mhlw.go.jp/content/10900000/001683038.pdf"
+  },
+  "original": {
+    "prompt": "災害の発生当日と発生2日目の避難所で、被災者（成人）に提供された食事内容である（表）。発生３日目に特に優先して提供量を増やすべき栄養素等として、最も適切なのはどれか。１つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "エネルギー"
+      },
+      {
+        "label_official": "2",
+        "text": "たんぱく質"
+      },
+      {
+        "label_official": "3",
+        "text": "ビタミンB1"
+      },
+      {
+        "label_official": "4",
+        "text": "食塩"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "災害発生3日目に優先して提供量を増やす栄養素等として、最も適切なものを1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問97。災害時の避難所の栄養。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "災害の発生当日と発生2日目の避難所で、被災者、成人、に提供された食事内容が表に示されている。発生3日目に特に優先して提供量を増やすべき栄養素等として、最も適切なのはどれか。1つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "成人1人当たりの量です。発生当日は、1個100グラムのおにぎりが2個です。2日目は、1個100グラムのおにぎり2個、1個30グラムのロールパン2個、1本75グラムの魚肉ソーセージ1本、野菜ジュース200ミリリットル、牛乳200ミリリットルです。両日とも水分は十分に提供されています。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、エネルギー。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、たんぱく質。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、ビタミンビー1。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、食塩。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "災害発生3日目に優先して提供量を増やす栄養素等として、最も適切なものを1つ選べ。",
+      "transform_codes": []
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番、エネルギーです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、2日目には食品の種類が増えていますが、1日分としては量が少なく、エネルギーの不足が課題です。水分は両日とも十分に提供されているため、3日目はまずエネルギーの供給を増やします。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、適切でない。2日目は魚肉ソーセージや牛乳、パンが加わりたんぱく質も不足気味ではあるが、災害初期にはまずエネルギー確保が優先され、たんぱく質の充足はその次の段階の課題となる。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、適切でない。ビタミンビー1も主食中心の食事で不足しやすい栄養素ではあるが、発生3日目の時点で最優先すべきはエネルギーの確保です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、適切でない。おにぎり、パン、魚肉ソーセージなどには食塩が含まれており、避難所の食事では塩分過多が問題になりやすい。食塩を優先して増やす必要はない。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "水分が十分に確保されている初動期のこの事例では、食事のエネルギー量を優先して増やします。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "エネルギー",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "たんぱく質",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ビタミンB1",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "食塩",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "B1",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "ビー1"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ]
+}

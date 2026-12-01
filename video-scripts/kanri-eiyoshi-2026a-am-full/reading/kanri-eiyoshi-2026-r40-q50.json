@@ -1,0 +1,252 @@
+{
+  "question_id": "kanri-eiyoshi-2026-r40-q50",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/content/10900000/001663681.pdf#page=21",
+    "answer_url": "https://www.mhlw.go.jp/content/10900000/001683038.pdf"
+  },
+  "original": {
+    "prompt": "食品の化学的変化に関する記述である。最も適当なのはどれか。１つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "油脂の酸化は、熱により抑制される。"
+      },
+      {
+        "label_official": "2",
+        "text": "油脂の過酸化物価は、油脂中の遊離脂肪酸量を示す指標である。"
+      },
+      {
+        "label_official": "3",
+        "text": "トランス脂肪酸は、植物油脂への水素添加により生じる。"
+      },
+      {
+        "label_official": "4",
+        "text": "N ─ニトロソアミンは、食品に含まれる第二級アミンと亜硫酸が反応することで生じる。"
+      },
+      {
+        "label_official": "5",
+        "text": "ベンゾ[a] ピレンは、魚を煮ることで生じる。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "食品の化学的変化に関する記述である。最も適当なのはどれか。1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問50。食品の化学的変化。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "食品の化学的変化に関する記述である。最も適当なのはどれか。1つ選べ。",
+      "transform_codes": []
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、油脂の酸化は、熱により抑制される。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、油脂の過酸化物価は、油脂中の遊離脂肪酸量を示す指標である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、トランス脂肪酸は、植物油脂への水素添加により生じる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、エヌ、ニトロソアミンは、食品に含まれる第二級アミンと亜硫酸が反応することで生じる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、ベンゾ、エー、ピレンは、魚を煮ることで生じる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "食品の化学的変化に関する記述である。最も適当なのはどれか。1つ選べ。",
+      "transform_codes": []
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番「トランス脂肪酸は、植物油脂への水素添加により生じる」という選択肢です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、トランス脂肪酸は植物油脂への水素添加、部分水素添加、により生じる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、過酸化物価は油脂の自動酸化の初期に生じる過酸化物、ヒドロペルオキシド、の量を示す指標です。遊離脂肪酸量を示すのは酸価です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、エヌ、ニトロソアミンは、第二級アミンと亜硝酸、亜硝酸塩、が酸性条件下で反応して生成する。亜硫酸ではありません。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、ベンゾ、エー、ピレンは有機物の不完全燃焼で生じる多環芳香族炭化水素で、魚や肉を焼いたり燻製にしたりすることで生成する。煮る調理では生じにくい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、油脂の酸化は、熱、光、金属イオン、酸素などにより促進される。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "トランス脂肪酸は、植物油などに部分的に水素を添加して硬化油、マーガリンやショートニングの原料、をつくる過程で生じる。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "油脂の酸化は、熱により抑制される。",
+      "error_span": "油脂の酸化は、熱により抑制される。",
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "油脂の過酸化物価は、油脂中の遊離脂肪酸量を示す指標である。",
+      "error_span": "油脂の過酸化物価は、油脂中の遊離脂肪酸量を示す指標である。",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "トランス脂肪酸は、植物油脂への水素添加により生じる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "N ─ニトロソアミンは、食品に含まれる第二級アミンと亜硫酸が反応することで生じる。",
+      "error_span": "N ─ニトロソアミンは、食品に含まれる第二級アミンと亜硫酸が反応することで生じる。",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "ベンゾ[a] ピレンは、魚を煮ることで生じる。",
+      "error_span": "ベンゾ[a] ピレンは、魚を煮ることで生じる。",
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "N",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "エヌ"
+    },
+    {
+      "literal": " ─",
+      "meaning": "語句の区切りまたは対応",
+      "reading": "短い区切り"
+    },
+    {
+      "literal": "a",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "エー"
+    },
+    {
+      "literal": "-",
+      "meaning": "語句の区切りまたは対応",
+      "reading": "短い区切り"
+    }
+  ]
+}

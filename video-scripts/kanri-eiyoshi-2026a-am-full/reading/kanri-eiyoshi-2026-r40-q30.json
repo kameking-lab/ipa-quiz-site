@@ -1,0 +1,272 @@
+{
+  "question_id": "kanri-eiyoshi-2026-r40-q30",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/content/10900000/001663681.pdf#page=16",
+    "answer_url": "https://www.mhlw.go.jp/content/10900000/001683038.pdf"
+  },
+  "original": {
+    "prompt": "空腹時の血液検査値は、クレアチニン1. 10 mg/dL、総たんぱく質6. 8 g/dL であった。尿検査値は、クレアチニン16. 0 mg/dL、尿たんぱく17. 1 mg/dL であった。尿たんぱく/クレアチニン比（g/gCr）として、最も適当なのはどれか。１つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "0. 94"
+      },
+      {
+        "label_official": "2",
+        "text": "1. 07"
+      },
+      {
+        "label_official": "3",
+        "text": "2. 35"
+      },
+      {
+        "label_official": "4",
+        "text": "2. 51"
+      },
+      {
+        "label_official": "5",
+        "text": "15. 5"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "尿たんぱくとクレアチニンの比として、最も適当な値を1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問30。尿検査値の比。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "空腹時の血液検査値は、クレアチニン1.10ミリグラム毎デシリットル、総たんぱく質6.8グラム毎デシリットルであった。尿検査値は、クレアチニン16.0ミリグラム毎デシリットル、尿たんぱく17.1ミリグラム毎デシリットルであった。尿たんぱくとクレアチニンの比、クレアチニン1グラム当たりの尿たんぱくのグラム数、として、最も適当なのはどれか。1つ選べ。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、0.94。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、1.07。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、2.35。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、2.51。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、15.5。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "尿たんぱくとクレアチニンの比として、最も適当な値を1つ選べ。",
+      "transform_codes": []
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番、1.07です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、尿たんぱく17.1ミリグラム毎デシリットルを、尿クレアチニン16.0ミリグラム毎デシリットルで割ります。同じ単位の比なので、クレアチニン1グラム当たり約1.07グラムです。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、0.94は尿クレアチニン割る尿たんぱく、16.0割る17.1、のように分子と分母を逆にした値で、比の定義に合わない。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、2.35は尿クレアチニン、16.0ミリグラム毎デシリットル、割る血清総たんぱく質、6.8グラム毎デシリットル、に相当する値で、血液検査値を混ぜた誤った計算です。尿たんぱく毎クレアチニン比は尿中の2つの濃度の比、17.1割る16.0、で求める。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、2.51は尿たんぱく、17.1ミリグラム毎デシリットル、割る血清総たんぱく質、6.8グラム毎デシリットル、に相当する値で、分母に血液検査値を用いた誤った計算です。尿たんぱく毎クレアチニン比は尿クレアチニンで割って求める。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、15.5は尿たんぱく、17.1、割る血清クレアチニン、1.10、のように血清値を用いた誤った計算に相当する。比は尿中クレアチニンで割って求める。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "尿たんぱくとクレアチニンの比を求めるときは、尿の二つの濃度を使います。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "0. 94",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "1. 07",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "2. 35",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "2. 51",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "15. 5",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mg",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "ミリグラム"
+    },
+    {
+      "literal": "dL",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "デシリットル"
+    },
+    {
+      "literal": "g",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "グラム"
+    },
+    {
+      "literal": "/",
+      "meaning": "比、単位の分母、または併記",
+      "reading": "毎"
+    },
+    {
+      "literal": "÷",
+      "meaning": "除算",
+      "reading": "割る"
+    },
+    {
+      "literal": "/",
+      "meaning": "尿たんぱくを尿クレアチニンで割る比とその単位",
+      "reading": "との比、または1グラム当たり"
+    }
+  ]
+}

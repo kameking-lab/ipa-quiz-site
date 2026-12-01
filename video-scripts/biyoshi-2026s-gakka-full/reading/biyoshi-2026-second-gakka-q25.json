@@ -1,0 +1,181 @@
+{
+  "question_id": "biyoshi-2026-second-gakka-q25",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.rbc.or.jp/wp-content/uploads/2026/09/54bhikki.pdf#page=12",
+    "answer_url": "https://www.rbc.or.jp/wp-content/uploads/2026/09/54bhikki.pdf#page=12"
+  },
+  "original": {
+    "prompt": "次のうち、5%次亜塩素酸ナトリウムを希釈して、0.01%次亜塩素酸ナトリウム水溶液1000 mLを調製する場合に必要な5%次亜塩素酸ナトリウムの量はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "10 mL"
+      },
+      {
+        "label_official": "2",
+        "text": "20 mL"
+      },
+      {
+        "label_official": "3",
+        "text": "1 mL"
+      },
+      {
+        "label_official": "4",
+        "text": "2 mL"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "0.01パーセントの水溶液を1000ミリリットル作るのに必要な、5パーセントの原液の量を一つ選びなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問25。消毒薬の希釈。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のうち、5パーセント次亜塩素酸ナトリウムを希釈して、0.01パーセント次亜塩素酸ナトリウム水溶液1000ミリリットルを調製する場合に必要な5パーセント次亜塩素酸ナトリウムの量はどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、10ミリリットル。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、20ミリリットル。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、1ミリリットル。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、2ミリリットル。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "0.01パーセントの水溶液を1000ミリリットル作るのに必要な、5パーセントの原液の量を一つ選びなさい。",
+      "transform_codes": []
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番、2ミリリットルです。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、5パーセントを0.01パーセントで割ると、希釈倍率は500です。でき上がりの1000ミリリットルを500で割ると、必要な原液は2ミリリットルです。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "希釈の計算では、原液の濃度を目標濃度で割って倍率を出し、でき上がりの量から逆算します。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "10 mL",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "20 mL",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "1 mL",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "2 mL",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mL",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "ミリリットル"
+    },
+    {
+      "literal": "%",
+      "meaning": "割合の単位",
+      "reading": "パーセント"
+    }
+  ]
+}

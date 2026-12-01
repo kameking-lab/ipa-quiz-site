@@ -1,0 +1,258 @@
+{
+  "question_id": "kanri-eiyoshi-2026-r40-q2",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/content/10900000/001663681.pdf#page=4",
+    "answer_url": "https://www.mhlw.go.jp/content/10900000/001683038.pdf"
+  },
+  "original": {
+    "prompt": "温熱指標である湿球黒球温度に関する記述である。最も適当なのはどれか。１つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "熱輻射のことである。"
+      },
+      {
+        "label_official": "2",
+        "text": "湿球黒球温度の算出式において、黒球温度の影響は湿球温度より大きい。"
+      },
+      {
+        "label_official": "3",
+        "text": "屋外の湿球黒球温度は、乾球温度に係数を乗じた値を屋内の値から減じて算出する。"
+      },
+      {
+        "label_official": "4",
+        "text": "31℃では、運動は原則中止である。"
+      },
+      {
+        "label_official": "5",
+        "text": "21～25℃で運動する場合、適宜水分と塩分の補給が必要である。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "温熱指標である湿球黒球温度に関する記述である。最も適当なのはどれか。1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。湿球黒球温度。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "温熱指標である湿球黒球温度に関する記述である。最も適当なのはどれか。1つ選べ。",
+      "transform_codes": []
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、熱輻射のことである。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、湿球黒球温度の算出式において、黒球温度の影響は湿球温度より大きい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、屋外の湿球黒球温度は、乾球温度に係数を乗じた値を屋内の値から減じて算出する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、31度では、運動は原則中止である。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、21から25度で運動する場合、適宜水分と塩分の補給が必要である。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "温熱指標である湿球黒球温度に関する記述である。最も適当なのはどれか。1つ選べ。",
+      "transform_codes": []
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番「31度では、運動は原則中止である」という選択肢です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、熱中症予防運動指針では、ダブリュービージーティー31度以上は「運動は原則中止」の区分です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、輻射熱は黒球温度で評価される要素の一つにすぎず、ダブリュービージーティーは湿度、気温、輻射熱を組み合わせた総合指標です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、算出式の係数は湿球温度が0.7と最も大きく、黒球温度、0.2または0.3、より湿球温度の影響が大きい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、屋外の値は屋内の値から何かを減じるのではなく、0.7かける湿球プラス0.2かける黒球プラス0.1かける乾球と、乾球温度の項を加えて算出する。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、21から25度は「注意」の区分で、運動の合間に積極的に水分、塩分を補給することが求められる。「適宜」の補給とされるのは21度未満の「ほぼ安全」の区分です。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "湿球黒球温度、ダブリュービージーティー、は気温、湿度、輻射熱を総合した温熱指標で、屋外では0.7かける湿球温度プラス0.2かける黒球温度プラス0.1かける乾球温度、屋内、日射なし、では0.7かける湿球温度プラス0.3かける黒球温度で求める。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "熱輻射のことである。",
+      "error_span": "熱輻射のことである。",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "湿球黒球温度の算出式において、黒球温度の影響は湿球温度より大きい。",
+      "error_span": "湿球黒球温度の算出式において、黒球温度の影響は湿球温度より大きい。",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "屋外の湿球黒球温度は、乾球温度に係数を乗じた値を屋内の値から減じて算出する。",
+      "error_span": "屋外の湿球黒球温度は、乾球温度に係数を乗じた値を屋内の値から減じて算出する。",
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "31℃では、運動は原則中止である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "21～25℃で運動する場合、適宜水分と塩分の補給が必要である。",
+      "error_span": "21～25℃で運動する場合、適宜水分と塩分の補給が必要である。",
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "~",
+      "meaning": "数値の範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "WBGT",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "ダブリュービージーティー"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "かける"
+    },
+    {
+      "literal": "+",
+      "meaning": "加算またはイオンの電荷",
+      "reading": "プラス"
+    }
+  ]
+}

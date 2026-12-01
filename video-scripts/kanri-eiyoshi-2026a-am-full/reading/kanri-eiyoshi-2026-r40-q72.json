@@ -1,0 +1,244 @@
+{
+  "question_id": "kanri-eiyoshi-2026-r40-q72",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/content/10900000/001663681.pdf#page=29",
+    "answer_url": "https://www.mhlw.go.jp/content/10900000/001683038.pdf"
+  },
+  "original": {
+    "prompt": "食後と比べたときの空腹時の肝臓における糖質代謝に関する記述である。最も適当なのはどれか。１つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "グルコース６─リン酸からグルコースへの変換が抑制される。"
+      },
+      {
+        "label_official": "2",
+        "text": "乳酸からピルビン酸への変換が抑制される。"
+      },
+      {
+        "label_official": "3",
+        "text": "グリセロールからのグルコース合成が亢進する。"
+      },
+      {
+        "label_official": "4",
+        "text": "脂肪酸からのグルコース合成が亢進する。"
+      },
+      {
+        "label_official": "5",
+        "text": "リシンからのグルコース合成が亢進する。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "食後と比べたときの空腹時の肝臓における糖質代謝に関する記述である。最も適当なのはどれか。1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問72。空腹時の肝臓の糖質代謝。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "食後と比べたときの空腹時の肝臓における糖質代謝に関する記述である。最も適当なのはどれか。1つ選べ。",
+      "transform_codes": []
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、グルコース6、リン酸からグルコースへの変換が抑制される。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、乳酸からピルビン酸への変換が抑制される。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、グリセロールからのグルコース合成が亢進する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、脂肪酸からのグルコース合成が亢進する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、リシンからのグルコース合成が亢進する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "食後と比べたときの空腹時の肝臓における糖質代謝に関する記述である。最も適当なのはどれか。1つ選べ。",
+      "transform_codes": []
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番「グリセロールからのグルコース合成が亢進する」という選択肢です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、脂肪組織の脂肪分解で生じたグリセロールは、肝臓で糖新生に使われ、グルコースの合成が亢進する。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、空腹時は、グルコースマイナス6、ホスファターゼによってグルコースマイナス6、リン酸からグルコースへの変換が進み、グルコースが血中に放出される。抑制されるのではなく亢進する。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、空腹時には、乳酸からピルビン酸を経てグルコースをつくる流れ、コリ回路、が進む。抑制されるのではなく亢進する。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、脂肪酸はベータ酸化でアセチルシーオーエーになるが、ピルビン酸に戻すことはできない。そのため、グルコースの正味の合成材料にはならない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、リシンはケト原性のみのアミノ酸で、糖新生には利用されない。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "空腹時の肝臓では、血糖を保つためにグリコーゲンの分解と糖新生が活発になる。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "グルコース６─リン酸からグルコースへの変換が抑制される。",
+      "error_span": "グルコース６─リン酸からグルコースへの変換が抑制される。",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "乳酸からピルビン酸への変換が抑制される。",
+      "error_span": "乳酸からピルビン酸への変換が抑制される。",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "グリセロールからのグルコース合成が亢進する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "脂肪酸からのグルコース合成が亢進する。",
+      "error_span": "脂肪酸からのグルコース合成が亢進する。",
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "リシンからのグルコース合成が亢進する。",
+      "error_span": "リシンからのグルコース合成が亢進する。",
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "─",
+      "meaning": "語句の区切りまたは対応",
+      "reading": "短い区切り"
+    },
+    {
+      "literal": "-",
+      "meaning": "負数",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "β",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "ベータ"
+    },
+    {
+      "literal": "CoA",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "シーオーエー"
+    }
+  ]
+}

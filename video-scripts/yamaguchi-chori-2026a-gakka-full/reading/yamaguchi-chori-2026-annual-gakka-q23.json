@@ -1,0 +1,186 @@
+{
+  "question_id": "yamaguchi-chori-2026-annual-gakka-q23",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.yamaguchi.lg.jp/uploaded/attachment/247840.pdf#page=8",
+    "answer_url": "https://www.pref.yamaguchi.lg.jp/uploaded/attachment/247840.pdf#page=23",
+    "law_reference_date": "2026-08-08"
+  },
+  "original": {
+    "prompt": "妊娠期の栄養に関する記述として、正しいものを一つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "妊娠中は、鉄を含む食品を控える。"
+      },
+      {
+        "label_official": "2",
+        "text": "妊娠中は、カルシウムの吸収率が著しく増加する。"
+      },
+      {
+        "label_official": "3",
+        "text": "妊娠高血圧症候群を予防するため、食塩を多く摂取する。"
+      },
+      {
+        "label_official": "4",
+        "text": "つわりの時期には、食欲の有無にかかわらず、決まった時間に1日3回食事をとる。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "妊娠期の栄養に関する記述として、正しいものを一つ選びなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問23。妊娠期の栄養。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "妊娠期の栄養に関する記述として、正しいものを一つ選びなさい。",
+      "transform_codes": []
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、妊娠中は、鉄を含む食品を控える。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、妊娠中は、カルシウムの吸収率が著しく増加する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、妊娠高血圧症候群を予防するため、食塩を多く摂取する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、つわりの時期には、食欲の有無にかかわらず、決まった時間に1日3回食事をとる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "妊娠期の栄養に関する記述として、正しいものを一つ選びなさい。",
+      "transform_codes": []
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番「妊娠中は、カルシウムの吸収率が著しく増加する」という選択肢です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、妊娠期にはカルシウムの吸収効率が高まる。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、妊娠中は鉄の必要量増加に配慮する。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、食塩の過剰摂取は予防策にならない。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、つわりの際は食べられる時に少量ずつとるなど工夫する。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "妊娠期の栄養では、必要量の変化と、体が吸収する割合の変化を区別します。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "妊娠中は、鉄を含む食品を控える。",
+      "error_span": "妊娠中は、鉄を含む食品を控える。",
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "妊娠中は、カルシウムの吸収率が著しく増加する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "妊娠高血圧症候群を予防するため、食塩を多く摂取する。",
+      "error_span": "妊娠高血圧症候群を予防するため、食塩を多く摂取する。",
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "つわりの時期には、食欲の有無にかかわらず、決まった時間に1日3回食事をとる。",
+      "error_span": "つわりの時期には、食欲の有無にかかわらず、決まった時間に1日3回食事をとる。",
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ]
+}

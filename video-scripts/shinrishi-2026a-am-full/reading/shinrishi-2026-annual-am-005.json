@@ -1,0 +1,215 @@
+{
+  "question_id": "shinrishi-2026-annual-am-005",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jccpp.or.jp/files/items/222/File/04_gokaku_happyo_09.pdf#page=7",
+    "answer_url": "https://www.jccpp.or.jp/files/items/222/File/03_gokaku_happyo_09.pdf"
+  },
+  "original": {
+    "prompt": "最初に提示された数値や直観的に判断した値を基準として用い、その数値を踏まえて推定を行う方略に該当するものを１つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "再認ヒューリスティック"
+      },
+      {
+        "label_official": "2",
+        "text": "代表性ヒューリスティック"
+      },
+      {
+        "label_official": "3",
+        "text": "係留と調整ヒューリスティック"
+      },
+      {
+        "label_official": "4",
+        "text": "利用可能性ヒューリスティック"
+      },
+      {
+        "label_official": "5",
+        "text": "シミュレーション・ヒューリスティック"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "初めに示された数値や直観で判断した値を基準に推定する方略に該当するものを1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。数値の推定。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "最初に提示された数値や直観的に判断した値を基準として用い、その数値を踏まえて推定を行う方略に該当するものを1つ選べ。",
+      "transform_codes": []
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、再認ヒューリスティック。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、代表性ヒューリスティック。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、係留と調整ヒューリスティック。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、利用可能性ヒューリスティック。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、シミュレーション、ヒューリスティック。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "初めに示された数値や直観で判断した値を基準に推定する方略に該当するものを1つ選べ。",
+      "transform_codes": []
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番、係留と調整ヒューリスティックです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、初期値を係留点として推定値を調整する方略。調整が不十分だと最終判断が初期値に引き寄せられる。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、知っている対象を知らない対象より選びやすい方略。最初に示された数値を基準にする方略とは異なります。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、典型例との類似性に基づいて確率などを判断する方略。数値を起点に修正する過程とは異なります。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、思い出しやすい事例ほど頻度や確率を高く見積もる方略。初期数値への依存を指すものではありません。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、出来事の過程を想像しやすいかどうかで判断する方略。数値の係留と調整とは判断の手掛かりが異なります。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "最初の値を係留点としてそこから調整する判断方略が、係留と調整ヒューリスティックです。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "再認ヒューリスティック",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "代表性ヒューリスティック",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "係留と調整ヒューリスティック",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "利用可能性ヒューリスティック",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "シミュレーション・ヒューリスティック",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    }
+  ]
+}

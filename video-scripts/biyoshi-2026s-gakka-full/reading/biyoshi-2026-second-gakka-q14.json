@@ -1,0 +1,186 @@
+{
+  "question_id": "biyoshi-2026-second-gakka-q14",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.rbc.or.jp/wp-content/uploads/2026/09/54bhikki.pdf#page=8",
+    "answer_url": "https://www.rbc.or.jp/wp-content/uploads/2026/09/54bhikki.pdf#page=8"
+  },
+  "original": {
+    "prompt": "照明に関する次の記述のうち、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "直接照明は、照明器具からの光が直接被照面(照らす面)を照らす方式である。"
+      },
+      {
+        "label_official": "2",
+        "text": "間接照明は、照度より演出性を重視する場所に用いられる。"
+      },
+      {
+        "label_official": "3",
+        "text": "グレアとは、不快感や物の見えにくさを伴うまぶしさのことをいう。"
+      },
+      {
+        "label_official": "4",
+        "text": "理容所及び美容所における衛生管理要領では、作業面の照度は80ルクス以上が望ましいとされている。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "照明に関する次の記述のうち、誤っているものはどれか。1つ選びなさい。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。照明。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "照明に関する次の記述のうち、誤っているものはどれか。",
+      "transform_codes": []
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、直接照明は、照明器具からの光が直接被照面、照らす面、を照らす方式である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、間接照明は、照度より演出性を重視する場所に用いられる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、グレアとは、不快感や物の見えにくさを伴うまぶしさのことをいう。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、理容所及び美容所における衛生管理要領では、作業面の照度は80ルクス以上が望ましいとされている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "照明に関する次の記述のうち、誤っているものはどれか。1つ選びなさい。",
+      "transform_codes": []
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番「理容所及び美容所における衛生管理要領では、作業面の照度は80ルクス以上が望ましいとされている」という選択肢です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、衛生管理要領が望ましいとしている照度は300ルクス以上です。100ルクス以上は施行規則の基準であり、衛生管理要領の推奨値とは異なります。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、間接照明は壁や天井に反射させた光を利用するため、明るさよりも雰囲気や演出を重視する場所に向く。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、直接照明は、光源からの光が直接、照らす面に当たる方式です。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、グレアは、不快感や物の見えにくさを伴うまぶしさをいう。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "誤っているものを選ぶ問題です。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "直接照明は、照明器具からの光が直接被照面(照らす面)を照らす方式である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "間接照明は、照度より演出性を重視する場所に用いられる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "グレアとは、不快感や物の見えにくさを伴うまぶしさのことをいう。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "理容所及び美容所における衛生管理要領では、作業面の照度は80ルクス以上が望ましいとされている。",
+      "error_span": "理容所及び美容所における衛生管理要領では、作業面の照度は80ルクス以上が望ましいとされている。",
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    }
+  ]
+}

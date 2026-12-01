@@ -1,0 +1,197 @@
+{
+  "question_id": "biyoshi-2026-second-gakka-q46",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.rbc.or.jp/wp-content/uploads/2026/09/54bhikki.pdf#page=22",
+    "answer_url": "https://www.rbc.or.jp/wp-content/uploads/2026/09/54bhikki.pdf#page=22"
+  },
+  "original": {
+    "prompt": "シャンプーイングに関する次の記述のうち、正しいものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ファーストシャンプーは、マッサージを重視して強めに洗う。"
+      },
+      {
+        "label_official": "2",
+        "text": "ヘアカラーの施術前は、薬剤が効果的に働くように頭皮をしっかり洗う。"
+      },
+      {
+        "label_official": "3",
+        "text": "お湯は、30～35℃が適温である。"
+      },
+      {
+        "label_official": "4",
+        "text": "タオルドライは、キューティクルを傷めないようにタオルに水分を吸わせるつもりで行う。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "シャンプーイングに関する次の記述のうち、正しいものはどれか。1つ選びなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問46。シャンプーイング。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "シャンプーイングに関する次の記述のうち、正しいものはどれか。",
+      "transform_codes": []
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、ファーストシャンプーは、マッサージを重視して強めに洗う。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、ヘアカラーの施術前は、薬剤が効果的に働くように頭皮をしっかり洗う。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、お湯は、30から35度が適温である。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、タオルドライは、キューティクルを傷めないようにタオルに水分を吸わせるつもりで行う。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "シャンプーイングに関する次の記述のうち、正しいものはどれか。1つ選びなさい。",
+      "transform_codes": []
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番「タオルドライは、キューティクルを傷めないようにタオルに水分を吸わせるつもりで行う」という選択肢です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、キューティクルを傷めないよう、タオルに水分を吸わせるつもりで行うのは正しい記述です。これが正解です。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、ファーストシャンプーは、主に汚れを落とすことが目的です。マッサージを重視して強めに洗うという記述は適切ではありません。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、ヘアカラーの施術前に頭皮をしっかり洗うと、頭皮への刺激が高まる可能性があります。そのため適切ではありません。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、シャンプーに適したお湯の温度は、一般にもう少し高い38度前後とされます。30から35度は適温とはいえません。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "公式の正解は、4、です。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ファーストシャンプーは、マッサージを重視して強めに洗う。",
+      "error_span": "ファーストシャンプーは、マッサージを重視して強めに洗う。",
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ヘアカラーの施術前は、薬剤が効果的に働くように頭皮をしっかり洗う。",
+      "error_span": "ヘアカラーの施術前は、薬剤が効果的に働くように頭皮をしっかり洗う。",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "お湯は、30～35℃が適温である。",
+      "error_span": "お湯は、30～35℃が適温である。",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "タオルドライは、キューティクルを傷めないようにタオルに水分を吸わせるつもりで行う。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "~",
+      "meaning": "数値の範囲",
+      "reading": "から"
+    }
+  ]
+}

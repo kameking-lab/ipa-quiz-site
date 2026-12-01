@@ -1,0 +1,198 @@
+{
+  "question_id": "yamaguchi-chori-2026-annual-gakka-q43",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.yamaguchi.lg.jp/uploaded/attachment/247840.pdf#page=17",
+    "answer_url": "https://www.pref.yamaguchi.lg.jp/uploaded/attachment/247840.pdf#page=23",
+    "law_reference_date": "2026-08-08"
+  },
+  "original": {
+    "prompt": "肉の調理に関する次の記述のうち、誤っているものを一つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "肉の筋線維は魚より長いので、あらかじめ繊維に対して直角方向に切っておく。"
+      },
+      {
+        "label_official": "2",
+        "text": "肉を焼くときは、はじめに強火で両面を焼いて凝固させ、内部のうま味の流出を防ぐ。"
+      },
+      {
+        "label_official": "3",
+        "text": "融点の高い脂肪を含む牛肉や羊肉は、加熱して熱いうちに食べる調理に適する。"
+      },
+      {
+        "label_official": "4",
+        "text": "ビーフステーキは肉のもち味を味わう料理なので、食べる人の好みに合わせて焼き加減を調節する。ウェルダン（十分に）の場合、肉の中心温度は55～65℃である。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "肉の調理に関する次の記述のうち、誤っているものを一つ選びなさい。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問43。肉の調理。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "肉の調理に関する次の記述のうち、誤っているものを一つ選びなさい。",
+      "transform_codes": []
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、肉の筋線維は魚より長いので、あらかじめ繊維に対して直角方向に切っておく。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、肉を焼くときは、はじめに強火で両面を焼いて凝固させ、内部のうま味の流出を防ぐ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、融点の高い脂肪を含む牛肉や羊肉は、加熱して熱いうちに食べる調理に適する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、ビーフステーキは肉のもち味を味わう料理なので、食べる人の好みに合わせて焼き加減を調節する。ウェルダン、十分に、の場合、肉の中心温度は55から65度である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "肉の調理に関する次の記述のうち、誤っているものを一つ選びなさい。",
+      "transform_codes": []
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番「ウェルダンの場合、肉の中心温度は55から65度である」という選択肢です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、55から65度は十分なウェルダンの中心温度として低い。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、表面を強火で焼く方法が示されているが、完全に肉汁を封じるわけではありません。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、筋線維を断つ方向に切ると食べやすくなる。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、高融点の脂肪を含む肉は温かい料理に向く。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "肉を切る方向、焼き方、焼き加減は、それぞれ別の判断の軸です。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "肉の筋線維は魚より長いので、あらかじめ繊維に対して直角方向に切っておく。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "肉を焼くときは、はじめに強火で両面を焼いて凝固させ、内部のうま味の流出を防ぐ。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "融点の高い脂肪を含む牛肉や羊肉は、加熱して熱いうちに食べる調理に適する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "ビーフステーキは肉のもち味を味わう料理なので、食べる人の好みに合わせて焼き加減を調節する。ウェルダン（十分に）の場合、肉の中心温度は55～65℃である。",
+      "error_span": "ビーフステーキは肉のもち味を味わう料理なので、食べる人の好みに合わせて焼き加減を調節する。ウェルダン（十分に）の場合、肉の中心温度は55～65℃である。",
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "~",
+      "meaning": "数値の範囲",
+      "reading": "から"
+    }
+  ]
+}

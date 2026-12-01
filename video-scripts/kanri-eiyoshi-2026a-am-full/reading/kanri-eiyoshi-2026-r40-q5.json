@@ -1,0 +1,271 @@
+{
+  "question_id": "kanri-eiyoshi-2026-r40-q5",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/content/10900000/001663681.pdf#page=6",
+    "answer_url": "https://www.mhlw.go.jp/content/10900000/001683038.pdf"
+  },
+  "original": {
+    "prompt": "喫煙と疾病の罹患に関するあるコホート研究の結果を表に示した。交絡因子の影響は考えないものとする。この結果で示される喫煙と各疾病の罹患に関する説明である。最も適当なのはどれか。１つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "喫煙と疾病の罹患との関連は、虚血性心疾患の方が肺がんより強い。"
+      },
+      {
+        "label_official": "2",
+        "text": "喫煙と疾病の罹患との関連は、脳卒中の方が肺がんより強い。"
+      },
+      {
+        "label_official": "3",
+        "text": "喫煙と疾病の罹患との関連は、COPD で最も弱い。"
+      },
+      {
+        "label_official": "4",
+        "text": "喫煙による影響が全て取り除かれたとき、減少すると考えられる罹患者数は、脳卒中の方がCOPD より少ない。"
+      },
+      {
+        "label_official": "5",
+        "text": "喫煙による影響が全て取り除かれたとき、罹患者数が最も減少すると考えられる疾患は、虚血性心疾患である。"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "喫煙と各疾病の罹患について、最も適当な説明を1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。喫煙と疾病のコホート研究。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "喫煙と疾病の罹患に関するあるコホート研究の結果を表に示した。交絡因子の影響は考えないものとする。この結果で示される喫煙と各疾病の罹患に関する説明である。最も適当なのはどれか。1つ選べ。",
+      "transform_codes": []
+    },
+    {
+      "id": "s03",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "罹患率はすべて10万人年当たりです。肺がんは、喫煙者130、非喫煙者10。脳卒中は、喫煙者1500、非喫煙者750。虚血性心疾患は、喫煙者2500、非喫煙者1000。シーオーピーディーは、喫煙者30、非喫煙者4です。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、喫煙と疾病の罹患との関連は、虚血性心疾患の方が肺がんより強い。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、喫煙と疾病の罹患との関連は、脳卒中の方が肺がんより強い。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、喫煙と疾病の罹患との関連は、シーオーピーディーで最も弱い。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、喫煙による影響が全て取り除かれたとき、減少すると考えられる罹患者数は、脳卒中の方がシーオーピーディーより少ない。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、喫煙による影響が全て取り除かれたとき、罹患者数が最も減少すると考えられる疾患は、虚血性心疾患である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "喫煙と各疾病の罹患について、最も適当な説明を1つ選べ。",
+      "transform_codes": []
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番「喫煙による影響が全て取り除かれたとき、罹患者数が最も減少すると考えられる疾患は、虚血性心疾患である」という選択肢です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、虚血性心疾患の寄与危険は1500、2500から引く1000、で4疾患中最大であり、喫煙の影響を除いたときの罹患者数の減少が最も大きい。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、相対危険は虚血性心疾患2.5、2500割る1000、肺がん13、130割る10、で、関連は肺がんの方が強い。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、脳卒中の相対危険は2、1500割る750、で、肺がんの13より小さく、関連は肺がんの方が強い。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、シーオーピーディーの相対危険は7.5、30割る4、で、最も弱いのは相対危険2の脳卒中です。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、寄与危険は脳卒中750、1500から引く750、シーオーピーディー26、30から引く4、で、減少が見込まれる罹患者数は脳卒中の方が多い。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "関連の強さは罹患率の比で、減少の大きさは罹患率の差で捉えます。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "喫煙と疾病の罹患との関連は、虚血性心疾患の方が肺がんより強い。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "喫煙と疾病の罹患との関連は、脳卒中の方が肺がんより強い。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "喫煙と疾病の罹患との関連は、COPD で最も弱い。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "喫煙による影響が全て取り除かれたとき、減少すると考えられる罹患者数は、脳卒中の方がCOPD より少ない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s15"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "喫煙による影響が全て取り除かれたとき、罹患者数が最も減少すると考えられる疾患は、虚血性心疾患である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "COPD",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "シーオーピーディー"
+    },
+    {
+      "literal": "−",
+      "meaning": "減算",
+      "reading": "から引く"
+    },
+    {
+      "literal": "÷",
+      "meaning": "除算",
+      "reading": "割る"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ]
+}

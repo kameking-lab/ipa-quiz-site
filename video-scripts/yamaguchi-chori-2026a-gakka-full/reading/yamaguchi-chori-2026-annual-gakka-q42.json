@@ -1,0 +1,194 @@
+{
+  "question_id": "yamaguchi-chori-2026-annual-gakka-q42",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.yamaguchi.lg.jp/uploaded/attachment/247840.pdf#page=16",
+    "answer_url": "https://www.pref.yamaguchi.lg.jp/uploaded/attachment/247840.pdf#page=23",
+    "law_reference_date": "2026-08-08"
+  },
+  "original": {
+    "prompt": "調理に関する次の記述のうち、誤っているものを一つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "対象別の調理の種類には、普通食（常食）調理と特別食調理（治療食、携帯食、行事食、供応食など）がある。"
+      },
+      {
+        "label_official": "2",
+        "text": "調理の役割は、食品の栄養効率を高め、同時に安全性や嗜好性を向上させることにある。"
+      },
+      {
+        "label_official": "3",
+        "text": "調理操作は、非加熱調理操作、加熱調理操作、調味操作の3つに大きく分類される。"
+      },
+      {
+        "label_official": "4",
+        "text": "調理とは、各種の食品材料にいろいろな物理的・化学的処理をほどこして、摂取可能な「食物」につくり変えることである。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "調理に関する次の記述のうち、誤っているものを一つ選びなさい。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問42。調理の役割と分類。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "調理に関する次の記述のうち、誤っているものを一つ選びなさい。",
+      "transform_codes": []
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、対象別の調理の種類には、普通食、常食、調理と特別食調理、治療食、携帯食、行事食、供応食など、がある。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、調理の役割は、食品の栄養効率を高め、同時に安全性や嗜好性を向上させることにある。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、調理操作は、非加熱調理操作、加熱調理操作、調味操作の3つに大きく分類される。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、調理とは、各種の食品材料にいろいろな物理的、化学的処理をほどこして、摂取可能な「食物」につくり変えることである。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "調理に関する次の記述のうち、誤っているものを一つ選びなさい。",
+      "transform_codes": []
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番「対象別の調理の種類には、普通食、常食、調理と特別食調理、治療食、携帯食、行事食、供応食など、がある」という選択肢です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、普通食と特別食は目的別の分類に当たります。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、栄養、安全、嗜好の向上が調理の役割です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、非加熱、加熱、調味に大別できる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、物理的、化学的処理によって食物にする操作です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "普通食と特別食は、調理操作の方法ではなく食事の目的による分類です。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "対象別の調理の種類には、普通食（常食）調理と特別食調理（治療食、携帯食、行事食、供応食など）がある。",
+      "error_span": "対象別の調理の種類には、普通食（常食）調理と特別食調理（治療食、携帯食、行事食、供応食など）がある。",
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "調理の役割は、食品の栄養効率を高め、同時に安全性や嗜好性を向上させることにある。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "調理操作は、非加熱調理操作、加熱調理操作、調味操作の3つに大きく分類される。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "調理とは、各種の食品材料にいろいろな物理的・化学的処理をほどこして、摂取可能な「食物」につくり変えることである。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ]
+}

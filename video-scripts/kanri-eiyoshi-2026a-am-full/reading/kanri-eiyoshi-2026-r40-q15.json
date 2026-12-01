@@ -1,0 +1,219 @@
+{
+  "question_id": "kanri-eiyoshi-2026-r40-q15",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/content/10900000/001663681.pdf#page=10",
+    "answer_url": "https://www.mhlw.go.jp/content/10900000/001683038.pdf"
+  },
+  "original": {
+    "prompt": "地域保健法に定められた、都道府県が設置する保健所の業務である。誤っているのはどれか。１つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "所管区域内の地域保健対策の実施に関する、市町村相互間の連絡調整"
+      },
+      {
+        "label_official": "2",
+        "text": "地域包括支援センターの設置"
+      },
+      {
+        "label_official": "3",
+        "text": "地域保健に関する調査研究"
+      },
+      {
+        "label_official": "4",
+        "text": "統合失調症患者に関する相談支援"
+      },
+      {
+        "label_official": "5",
+        "text": "地域における感染症のまん延への対応"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "誤っているのはどれか。1つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。地域保健法と保健所。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "地域保健法に定められた、都道府県が設置する保健所の業務である。誤っているのはどれか。1つ選べ。",
+      "transform_codes": []
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、所管区域内の地域保健対策の実施に関する、市町村相互間の連絡調整。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、地域包括支援センターの設置。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、地域保健に関する調査研究。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、統合失調症患者に関する相談支援。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、地域における感染症のまん延への対応。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "誤っているのはどれか。1つ選べ。",
+      "transform_codes": []
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番「地域包括支援センターの設置」という選択肢です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、地域包括支援センターは介護保険法に基づき市町村、または委託法人、が設置するもので、保健所の業務ではありません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、都道府県の保健所は、所管区域内の市町村の地域保健対策の実施に関し、市町村相互間の連絡調整を行います。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、精神保健に関する事項は保健所の事業であり、統合失調症患者に関する相談支援もこれに含まれます。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、感染症その他の疾病の予防に関する事項は保健所の事業であり、地域でのまん延への対応を担う。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、保健所は必要に応じて地域保健に関する調査及び研究を行うことができる。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "地域保健法では、保健所の事業として精神保健や感染症予防などを定め、第6条、必要に応じて調査研究なども行えるとし、第7条、都道府県の保健所は市町村相互間の連絡調整や技術的助言も行う、第8条。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "所管区域内の地域保健対策の実施に関する、市町村相互間の連絡調整",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "地域包括支援センターの設置",
+      "error_span": "地域包括支援センターの設置",
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "地域保健に関する調査研究",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "統合失調症患者に関する相談支援",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "地域における感染症のまん延への対応",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    }
+  ]
+}

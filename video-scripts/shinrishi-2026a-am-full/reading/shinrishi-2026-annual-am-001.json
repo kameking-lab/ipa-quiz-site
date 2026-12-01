@@ -1,0 +1,231 @@
+{
+  "question_id": "shinrishi-2026-annual-am-001",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jccpp.or.jp/files/items/222/File/04_gokaku_happyo_09.pdf#page=5",
+    "answer_url": "https://www.jccpp.or.jp/files/items/222/File/03_gokaku_happyo_09.pdf"
+  },
+  "original": {
+    "prompt": "P. Boss が提唱した概念で、認知症などにより、以前のその人とすっかり様子が変わり、身体的には存在しているが心理的に存在していないと、家族などが苦痛に感じる状態を表す概念として、最も適切なものを１つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "予期悲嘆"
+      },
+      {
+        "label_official": "2",
+        "text": "複雑性悲嘆"
+      },
+      {
+        "label_official": "3",
+        "text": "外的対象喪失"
+      },
+      {
+        "label_official": "4",
+        "text": "あいまいな喪失"
+      },
+      {
+        "label_official": "5",
+        "text": "公認されない悲嘆"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "身体的には存在する人を心理的に不在と感じる状態を表す、最も適切な概念を1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。家族が感じる喪失。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ピー、ボスが提唱した概念で、認知症などにより、以前のその人とすっかり様子が変わり、身体的には存在しているが心理的に存在していないと、家族などが苦痛に感じる状態を表す概念として、最も適切なものを1つ選べ。",
+      "transform_codes": [
+        "format",
+        "label"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、予期悲嘆。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、複雑性悲嘆。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、外的対象喪失。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、あいまいな喪失。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、公認されない悲嘆。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "身体的には存在する人を心理的に不在と感じる状態を表す、最も適切な概念を1つ選べ。",
+      "transform_codes": []
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番、あいまいな喪失です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、身体的存在と心理的存在が一致せず、喪失を確定しにくい状態。本例は身体的存在、心理的不在に当たります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、死別などが予想される段階で生じる悲嘆。生存する人の心理的な不在をいう概念とは異なります。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、喪失後の悲嘆が長期に強く持続し生活を妨げる状態。喪失自体のあいまいさを指す概念ではありません。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、人や物など外界の対象を失うこと。身体的には存在する家族との心理的な断絶を十分には表さない。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、社会的に喪失や悲嘆を認められにくい状態。周囲の承認の問題と、本人の心理的不在とは区別する。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "身体はそこにあっても従来の心理的なつながりを感じられない喪失は、あいまいな喪失の一類型に当たります。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "予期悲嘆",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "複雑性悲嘆",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "外的対象喪失",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "あいまいな喪失",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "公認されない悲嘆",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "P",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "ピー"
+    },
+    {
+      "literal": "Boss",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "ボス"
+    }
+  ]
+}

@@ -1,0 +1,234 @@
+{
+  "question_id": "kanri-eiyoshi-2026-r40-q6",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/content/10900000/001663681.pdf#page=6",
+    "answer_url": "https://www.mhlw.go.jp/content/10900000/001683038.pdf"
+  },
+  "original": {
+    "prompt": "Hill の判定基準において、原因と考えられる要因の曝露と、結果である疾病発症の因果関係を推定するうえで、必要不可欠な条件である。最も適当なのはどれか。１つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "曝露と結果の間に、強い関連が認められること。"
+      },
+      {
+        "label_official": "2",
+        "text": "曝露と結果の関係が、異なる集団を対象とした研究で同様に示されていること。"
+      },
+      {
+        "label_official": "3",
+        "text": "曝露は、結果の発生より前に存在していること。"
+      },
+      {
+        "label_official": "4",
+        "text": "曝露量と結果の間に、量反応関係が観察されること。"
+      },
+      {
+        "label_official": "5",
+        "text": "曝露と結果の関係が、既に報告されている因果関係に類似していること。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "ヒルの判定基準で因果関係の推定に必要不可欠な条件として、最も適当なものを1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。因果関係の判定基準。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ヒルの判定基準において、原因と考えられる要因の曝露と、結果である疾病発症の因果関係を推定するうえで、必要不可欠な条件である。最も適当なのはどれか。1つ選べ。",
+      "transform_codes": [
+        "format",
+        "label"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、曝露と結果の間に、強い関連が認められること。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、曝露と結果の関係が、異なる集団を対象とした研究で同様に示されていること。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、曝露は、結果の発生より前に存在していること。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、曝露量と結果の間に、量反応関係が観察されること。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、曝露と結果の関係が、既に報告されている因果関係に類似していること。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ヒルの判定基準で因果関係の推定に必要不可欠な条件として、最も適当なものを1つ選べ。",
+      "transform_codes": []
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番「曝露は、結果の発生より前に存在していること」という選択肢です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、時間性、曝露が結果に先行すること、は、因果関係の成立に論理的に不可欠な唯一の条件です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、関連の強さは因果関係を支持する要素だが、関連が弱くても因果関係が存在する場合があり、必要不可欠ではありません。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、一致性、再現性、は支持要素だが、研究が限られている段階でも因果関係はありうるため、必須条件ではありません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、量反応関係は因果関係を強く支持するが、閾値のある曝露などでは観察されないこともあり、必須ではありません。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、類似性、アナロジー、は補助的な根拠にとどまり、必要不可欠な条件ではありません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ヒルの判定基準、関連の強さ、一致性、特異性、時間性、量反応関係、生物学的妥当性、整合性、実験的証拠、類似性など、のうち、必ず満たす必要があるのは時間性、原因が結果より先に存在すること、のみです。",
+      "transform_codes": [
+        "format",
+        "label"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "曝露と結果の間に、強い関連が認められること。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "曝露と結果の関係が、異なる集団を対象とした研究で同様に示されていること。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "曝露は、結果の発生より前に存在していること。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "曝露量と結果の間に、量反応関係が観察されること。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "曝露と結果の関係が、既に報告されている因果関係に類似していること。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Hill",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "ヒル"
+    }
+  ]
+}
