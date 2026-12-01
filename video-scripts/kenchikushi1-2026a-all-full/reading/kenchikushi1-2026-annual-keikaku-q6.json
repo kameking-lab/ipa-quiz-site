@@ -110,7 +110,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。パッシブデザインは、建築的な工夫によって、風、太陽の光や熱の利用、太陽光発電等の自然エネルギーの活用により機械への依存を最小限にすることで、快適な室内環境をつくり出す設計手法である。",
+      "say": "答えは1番。太陽光を設備で電気に変える仕組みは、アクティブな利用です。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "パッシブデザインは建物の配置・開口・断熱などの工夫で自然の光、熱、風を利用する考え方である。",
+      "say": "1番は、太陽光発電をパッシブデザインに含めています。パッシブデザインでは、建物の向きや窓、断熱を工夫し、風や日差しをそのまま活かします。発電は太陽光を設備で電気に換える方法です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -128,7 +128,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、通風計画では卓越風を踏まえて風上側と風下側の開口を配置し、排出側の開口を十分に確保して空気の流れをつくる。",
+      "say": "2番は、よく吹く風の向きを調べ、風の出口を入口より大きくします。窓から入った空気が部屋を通って抜けやすくなります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -136,7 +136,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、昼光は照明電力の削減に加え、停電時の日中の明るさの確保や、利用者の快適性・健康面にも寄与する。",
+      "say": "3番の昼光利用は、日中に照明を使う電気を減らし、停電時にも自然の明るさを得られます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -144,7 +144,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、植物の蒸散と被覆による温熱環境の改善を見込む一方、灌水や剪定などを継続できる水資源・維持管理の計画が必要である。",
+      "say": "4番は、植物の葉から水が蒸発するときに熱を奪う効果を使います。緑化を続けるには、水や手入れの計画も必要です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -152,7 +152,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "太陽光発電は設備によって電気へ変換するアクティブな利用であり、これを含めた定義は適切でない。",
+      "say": "建物の形や開口で自然を直接活かす設計と、設備を使って自然の力を変換する方法を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -161,15 +161,15 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "パッシブデザインは、建築的な工夫によって、風、太陽の光や熱の利用、太陽光発電等の自然エネルギーの活用により機械への依存を最小限にすることで、快適な室内環境をつくり出す設計手法である。",
-      "error_span": "パッシブデザインは、建築的な工夫によって、風、太陽の光や熱の利用、太陽光発電等の自然エネルギーの活用により機械への依存を最小限にすることで、快適な室内環境をつくり出す設計手法である",
+      "judgement_span": "太陽光発電",
+      "error_span": "太陽光発電",
       "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "自然通風は、効果的に室内に屋外の風を取り込めるよう、建設地や周辺環境における夏期及び中間期の卓越風の方向を確認し、風下開口を風上開口よりも大きくするとよい。",
+      "judgement_span": "風下開口を風上開口よりも大きく",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
@@ -177,7 +177,7 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "昼光利用は、人工照明の消費エネルギー削減に寄与するだけでなく、災害時の光源としての活用、快適性の向上、健康増進等が期待される。",
+      "judgement_span": "災害時の光源としての活用",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
@@ -185,10 +185,29 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "緑化は、植物の蒸散作用によるクールアイランドの形成、地表面の植物被覆による熱放射の抑制等の効果があるが、灌水のための水資源の確保や維持管理等の計画が必要である。",
+      "judgement_span": "灌水のための水資源の確保",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "太陽や風を建物に活かす方法",
+      "rows": [
+        [
+          "パッシブ",
+          "窓、庇、断熱などで風や日差しを活かす"
+        ],
+        [
+          "アクティブ",
+          "太陽光発電など、設備でエネルギーを利用"
+        ]
+      ],
+      "progressive": true,
+      "caption": "自然の力を直接使うか、設備で変換するか"
     }
   ]
 }

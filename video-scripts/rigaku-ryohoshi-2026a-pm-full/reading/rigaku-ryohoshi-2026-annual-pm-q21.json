@@ -127,7 +127,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。垂直分力は2峰性の波形を示す。5番。前後分力のピーク値は速度が遅くなると小さくなる。",
+      "say": "答えは1番の垂直方向に山が2つできることと、5番の歩く速度が落ちると前後方向のピークが小さくなることです。",
       "transform_codes": [
         "format",
         "label"
@@ -138,7 +138,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "垂直分力は荷重を受ける時期と蹴り出す時期に山ができます。",
+      "say": "1番の2つの山は、足を着いて体重を受けるときと、地面を蹴って足が離れる前にできます。床反力は、足で床を押したときに、床が足を押し返す力です。5番の前後方向の力も、ゆっくり歩くと、着地で減速する力と、蹴り出して加速する力がともに小さくなります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -146,7 +146,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、立脚中期の谷では垂直分力が体重より小さくなります。",
+      "say": "2番の垂直方向の最小値は、体が足の上を通る途中に出ます。その谷では体重より小さくなります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -154,7 +154,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、床が足を押す向きでみると、立脚中期の左右分力は一般に内側に向きます。",
+      "say": "3番は片足で支える中ごろの横向きの力です。床から足への力で考えると、通常は体の内側へ向きます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -162,7 +162,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、荷重応答期の前後分力は進行方向と逆で、身体の前進を一時的に制動します。",
+      "say": "4番の着地直後の前後方向の力は、進む向きと逆です。前に進む体にブレーキをかけます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -170,7 +170,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "前後分力は前半に制動、後半に推進となり、歩行が遅いとピークが小さくなります。",
+      "say": "着地では減速、蹴り出しでは加速です。上下方向の力は、その両方の時期に大きくなります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -179,41 +179,41 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "垂直分力は2 峰性の波形を示す。",
+      "judgement_span": "2 峰性",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "垂直分力の最小値は体重と等しくなる。",
-      "error_span": "垂直分力の最小値は体重と等しくなる",
-      "reason_mode": "brief",
+      "judgement_span": "最小値は体重と等しく",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "左右分力は立脚中期には外向きに働く。",
-      "error_span": "左右分力は立脚中期には外向きに働く",
-      "reason_mode": "brief",
+      "judgement_span": "外向きに働く",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "前後分力は荷重反応期には前向きに働く。",
-      "error_span": "前後分力は荷重反応期には前向きに働く",
-      "reason_mode": "brief",
+      "judgement_span": "荷重反応期には前向き",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "前後分力のピーク値は速度が遅くなると小さくなる。",
+      "judgement_span": "速度が遅くなると小さく",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     }
   ],
@@ -221,6 +221,29 @@
     {
       "claim": "解説の判断に用いる法令・制度等の参照資料",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp260424-08_09.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "timeline",
+      "title": "1歩の間に床から受ける力",
+      "rows": [
+        [
+          "着地して体重を受ける",
+          "垂直方向の山、後ろ向きの力"
+        ],
+        [
+          "体が足の上を通る",
+          "垂直方向の谷"
+        ],
+        [
+          "床を蹴って足を離す",
+          "垂直方向の山、前向きの力"
+        ]
+      ],
+      "progressive": true,
+      "caption": "上下方向は山が2つ、前後方向は制動から推進へ"
     }
   ]
 }

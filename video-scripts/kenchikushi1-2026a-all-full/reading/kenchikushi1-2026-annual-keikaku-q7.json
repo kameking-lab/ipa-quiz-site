@@ -110,7 +110,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。認知症高齢者グループホーム、認知症対応型共同生活介護、において、食堂とリハビリテーションのための機能訓練室は同一の場所とし、設置基準に応じた面積を確保した。",
+      "say": "答えは2番。認知症高齢者グループホームには、食堂と機能訓練室を一体で設けるという設備基準はありません。",
       "transform_codes": [
         "format",
         "label"
@@ -121,7 +121,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "グループホームは家庭的な共同生活のため居室・居間・食堂・台所等を備える施設である。",
+      "say": "2番は、食堂と運動などを行う機能訓練室の面積を、設置基準に合わせる説明です。このグループホームでは、少人数で日常を過ごせるよう、居室、居間、食堂、台所などを設けます。食堂と機能訓練室の面積に関する説明は、通所介護などの基準との混同です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -129,7 +129,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ラーニングコモンズは会話や協働学習を支える場であり、利用者がアクセスしやすい動線や開放的な吹抜けに面した場所と対応する。",
+      "say": "1番は、グループで学ぶ場を、図書館の人が通る場所に面して設けます。立ち寄りやすく、意見を交わしながら学ぶ用途に合います。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -137,7 +137,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ホワイエは入場管理の内側で開演前や幕間に多数の観客が集まる。客席からの流出と休憩の集中に対応する面積が必要である。",
+      "say": "3番は、劇場の入口を通過した人が開演や休憩の間に集まるホワイエを広く取ります。観客が一度に集まるためです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -145,7 +145,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、幼保連携型認定こども園では教育・保育を一体的に行うため、遊戯室や調理室などを共用して計画できる。",
+      "say": "4番は、幼稚園と保育所の機能を持つ園で、遊戯室や調理室などを共用します。一体的な運営に対応できる計画です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -153,7 +153,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "食堂と機能訓練室を面積基準に従って計画する説明は、通所介護等の設備基準との混同である。",
+      "say": "施設を計画するときは、そこで何をするかと、その施設の種類に合う設備基準を確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -162,7 +162,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "大学図書館において、対話型学習やグループ学習等によるアクティブラーニングに対応するため、動線上に設けられた吹抜けに面してラーニングコモンズを設置した。",
+      "judgement_span": "ラーニングコモンズを設置",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -170,15 +170,15 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "認知症高齢者グループホーム（認知症対応型共同生活介護）において、食堂とリハビリテーションのための機能訓練室は同一の場所とし、設置基準に応じた面積を確保した。",
-      "error_span": "認知症高齢者グループホーム（認知症対応型共同生活介護）において、食堂とリハビリテーションのための機能訓練室は同一の場所とし、設置基準に応じた面積を確保した",
+      "judgement_span": "食堂とリハビリテーションのための機能訓練室は同一の場所",
+      "error_span": "食堂とリハビリテーションのための機能訓練室は同一の場所",
       "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "劇場において、もぎり（チケットチェック）の後に配置されるホワイエは、観客の開演待ちや幕間の休憩時における集中的利用に対応できるよう、十分な広さを確保した。",
+      "judgement_span": "開演待ちや幕間の休憩時",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
@@ -186,7 +186,7 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "幼保連携型認定こども園において、遊戯室、調理室、管理諸室、屋外環境は幼稚園と保育所の共用の空間として設けた。",
+      "judgement_span": "共用の空間",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
@@ -200,6 +200,29 @@
     {
       "claim": "解説の判断に用いる法令・制度等の参照資料",
       "source": "https://www.mhlw.go.jp/content/12300000/001161271.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "施設ごとに求められる場所",
+      "rows": [
+        [
+          "認知症高齢者グループホーム",
+          "居室、居間、食堂、台所などで共同生活"
+        ],
+        [
+          "大学図書館のラーニングコモンズ",
+          "対話やグループ学習"
+        ],
+        [
+          "劇場のホワイエ",
+          "開演待ちや休憩で多くの観客が集まる"
+        ]
+      ],
+      "progressive": true,
+      "caption": "利用する場面と部屋の役割を結び付ける"
     }
   ]
 }

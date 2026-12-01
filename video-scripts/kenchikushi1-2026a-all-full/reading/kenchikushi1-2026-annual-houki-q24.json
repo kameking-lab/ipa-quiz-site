@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。高さが31メートルを超える共同住宅に設ける非常用エレベーターは、消防用設備等に該当する。",
+      "say": "答えは2番。非常用エレベーターは、消防法が挙げる消防用設備等に含まれません。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -123,7 +123,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "非常用エレベーターは建築基準法に基づく建築設備であり、消防法で列挙する消防用設備等には含まれない。",
+      "say": "2番は、高さが31メートルを超える共同住宅の非常用エレベーターを、消防用設備等としています。消防隊が使うことはありますが、設置の根拠は建築基準法です。消防法の設備の種類には入りません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -131,7 +131,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、博物館は消防法施行令別表第一の区分では特定防火対象物に含まれない。多数の利用者が訪れる施設であることだけで特定と判定しない。",
+      "say": "1番は、博物館の防火対象物の区分です。消防法の区分では、特定防火対象物に入りません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -139,7 +139,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、設問の飲食店は延べ面積600平方メートルで、無窓階もなく、屋内消火栓の原則的な面積基準に達していない。階数三だけを理由に設置義務とはならない。",
+      "say": "3番は、無窓階のない600平方メートルの3階建て飲食店です。この条件では、原則として屋内消火栓を設けなくてもよい規模です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -149,7 +149,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、旅館の11階以上の階は原則としてスプリンクラー設備の対象となる。低層階の面積基準だけで設備不要と判断してはならない。",
+      "say": "4番は、地上11階建ての旅館です。11階以上の階は、原則としてスプリンクラー設備の対象です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -157,7 +157,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "消防隊が使用することと法的分類は別である。",
+      "say": "消防隊が使う機器かどうかと、消防法上の消防用設備等に分類されるかは別に確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -166,7 +166,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "博物館は、特定防火対象物に該当しない。",
+      "judgement_span": "特定防火対象物に該当しない",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -174,15 +174,15 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "高さが31 mを超える共同住宅に設ける非常用エレベーターは、消防用設備等に該当する。",
-      "error_span": "高さが31 mを超える共同住宅に設ける非常用エレベーターは、消防用設備等に該当する",
+      "judgement_span": "消防用設備等に該当する",
+      "error_span": "消防用設備等に該当する",
       "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "延べ面積600 m²、地上３階建ての飲食店は、原則として、屋内消火栓設備を設置しなくてもよい。",
+      "judgement_span": "屋内消火栓設備を設置しなくてもよい",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
@@ -190,7 +190,7 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "地上11 階建ての旅館には、原則として、スプリンクラー設備を設置しなければならない。",
+      "judgement_span": "スプリンクラー設備を設置しなければならない",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
@@ -218,5 +218,6 @@
       "claim": "解説の判断に用いる法令・制度等の参照資料",
       "source": "https://laws.e-gov.go.jp/law/325AC0000000201"
     }
-  ]
+  ],
+  "visuals": []
 }

@@ -135,7 +135,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。20.0メートル。",
+      "say": "答えは3番。エー点での高さの上限は20メートルです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -146,7 +146,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エー点は幅10メートルの南側道路の境界から18メートルで、その幅の二倍以内にあるため、北側にも最大幅員10メートルを用いる緩和が及ぶ。北側の後退距離は2メートル、エー点は実際の北側境界から4メートルなので、1.25、掛ける、括弧10、プラス、2、プラス、4括弧閉じ、イコール、20.0メートル。",
+      "say": "3番では、南側道路が幅10メートルで、エー点は南の境界から18メートルです。18は道路幅の2倍の20以内なので、北側でも広いほうの10メートルを使えます。北側の敷地からの後退は2メートル、北側の境界からエー点までは4メートルです。10に2と4を足して16です。道路斜線の傾き1.25を掛けると20メートルです。隣地からの制限はこれより厳しくありません。1番の15は、幅8メートルと境界から4メートルだけを足して1.25を掛けた値です。2番の17.5は、北側で実際の幅8メートルを使った値です。4番の25は、広い道路の影響が及ぶ20メートルに、直接1.25を掛けた値と一致しますが、その距離は高さを計算する距離ではありません。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -157,7 +157,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "隣地斜線はこれより厳しくならない。",
+      "say": "2つの道路からの制限では、広い道路の幅を使える範囲を確かめ、後退距離も足して高さを求めます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -168,7 +168,7 @@
       "verdict": "incorrect",
       "judgement_span": "15.0 m",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -176,7 +176,7 @@
       "verdict": "incorrect",
       "judgement_span": "17.5 m",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -192,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "25.0 m",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     }
   ],
@@ -292,6 +292,47 @@
     {
       "claim": "解説の判断に用いる法令・制度等の参照資料",
       "source": "https://laws.e-gov.go.jp/law/325CO0000000338"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "北側道路からA点の高さを求める",
+      "rows": [
+        [
+          "広い道路を使える範囲",
+          "18 m ≤ 2 × 10 m"
+        ],
+        [
+          "高さを計算する距離",
+          "10 + 2 + 4 = 16 m"
+        ],
+        [
+          "A点の上限",
+          "16 × 1.25 = 20.0 m"
+        ]
+      ],
+      "progressive": true,
+      "caption": "広い道路を使える範囲と、高さの計算距離を分ける",
+      "pinned_numbers": [
+        [
+          "南側道路の幅、南境界からA点",
+          "10 m、18 m"
+        ],
+        [
+          "北側道路の実際の幅",
+          "8 m"
+        ],
+        [
+          "北側の後退、北境界からA点",
+          "2 m、4 m"
+        ],
+        [
+          "道路斜線の勾配",
+          "1.25"
+        ]
+      ]
     }
   ]
 }

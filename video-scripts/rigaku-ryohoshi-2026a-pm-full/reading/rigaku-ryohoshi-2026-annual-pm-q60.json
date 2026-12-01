@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。尺骨神経、肘頭と上腕骨内側上顆の間。",
+      "say": "答えは2番です。尺骨神経は、ひじの内側で2つの骨の出っ張りの間を通ります。",
       "transform_codes": [
         "format",
         "label"
@@ -134,7 +134,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "尺骨神経は肘部で上腕骨内側上顆と肘頭の間にある尺骨神経溝、肘部管、を通り、体表から触知しやすい。",
+      "say": "2番の尺骨神経は、ひじの先の肘頭と、上腕の骨の内側の出っ張りの間を通ります。浅い場所にあるので触れて位置を確かめられます。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、脛骨神経は内果とアキレス腱の間、足根管、を通る。外果ではない。",
+      "say": "1番の脛骨神経は、外側のくるぶしではなく内側のくるぶしとアキレス腱の間に通ります。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、正中神経は上腕近位部で烏口腕筋の内側、上腕動脈とともに、を走る。外側ではない。",
+      "say": "3番の正中神経は、上腕の上の方では烏口腕筋という筋の内側を通ります。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、腕神経叢は前斜角筋と中斜角筋の間、斜角筋隙、を通り、鎖骨上窩で触れる。胸鎖乳突筋の2頭の間ではない。",
+      "say": "4番の腕神経叢は、首の前斜角筋と中斜角筋の間を通って腕へ向かいます。",
       "transform_codes": [
         "format"
       ],
@@ -174,7 +174,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、総腓骨神経は膝窩で大腿二頭筋腱の内側を走り、腓骨頭の後方から外側へ回る。半腱様筋腱の内側ではない。",
+      "say": "5番の総腓骨神経は、ひざの裏から外側に向かい、腓骨の上端の後ろを回ります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -182,7 +182,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "いわゆる、ファニーボーン、の部位である。",
+      "say": "ひじでは、後ろの尖った骨と内側の骨の間に、尺骨神経が通る溝があります。",
       "transform_codes": [
         "format"
       ],
@@ -193,15 +193,15 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "脛骨神経　外果とアキレス腱の間",
-      "error_span": "脛骨神経　外果とアキレス腱の間",
+      "judgement_span": "外果とアキレス腱の間",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "尺骨神経　肘頭と上腕骨内側上顆の間",
+      "judgement_span": "肘頭と上腕骨内側上顆の間",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -209,26 +209,49 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "正中神経　上腕近位部で烏口腕筋の外側",
-      "error_span": "正中神経　上腕近位部で烏口腕筋の外側",
+      "judgement_span": "烏口腕筋の外側",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "腕神経叢　胸鎖乳突筋の胸骨頭と鎖骨頭の間",
-      "error_span": "腕神経叢　胸鎖乳突筋の胸骨頭と鎖骨頭の間",
+      "judgement_span": "胸骨頭と鎖骨頭の間",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "総腓骨神経　膝窩部で半腱様筋腱の内側",
-      "error_span": "総腓骨神経　膝窩部で半腱様筋腱の内側",
+      "judgement_span": "半腱様筋腱の内側",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "触れやすい末梢神経の位置",
+      "rows": [
+        [
+          "尺骨神経",
+          "ひじの後ろと内側の出っ張りの間"
+        ],
+        [
+          "脛骨神経",
+          "内くるぶしとアキレス腱の間"
+        ],
+        [
+          "総腓骨神経",
+          "腓骨頭の後ろを回る"
+        ]
+      ],
+      "progressive": true,
+      "caption": "近くの骨や腱を目印にする"
     }
   ]
 }

@@ -110,7 +110,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。骨組の塑性変形能力を確保するために定められているエイチ形鋼、炭素鋼、の梁の幅厚比の上限値は、フランジよりウェブのほうが小さい。",
+      "say": "答えは2番。エイチ形鋼の梁では、ウェブの幅厚比の上限は一般にフランジより大きくなります。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エイチ形鋼の幅厚比の上限は、一般にウェブのほうがフランジより大きい。",
+      "say": "2番は、柱や梁の板が幅に対して薄すぎないようにする条件です。エイチ形鋼の中央の板がウェブ、上下の横向きの板がフランジです。ウェブは両側をフランジで支えられるため、幅を厚さで割った値の上限は、一般にフランジより大きく設定できます。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、角形鋼管は横座屈の影響を受けにくい閉断面であり、許容曲げ応力度を許容引張応力度と同値にできる。柱としての圧縮座屈の確認は別に必要である。",
+      "say": "1番は、断面が四角く閉じた鋼管の曲げの条件です。梁が横に倒れる横座屈のおそれがないので、曲げと引張りの許容値を同じにできます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -138,7 +138,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、幅厚比制限は板要素の局部座屈を防ぐためのもので、鋼材の降伏点が高いほど一般に厳しい制限となる。",
+      "say": "3番の幅厚比の制限は、薄い板の一部だけが波打つ局部座屈を防ぎます。力を除いても元に戻らなくなる点の影響を受けます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -146,7 +146,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、接合部パネルが降伏しても周囲のフランジ等による抵抗があり、直ちに骨組全体の剛性が急落するとは限らない。パネル単体と骨組全体の挙動を区別する。",
+      "say": "4番は、接合部の板が柱や梁より先に元に戻らない変形を始めた場合です。骨組全体の変形への抵抗が、直ちに失われるとは限りません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -154,7 +154,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "幅の定義や拘束条件が異なるため、同じ上限で評価しない。",
+      "say": "幅厚比は板の幅を厚さで割った値です。エイチ形鋼では、ウェブとフランジで支えられ方が違います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -163,7 +163,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "角形鋼管を用いた柱は、横座屈が生じるおそれがないので、材長にかかわらず、許容曲げ応力度を許容引張応力度と同じ値にすることができる。",
+      "judgement_span": "許容曲げ応力度を許容引張応力度と同じ値",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -171,15 +171,15 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "骨組の塑性変形能力を確保するために定められているＨ形鋼（炭素鋼）の梁の幅厚比の上限値は、フランジよりウェブのほうが小さい。",
-      "error_span": "骨組の塑性変形能力を確保するために定められているＨ形鋼（炭素鋼）の梁の幅厚比の上限値は、フランジよりウェブのほうが小さい",
-      "reason_mode": "brief",
+      "judgement_span": "フランジよりウェブのほうが小さい",
+      "error_span": "フランジよりウェブのほうが小さい",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "鋼材断面の幅厚比の規定は、局部座屈防止のために設けられたものであり、鋼材の降伏点に影響される。",
+      "judgement_span": "局部座屈防止",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
@@ -187,7 +187,7 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "柱梁接合部パネルは、大地震時において、接合される梁や柱より早期に降伏しても、一般に、骨組の剛性は直ちに低下しない。",
+      "judgement_span": "骨組の剛性は直ちに低下しない",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
@@ -198,6 +198,25 @@
       "literal": "H",
       "meaning": "ラベルまたは略号",
       "reading": "エイチ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "H形鋼の幅厚比の上限",
+      "rows": [
+        [
+          "ウェブ",
+          "中央の板。幅厚比の上限は一般に大きい"
+        ],
+        [
+          "フランジ",
+          "端に張り出す板。上限は一般にウェブより小さい"
+        ]
+      ],
+      "progressive": true,
+      "caption": "板の縁の支えられ方で許される比が違う"
     }
   ]
 }

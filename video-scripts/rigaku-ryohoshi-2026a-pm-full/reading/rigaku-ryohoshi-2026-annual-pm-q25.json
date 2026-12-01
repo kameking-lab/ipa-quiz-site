@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。呼吸器の感染症を契機に発症することが多い。",
+      "say": "答えは5番です。ギランバレー症候群は、呼吸器などの感染の後に起きることがあります。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "ギランバレー症候群は感染をきっかけに発症することがあり、先行する呼吸器感染はその例です。",
+      "say": "5番の呼吸器感染は、せきやのどの痛みなどを起こす感染です。その後、体を守る免疫が誤って末梢神経を攻撃すると、手足の力が落ちることがあります。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、典型例では末梢神経の障害により深部腱反射は減弱または消失します。",
+      "say": "1番の腱反射が強くなるという説明は逆です。神経の信号が伝わりにくくなり、ひざや足首の反射は弱くなるのが典型です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -151,7 +151,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、小児にも発症しますが、小児期に多い疾患として扱うのは適切ではありません。",
+      "say": "2番は子どもに多いという説明です。子どもにも起きますが、成人や高齢者にもみられます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -159,7 +159,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、脱髄型では神経伝導が遅くなり得ます。病型ごとの伝導所見を考えます。",
+      "say": "3番の神経を伝わる速さは、神経を包む膜が傷む型では遅くなります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -167,7 +167,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、感覚症状は手足の遠位から始まることがあり、中枢部に強いとするのは典型像と合いません。",
+      "say": "4番は体の中心に近いほど感覚障害が強いとしています。典型的なしびれなどは手足の先から始まります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -175,7 +175,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "末梢神経障害のため深部腱反射が減弱・消失することが診察上の手掛かりになります。",
+      "say": "感染の後に手足の力が落ち、腱反射が弱くなるのが、ギランバレー症候群の典型です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -184,39 +184,39 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "深部腱反射は亢進する。",
-      "error_span": "深部腱反射は亢進する",
-      "reason_mode": "brief",
+      "judgement_span": "深部腱反射は亢進",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "小児期に多い疾患である。",
-      "error_span": "小児期に多い疾患である",
-      "reason_mode": "brief",
+      "judgement_span": "小児期に多い",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "神経伝導速度は保たれる。",
-      "error_span": "神経伝導速度は保たれる",
+      "judgement_span": "神経伝導速度は保たれる",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "感覚障害は四肢中枢部に強くみられる。",
-      "error_span": "感覚障害は四肢中枢部に強くみられる",
-      "reason_mode": "brief",
+      "judgement_span": "四肢中枢部に強く",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "呼吸器の感染症を契機に発症することが多い。",
+      "judgement_span": "呼吸器の感染症を契機",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -237,6 +237,29 @@
     {
       "claim": "解説の判断に用いる法令・制度等の参照資料",
       "source": "https://www.who.int/news-room/fact-sheets/detail/guillain-barr%C3%A9-syndrome"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "steps",
+      "title": "感染の後に末梢神経が障害される",
+      "rows": [
+        [
+          "先行する感染",
+          "呼吸器感染など"
+        ],
+        [
+          "免疫の反応",
+          "末梢神経が傷つく"
+        ],
+        [
+          "体に現れる変化",
+          "筋力低下、腱反射の低下"
+        ]
+      ],
+      "progressive": true,
+      "caption": "ギランバレー症候群の典型"
     }
   ]
 }

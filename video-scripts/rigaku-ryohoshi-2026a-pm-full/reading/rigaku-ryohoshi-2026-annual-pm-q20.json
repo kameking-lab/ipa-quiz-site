@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。伝導失語。",
+      "say": "答えは5番の伝導失語です。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "この症例は、言語理解は良好で、発話は流暢である。錯語がみられ、誤りに気づいて自己修正を繰り返す、接近行為が、うまくいかない。さらに復唱が著しく不良である。これらは伝導失語の典型像である。",
+      "say": "5番の伝導失語では、話を理解でき、言葉もなめらかに出ますが、聞いた言葉をそのまま言い直す復唱が苦手です。この人のように、言い間違いに気付いても、何度も言い直してうまくいかないことがあります。",
       "transform_codes": [
         "format"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、Broca失語は非流暢で、努力性の発話、失文法、復唱障害を示す。理解は比較的よいが、この症例は発話が流暢なので合わない。",
+      "say": "1番のブローカ失語では、言葉の意味は分かりやすいものの、短く途切れながら話します。この人の発話はなめらかです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -151,7 +151,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、Wernicke失語は流暢だが、言語理解が著しく障害される。また、自分の誤りに気づきにくい。この症例は理解が良好で、誤りに気づいているので合わない。",
+      "say": "2番のウェルニッケ失語では発話はなめらかでも、聞いた話を理解する力が落ちます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -159,7 +159,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、健忘性失語は、喚語困難、呼称障害、が中心である。理解と復唱は保たれる。この症例は復唱が不良なので合わない。",
+      "say": "3番の健忘性失語は物の名前が出にくくなりますが、聞いた言葉をそのまま言う力は比較的保たれます。",
       "transform_codes": [
         "format"
       ],
@@ -169,7 +169,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、全失語は、理解・発話・復唱のすべてが重度に障害される。この症例は理解が良好で発話も流暢なので合わない。",
+      "say": "4番の全失語では、話を理解する、話す、聞いた言葉を繰り返す、いずれも強く障害されます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -177,7 +177,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "伝導失語は、縁上回付近の病巣や弓状束の障害により、理解と流暢性が保たれる一方、復唱が特に障害される。",
+      "say": "話が分かり、なめらかに話せても、復唱が著しく苦手という組み合わせが伝導失語の手がかりです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -187,7 +187,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "Broca失語",
-      "error_span": "Broca失語",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -195,7 +195,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "Wernicke失語",
-      "error_span": "Wernicke失語",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
@@ -203,7 +203,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "健忘性失語",
-      "error_span": "健忘性失語",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
@@ -211,7 +211,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "全失語",
-      "error_span": "全失語",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
@@ -222,6 +222,29 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "伝導失語の3つの手がかり",
+      "rows": [
+        [
+          "言葉の理解",
+          "保たれている"
+        ],
+        [
+          "発話",
+          "なめらかだが言い間違いを直しにくい"
+        ],
+        [
+          "復唱",
+          "聞いたとおりに繰り返しにくい"
+        ]
+      ],
+      "progressive": true,
+      "caption": "何ができて何が難しいかを分ける"
     }
   ]
 }

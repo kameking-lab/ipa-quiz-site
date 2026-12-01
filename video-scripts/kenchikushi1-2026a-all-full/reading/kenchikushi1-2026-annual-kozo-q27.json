@@ -110,7 +110,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。木裏は、一般に、木表に比べて乾燥収縮率が大きいので、乾燥時に木裏側に凹に反る性質がある。",
+      "say": "答えは4番。板は一般に木表側がより縮み、木表側がへこむ向きに反ります。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "一般に木表側の収縮が大きく、板材は木表側を凹にして反る。",
+      "say": "4番は、丸太の中心に近い木裏のほうが大きく縮むとしています。木表は丸太の外側に近い面です。板が乾くと、一般には木表側のほうがよく縮み、木表側がへこむ向きに反ります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -128,7 +128,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、シーエルティーの各基準強度は、構成するラミナの強度と積層構成等を反映した算定によって定められる。板全体を等方性材料として一つの強度にするものではない。",
+      "say": "1番のシーエルティーは、薄い板の繊維の向きを直角に変えて重ねた材料です。各方向の強さは、使う挽き板の強さや重ね方を用いて求めます。",
       "transform_codes": [
         "label"
       ],
@@ -138,7 +138,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、集成材も繊維方向の異方性を持つ。繊維方向と積層方向で圧縮・引張等の強度性能は異なる。",
+      "say": "2番は、集成材の繊維の向きと、板を重ねた向きの強さです。木は方向によって特性が違うので、強さも異なります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -146,7 +146,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、大気中で乾燥し木材含水率が周囲の温湿度と平衡した状態を気乾という。水分を全て除いた全乾状態とは異なる。",
+      "say": "3番の気乾状態は、空気の中で乾かし、木の中に残る水の量が周りの湿度とつり合った状態です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -154,7 +154,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "木裏側が凹になるとする説明は逆である。",
+      "say": "板の木表は丸太の外側に近い面です。乾燥で強く縮む木表側が、へこむ側になります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -163,7 +163,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "CLT（直交集成板）の圧縮、引張、面外曲げ及び面内曲げの基準強度は、CLTを構成するラミナ（挽板）の強度を用いた算定式で与えられている。",
+      "judgement_span": "ラミナ（挽板）の強度を用いた算定式",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -171,7 +171,7 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "構造用集成材の強度性能は、一般に、繊維方向と積層方向で異なる。",
+      "judgement_span": "繊維方向と積層方向で異なる",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
@@ -179,7 +179,7 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "木材を大気中で十分に乾燥させ、木材中の結合水と大気中の湿度が平衡に達した状態を、気乾状態という。",
+      "judgement_span": "気乾状態",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
@@ -187,9 +187,9 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "木裏は、一般に、木表に比べて乾燥収縮率が大きいので、乾燥時に木裏側に凹に反る性質がある。",
-      "error_span": "木裏は、一般に、木表に比べて乾燥収縮率が大きいので、乾燥時に木裏側に凹に反る性質がある",
-      "reason_mode": "brief",
+      "judgement_span": "木裏側に凹に反る",
+      "error_span": "木裏側に凹に反る",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     }
   ],
@@ -198,6 +198,25 @@
       "literal": "CLT",
       "meaning": "ラベルまたは略号",
       "reading": "シーエルティー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "板材の木表と木裏",
+      "rows": [
+        [
+          "木表",
+          "丸太の外側に近い面。乾くと一般にへこむ側"
+        ],
+        [
+          "木裏",
+          "丸太の中心に近い面"
+        ]
+      ],
+      "progressive": true,
+      "caption": "乾燥して縮む量の差で、板が反る"
     }
   ]
 }

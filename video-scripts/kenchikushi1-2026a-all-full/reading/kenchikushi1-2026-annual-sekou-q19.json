@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。鉄筋コンクリート造の建築物において、断熱材現場発泡工法による断熱材の総吹付け厚さが90ミリメートルだったので、1日で施工した。",
+      "say": "答えは4番です。厚さ90ミリメートルの現場発泡断熱材を1日で吹き付けるのは不適切です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -122,7 +122,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "現場発泡断熱材は発熱等による品質不良や火災を避けるため、一日の施工厚さ等に制限がある。",
+      "say": "4番は現場で吹き付けて泡にする断熱材です。発泡すると熱が出るので、一度に厚く重ねると内部に熱がこもり、品質の低下や火災につながります。総厚が90ミリメートルなら、1回と1日の施工厚さを確認し、必要な日数に分けます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -130,7 +130,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ボード周辺の隙間は音の漏れ道となるため、弾性シーリング材で気密に処理することは遮音性能の確保に有効である。",
+      "say": "1番はせっこうボードの周りから漏れる音です。弾力のあるシーリング材で縁のすき間を閉じると、音が通りにくくなります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -138,7 +138,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、上に仕上げをしない突付け工法ではベベルエッジボードのへり折り面を突き合わせ、所定の目地の納まりをつくる。",
+      "say": "2番は上に仕上げを重ねないボードの突付け張りです。縁を折った面どうしを合わせて、決められた継ぎ目を作ります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -146,7 +146,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、シージングせっこうボードは吸水を抑えたボードで、屋内の多湿箇所に使用する。常時水がかかる用途への無条件の使用という意味ではない。",
+      "say": "3番は湿気の多い屋内に使う板です。シージングせっこうボードは水を吸いにくくした板で、この用途に使えます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -154,7 +154,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "総厚90ミリメートルを一日で一律に施工するのは適切でない。",
+      "say": "発泡断熱材は、必要な総厚に達するまで、熱がこもらないよう施工を分けます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -165,7 +165,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "せっこうボード張りの壁面からの音漏れの低減のために、せっこうボードの周辺部の隙間に弾性シーリング材を充塡した。",
+      "judgement_span": "周辺部の隙間に弾性シーリング材を充塡",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -173,7 +173,7 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "せっこうボード突付け工法において、ボードの上に仕上げを行わないので、ベベルエッジボードのへり折り面どうしを突き合わせて張った。",
+      "judgement_span": "へり折り面どうしを突き合わせて",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
@@ -181,7 +181,7 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "シージングせっこうボードを屋内の多湿箇所に用いた。",
+      "judgement_span": "屋内の多湿箇所に用いた",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
@@ -189,8 +189,8 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "鉄筋コンクリート造の建築物において、断熱材現場発泡工法による断熱材の総吹付け厚さが90 mmだったので、１日で施工した。",
-      "error_span": "鉄筋コンクリート造の建築物において、断熱材現場発泡工法による断熱材の総吹付け厚さが90 mmだったので、１日で施工した",
+      "judgement_span": "総吹付け厚さが90 mmだったので、１日で施工",
+      "error_span": "総吹付け厚さが90 mmだったので、１日で施工",
       "reason_mode": "detailed",
       "covered_by": "reason-main"
     }
@@ -205,6 +205,29 @@
       "literal": "90mm",
       "meaning": "数値・単位",
       "reading": "90ミリメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "steps",
+      "title": "現場発泡断熱材を吹き付ける順序",
+      "rows": [
+        [
+          "材料の発泡",
+          "反応で熱が出る"
+        ],
+        [
+          "1回と1日の厚さ",
+          "仕様の上限をそれぞれ確認"
+        ],
+        [
+          "総厚90 mmまで",
+          "必要な日数に分けて重ねる"
+        ]
+      ],
+      "progressive": true,
+      "caption": "総厚90 mmと1日の施工厚さを区別"
     }
   ]
 }

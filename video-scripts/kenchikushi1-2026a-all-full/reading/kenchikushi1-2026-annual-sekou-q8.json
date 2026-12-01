@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。ガス圧接において、圧接部の外観試験及び超音波探傷試験を行う技能資格者は、当該工事における圧接部の品質管理を行った者とした。",
+      "say": "答えは1番。圧接でつないだ鉄筋を受け入れる検査は、工事の品質管理から独立した資格者が行います。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ガス圧接継手の受入検査は施工・品質管理から独立した立場の資格者が行う。",
+      "say": "1番は、圧接部の品質を管理した人に、外観や超音波での受入検査も任せています。圧接は、鉄筋どうしを熱して押し付け、つなぐ方法です。受入検査は、施工や品質管理と独立した立場の資格者が行います。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -129,7 +129,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ガス圧接では加圧・加熱により軸方向に縮む。先組みの段階からアップセット量を見込まなければ、必要寸法を確保できない。",
+      "say": "2番は、鉄筋を先に組む際に、圧接で短くなる分を見込む説明です。予定どおりの長さを確保するためです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -137,7 +137,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、柱のスペーサーは上端を梁下約0.5メートル、中間を約1.5メートル間隔とする標準的な配置によって、かぶりと鉄筋位置を保持する。",
+      "say": "3番は、柱で鉄筋と型枠の間隔を保つスペーサーの位置です。上は梁の下から約0.5メートル、中段は約1.5メートル間隔にします。",
       "transform_codes": [
         "number_unit"
       ],
@@ -147,7 +147,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、煙突に用いる鉄筋の末端にはフックを設ける。異形鉄筋ならどの部位でも末端フックを省略できるわけではない。",
+      "say": "4番は、煙突に使う表面に凹凸がある鉄筋です。末端にフックを付けて、コンクリートの中で抜けにくくします。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -155,7 +155,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "当該工事の圧接品質管理担当者をそのまま検査者にするのは適切でない。",
+      "say": "圧接部は、仕事の品質を自ら管理する人と、受入検査で結果を確かめる資格者を分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -164,15 +164,15 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "ガス圧接において、圧接部の外観試験及び超音波探傷試験を行う技能資格者は、当該工事における圧接部の品質管理を行った者とした。",
-      "error_span": "ガス圧接において、圧接部の外観試験及び超音波探傷試験を行う技能資格者は、当該工事における圧接部の品質管理を行った者とした",
-      "reason_mode": "brief",
+      "judgement_span": "当該工事における圧接部の品質管理を行った者",
+      "error_span": "当該工事における圧接部の品質管理を行った者",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "先組み鉄筋において、軸方向鉄筋にガス圧接継手を用いることとしたので、圧接時の鉄筋のアプセット（縮み量）を見込んで組み立てた。",
+      "judgement_span": "鉄筋のアプセット（縮み量）",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
@@ -180,7 +180,7 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "鉄筋の組立てにおいて、柱部材のスペーサーの配置は、特記がなかったので、上段は梁下より0.5 m程度、中段は上段より1.5 m間隔程度とした。",
+      "judgement_span": "上段は梁下より0.5 m程度",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
@@ -188,7 +188,7 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "鉄筋の加工において、煙突に使用する異形鉄筋の末端部には、フックを付けた。",
+      "judgement_span": "異形鉄筋の末端部には、フック",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
@@ -214,6 +214,25 @@
       "literal": "1.5m",
       "meaning": "数値・単位",
       "reading": "1.5メートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "ガス圧接の品質管理と受入検査",
+      "rows": [
+        [
+          "施工中の品質管理",
+          "圧接部が必要な品質になるように管理"
+        ],
+        [
+          "受入検査",
+          "独立した資格者が外観や超音波で確認"
+        ]
+      ],
+      "progressive": true,
+      "caption": "別の立場から出来上がった継手を確認"
     }
   ]
 }

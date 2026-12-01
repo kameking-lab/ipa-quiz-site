@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。波長が短く赤みがかった色を暖色、波長が長く青みがかった色を寒色という。",
+      "say": "答えは4番。赤い暖色は波長が長い側、青い寒色は短い側にあります。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "赤系の可視光は長波長側、青系は短波長側に位置する。",
+      "say": "4番は、赤を短い波長、青を長い波長の側としています。目に見える光を虹の順に並べると、赤は波長の長い端、青や紫は短い端にあります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -129,7 +129,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、エックスワイゼット表色系は三刺激値によって色を数値化する混色系であり、加法混色の原理に基づく。色票を配列する顕色系とは区別する。",
+      "say": "1番のエックスワイゼット表色系は、光を足して色を作る考えに基づき、3つの値で色を表します。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、減法混色は色材等による選択的な吸収を重ねるもので、混色が進むと反射又は透過する光が少なくなり黒に近づく。",
+      "say": "2番の減法混色は、色材を混ぜて、吸収される光を増やします。反射して目に届く光が減るので、黒に近づきます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -147,7 +147,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、マンセル表記は色相、明度、彩度の順である。5B 6分の4の明度4に対して、5B 4分の6は明度6なので後者のほうが明度が高い。",
+      "say": "3番のマンセル表記では、色相のあと、斜め線の前が明度です。明度6のほうが明度4より明るい色です。",
       "transform_codes": [
         "format",
         "formula"
@@ -158,7 +158,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "暖色・寒色という色の印象と、波長の長短の対応が逆になっている。",
+      "say": "見える光の中では赤の波長が長く、青の波長が短いです。暖かい、冷たいという色の印象と結び付けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -167,7 +167,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "XYZ表色系は、加法混色の原理に基づいて色を体系化している混色系に分類される。",
+      "judgement_span": "加法混色の原理",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -175,7 +175,7 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "減法混色は、特定の波長の光を吸収する媒質を混ぜ合わせて別の色をつくることをいい、混ぜ合わせを増やすごとに黒に近づく。",
+      "judgement_span": "黒に近づく",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
@@ -183,7 +183,7 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "マンセル表色系において、「５B 4／6」よりも「５B 6／4」と表される色のほうが明度は高い。",
+      "judgement_span": "「５B 6／4」と表される色のほうが明度は高い",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
@@ -191,9 +191,9 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "波長が短く赤みがかった色を暖色、波長が長く青みがかった色を寒色という。",
-      "error_span": "波長が短く赤みがかった色を暖色、波長が長く青みがかった色を寒色という",
-      "reason_mode": "brief",
+      "judgement_span": "波長が短く赤みがかった色",
+      "error_span": "波長が短く赤みがかった色",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     }
   ],
@@ -217,6 +217,25 @@
       "literal": "／",
       "meaning": "区切りまたは記号",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "光の波長と色の印象",
+      "rows": [
+        [
+          "赤みのある色",
+          "暖色、可視光の長波長側"
+        ],
+        [
+          "青みのある色",
+          "寒色、可視光の短波長側"
+        ]
+      ],
+      "progressive": true,
+      "caption": "赤と青の波長の長短を逆にしない"
     }
   ]
 }

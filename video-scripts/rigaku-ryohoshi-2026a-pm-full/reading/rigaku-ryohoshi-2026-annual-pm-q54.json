@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。三叉神経。",
+      "say": "答えは2番の三叉神経です。脳幹の橋から出ます。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "橋から出る脳神経は、三叉神経、ブイ、外転神経、ブイアイ、顔面神経、ブイアイアイ、内耳神経、ブイアイアイアイ、である。",
+      "say": "2番の三叉神経は、顔に触れた感覚を伝え、かむ筋も動かします。脳幹の中ほどにある橋の横から出ます。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、滑車神経、アイブイ、は中脳から出る。脳幹背側から出る唯一の脳神経である。",
+      "say": "1番の滑車神経は目を動かす筋へ向かい、橋より上の中脳の背側から出ます。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、舌咽神経、アイエックス、は延髄から出る。",
+      "say": "3番の舌咽神経は舌やのどに関係し、橋より下の延髄から出ます。",
       "transform_codes": [
         "label"
       ],
@@ -163,7 +163,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、動眼神経、アイアイアイ、は中脳から出る。",
+      "say": "4番の動眼神経は多くの目の筋に向かい、中脳から出ます。",
       "transform_codes": [
         "label"
       ],
@@ -173,7 +173,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、迷走神経、エックス、は延髄から出る。",
+      "say": "5番の迷走神経は、のどや内臓などに関わり、延髄から出ます。",
       "transform_codes": [
         "label"
       ],
@@ -183,7 +183,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "選択肢のうち該当するのは三叉神経だけである。",
+      "say": "脳幹を上から中脳、橋、延髄に分けると、三叉神経は真ん中の橋から出ます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -210,7 +210,7 @@
       "verdict": "incorrect",
       "judgement_span": "舌咽神経",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -218,7 +218,7 @@
       "verdict": "incorrect",
       "judgement_span": "動眼神経",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
@@ -226,7 +226,7 @@
       "verdict": "incorrect",
       "judgement_span": "迷走神経",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -270,6 +270,29 @@
       "literal": "X",
       "meaning": "ラベルまたは略号",
       "reading": "エックス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "脳幹の高さと出てくる神経",
+      "rows": [
+        [
+          "中脳",
+          "動眼神経、滑車神経"
+        ],
+        [
+          "橋",
+          "三叉神経"
+        ],
+        [
+          "延髄",
+          "舌咽神経、迷走神経"
+        ]
+      ],
+      "progressive": true,
+      "caption": "上から中脳、橋、延髄"
     }
   ]
 }

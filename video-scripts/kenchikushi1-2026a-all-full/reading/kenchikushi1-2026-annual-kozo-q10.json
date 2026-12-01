@@ -131,7 +131,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。左は全長にわたり幅3メートル。右は上半分が幅3メートルで、下半分は上半分の帯と同じ内側の境界までの幅です。",
+      "say": "正解は3番。左と右の端から3メートルずつを取り、右下は欠けていない1メートル分だけを数えます。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "張り間方向の計算では、直交する桁行方向の全体長さ12メートルの両端4分の1、すなわち3メートルの帯を基本に側端部分を定める。",
+      "say": "3番では、桁行が12メートル、張り間が10メートルです。張り間方向の壁の配置を調べるには、これと直角な桁行を4等分します。12を4で割り、左右の端から3メートルずつの帯を取ります。右下は端から2メートル分が欠けているので、帯の中に残るのは1メートルです。1番は欠けの端から改めて3メートルを取っています。2番は一部を2.5メートルにしていますが、全体の桁行12メートルを使います。4番は、右下で建物が1メートル残る帯まで除いています。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -152,7 +152,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "欠けた部分の外側の帯は建物内に残る部分だけとなり、図3の右下は1メートル幅になる。",
+      "say": "四分割法では、先に建物全体の幅を4等分し、端の帯のうち建物がある部分を使います。",
       "transform_codes": [
         "number_unit"
       ],
@@ -165,7 +165,7 @@
       "verdict": "incorrect",
       "judgement_span": "図1",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -173,7 +173,7 @@
       "verdict": "incorrect",
       "judgement_span": "図2",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -189,7 +189,7 @@
       "verdict": "incorrect",
       "judgement_span": "図4",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     }
   ],
@@ -238,6 +238,39 @@
       "gist_note": "",
       "source_images": [
         "/images/questions/batch2/0ff70ee4393f8444cb446e20c5f06798bb3601d27c499dcf5d36344b5be97753.png"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "4分割法で側端部分を決める",
+      "rows": [
+        [
+          "左右の帯の幅",
+          "12.0 ÷ 4 = 3.0 m"
+        ],
+        [
+          "左と右上",
+          "全体の端から3.0 m"
+        ],
+        [
+          "右下に残る範囲",
+          "3.0 − 2.0 = 1.0 m"
+        ]
+      ],
+      "progressive": true,
+      "caption": "張り間方向を調べるため、直角な桁行を4等分",
+      "pinned_numbers": [
+        [
+          "全体の桁行と張り間",
+          "12.0 m、10.0 m"
+        ],
+        [
+          "右下の欠けの幅",
+          "2.0 m"
+        ]
       ]
     }
   ]

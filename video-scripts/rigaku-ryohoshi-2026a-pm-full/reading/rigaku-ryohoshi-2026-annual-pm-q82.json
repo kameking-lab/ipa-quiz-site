@@ -127,7 +127,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。筋、量。5番。歩行速度。",
+      "say": "答えは1番の筋肉の量と、5番の歩く速さです。",
       "transform_codes": [
         "format",
         "label"
@@ -138,7 +138,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "エーダブリュージーエス 2019では、骨格筋量の低下に加え、筋力、握力、または身体機能、歩行速度、5回椅子立ち上がりテスト、エスピーピービー、の低下をもとに判定する。",
+      "say": "1番の筋量が減ると、体を支えて動かす力も落ちやすくなります。5番の歩行速度は、筋を使って体を動かせるかを見る指標です。アジアの2019年の基準では、筋量に加え、握力か歩行などの運動機能の低下を確認します。",
       "transform_codes": [
         "label"
       ],
@@ -148,7 +148,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、身長はサルコペニア判定の評価項目ではない、筋量指標の補正に用いられることはあるが、評価項目ではない。",
+      "say": "2番の身長は、体の大きさに合わせて筋量を補正するために使えます。身長そのものの低さで判定しません。",
       "transform_codes": [
         "format"
       ],
@@ -158,7 +158,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、体重は評価項目ではない。",
+      "say": "3番の体重は、脂肪などを含むため、筋肉の減り方や働きをそれだけでは示せません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -166,7 +166,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、骨密度は骨粗鬆症の評価項目であり、サルコペニアの評価項目ではない。",
+      "say": "4番の骨密度は骨の強さの手がかりで、骨粗鬆症の評価に使います。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -174,7 +174,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "選択肢のうち該当するのは筋量、1、と歩行速度、5、である。",
+      "say": "サルコペニアを評価するときは、筋肉の量と、筋が発揮できる力や動きの両方を見ます。",
       "transform_codes": [
         "format"
       ],
@@ -203,7 +203,7 @@
       "verdict": "incorrect",
       "judgement_span": "体　重",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -211,7 +211,7 @@
       "verdict": "incorrect",
       "judgement_span": "骨密度",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
@@ -238,6 +238,25 @@
       "literal": "SPPB",
       "meaning": "ラベルまたは略号",
       "reading": "エスピーピービー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "サルコペニアの評価項目",
+      "rows": [
+        [
+          "筋の量",
+          "骨格筋が少ないか"
+        ],
+        [
+          "筋の力や体の動き",
+          "握力、歩行速度など"
+        ]
+      ],
+      "progressive": true,
+      "caption": "AWGSの2019年基準"
     }
   ]
 }

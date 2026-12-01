@@ -113,7 +113,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。近隣公園は、主として徒歩圏内に居住する者の利用に供することを目的とする公園で、1か所当たり面積4 haを標準としている。",
+      "say": "答えは1番。近隣公園の面積の標準は、1か所2ヘクタールです。",
       "transform_codes": [
         "format",
         "label"
@@ -124,7 +124,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "近隣公園の標準面積は1か所2 haである。",
+      "say": "1番は、歩いて来られる近所の人向けの近隣公園を、面積4ヘクタールとしています。4ヘクタールは、近隣公園より広い範囲を対象にする地区公園の標準です。近隣公園の標準は2ヘクタールです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -132,7 +132,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、総合公園は都市住民全般の幅広い利用に供し、都市規模等に応じて10、から、50 haを標準とする。近隣住区内だけを対象とする公園とは異なる。",
+      "say": "2番は、都市の住民が散歩や運動などに使う総合公園です。都市の規模に応じて10から50ヘクタールが標準です。",
       "transform_codes": [
         "formula"
       ],
@@ -142,7 +142,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、緑道は植樹帯や歩行者路等を主体として地区を結び、避難や安全で快適な移動に役立つ。幅員10、から、20メートルという標準とも一致する。",
+      "say": "3番は、植樹帯と歩行者用の道で地区を結ぶ緑道です。避難にも役立ち、幅の標準は10から20メートルです。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -153,7 +153,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、生産緑地地区は市街化区域内の農地等を都市計画上保全する制度で、生活環境の確保や公共施設用地としての適性を考慮して指定する。",
+      "say": "4番は、市街化区域の農地などを生産緑地地区にする説明です。暮らしの環境に役立つことなどを考え、市区町村が定めます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -161,7 +161,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "4 haは地区公園の標準面積との混同であり、公園の種類と面積の対応が誤っている。",
+      "say": "利用する範囲が広がるにつれ、公園に必要な面積も変わります。近隣公園は2ヘクタール、地区公園は4ヘクタールです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -170,15 +170,15 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "近隣公園は、主として徒歩圏内に居住する者の利用に供することを目的とする公園で、１か所当たり面積4 haを標準としている。",
-      "error_span": "近隣公園は、主として徒歩圏内に居住する者の利用に供することを目的とする公園で、１か所当たり面積4 haを標準としている",
-      "reason_mode": "brief",
+      "judgement_span": "面積4 ha",
+      "error_span": "面積4 ha",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "総合公園は、都市住民全般の休息、観賞、散歩、遊戯、運動等、総合的な利用に供することを目的とする公園で、都市規模に応じ1 か所当たり面積10〜50 haを標準としている。",
+      "judgement_span": "面積10〜50 ha",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
@@ -186,7 +186,7 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "緑道は、災害時における避難路の確保、都市生活の安全性や快適性の確保等のために、近隣住区又は近隣住区相互を連絡するように設けられる植樹帯と歩行者路等を主体とする緑地で、幅員10〜20 mを標準としている。",
+      "judgement_span": "幅員10〜20 m",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
@@ -194,7 +194,7 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "生産緑地地区は、市街化区域内の農地等で、良好な生活環境の確保に効用があり、公共施設等の敷地として適しているものを、市区町村が都市計画で定めるものである。",
+      "judgement_span": "市区町村が都市計画で定める",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
@@ -216,6 +216,33 @@
     {
       "claim": "解説の判断に用いる法令・制度等の参照資料",
       "source": "https://www.mlit.go.jp/toshi/park/toshi_parkgreen_tk_000138.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "都市の公園と緑道の標準規模",
+      "rows": [
+        [
+          "近隣公園",
+          "2 ha"
+        ],
+        [
+          "地区公園",
+          "4 ha"
+        ],
+        [
+          "総合公園",
+          "10〜50 ha"
+        ],
+        [
+          "緑道",
+          "幅10〜20 m"
+        ]
+      ],
+      "progressive": true,
+      "caption": "面積と幅をそれぞれ確かめる"
     }
   ]
 }

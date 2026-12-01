@@ -110,7 +110,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。風力発電の系統連系において、エーシー、交流、リンク方式は、ディーシー、直流、リンク方式に比べて出力変動の影響を受けにくく、安定供給が可能な電力として系統に連系できる。",
+      "say": "答えは4番。風力発電の出力の変化を調整しやすいのは、直流リンク方式です。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ディーシーリンク方式は発電側の交流を直流へ変換した後、系統に適合する交流へ変換するため、変動を調整しやすい。",
+      "say": "4番は、交流でつなぐほうが出力変動の影響を受けにくいとしています。風の強さが変わると、発電機が出す電気も変わります。直流リンク方式は、いったん直流にし、電力網に合う交流へ変えるので、発電側と電力網側を別々に調整しやすくなります。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、アクティブフィルタは高調波電流を検出し、それを打ち消す電流を流すことで高調波の流出を抑制する装置である。",
+      "say": "1番は、インバータが出す高調波という余分な成分を減らします。アクティブフィルタが打ち消す電流を流します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -138,7 +138,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、燃料電池設備も消防法上の構造・機能等の要件を満たせば、消防用設備の非常電源として用いることができる。発電方式だけで一律に除外されるものではない。",
+      "say": "2番は、消火栓に電気を送る予備の電源として燃料電池を使います。消防法の条件を満たせば使えます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -146,7 +146,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、電気的な連続性や断面等の条件を満たす構造体の鉄骨は、雷電流を接地系へ流す引き下げ経路として利用できる。",
+      "say": "3番は、雷の電流を地面へ逃がす経路に、鉄骨を使います。鉄骨が電気的につながり、必要な条件を満たせば使えます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -154,7 +154,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "エーシーリンク方式のほうが変動の影響を受けにくいとする説明は逆である。",
+      "say": "直流をはさんでから交流へ変換すると、発電側の変化を電力網へそのまま伝えずに調整できます。",
       "transform_codes": [
         "label"
       ],
@@ -165,7 +165,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "インバータ機器から発生する高調波電流を抑制するために、アクティブフィルタを設置する。",
+      "judgement_span": "アクティブフィルタを設置",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -173,7 +173,7 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "燃料電池設備は、消防法の規定に適合する場合、屋内消火栓設備の非常電源として用いることができる。",
+      "judgement_span": "屋内消火栓設備の非常電源",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
@@ -181,7 +181,7 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "鉄骨造の建築物における雷保護システムの引き下げ導線は、地上部の構造体の鉄骨を利用することができる。",
+      "judgement_span": "構造体の鉄骨を利用",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
@@ -189,8 +189,8 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "風力発電の系統連系において、AC（交流）リンク方式は、DC（直流）リンク方式に比べて出力変動の影響を受けにくく、安定供給が可能な電力として系統に連系できる。",
-      "error_span": "風力発電の系統連系において、AC（交流）リンク方式は、DC（直流）リンク方式に比べて出力変動の影響を受けにくく、安定供給が可能な電力として系統に連系できる",
+      "judgement_span": "DC（直流）リンク方式に比べて出力変動の影響を受けにくく",
+      "error_span": "DC（直流）リンク方式に比べて出力変動の影響を受けにくく",
       "reason_mode": "detailed",
       "covered_by": "reason-main"
     }
@@ -205,6 +205,29 @@
       "literal": "DC",
       "meaning": "ラベルまたは略号",
       "reading": "ディーシー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "steps",
+      "title": "風力発電を直流リンクでつなぐ",
+      "rows": [
+        [
+          "発電側",
+          "風の強さで発電機の出力が変わる"
+        ],
+        [
+          "途中の回路",
+          "発電した交流を直流に変える"
+        ],
+        [
+          "電力網側",
+          "電力網の条件に合う交流へ変換"
+        ]
+      ],
+      "progressive": true,
+      "caption": "発電側と電力網側を分けて調整する"
     }
   ]
 }

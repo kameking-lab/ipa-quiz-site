@@ -110,7 +110,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。中学校において、音楽教室は、学習活動に使用する楽器等が適切に配置できる面積を確保し、音圧の分布を一定にするために表面が平滑なドーム天井とした。",
+      "say": "答えは3番。滑らかなドーム天井は、反射した音を特定の場所に集めやすくなります。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "平滑な凹曲面のドーム天井は音を特定の位置に集中させやすい。",
+      "say": "3番は、音の強さが均一になるよう、音楽室の天井を滑らかなドームにしています。室内から見ると、ドームはへこんだ鏡のような形です。反射した音が一部に集まるので、席によって聞こえ方に差が出ます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -128,7 +128,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、義務教育学校で共同の職員室を設けると、小学校段階と中学校段階の教職員が連絡しやすくなり、教育や学校運営の連携に役立つ。",
+      "say": "1番は、義務教育学校で小学校と中学校の教職員が同じ職員室を使います。互いの授業や学校生活について相談しやすくなります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -136,7 +136,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、避難所としての利用区域や動線を教育活動の区域から分けられるようにしておくことで、避難生活と授業再開を両立させやすい。",
+      "say": "2番は、避難所として使う場所や通路を、授業の場所と分けられる計画です。避難生活が続いていても、教育を早く再開しやすくなります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -144,7 +144,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、馬蹄形の配置は教員や児童生徒がお互いの顔、口形、手の動きを見やすくし、視覚を活用するコミュニケーションに適する。",
+      "say": "4番は、机を馬のひづめの形に並べます。教員や生徒が、互いの表情、口や手の動きを見やすくなります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -152,7 +152,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "音圧分布を均一にするには形状や吸音・拡散を検討し、音の集中を避ける。",
+      "say": "音楽室では、反射する音が一部に集まらないよう、面の形や音を吸収、拡散する材料を考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -161,7 +161,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "施設一体型の義務教育学校において、小・中学校段階の教職員が連携し、教育内容の充実や学校運営の円滑化を図るため、共同の職員室とした。",
+      "judgement_span": "共同の職員室",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -169,7 +169,7 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "小学校において、災害時に指定避難所として使用することを想定し、教育活動の早期再開が可能となるように、避難所機能と教育機能の区画や動線を分けられるようにした。",
+      "judgement_span": "避難所機能と教育機能の区画や動線を分け",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
@@ -177,18 +177,37 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "中学校において、音楽教室は、学習活動に使用する楽器等が適切に配置できる面積を確保し、音圧の分布を一定にするために表面が平滑なドーム天井とした。",
-      "error_span": "中学校において、音楽教室は、学習活動に使用する楽器等が適切に配置できる面積を確保し、音圧の分布を一定にするために表面が平滑なドーム天井とした",
-      "reason_mode": "brief",
+      "judgement_span": "表面が平滑なドーム天井",
+      "error_span": "表面が平滑なドーム天井",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "聴覚障害特別支援学校において、教員と児童生徒とが相互に表情や口、手の動きを見てコミュニケーションを取れるよう、教室の机の配置を馬蹄形とした。",
+      "judgement_span": "机の配置を馬蹄形",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "音楽室で反射した音の広がり",
+      "rows": [
+        [
+          "滑らかなドーム天井",
+          "音が一部に集まり、場所による差が出やすい"
+        ],
+        [
+          "音を拡散させる面",
+          "反射の方向を分散させる"
+        ]
+      ],
+      "progressive": true,
+      "caption": "反射した音が特定の場所に集中する形を避ける"
     }
   ]
 }

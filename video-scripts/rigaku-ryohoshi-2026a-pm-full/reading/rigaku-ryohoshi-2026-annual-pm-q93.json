@@ -126,7 +126,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。エスに、から、エスご。",
+      "say": "答えは5番の、仙骨の2番目から5番目の範囲です。",
       "transform_codes": [
         "formula",
         "label"
@@ -137,7 +137,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "転移性脊椎腫瘍の不安定性は、エスアイエヌエス、Spinal Instability Neoplastic Score、の部位評価で判断します。エスに、から、エスごは骨盤輪に支えられた固定部位、rigid、で、最も安定性が高い部位です。",
+      "say": "5番の仙骨の下の部分では、骨が互いにつながり、動きが少ないため、転移した場所の安定性の評価が高くなります。",
       "transform_codes": [
         "formula",
         "label"
@@ -148,7 +148,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、シーなな、から、ティーには頸胸椎移行部で、可動域の大きい部位から固定された部位への移行部です。力学的ストレスが集中するため不安定性が高いです。",
+      "say": "1番のC7からT2は、首から胸の背骨へ移る所で、動きの違いから力が集中します。",
       "transform_codes": [
         "formula",
         "label"
@@ -159,7 +159,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ティーいちいち、から、エルいちは胸腰椎移行部で、荷重と可動性が変化するため不安定性が高いです。",
+      "say": "2番のT11からL1は胸から腰への境目で、荷重と動きが変わります。",
       "transform_codes": [
         "formula",
         "label"
@@ -170,7 +170,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、エルに・エルさんは可動性のある腰椎、mobile、で、固定性の高い仙骨より安定性は低いです。",
+      "say": "3番のL2とL3は、腰の中で動く範囲です。",
       "transform_codes": [
         "label"
       ],
@@ -180,7 +180,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、エルご・エスいちは腰仙椎移行部で、荷重が大きく、不安定性が高い部位です。",
+      "say": "4番のL5とS1は、腰から仙骨への境目で、体重がかかります。",
       "transform_codes": [
         "label"
       ],
@@ -190,7 +190,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "移行部、シーなな、から、ティーに、ティーいちいち、から、エルいち、エルご・エスいち、は不安定性が高い部位に当たります。",
+      "say": "動きの異なる背骨の境目は不安定になりやすく、動きが少ない仙骨の下の方は安定しています。",
       "transform_codes": [
         "formula",
         "label"
@@ -212,7 +212,7 @@
       "verdict": "incorrect",
       "judgement_span": "T11～L1",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -220,7 +220,7 @@
       "verdict": "incorrect",
       "judgement_span": "L2・L3",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -228,7 +228,7 @@
       "verdict": "incorrect",
       "judgement_span": "L5・S1",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
@@ -300,6 +300,29 @@
       "literal": "SINS",
       "meaning": "ラベルまたは略号",
       "reading": "エスアイエヌエス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "脊椎の部位と安定性",
+      "rows": [
+        [
+          "S2〜S5",
+          "動きの小さい仙骨"
+        ],
+        [
+          "L2、L3",
+          "動ける腰椎"
+        ],
+        [
+          "首と胸、胸と腰、腰と仙骨の境目",
+          "動きが変わり負荷が集まりやすい"
+        ]
+      ],
+      "progressive": true,
+      "caption": "転移性腫瘍で部位を評価する場合"
     }
   ]
 }

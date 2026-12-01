@@ -113,7 +113,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。聴覚のマスキング現象において、マスクする音、と、マスクされる音、の周波数が異なる場合には、マスクする音より低い周波数の音のほうが高い周波数の音に比べてマスクされやすい。",
+      "say": "答えは2番。一般に、低い音は、それより高い音を聞こえにくくします。",
       "transform_codes": [
         "format",
         "label"
@@ -124,7 +124,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "一般に低周波音はそれより高周波側の音をマスクしやすい。",
+      "say": "2番は、妨げる音より低い音のほうが隠されやすいとしています。マスキングは、ほかの音が加わって、目的の音が聞こえにくくなることです。一般に、低い音はそれより高い音を覆いやすい性質があります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -132,7 +132,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、同じ用途でも大きな室では最適残響時間が一般に長くなる。用途と室容積の双方を考慮し、明瞭度や音の豊かさのバランスを取る。",
+      "say": "1番は、用途が同じで部屋が大きくなる場合です。音が次第に消えるまでの、適切な残響時間は長くなる傾向があります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -140,7 +140,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、人の可聴域はおよそ20ヘルツ、から、20キロヘルツであり、可聴域より高い周波数の音波が超音波である。実際の上限は年齢等によって異なる。",
+      "say": "3番は、人に聞こえる範囲を約20ヘルツから20キロヘルツとしています。それより高い音は超音波です。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -151,7 +151,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、音響インテンシティレベルの差は10 logの添字10、アイの添字2、アイの添字1。マイナス、50デシベルなら比は10のマイナス5乗となる。音圧レベルの20 logの式と混同しない。",
+      "say": "4番では、音の強さのレベルを50デシベル下げます。強さが10分の1になると10デシベル下がります。50デシベルならこの変化5回分なので、強さは10のマイナス5乗倍です。",
       "transform_codes": [
         "format",
         "formula",
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "低い周波数側の音のほうがマスクされやすいとする記述は、その傾向を逆に説明している。",
+      "say": "低い音は高い音を隠しやすい傾向があります。音の強さのレベル換算では、10デシベルで強さが10倍変わります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -173,7 +173,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "室の最適残響時間として推奨される値は、室の用途が同じであれば、一般に、室容積が大きくなるほど大きくなる。",
+      "judgement_span": "室容積が大きくなるほど大きく",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -181,15 +181,15 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "聴覚のマスキング現象において、「マスクする音」と「マスクされる音」の周波数が異なる場合には、マスクする音より低い周波数の音のほうが高い周波数の音に比べてマスクされやすい。",
-      "error_span": "聴覚のマスキング現象において、「マスクする音」と「マスクされる音」の周波数が異なる場合には、マスクする音より低い周波数の音のほうが高い周波数の音に比べてマスクされやすい",
-      "reason_mode": "brief",
+      "judgement_span": "低い周波数の音のほうが高い周波数の音に比べてマスクされやすい",
+      "error_span": "低い周波数の音のほうが高い周波数の音に比べてマスクされやすい",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "人の可聴周波数の範囲はおよそ20 Hzから20 kHzであり、可聴域よりも高い周波数の音波を超音波という。",
+      "judgement_span": "20 Hzから20 kHz",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
@@ -197,7 +197,7 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "音響インテンシティレベルを50 dB下げるためには、音響インテンシティを10⁻⁵倍にする。",
+      "judgement_span": "音響インテンシティを10⁻⁵倍",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
@@ -258,6 +258,35 @@
       "literal": "-",
       "meaning": "式または演算",
       "reading": "、マイナス、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-4",
+      "kind": "calc",
+      "title": "音の強さを50 dB下げる計算",
+      "rows": [
+        [
+          "強さが1/10になるごとに",
+          "−10 dB"
+        ],
+        [
+          "50 dB下げる",
+          "−50 ÷ 10 = −5"
+        ],
+        [
+          "必要な強さの比",
+          "10⁻⁵倍"
+        ]
+      ],
+      "progressive": true,
+      "caption": "音圧の比と音の強さの比は別の式を使う",
+      "pinned_numbers": [
+        [
+          "必要なレベル差",
+          "−50 dB"
+        ]
+      ]
     }
   ]
 }

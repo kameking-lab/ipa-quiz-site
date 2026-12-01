@@ -110,7 +110,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。風圧力に対する必要な耐力壁の有効長さ、必要壁量は、桁行方向の耐力壁については、桁行方向の立面の見付面積を用いて求めた。",
+      "say": "答えは4番。桁行方向の風に備える壁量は、張り間方向の立面が風を受ける面積から求めます。",
       "transform_codes": [
         "format",
         "label"
@@ -121,7 +121,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "桁行方向に抵抗する耐力壁の必要量は、その方向に作用する風圧力を受ける張り間方向の立面の見付面積から求める。",
+      "say": "4番は、桁行に沿った壁を決めるため、同じ桁行方向に伸びた面の大きさを使います。桁行方向へ吹く風が正面から当たるのは、その進む向きに直角な、張り間方向の立面です。その面を正面から見た面積を使います。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -129,7 +129,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、垂れ壁を壁量に算入するには、その両側の壁等の条件がある。設問は両側を準耐力壁とする必要な構成を採っている。",
+      "say": "1番は、天井から下がる垂れ壁も壁の量に数える計画です。両側が一定の強さを持つ準耐力壁であれば、数えるための条件に合います。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -137,7 +137,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、改正された筋かい端部の接合の扱いでは、片端を柱・横架材の仕口に緊結し他端を柱に緊結する方法が認められる。両端を必ず仕口だけに接合するという旧来の理解で判断しない。",
+      "say": "2番は、斜めの補強材である筋かいの一端を柱と梁などの接合部に、他端を柱に留めます。現在の基準の扱いに合っています。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -145,7 +145,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、地震力による必要壁量は建築物の重量等を基に算定するため、張り間・桁行の両方向について同じ必要量となる。",
+      "say": "3番は、長方形の建物で地震への壁量を両方向同じとします。地震への必要量は、建物の重さなどから決まります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -153,7 +153,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "風向と壁の抵抗方向を区別する。",
+      "say": "風への壁量は、風が進む向きと、その風を正面から受ける面の向きを分けて考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -162,7 +162,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "壁量計算において、垂れ壁を存在壁量として算入するために、垂れ壁の両側は準耐力壁とした。",
+      "judgement_span": "垂れ壁の両側は準耐力壁",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -170,7 +170,7 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "筋かいの端部について、一方を柱と横架材との仕口に緊結し、もう一方を柱に緊結した。",
+      "judgement_span": "もう一方を柱に緊結",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
@@ -178,7 +178,7 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "平面が長方形の建築物において、地震力に対する必要な耐力壁の有効長さ（必要壁量）を張り間方向及び桁行方向について同じ値とした。",
+      "judgement_span": "張り間方向及び桁行方向について同じ値",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
@@ -186,10 +186,29 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "風圧力に対する必要な耐力壁の有効長さ（必要壁量）は、桁行方向の耐力壁については、桁行方向の立面の見付面積を用いて求めた。",
-      "error_span": "風圧力に対する必要な耐力壁の有効長さ（必要壁量）は、桁行方向の耐力壁については、桁行方向の立面の見付面積を用いて求めた",
+      "judgement_span": "桁行方向の立面の見付面積",
+      "error_span": "桁行方向の立面の見付面積",
       "reason_mode": "detailed",
       "covered_by": "reason-main"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "風を受ける面と抵抗する方向",
+      "rows": [
+        [
+          "耐力壁が抵抗する方向",
+          "桁行方向"
+        ],
+        [
+          "風を正面から受ける立面",
+          "張り間方向"
+        ]
+      ],
+      "progressive": true,
+      "caption": "桁行へ吹く風を受けるのは、風に直角な面"
     }
   ]
 }

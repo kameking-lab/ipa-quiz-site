@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。系統的脱感作法。",
+      "say": "答えは2番の系統的脱感作法です。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "系統的脱感作法は行動療法の技法です。不安や恐怖を引き起こす場面を弱いものから強いものへ並べた不安階層表を作ります。",
+      "say": "2番では、苦手な場面を不安が小さい順に並べた表を作ります。まず弱い不安の場面を想像するなどして、落ち着く練習と組み合わせ、少しずつ慣れていきます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -141,7 +141,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、家族療法は家族をシステムとして捉えて関係性や相互作用に介入する方法で、不安階層表は用いません。",
+      "say": "1番の家族療法では、家族どうしの関係ややり取りを扱います。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -149,7 +149,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、行動活性化は、活動を記録して楽しい活動や達成感のある活動を増やす方法で、主にうつ病に用います。不安階層表は用いません。",
+      "say": "3番の行動活性化は、気分の改善につながる行動を少しずつ増やします。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -157,7 +157,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、内観療法は、身近な人との関係を過去にさかのぼって振り返る方法です。",
+      "say": "4番の内観療法は、身近な人との過去の関わりを振り返ります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -165,7 +165,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、森田療法は不安をあるがままに受け入れ、目的本位の行動を促す方法です。不安階層表は作りません。",
+      "say": "5番の森田療法は、不安を抱えたままでも目的に沿って行動する方法です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -173,7 +173,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "リラクゼーションを併用しながら、弱い刺激から順に段階的に慣らしていきます。",
+      "say": "不安を弱いものから順に表へ並べ、それを使って小さい不安から慣らしていきます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -208,7 +208,7 @@
       "verdict": "incorrect",
       "judgement_span": "内観療法",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
@@ -218,6 +218,29 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "steps",
+      "title": "不安階層表を使った練習の流れ",
+      "rows": [
+        [
+          "不安になる場面を並べる",
+          "弱い不安から強い不安の順"
+        ],
+        [
+          "弱い場面から練習する",
+          "体を落ち着かせながら慣れる"
+        ],
+        [
+          "慣れたら次の段階へ",
+          "少し強い不安の場面を試す"
+        ]
+      ],
+      "progressive": true,
+      "caption": "系統的脱感作法"
     }
   ]
 }

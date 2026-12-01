@@ -110,7 +110,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。非常用エレベーターを設置している共同住宅であっても、非常用の進入口を設けなければならない。",
+      "say": "答えは3番。非常用エレベーターを備える場合は、非常用の進入口を別に設ける義務の例外です。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "非常用エレベーターを設けている建築物は、非常用の進入口を設ける義務の除外対象となる。",
+      "say": "3番は、共同住宅に非常用エレベーターがあっても、消防隊が外から入る非常用進入口が必要としています。非常用エレベーターを設けた建物は、法令上、進入口を設ける義務の例外です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -128,7 +128,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、建築協定区域内でも効力の及ばない土地の所有者は、認可等の公告後、書面で特定行政庁へ意思表示して協定に参加できる。",
+      "say": "1番は、建築協定区域の中で協定がまだ適用されない土地の所有者です。認可などの公告後、特定行政庁へ書面で意思を示すと協定に参加できます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -136,7 +136,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、再開発等促進区のうち地区整備計画のある区域では、特定行政庁の許可を受けた建築物に道路・隣地・北側高さ制限を適用しない特例がある。",
+      "say": "2番は、再開発等促進区で、建物の計画を特定行政庁が許可した場合です。道路、隣地、北側の高さ制限に特例があります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -144,7 +144,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、一団地の総合的設計に関する認定では、特例対象規定の適用について複数の構えの建築物を同一敷地内のものとみなす。全ての規定が免除されるという意味ではない。",
+      "say": "4番は、複数の建物を全体として設計し、特定行政庁の認定を受けた場合です。決められた規定について、同じ敷地にある建物として扱います。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -152,7 +152,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "共同住宅であっても必ず別途進入口が必要とはいえない。",
+      "say": "消防隊が建物に入るための非常用進入口の規定には、非常用エレベーターを備える建物の例外があります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -161,7 +161,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "建築協定区域内の土地の所有者で当該建築協定の効力が及ばないものは、建築協定の認可等の公告のあった日以後いつでも、特定行政庁に対して書面でその意思を表示することによって、当該建築協定に加わることができる。",
+      "judgement_span": "書面でその意思を表示",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -169,7 +169,7 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "再開発等促進区で地区整備計画が定められている地区計画の区域内においては、特定行政庁が認めて許可した建築物については、道路高さ制限、隣地高さ制限及び北側高さ制限は適用されない。",
+      "judgement_span": "道路高さ制限、隣地高さ制限及び北側高さ制限は適用されない",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
@@ -177,15 +177,15 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "非常用エレベーターを設置している共同住宅であっても、非常用の進入口を設けなければならない。",
-      "error_span": "非常用エレベーターを設置している共同住宅であっても、非常用の進入口を設けなければならない",
+      "judgement_span": "非常用の進入口を設けなければならない",
+      "error_span": "非常用の進入口を設けなければならない",
       "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "一団地内に２以上の構えを成す建築物で総合的設計によって建築されるもののうち、特定行政庁が認定したものに対する特例対象規定の適用については、これらの建築物は、同一敷地内にあるものとみなす。",
+      "judgement_span": "同一敷地内にあるものとみなす",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
@@ -200,5 +200,6 @@
       "claim": "解説の判断に用いる法令・制度等の参照資料",
       "source": "https://laws.e-gov.go.jp/law/325CO0000000338"
     }
-  ]
+  ],
+  "visuals": []
 }

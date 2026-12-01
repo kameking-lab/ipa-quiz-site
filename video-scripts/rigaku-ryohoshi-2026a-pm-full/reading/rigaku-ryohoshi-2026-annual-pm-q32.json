@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。訪問リハビリテーションの利用。",
+      "say": "答えは5番の、訪問リハビリテーションの利用です。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "アイシーエフの環境因子は、人々が生活する物理的・社会的環境や制度、サービス、支援などである。訪問リハビリテーションは利用可能なサービスにあたるため、環境因子に分類される。",
+      "say": "5番の訪問リハビリは、専門職が自宅を訪ね、生活の動きを練習するサービスです。生活機能を整理するICFでは、外から得られる制度や支援を環境因子とします。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、屋外での歩行困難は、活動、歩行、に関する制限である。",
+      "say": "1番の屋外で歩きにくいことは、生活の動きである活動の制限です。",
       "transform_codes": [
         "format"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、慢性心不全の診断は健康状態、疾患、である。",
+      "say": "2番の慢性心不全という診断は、本人の健康状態です。",
       "transform_codes": [
         "format"
       ],
@@ -163,7 +163,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、友人とお茶会を開くことは、社会的な活動・参加にあたる。",
+      "say": "3番の友人とのお茶会は、人と関わる生活場面への参加です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -171,7 +171,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、本人の意欲は個人因子であり、環境因子ではない。",
+      "say": "4番の本人の意欲は、本人の性質や思いなので個人因子です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -179,7 +179,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "正答は5。",
+      "say": "ICFで環境因子を探すときは、本人の外から生活を助けたり妨げたりするものに注目します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -190,7 +190,7 @@
       "verdict": "incorrect",
       "judgement_span": "屋外の歩行困難",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -198,7 +198,7 @@
       "verdict": "incorrect",
       "judgement_span": "慢性心不全の診断",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -206,15 +206,15 @@
       "verdict": "incorrect",
       "judgement_span": "友人とお茶会の開催",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "運動に対する本人の高い意欲",
+      "judgement_span": "本人の高い意欲",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
@@ -231,6 +231,33 @@
       "literal": "ICF",
       "meaning": "ラベルまたは略号",
       "reading": "アイシーエフ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "生活を整理するICFの見方",
+      "rows": [
+        [
+          "環境因子",
+          "訪問リハビリなどの支援"
+        ],
+        [
+          "個人因子",
+          "本人の意欲"
+        ],
+        [
+          "活動の制限",
+          "屋外を歩きにくい"
+        ],
+        [
+          "参加",
+          "友人とのお茶会を開く"
+        ]
+      ],
+      "progressive": true,
+      "caption": "訪問リハビリは外から受けるサービス"
     }
   ]
 }

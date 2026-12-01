@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。体表面積当たりの代謝量の基準となる1メットは、睡眠時の代謝量に相当する。",
+      "say": "答えは1番。1メットは、いすに座って安静にしているときの代謝量です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -122,7 +122,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1メットは椅座安静状態での代謝量に相当し、睡眠時を基準とするものではない。",
+      "say": "1番は、1メットを睡眠中に使うエネルギーの量としています。メットは、体の表面積あたりでエネルギーをどれほど使うかを表す単位です。いすに座って安静にしているときを1とし、睡眠時はそれより少ないのが一般的です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、日射がある屋外では乾球温度も用い、日射がない場合とは重み付けの異なる式でダブリュービージーティーを算定する。日射の有無を無視して同じ式を用いない。",
+      "say": "2番のダブリュービージーティーは、暑さによる体への負担を示します。日差しがあると、日差しがない場所と異なる式を使います。",
       "transform_codes": [
         "label"
       ],
@@ -142,7 +142,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ピーエムブイは集団の平均的な温冷感を予測する指標で、個人差を全て反映するものではない。特定個人の申告をそのまま予測する用途には限界がある。",
+      "say": "3番のピーエムブイは、人々が暑い、寒いと感じる程度の平均を予測します。性別や年齢などが違う個人の感じ方を細かく予測する値ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -152,7 +152,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、エスイーティースターは温熱環境の4要素と人体側の着衣量・代謝量を考慮し、同等の温熱感覚を与える標準環境の温度として評価する。",
+      "say": "4番のエスイーティースターは、環境の温度、湿度、風などと、服や体が出す熱を使います。同じ感じ方になる標準の環境を温度で表します。",
       "transform_codes": [
         "label"
       ],
@@ -162,7 +162,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "睡眠時の代謝量は一般にこれより小さい。",
+      "say": "基準の1メットは、いすに座った安静時です。温熱環境の指標では、気温以外の条件も考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -171,15 +171,15 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "体表面積当たりの代謝量の基準となる１metは、睡眠時の代謝量に相当する。",
-      "error_span": "体表面積当たりの代謝量の基準となる１metは、睡眠時の代謝量に相当する",
-      "reason_mode": "brief",
+      "judgement_span": "睡眠時の代謝量",
+      "error_span": "睡眠時の代謝量",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "WBGTによる暑熱環境の評価では、日射のある屋外と日射のない室内で異なる算定式を用いる。",
+      "judgement_span": "日射のある屋外と日射のない室内で異なる算定式",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
@@ -187,7 +187,7 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "予測平均温冷感申告（PMV）は、性別、年齢等の違いを考慮した個々人の温冷感の予測には不向きである。",
+      "judgement_span": "個々人の温冷感の予測には不向き",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
@@ -195,7 +195,7 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "標準新有効温度（SET＊）は、空気温度、平均放射温度、相対湿度、気流速度、着衣量、代謝量から求められる。",
+      "judgement_span": "空気温度、平均放射温度、相対湿度、気流速度、着衣量、代謝量",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
@@ -227,5 +227,6 @@
       "meaning": "数値・単位",
       "reading": "1メット"
     }
-  ]
+  ],
+  "visuals": []
 }

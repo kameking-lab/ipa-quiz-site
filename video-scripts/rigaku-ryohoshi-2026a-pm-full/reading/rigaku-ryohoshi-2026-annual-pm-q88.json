@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。Thompson テスト陽性となる。",
+      "say": "答えは3番です。アキレス腱が切れると、トンプソンテストで足が動きません。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "Thompsonテスト、腹臥位で下腿三頭筋をつまむ、で足関節が底屈しなければ陽性で、アキレス腱断裂を示します。したがって3が正答です。",
+      "say": "3番のトンプソンテストでは、うつぶせの人のふくらはぎを握ります。筋の力が腱からかかとへ伝われば、つま先が下へ動きます。腱が切れているとその動きが出ません。",
       "transform_codes": [
         "format"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、下腿三頭筋の力が踵骨に伝わらないため、つま先立ちは困難または不能です。誤りです。",
+      "say": "1番のつま先立ちには、ふくらはぎの力をかかとへ伝えて浮かせる必要があり、難しくなります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -151,7 +151,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、好発は中年のスポーツ愛好者、30、から、50歳代、で、学童期に集中しません。誤りです。",
+      "say": "2番の学童期に集中するという説明は違います。スポーツをする中年などにも多く見られます。",
       "transform_codes": [
         "formula"
       ],
@@ -161,7 +161,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、保存療法では腱の断端を近づけるため、足関節を底屈、尖足、位で固定します。背屈位では断端が離れるため誤りです。",
+      "say": "4番の足首を反らせる固定では腱が離れやすいので、保存療法の初期はつま先を下に向けて端を近づけます。",
       "transform_codes": [
         "format"
       ],
@@ -171,7 +171,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、陳旧例では腱断端が退縮し欠損が生じるため端々縫合は困難です。腱移行や腱延長、遊離腱移植などを検討するため誤りです。",
+      "say": "5番の古い断裂では腱の端が縮んで離れ、単純に端どうしを縫うのが難しい場合があります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -179,7 +179,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "したがって3が正答です。",
+      "say": "ふくらはぎを押しても、力が切れた腱を通ってかかとに伝わらないため、テストが陽性になります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -188,23 +188,23 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "つま先立ちは可能である。",
-      "error_span": "つま先立ちは可能である",
+      "judgement_span": "つま先立ちは可能",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "学童期に集中的に発生する。",
-      "error_span": "学童期に集中的に発生する",
+      "judgement_span": "学童期に集中的",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "Thompson テスト陽性となる。",
+      "judgement_span": "Thompson テスト陽性",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -212,16 +212,16 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "足関節背屈位でギプス固定する。",
-      "error_span": "足関節背屈位でギプス固定する",
+      "judgement_span": "足関節背屈位",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "陳旧例は端々縫合術の適応である。",
-      "error_span": "陳旧例は端々縫合術の適応である",
+      "judgement_span": "端々縫合術の適応",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
@@ -231,6 +231,25 @@
       "literal": "〜",
       "meaning": "式または演算",
       "reading": "、から、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "ふくらはぎを握ったときの足の動き",
+      "rows": [
+        [
+          "腱がつながっている",
+          "つま先が下へ向く"
+        ],
+        [
+          "腱が切れている",
+          "下へ向く動きが出ない"
+        ]
+      ],
+      "progressive": true,
+      "caption": "トンプソンテスト"
     }
   ]
 }

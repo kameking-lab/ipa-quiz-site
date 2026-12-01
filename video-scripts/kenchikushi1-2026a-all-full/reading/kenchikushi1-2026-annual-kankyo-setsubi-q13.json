@@ -110,7 +110,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。会議室の排気と会議室に隣接したコンロ設備を設けた厨房の排気は、排気のメインダクトを兼用した。",
+      "say": "答えは2番。厨房の排気は、会議室の排気と別の管で外へ出します。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "厨房排気は油脂・臭気・火災拡大等への対策が必要なので、一般の居室の排気系統と分ける。",
+      "say": "2番は、会議室とガスコンロがある厨房が、同じ排気ダクトを使う計画です。厨房から出る空気には、油や臭いが含まれます。火災が広がる経路にもなり得るので、一般の部屋の排気とは分けます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -128,7 +128,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、電化厨房には燃焼に伴う排ガスは生じないが、調理による熱、水蒸気、臭気等は発生する。不快感や結露を抑えるための換気は必要である。",
+      "say": "1番は、電気で調理する厨房にも、熱や湯気を逃がす換気を設けます。燃焼のガスがなくても、結露や不快感を減らせます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -136,7 +136,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、避難上重要な階段室を換気ダクトがやむを得ず通過する場合は、耐火構造の壁で囲むなどして階段室の安全性を確保する。",
+      "say": "3番は、屋内の避難階段をダクトが通らざるを得ない場合です。火に耐える壁で囲って階段の安全を確保します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -144,7 +144,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、有害物等が拡散してから室全体で希釈するより、発生源の近くで捕集して排気する局所排気が有効である。ドラフトチャンバーやフードを用いる。",
+      "say": "4番は、実験で出る熱やガス、ちりを、発生場所の近くで捕まえる方法です。囲いのある装置やフードで、広がる前に外へ出します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -152,7 +152,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "会議室とのメインダクトの兼用は適切でない。",
+      "say": "油や臭いが出る厨房は一般の部屋と排気を分け、実験室では発生場所の近くで吸い取ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -161,7 +161,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "電化厨房機器は、換気設備の設置の義務はないが、不快感や結露発生を防止するために換気設備を設けた。",
+      "judgement_span": "結露発生を防止するために換気設備",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -169,15 +169,15 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "会議室の排気と会議室に隣接したコンロ設備を設けた厨房の排気は、排気のメインダクトを兼用した。",
-      "error_span": "会議室の排気と会議室に隣接したコンロ設備を設けた厨房の排気は、排気のメインダクトを兼用した",
+      "judgement_span": "排気のメインダクトを兼用",
+      "error_span": "排気のメインダクトを兼用",
       "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "屋内避難階段の階段室を、やむを得ず通過する換気ダクトについては、耐火構造の壁で囲った。",
+      "judgement_span": "耐火構造の壁で囲った",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
@@ -185,10 +185,33 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "熱・ガス及びじんあいの発生が多い実験室に、ドラフトチャンバーやフードによる局所排気設備を設けた。",
+      "judgement_span": "局所排気設備を設けた",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "部屋の用途に合わせた換気",
+      "rows": [
+        [
+          "厨房",
+          "油や臭いを含む排気を別系統にする"
+        ],
+        [
+          "実験室",
+          "ガスやちりを発生源で捕まえて排気する"
+        ],
+        [
+          "避難階段",
+          "やむを得ず通るダクトは耐火構造で囲う"
+        ]
+      ],
+      "progressive": true,
+      "caption": "空気に含まれる物と、排気する経路を考える"
     }
   ]
 }

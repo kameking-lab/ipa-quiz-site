@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。特定防火設備は、火災により煙が発生した場合に自動的に閉鎖又は作動をする防火設備をいう。",
+      "say": "答えは2番。特定防火設備は、火を反対側に通さない時間で定義します。",
       "transform_codes": [
         "format",
         "label"
@@ -122,7 +122,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "特定防火設備は所定の遮炎性能を備える防火設備であり、煙感知による自動閉鎖の有無だけで定義されない。",
+      "say": "2番は、煙が出ると自動で閉まる設備を、特定防火設備としています。特定防火設備では、通常の火災の熱を受け始めてから1時間、反対側に炎を出さない性能が求められます。煙で閉まる仕組みと、火をさえぎる性能は別です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -130,7 +130,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、特定天井は脱落により重大な危害を生ずるおそれのある天井として告示で定められるもので、高さ・面積・質量等の条件で対象を判断する。",
+      "say": "1番は、落ちると大きな被害を生むおそれのある特定天井です。天井の高さや面積、重さなどの条件が告示で決まっています。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -138,7 +138,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、損傷限界耐力は、構造耐力上主要な部分の応力度が短期許容応力度に達する段階の水平耐力として定義され、安全限界耐力と区別される。",
+      "say": "3番は、建物の重要な部分にかかる力が、短い間に許される強さに達したときの話です。その段階の各階の横方向の耐力を、損傷限界耐力と呼びます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -146,7 +146,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、延焼のおそれのある部分は道路中心線等からの距離で判定する。幅員4メートルの道路に接する塀は中心線から2メートルであり、該当する。",
+      "say": "4番の幅4メートルの道路では、端に接する塀は中心から2メートルです。この位置は、延焼のおそれのある部分の範囲に入ります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -156,7 +156,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "閉鎖方式と防火性能を区別する。",
+      "say": "特定防火設備では、何がきっかけで閉まるかと、閉じた設備が炎をどれだけさえぎるかを分けて考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -165,7 +165,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "｢特定天井｣は、脱落によって重大な危害を生ずるおそれがあるものとして国土交通大臣が定める天井をいう。",
+      "judgement_span": "脱落によって重大な危害を生ずるおそれ",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -173,15 +173,15 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "「特定防火設備」は、火災により煙が発生した場合に自動的に閉鎖又は作動をする防火設備をいう。",
-      "error_span": "「特定防火設備」は、火災により煙が発生した場合に自動的に閉鎖又は作動をする防火設備をいう",
+      "judgement_span": "煙が発生した場合に自動的に閉鎖又は作動",
+      "error_span": "煙が発生した場合に自動的に閉鎖又は作動",
       "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "限界耐力計算において、建築物の各階の構造耐力上主要な部分の断面に生ずる応力度が短期に生ずる力に対する許容応力度に達する場合の建築物の各階の水平力に対する耐力を、｢損傷限界耐力｣という。",
+      "judgement_span": "｢損傷限界耐力｣",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
@@ -189,7 +189,7 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "一戸建て住宅に附属する塀で幅員４mの道路に接して設けられるものは、｢延焼のおそれのある部分｣に該当する。",
+      "judgement_span": "｢延焼のおそれのある部分｣",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
@@ -215,6 +215,25 @@
     {
       "claim": "解説の判断に用いる法令・制度等の参照資料",
       "source": "https://laws.e-gov.go.jp/law/325CO0000000338"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "特定防火設備の遮炎性能",
+      "rows": [
+        [
+          "遮炎性能",
+          "通常の火災の熱で、1時間は反対側に炎を出さない"
+        ],
+        [
+          "自動閉鎖",
+          "煙を感知して作動する仕組み"
+        ]
+      ],
+      "progressive": true,
+      "caption": "設備が閉まる仕組みと、炎をさえぎる性能を区別"
     }
   ]
 }

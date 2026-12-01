@@ -145,7 +145,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。肩甲骨の前方突出に注意する。",
+      "say": "答えは3番です。肩甲骨が前へ出ないかを見ながら測ります。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "図は肩を90度外転した高さで上腕を胸の前へ動かす水平屈曲、水平内転、です。",
+      "say": "3番の肩甲骨は背中の上にある平たい骨です。腕を肩の高さで胸の前へ回すとき、肩甲骨まで前に出ると、腕の付け根だけの角度より大きく測ってしまいます。",
       "transform_codes": [
         "format"
       ],
@@ -165,7 +165,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、図は水平面上の動きの模式図です。肩の高さで上腕を動かし、側臥位を前提とする測定ではありません。",
+      "say": "1番の側臥位は横向きに寝る姿勢です。この水平屈曲は座って腕を肩の高さに上げ、水平に動かして測ります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -173,7 +173,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、設問指定の測定法では水平屈曲の参考可動域は135度です。",
+      "say": "2番の150度は、この動きの基準値ではありません。水平屈曲の参考可動域は135度です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -181,7 +181,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、移動軸は上腕骨の方向です。手首の位置を基準にはしません。",
+      "say": "4番は肩と手首を結ぶ線です。追うのは上腕骨の方向なので、手首を測る印にしません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -189,7 +189,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、基本軸は肩峰を通る矢状面への垂直線です。烏口突起ではありません。",
+      "say": "5番の烏口突起は肩の前側にある骨の出っ張りです。基本軸は肩の上の肩峰を通り、体を左右に分ける面に垂直な線です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -197,7 +197,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "肩甲骨が前方へ移動するとその分まで角度に加わるため、肩甲骨の前方突出に注意します。",
+      "say": "肩の水平屈曲では、肩峰を基準に上腕の向きを追い、肩甲骨で動きを補っていないか確かめます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -206,40 +206,40 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "検査肢位は側臥位である。",
-      "error_span": "検査肢位は側臥位である",
+      "judgement_span": "側臥位",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "参考可動域は150 度である。",
-      "error_span": "参考可動域は150 度である",
-      "reason_mode": "brief",
+      "judgement_span": "150 度",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "肩甲骨の前方突出に注意する。",
+      "judgement_span": "肩甲骨の前方突出",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "移動軸は橈骨茎状突起と肩峰を結ぶ線である。",
-      "error_span": "移動軸は橈骨茎状突起と肩峰を結ぶ線である",
+      "judgement_span": "橈骨茎状突起と肩峰を結ぶ線",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "基本軸は烏口突起を通る矢状面への垂直線である。",
-      "error_span": "基本軸は烏口突起を通る矢状面への垂直線である",
+      "judgement_span": "烏口突起",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
@@ -275,6 +275,33 @@
     {
       "claim": "解説の判断に用いる法令・制度等の参照資料",
       "source": "https://www.jstage.jst.go.jp/article/jjrmc/58/10/58_58.1188/_pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "肩の水平屈曲の測り方",
+      "rows": [
+        [
+          "基本軸",
+          "肩峰を通り矢状面に垂直"
+        ],
+        [
+          "移動軸",
+          "上腕骨の方向"
+        ],
+        [
+          "注意",
+          "肩甲骨が前に出ないようにする"
+        ],
+        [
+          "参考可動域",
+          "135°"
+        ]
+      ],
+      "progressive": true,
+      "caption": "上腕を肩の高さで胸の前へ"
     }
   ]
 }

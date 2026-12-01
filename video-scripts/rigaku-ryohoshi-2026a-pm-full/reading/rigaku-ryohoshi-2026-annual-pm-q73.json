@@ -127,7 +127,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。頭上の手を下ろすときの三角筋前部線維。4番。立位から椅子に座るときの大腿四頭筋。",
+      "say": "答えは1番の腕を下ろすときの三角筋と、4番の腰を下ろすときの大腿四頭筋です。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "遠心性収縮は、筋が張力を発揮しながら引き伸ばされる収縮である。典型例は、重力に抗して動きを制御しながら行う下降動作である。頭上の手を下ろすときは、三角筋前部線維が重力に抗してブレーキをかけながら伸張される。立位から椅子に座るときは、大腿四頭筋が膝の屈曲を制御しながら伸張される。",
+      "say": "1番では、重力で腕が落ちるのを、肩の前の三角筋が伸びながら抑えます。4番では、ひざを曲げて腰を下ろすとき、太もも前の筋が伸びながら落下を抑えます。力を出しながら筋が伸びるのが遠心性収縮です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -145,7 +145,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、懸垂で体を引き上げるときは、上腕二頭筋が短縮しながら肘を屈曲させる。求心性収縮である。",
+      "say": "2番の懸垂では、ひじを曲げて体を引き上げ、上腕二頭筋は短くなります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -153,7 +153,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、腕立て伏せで肘を伸ばして体を押し上げるときは、上腕三頭筋が短縮する。求心性収縮である。",
+      "say": "3番の腕立て伏せで上に戻るとき、ひじを伸ばす上腕三頭筋は短くなります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -161,7 +161,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、つま先立ちで踵を挙げるときは、ヒラメ筋が短縮して足関節を底屈させる。求心性収縮である。",
+      "say": "5番のつま先立ちでは、かかとを上げるふくらはぎのヒラメ筋が短くなります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -169,7 +169,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "どちらも遠心性収縮にあたる。",
+      "say": "重力で落ちる動きにブレーキをかけると、筋は力を出しながら伸びます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -178,7 +178,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "頭上の手を下ろすときの三角筋前部線維",
+      "judgement_span": "頭上の手を下ろす",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -186,7 +186,7 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "懸垂で体を上げるときの上腕二頭筋",
+      "judgement_span": "懸垂で体を上げる",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
@@ -194,7 +194,7 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "腕立て伏せで肘を伸ばすときの上腕三頭筋",
+      "judgement_span": "腕立て伏せで肘を伸ばす",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
@@ -202,7 +202,7 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "立位から椅子に座るときの大腿四頭筋",
+      "judgement_span": "立位から椅子に座る",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -210,10 +210,29 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "つま先立ちするときのヒラメ筋",
+      "judgement_span": "つま先立ち",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "筋が短くなるか、伸びながら働くか",
+      "rows": [
+        [
+          "遠心性",
+          "腕や腰をゆっくり下ろす"
+        ],
+        [
+          "求心性",
+          "懸垂で体を持ち上げる"
+        ]
+      ],
+      "progressive": true,
+      "caption": "力を出すときの筋の長さで区別"
     }
   ]
 }

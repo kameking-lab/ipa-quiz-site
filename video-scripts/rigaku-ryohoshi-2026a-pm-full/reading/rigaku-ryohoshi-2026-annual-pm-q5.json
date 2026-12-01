@@ -124,7 +124,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。図4。",
+      "say": "答えは4番の装具です。手首と指を伸ばす動きを助けます。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "橈骨神経麻痺で手指や母指を自力で伸ばしにくい場合は、手を開く動作を補助し、残っている屈曲を把持に使える装具が適します。",
+      "say": "4番は前腕に固定し、ばねの働きで手首や指を伸ばす向きに助ける装具です。橈骨神経が麻痺すると手を開きにくくなります。装具で手を開ければ、残った指を曲げる力で物を握れます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -142,7 +142,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、図1は上肢全体を吊って保持する装具で、手指の伸展を補助する構成ではありません。",
+      "say": "1番は首から腕をつる装具です。腕の重さを支えますが、手を開く力は補いません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -150,7 +150,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、図2は前腕を支えて上肢の動作を補助する装置です。手指の伸展を直接補うものではありません。",
+      "say": "2番は前腕をつって食事などで腕を動かしやすくする装置です。指を伸ばす力を直接補うものではありません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -158,7 +158,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、図3の構成は図5と異なり、複数の手指を開き母指の動きも補助する目的には適しません。",
+      "say": "3番は手首と指の動きを連動させて物をつかむ装具です。自分で手首を動かして使う方式は、この症例のように手首を伸ばす筋力も弱い場合に合いません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -166,7 +166,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、図5は手指を伸ばす力を装具で補い、残っている屈曲を使って握る動作を可能にします。",
+      "say": "5番は支えが手の周りに限られています。前腕から手首も伸ばす側へ助ける4番が、ここでの麻痺の範囲に合います。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -174,7 +174,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "図5は手指と母指の伸展を補助する構成です。",
+      "say": "手首と指を伸ばす力を補い、自分で指を曲げて物を握れる形を選びます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -185,7 +185,7 @@
       "verdict": "incorrect",
       "judgement_span": "図1",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "図3",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -217,7 +217,7 @@
       "verdict": "incorrect",
       "judgement_span": "図5",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -237,6 +237,29 @@
     {
       "claim": "解説の判断に用いる法令・制度等の参照資料",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp260424-08_09.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "装具で補う力と残っている力",
+      "rows": [
+        [
+          "弱い動き",
+          "手首と指を伸ばす"
+        ],
+        [
+          "装具で補う動き",
+          "手を開く"
+        ],
+        [
+          "残っている動き",
+          "指を曲げて握る"
+        ]
+      ],
+      "progressive": true,
+      "caption": "橈骨神経の高位麻痺"
     }
   ]
 }

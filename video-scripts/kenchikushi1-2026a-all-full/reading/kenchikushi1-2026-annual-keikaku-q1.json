@@ -118,7 +118,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。エービーダブリュー、アクティビティベースドワーキングは、企業の活動拠点を都市部から地方に移転し、1か所に集中させる働き方のことで、企業のランニングコストを抑える効果が期待できる。",
+      "say": "答えは4番。エービーダブリューは、仕事に合わせて働く場所を選ぶ方法です。",
       "transform_codes": [
         "label"
       ],
@@ -128,7 +128,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "エービーダブリューは業務の内容や目的に応じて働く場所などを選ぶ働き方である。",
+      "say": "4番は、都市の拠点を地方に移し、1か所にまとめる働き方としています。エービーダブリューでは、集中するときは静かな席、相談するときは会議の場のように、仕事の内容に合わせて場所を選びます。",
       "transform_codes": [
         "label"
       ],
@@ -138,7 +138,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、法令に違反しないことだけでは足りず、社会から期待される倫理や社内の行動規範も含めて遵守する考え方である。",
+      "say": "1番のコンプライアンスは、法律や条例に加えて、社会のルールや企業の倫理を守ることです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -146,7 +146,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、保険などでリスクの負担が軽くなる結果、規律を欠く行動が生じることに由来し、企業の倫理性の欠如にも用いられる。",
+      "say": "2番のモラルハザードは、保険などで自分の負担が減ることで注意が緩むという考えから生まれました。企業が倫理を欠き、不正な利益を求める状態にも使います。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -154,7 +154,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、家庭と職場・学校を中心とする生活に、別の交流や安心して過ごせる場所を加える考え方である。",
+      "say": "3番のサードプレイスは、家や学校、職場のほかに持てる、くつろいだり交流したりする第3の居場所です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -162,7 +162,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "地方への拠点移転や一か所への集中を定義とするものではない。",
+      "say": "仕事ごとに適した場所を選ぶ方法がエービーダブリューです。人が生活の中で持つ第3の居場所とは区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -171,7 +171,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "コンプライアンスは、法令等遵守とも訳され、遵守すべき対象は法令・条例に限定されず、社会規範・企業倫理も含まれる。",
+      "judgement_span": "社会規範・企業倫理も含まれる",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -179,7 +179,7 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "モラルハザードは、保険の領域から派生した概念であり、企業等が倫理性の欠如のために不正な利益を追求する状態などをいう。",
+      "judgement_span": "企業等が倫理性の欠如のために不正な利益を追求",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
@@ -187,17 +187,17 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "サードプレイスは、自宅や職場、学校等のほかに、それとは異なる場所で、異なる人間関係が期待できる、心地の良い第３の居場所のことをいう。",
+      "judgement_span": "心地の良い第３の居場所",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "ABW（Activity Based Working）は、企業の活動拠点を都市部から地方に移転し、1 か所に集中させる働き方のことで、企業のランニングコストを抑える効果が期待できる。",
-      "error_span": "ABW（Activity Based Working）は、企業の活動拠点を都市部から地方に移転し、1 か所に集中させる働き方のことで、企業のランニングコストを抑える効果が期待できる",
-      "reason_mode": "brief",
+      "judgement_span": "企業の活動拠点を都市部から地方に移転し、1 か所に集中",
+      "error_span": "企業の活動拠点を都市部から地方に移転し、1 か所に集中",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     }
   ],
@@ -211,6 +211,25 @@
       "literal": "ABW",
       "meaning": "ラベルまたは略号",
       "reading": "エービーダブリュー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "仕事で使う場所と、生活の居場所",
+      "rows": [
+        [
+          "ABW",
+          "仕事の内容に応じて働く場所を選ぶ"
+        ],
+        [
+          "サードプレイス",
+          "家や学校、職場のほかの落ち着ける居場所"
+        ]
+      ],
+      "progressive": true,
+      "caption": "何を目的に場所を選ぶかを見る"
     }
   ]
 }

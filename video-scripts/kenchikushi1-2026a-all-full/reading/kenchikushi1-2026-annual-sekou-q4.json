@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。共同住宅の新築工事を共同連帯して請け負ったので、共同企業体を構成する事業者が、当該工事の開始の日の14日前までに、共同企業体代表者届、を都道府県知事あてに提出した。",
+      "say": "答えは4番。共同企業体代表者届の提出先は、所轄の都道府県労働局長です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -123,7 +123,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "共同企業体代表者届は労働安全衛生法関係の手続で、所轄の都道府県労働局長に提出する。",
+      "say": "4番は、複数の会社が共同で工事を請け負う場合に、代表者の届け出を知事に出すとしています。これは労働安全衛生に関する届け出なので、出すのは都道府県労働局長です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -131,7 +131,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、道路に足場を継続して設ける道路占用の許可は道路管理者に申請する。警察への道路使用許可とは別の手続である。",
+      "say": "1番は、道路に足場を継続して置く許可です。道路を占める許可は、道路を管理する機関に申請します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -139,7 +139,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、特定元方事業者の事業開始報告は、作業開始後遅滞なく、労働基準監督署長へ提出する。事前の計画届とは提出時期が異なる。",
+      "say": "2番は、元請と下請などが同じ場所で作業を始めるときの報告です。開始後遅れずに、労働基準監督署長へ出します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -147,7 +147,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、高さ31メートルを超える建築物の建設工事等は、所定の計画届を工事開始14日前までに労働基準監督署長へ提出する。設問の35メートルは対象となる。",
+      "say": "3番は、高さ35メートルの建築を始める場合です。高さ31メートルを超えるので、開始日の14日前までに計画を労働基準監督署長へ届けます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -157,7 +157,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "都道府県知事ではない。",
+      "say": "現場の届け出では、工事の前か後かに加えて、道路の管理、労働安全などの内容ごとに提出先を確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -166,7 +166,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "道路に外部足場を設置するに当たり、継続して道路の一部を使用する必要があったので、その許可を受けようとする者が、「道路占用許可申請書」を道路管理者あてに提出した。",
+      "judgement_span": "「道路占用許可申請書」を道路管理者あて",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -174,7 +174,7 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "特定元方事業者の労働者及び関係請負人の労働者の作業が同一場所において行われる建築工事の着手に当たり、特定元方事業者が、当該作業の開始後、遅滞なく、「特定元方事業者の事業開始報告」を労働基準監督署長あてに提出した。",
+      "judgement_span": "当該作業の開始後、遅滞なく",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
@@ -182,7 +182,7 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "高さ35 mの建築物の新築工事において、事業者が、当該工事の開始の日の14 日前までに、「建設工事計画届」を労働基準監督署長あてに提出した。",
+      "judgement_span": "「建設工事計画届」を労働基準監督署長あて",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
@@ -190,8 +190,8 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "共同住宅の新築工事を共同連帯して請け負ったので、共同企業体を構成する事業者が、当該工事の開始の日の14 日前までに、「共同企業体代表者届」を都道府県知事あてに提出した。",
-      "error_span": "共同住宅の新築工事を共同連帯して請け負ったので、共同企業体を構成する事業者が、当該工事の開始の日の14 日前までに、「共同企業体代表者届」を都道府県知事あてに提出した",
+      "judgement_span": "「共同企業体代表者届」を都道府県知事あて",
+      "error_span": "「共同企業体代表者届」を都道府県知事あて",
       "reason_mode": "detailed",
       "covered_by": "reason-main"
     }
@@ -216,6 +216,29 @@
       "literal": "35m",
       "meaning": "数値・単位",
       "reading": "35メートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "工事関係の書類の提出先",
+      "rows": [
+        [
+          "共同企業体代表者届",
+          "都道府県労働局長"
+        ],
+        [
+          "道路占用許可申請書",
+          "道路管理者"
+        ],
+        [
+          "事業開始報告・建設工事計画届",
+          "所轄の労働基準監督署長"
+        ]
+      ],
+      "progressive": true,
+      "caption": "書類名を提出先と結び付ける"
     }
   ]
 }

@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。右肘関節の屈曲が出現しないことを確認する。",
+      "say": "答えは5番です。肩を曲げるとき、ひじまで曲がっていないかを確かめます。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "ダニエルズの肩関節屈曲、三角筋前部線維、烏口腕筋、の検査は座位で行います。段階4では、肩関節約90度屈曲位で抵抗をかけます。抵抗は上腕遠位部、肘の近位、に加えます。この症例は片麻痺があり、ブルンストロームステージは上肢6です。そのため、肘屈曲などの屈筋共同運動や代償が混ざらないか確認する必要があります。",
+      "say": "5番は右ひじの屈曲を確認する項目です。この男性は脳梗塞の後で、腕の一部を動かすとほかの関節も一緒に動くことがあります。肩を前に上げる力を調べたいので、ひじでその動きを補っていないかを見ます。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、段階4・5の検査肢位は座位です。背臥位ではありません。",
+      "say": "1番はあおむけで検査する案です。段階4では座って、重力に逆らって腕を上げられることを確認します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -151,7 +151,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、前腕は回外位ではありません。標準では掌を下に向けた肢位で行うと理解しています。",
+      "say": "2番は手のひらを上に向ける回外です。この肩の検査では手のひらを下に向けます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -159,7 +159,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、抵抗を加えるのは約90度屈曲位です。最終可動域位ではありません。",
+      "say": "3番は肩を曲げ切った姿勢です。抵抗をかけるのは、腕を前へ約90度上げたときです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -167,7 +167,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、抵抗は上腕遠位部に加えます。近位部では測定する筋への負荷として不適切です。",
+      "say": "4番は肩に近い側に抵抗をかける案です。実際は上腕のひじに近い部分を押し、腕を下ろす向きに力をかけます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -175,7 +175,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "選択肢のうち、これに当てはまるのは5です。",
+      "say": "座って肩を約90度曲げ、ひじの手前で抵抗をかけ、ひじが曲がらないかを見ます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -184,39 +184,39 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "検査肢位は背臥位である。",
-      "error_span": "検査肢位は背臥位である",
+      "judgement_span": "背臥位",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "右前腕は回外位とする。",
-      "error_span": "右前腕は回外位とする",
+      "judgement_span": "回外位",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "右肩関節屈曲最終肢位で抵抗を加える。",
-      "error_span": "右肩関節屈曲最終肢位で抵抗を加える",
+      "judgement_span": "屈曲最終肢位",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "抵抗は上腕骨近位部から加える。",
-      "error_span": "抵抗は上腕骨近位部から加える",
+      "judgement_span": "上腕骨近位部",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "右肘関節の屈曲が出現しないことを確認する。",
+      "judgement_span": "右肘関節の屈曲が出現しない",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -242,6 +242,29 @@
       "literal": "Ⅴ",
       "meaning": "ラベルまたは略号",
       "reading": "5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "steps",
+      "title": "肩を前に上げる筋力の検査",
+      "rows": [
+        [
+          "姿勢",
+          "座位、手のひらは下"
+        ],
+        [
+          "肩の曲げ方",
+          "前に約90°"
+        ],
+        [
+          "抵抗の位置",
+          "上腕のひじに近い側"
+        ]
+      ],
+      "progressive": true,
+      "caption": "ひじが一緒に曲がらないかも確認"
     }
   ]
 }

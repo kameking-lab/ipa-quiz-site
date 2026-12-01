@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。エヌアイエイチエスエス。",
+      "say": "答えは5番のNIHSSです。言葉を理解して使う力なども確認します。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "エヌアイエイチエスエス、米国国立衛生研究所脳卒中スケール、は脳卒中の重症度を評価するスケールです。意識水準に加え、注視、視野、顔面麻痺、上下肢の運動、失調、感覚のほか、言語、失語、構音障害、消去現象、無視、半側空間無視、を含みます。したがって高次脳機能の評価を含む唯一の選択肢です。",
+      "say": "5番のNIHSSは、脳卒中の症状の強さを点数にします。手足の力だけでなく、絵を説明できるか、片側の刺激を見落とさないかも見ます。これらは言葉や注意を扱う高次脳機能です。",
       "transform_codes": [
         "format",
         "label"
@@ -144,7 +144,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、Barthel Indexはエーディーエル、日常生活活動、の自立度を評価する指標です。食事、移乗、整容、トイレ動作などを採点し、高次脳機能の評価は含みません。",
+      "say": "1番のバーセル指数は食事やトイレなどを一人でできるかを測ります。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、エフエムエー、Fugl、マイナス、Meyer Assessment、は脳卒中後の運動機能、反射、共同運動、協調性、感覚、バランス、関節可動域・疼痛を評価します。高次脳機能の評価は含みません。",
+      "say": "2番のFMAは脳卒中後の手足の動きや感覚などを測ります。",
       "transform_codes": [
         "formula",
         "label"
@@ -165,7 +165,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、エムエーエス、Modified Ashworth Scale、は筋緊張、痙縮、の程度を段階づけるスケールです。高次脳機能は評価しません。",
+      "say": "3番のMASは筋のこわばりを、関節を人が動かすときの抵抗で見ます。",
       "transform_codes": [
         "label"
       ],
@@ -175,7 +175,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、Motricity Indexは上下肢の筋力、運動麻痺、を評価する指標です。高次脳機能は含みません。",
+      "say": "4番のモトリシティ指数は、腕や脚の筋力を評価します。",
       "transform_codes": [
         "format"
       ],
@@ -185,7 +185,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "したがって高次脳機能の評価を含む唯一の選択肢です。",
+      "say": "各尺度の対象を見れば、言語や注意まで含めて脳卒中の重さを測るNIHSSを選べます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -262,6 +262,33 @@
       "literal": "-",
       "meaning": "式または演算",
       "reading": "、マイナス、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "評価法ごとに測るもの",
+      "rows": [
+        [
+          "NIHSS",
+          "脳卒中の症状全体"
+        ],
+        [
+          "バーセル指数",
+          "日常生活の自立度"
+        ],
+        [
+          "MAS",
+          "筋のこわばり"
+        ],
+        [
+          "モトリシティ指数",
+          "手足の筋力"
+        ]
+      ],
+      "progressive": true,
+      "caption": "言語や注意も含めるのはNIHSS"
     }
   ]
 }

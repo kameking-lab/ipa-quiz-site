@@ -110,7 +110,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。長期優良住宅の普及の促進に関する法律における、長期優良住宅は、既存住宅の認定は受けられないが、既存住宅を増築又は改築する場合の認定は受けることができる。",
+      "say": "答えは3番。長期優良住宅は、増改築をしない既存住宅でも認定を受けられます。",
       "transform_codes": [
         "format",
         "label"
@@ -121,7 +121,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "既存住宅にも長期優良住宅の認定制度がある。",
+      "say": "3番は、建てたあとの住宅では、増築や改築をするときにしか認定を受けられないとしています。2022年からは、工事をしなくても、長く使える住宅として基準を満たせば既存住宅の認定を受けられます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -129,7 +129,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、開口部の侵入防止対策では、侵入抵抗性能が確認された防犯建物部品等の使用が評価対象となる。シーピー表示品はその確認に用いられる。",
+      "say": "1番は、窓や戸などの開口部で侵入を防ぐ評価です。侵入への強さが確認された、シーピー表示の部品などを使っているかを見ます。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、特定寝室と同じ階に便所を設けることは、階段の昇降に頼らず日常生活を継続するための基本的な配慮である。",
+      "say": "2番は、高齢者などが使う特定寝室と同じ階に便所を設けます。階段を使わずに移動できるようにするためです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -147,7 +147,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、福祉仮設住宅は、高齢者等が必要な介護等を利用しやすい構造・設備を備えた建設型応急住宅として設置できる。",
+      "say": "4番は、災害で住まいが必要になった人のための福祉仮設住宅です。介護などを受けやすい設備や構造を備えられます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -155,7 +155,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "さらに2022年10月からは建築行為を伴わない既存住宅の認定も開始されており、既存住宅は認定できないとの断定が誤りである。",
+      "say": "長期優良住宅の認定には、増改築する場合の制度に加え、工事をしない既存住宅の制度があります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -164,7 +164,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "住宅の品質確保の促進等に関する法律に基づく日本住宅性能表示基準に規定される「防犯に関すること」における「開口部の侵入防止対策」の項目では、開口部に防犯建物部品等（CP表示品）が使用されていることが評価対象となっている。",
+      "judgement_span": "防犯建物部品等（CP表示品）",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -172,7 +172,7 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "住宅の品質確保の促進等に関する法律に基づく日本住宅性能表示基準に規定される「高齢者等配慮対策等級」において、新築住宅に設ける「特定寝室」と同一の階には、便所が必要となる。",
+      "judgement_span": "「特定寝室」と同一の階には、便所",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
@@ -180,15 +180,15 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "長期優良住宅の普及の促進に関する法律における「長期優良住宅」は、既存住宅の認定は受けられないが、既存住宅を増築又は改築する場合の認定は受けることができる。",
-      "error_span": "長期優良住宅の普及の促進に関する法律における「長期優良住宅」は、既存住宅の認定は受けられないが、既存住宅を増築又は改築する場合の認定は受けることができる",
-      "reason_mode": "brief",
+      "judgement_span": "既存住宅の認定は受けられない",
+      "error_span": "既存住宅の認定は受けられない",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "災害救助法に基づく「建設型応急住宅」において、高齢者等、日常生活上特別な配慮を必要とする者が複数いる場合に、老人居宅介護等事業等を利用しやすい構造及び設備を有する「福祉仮設住宅」を設置することができる。",
+      "judgement_span": "「福祉仮設住宅」を設置",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
@@ -206,5 +206,6 @@
       "claim": "解説の判断に用いる法令・制度等の参照資料",
       "source": "https://www.mlit.go.jp/jutakukentiku/house/content/001582604.pdf"
     }
-  ]
+  ],
+  "visuals": []
 }

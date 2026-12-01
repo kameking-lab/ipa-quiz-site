@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。有酸素性エネルギー供給は大量のエーティーピー を生産できる。",
+      "say": "答えは4番です。酸素を使うと、細胞が使うエネルギーのもと、ATPを多く作れます。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "有酸素性、酸化的、エネルギー供給系は、酸素を用いて糖質や脂質を分解するため、無酸素系に比べて1分子あたりのエーティーピー産生量が非常に多い。そのため長時間の運動を支える。出力は低めだが持続性が高い。",
+      "say": "4番の有酸素性の仕組みは、酸素を使って糖や脂肪を分解し、筋の力になるATPを多く作ります。作る速さには限りがありますが、長い運動を支えられます。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、クレアチンリン酸系、エーティーピー、マイナス、ピーシーアール系は、酸素も解糖も使わずにエーティーピーを再合成する。乳酸は産生されない。乳酸が蓄積するのは解糖系、乳酸系、である。",
+      "say": "1番のクレアチンリン酸系は、筋に蓄えた物質で速くATPを補います。この仕組み自体では乳酸を作りません。",
       "transform_codes": [
         "formula",
         "label"
@@ -154,7 +154,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、運動開始直後にまず使われるのは、筋内に蓄えられたエーティーピーとクレアチンリン酸である。解糖系は次の段階で動員が高まる。",
+      "say": "2番の解糖系は糖を分解してATPを補います。動き始めの瞬間には、すでに筋にあるATPとクレアチンリン酸の働きが先に役立ちます。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、長時間の運動では有酸素性エネルギーへの依存度が高くなる。無酸素性エネルギーは短時間・高強度の運動で主に用いられる。",
+      "say": "3番の長時間の運動では、酸素を使う仕組みへの依存が高まります。酸素を使わない仕組みは主に短い時間の強い運動を助けます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -172,7 +172,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、嫌気性代謝閾値、エーティーは、運動強度の増加に伴って血中乳酸濃度が急増し始める点である。低下する点ではない。",
+      "say": "5番の嫌気性代謝閾値は、負荷が増す中で乳酸がたまり始める強さの目安です。乳酸の濃度が下がる点ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -182,7 +182,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "正答は4。",
+      "say": "運動直後は筋にある材料で素早くATPを補い、長く動くときは酸素を使って多くのATPを作ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -191,31 +191,31 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "クレアチンリン酸系では乳酸が蓄積する。",
-      "error_span": "クレアチンリン酸系では乳酸が蓄積する",
+      "judgement_span": "乳酸が蓄積",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "運動開始後最初に使われるのは解糖系である。",
-      "error_span": "運動開始後最初に使われるのは解糖系である",
+      "judgement_span": "最初に使われるのは解糖系",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "長時間の運動では無酸素性エネルギーに依存する。",
-      "error_span": "長時間の運動では無酸素性エネルギーに依存する",
+      "judgement_span": "無酸素性エネルギーに依存",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "有酸素性エネルギー供給は大量のATP を生産できる。",
+      "judgement_span": "大量のATP",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -223,8 +223,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "嫌気性代謝閾値〈AT〉とは血中乳酸濃度が低下する点である。",
-      "error_span": "嫌気性代謝閾値〈AT〉とは血中乳酸濃度が低下する点である",
+      "judgement_span": "乳酸濃度が低下",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
@@ -249,6 +249,29 @@
       "literal": "-",
       "meaning": "式または演算",
       "reading": "、マイナス、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "timeline",
+      "title": "運動でATPを補う3つの仕組み",
+      "rows": [
+        [
+          "動き出す瞬間",
+          "筋にあるATPとクレアチンリン酸"
+        ],
+        [
+          "短時間の強い運動",
+          "解糖系の働きが増える"
+        ],
+        [
+          "長く続く運動",
+          "酸素を使って多くのATPを作る"
+        ]
+      ],
+      "progressive": true,
+      "caption": "運動の強さと長さで割合が変わる"
     }
   ]
 }

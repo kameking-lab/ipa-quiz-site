@@ -127,7 +127,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。顔面神経。4番。三叉神経。",
+      "say": "答えは3番の顔面神経と、4番の三叉神経です。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "角膜反射は、角膜への刺激を三叉神経、眼神経、が求心路として伝え、顔面神経が遠心路となって眼輪筋を収縮させ、閉眼する反射である。したがって正答は3と4。",
+      "say": "3番の顔面神経はまぶたを閉じる筋へ信号を送ります。4番の三叉神経は、目の表面を覆う角膜に何かが触れた信号を脳へ送ります。この2つがつながるため、反射で目を閉じます。",
       "transform_codes": [
         "format"
       ],
@@ -147,7 +147,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、視神経は視覚の求心路で、対光反射の求心路にはなるが、角膜反射には関与しない。",
+      "say": "1番の視神経は光の情報を脳へ送り、瞳の大きさを変える反射に関わります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -155,7 +155,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、外転神経は外側直筋を支配し眼球の外転に働くが、角膜反射には関与しない。",
+      "say": "2番の外転神経は目を外に向ける筋を動かします。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -163,7 +163,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、動眼神経は上眼瞼挙筋や外眼筋、瞳孔括約筋を支配するが、角膜反射の経路には含まれない。",
+      "say": "5番の動眼神経は目を動かす筋やまぶたを上げる筋などに信号を送ります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -171,7 +171,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "したがって正答は3と4。",
+      "say": "角膜に触れた情報は三叉神経が受け取り、目を閉じる指示は顔面神経が送ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -182,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "視神経",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -190,7 +190,7 @@
       "verdict": "incorrect",
       "judgement_span": "外転神経",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -214,8 +214,27 @@
       "verdict": "incorrect",
       "judgement_span": "動眼神経",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "steps",
+      "title": "角膜に触れると目が閉じるまで",
+      "rows": [
+        [
+          "角膜への刺激",
+          "三叉神経が脳へ伝える"
+        ],
+        [
+          "まぶたへの指令",
+          "顔面神経が伝え、目が閉じる"
+        ]
+      ],
+      "progressive": true,
+      "caption": "刺激を受ける神経と閉じる神経"
     }
   ]
 }

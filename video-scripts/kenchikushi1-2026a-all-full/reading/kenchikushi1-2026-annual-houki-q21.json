@@ -110,7 +110,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。建築士事務所の開設者は、当該事務所に所属する二級建築士が一級建築士の免許を受けた場合は、6月以内に都道府県知事に、資格の変更があった旨を届け出なければならない。",
+      "say": "答えは4番。所属する建築士が新しい資格を得た場合は、3か月以内に届け出ます。",
       "transform_codes": [
         "format",
         "label"
@@ -121,7 +121,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "所属建築士の資格の変更に関する届出は三月以内であり、六月以内ではない。",
+      "say": "4番は、事務所の二級建築士が一級建築士の免許を得たとき、6か月以内に届けるとしています。所属者の資格の変更なので、開設者は知事に3か月以内に届けます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -129,7 +129,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、報酬を得て設計を業として行う場合には、建築士事務所を定めて都道府県知事の登録を受ける。個人で業務を行う場合も免除されない。",
+      "say": "1番は、依頼を受け、報酬を得て設計を仕事にする場合です。事務所を定め、都道府県知事に登録します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -137,7 +137,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、管理建築士は技術的事項について開設者に必要な意見を述べ、開設者はこれを尊重しなければならない。意見を述べるだけで全責任が管理建築士に移るわけではない。",
+      "say": "2番は、事務所の仕事の技術的な点で、管理建築士が必要な意見を伝えた場合です。開設者は、その意見を尊重する義務があります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -145,7 +145,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、事務所所属のない期間に受講期間を超え、改めて事務所に所属した場合には、遅滞なく定期講習を受講する必要がある。",
+      "say": "3番は、事務所を離れている間に講習の期限を過ぎ、再び事務所に所属した場合です。遅れずに定期講習を受けます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -153,7 +153,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "一級建築士免許の取得による資格変更も届出の対象となる。",
+      "say": "建築士事務所は、所属する建築士の資格が変わったとき、3か月以内に忘れずに届けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -162,7 +162,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "建築士が、他人の求めに応じ報酬を得て、設計を業として行おうとするときは、建築士事務所を定めて、都道府県知事の登録を受けなければならない。",
+      "judgement_span": "都道府県知事の登録を受けなければならない",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -170,7 +170,7 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "建築士事務所の開設者は、その建築士事務所の業務に係る技術的事項に関し、管理建築士からその業務が円滑かつ適切に行われるよう必要な意見が述べられた場合は、その意見を尊重しなければならない。",
+      "judgement_span": "その意見を尊重しなければならない",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
@@ -178,7 +178,7 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "一級建築士は、建築士事務所に所属しなくなった後、一級建築士定期講習の受講期間を超えた日以降に建築士事務所に所属した場合は、遅滞なく、一級建築士定期講習を受けなければならない。",
+      "judgement_span": "遅滞なく、一級建築士定期講習を受け",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
@@ -186,9 +186,9 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "建築士事務所の開設者は、当該事務所に所属する二級建築士が一級建築士の免許を受けた場合は、６月以内に都道府県知事に、資格の変更があった旨を届け出なければならない。",
-      "error_span": "建築士事務所の開設者は、当該事務所に所属する二級建築士が一級建築士の免許を受けた場合は、６月以内に都道府県知事に、資格の変更があった旨を届け出なければならない",
-      "reason_mode": "brief",
+      "judgement_span": "６月以内",
+      "error_span": "６月以内",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     }
   ],
@@ -196,6 +196,29 @@
     {
       "claim": "解説の判断に用いる法令・制度等の参照資料",
       "source": "https://laws.e-gov.go.jp/law/325AC0000000201"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "建築士事務所に関する手続き",
+      "rows": [
+        [
+          "所属建築士の資格が変わった",
+          "開設者が3か月以内に知事へ届ける"
+        ],
+        [
+          "報酬を得て設計を仕事にする",
+          "事務所を定めて登録を受ける"
+        ],
+        [
+          "定期講習の期限後に事務所へ再所属",
+          "建築士本人が遅滞なく講習を受ける"
+        ]
+      ],
+      "progressive": true,
+      "caption": "必要なタイミングと、行う人を確認"
     }
   ]
 }

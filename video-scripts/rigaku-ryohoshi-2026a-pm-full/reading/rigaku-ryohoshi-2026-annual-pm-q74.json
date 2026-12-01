@@ -124,7 +124,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。遊脚後期に遊脚側下肢の動きが減速する。",
+      "say": "答えは5番です。前に振り出した足は、地面に着く直前に動きが遅くなります。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "遊脚後期、遊脚終期、には、ハムストリングスなどの遠心性収縮によって振り出した下肢の動きが減速し、膝が伸展位になって次の踵接地に備える。したがって5が正しい。",
+      "say": "5番の遊脚後期は、足が床を離れ、前に運ばれて着く直前です。太ももの後ろの筋などが、伸びながら足にブレーキをかけ、次の着地に備えます。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、歩行比は歩幅を歩行率、ケイデンス、で割った値である。高齢者では歩幅が小さくなるため、歩行比は小さくなる。",
+      "say": "1番の歩行比は歩幅を歩く頻度で割って求めます。高齢者では歩幅が短くなり、小さくなる傾向があります。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、膝関節は、荷重応答期の衝撃吸収のための屈曲と、遊脚期の屈曲の計2回屈曲する。",
+      "say": "2番のひざは、着地で衝撃を吸収するときと、足を振り出すときに曲がるので、1周期で2回です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -162,7 +162,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、股関節伸展が最大になるのは立脚終期から前遊脚期の頃である。爪先離地、遊脚初期の開始、の時点ではない。",
+      "say": "3番のつま先が床を離れる前、体を支えている終わりごろに、股関節は最も後ろへ伸びます。",
       "transform_codes": [
         "format"
       ],
@@ -172,7 +172,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、体重心が支持足の直上に来るのは立脚中期である。荷重応答期の体重心は、まだ足部の後方にある。",
+      "say": "4番の荷重応答期では、着いた足へ体重を移し始めます。体の重心が真上に来るのは、体を支える中ごろです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -180,7 +180,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "したがって5が正しい。",
+      "say": "足を振り出したまま着地するのを防ぐため、着地直前に太ももの後ろの筋が減速させます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -189,39 +189,39 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "高齢者では歩行比は大きくなる。",
-      "error_span": "高齢者では歩行比は大きくなる",
+      "judgement_span": "歩行比は大きく",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "歩行周期で膝関節は1 回屈曲する。",
-      "error_span": "歩行周期で膝関節は1 回屈曲する",
-      "reason_mode": "brief",
+      "judgement_span": "1 回屈曲",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "爪先離地時で股関節伸展は最大になる。",
-      "error_span": "爪先離地時で股関節伸展は最大になる",
+      "judgement_span": "爪先離地時",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "荷重応答期に体重心は足部の直上にある。",
-      "error_span": "荷重応答期に体重心は足部の直上にある",
+      "judgement_span": "荷重応答期に体重心",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "遊脚後期に遊脚側下肢の動きが減速する。",
+      "judgement_span": "遊脚後期に遊脚側下肢の動きが減速",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -232,6 +232,29 @@
       "literal": "1 回",
       "meaning": "数値・単位",
       "reading": "1回"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "timeline",
+      "title": "ひざの曲がりと着地の準備",
+      "rows": [
+        [
+          "着地直後",
+          "ひざを曲げて衝撃を受ける"
+        ],
+        [
+          "足を振り出す",
+          "ひざをもう1回曲げる"
+        ],
+        [
+          "次の着地直前",
+          "前へ出した足にブレーキ"
+        ]
+      ],
+      "progressive": true,
+      "caption": "同じ足の1歩を追う"
     }
   ]
 }

@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。集中治療室。",
+      "say": "答えは4番の集中治療室です。周りより室内の気圧を高くして、外の空気が入りにくくします。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "陽圧は室内の気圧を周囲より高くし、外部からの汚染空気の流入を防ぐ空調です。易感染状態の重症患者を守る集中治療室がこれに当たります。感染症隔離室は病原体を外へ出さないため陰圧にします。したがって4が正答です。",
+      "say": "4番でいう陽圧では、空気が高い圧の室内から外へ流れます。外から汚れた空気が入りにくく、重い病気の患者を守るのに役立ちます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -141,7 +141,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、一般病室は特別な圧力調整を行わないのが通常です。陽圧ではないため誤りです。",
+      "say": "1番の一般病室では、通常はこのような特別な圧の差を設けません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -149,7 +149,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、外来待合室に陽圧の設定は通常ありません。誤りです。",
+      "say": "2番の外来待合室も、通常は室内を陽圧に保つ場所ではありません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -157,7 +157,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、機能訓練室は一般的な空調で、陽圧の対象ではありません。誤りです。",
+      "say": "3番の機能訓練室は、体を動かす練習に使う部屋で、通常はこの圧の管理をしません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -165,7 +165,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、感染症隔離室は病原体の室外への拡散を防ぐために陰圧にします。陽圧にすると感染が拡散するため誤りです。",
+      "say": "5番の空気感染を防ぐ隔離室は、周りより室内の圧を低くします。室内の空気を外へ漏らさないためです。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -173,7 +173,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "したがって4が正答です。",
+      "say": "陽圧は室内にいる人を守る向き、空気感染を防ぐ陰圧は室外にいる人を守る向きです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -218,6 +218,25 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "部屋の圧と空気の流れ",
+      "rows": [
+        [
+          "陽圧",
+          "室内の圧が高く、外気が入りにくい"
+        ],
+        [
+          "陰圧",
+          "室内の圧が低く、室内の空気が漏れにくい"
+        ]
+      ],
+      "progressive": true,
+      "caption": "空気は圧の高い方から低い方へ"
     }
   ]
 }

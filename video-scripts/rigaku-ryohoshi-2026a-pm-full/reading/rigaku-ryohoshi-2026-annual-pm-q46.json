@@ -124,7 +124,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。家族を対象とした目標設定も可能である。",
+      "say": "答えは3番です。本人に加えて、家族の介助についても目標を立てられます。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "訪問リハビリテーションでは実際の生活環境で本人と家族の課題を把握します。",
+      "say": "3番の家族の目標には、家族が腰を痛めずに移乗を手伝うことなどがあります。訪問では本人が実際に暮らす場所で、家族と一緒に方法を練習できます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -142,7 +142,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、年齢が18歳未満という理由だけで訪問リハビリテーションの診療報酬の算定が一律に除外されるわけではありません。",
+      "say": "1番の18歳未満という年齢だけで、医療保険の訪問リハビリの対象外にはなりません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -150,7 +150,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、訪問リハビリテーションは認知症だけでなく幅広い疾患・生活課題を対象とします。選択肢のように認知症が最多とする前提ではありません。",
+      "say": "2番は認知症を最多としています。訪問の対象となる原因には、脳卒中など暮らしの動きに影響するさまざまな病気があります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -158,7 +158,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、医療機関なども開設主体となります。介護老人保健施設が最多という記述は正答ではありません。",
+      "say": "4番は老人保健施設が最多という説明です。医療機関なども事業所を開設します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -166,7 +166,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、エルアイエフイーへの提出は関連加算などの要件として求められます。訪問リハビリテーション全件の一律条件ではありません。",
+      "say": "5番のLIFEはケアの情報を集める仕組みです。関連する加算の要件となることはありますが、すべての訪問で一律に必須ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -176,7 +176,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "本人の動作とあわせ、家族が負担を抑えて介助できることなども目標にできます。",
+      "say": "自宅でのリハビリでは、本人の動きと、家族の介助のしやすさを同時に改善できます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -185,40 +185,40 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "18 歳未満は診療報酬を算定できない。",
-      "error_span": "18 歳未満は診療報酬を算定できない",
+      "judgement_span": "18 歳未満",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "最も多い原因対象疾患は認知症である。",
-      "error_span": "最も多い原因対象疾患は認知症である",
+      "judgement_span": "原因対象疾患は認知症",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "家族を対象とした目標設定も可能である。",
+      "judgement_span": "家族を対象とした目標設定",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "訪問リハビリテーション事業所の開設主体は介護老人保健施設が最も多い。",
-      "error_span": "訪問リハビリテーション事業所の開設主体は介護老人保健施設が最も多い",
+      "judgement_span": "介護老人保健施設が最も多い",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "LIFE〈Long-term care Information system For Evidence〉への入力が必須である。",
-      "error_span": "LIFE〈Long-term care Information system For Evidence〉への入力が必須である",
+      "judgement_span": "への入力が必須",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
@@ -251,6 +251,25 @@
     {
       "claim": "解説の判断に用いる法令・制度等の参照資料",
       "source": "https://www.mhlw.go.jp/file/05-Shingikai-12601000-Seisakutoukatsukan-Sanjikanshitsu_Shakaihoshoutantou/0000158751.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "自宅で立てられる目標",
+      "rows": [
+        [
+          "本人の目標",
+          "ベッドから安全に車椅子へ移る"
+        ],
+        [
+          "家族の目標",
+          "無理の少ない方法で移乗を手伝う"
+        ]
+      ],
+      "progressive": true,
+      "caption": "実際の暮らしの場で練習"
     }
   ]
 }

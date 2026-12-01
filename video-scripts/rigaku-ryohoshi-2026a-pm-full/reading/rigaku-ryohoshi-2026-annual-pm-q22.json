@@ -125,7 +125,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。握りの高さは大転子とする。",
+      "say": "答えは2番です。握りを腰の横の大転子の高さに合わせます。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "握りは立位で大転子付近の高さに合わせ、使うときに肘が軽く曲がるようにします。",
+      "say": "2番の大転子は、太ももの骨の上端にある横の出っ張りです。立って握りをその高さにすると、ひじが軽く曲がり、手で体重を支えやすくなります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -143,7 +143,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、握りを持つときに軽い肘屈曲が残るように調整します。",
+      "say": "1番はひじを伸ばし切る設定です。軽く曲げる余裕があれば、体を支えるときに力を使いやすくなります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -151,7 +151,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、脇当てを腋窩に密着させると圧迫を招くため、隙間を設けます。",
+      "say": "3番は脇と脇当てを密着させる設定です。神経や血管を押さないように、間にすき間を取ります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -159,7 +159,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、一律に身長から50センチメートルを引く方法では調整できません。立位の腋窩と杖先の位置で確認します。",
+      "say": "4番は身長だけから50センチメートルを引く方法です。立って脇から床の杖先までの長さなどを確認し、体格に合わせます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -169,7 +169,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、床に接する杖先は前方かつ外側に置き、安定した支持面をつくります。前方5センチメートルだけで規定しません。",
+      "say": "5番はつま先の5センチメートル前だけに置く案です。杖先は足の前と外に置き、安定する広さを取ります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -179,7 +179,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "体重を支えるのは握りで、脇当てと腋窩には隙間を設けます。",
+      "say": "松葉杖は脇を空け、ひじが軽く曲がる握りを手で押して体重を支えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -188,40 +188,40 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "肘関節を伸展位で握る。",
-      "error_span": "肘関節を伸展位で握る",
-      "reason_mode": "brief",
+      "judgement_span": "肘関節を伸展位",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "握りの高さは大転子とする。",
+      "judgement_span": "大転子",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "脇当てと腋窩を隙間なく設定する。",
-      "error_span": "脇当てと腋窩を隙間なく設定する",
-      "reason_mode": "brief",
+      "judgement_span": "隙間なく",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "杖は身長から50 cm 引いた長さとする。",
-      "error_span": "杖は身長から50 cm 引いた長さとする",
+      "judgement_span": "身長から50 cm",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "杖先は立位でつま先の前方5 cm に置く。",
-      "error_span": "杖先は立位でつま先の前方5 cm に置く",
+      "judgement_span": "前方5 cm",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
@@ -242,6 +242,29 @@
     {
       "claim": "解説の判断に用いる法令・制度等の参照資料",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp260424-08_09.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "立った姿勢で松葉杖を合わせる",
+      "rows": [
+        [
+          "握り",
+          "大転子の高さ、ひじは軽く曲げる"
+        ],
+        [
+          "脇当て",
+          "脇の下とすき間を空ける"
+        ],
+        [
+          "杖先",
+          "つま先より前と外に置く"
+        ]
+      ],
+      "progressive": true,
+      "caption": "体重は脇当てでなく握りで受ける"
     }
   ]
 }

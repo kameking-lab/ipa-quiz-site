@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。推算糸球体濾過量、eGFR。",
+      "say": "答えは5番の推算糸球体濾過量です。腎臓が血液をこす力を見積もります。",
       "transform_codes": [
         "format",
         "label"
@@ -134,7 +134,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "eGFRは血清クレアチニン値、年齢、性別から算出する糸球体濾過量の推定値です。",
+      "say": "5番のeGFRは、腎臓の小さなフィルターが1分にどれくらい血液をこせるかの推定値です。血液中のクレアチニンや年齢などから求め、小さいと腎機能の低下が疑われます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -142,7 +142,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、HbA1cは過去1、から、2か月の平均血糖を反映し、糖尿病の血糖コントロールの指標です。",
+      "say": "1番のHbA1cは、しばらくの間の平均的な血糖の目安です。",
       "transform_codes": [
         "formula"
       ],
@@ -152,7 +152,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、白血球数は炎症や感染、血液疾患の指標であり、腎機能の指標ではありません。",
+      "say": "2番の白血球数は、感染や炎症などで変わる血液の数値です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -160,7 +160,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ディーダイマーは線溶亢進を示し、深部静脈血栓症や肺塞栓症の評価に用います。",
+      "say": "3番のDダイマーは、血のかたまりが分解されると増える物質です。血栓が疑われるときなどに使います。",
       "transform_codes": [
         "label"
       ],
@@ -170,7 +170,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、エルディーエルコレステロールは脂質異常症や動脈硬化リスクの指標です。",
+      "say": "4番のLDLコレステロールは、血管の壁に脂質がたまる危険などの目安です。",
       "transform_codes": [
         "label"
       ],
@@ -180,7 +180,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "腎機能を直接反映する指標であり、慢性腎臓病、シーケーディー、の病期分類にも用います。",
+      "say": "腎臓がどれだけ血液をこして不要な物質を取り除けるかを知るには、eGFRを見ます。",
       "transform_codes": [
         "label"
       ],
@@ -193,7 +193,7 @@
       "verdict": "incorrect",
       "judgement_span": "HbA1c",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "白血球数",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -209,7 +209,7 @@
       "verdict": "incorrect",
       "judgement_span": "D ダイマー",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -217,7 +217,7 @@
       "verdict": "incorrect",
       "judgement_span": "LDL コレステロール",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
@@ -225,7 +225,7 @@
       "verdict": "correct",
       "judgement_span": "推算糸球体濾過量〈eGFR〉",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     }
   ],
@@ -249,6 +249,29 @@
       "literal": "CKD",
       "meaning": "ラベルまたは略号",
       "reading": "シーケーディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "検査値が表す体の働き",
+      "rows": [
+        [
+          "eGFR",
+          "腎臓のろ過する力"
+        ],
+        [
+          "HbA1c",
+          "平均的な血糖"
+        ],
+        [
+          "Dダイマー",
+          "体内で血栓が分解された手がかり"
+        ]
+      ],
+      "progressive": true,
+      "caption": "腎臓のろ過を表すのはeGFR"
     }
   ]
 }

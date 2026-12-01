@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。食事により胃大腸反射が生じる。",
+      "say": "答えは3番です。食事で胃が広がると、大腸の動きが活発になります。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "食物が胃に入ると、胃の伸展により大腸の蠕動が亢進します。これが胃大腸反射で、食後に便意が生じやすくなる理由です。したがって、正しいのは 3です。",
+      "say": "3番の胃大腸反射は、食べ物が胃に入ったことをきっかけに大腸が動く反応です。便が先へ送られるので、食後に便意を感じることがあります。",
       "transform_codes": [
         "format"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、誤りです。排便中枢は仙髄、エスに、から、エスよん、にあります。腰髄ではありません。",
+      "say": "1番は排便中枢が腰にあるという説明です。脊髄のさらに下、仙髄にあります。",
       "transform_codes": [
         "formula",
         "label"
@@ -154,7 +154,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、誤りです。外肛門括約筋は横紋筋で、陰部神経による随意的な支配を受けます。平滑筋なのは内肛門括約筋です。",
+      "say": "2番の外肛門括約筋は自分で締められる横紋筋です。内側の括約筋には平滑筋があります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -162,7 +162,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、誤りです。体幹を前屈してしゃがみ姿勢をとると、恥骨直腸筋が弛緩します。そのため、肛門直腸角は鈍角になり、排便しやすくなります。",
+      "say": "4番の体を前に曲げる姿勢では、直腸と肛門の間の曲がりがゆるくなり、角度は大きくなります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -170,7 +170,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、誤りです。便意は、糞便が直腸に入って直腸壁が伸展することで生じます。結腸壁の伸展刺激ではありません。",
+      "say": "5番の便意は、結腸から送られた便が、直腸の壁を押し広げると起きます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -178,7 +178,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "したがって、正しいのは 3です。",
+      "say": "食事で大腸が動き、便が直腸に入って壁が伸びると便意が生まれます。",
       "transform_codes": [
         "format"
       ],
@@ -189,23 +189,23 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "排便中枢は腰髄にある。",
-      "error_span": "排便中枢は腰髄にある",
+      "judgement_span": "排便中枢は腰髄",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "外肛門括約筋は平滑筋である。",
-      "error_span": "外肛門括約筋は平滑筋である",
+      "judgement_span": "外肛門括約筋は平滑筋",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "食事により胃大腸反射が生じる。",
+      "judgement_span": "胃大腸反射",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -213,16 +213,16 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "肛門直腸角は体幹を前屈すると鋭角になる。",
-      "error_span": "肛門直腸角は体幹を前屈すると鋭角になる",
+      "judgement_span": "鋭角になる",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "便意は糞便による結腸壁の伸展刺激により生じる。",
-      "error_span": "便意は糞便による結腸壁の伸展刺激により生じる",
+      "judgement_span": "結腸壁の伸展刺激",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
@@ -242,6 +242,29 @@
       "literal": "〜",
       "meaning": "式または演算",
       "reading": "、から、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "steps",
+      "title": "食事から便意が起こるまで",
+      "rows": [
+        [
+          "食事の後",
+          "胃が広がる"
+        ],
+        [
+          "大腸の動き",
+          "便が先に送られる"
+        ],
+        [
+          "直腸",
+          "壁が伸びて便意が出る"
+        ]
+      ],
+      "progressive": true,
+      "caption": "胃大腸反射"
     }
   ]
 }

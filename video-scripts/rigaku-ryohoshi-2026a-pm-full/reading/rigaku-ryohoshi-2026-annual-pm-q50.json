@@ -127,7 +127,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。事前に取得するデータについて説明する。5番。対象者は研究を途中で中止しても不利益はない。",
+      "say": "答えは4番の集めるデータを事前に説明することと、5番の途中でやめても不利益がないことです。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "研究倫理の基本はインフォームド・コンセントである。研究の目的、方法、取得するデータ、予測されるリスクや利益を事前に説明し、自由意思で同意を得る。同意は撤回でき、撤回しても不利益を受けない。",
+      "say": "4番の事前説明では、何を調べ、どの情報を集めるかを、本人が参加を決める前に伝えます。5番の途中で中止する自由は、いったん同意した後もあり、やめたことで不利益を受けません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -145,7 +145,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、同意は研究開始前に得る。実施後の同意は事後承諾にすぎず、倫理的に認められない。",
+      "say": "1番は実施後に同意を得る案です。本人が参加するか決められるよう、事前に同意を得ます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -153,7 +153,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、共用パソコンでは情報漏えいの危険がある。データはパスワードや施錠などで適切に管理し、アクセスを制限する。",
+      "say": "2番は共有のパソコンにデータを置く案です。個人の情報を扱うので、許可された人だけが見られるように管理します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -161,7 +161,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、起こりうるリスクや不利益は、同意取得時の説明の必須項目である。",
+      "say": "3番は危険を説明しない案です。起こり得る不利益も伝えたうえで同意を得ます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -169,7 +169,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "個人情報は適切に管理する。",
+      "say": "研究への参加は、必要な説明を受けて自分で決め、始めた後も自分でやめられます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -178,31 +178,31 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "研究実施後に同意を得る。",
-      "error_span": "研究実施後に同意を得る",
+      "judgement_span": "研究実施後に同意",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "データは共用パソコンで保管する。",
-      "error_span": "データは共用パソコンで保管する",
+      "judgement_span": "共用パソコンで保管",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "リスクに対する説明は不要である。",
-      "error_span": "リスクに対する説明は不要である",
-      "reason_mode": "brief",
+      "judgement_span": "リスクに対する説明は不要",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "事前に取得するデータについて説明する。",
+      "judgement_span": "事前に取得するデータ",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -210,10 +210,33 @@
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "対象者は研究を途中で中止しても不利益はない。",
+      "judgement_span": "中止しても不利益はない",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "timeline",
+      "title": "研究に参加する人の権利",
+      "rows": [
+        [
+          "始める前",
+          "集める情報と危険の説明を受ける"
+        ],
+        [
+          "参加を決める",
+          "自由意思で同意する"
+        ],
+        [
+          "参加した後",
+          "不利益なく途中でやめられる"
+        ]
+      ],
+      "progressive": true,
+      "caption": "説明を受けて自由に決める"
     }
   ]
 }

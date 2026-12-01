@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。温痛覚障害。",
+      "say": "答えは3番です。脊髄の損傷より下で、反対側の温度や痛みの感覚が落ちます。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ブラウンセカール症候群は脊髄の半側損傷である。損傷側、同側、では、皮質脊髄路の障害による運動麻痺と、後索の障害による深部覚障害が出る。対側では、脊髄視床路の障害による温痛覚障害が出る。",
+      "say": "3番の温痛覚は、熱さ、冷たさ、痛みを感じることです。これらの信号は脊髄に入って間もなく反対側へ渡ります。そのため、脊髄の片側が傷むと、その下の高さでは反対側の感覚が落ちます。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、筋強剛は主に大脳基底核障害、パーキンソン病など、で生じる症状で、本症候群の特徴ではない。",
+      "say": "1番の筋強剛は筋が硬くなり、動かしたとき抵抗を感じる状態です。主に脳の基底核などの障害で見られます。",
       "transform_codes": [
         "format"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、運動麻痺は錐体路が交叉した後の障害であるため、損傷側、同側、に出る。",
+      "say": "2番の運動麻痺は、脊髄では運動の信号がすでに反対側へ渡った後なので、損傷と同じ側に出ます。",
       "transform_codes": [
         "format"
       ],
@@ -163,7 +163,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、深部覚を伝える後索は同側を上行する。そのため深部覚障害は損傷側、同側、に出る。",
+      "say": "4番の深部覚は、関節の位置や振動などを感じる力です。信号は脊髄の同じ側を上り、その上の延髄で渡ります。",
       "transform_codes": [
         "format"
       ],
@@ -173,7 +173,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、手袋靴下型感覚障害は、多発ニューロパチーなど末梢神経障害に典型的な所見である。",
+      "say": "5番の手袋靴下型は、手足の先の感覚が落ちる型で、手足に向かう末梢神経の障害で見られます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -181,7 +181,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "脊髄視床路は入力レベルの1、から、2髄節上で交叉して上行するため、損傷レベルより下の対側に温痛覚障害が現れる。",
+      "say": "脊髄の左右のどちらを通るかは、信号が反対側へ渡る場所で決まります。",
       "transform_codes": [
         "formula"
       ],
@@ -194,7 +194,7 @@
       "verdict": "incorrect",
       "judgement_span": "筋強剛",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -202,7 +202,7 @@
       "verdict": "incorrect",
       "judgement_span": "運動麻痺",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -226,7 +226,7 @@
       "verdict": "incorrect",
       "judgement_span": "手袋靴下型感覚障害",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -240,6 +240,25 @@
       "literal": "〜",
       "meaning": "式または演算",
       "reading": "、から、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "脊髄の片側が傷んだとき",
+      "rows": [
+        [
+          "傷と反対側",
+          "温度と痛みが分かりにくい"
+        ],
+        [
+          "傷と同じ側",
+          "運動や深部感覚が障害される"
+        ]
+      ],
+      "progressive": true,
+      "caption": "損傷より下の症状"
     }
   ]
 }

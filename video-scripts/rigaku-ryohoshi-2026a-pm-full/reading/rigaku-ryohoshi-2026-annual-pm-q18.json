@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。インターバルトレーニング。",
+      "say": "答えは2番です。強い運動と軽い運動を交互に行う、インターバルトレーニングです。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "高強度と低強度の運動を交互に繰り返す方法がインターバルトレーニングである。連続して一定負荷をかけると疲労や血圧上昇が顕著になる場合に、低強度の時間を挟むことで負担を抑えながら総運動量を確保できる。",
+      "say": "2番では負荷の高いペダル運動を45秒行い、次に軽いペダル運動を90秒続けます。負担の少ない時間を挟むため、強い負荷をかけ続けるより疲れをためにくくなります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -141,7 +141,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、Ramp 負荷は、負荷を一定の割合で連続的に漸増させる方法で、運動負荷試験などで用いる。高低を交互にする方法ではない。",
+      "say": "1番のランプ負荷は、坂を上るように負荷を少しずつ連続して増やします。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -149,7 +149,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、コンディショニングは、運動療法の導入期などに全身状態を整える目的の低負荷の運動を指す用語で、強弱を交互に組み合わせる様式を意味しない。",
+      "say": "3番のコンディショニングは体の調子を整えるための取組です。強弱を交互にする運動の名称ではありません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -157,7 +157,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、サーキットトレーニングは、複数の運動種目、筋力トレーニングなど、を順に巡回して行う方法であり、同じ自転車エルゴメーターで強度を交互に変える方法ではない。",
+      "say": "4番のサーキットトレーニングは異なる運動種目を順に回る方法です。この人は同じ自転車運動を続けます。",
       "transform_codes": [
         "format"
       ],
@@ -167,7 +167,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、多段階漸増負荷は、一定時間ごとに負荷を段階的に上げていく方法である。負荷を上げ下げする本症例とは異なる。",
+      "say": "5番の多段階漸増負荷では、しばらく同じ負荷を続けてから階段のように段階的に上げます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -175,7 +175,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "本症例の運動様式はこれに当たる。",
+      "say": "同じ運動で負荷を上げ下げして繰り返すことが、このインターバルトレーニングの手がかりです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -185,7 +185,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "Ramp 負荷",
-      "error_span": "Ramp 負荷",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -201,7 +201,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "コンディショニング",
-      "error_span": "コンディショニング",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
@@ -209,7 +209,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "サーキットトレーニング",
-      "error_span": "サーキットトレーニング",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
@@ -217,7 +217,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "多段階漸増負荷",
-      "error_span": "多段階漸増負荷",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
@@ -227,6 +227,29 @@
       "literal": "TAVI",
       "meaning": "ラベルまたは略号",
       "reading": "ティーエーブイアイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "timeline",
+      "title": "ペダル運動の負荷の切替え",
+      "rows": [
+        [
+          "45秒",
+          "高い負荷でこぐ"
+        ],
+        [
+          "90秒",
+          "低い負荷でこぐ"
+        ],
+        [
+          "その後",
+          "高い負荷へ戻る"
+        ]
+      ],
+      "progressive": true,
+      "caption": "強弱を同じ運動で繰り返す"
     }
   ]
 }

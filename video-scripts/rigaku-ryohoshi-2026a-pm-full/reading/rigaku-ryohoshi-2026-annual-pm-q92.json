@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。聴、力。",
+      "say": "答えは2番の聴力です。糖尿病の代表的な合併症を調べる中では、優先度が低くなります。",
       "transform_codes": [
         "format",
         "label"
@@ -134,7 +134,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "糖尿病の三大合併症は網膜症、腎症、神経障害です。これらの評価には眼底検査、尿蛋白、尿アルブミン、足部の感覚検査、アキレス腱反射が用いられます。",
+      "say": "2番の聴力は、耳で音を聞く力です。糖尿病で特に調べるのは、目の網膜、腎臓、手足の神経の障害です。これらの検査を先に選びます。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、眼底検査は糖尿病網膜症の評価に必須で、優先度は高いです。",
+      "say": "1番の眼底では、目の奥の網膜の血管の変化を見ます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -152,7 +152,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、尿蛋白は糖尿病腎症の評価に用いるため、優先度は高いです。",
+      "say": "3番の尿たんぱくは、腎臓のこす働きが傷んでいないかの手がかりです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -160,7 +160,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、足部感覚の検査は糖尿病性神経障害や足病変の評価に重要で、優先度は高いです。",
+      "say": "4番の足の感覚は、末梢神経の働きや足の傷に気付けるかを確認します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -168,7 +168,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、アキレス腱反射の低下・消失は糖尿病性多発神経障害の診断基準にあり、優先度は高いです。",
+      "say": "5番のアキレス腱反射は、足に向かう神経が傷むと弱くなることがあります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -176,7 +176,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "聴力検査は糖尿病合併症の定期評価として優先度が低い検査です。",
+      "say": "目、腎臓、末梢神経を調べる検査がどれかを判断すれば、聴力を選べます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "眼　底",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -203,7 +203,7 @@
       "verdict": "incorrect",
       "judgement_span": "尿蛋白",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -211,7 +211,7 @@
       "verdict": "incorrect",
       "judgement_span": "足部感覚",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
@@ -219,8 +219,31 @@
       "verdict": "incorrect",
       "judgement_span": "アキレス腱反射",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "糖尿病の代表的な合併症と検査",
+      "rows": [
+        [
+          "網膜",
+          "眼底を調べる"
+        ],
+        [
+          "腎臓",
+          "尿中のたんぱくなどを調べる"
+        ],
+        [
+          "末梢神経",
+          "足の感覚とアキレス腱反射"
+        ]
+      ],
+      "progressive": true,
+      "caption": "どの器官の働きを調べるか"
     }
   ]
 }

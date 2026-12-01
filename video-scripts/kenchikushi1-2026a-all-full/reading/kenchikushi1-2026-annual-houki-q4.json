@@ -114,7 +114,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。仮設店舗の新築の許可 、特定行政庁、建築主事等又は指定確認検査機関。",
+      "say": "答えは4番。仮設店舗を新築する許可は、特定行政庁に申請します。",
       "transform_codes": [
         "format",
         "label"
@@ -125,7 +125,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "仮設店舗の新築の許可は特定行政庁が行う。",
+      "say": "4番は、一時的に使う店舗を建てる許可を、特定行政庁のほか建築主事等や指定確認検査機関にも求められるとしています。この建築の許可を出すのは、自治体で建築の行政を担当する特定行政庁です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -133,7 +133,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、検査済証交付前の仮使用認定は、特定行政庁のほか、建築主事等又は指定確認検査機関が扱う場合がある。仮設建築物の建築許可とは異なる。",
+      "say": "1番は、新築工事の検査済証を受ける前に、建物を仮に使う認定です。条件に応じて、特定行政庁、建築主事等、指定確認検査機関が扱います。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -141,7 +141,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、病院等の定期報告は特定行政庁に対して行う。報告のための調査・検査の実施者と、報告書を受ける行政庁を区別する。",
+      "say": "2番は、病院の定期報告です。調査をする人とは別に、書類を受け取るのは特定行政庁です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -149,7 +149,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、地方公共団体の建築物の計画通知は、建築主事等又は指定確認検査機関に対する通知として取り扱われる。",
+      "say": "3番は、建築主事等を置く市が自分の市庁舎を増築するときの計画通知です。建築主事等か指定確認検査機関に通知します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -157,7 +157,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "建築主事等や指定確認検査機関が行う確認・仮使用認定と許可を混同している。",
+      "say": "一時的に使う建物を建てる許可と、工事中の建物を仮に使う認定は、手続きと提出先を分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -166,7 +166,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "物品販売業を営む店舗を新築する工事の期間中において、当該工事に係る検査済証を受ける前に当該建築物を使用するための認定 ／ 特定行政庁、建築主事等又は指定確認検査機関",
+      "judgement_span": "当該建築物を使用するための認定",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -174,7 +174,7 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "病院に係る定期報告 ／ 特定行政庁",
+      "judgement_span": "病院に係る定期報告",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
@@ -182,7 +182,7 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "建築主事等を置く市が建築主である市庁舎の増築に係る計画通知 ／ 建築主事等又は指定確認検査機関",
+      "judgement_span": "市庁舎の増築に係る計画通知",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
@@ -190,9 +190,9 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "仮設店舗の新築の許可 ／ 特定行政庁、建築主事等又は指定確認検査機関",
-      "error_span": "仮設店舗の新築の許可 ／ 特定行政庁、建築主事等又は指定確認検査機関",
-      "reason_mode": "brief",
+      "judgement_span": "建築主事等又は指定確認検査機関",
+      "error_span": "建築主事等又は指定確認検査機関",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     }
   ],
@@ -228,6 +228,29 @@
     {
       "claim": "解説の判断に用いる法令・制度等の参照資料",
       "source": "https://laws.e-gov.go.jp/law/325CO0000000338"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "建築に関する手続きの提出先",
+      "rows": [
+        [
+          "仮設店舗を建てる許可",
+          "特定行政庁"
+        ],
+        [
+          "検査済証を受ける前の仮使用認定",
+          "特定行政庁、建築主事等、指定確認検査機関"
+        ],
+        [
+          "病院の定期報告",
+          "特定行政庁"
+        ]
+      ],
+      "progressive": true,
+      "caption": "許可、認定、報告を区別する"
     }
   ]
 }

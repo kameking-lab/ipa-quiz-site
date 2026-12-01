@@ -113,7 +113,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。熱間圧延鋼材の板厚方向、ゼット方向、の強度は、圧延方向、エル方向、や圧延方向に直角な方向、シー方向、よりも大きい。",
+      "say": "答えは4番。熱間圧延の鋼板では、板の厚さ方向が特に強いとはいえません。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "熱間圧延材の板厚方向は介在物等の影響で延性・強度が圧延面内より劣る傾向がある。",
+      "say": "4番は、熱い鋼をローラーで伸ばした板で、厚さ方向が板に沿う方向より強いとしています。圧延すると、鋼に含まれる小さな不純物などが板に沿って伸びます。厚さ方向には、その影響で割れやすくなることがあります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -131,7 +131,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ビーシーアールにきゅうごの降伏点又は耐力の下限は295ニュートン毎平方ミリメートルであり、記号の295もこの強度区分を表す。",
+      "say": "1番のビーシーアール295は、冷間で四角い管に成形した鋼材です。降伏点などの下限は、名前の295が示すように1平方ミリメートルあたり295ニュートンです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、エスエヌよんゼロゼロアンペアは炭素量上限・降伏点下限などを規定するが、ビー・シー種と同様の溶接性や変形性能が全て保証されるわけではない。",
+      "say": "2番のエスエヌ400エーは、炭素量の上限や降伏点の下限が決まっています。ただし、十分に変形する性能まで保証する区分ではありません。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -153,7 +153,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、常温から400度程度までの引張強さは、一般に常温の設計基準となるエフ値より大きい。高温での剛性・降伏特性の変化とは区別する。",
+      "say": "3番は、常温から400度ほどの鋼材を引っ張って破断するまでの強さです。一般に、設計に使う基準強度より大きい値です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "板厚方向がより強いという記述は逆である。",
+      "say": "鋼材の性能は、規格の数値に加え、圧延した板のどの方向に力がかかるかも考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -173,7 +173,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "（一社）日本鉄鋼連盟の製品規定「建築構造用冷間ロール成形角形鋼管」に適合するBCR295 材の降伏点又は耐力の下限値は、295 N／mm² である。",
+      "judgement_span": "295 N／mm²",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -181,7 +181,7 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "建築構造用圧延鋼材SN400 Aは炭素量の上限と降伏点の下限が規定されているが、十分な変形性能は保証されていない。",
+      "judgement_span": "十分な変形性能は保証されていない",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
@@ -189,7 +189,7 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "建築構造用圧延鋼材の常温から400 ℃程度までの引張強さは、一般に、その鋼材の基準強度（F 値）よりも大きい。",
+      "judgement_span": "鋼材の基準強度（F 値）よりも大きい",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
@@ -197,9 +197,9 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "熱間圧延鋼材の板厚方向（Ｚ方向）の強度は、圧延方向（Ｌ方向）や圧延方向に直角な方向（Ｃ方向）よりも大きい。",
-      "error_span": "熱間圧延鋼材の板厚方向（Ｚ方向）の強度は、圧延方向（Ｌ方向）や圧延方向に直角な方向（Ｃ方向）よりも大きい",
-      "reason_mode": "brief",
+      "judgement_span": "圧延方向（Ｌ方向）や圧延方向に直角な方向（Ｃ方向）よりも大きい",
+      "error_span": "圧延方向（Ｌ方向）や圧延方向に直角な方向（Ｃ方向）よりも大きい",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     }
   ],
@@ -268,6 +268,25 @@
       "literal": "400℃",
       "meaning": "数値・単位",
       "reading": "400度"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "圧延鋼板に力がかかる方向",
+      "rows": [
+        [
+          "L・C方向",
+          "板の面に沿った方向"
+        ],
+        [
+          "Z方向",
+          "板の厚さ方向。内部の組織の影響を受けやすい"
+        ]
+      ],
+      "progressive": true,
+      "caption": "厚さ方向の強さを、面に沿った方向と同じに考えない"
     }
   ]
 }
