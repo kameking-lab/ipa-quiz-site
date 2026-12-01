@@ -125,7 +125,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はビー。着替えです。",
+      "say": "ビーの着替えです。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "バーセルインデックスは食事、移乗、整容、トイレ、入浴、歩行、階段、更衣など基本的日常生活動作を評価する。着替えが該当する。",
+      "say": "バーセル・インデックスは、日々の身の回りの動作をどこまで一人でできるかを評価します。服を着たり脱いだりする着替えも含まれます。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -146,7 +146,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。買い物は手段的日常生活動作、アイエーディーエル、である。",
+      "say": "エーの買い物は、必要な物を判断し、出かけて支払う複数の行動を含みます。手段的日常生活動作に分類します。",
       "transform_codes": [
         "label",
         "format"
@@ -157,7 +157,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。食事の準備はアイエーディーエルであり、食事動作そのものとは異なる。",
+      "say": "シーの食事の準備は調理や配膳です。この尺度が見るのは、食卓にある食事を自分で取る動作です。",
       "transform_codes": [
         "label"
       ],
@@ -167,7 +167,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディー。家計管理はアイエーディーエルである。",
+      "say": "ディーの家計簿の記録は、お金を管理する手段的日常生活動作です。",
       "transform_codes": [
         "label"
       ],
@@ -177,7 +177,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イー。電車などの交通機関の利用はアイエーディーエルである。",
+      "say": "イーの電車での移動は、交通機関を使う手段的日常生活動作です。",
       "transform_codes": [
         "label"
       ],
@@ -187,7 +187,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "着替えが該当する。",
+      "say": "同じ食事でも、食べることと食事を準備することでは、評価する動作の種類が違います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -200,7 +200,7 @@
       "verdict": "incorrect",
       "judgement_span": "買い物",
       "error_span": "買い物",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -216,7 +216,7 @@
       "verdict": "incorrect",
       "judgement_span": "食事の準備",
       "error_span": "食事の準備",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
     },
     {
@@ -256,6 +256,29 @@
       "literal": "IADL",
       "meaning": "英字の読み",
       "reading": "アイエーディーエル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "日常生活動作の広さ",
+      "rows": [
+        [
+          "基本的な動作",
+          "着替え・食事を取る・歩く"
+        ],
+        [
+          "手段的な動作",
+          "買い物・調理・家計管理・電車利用"
+        ]
+      ]
     }
   ]
 }

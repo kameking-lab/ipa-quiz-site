@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はディー。上気道閉塞の防止です。",
+      "say": "ディーの上気道閉塞の防止です。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "回復体位は呼吸のある意識障害者を横向きにして気道を保つ体位であり、舌根沈下や分泌物による上気道閉塞を防ぐ。呼吸、意識を回復させる治療そのものではない。",
+      "say": "意識がない人でも、普段どおりに呼吸していることがあります。横向きにすると、舌が喉を塞いだり、吐いた物が喉にたまったりしにくくなります。",
       "transform_codes": [
         "format"
       ],
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。体位のみで血圧を回復させることが主目的ではない。",
+      "say": "エーの血圧の回復は、この体位の直接の目的ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -150,7 +150,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビー。自発呼吸がない場合は心肺蘇生の対象であり、回復体位で呼吸を再開させるわけではない。",
+      "say": "ビーの自発呼吸の再開は、この体位で行うことではありません。普段どおりの呼吸がない場合は、心肺蘇生の対象です。",
       "transform_codes": [
         "label"
       ],
@@ -160,7 +160,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。回復体位は意識を回復させるためのものではない。",
+      "say": "シーの意識レベルの回復は意識を取り戻すことです。回復体位は呼吸の通り道を守ります。",
       "transform_codes": [
         "label"
       ],
@@ -170,7 +170,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イー。逆流、嘔吐物の誤嚥リスク軽減には役立つが、胃内容物の逆流自体を防ぐわけではない。",
+      "say": "イーの胃内容物の逆流自体を止めるのではなく、出てきた物が喉にたまる危険を減らします。",
       "transform_codes": [
         "label",
         "format"
@@ -181,7 +181,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "呼吸、意識を回復させる治療そのものではない。",
+      "say": "すでに呼吸がある人の気道を保つことが、回復体位の目的です。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -203,7 +203,7 @@
       "verdict": "incorrect",
       "judgement_span": "自発呼吸の再開",
       "error_span": "自発呼吸の再開",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
     },
     {
@@ -211,7 +211,7 @@
       "verdict": "incorrect",
       "judgement_span": "意識レベルの回復",
       "error_span": "意識レベルの回復",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s13"
     },
     {
@@ -229,6 +229,33 @@
       "error_span": "胃内容物の逆流防止",
       "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "steps",
+      "title": "回復体位で守るもの",
+      "rows": [
+        [
+          "対象",
+          "意識がなく普段どおりの呼吸がある"
+        ],
+        [
+          "体位",
+          "横向きにする"
+        ],
+        [
+          "目的",
+          "舌や吐物で気道がふさがるのを防ぐ"
+        ]
+      ]
     }
   ]
 }

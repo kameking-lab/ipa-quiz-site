@@ -155,7 +155,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はシー、と、ディー。当日の食事摂取状況の確認。アモキシシリン水和物の減量投与です。",
+      "say": "シーの当日の食事摂取状況の確認と、ディーのアモキシシリン水和物の減量投与です。",
       "transform_codes": [
         "label"
       ],
@@ -168,7 +168,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "スルホニル尿素薬内服者では食事抜きによる低血糖を避けるため当日の食事を確認する。イージーエフアール35の腎機能低下があるため、腎排泄性アモキシシリンの投与量、間隔を調整する。直接トロンビン阻害薬の作用評価にピーティー、アイエヌアールは適さない。",
+      "say": "エックス線では、上の右の第二小臼歯と周囲の骨を確認します。抜歯に向けて、患者の薬と血液検査の結果も見ます。この患者のイージーエフアールは、体表面積一点七三平方メートル当たり毎分三十五ミリリットルです。腎臓の働きが落ちています。血糖を下げる薬を飲んでいるので、食事を抜くと低血糖が起こりやすくなります。当日の食事を確かめ、腎臓から出るアモキシシリンは腎機能に合わせて調整します。",
       "transform_codes": [
         "label",
         "format"
@@ -182,7 +182,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。血小板36万、ミューエルで補充の必要はない。",
+      "say": "エーの血小板補充は、血小板が不足しているときに考えます。この患者は一マイクロリットル当たり三十六万で、補充を要する低さではありません。",
       "transform_codes": [
         "label",
         "format"
@@ -193,7 +193,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビー。ピーティー、アイエヌアールは主にワルファリン管理の指標で、直接トロンビン阻害薬の通常の効果判定に用いない。",
+      "say": "ビーのピーティー、アイエヌアールは、主にワルファリンの効き方を見る検査です。この患者の直接トロンビン阻害薬には同じようには使えません。",
       "transform_codes": [
         "label",
         "format"
@@ -204,7 +204,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イー。腎機能低下と抗凝固薬服用があり、酸性エヌエスエーアイディーエスは腎障害、出血リスクの点から安易に投与しない。",
+      "say": "イーの酸性非ステロイド性抗炎症薬は、腎臓の負担や出血の危険を増すことがあります。腎機能が低く抗凝固薬も服用しています。",
       "transform_codes": [
         "label",
         "format"
@@ -215,7 +215,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "直接トロンビン阻害薬の作用評価にピーティー、アイエヌアールは適さない。",
+      "say": "食事と糖尿病の薬から低血糖を考え、腎機能の数値から腎臓で排泄される薬を考えます。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -230,7 +230,7 @@
       "verdict": "incorrect",
       "judgement_span": "血小板の補充",
       "error_span": "血小板の補充",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s14"
     },
     {
@@ -238,7 +238,7 @@
       "verdict": "incorrect",
       "judgement_span": "PT-INR の測定",
       "error_span": "PT-INR の測定",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s15"
     },
     {
@@ -262,7 +262,7 @@
       "verdict": "incorrect",
       "judgement_span": "酸性非ステロイド性抗炎症薬の投与",
       "error_span": "酸性非ステロイド性抗炎症薬の投与",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s16"
     }
   ],
@@ -312,5 +312,48 @@
       "audio_mode": "full",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "table",
+      "title": "抜歯前の服薬と検査",
+      "rows": [
+        [
+          "血糖を下げる薬",
+          "当日に食事を取ったか確認"
+        ],
+        [
+          "eGFR",
+          "35 mL/min/1.73 m²、薬の量を調整"
+        ],
+        [
+          "血小板",
+          "36万/μL、補充を要する低さではない"
+        ]
+      ],
+      "pinned_numbers": [
+        "eGFR 35 mL/min/1.73 m²",
+        "血小板36万/μL"
+      ]
+    }
+  ],
+  "figure_min_font_px": 24.8,
+  "figure_regions": [
+    [
+      0.17,
+      0.182,
+      0.551,
+      0.358
+    ]
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/shika-ishi/119-c-q064-original-p038.webp",
+    "https://www.kakomon-ai.jp/questions/shika-ishi/119-c-appendix-p033.webp"
   ]
 }

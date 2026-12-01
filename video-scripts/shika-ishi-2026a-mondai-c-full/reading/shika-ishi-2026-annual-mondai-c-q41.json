@@ -126,7 +126,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はシー。亜脱臼、経過観察です。",
+      "say": "シーの亜脱臼と経過観察です。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "7歳児の乳中切歯では後継永久歯胚への影響を考える。亜脱臼は歯の変位がなく動揺が増した状態で、経過観察が基本となる。",
+      "say": "亜脱臼では歯がぐらつきますが、位置はずれていません。乳歯の下には永久歯が育っているため、経過を見て変化を確認します。",
       "transform_codes": [],
       "choice_label": "c"
     },
@@ -144,7 +144,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。乳歯の陥入を直ちに整復固定すると後継永久歯胚を傷つける恐れがある。",
+      "say": "エーの陥入は歯が骨の方へ押し込まれる外傷です。乳歯を直ちに引き戻して固定すると、下の永久歯を傷めるおそれがあります。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビー。振盪は歯の変位も異常動揺もなく、抜歯の適応ではない。",
+      "say": "ビーの振盪では歯が移動せず、異常なぐらつきもありません。抜歯を選ぶ所見ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディー。完全脱臼した乳歯は後継永久歯胚への損傷リスクから再植しない。",
+      "say": "ディーの完全脱臼では歯が抜け落ちます。乳歯は後から出る永久歯を傷めないよう、抜けた歯を戻しません。",
       "transform_codes": [
         "label"
       ],
@@ -174,7 +174,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イー。乳歯歯根破折を一律に歯内治療するのではなく、破折位置、動揺、後継歯への影響で判断する。",
+      "say": "イーの歯根破折では、折れた位置や動揺の程度を見ます。どの乳歯にも一律に歯の中の治療を行うわけではありません。",
       "transform_codes": [
         "label",
         "format"
@@ -185,7 +185,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "亜脱臼は歯の変位がなく動揺が増した状態で、経過観察が基本となる。",
+      "say": "乳歯の外傷では、動揺と位置のずれを分けて見て、永久歯への影響も考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -198,7 +198,7 @@
       "verdict": "incorrect",
       "judgement_span": "陥　入 ― 整復固定",
       "error_span": "陥　入 ― 整復固定",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "振　盪 ― 抜　歯",
       "error_span": "振　盪 ― 抜　歯",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
     },
     {
@@ -222,7 +222,7 @@
       "verdict": "incorrect",
       "judgement_span": "完全脱臼 ― 再　植",
       "error_span": "完全脱臼 ― 再　植",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s13"
     },
     {
@@ -230,8 +230,39 @@
       "verdict": "incorrect",
       "judgement_span": "歯根破折 ― 歯内治療",
       "error_span": "歯根破折 ― 歯内治療",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "乳前歯の外傷を区別する",
+      "rows": [
+        [
+          "振盪",
+          "位置のずれなし、異常な動揺なし"
+        ],
+        [
+          "亜脱臼",
+          "位置のずれなし、動揺あり"
+        ],
+        [
+          "陥入",
+          "歯が骨側へ押し込まれる"
+        ],
+        [
+          "完全脱臼",
+          "歯が抜け落ちる"
+        ]
+      ]
     }
   ]
 }

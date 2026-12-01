@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はビー。顎関節開放手術です。",
+      "say": "ビーの顎関節開放手術です。",
       "transform_codes": [
         "label"
       ],
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "6か月続く閉口不能と別冊ナンバー13の下顎頭前方逸脱から陳旧性顎関節脱臼を考える。長期経過で周囲組織が拘縮しており、開放手術による整復が必要になる。",
+      "say": "画像では、下顎頭が左右とも関節のくぼみより前に出ています。口を閉じられない状態が六か月続いているので、長く外れたままの顎関節脱臼と考えます。時間がたつと関節の周りの組織が縮んで固まり、外から押し戻すのが難しくなります。関節を手術で開いて位置を戻します。",
       "transform_codes": [
         "label"
       ],
@@ -162,7 +162,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イー。パンピングマニピュレーションは関節内圧や円板障害への非観血的治療で、陳旧性脱臼の整復には不十分である。",
+      "say": "イーのパンピングマニピュレーションは、関節液の圧を使って主に円板などの動きを改善します。長く外れた下顎頭を戻す処置としては足りません。",
       "transform_codes": [
         "label"
       ],
@@ -172,7 +172,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。スプリントは顎関節症などの保存的治療で、陳旧性脱臼を整復できない。",
+      "say": "エーのスプリントは口の中に装置を入れる方法で、外れたままの関節の位置を戻す手術ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -182,7 +182,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。関節鏡視下授動術は関節内癒着などが主対象で、本例の高度な陳旧性脱臼には適さない。",
+      "say": "シーの関節鏡視下授動術は、関節の中の癒着などを外して動きを改善します。この長期間の脱臼では開放手術を選びます。",
       "transform_codes": [
         "label"
       ],
@@ -192,7 +192,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディー。関節腔内洗浄は関節円板障害や炎症の保存的処置で、長期脱臼を戻せない。",
+      "say": "ディーの関節腔内洗浄は、関節内を洗って炎症や動きの問題に対応します。長く前に外れた関節を戻す手順にはなりません。",
       "transform_codes": [
         "label"
       ],
@@ -202,7 +202,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "長期経過で周囲組織が拘縮しており、開放手術による整復が必要になる。",
+      "say": "画像で関節の位置、経過で六か月という長さを読み、直接整復する方法を選びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -231,7 +231,7 @@
       "verdict": "incorrect",
       "judgement_span": "関節鏡視下授動術",
       "error_span": "関節鏡視下授動術",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s15"
     },
     {
@@ -239,7 +239,7 @@
       "verdict": "incorrect",
       "judgement_span": "関節腔内洗浄療法",
       "error_span": "関節腔内洗浄療法",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s16"
     },
     {
@@ -271,5 +271,35 @@
       "gist_note": "",
       "source_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-02c_02.pdf"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "steps",
+      "title": "長期の顎関節脱臼",
+      "rows": [
+        [
+          "画像",
+          "下顎頭が両側で前方に外れる"
+        ],
+        [
+          "経過",
+          "閉口不能が6か月続く"
+        ],
+        [
+          "対応",
+          "開放手術で関節を整復"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/shika-ishi/119-c-appendix-p022.webp"
   ]
 }

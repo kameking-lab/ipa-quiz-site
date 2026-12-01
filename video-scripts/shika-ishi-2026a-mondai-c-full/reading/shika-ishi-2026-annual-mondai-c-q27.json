@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はイー。赤色光と赤外光の吸光度を測定する。",
+      "say": "イーの赤色光と赤外光の吸光度を測定する、です。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "パルスオキシメータは赤色光と赤外光の吸光度差を、動脈拍動成分に着目して解析し末梢酸素飽和度を推定する。酸素分圧や溶存酸素量を直接測る装置ではない。",
+      "say": "ヘモグロビンが酸素を運んでいるかで、赤い光と赤外線の吸収の仕方が違います。指先などで脈に合わせて変わる光を拾い、酸素を結び付けた割合を推定します。",
       "transform_codes": [],
       "choice_label": "e"
     },
@@ -138,7 +138,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。単純な貧血ではヘモグロビン量が減るが、残存ヘモグロビンの酸素飽和度が必ず低下するわけではない。",
+      "say": "エーの貧血ではヘモグロビンの総量が減ります。残っているヘモグロビンのうち酸素を持つ割合まで必ず下がるわけではありません。",
       "transform_codes": [
         "label"
       ],
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビー。測定値はエスピーオー2であり、ピーエーオー2は動脈血ガス分析で測る。",
+      "say": "ビーの動脈血酸素分圧は、血液を採って行う血液ガス分析で測ります。",
       "transform_codes": [
         "label"
       ],
@@ -158,7 +158,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。動脈の拍動成分を利用するため、拍動がなければ信頼できる測定ができない。",
+      "say": "シーのように脈がない状態では、動脈血の拍動成分を取り出せず、値は信頼できません。",
       "transform_codes": [
         "label"
       ],
@@ -168,7 +168,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディー。溶存酸素量を直接定量せず、ヘモグロビンの酸素飽和度を推定する。",
+      "say": "ディーの血液に溶けた酸素の量とは異なり、酸素を結び付けたヘモグロビンの割合を推定します。",
       "transform_codes": [
         "label"
       ],
@@ -178,7 +178,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "酸素分圧や溶存酸素量を直接測る装置ではない。",
+      "say": "光と脈を使って酸素飽和度を推定します。血液中にある酸素の量を全部測る機器ではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -191,7 +191,7 @@
       "verdict": "incorrect",
       "judgement_span": "貧血で低値を示す",
       "error_span": "貧血で低値を示す",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -237,6 +237,33 @@
       "literal": "PaO",
       "meaning": "英字の読み",
       "reading": "ピーエーオー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "steps",
+      "title": "パルスオキシメータで測るもの",
+      "rows": [
+        [
+          "光",
+          "赤色光と赤外光を通す"
+        ],
+        [
+          "脈",
+          "動脈血の変化を取り出す"
+        ],
+        [
+          "結果",
+          "末梢の酸素飽和度を推定"
+        ]
+      ]
     }
   ]
 }

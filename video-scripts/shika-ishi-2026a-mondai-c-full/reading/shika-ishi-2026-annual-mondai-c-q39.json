@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はビー、と、ディー。陽子線。重粒子線です。",
+      "say": "ビーの陽子線と、ディーの重粒子線です。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "陽子線と重粒子線では、粒子が減速して止まる直前に、組織へエネルギーを多く与えます。その深さにできる線量の山をブラッグピークと呼びます。",
+      "say": "陽子や重い粒子は、体を通るうちに減速します。止まる直前の深さで大きなエネルギーを渡すため、線量の山ができます。これがブラッグピークです。",
       "transform_codes": [],
       "choice_label": [
         "b",
@@ -147,7 +147,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。電子線は表層に高線量を与え深部で減衰するが、臨床的な鋭いビーアールエージージーピークを形成する選択肢ではない。",
+      "say": "エーの電子線は体の浅い所の治療に使われ、奥では線量が減ります。陽子線のような止まる直前の鋭い山とは形が違います。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。ガンマ線は光子線で、深さ方向の線量分布にビーアールエージージーピークはない。",
+      "say": "シーのガンマ線は光子の放射線です。粒子線のように一定の深さで止まる直前の線量の山は作りません。",
       "transform_codes": [
         "label"
       ],
@@ -167,7 +167,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イー。エックス線も光子線で、入射後に減衰する分布を示す。",
+      "say": "イーのエックス線も光子線で、体の深さに伴う線量の変わり方が異なります。",
       "transform_codes": [
         "label"
       ],
@@ -177,7 +177,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "その深さにできる線量の山をブラッグピークと呼びます。",
+      "say": "照射した粒がどの深さで止まり、その直前にエネルギーを集中させるかがポイントです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "ガンマ線",
       "error_span": "ガンマ線",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
     },
     {
@@ -231,6 +231,32 @@
       "literal": "Bragg",
       "meaning": "英字の読み",
       "reading": "ビーアールエージージー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "kind": "compare",
+      "title": "深さによる線量の違い",
+      "rows": [
+        [
+          "陽子線・重粒子線",
+          "止まる直前に鋭い山"
+        ],
+        [
+          "電子線",
+          "高い線量が浅い範囲に分布"
+        ],
+        [
+          "ガンマ線・X線",
+          "ブラッグピークを作らない"
+        ]
+      ]
     }
   ]
 }
