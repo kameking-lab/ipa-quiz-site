@@ -5,6 +5,7 @@
     "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220421-07a_01.pdf",
     "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220421-07seitou.pdf"
   },
+  "title": "問100。医用工学・情報科学。",
   "original": {
     "prompt": "200 mL、20℃の水を700 Wの電子レンジで1分間加熱した。\n\n加えられたエネルギーがすべて水の加熱に使われたとき、水のおよその温度［℃］はどれか。\nただし、水の比熱は4,200 J/（kg・℃）とする。",
     "conditions": [],
@@ -30,159 +31,180 @@
         "text": "80"
       }
     ],
-    "answer_official_label": "4"
+    "answer_official_label": "4",
+    "question_official_label": "100"
   },
   "ask": {
-    "text": "加えられたエネルギーがすべて水の加熱に使われたとき、水のおよその温度[°C]を1つ選んでください。",
+    "text": "医用工学、情報科学について、当てはまるものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
   "segments": [
     {
-      "id": "s01",
+      "id": "q100.title1",
       "role": "title",
-      "source_ref": null,
-      "say": "問100。医用工学・情報科学。",
+      "source_ref": "prompt",
+      "say": "問100。医用工学、情報科学。",
       "transform_codes": [
         "label"
       ],
       "choice_label": null
     },
     {
-      "id": "s02",
+      "id": "q100.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "200ミリリットル、20度の水を700ワットの電子レンジで1分間加熱した。。加えられたエネルギーがすべて水の加熱に使われたとき、水のおよその温度、℃、はどれか。。ただし、水の比熱は4200ジュール、次に、kg・℃、とする。",
+      "say": "200ミリリットル、20度の水を700ワットの電子レンジで1分間加熱した。加えられたエネルギーがすべて水の加熱に使われたとき、水のおよその温度、度、はどれか。ただし、水の比熱は4、200ジュールスラッシュ、キログラム、度、とする。",
       "transform_codes": [
         "format",
+        "oral_reference",
         "number_unit"
       ],
       "choice_label": null
     },
     {
-      "id": "s03",
+      "id": "q100.choice1",
       "role": "choice",
       "source_ref": "choices[1]",
       "say": "1番。40。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "1"
     },
     {
-      "id": "s04",
+      "id": "q100.choice2",
       "role": "choice",
       "source_ref": "choices[2]",
       "say": "2番。50。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "2"
     },
     {
-      "id": "s05",
+      "id": "q100.choice3",
       "role": "choice",
       "source_ref": "choices[3]",
       "say": "3番。60。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "3"
     },
     {
-      "id": "s06",
+      "id": "q100.choice4",
       "role": "choice",
       "source_ref": "choices[4]",
       "say": "4番。70。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "4"
     },
     {
-      "id": "s07",
+      "id": "q100.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
       "say": "5番。80。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "5"
     },
     {
-      "id": "s08",
+      "id": "q100.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "加えられたエネルギーがすべて水の加熱に使われたとき、水のおよその温度、°C、を1つ選んでください。",
+      "say": "医用工学、情報科学について、当てはまるものを1つ選んでください。",
       "transform_codes": [
-        "oral_reference",
-        "oral_syntax",
-        "number_unit"
+        "oral_reference"
       ],
       "choice_label": null
     },
     {
-      "id": "s09",
+      "id": "q100.reveal1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。70。",
+      "say": "正解は、4番、70。",
       "transform_codes": [
         "label",
-        "format"
+        "number_unit"
       ],
       "choice_label": "4"
     },
     {
-      "id": "s10",
+      "id": "q100.reason1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "条件は、200ミリリットル、700ワット、1分、4200ジュールです。4番は「70」という内容でした。初めの20度に温度上昇の50度を足した値です。",
+      "say": "4番は、70という内容でした。条件の値を確認します。200ミリリットル、20度、700ワット、1分間です。水200ミリリットルを0.200キログラムとみなすと、加えた熱は700 かける 60イコール42、000ジュールです。温度上昇は42、000割る、0.200かける4,200、イコール50度なので、最終温度は20足す50イコール70度です。",
       "transform_codes": [
+        "label",
         "oral_syntax",
         "number_unit"
       ],
       "choice_label": "4"
     },
     {
-      "id": "s11",
+      "id": "q100.reason2",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、40という内容でした。40度では温度上昇が20度しかありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q100.reason3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「50」という内容でした。50度は温度上昇分で、求める最終温度ではありません。",
+      "say": "2番は、50という内容でした。50度は温度上昇分で、求める最終温度ではありません。",
       "transform_codes": [
+        "label",
         "oral_syntax",
         "number_unit"
       ],
       "choice_label": "2"
     },
     {
-      "id": "s12",
+      "id": "q100.reason4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「60」という内容でした。60度では温度上昇が40度になり、与えられたエネルギーと一致しません。",
+      "say": "3番は、60という内容でした。60度では温度上昇が40度になり、与えられたエネルギーと一致しません。",
       "transform_codes": [
+        "label",
         "oral_syntax",
         "number_unit"
       ],
       "choice_label": "3"
     },
     {
-      "id": "s13",
-      "role": "summary",
-      "source_ref": "prompt",
-      "say": "初めの20度に温度上昇の50度を足した値です。",
+      "id": "q100.reason5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、80という内容でした。80度にするには60度の温度上昇が必要です。",
       "transform_codes": [
+        "label",
         "oral_syntax",
         "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q100.summary1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "温度上昇は42、000割る、0.200かける4,200、イコール50度なので、最終温度は20足す50イコール70度です。",
+      "transform_codes": [
+        "oral_syntax"
       ],
       "choice_label": null
     }
@@ -193,8 +215,10 @@
       "verdict": "incorrect",
       "judgement_span": "40",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s10"
+      "reason_mode": "brief",
+      "covered_by": [
+        "q100.reason2"
+      ]
     },
     {
       "choice_label": "2",
@@ -202,7 +226,9 @@
       "judgement_span": "50",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": "s11"
+      "covered_by": [
+        "q100.reason3"
+      ]
     },
     {
       "choice_label": "3",
@@ -210,7 +236,9 @@
       "judgement_span": "60",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s12"
+      "covered_by": [
+        "q100.reason4"
+      ]
     },
     {
       "choice_label": "4",
@@ -218,24 +246,34 @@
       "judgement_span": "70",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s10"
+      "covered_by": [
+        "q100.reason1"
+      ]
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "80",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s10"
+      "reason_mode": "brief",
+      "covered_by": [
+        "q100.reason5"
+      ]
     }
   ],
   "visuals": [
     {
-      "after_segment": "s10",
+      "after_segment": [
+        "q100.reason1",
+        "q100.summary1"
+      ],
       "kind": "calc",
       "title": "医用工学・情報科学",
-      "progressive": true,
       "rows": [
+        [
+          "条件",
+          "200 mL、20°C、700 W、1分間"
+        ],
         [
           "手順1",
           "水200 mLを0.200 kgとみなすと、加えた熱は700 × 60=42,000 Jです"
@@ -245,44 +283,81 @@
           "温度上昇は42,000÷(0.200 × 4,200)=50°Cなので、最終温度は20+50=70°Cです"
         ]
       ],
+      "progressive": true,
+      "caption": "条件と計算結果",
       "pinned_numbers": [
         "200 mL",
+        "20°C",
         "700 W",
-        "1分",
-        "4,200 J"
+        "1分間"
       ]
     }
   ],
   "symbols": [
     {
-      "literal": "mL",
+      "literal": " mL",
       "meaning": "数値の単位",
       "reading": "ミリリットル"
     },
     {
-      "literal": "℃",
-      "meaning": "数値の単位",
-      "reading": "度"
-    },
-    {
-      "literal": "W",
+      "literal": " W",
       "meaning": "数値の単位",
       "reading": "ワット"
     },
     {
-      "literal": "J",
+      "literal": " J",
       "meaning": "数値の単位",
       "reading": "ジュール"
     },
     {
+      "literal": "kg",
+      "meaning": "略称または単位",
+      "reading": "キログラム"
+    },
+    {
       "literal": "/",
-      "meaning": "行や式の区切り",
-      "reading": "、次に、"
+      "meaning": "式・約物・記号の読み",
+      "reading": "スラッシュ"
+    },
+    {
+      "literal": "・",
+      "meaning": "式・約物・記号の読み",
+      "reading": "、"
+    },
+    {
+      "literal": " kg",
+      "meaning": "数値の単位",
+      "reading": "キログラム"
+    },
+    {
+      "literal": "200 × 4",
+      "meaning": "乗算",
+      "reading": "200かける4"
+    },
+    {
+      "literal": "×",
+      "meaning": "式・約物・記号の読み",
+      "reading": "かける"
+    },
+    {
+      "literal": "=",
+      "meaning": "式・約物・記号の読み",
+      "reading": "イコール"
+    },
+    {
+      "literal": "÷",
+      "meaning": "式・約物・記号の読み",
+      "reading": "割る"
+    },
+    {
+      "literal": "+",
+      "meaning": "式・約物・記号の読み",
+      "reading": "足す"
     }
   ],
   "evidence": [
     {
-      "claim": "水200 mLを0.200 kgとみなすと、加えた熱は700 × 60＝42,000 Jです。",
+      "claim": "判定に使用した資料",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp220421-07.html"
     }
   ]
