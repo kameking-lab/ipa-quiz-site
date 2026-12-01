@@ -1,0 +1,269 @@
+{
+  "question_id": "chori-kansai-2026-annual-gakka-q22",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kouiki-kansai.jp/material/files/group/3/r8cyouri_mondai.pdf#page=11",
+    "answer_url": "https://www.kouiki-kansai.jp/material/files/group/3/r8cyouri_mondai.pdf#page=27",
+    "law_reference_date": "2026-07-12"
+  },
+  "original": {
+    "prompt": "乳幼児期の栄養に関する記述について、誤っているものを一つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "初乳は成乳に比べて、乳糖含量が多い。"
+      },
+      {
+        "label_official": "2",
+        "text": "離乳の完了とは、エネルギーや栄養素の大部分が母乳やその代替品以外の食物から摂れるようになった状態をいう。"
+      },
+      {
+        "label_official": "3",
+        "text": "乳児ボツリヌス症の予防のため、はちみつは満 1 歳までは与えない。"
+      },
+      {
+        "label_official": "4",
+        "text": "幼少期の間食は、目安として総エネルギーの 10～20％程度が望ましい。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "乳幼児期の栄養に関する記述について、誤っているものを一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。乳幼児期の栄養。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "乳幼児期の栄養に関する記述について、誤っているものを一つ選べ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。初乳は成乳に比べて、乳糖含量が多い。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。離乳の完了とは、エネルギーや栄養素の大部分が母乳やその代替品以外の食物から摂れるようになった状態をいう。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。乳児ボツリヌス症の予防のため、はちみつは満1歳までは与えない。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。幼少期の間食は、目安として総エネルギーの10から20パーセント程度が望ましい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "乳幼児期の栄養に関する記述について、誤っているものを一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。初乳は成乳より乳糖が少ないため、多いとした1番が誤りです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、初乳の乳糖が多いとしています。出産直後の初乳は、乳糖は比較的少なく、免疫に関わる成分などが多い乳です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、離乳の完了を、栄養の大部分を食べ物から取れる段階としています。母乳などを飲む機会が完全になくなることとは別です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、満1歳までははちみつを与えないという説明です。乳児ボツリヌス症の予防のため、1歳未満には与えません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、幼児の間食を1日の総エネルギーの1割から2割程度としています。幼児は1回の食事で食べられる量が少なく、間食が食事の補いになります。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "乳の変化、離乳、幼児の間食は、子どもの成長段階を分けて考えます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "初乳は成乳に比べて、乳糖含量が多い。",
+      "error_span": "初乳は成乳に比べて、乳糖含量が多い。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "離乳の完了とは、エネルギーや栄養素の大部分が母乳やその代替品以外の食物から摂れるようになった状態をいう。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "乳児ボツリヌス症の予防のため、はちみつは満 1 歳までは与えない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "幼少期の間食は、目安として総エネルギーの 10～20％程度が望ましい。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": " ",
+      "meaning": "文字間の空白",
+      "reading": ""
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "～",
+      "meaning": "数値の範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "%",
+      "meaning": "単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "乳幼児の栄養で見る時期",
+      "rows": [
+        [
+          "初乳",
+          "成乳より乳糖が少ない"
+        ],
+        [
+          "1歳未満",
+          "はちみつを与えない"
+        ],
+        [
+          "幼児の間食",
+          "総エネルギーの10〜20%が目安"
+        ]
+      ],
+      "caption": "成長に合わせて食事の役割が変わる"
+    }
+  ]
+}

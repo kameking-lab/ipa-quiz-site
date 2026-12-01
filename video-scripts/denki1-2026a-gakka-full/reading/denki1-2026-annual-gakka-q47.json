@@ -1,0 +1,213 @@
+{
+  "question_id": "denki1-2026-annual-gakka-q47",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.fcip-shiken.jp/pdf/r08_1dg_mondai.pdf#page=21",
+    "answer_url": "https://www.fcip-shiken.jp/pdf/r08_1dg_mondai.pdf#page=44"
+  },
+  "original": {
+    "prompt": "盛土工事を行うために地山を掘削した時の，ほぐした土量が840 m³であった。この土量を用いて造成できる盛土の量〔m³〕として，正しいものはどれか。ただし，ほぐした土量の変化率L，及び締め固めた土量の変化率Cは次のとおりとする。L＝ほぐした土量／地山の土量＝1.2，C＝締め固めた土量／地山の土量＝0.9。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "600  m³"
+      },
+      {
+        "label_official": "2",
+        "text": "630  m³"
+      },
+      {
+        "label_official": "3",
+        "text": "700  m³"
+      },
+      {
+        "label_official": "4",
+        "text": "760  m³"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "この土量を用いて造成できる盛土の量、立方メートルとして、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問47。土量変化率。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "盛土工事を行うために地山を掘削した時の、ほぐした土量が840立方メートルであった。この土量を用いて造成できる盛土の量、立方メートルとして、正しいものはどれか。ただし、ほぐした土量の変化率エルは、ほぐした土量を地山の土量で割った値で1.2。締め固めた土量の変化率シーは、締め固めた土量を地山の土量で割った値で0.9とする。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。600立方メートル。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。630立方メートル。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。700立方メートル。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。760立方メートル。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この土量を用いて造成できる盛土の量、立方メートルとして、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。630立方メートルです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は630立方メートルです。掘ってほぐした後の土は840立方メートルで、掘る前の1.2倍です。840を1.2で割ると、掘る前は700立方メートルです。締め固めた土は、その0.9倍ですから、700に0.9を掛けて630立方メートルです。1番。600立方メートルは、地山の700立方メートルに0.9を掛けた結果より小さいです。3番。700立方メートルは、掘る前の地山の量です。締め固めた後はその0.9倍です。4番。760立方メートルに近い値は、ほぐした840立方メートルに直接0.9を掛けた場合に出ます。0.9を掛ける相手は地山の量です。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "2つの変化率はどちらも地山を基準にしているので、まず掘る前の量に戻します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "600  m³",
+      "error_span": "600  m³",
+      "reason_mode": "brief",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "630  m³",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "700  m³",
+      "error_span": "700  m³",
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "760  m³",
+      "error_span": "760  m³",
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m³",
+      "meaning": "単位",
+      "reading": "立方メートル"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "ほぐした土から盛土の量を求める",
+      "rows": [
+        [
+          "条件",
+          "ほぐした土840 m³、L＝1.2、C＝0.9"
+        ],
+        [
+          "掘る前に戻す",
+          "840 m³ ÷ 1.2 = 700 m³"
+        ],
+        [
+          "締め固める",
+          "700 m³ × 0.9 = 630 m³"
+        ]
+      ],
+      "caption": "LとCはどちらも地山の土量を基準にする",
+      "progressive": true,
+      "pinned_numbers": [
+        "840 m³",
+        "1.2（ほぐし率）",
+        "700 m³",
+        "0.9（締固め時の比）",
+        "630 m³"
+      ],
+      "after_segment": "reason-main"
+    }
+  ]
+}

@@ -1,0 +1,220 @@
+{
+  "question_id": "jidosha-2026-first-3-diesel-q02",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_3d.pdf#page=2",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_kai.pdf"
+  },
+  "original": {
+    "prompt": "着火順序が1－3－4－2の4サイクル直列4シリンダ・エンジンにおいて、第1シリンダが排気行程の上死点にあり、この位置からクランクシャフトを回転方向に540°回転させたときに、圧縮行程の上死点になるシリンダとして、適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "第1シリンダ"
+      },
+      {
+        "label_official": "2",
+        "text": "第2シリンダ"
+      },
+      {
+        "label_official": "3",
+        "text": "第3シリンダ"
+      },
+      {
+        "label_official": "4",
+        "text": "第4シリンダ"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "クランクシャフトを540度回転させたときに圧縮上死点になるシリンダで、適切なものを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問2。着火順序と圧縮上死点。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "着火順序が1、3、4、2の4サイクル直列4シリンダ・エンジンにおいて、第1シリンダが排気行程の上死点にあり、この位置からクランクシャフトを回転方向に540度回転させたときに、圧縮行程の上死点になるシリンダとして、適切なものは次のうちどれか。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。第1シリンダ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。第2シリンダ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。第3シリンダ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。第4シリンダ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "クランクシャフトを540度回転させたときに圧縮上死点になるシリンダで、適切なものを一つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-3",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。第3シリンダです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "3番は第3シリンダです。条件は4気筒の4サイクル、着火順は1、3、4、2です。第1が排気を終えた位置から540度回します。第1は、排気の終わりから360度で、次に圧縮を終えて着火する位置に来ます。着火の間隔は720度を4で割って180度です。残りの180度で着火順が1つ進み、第3が圧縮を終えます。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "まず第1の次の着火まで360度、そこから1気筒分の180度を進めます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "第1シリンダ",
+      "error_span": "第1シリンダ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "第2シリンダ",
+      "error_span": "第2シリンダ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "第3シリンダ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "第4シリンダ",
+      "error_span": "第4シリンダ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "°",
+      "meaning": "数量の単位",
+      "reading": "度"
+    },
+    {
+      "literal": "1-3-4-2",
+      "meaning": "項目をたどる順序",
+      "reading": "1、3、4、2"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "排気上死点から540°先の気筒",
+      "rows": [
+        [
+          "第1の排気上死点",
+          "出発0°"
+        ],
+        [
+          "第1の次の着火",
+          "360°"
+        ],
+        [
+          "次の着火まで",
+          "720° ÷ 4 = 180°"
+        ],
+        [
+          "圧縮上死点",
+          "360° + 180° = 540°で第3気筒"
+        ]
+      ],
+      "caption": "着火順は第1の次が第3",
+      "progressive": true,
+      "pinned_numbers": [
+        "4気筒",
+        "4サイクル",
+        "720°/サイクル",
+        "540° 回転"
+      ],
+      "after_segment": "reason"
+    }
+  ]
+}

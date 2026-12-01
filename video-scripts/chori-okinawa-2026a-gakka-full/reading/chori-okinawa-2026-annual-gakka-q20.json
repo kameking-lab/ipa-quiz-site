@@ -1,0 +1,262 @@
+{
+  "question_id": "chori-okinawa-2026-annual-gakka-q20",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/027/372/r8cho_qa.pdf#page=9",
+    "answer_url": "https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/027/372/r8cho_qa.pdf#page=23",
+    "law_reference_date": "2026-04-23"
+  },
+  "original": {
+    "prompt": "次のうち、消化吸収に関する記述として、正しいものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "口腔では、唾液に含まれる消化酵素により、たんぱく質の消化を促す。"
+      },
+      {
+        "label_official": "2",
+        "text": "咽頭では、反射的に嚥下 運動が起こり、 食塊を気管に送る。"
+      },
+      {
+        "label_official": "3",
+        "text": "胃では、栄養素の吸収のほとんどを行う。"
+      },
+      {
+        "label_official": "4",
+        "text": "大腸では、消化酵素による分解は起こらず、水分を吸収する。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "消化吸収に関する記述として、正しいものはどれか。一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。消化と吸収。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のうち、消化吸収に関する記述として、正しいものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。口腔では、唾液に含まれる消化酵素により、たんぱく質の消化を促す。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。咽頭では、反射的に嚥下運動が起こり、食塊を気管に送る。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。胃では、栄養素の吸収のほとんどを行う。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。大腸では、消化酵素による分解は起こらず、水分を吸収する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "消化吸収に関する記述として、正しいものはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。大腸では、残った水分などを吸収します。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、大腸での水分吸収です。消化酵素で食べ物を分解するよりも、水分を吸収して便を作る働きが中心です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、だ液でたんぱく質の消化が始まるとしています。だ液のアミラーゼが分けるのはでん粉です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、飲み込んだ食べ物が気管に行くとしています。食べ物は食道へ進み、気管の入口は閉じます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、胃でほとんどの栄養素を吸収するとしています。多くの栄養素は小腸から吸収します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "食べ物の通り道、消化、吸収を、器官ごとに分けて考えます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "口腔では、唾液に含まれる消化酵素により、たんぱく質の消化を促す。",
+      "error_span": "口腔では、唾液に含まれる消化酵素により、たんぱく質の消化を促す。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "咽頭では、反射的に嚥下 運動が起こり、 食塊を気管に送る。",
+      "error_span": "咽頭では、反射的に嚥下 運動が起こり、 食塊を気管に送る。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "胃では、栄養素の吸収のほとんどを行う。",
+      "error_span": "胃では、栄養素の吸収のほとんどを行う。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "大腸では、消化酵素による分解は起こらず、水分を吸収する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": " ",
+      "meaning": "文字間の空白",
+      "reading": ""
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "食べ物が通る場所と主な働き",
+      "rows": [
+        [
+          "口",
+          "だ液アミラーゼででん粉を消化"
+        ],
+        [
+          "食道",
+          "食べ物を胃へ送る"
+        ],
+        [
+          "小腸",
+          "多くの栄養素を吸収"
+        ],
+        [
+          "大腸",
+          "水分などを吸収"
+        ]
+      ],
+      "caption": "吸収の場所を区別する"
+    }
+  ]
+}

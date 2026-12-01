@@ -1,0 +1,247 @@
+{
+  "question_id": "chori-shizuoka-2025-annual-gakka-q27",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/024/968/r7chourishimondai.pdf#page=12",
+    "answer_url": "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/024/968/r7chourishikaitou.pdf#page=1",
+    "law_reference_date": "2025-11-09"
+  },
+  "original": {
+    "prompt": "次の食品の流通に関する記述のうち、正しいものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "卸売市場は、流通経路の中で、価格形成、集荷、分荷及び情報集約等の重要な機能を果たしている。"
+      },
+      {
+        "label_official": "2",
+        "text": "地産地消とは、生産、加工、輸送、販売等、消費者に届くまでの流通過程を記録し、移動ルートを把握できるようにすることである。"
+      },
+      {
+        "label_official": "3",
+        "text": "フードマイレージとは、食品が消費者の元へ輸送されるまでの移動距離を数値化したものである。"
+      },
+      {
+        "label_official": "4",
+        "text": "トレーサビリティとは、収穫した農産物、成育した食用動物や捕獲した魚介類などを、産地周辺で消費することである。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "食品の流通に関する記述のうち、正しいものはどれか。一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問27。食品の流通。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の食品の流通に関する記述のうち、正しいものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。卸売市場は、流通経路の中で、価格形成、集荷、分荷及び情報集約等の重要な機能を果たしている。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。地産地消とは、生産、加工、輸送、販売等、消費者に届くまでの流通過程を記録し、移動ルートを把握できるようにすることである。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。フードマイレージとは、食品が消費者の元へ輸送されるまでの移動距離を数値化したものである。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。トレーサビリティとは、収穫した農産物、成育した食用動物や捕獲した魚介類などを、産地周辺で消費することである。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "食品の流通に関する記述のうち、正しいものはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。卸売市場には、集荷や分荷、価格を決める働きがあるという記述です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「卸売市場で品物を集めて分け、価格を形成する」でした。集荷は産地などから品物を集めること、分荷はそれを店などへ分けることです。取引で品物の価格も決まります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「フードマイレージは、食品の移動距離を数字にしたもの」でした。輸送距離に、運んだ食品の重さも掛けて考える指標です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「トレーサビリティは、産地の周りで食べること」でした。これは地産地消です。トレーサビリティでは、食品がどこを通って届いたかを、記録をたどって確認します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "市場の働き、地域で消費すること、食品の経路をたどることは別の概念です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "卸売市場は、流通経路の中で、価格形成、集荷、分荷及び情報集約等の重要な機能を果たしている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "地産地消とは、生産、加工、輸送、販売等、消費者に届くまでの流通過程を記録し、移動ルートを把握できるようにすることである。",
+      "error_span": "地産地消とは、生産、加工、輸送、販売等、消費者に届くまでの流通過程を記録し、移動ルートを把握できるようにすることである。",
+      "reason_mode": "brief",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "フードマイレージとは、食品が消費者の元へ輸送されるまでの移動距離を数値化したものである。",
+      "error_span": "フードマイレージとは、食品が消費者の元へ輸送されるまでの移動距離を数値化したものである。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "トレーサビリティとは、収穫した農産物、成育した食用動物や捕獲した魚介類などを、産地周辺で消費することである。",
+      "error_span": "トレーサビリティとは、収穫した農産物、成育した食用動物や捕獲した魚介類などを、産地周辺で消費することである。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "term_list",
+      "title": "食品流通の用語",
+      "rows": [
+        [
+          "卸売市場",
+          "集荷、分荷、価格形成"
+        ],
+        [
+          "フードマイレージ",
+          "輸送量と輸送距離を掛けた指標"
+        ],
+        [
+          "地産地消",
+          "産地の近くで消費"
+        ],
+        [
+          "トレーサビリティ",
+          "記録で流通経路を追跡"
+        ]
+      ],
+      "caption": "重さ・距離・経路のどれを扱うか"
+    }
+  ]
+}

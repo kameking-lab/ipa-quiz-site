@@ -1,0 +1,295 @@
+{
+  "question_id": "sagyo-ryohoshi-2025-annual-pm-q24",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-09b_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-09seitou.pdf"
+  },
+  "original": {
+    "prompt": "評価法と説明の組合せで正しいのはどれか。2 つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Abbey pain scale ― 緩和ケアの包括的評価"
+      },
+      {
+        "label_official": "2",
+        "text": "Face Scale ― 顔の表情の絵による評価"
+      },
+      {
+        "label_official": "3",
+        "text": "NRS ― 数値的評価"
+      },
+      {
+        "label_official": "4",
+        "text": "STAS-J ― 視覚的評価"
+      },
+      {
+        "label_official": "5",
+        "text": "VAS ― 認知症患者の観察式評価"
+      }
+    ],
+    "answer_official_label": [
+      "2",
+      "3"
+    ]
+  },
+  "ask": {
+    "text": "評価法と説明の組合せで正しいのはどれか。2つ選びます。",
+    "direction": "correct",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。評価法の種類。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "評価法と説明の組合せで正しいのはどれか。2つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エービービーイーワイ、ピーエーアイエヌ、エスシーエーエルイー、緩和ケアの包括的評価。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。フェイス、スケール、顔の表情の絵による評価。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エヌアールエス、数値的評価。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エスティーエーエスハイフンジェー、視覚的評価。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ブイエーエス、認知症患者の観察式評価。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "評価法と説明の組合せで正しいのはどれか。2つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": [
+        "choices[2]",
+        "choices[3]"
+      ],
+      "say": "正解は2番と3番です。2番。フェイス、スケール、顔の表情の絵による評価。3番。エヌアールエス、数値的評価。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": [
+        "2",
+        "3"
+      ]
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": [
+        "choices[2]",
+        "choices[3]"
+      ],
+      "say": "フェイス、スケールは、顔の表情の絵から痛みの程度を選ぶ評価法です。エヌアールエスは、痛みを0から10などの数字で表す数値的評価スケールです。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について。エービービーイーワイ、ピーエーアイエヌ、エスシーエーエルイーは、言語での訴えが難しい認知症高齢者などの痛みを、観察して評価する尺度です。緩和ケアの包括的評価ではありません。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番について。エスティーエーエスハイフンジェーは、終末期がん患者などの緩和ケアにおける症状や支援の必要度を、スタッフが評価する尺度です。視覚的評価ではありません。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番について。ブイエーエスは、直線上に痛みの程度を示す視覚的アナログスケールです。認知症患者の観察式評価ではありません。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-14",
+      "role": "summary",
+      "source_ref": [
+        "choices[2]",
+        "choices[3]"
+      ],
+      "say": "この2つの組合せが正しいため、2と3が正解です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "Abbey pain scale ― 緩和ケアの包括的評価",
+      "error_span": "Abbey pain scale ― 緩和ケアの包括的評価",
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "Face Scale ― 顔の表情の絵による評価",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "NRS ― 数値的評価",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "STAS-J ― 視覚的評価",
+      "error_span": "STAS-J ― 視覚的評価",
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "VAS ― 認知症患者の観察式評価",
+      "error_span": "VAS ― 認知症患者の観察式評価",
+      "reason_mode": "detailed",
+      "covered_by": "reason-13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Abbey",
+      "meaning": "英字・式・略語の読み",
+      "reading": "エービービーイーワイ"
+    },
+    {
+      "literal": "pain",
+      "meaning": "英字・式・略語の読み",
+      "reading": "ピーエーアイエヌ"
+    },
+    {
+      "literal": "scale",
+      "meaning": "英字・式・略語の読み",
+      "reading": "エスシーエーエルイー"
+    },
+    {
+      "literal": "―",
+      "meaning": "記号の読み",
+      "reading": "、"
+    },
+    {
+      "literal": "Face Scale",
+      "meaning": "式・略語の読み",
+      "reading": "フェイス スケール"
+    },
+    {
+      "literal": "NRS",
+      "meaning": "英字・式・略語の読み",
+      "reading": "エヌアールエス"
+    },
+    {
+      "literal": "STAS",
+      "meaning": "英字・式・略語の読み",
+      "reading": "エスティーエーエス"
+    },
+    {
+      "literal": "J",
+      "meaning": "英字・式・略語の読み",
+      "reading": "ジェー"
+    },
+    {
+      "literal": "-",
+      "meaning": "記号の読み",
+      "reading": "ハイフン"
+    },
+    {
+      "literal": "VAS",
+      "meaning": "英字・式・略語の読み",
+      "reading": "ブイエーエス"
+    },
+    {
+      "literal": "〜",
+      "meaning": "記号の読み",
+      "reading": "から"
+    }
+  ]
+}

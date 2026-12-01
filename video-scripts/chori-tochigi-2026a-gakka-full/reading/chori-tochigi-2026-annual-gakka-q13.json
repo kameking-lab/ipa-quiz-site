@@ -1,0 +1,258 @@
+{
+  "question_id": "chori-tochigi-2026-annual-gakka-q13",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.tochigi.lg.jp/e07/documents/r8chouri_mondai.pdf#page=5",
+    "answer_url": "https://www.pref.tochigi.lg.jp/e07/documents/r8chouri_kaitou.pdf#page=1",
+    "law_reference_date": "2026-08-05"
+  },
+  "original": {
+    "prompt": "次の食品の加工に関する記述のうち、正しいものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "白玉粉（寒ざらし粉）は、もち精米を水に浸して蒸し、干飯をつくってから砕いたものである。"
+      },
+      {
+        "label_official": "イ",
+        "text": "納豆は、大豆を煮た後に麹菌を播種し、繁殖させてつくる。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "籾の重量に対する精白米の重量の割合を精白歩合い、または歩留まりといい、精白米の歩留まりは、90%程度である。"
+      },
+      {
+        "label_official": "エ",
+        "text": "チーズは、ナチュラルチーズとプロセスチーズに大別され、プロセスチーズはナチュラルチーズを原料にしてつくられている。"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "食品の加工に関する記述のうち、正しいものはどれか。一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。食品の加工。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の食品の加工に関する記述のうち、正しいものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。白玉粉、寒ざらし粉、は、もち精米を水に浸して蒸し、干飯をつくってから砕いたものである。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。納豆は、大豆を煮た後に麹菌を播種し、繁殖させてつくる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。籾の重量に対する精白米の重量の割合を精白歩合い、または歩留まりといい、精白米の歩留まりは、90パーセント程度である。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。チーズは、ナチュラルチーズとプロセスチーズに大別され、プロセスチーズはナチュラルチーズを原料にしてつくられている。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "食品の加工に関する記述のうち、正しいものはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。プロセスチーズの原料はナチュラルチーズです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、ナチュラルチーズを原料にしたプロセスチーズです。原料を加熱して溶かし、混ぜて均一な状態にします。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、もち米を蒸して乾燥して白玉粉を作るとしています。白玉粉は、水を使って生のもち米をひくのが特徴です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、大豆にこうじ菌を増やして納豆を作るとしています。納豆の発酵に使うのは納豆菌です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "精白歩合いは玄米など、加工前の基準を確認します。もみの重さを基準に約90パーセントとした説明には当てはまりません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "白玉粉（寒ざらし粉）は、もち精米を水に浸して蒸し、干飯をつくってから砕いたものである。",
+      "error_span": "白玉粉（寒ざらし粉）は、もち精米を水に浸して蒸し、干飯をつくってから砕いたものである。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "納豆は、大豆を煮た後に麹菌を播種し、繁殖させてつくる。",
+      "error_span": "納豆は、大豆を煮た後に麹菌を播種し、繁殖させてつくる。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "籾の重量に対する精白米の重量の割合を精白歩合い、または歩留まりといい、精白米の歩留まりは、90%程度である。",
+      "error_span": "籾の重量に対する精白米の重量の割合を精白歩合い、または歩留まりといい、精白米の歩留まりは、90%程度である。",
+      "reason_mode": "brief",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "チーズは、ナチュラルチーズとプロセスチーズに大別され、プロセスチーズはナチュラルチーズを原料にしてつくられている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(",
+      "meaning": "補足の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "補足の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "ア",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "ア"
+    },
+    {
+      "literal": "イ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "イ"
+    },
+    {
+      "literal": "%",
+      "meaning": "単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "ウ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "ウ"
+    },
+    {
+      "literal": "エ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "エ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "加工食品に使う材料と工程",
+      "rows": [
+        [
+          "プロセスチーズ",
+          "ナチュラルチーズを加熱して加工"
+        ],
+        [
+          "白玉粉",
+          "もち米を水びき"
+        ],
+        [
+          "納豆",
+          "大豆を納豆菌で発酵"
+        ]
+      ],
+      "caption": "原料や菌と加工品を結びつける"
+    }
+  ]
+}

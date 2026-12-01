@@ -1,0 +1,258 @@
+{
+  "question_id": "kyoin-tokyo-2026-annual-kyotsu-03",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kyoinsaiyopr.metro.tokyo.lg.jp/recruit/exam_r8/%E5%95%8F%E9%A1%8C/%E6%95%99%E8%81%B7%E6%95%99%E9%A4%8A.pdf",
+    "answer_url": "https://www.kyoinsaiyopr.metro.tokyo.lg.jp/recruit/exam_r8/%E6%AD%A3%E7%AD%94%E8%A1%A8/%E6%95%99%E8%81%B7%E6%95%99%E9%A4%8A.pdf"
+  },
+  "original": {
+    "prompt": "教科用図書等に関する記述として、法令に照らして適切なものは、次の １ ～ ５ のうちのどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "小学校、中学校及び高等学校においては、都道府県の教育委員会の検定を経た教科用図書又は都道府県の教育委員会が著作の名義を有する教科用図書を使用しなければならない。"
+      },
+      {
+        "label_official": "2",
+        "text": "学年の中途において転学した児童又は生徒については、その転学後において使用する教科用図書は、転学前に給与を受けた教科用図書と同一の場合であっても、再度無償で給与される。"
+      },
+      {
+        "label_official": "3",
+        "text": "都道府県の教育委員会は、当該都道府県の全域を一つの区域とする、教科用図書採択地区を設定しなければならない。"
+      },
+      {
+        "label_official": "4",
+        "text": "教科用図書及び教科用図書の内容を文部科学大臣の定めるところにより記録した電磁的記録である教材以外の教材で、有益適切なものは、これを使用することができる。"
+      },
+      {
+        "label_official": "5",
+        "text": "義務教育諸学校において使用する教科用図書の採択は、当該教科用図書を使用する年度の前年度の三月三十一日までに行わなければならない。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "教科用図書等に関する記述として、法令に照らして適切なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。教科用図書。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "教科用図書等に関する記述として、法令に照らして適切なものは、次の、1から5、のうちのどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。小学校、中学校及び高等学校においては、都道府県の教育委員会の検定を経た教科用図書又は都道府県の教育委員会が著作の名義を有する教科用図書を使用しなければならない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。学年の中途において転学した児童又は生徒については、その転学後において使用する教科用図書は、転学前に給与を受けた教科用図書と同一の場合であっても、再度無償で給与される。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。都道府県の教育委員会は、当該都道府県の全域を一つの区域とする、教科用図書採択地区を設定しなければならない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。教科用図書及び教科用図書の内容を文部科学大臣の定めるところにより記録した電磁的記録である教材以外の教材で、有益適切なものは、これを使用することができる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。義務教育諸学校において使用する教科用図書の採択は、当該教科用図書を使用する年度の前年度の三月三十一日までに行わなければならない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "教科用図書等に関する記述として、法令に照らして適切なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。教科書以外でも有益適切な教材を使えるという記述です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、教科書のほかにも学ぶのに役立つ教材を使えるという話です。学校には定められた教科書を使う義務があります。その上で、学習内容に合う資料や体験に使う教材なども使えます。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。都道府県の教育委員会が教科書を検定するという記述です。教科書を検定するのは文部科学大臣です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。途中で転校したら同じ教科書でももう一度受け取れるという記述です。同じ教科書をすでに受け取っている場合は、再び無償で渡されません。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。都道府県全体を必ず1つの採択地区にするという記述です。地区は市町村や、いくつかの市町村を合わせた区域を単位に設定します。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番。翌年度の教科書を前年度の3月31日までに選ぶという記述です。義務教育の採択期限は、前年度の8月31日です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "教科書を使う決まりと、適切な補助教材を使える決まりは両方あります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "小学校、中学校及び高等学校においては、都道府県の教育委員会の検定を経た教科用図書又は都道府県の教育委員会が著作の名義を有する教科用図書を使用しなければならない。",
+      "error_span": "小学校、中学校及び高等学校においては、都道府県の教育委員会の検定を経た教科用図書又は都道府県の教育委員会が著作の名義を有する教科用図書を使用しなければならない。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "学年の中途において転学した児童又は生徒については、その転学後において使用する教科用図書は、転学前に給与を受けた教科用図書と同一の場合であっても、再度無償で給与される。",
+      "error_span": "学年の中途において転学した児童又は生徒については、その転学後において使用する教科用図書は、転学前に給与を受けた教科用図書と同一の場合であっても、再度無償で給与される。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "都道府県の教育委員会は、当該都道府県の全域を一つの区域とする、教科用図書採択地区を設定しなければならない。",
+      "error_span": "都道府県の教育委員会は、当該都道府県の全域を一つの区域とする、教科用図書採択地区を設定しなければならない。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "教科用図書及び教科用図書の内容を文部科学大臣の定めるところにより記録した電磁的記録である教材以外の教材で、有益適切なものは、これを使用することができる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "義務教育諸学校において使用する教科用図書の採択は、当該教科用図書を使用する年度の前年度の三月三十一日までに行わなければならない。",
+      "error_span": "義務教育諸学校において使用する教科用図書の採択は、当該教科用図書を使用する年度の前年度の三月三十一日までに行わなければならない。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-5"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": " ~ ",
+      "meaning": "範囲",
+      "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "教科書の検定と採択",
+      "rows": [
+        [
+          "検定を行う主体",
+          "文部科学大臣"
+        ],
+        [
+          "採択地区",
+          "市町村などの区域が単位"
+        ],
+        [
+          "採択の期限",
+          "使用する年度の前年度8月31日まで"
+        ]
+      ],
+      "caption": "検定と採択は別の手続",
+      "after_segment": "reason-main"
+    }
+  ]
+}

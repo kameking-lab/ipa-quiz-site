@@ -1,0 +1,221 @@
+{
+  "question_id": "sogo-ryoko-2026-kaigai-q12",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://static.jata-net.or.jp/wp/wp-content/uploads/2026/11/r8-exam-questions-04.pdf",
+    "answer_url": "https://static.jata-net.or.jp/wp/wp-content/uploads/2026/11/r8-exam-answers.pdf",
+    "law_reference_date": "2026-08-01"
+  },
+  "original": {
+    "prompt": "次のうち、書面手続により旅券の発給を申請するに当たり、申請者が本人であることを確認するために都道府県知事が提示又は提出を求める書類として、その要件を満たしているものをすべて選びなさい。",
+    "conditions": [
+      "数次往復用一般旅券についての問題です。急を要し、かつ都道府県知事又は外務大臣が必要を認めるとき、及び戸籍に記載される前の者が旅券の発給を申請する場合を除きます。"
+    ],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "旅行業務取扱管理者証を 1 点のみ"
+      },
+      {
+        "label_official": "b",
+        "text": "基礎年金番号通知書 1 点と学生証（写真を貼り付けたもの） 1 点"
+      },
+      {
+        "label_official": "c",
+        "text": "小型船舶操縦免許証を 1 点のみ"
+      }
+    ],
+    "answer_official_label": [
+      "b",
+      "c"
+    ]
+  },
+  "ask": {
+    "text": "旅券を窓口申請するときの本人確認書類で、要件を満たしているものをすべて選びなさい。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問12。旅券申請の本人確認書類。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "数次往復用一般旅券についての問題です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1-2",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "急を要し、かつ都道府県知事又は外務大臣が必要を認めるとき、及び戸籍に記載される前の者が旅券の発給を申請する場合を除きます。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のうち、書面手続により旅券の発給を申請するに当たり、申請者が本人であることを確認するために都道府県知事が提示又は提出を求める書類として、その要件を満たしているものをすべて選びなさい。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-a",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー。旅行業務取扱管理者証を1点のみ。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "choice-b",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー。基礎年金番号通知書1点と学生証、写真を貼り付けたもの、1点。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "choice-c",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー。小型船舶操縦免許証を1点のみ。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "旅券を窓口申請するときの本人確認書類で、要件を満たしているものをすべて選びなさい。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-b",
+      "role": "reveal",
+      "source_ref": "choices[b]",
+      "say": "正解は2つです。ビー。基礎年金番号通知書と写真付き学生証の2点です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "reveal-c",
+      "role": "reveal",
+      "source_ref": "choices[c]",
+      "say": "続いてシー。小型船舶操縦免許証1点です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "ビーは、基礎年金番号通知書と写真付き学生証を出す場合です。単独での本人確認に使う書類の区分と、所定の書類を組み合わせる区分があります。この2点の組合せは、後者の要件を満たします。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-c",
+      "role": "reason",
+      "source_ref": "choices[c]",
+      "say": "シー。小型船舶操縦免許証を出す場合です。これは1点で本人確認に使える書類です。",
+      "transform_codes": [],
+      "choice_label": "c"
+    },
+    {
+      "id": "reason-a",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "エー。旅行業務取扱管理者証だけを出す場合です。1点で本人確認に使える区分には入っていません。",
+      "transform_codes": [],
+      "choice_label": "a"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "本人確認書類は、1点で足りる区分と、組み合わせる区分を確認します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "旅行業務取扱管理者証を 1 点のみ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-a"
+      ]
+    },
+    {
+      "choice_label": "b",
+      "verdict": "correct",
+      "judgement_span": "基礎年金番号通知書 1 点と学生証（写真を貼り付けたもの） 1 点",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason"
+      ]
+    },
+    {
+      "choice_label": "c",
+      "verdict": "correct",
+      "judgement_span": "小型船舶操縦免許証を 1 点のみ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-c"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "書面申請での本人確認",
+      "rows": [
+        [
+          "1点で可",
+          "小型船舶操縦免許証"
+        ],
+        [
+          "2点の組合せ",
+          "基礎年金番号通知書と写真付き学生証"
+        ],
+        [
+          "1点では不足",
+          "旅行業務取扱管理者証"
+        ]
+      ],
+      "caption": "公的な書類でも求められる点数は同じとは限らない",
+      "after_segment": "reason"
+    }
+  ]
+}

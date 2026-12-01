@@ -1,0 +1,256 @@
+{
+  "question_id": "jokaso-2026-annual-am-q11",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jeces.or.jp/files/libs/4554/202610261619542501.pdf#page=9",
+    "answer_url": "https://www.jeces.or.jp/files/libs/4560/202610280936067724.pdf"
+  },
+  "original": {
+    "prompt": "技術管理者に関する記述として、正しいものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "技術管理者は、浄化槽管理士が任命する。"
+      },
+      {
+        "label_official": "2",
+        "text": "技術管理者は、必ずしも保守点検の技術上の基準に従う必要はない。"
+      },
+      {
+        "label_official": "3",
+        "text": "技術管理者は、処理対象人員101 人以上の浄化槽に置かれる。"
+      },
+      {
+        "label_official": "4",
+        "text": "技術管理者は、浄化槽の保守点検及び清掃に関する技術上の業務を担当  するために置かれる。"
+      },
+      {
+        "label_official": "5",
+        "text": "技術管理者が置かれていれば、指定検査機関の行う水質に関する検査を  受けなくてもよい。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "技術管理者に関する記述として、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。浄化槽の技術管理者。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "技術管理者に関する記述として、正しいものは次のうちどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。技術管理者は、浄化槽管理士が任命する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。技術管理者は、必ずしも保守点検の技術上の基準に従う必要はない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。技術管理者は、処理対象人員101人以上の浄化槽に置かれる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。技術管理者は、浄化槽の保守点検及び清掃に関する技術上の業務を担当するために置かれる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。技術管理者が置かれていれば、指定検査機関の行う水質に関する検査を受けなくてもよい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "技術管理者に関する記述として、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。保守点検と清掃の技術上の業務を担当することです。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、技術管理者が、浄化槽の保守点検と清掃について技術上の仕事を担当するという記述です。大規模な槽の点検や清掃が適切に行われるよう、浄化槽管理者が技術管理者を置きます。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。浄化槽管理士が任命するという記述です。設置する主体は浄化槽管理者です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。保守点検の技術上の基準に従わなくてよいとしています。担当する業務には技術上の基準が適用されます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。処理対象人員101人以上としています。原則の対象は501人以上です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番。技術管理者がいれば水質検査を受けなくてよいとしています。指定検査機関の検査は免除されません。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "浄化槽管理者が技術管理者を置きます。指定検査機関の検査は別に受けます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "技術管理者は、浄化槽管理士が任命する。",
+      "error_span": "技術管理者は、浄化槽管理士が任命する。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "技術管理者は、必ずしも保守点検の技術上の基準に従う必要はない。",
+      "error_span": "技術管理者は、必ずしも保守点検の技術上の基準に従う必要はない。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "技術管理者は、処理対象人員101 人以上の浄化槽に置かれる。",
+      "error_span": "技術管理者は、処理対象人員101 人以上の浄化槽に置かれる。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "技術管理者は、浄化槽の保守点検及び清掃に関する技術上の業務を担当  するために置かれる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "技術管理者が置かれていれば、指定検査機関の行う水質に関する検査を  受けなくてもよい。",
+      "error_span": "技術管理者が置かれていれば、指定検査機関の行う水質に関する検査を  受けなくてもよい。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-5"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "技術管理者を置く目的",
+      "rows": [
+        [
+          "置く人",
+          "浄化槽管理者"
+        ],
+        [
+          "担当",
+          "保守点検・清掃の技術上の業務"
+        ],
+        [
+          "対象",
+          "原則501人以上"
+        ],
+        [
+          "指定検査機関の検査",
+          "技術管理者を置いても必要"
+        ]
+      ],
+      "caption": "管理者と管理士は別の立場",
+      "after_segment": "reason-main"
+    }
+  ]
+}

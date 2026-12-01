@@ -1,0 +1,283 @@
+{
+  "question_id": "jidosha-2026-first-2-gasoline-q13",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_2g.pdf#page=6",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_kai.pdf"
+  },
+  "original": {
+    "prompt": "図に示す電気用図記号において、AとBの入力に対する出力Qの組み合わせとして、不適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "A：1、B：0、Q：0"
+      },
+      {
+        "label_official": "2",
+        "text": "A：1、B：1、Q：0"
+      },
+      {
+        "label_official": "3",
+        "text": "A：0、B：0、Q：1"
+      },
+      {
+        "label_official": "4",
+        "text": "A：0、B：1、Q：1"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "電気用図記号において、エーとビーの入力に対する出力キューの組み合わせとして、不適切なものはどれか。一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問13。電気用図記号。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice",
+      "role": "figure_notice",
+      "source_ref": null,
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "電気用図記号において、エーとビーの入力に対する出力キューの組み合わせとして、不適切なものはどれか。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-1",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "入力エーとビーの二本が、1以上と書かれた長方形に入ります。出力キューの出口には小さな丸があります。入力と出力の組み合わせは選択肢で一組ずつ読みます。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-2",
+      "role": "condition",
+      "source_ref": "figure-2",
+      "say": "組み合わせ表の各行は、入力エー、入力ビー、出力キューの順に、四つの選択肢として読みます。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーは、1、ビーは、0、キューは、0。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エーは、1、ビーは、1、キューは、0。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エーは、0、ビーは、0、キューは、1。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エーは、0、ビーは、1、キューは、1。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "電気用図記号において、エーとビーの入力に対する出力キューの組み合わせとして、不適切なものはどれか。一つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-4",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。入力エーが0、ビーが1で、出力キューを1とする行です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "4番は、ビーだけが1のときに、出力も1になるという行です。中の判定は、入力に1が少なくとも1つあれば1になります。出口の丸は判定をひっくり返す印です。ビーが1なら中の判定は1なので、実際の出力は0になります。1番。エーが1、ビーが0で、出力は0という行です。エーだけでも、中の判定が1になり、出口では0です。2番。エーもビーも1で、出力は0という行です。1が2つあっても、中の判定は1ですから、出口では0です。3番。エーもビーも0で、出力は1という行です。中の判定が0になる唯一の組合せなので、出口で1になります。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "出力が1になるのは、2つの入力がどちらも0のときだけです。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "A：1、B：0、Q：0",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "A：1、B：1、Q：0",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "A：0、B：0、Q：1",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "Q：1",
+      "error_span": "Q：1",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "英字の読み",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字の読み",
+      "reading": "ビー"
+    },
+    {
+      "literal": "Q",
+      "meaning": "英字の読み",
+      "reading": "キュー"
+    },
+    {
+      "literal": "A：",
+      "meaning": "表の列のラベル",
+      "reading": "エーは"
+    },
+    {
+      "literal": "B：",
+      "meaning": "表の列のラベル",
+      "reading": "ビーは"
+    },
+    {
+      "literal": "Q：",
+      "meaning": "表の列のラベル",
+      "reading": "キューは"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    },
+    {
+      "id": "figure-2",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "2つの入力と反転後の出力",
+      "rows": [
+        [
+          "A：1、B：0",
+          "中の判定1 → Qは0"
+        ],
+        [
+          "A：1、B：1",
+          "中の判定1 → Qは0"
+        ],
+        [
+          "A：0、B：0",
+          "中の判定0 → Qは1"
+        ],
+        [
+          "A：0、B：1",
+          "中の判定1 → Qは0"
+        ]
+      ],
+      "caption": "出口の丸は判定を反転",
+      "after_segment": "reason"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/automotive/d1967c346a7a9f0e3a3c72cd4c25af9c992271b6d2b19b27e0aeeb4b499d8fb8.webp"
+  ],
+  "figure_regions": [
+    [
+      0.124,
+      0.391,
+      0.764,
+      0.568
+    ]
+  ]
+}

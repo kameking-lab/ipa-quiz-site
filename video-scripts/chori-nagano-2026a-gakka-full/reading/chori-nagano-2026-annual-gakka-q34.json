@@ -1,0 +1,226 @@
+{
+  "question_id": "chori-nagano-2026-annual-gakka-q34",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.nagano.lg.jp/shokusei/sangyo/shiken/chorishi/documents/8chtest.pdf#page=12",
+    "answer_url": "https://www.pref.nagano.lg.jp/shokusei/sangyo/shiken/chorishi/documents/8chseitou.pdf#page=1",
+    "law_reference_date": "2026-09-16"
+  },
+  "original": {
+    "prompt": "次のカンピロバクターによる食中毒に関する記述のうち、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "4℃以下の低温でも長期間生存して、少量の菌数でも感染して発症する。"
+      },
+      {
+        "label_official": "2",
+        "text": "毎年、全国の食中毒発生件数において上位を占めていたが、近年は減少傾向にある。"
+      },
+      {
+        "label_official": "3",
+        "text": "食肉の生食や加熱不足による感染が多い。"
+      },
+      {
+        "label_official": "4",
+        "text": "食肉から他の食品への二次汚染により、サラダなども原因食品となる。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "カンピロバクターによる食中毒に関する記述のうち、誤っているものはどれか。一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問34。カンピロバクター食中毒。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のカンピロバクターによる食中毒に関する記述のうち、誤っているものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。4度以下の低温でも長期間生存して、少量の菌数でも感染して発症する。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。毎年、全国の食中毒発生件数において上位を占めていたが、近年は減少傾向にある。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。食肉の生食や加熱不足による感染が多い。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。食肉から他の食品への二次汚染により、サラダなども原因食品となる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "カンピロバクターによる食中毒に関する記述のうち、誤っているものはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。近年はカンピロバクターの発生件数が減少傾向にある、とした説明が公式の誤りです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、以前は発生件数の上位で、近年は減る傾向だとしています。年によって件数が変わるため、最近の一時的な増減を一方向の傾向として述べられるとは限りません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、低温でも生存し、少量の菌で発症しうることです。冷蔵は、すでに付いた菌を取り除く手段ではありません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、食肉からサラダなどへの二次汚染です。生肉に触れた器具や手を介して、加熱しない食品に菌が移ることがあります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "肉の中心まで加熱することと、生の肉から器具などへ菌を移さないことを両方考えます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "4℃以下の低温でも長期間生存して、少量の菌数でも感染して発症する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "毎年、全国の食中毒発生件数において上位を占めていたが、近年は減少傾向にある。",
+      "error_span": "毎年、全国の食中毒発生件数において上位を占めていたが、近年は減少傾向にある。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "食肉の生食や加熱不足による感染が多い。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "食肉から他の食品への二次汚染により、サラダなども原因食品となる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "℃",
+      "meaning": "単位",
+      "reading": "度"
+    },
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "4番"
+    }
+  ]
+}

@@ -1,0 +1,306 @@
+{
+  "question_id": "rinsho-kogishi-2025-annual-pm-q11",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaame.or.jp/ce/pdf/39pm.pdf",
+    "answer_url": "https://www.jaame.or.jp/ce/pdf/39ans.pdf",
+    "question_path": "data/questions/rinsho-kogishi/2025-annual-pm-qf10.json"
+  },
+  "original": {
+    "prompt": "二次縫合について正しいのはどれか。\nａ．汚染の著しい創に行う。\nｂ．開放創のまま治癒させる。\nｃ．瘢痕性拘縮のリスクが低い。\nｄ．治癒までの期間を短縮させる。\nｅ．受傷後6 時間以降の創に行う。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ａ、ｂ、ｃ"
+      },
+      {
+        "label_official": "2",
+        "text": "ａ、ｂ、ｅ"
+      },
+      {
+        "label_official": "3",
+        "text": "ａ、ｄ、ｅ"
+      },
+      {
+        "label_official": "4",
+        "text": "ｂ、ｃ、ｄ"
+      },
+      {
+        "label_official": "5",
+        "text": "ｃ、ｄ、ｅ"
+      }
+    ],
+    "answer_official_label": "1又は2又は3又は4又は5",
+    "answer_official_labels": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "required_selections": 1
+  },
+  "ask": {
+    "text": "二次縫合について正しいのはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。二次縫合。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "二次縫合について正しいのはどれか。エー、汚染の著しい創に行う。ビー、開放創のまま治癒させる。シー、瘢痕性拘縮のリスクが低い。ディー、治癒までの期間を短縮させる。イー、受傷後6時間以降の創に行う。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、エー、ビー、シー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、エー、ビー、イー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、エー、ディー、イー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、ビー、シー、ディー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、シー、ディー、イー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "二次縫合について正しいのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "公式の採点では、1番から5番まで、どれを一つ選んでも正答です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1又は2又は3又は4又は5"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "公式表では1番から5番まで、どれか一つで正答です。二次縫合は、汚染や感染のおそれがある傷を最初から閉じず、経過を見てから縫い合わせる方法です。開いたまま治す方法とは別です。閉じる時期は経過で判断し、経過時間だけで一律には決まりません。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "summary-11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "二次縫合は、傷を開いた状態で管理したあとに閉じます。開いたまま治す方法とは区別します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "ａ、ｂ、ｃ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "ａ、ｂ、ｅ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "ａ、ｄ、ｅ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "ｂ、ｃ、ｄ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "ｃ、ｄ、ｅ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "a",
+      "meaning": "記述のラベル",
+      "reading": "エー、"
+    },
+    {
+      "literal": "b",
+      "meaning": "記述のラベル",
+      "reading": "ビー、"
+    },
+    {
+      "literal": "c",
+      "meaning": "記述のラベル",
+      "reading": "シー、"
+    },
+    {
+      "literal": "d",
+      "meaning": "記述のラベル",
+      "reading": "ディー、"
+    },
+    {
+      "literal": "e",
+      "meaning": "記述のラベル",
+      "reading": "イー、"
+    },
+    {
+      "literal": "a",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "シー"
+    },
+    {
+      "literal": "e",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "イー"
+    },
+    {
+      "literal": "d",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "ディー"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式正答表では、選択肢1番から5番のいずれか一つで正解です。二次縫合では、創をいったん開放して管理し、感染や汚染の状態を確認してから縫合します。",
+      "source": "https://www.jaame.or.jp/ce/past-test.html"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "問11の採点と二次縫合の意味",
+      "caption": "採点ではどれか1つを選べば正答",
+      "rows": [
+        [
+          "公式の採点",
+          "1〜5番のいずれか1つ"
+        ],
+        [
+          "二次縫合",
+          "開放して管理した後に縫い合わせる"
+        ],
+        [
+          "開放したまま治す方法",
+          "縫い合わせずに治癒を待つ"
+        ]
+      ],
+      "after_segment": "reason-10"
+    }
+  ]
+}

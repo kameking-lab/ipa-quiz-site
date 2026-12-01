@@ -1,0 +1,223 @@
+{
+  "question_id": "jidosha-2025-second-3-motorcycle-q12",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2025/20260322_3n.pdf#page=4",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2025/20260322_kai.pdf"
+  },
+  "original": {
+    "prompt": "図の前進6段のドッグ式トランスミッションのかみ合い状態として、適切なものは次のうちどれか。なお図中の矢印はエンジンからの動力の流れを示している。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "3速"
+      },
+      {
+        "label_official": "2",
+        "text": "4速"
+      },
+      {
+        "label_official": "3",
+        "text": "5速"
+      },
+      {
+        "label_official": "4",
+        "text": "6速"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "図の前進6段のドッグ式トランスミッションのかみ合い状態として、適切なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。ドッグ式変速機のかみ合い。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "前進6段のドッグ式トランスミッションの断面です。上下の軸に歯車が並び、動力を示す経路は、上の軸を左へ進んで中央よりやや右で下の軸側へ移り、下の軸を左へ進みます。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図の前進6段のドッグ式トランスミッションのかみ合い状態として、適切なものは次のうちどれか。なお図中の矢印はエンジンからの動力の流れを示している。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。3速。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。4速。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。5速。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。6速。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "図の前進6段のドッグ式トランスミッションのかみ合い状態として、適切なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。4速です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は4速です。入力された回転は上の軸を進み、中央より少し右の歯車の組から下の軸へ移ります。その組が4速用です。ドッグとは、軸と歯車をかみ合わせて、一緒に回すための爪です。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "歯車が並んでいても、軸に固定された組が回転を出力側へ伝えます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "3速",
+      "error_span": "3速",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "4速",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "5速",
+      "error_span": "5速",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "6速",
+      "error_span": "6速",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "ドッグ式変速機の動力経路",
+      "rows": [
+        [
+          "入力",
+          "上の軸を進む"
+        ],
+        [
+          "歯車の組",
+          "中央より少し右の4速用"
+        ],
+        [
+          "出力",
+          "かみ合いを経て下の軸へ"
+        ]
+      ],
+      "caption": "使われている歯車の組で段が決まる",
+      "after_segment": "reason-main"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/automotive/acf0e135be6a1a4352e1a458aaac05e7766c6bca60f5f5a4ed76fe6407f6cfb3.webp"
+  ],
+  "figure_regions": [
+    [
+      0.489,
+      0.786,
+      0.829,
+      0.92
+    ]
+  ]
+}

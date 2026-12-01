@@ -1,0 +1,271 @@
+{
+  "question_id": "chori-tochigi-2026-annual-gakka-q32",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.tochigi.lg.jp/e07/documents/r8chouri_mondai.pdf#page=10",
+    "answer_url": "https://www.pref.tochigi.lg.jp/e07/documents/r8chouri_kaitou.pdf#page=1",
+    "law_reference_date": "2026-08-05"
+  },
+  "original": {
+    "prompt": "次のノロウイルス及びその食中毒に関する記述のうち、正しいものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "カキなどの貝類や海水中などで増殖し、人の腸管内では増殖しない。"
+      },
+      {
+        "label_official": "イ",
+        "text": "人に感染するためには 100 万個以上のウイルスを必要とする。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ウイルスに汚染された食材を原因とする食中毒が多く、調理従事者は食材からの感染を防止するため、ワクチン接種をすることが望ましい。"
+      },
+      {
+        "label_official": "エ",
+        "text": "85～90℃で 90 秒以上の加熱で不活化する。"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "ノロウイルス及びその食中毒に関する記述のうち、正しいものはどれか。一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問32。ノロウイルス食中毒。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のノロウイルス及びその食中毒に関する記述のうち、正しいものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。カキなどの貝類や海水中などで増殖し、人の腸管内では増殖しない。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。人に感染するためには100万個以上のウイルスを必要とする。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。ウイルスに汚染された食材を原因とする食中毒が多く、調理従事者は食材からの感染を防止するため、ワクチン接種をすることが望ましい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。85から90度で90秒以上の加熱で不活化する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ノロウイルス及びその食中毒に関する記述のうち、正しいものはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。ノロウイルスの対策では、中心を85度から90度で90秒以上加熱します。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、85度から90度で90秒以上という加熱条件です。表面だけでなく、食品の中心が条件を満たすことが大切です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、貝や海水中で増え、人の腸では増えないとしています。ウイルスの増殖は人の体内で起こります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、感染に100万個以上必要としています。少ない量でも感染するため、手指や器具を通じた汚染に注意します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "加熱に加え、手洗いや衛生管理で食品や器具を汚染しないようにします。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "カキなどの貝類や海水中などで増殖し、人の腸管内では増殖しない。",
+      "error_span": "カキなどの貝類や海水中などで増殖し、人の腸管内では増殖しない。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "人に感染するためには 100 万個以上のウイルスを必要とする。",
+      "error_span": "人に感染するためには 100 万個以上のウイルスを必要とする。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "ウイルスに汚染された食材を原因とする食中毒が多く、調理従事者は食材からの感染を防止するため、ワクチン接種をすることが望ましい。",
+      "error_span": "ウイルスに汚染された食材を原因とする食中毒が多く、調理従事者は食材からの感染を防止するため、ワクチン接種をすることが望ましい。",
+      "reason_mode": "brief",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "85～90℃で 90 秒以上の加熱で不活化する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ア",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "ア"
+    },
+    {
+      "literal": " ",
+      "meaning": "文字間の空白",
+      "reading": ""
+    },
+    {
+      "literal": "イ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "イ"
+    },
+    {
+      "literal": "ウ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "ウ"
+    },
+    {
+      "literal": "～",
+      "meaning": "数値の範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "℃",
+      "meaning": "単位",
+      "reading": "度"
+    },
+    {
+      "literal": "エ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "エ"
+    },
+    {
+      "literal": "〜",
+      "meaning": "数値の範囲",
+      "reading": "から"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "ノロウイルス汚染のおそれがある食品は、中心85〜90℃で90秒以上の加熱が推奨される。",
+      "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/syokuchu/kanren/yobou/040204-1.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "ノロウイルスの予防",
+      "rows": [
+        [
+          "中心温度",
+          "85〜90℃"
+        ],
+        [
+          "加熱時間",
+          "90秒以上"
+        ],
+        [
+          "衛生管理",
+          "手洗い、器具の洗浄と適切な消毒"
+        ]
+      ],
+      "caption": "食品の中心が加熱条件を満たすことを確認"
+    }
+  ]
+}

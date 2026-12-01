@@ -1,0 +1,185 @@
+{
+  "question_id": "dokugeki-tokyo-2026-tokutei-40",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.hokeniryo.metro.tokyo.lg.jp/documents/d/hokeniryo/r8tokutei",
+    "answer_url": "https://www.hokeniryo.metro.tokyo.lg.jp/documents/d/hokeniryo/r8seito",
+    "law_reference_date": "2026-07-12"
+  },
+  "original": {
+    "prompt": "次は、メチルエチルケトンの安全データシートの一部である。（ 36 ）～（ 40 ）の問いに答えなさい。\n\n安全データシート\n\n作 成 日 令和８年７月１２日氏 名 株式会社 Ａ 社住 所 東京都新宿区西新宿２-８-１電話番号 ０３－５３２１－１１１１\n\n【製品名】 メチルエチルケトン\n\n【組成及び成分情報】化学名 ：メチルエチルケトン別名 ：２－ブタノン化学式（示性式）： ①ＣＡＳ番号 ：７８－９３－３\n\n【取扱い及び保管上の注意】\n\n②\n\n【物理的及び化学的性質】\n\n外観等：無色の液体\n\n臭い ： ③\n\n溶解性：水に ④\n\n【安定性及び反応性】\n\n⑤\n\n【廃棄上の注意】\n\n⑥\n\n⑥ にあてはまる「廃棄上の注意」として、最も適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "硅そう土等に吸収させて開放型の焼却炉で焼却する。"
+      },
+      {
+        "label_official": "2",
+        "text": "多量の水を加え希薄な水溶液とした後、次亜塩素酸塩水溶液を加え分解させ廃棄する。"
+      },
+      {
+        "label_official": "3",
+        "text": "徐々にソーダ灰又は消石灰の撹拌溶液に加えて中和させた後、多量の水で希釈して処理する。"
+      },
+      {
+        "label_official": "4",
+        "text": "セメントを用いて固化し、溶出試験を行い、溶出量が判定基準以下であることを確認して埋立処分する。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "安全データシートの空欄6に入る、廃棄上の注意として最も適切なものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問40。安全データシートの廃棄。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "メチルエチルケトンの安全データシートについての続きです。化学名はメチルエチルケトン、別名は2ブタノンです。空欄6にあてはまる廃棄上の注意として、最も適切なものはどれか。",
+      "transform_codes": [
+        "oral_reference",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、硅そう土等に吸収させて開放型の焼却炉で焼却する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、多量の水を加え希薄な水溶液とした後、次亜塩素酸塩水溶液を加え分解させ廃棄する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、徐々にソーダ灰又は消石灰の撹拌溶液に加えて中和させた後、多量の水で希釈して処理する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、セメントを用いて固化し、溶出試験を行い、溶出量が判定基準以下であることを確認して埋立処分する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "安全データシートの空欄6に入る、廃棄上の注意として最も適切なものはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。設問で該当する廃棄区分は焼却です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-8",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、硅そう土などの吸収材と焼却炉を挙げています。メチルエチルケトンは燃える有機溶剤なので、この設問では焼却処理を選びます。処理方法の確認には、安全データシートの廃棄上の注意を使います。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "安全データシートでは、火災への対応と廃棄の手順を別の欄で確認します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "硅そう土等に吸収させて開放型の焼却炉で焼却する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-8"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "多量の水を加え希薄な水溶液とした後、次亜塩素酸塩水溶液を加え分解させ廃棄する。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-8"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "徐々にソーダ灰又は消石灰の撹拌溶液に加えて中和させた後、多量の水で希釈して処理する。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-8"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "セメントを用いて固化し、溶出試験を行い、溶出量が判定基準以下であることを確認して埋立処分する。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-8"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "吸収材を使い焼却する方法が設問の基準に対応する。",
+      "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/dokugeki_kisei_haiki_00001.html"
+    }
+  ]
+}

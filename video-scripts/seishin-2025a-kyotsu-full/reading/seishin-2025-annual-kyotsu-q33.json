@@ -1,0 +1,248 @@
+{
+  "question_id": "seishin-2025-annual-kyotsu-q33",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.sssc.or.jp/shakai/past_exam/pdf/no38/sp_am_05_38.pdf",
+    "answer_url": "https://www.sssc.or.jp/seishin/past_exam/pdf/no28/se_kijun_seitou.pdf"
+  },
+  "original": {
+    "prompt": "事例を読んで，社会保険の保険料に関する次の記述のうち，最も適切なものを1つ選びなさい。\n〔事　例〕\nＡさん（21歳，学生）は，両親であるＢさん（50歳）とＣさん（52歳）と3人で暮らしている。Ａさんはアルバイトとして働いている。Ｂさんは，民間企業の正社員として働いており厚生年金保険の被保険者である。Ｃさんは就労経験がなく，Ｂさんの収入で生活しているので，申告書を提出している。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Ｂさんの年収によっては，Ａさんは国民年金保険料の学生納付特例制度を利用できない。"
+      },
+      {
+        "label_official": "2",
+        "text": "Ｂさんは，国民年金保険料と厚生年金保険料の両方を納付する必要がある。"
+      },
+      {
+        "label_official": "3",
+        "text": "Ｂさんの介護保険料は，健康保険の保険料と一体的に徴収されている。"
+      },
+      {
+        "label_official": "4",
+        "text": "Ｃさんは，自ら介護保険料を納付する必要がある。"
+      },
+      {
+        "label_official": "5",
+        "text": "Ｃさんは，国民健康保険の保険料（税）を納付する必要がある。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "社会保険の保険料に関する次の記述のうち、最も適切なものを1つ選びます。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問33。家族の社会保険料。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "事例を読んで、社会保険の保険料に関する次の記述のうち、最も適切なものを1つ選びなさい。事例。エーさん、21歳、学生、は、両親であるビーさん、50歳、とシーさん、52歳、と3人で暮らしている。エーさんはアルバイトとして働いている。ビーさんは、民間企業の正社員として働いており厚生年金保険の被保険者である。シーさんは就労経験がなく、ビーさんの収入で生活しているので、申告書を提出している。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ビーさんの年収によっては、エーさんは国民年金保険料の学生納付特例制度を利用できない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ビーさんは、国民年金保険料と厚生年金保険料の両方を納付する必要がある。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ビーさんの介護保険料は、健康保険の保険料と一体的に徴収されている。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。シーさんは、自ら介護保険料を納付する必要がある。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。シーさんは、国民健康保険の保険料、税、を納付する必要がある。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "社会保険の保険料に関する次の記述のうち、最も適切なものを1つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。50歳で会社員のビーさんは、健康保険料と一緒に介護保険料を納めます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "「ビーさんの介護保険料は、健康保険料と一体で徴収される」です。50歳で会社勤めをしているので、40歳から64歳で医療保険に入る第2号被保険者です。勤め先の医療保険を通して介護保険料も払います。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は父親の年収で学生納付特例が決まるとします。この制度では学生本人の所得を見ます。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は厚生年金に加えて別に国民年金の保険料も納めるとします。会社員は厚生年金を通じて基礎年金にも加入します。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は52歳で扶養されるシーさんが自分で介護保険料を払うとします。この例では夫の医療保険の扶養に入っています。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の国民健康保険料は、夫の勤務先の健康保険で扶養される人に別に課されません。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "40歳から64歳までの会社員は、介護保険の第2号被保険者として健康保険料と一緒に納めます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "Ｂさんの年収によっては，Ａさんは国民年金保険料の学生納付特例制度を利用できない。",
+      "error_span": "Ｂさんの年収によっては，Ａさんは国民年金保険料の学生納付特例制度を利用できない。",
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "Ｂさんは，国民年金保険料と厚生年金保険料の両方を納付する必要がある。",
+      "error_span": "Ｂさんは，国民年金保険料と厚生年金保険料の両方を納付する必要がある。",
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "Ｂさんの介護保険料は，健康保険の保険料と一体的に徴収されている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "Ｃさんは，自ら介護保険料を納付する必要がある。",
+      "error_span": "Ｃさんは，自ら介護保険料を納付する必要がある。",
+      "reason_mode": "brief",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "Ｃさんは，国民健康保険の保険料（税）を納付する必要がある。",
+      "error_span": "Ｃさんは，国民健康保険の保険料（税）を納付する必要がある。",
+      "reason_mode": "brief",
+      "covered_by": "reason-14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "英字・式・略語の読み",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字・式・略語の読み",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字・式・略語の読み",
+      "reading": "シー"
+    }
+  ]
+}

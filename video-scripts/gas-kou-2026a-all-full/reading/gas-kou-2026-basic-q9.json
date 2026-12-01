@@ -1,0 +1,324 @@
+{
+  "question_id": "gas-kou-2026-basic-q9",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jia-page.or.jp/files/user/doc/exam/q_kou_R8.pdf",
+    "answer_url": "https://www.jia-page.or.jp/files/user/doc/exam/a_kou_R8.pdf",
+    "question_path": "data/questions/gas/kou/ready.json"
+  },
+  "original": {
+    "prompt": "管内流動に関する次の記述のうち、誤っているものはいくつあるか。\nイ 内径が変化する円管内を非圧縮性流体が流れる定常流において、各断面を単位時間に通過する流体の質量は、内径に応じて変化する。\nロ レイノルズ数は、直円管内の流れにおいては、平均流速に内径をかけ、動粘度で割ることで算出することができる。\nハ レイノルズ数は、密度に反比例する。\nニ 流れの中の速度ベクトルが時間変化しない場合を定常流、時間変化する場合を非定常流という。\nホ 非圧縮性、非粘性流体の定常流では、単位体積あたりの運動エネルギー、位置エネルギーの和は、流線上で一定である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1"
+      },
+      {
+        "label_official": "2",
+        "text": "2"
+      },
+      {
+        "label_official": "3",
+        "text": "3"
+      },
+      {
+        "label_official": "4",
+        "text": "4"
+      },
+      {
+        "label_official": "5",
+        "text": "5"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "管内流動について、誤っているものはいくつあるか。",
+    "direction": "incorrect",
+    "selection": "count"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。管内の流れ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "管内流動に関する次の記述のうち、誤っているものはいくつあるか。イ、内径が変化する円管内を非圧縮性流体が流れる定常流において、各断面を単位時間に通過する流体の質量は、内径に応じて変化する。ロ、レイノルズ数は、直円管内の流れにおいては、平均流速に内径をかけ、動粘度で割ることで算出することができる。ハ、レイノルズ数は、密度に反比例する。ニ、流れの中の速度ベクトルが時間変化しない場合を定常流、時間変化する場合を非定常流という。ホ、非圧縮性、非粘性流体の定常流では、単位体積あたりの運動エネルギー、位置エネルギーの和は、流線上で一定である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、1。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、2。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、3。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、4。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、5。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "管内流動について、誤っているものはいくつあるか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。イ、ハ、ホの3つが誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "イは管の太さで、毎秒通る質量が変わる内容でした。途中で流体がたまらない定常流なら、狭い所でも広い所でも通る質量は毎秒同じで、速さが変わります。ロのレイノルズ数は、平均の速さと管の直径を掛け、動粘度で割ります。ハのように密度に反比例するとはいえません。ニは速さと流れの向きが時間で変わらないのを定常流とする定義です。ホのエネルギーの足し算には、運動と位置のほかに圧力の分が必要です。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-11",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "流れでは、通り過ぎる質量、流れ方を表す数、圧力も含むエネルギーを別々に考えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "2",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "3",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "4",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "5",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-10"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "イ",
+      "meaning": "記述のラベル",
+      "reading": "イ、"
+    },
+    {
+      "literal": "ロ",
+      "meaning": "記述のラベル",
+      "reading": "ロ、"
+    },
+    {
+      "literal": "ハ",
+      "meaning": "記述のラベル",
+      "reading": "ハ、"
+    },
+    {
+      "literal": "ニ",
+      "meaning": "記述のラベル",
+      "reading": "ニ、"
+    },
+    {
+      "literal": "ホ",
+      "meaning": "記述のラベル",
+      "reading": "ホ、"
+    },
+    {
+      "literal": "²",
+      "meaning": "指数",
+      "reading": "の2乗"
+    },
+    {
+      "literal": "/",
+      "meaning": "商または項目の区切り",
+      "reading": "割る"
+    },
+    {
+      "literal": "=",
+      "meaning": "等号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "+",
+      "meaning": "加算または正符号",
+      "reading": "プラス"
+    },
+    {
+      "literal": "ρ",
+      "meaning": "変数・ギリシャ文字",
+      "reading": "ロー"
+    },
+    {
+      "literal": "μ",
+      "meaning": "変数・ギリシャ文字",
+      "reading": "ミュー"
+    },
+    {
+      "literal": "ν",
+      "meaning": "変数・ギリシャ文字",
+      "reading": "ニュー"
+    },
+    {
+      "literal": "Re",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "アールイー"
+    },
+    {
+      "literal": "vD",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "ブイディー"
+    },
+    {
+      "literal": "p",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "ピー"
+    },
+    {
+      "literal": "v",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "ブイ"
+    },
+    {
+      "literal": "gz",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "ジーゼット"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "term_list",
+      "title": "管の流れで使う3つの関係",
+      "caption": "それぞれ何が一定かを確認",
+      "rows": [
+        [
+          "連続の式",
+          "定常流では各断面の質量流量が同じ"
+        ],
+        [
+          "レイノルズ数",
+          "平均流速 × 内径 ÷ 動粘度"
+        ],
+        [
+          "ベルヌーイの式",
+          "圧力、運動、位置のエネルギーを合わせる"
+        ]
+      ],
+      "after_segment": "reason-10"
+    }
+  ]
+}

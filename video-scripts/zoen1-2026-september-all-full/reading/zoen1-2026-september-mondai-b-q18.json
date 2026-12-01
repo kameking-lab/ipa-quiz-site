@@ -1,0 +1,198 @@
+{
+  "question_id": "zoen1-2026-september-mondai-b-q18",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907z_mondaib.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907z_seitou.pdf"
+  },
+  "original": {
+    "prompt": "「都市緑地法」に関する記述のうち，誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "緑の基本計画は，市町村が定める，当該市町村の緑地の保全及び緑化の推進に関する基本計画のことである。"
+      },
+      {
+        "label_official": "2",
+        "text": "市民緑地とは，地方公共団体または緑地保全・緑化推進法人が土地等の所有者と市民緑地契約を締結して，当該土地等において設置・管理を行う，住民の利用に供する緑地又は緑化施設のことである。"
+      },
+      {
+        "label_official": "3",
+        "text": "特別緑地保全地区内において，建築物を新築しようとする場合，国土交通大臣に届け出なければならない。"
+      },
+      {
+        "label_official": "4",
+        "text": "緑地協定においては，緑地協定区域，緑地の保全又は緑化に関する事項のうち必要なもの，緑地協定の有効期間及び緑地協定に違反した場合の措置について定めなければならない。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "都市緑地法、に関する記述のうち、誤っているものはどれか。一つ選びます。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。特別緑地保全地区。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "都市緑地法、に関する記述のうち、誤っているものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。緑の基本計画は、市町村が定める、当該市町村の緑地の保全及び緑化の推進に関する基本計画のことである。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。市民緑地とは、地方公共団体または緑地保全、緑化推進法人が土地等の所有者と市民緑地契約を締結して、当該土地等において設置、管理を行う、住民の利用に供する緑地又は緑化施設のことである。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。特別緑地保全地区内において、建築物を新築しようとする場合、国土交通大臣に届け出なければならない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。緑地協定においては、緑地協定区域、緑地の保全又は緑化に関する事項のうち必要なもの、緑地協定の有効期間及び緑地協定に違反した場合の措置について定めなければならない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "都市緑地法、に関する記述のうち、誤っているものはどれか。一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。特別緑地保全地区で建物を新築するとき、国土交通大臣へ届け出ればよいという記述が誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "特別緑地保全地区で新築する場合、大臣に届け出るという内容でした。この地区では貴重な緑地を守るため、建築などが制限されます。都市緑地法では、原則として都道府県知事などから許可を受けます。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の緑の基本計画は、市町村が地域の緑を守り増やすために定める計画です。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の市民緑地では、土地を持つ人との契約によって、住民が利用できる緑地を設けて管理します。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の緑地協定では、区域や期間、緑化の決まり、守られなかった場合の措置を定めておきます。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "特別緑地保全地区の新築には、原則として都道府県知事等の許可を受けます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "緑の基本計画は，市町村が定める，当該市町村の緑地の保全及び緑化の推進に関する基本計画のことである。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "市民緑地とは，地方公共団体または緑地保全・緑化推進法人が土地等の所有者と市民緑地契約を締結して，当該土地等において設置・管理を行う，住民の利用に供する緑地又は緑化施設のことである。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "国土交通大臣に届け出",
+      "error_span": "国土交通大臣に届け出",
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "緑地協定においては，緑地協定区域，緑地の保全又は緑化に関する事項のうち必要なもの，緑地協定の有効期間及び緑地協定に違反した場合の措置について定めなければならない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    }
+  ]
+}

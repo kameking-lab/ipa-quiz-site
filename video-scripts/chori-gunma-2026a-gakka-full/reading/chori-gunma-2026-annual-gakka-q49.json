@@ -1,0 +1,239 @@
+{
+  "question_id": "chori-gunma-2026-annual-gakka-q49",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.gunma.jp/uploaded/attachment/716740.pdf#page=15",
+    "answer_url": "https://www.pref.gunma.jp/uploaded/attachment/716743.pdf#page=1",
+    "law_reference_date": "2026-09-08"
+  },
+  "original": {
+    "prompt": "次のうち、揚げ油が180℃であることを見分ける衣の浮き沈みとして、正しいものを選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "下まで沈んだ後に、ゆっくり浮き上がる。"
+      },
+      {
+        "label_official": "2",
+        "text": "下まで沈み、浮いてこない。"
+      },
+      {
+        "label_official": "3",
+        "text": "少し沈むが、すぐに浮く。"
+      },
+      {
+        "label_official": "4",
+        "text": "沈まずに表面に散る。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "揚げ油が180度であることを見分ける衣の浮き沈みとして、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問49。揚げ油と衣の浮き沈み。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のうち、揚げ油が180度であることを見分ける衣の浮き沈みとして、正しいものを選びなさい。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。下まで沈んだ後に、ゆっくり浮き上がる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。下まで沈み、浮いてこない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。少し沈むが、すぐに浮く。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。沈まずに表面に散る。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "揚げ油が180度であることを見分ける衣の浮き沈みとして、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。衣が少し沈んですぐに浮く状態です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番のように衣が少し沈んですぐ浮く動きは、揚げ油が約180度の目安です。衣を少し落とすと、油の温度によって、沈む深さや浮く速さが変わります。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。深く沈んでゆっくり浮く場合は、約180度より低い目安です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。底まで沈んで戻らない場合は、油の温度がさらに低いことがあります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。沈まず表面で散る場合は、約180度より高い目安です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "180度の目安は、少し沈んですぐ浮く動きです。温度計を使うと確かめられます。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "下まで沈んだ後に、ゆっくり浮き上がる。",
+      "error_span": "下まで沈んだ後に、ゆっくり浮き上がる。",
+      "reason_mode": "brief",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "下まで沈み、浮いてこない。",
+      "error_span": "下まで沈み、浮いてこない。",
+      "reason_mode": "brief",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "少し沈むが、すぐに浮く。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "沈まずに表面に散る。",
+      "error_span": "沈まずに表面に散る。",
+      "reason_mode": "brief",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "℃",
+      "meaning": "単位",
+      "reading": "度"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "衣の動きで見る油温",
+      "rows": [
+        [
+          "低め",
+          "深く沈んでゆっくり浮く"
+        ],
+        [
+          "約180 ℃",
+          "少し沈んですぐ浮く"
+        ],
+        [
+          "高め",
+          "沈まず表面で散る"
+        ]
+      ],
+      "caption": "衣の動きは目安",
+      "after_segment": "reason-main"
+    }
+  ]
+}

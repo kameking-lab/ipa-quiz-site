@@ -1,0 +1,313 @@
+{
+  "question_id": "mokuzo-kenchikushi-2026-annual-IV-q5",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/R8_mk_3_4.pdf",
+    "answer_url": "https://www.jaeic.or.jp/.assets/R08_mk_gokakukizyun.pdf",
+    "paper_page": 15,
+    "question_path": "data/qualification-staging/kenchikushi2/mokuzo-2026-IV.ts",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "図のような丸太材の断面図(針葉樹)の木取り位置A～Eにおける木材の乾燥収縮に伴う変形(網かけ部分)として、最も不適当なものは、次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "A"
+      },
+      {
+        "label_official": "2",
+        "text": "B"
+      },
+      {
+        "label_official": "3",
+        "text": "C"
+      },
+      {
+        "label_official": "4",
+        "text": "D"
+      },
+      {
+        "label_official": "5",
+        "text": "E"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "木材乾燥変形について、最も不適当なものは、どれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。木材乾燥変形。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図のような丸太材の断面図、針葉樹、の木取り位置エーからイーにおける木材の乾燥収縮に伴う変形、網かけ部分、として、最も不適当なものは、次のうちどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-4",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "針葉樹の丸太の断面に年輪と5か所の木取りを示した図です。外形が乾燥前、内側を網掛けした形が乾燥後です。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、エー。髄の真上、外周寄りの横長の板。乾燥後は横方向に反り、上下の辺が中央で下がる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、ビー。髄の真上でエーより内側の縦長の板。乾燥後は下の短辺が上の短辺より狭くなる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、シー。髄の右上の正方形の材。乾燥後は辺が傾き、ひし形に近づく。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、ディー。髄の右横の丸材。乾燥後は上下が縮んで横長の楕円に近づく。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、イー。髄を中央に含む横長の板。乾燥後も長方形で、全体が小さくなる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "木材乾燥変形について、最も不適当なものは、どれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-11",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。髄の真上の縦長の板、ビーです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "乾燥収縮は接線方向が半径方向より大きい。ビーの中心に近い柾目状の材の網掛けはこの方向差と一致しないため不適当。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。外周近くの板目材は接線方向の収縮が大きく、木表側が凹となる反りを生じる図となっている。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。年輪が斜めに通る角材では接線、半径方向の収縮差により、直角断面がひし形状にゆがむことがある。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。髄から外れた丸材は接線方向と半径方向の収縮が異なり、乾燥後の断面が楕円状になる。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-16",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番。髄を含む横長材は年輪の方向差に応じて収縮し、示された中央部と端部の変形は妥当。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-17",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "乾燥収縮は接線方向が半径方向より大きい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "A",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "B",
+      "error_span": "B",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "C",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-14"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "D",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-15"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "E",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-16"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "～",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "A",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "エー"
+    },
+    {
+      "literal": "E",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "イー"
+    },
+    {
+      "literal": "B",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "ビー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ]
+}

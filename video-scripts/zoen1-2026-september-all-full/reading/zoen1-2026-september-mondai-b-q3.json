@@ -1,0 +1,216 @@
+{
+  "question_id": "zoen1-2026-september-mondai-b-q3",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907z_mondaib.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907z_seitou.pdf"
+  },
+  "original": {
+    "prompt": "工程管理に用いられる工程図表に関する記述のうち，適当でないものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "バーチャートを用いると，各作業の所要日数や工期に影響する作業を明確に把握できる。"
+      },
+      {
+        "label_official": "2",
+        "text": "ガントチャートは，作成が容易であり，現時点における各作業の進捗度合を明確に把握できる。"
+      },
+      {
+        "label_official": "3",
+        "text": "工程管理曲線は，予定工程曲線と実施工程曲線のずれが許容可能な範囲であるか否かの判定に活用できる。"
+      },
+      {
+        "label_official": "4",
+        "text": "ネットワーク式工程表を用いると，各作業のトータルフロートを算出でき，人員の平準化の検討に活用できる。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "工程管理に用いられる工程図表に関する記述のうち、適当でないものはどれか。一つ選びます。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。工程管理の図表。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "工程管理に用いられる工程図表に関する記述のうち、適当でないものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。バーチャートを用いると、各作業の所要日数や工期に影響する作業を明確に把握できる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ガントチャートは、作成が容易であり、現時点における各作業の進捗度合を明確に把握できる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。工程管理曲線は、予定工程曲線と実施工程曲線のずれが許容可能な範囲であるか否かの判定に活用できる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ネットワーク式工程表を用いると、各作業のトータルフロートを算出でき、人員の平準化の検討に活用できる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "工程管理に用いられる工程図表に関する記述のうち、適当でないものはどれか。一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。バーチャートで、工期を左右する作業まで明確に分かるとした記述が誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "横棒のバーチャートで、作業の日数と工期への影響が分かるという内容でした。棒から日付や作業日数は読めますが、ほかの作業が終わるまで待つ関係は分かりにくいです。前後の関係を結んで表すネットワーク式では、どの作業が工期を決めるかを特定できます。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番はガントチャートが、各作業の進み具合を一覧にしやすいという内容でした。どこまで進んだかを整理できます。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は予定と実施の工程曲線のずれを比べる内容でした。ずれが許せる範囲かを判断できます。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番のトータルフロートは全体の工期を遅らせずに使える作業の余裕時間です。作業が重なる日をずらす検討にも使えます。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "作業の順序や余裕から工期を判断するには、作業同士のつながりを表す図を使います。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "工期に影響する作業を明確に把握",
+      "error_span": "工期に影響する作業を明確に把握",
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ガントチャートは，作成が容易であり，現時点における各作業の進捗度合を明確に把握できる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "工程管理曲線は，予定工程曲線と実施工程曲線のずれが許容可能な範囲であるか否かの判定に活用できる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ネットワーク式工程表を用いると，各作業のトータルフロートを算出でき，人員の平準化の検討に活用できる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "工程を管理する図表",
+      "caption": "見たいものに応じて使い分ける",
+      "rows": [
+        [
+          "バーチャート",
+          "着手日・完了日・作業日数"
+        ],
+        [
+          "ネットワーク式工程表",
+          "前後関係・工期を左右する作業・余裕時間"
+        ]
+      ],
+      "after_segment": "reason-9"
+    }
+  ]
+}

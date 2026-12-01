@@ -1,0 +1,377 @@
+{
+  "question_id": "rinsho-kogishi-2025-annual-pm-q71",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaame.or.jp/ce/pdf/39pm.pdf",
+    "answer_url": "https://www.jaame.or.jp/ce/pdf/39ans.pdf",
+    "question_path": "data/questions/rinsho-kogishi/footer-only-followup.json"
+  },
+  "original": {
+    "prompt": "人工心肺装置を用いた体外循環中の心筋保護法について正しいのはどれか。\nａ．血液併用心筋保護法は心筋浮腫を軽減する。\nｂ．細胞内液型心筋保護液は高ナトリウム液である。\nｃ．常温における心筋虚血の安全限界は60 分間である。\nｄ．心筋温を10℃低下させると心筋酸素消費量は1/10 になる。\nｅ．逆行性心筋保護液灌流法では冠静脈洞にカニューレを挿入する。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ａ、ｂ"
+      },
+      {
+        "label_official": "2",
+        "text": "ａ、ｅ"
+      },
+      {
+        "label_official": "3",
+        "text": "ｂ、ｃ"
+      },
+      {
+        "label_official": "4",
+        "text": "ｃ、ｄ"
+      },
+      {
+        "label_official": "5",
+        "text": "ｄ、ｅ"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "人工心肺装置を用いた体外循環中の心筋保護法について正しいのはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問71。体外循環中の心筋保護。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "人工心肺装置を用いた体外循環中の心筋保護法について正しいのはどれか。エー、血液併用心筋保護法は心筋浮腫を軽減する。ビー、細胞内液型心筋保護液は高ナトリウム液である。シー、常温における心筋虚血の安全限界は60分間である。ディー、心筋温を10度低下させると心筋酸素消費量は10分の1になる。イー、逆行性心筋保護液灌流法では冠静脈洞にカニューレを挿入する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、エー、ビー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、エー、イー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、ビー、シー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、シー、ディー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、ディー、イー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "人工心肺装置を用いた体外循環中の心筋保護法について正しいのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。血液を併用すると心筋のむくみを抑えられ、逆行性の方法では冠静脈洞を使います。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "エーとイーです。血液を併用した心筋保護は、心臓の筋肉のむくみを抑えます。逆行性は、通常と逆の向きに液を流す方法です。心臓の血液を集める太い静脈の部分である冠静脈洞に管を入れます。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番のビーは、細胞内液型をナトリウムが多い液とします。細胞の内側に近い組成なので、ナトリウムは少ないです。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番のシーは常温で血が届かない状態が60分でも安全とします。常温では心筋が酸素を使うため、その時間を安全とはみなしません。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番のディーは心筋の温度を10度下げると酸素消費が10分の1とします。目安は約半分で、示された減り方は大き過ぎます。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の冠静脈洞を通る逆行性の方法は正しいです。10度下げて酸素消費が10分の1になるという説明は誤りです。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "血液を用いる目的と、逆行性の方法で血管を通る向きを区別して考えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ａ、ｂ",
+      "error_span": "ａ、ｂ",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "ａ、ｅ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ｂ、ｃ",
+      "error_span": "ｂ、ｃ",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ｃ、ｄ",
+      "error_span": "ｃ、ｄ",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "ｄ、ｅ",
+      "error_span": "ｄ、ｅ",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-14"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "℃",
+      "meaning": "測定単位",
+      "reading": "度"
+    },
+    {
+      "literal": "a",
+      "meaning": "記述のラベル",
+      "reading": "エー、"
+    },
+    {
+      "literal": "b",
+      "meaning": "記述のラベル",
+      "reading": "ビー、"
+    },
+    {
+      "literal": "c",
+      "meaning": "記述のラベル",
+      "reading": "シー、"
+    },
+    {
+      "literal": "d",
+      "meaning": "記述のラベル",
+      "reading": "ディー、"
+    },
+    {
+      "literal": "e",
+      "meaning": "記述のラベル",
+      "reading": "イー、"
+    },
+    {
+      "literal": "1/10",
+      "meaning": "分子と分母を持つ分数",
+      "reading": "10分の1"
+    },
+    {
+      "literal": "a",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "ビー"
+    },
+    {
+      "literal": "e",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "イー"
+    },
+    {
+      "literal": "c",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "シー"
+    },
+    {
+      "literal": "d",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "ディー"
+    },
+    {
+      "literal": "Na",
+      "meaning": "略語・用語の読み",
+      "reading": "エヌエー"
+    },
+    {
+      "literal": "1/2",
+      "meaning": "分子と分母を持つ分数",
+      "reading": "2分の1"
+    },
+    {
+      "literal": "Q",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "キュー"
+    },
+    {
+      "literal": "K",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "ケー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "体外循環中の心筋保護の考え方",
+      "caption": "保護液の組成、経路、温度を分ける",
+      "rows": [
+        [
+          "血液を併用",
+          "心筋のむくみを軽くする"
+        ],
+        [
+          "逆行性灌流",
+          "冠静脈洞から液を送る"
+        ],
+        [
+          "心筋温を10℃下げる",
+          "酸素消費の目安は約1/2"
+        ]
+      ],
+      "after_segment": "reason-10"
+    }
+  ]
+}

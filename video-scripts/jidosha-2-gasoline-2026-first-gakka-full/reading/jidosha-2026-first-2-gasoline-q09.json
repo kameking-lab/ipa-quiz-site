@@ -1,0 +1,306 @@
+{
+  "question_id": "jidosha-2026-first-2-gasoline-q09",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_2g.pdf#page=5",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_kai.pdf"
+  },
+  "original": {
+    "prompt": "点火順序が1―5―3―6―2―4の4サイクル直列6シリンダ・エンジンに関する次の文章の（イ）と（ロ）に当てはまるものとして、下の組み合わせのうち、適切なものはどれか。第3シリンダが圧縮上死点にあり、この位置からクランクシャフトを回転方向に回転させ、第5シリンダのバルブをオーバラップの上死点状態にするために必要な回転角度は（イ）である。その状態から更にクランクシャフトを回転方向に240°回転させたとき、圧縮上死点にあるのは（ロ）である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "イ：240°、ロ：第1シリンダ"
+      },
+      {
+        "label_official": "2",
+        "text": "イ：360°、ロ：第3シリンダ"
+      },
+      {
+        "label_official": "3",
+        "text": "イ：240°、ロ：第5シリンダ"
+      },
+      {
+        "label_official": "4",
+        "text": "イ：360°、ロ：第6シリンダ"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "回転角度と圧縮上死点にあるシリンダの組み合わせで、適切なものはどれか。一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問9。点火順序とクランク角。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "点火順序が1、5、3、6、2、4の4サイクル直列6シリンダ・エンジンに関する次の文章の空欄イと空欄ロに当てはまるものとして、これから読む組み合わせのうち、適切なものはどれか。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "第3シリンダが圧縮上死点にあり、この位置からクランクシャフトを回転方向に回転させ、第5シリンダのバルブをオーバラップの上死点状態にするために必要な回転角度は空欄イである。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "その状態から更にクランクシャフトを回転方向に240度回転させたとき、圧縮上死点にあるのは空欄ロである。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-1",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "組合せ表の列は、回転角度の空欄イと、シリンダの空欄ロです。各行の値は選択肢で読みます。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。空欄イは、240度、空欄ロは、第1シリンダ。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。空欄イは、360度、空欄ロは、第3シリンダ。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。空欄イは、240度、空欄ロは、第5シリンダ。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。空欄イは、360度、空欄ロは、第6シリンダ。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "回転角度と圧縮上死点にあるシリンダの組み合わせで、適切なものはどれか。一つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。イは240度、ロは第1シリンダです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "1番は240度と第1シリンダの組合せでした。条件は6気筒の4サイクルで、各気筒はクランクが720度回るごとに1回点火します。720度を6で割ると、点火順の1つ分は120度です。条件の順番では、第3の次に第6、第2、第4、第1、第5と続きます。第5の圧縮の終わりまでは、順番を5つ進んで600度です。吸気弁と排気弁が開く重なりの位置は、同じ気筒の圧縮の終わりより360度手前です。600度から360度を引いて240度です。さらに240度進むと、最初から480度です。点火順を第3から4つ進み、第1シリンダになります。",
+      "transform_codes": [
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "点火順の間隔と、同じ気筒で2種類の上死点が360度ずれることを使います。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "イ：240°、ロ：第1シリンダ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "イ：360°、ロ：第3シリンダ",
+      "error_span": "イ：360°、ロ：第3シリンダ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "イ：240°、ロ：第5シリンダ",
+      "error_span": "イ：240°、ロ：第5シリンダ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "イ：360°、ロ：第6シリンダ",
+      "error_span": "イ：360°、ロ：第6シリンダ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "（イ）",
+      "meaning": "空欄の識別子",
+      "reading": "空欄イ"
+    },
+    {
+      "literal": "（ロ）",
+      "meaning": "空欄の識別子",
+      "reading": "空欄ロ"
+    },
+    {
+      "literal": "1―5―3―6―2―4",
+      "meaning": "項目をたどる順序",
+      "reading": "1、5、3、6、2、4"
+    },
+    {
+      "literal": "°",
+      "meaning": "数量の単位",
+      "reading": "度"
+    },
+    {
+      "literal": "イ：",
+      "meaning": "表の列のラベル",
+      "reading": "空欄イは"
+    },
+    {
+      "literal": "ロ：",
+      "meaning": "表の列のラベル",
+      "reading": "空欄ロは"
+    },
+    {
+      "literal": "÷",
+      "meaning": "除算",
+      "reading": "割る"
+    },
+    {
+      "literal": "=",
+      "meaning": "等式",
+      "reading": "イコール"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "点火順とクランク角",
+      "rows": [
+        [
+          "点火間隔",
+          "720° ÷ 6 = 120°"
+        ],
+        [
+          "第5気筒の圧縮上死点",
+          "120° × 5 = 600°"
+        ],
+        [
+          "第5気筒の重なり",
+          "600° − 360° = 240°"
+        ],
+        [
+          "そこから240°進む",
+          "最初から480° → 第1気筒"
+        ]
+      ],
+      "caption": "同じ気筒の2つの上死点は360°離れる",
+      "progressive": true,
+      "pinned_numbers": [
+        "6気筒",
+        "4サイクル",
+        "720°/サイクル",
+        "360°/回転",
+        "追加の回転 240°"
+      ],
+      "after_segment": "reason"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/automotive/736e2b4fc26149878a2e552bc9812553541f3362aeae2c56bdaf042b188600eb.webp"
+  ],
+  "figure_regions": [
+    [
+      0.095,
+      0.248,
+      0.491,
+      0.381
+    ]
+  ]
+}

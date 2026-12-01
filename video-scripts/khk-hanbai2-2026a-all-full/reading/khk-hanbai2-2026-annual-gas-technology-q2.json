@@ -1,0 +1,396 @@
+{
+  "question_id": "khk-hanbai2-2026-annual-gas-technology-q2",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8KY.pdf",
+    "answer_url": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+  },
+  "original": {
+    "prompt": "次の記述のうち、正しいものはどれか。\n\nイ.熱量を表す単位としてジュール( J )を用い、仕事量を表す単位としてワット(W)を用いた。\n\nロ.単位面積 1 m²当たり 1000 N の垂直な力が面に作用しているとき、その面における圧力は、1 MPa である。\n\nハ.絶対圧力とゲージ圧力の間には次の関係がある。絶対圧力 = ゲージ圧力 + 大気圧\n\nニ.単位質量の物質の温度を 1 K 上昇させるのに必要な熱量をその物質の比熱容量(または単に、比熱)といい、その単位には、J/(kg・K)などが用いられる。",
+    "conditions": [
+      "問題中において特に記述のない場合、圧力は絶対圧力で表す。「標準状態」は温度0 ℃、圧力0.1013 MPa（絶対圧力）の状態を表す。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "イ、ロ"
+      },
+      {
+        "label_official": "2",
+        "text": "イ、ハ"
+      },
+      {
+        "label_official": "3",
+        "text": "ハ、ニ"
+      },
+      {
+        "label_official": "4",
+        "text": "イ、ロ、ニ"
+      },
+      {
+        "label_official": "5",
+        "text": "ロ、ハ、ニ"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "熱と圧力について、正しい組合せを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。熱量と圧力の単位。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "condition",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "問題中において特に記述のない場合、圧力は絶対圧力で表す。標準状態は温度0度、圧力ゼロ点イチゼロイチサンメガパスカル、絶対圧力、の状態を表す。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述のうち、正しいものはどれか。記述イ。熱量を表す単位としてジュール、記号はジェー、を用い、仕事量を表す単位としてワット、記号はダブリュー、を用いた。記述ロ。単位面積1平方メートル当たり1000ニュートンの垂直な力が面に作用しているとき、その面における圧力は、1メガパスカルである。記述ハ。絶対圧力とゲージ圧力の間には次の関係がある。絶対圧力は、ゲージ圧力に大気圧を足した値に等しい。記述ニ。単位質量の物質の温度を1ケルビン上昇させるのに必要な熱量をその物質の比熱容量、または単に、比熱、といい、その単位には、キログラムケルビン当たりジュールなどが用いられる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。記述イ、記述ロ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。記述イ、記述ハ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。記述ハ、記述ニ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。記述イ、記述ロ、記述ニ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。記述ロ、記述ハ、記述ニ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "熱と圧力について、正しい組合せを一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。ハの絶対圧力の求め方と、ニの比熱容量の単位が正しい組合せです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "ハは「ゲージ圧に大気圧を足せば絶対圧になる」でした。ゲージ圧は周りの空気をゼロとし、絶対圧は真空をゼロとします。ニの比熱容量は、1キログラムの物を1ケルビン温めるのに要る熱量です。単位はキログラムとケルビン当たりのジュールです。イの「熱量はジュール、仕事量はワット」は、仕事量の単位が誤りです。どちらもジュールで、ワットは1秒当たりに使うエネルギーです。ロは「1000ニュートン毎平方メートルが1メガパスカル」でした。1000パスカルは1キロパスカルです。さらに1000で割ると、ゼロ点ゼロゼロイチメガパスカルです。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "圧力を比べるときは、ゼロの基準と単位の大きさを別々にそろえます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "イ、ロ",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "イ、ハ",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "ハ、ニ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "イ、ロ、ニ",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "ロ、ハ、ニ",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "MPa",
+      "meaning": "単位",
+      "reading": "メガパスカル"
+    },
+    {
+      "literal": "℃",
+      "meaning": "単位",
+      "reading": "度"
+    },
+    {
+      "literal": "0.1013",
+      "meaning": "小数",
+      "reading": "ゼロ点イチゼロイチサン"
+    },
+    {
+      "literal": "「",
+      "meaning": "引用・項目の囲み",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "引用・項目の囲み",
+      "reading": ""
+    },
+    {
+      "literal": "(",
+      "meaning": "補足の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "補足の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": " ",
+      "meaning": "文字間の空白",
+      "reading": ""
+    },
+    {
+      "literal": "イ",
+      "meaning": "記述のラベル",
+      "reading": "記述イ。"
+    },
+    {
+      "literal": "ロ",
+      "meaning": "記述のラベル",
+      "reading": "記述ロ。"
+    },
+    {
+      "literal": "ハ",
+      "meaning": "記述のラベル",
+      "reading": "記述ハ。"
+    },
+    {
+      "literal": "ニ",
+      "meaning": "記述のラベル",
+      "reading": "記述ニ。"
+    },
+    {
+      "literal": "J/(kg・K)",
+      "meaning": "単位",
+      "reading": "キログラムケルビン当たりジュール"
+    },
+    {
+      "literal": "m²",
+      "meaning": "単位",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": "K",
+      "meaning": "単位",
+      "reading": "ケルビン"
+    },
+    {
+      "literal": "N",
+      "meaning": "単位",
+      "reading": "ニュートン"
+    },
+    {
+      "literal": "\n",
+      "meaning": "改行",
+      "reading": "。"
+    },
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "4番"
+    },
+    {
+      "literal": "5",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "5番"
+    },
+    {
+      "literal": "N/m²",
+      "meaning": "単位",
+      "reading": "ニュートン毎平方メートル"
+    },
+    {
+      "literal": "kPa",
+      "meaning": "単位",
+      "reading": "キロパスカル"
+    },
+    {
+      "literal": "Pa",
+      "meaning": "単位",
+      "reading": "パスカル"
+    },
+    {
+      "literal": "0.001",
+      "meaning": "小数",
+      "reading": "ゼロ点ゼロゼロイチ"
+    },
+    {
+      "literal": "J",
+      "meaning": "英字の略語またはラベル",
+      "reading": "ジェー"
+    },
+    {
+      "literal": "W",
+      "meaning": "英字の略語またはラベル",
+      "reading": "ダブリュー"
+    },
+    {
+      "literal": "=",
+      "meaning": "演算・関係の記号",
+      "reading": "イコール"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "記述ハ。正しい。ゲージ圧力は大気圧を基準にした圧力なので、大気圧を加えると絶対圧力になります。記述ニ。正しい。比熱容量は単位質量を1 K温度変化させる熱量であり、J/(kg・K)はその単位です。記述イ。誤り。仕事も熱量もエネルギーなので単位はJを用います。Wは単位時間当たりの仕事や熱を表す仕事率の単位です。記述ロ。誤り。1000 N/m²は1000 Pa=1 kPa=0.001 MPaです。1 MPaとする換算は1000倍ずれている。",
+      "source": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8KY.pdf"
+    },
+    {
+      "claim": "記述ハ。正しい。ゲージ圧力は大気圧を基準にした圧力なので、大気圧を加えると絶対圧力になります。記述ニ。正しい。比熱容量は単位質量を1 K温度変化させる熱量であり、J/(kg・K)はその単位です。記述イ。誤り。仕事も熱量もエネルギーなので単位はJを用います。Wは単位時間当たりの仕事や熱を表す仕事率の単位です。記述ロ。誤り。1000 N/m²は1000 Pa=1 kPa=0.001 MPaです。1 MPaとする換算は1000倍ずれている。",
+      "source": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "calc",
+      "title": "圧力の基準と単位",
+      "rows": [
+        [
+          "圧力の基準",
+          "絶対圧 ＝ ゲージ圧 ＋ 大気圧"
+        ],
+        [
+          "圧力の単位",
+          "1000 Pa ＝ 1 kPa ＝ 0.001 MPa"
+        ]
+      ],
+      "caption": "1 Paは1 N/m²",
+      "pinned_numbers": [
+        "1 m²",
+        "1000 N",
+        "1 Pa ＝ 1 N/m²",
+        "1000 Pa ＝ 1 kPa"
+      ]
+    }
+  ]
+}

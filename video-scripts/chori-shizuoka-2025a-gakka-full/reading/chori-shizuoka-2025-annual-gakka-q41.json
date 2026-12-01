@@ -1,0 +1,291 @@
+{
+  "question_id": "chori-shizuoka-2025-annual-gakka-q41",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/024/968/r7chourishimondai.pdf#page=18",
+    "answer_url": "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/024/968/r7chourishikaitou.pdf#page=1",
+    "law_reference_date": "2025-11-09"
+  },
+  "original": {
+    "prompt": "次の食品の安全、衛生対策に関する記述のうち、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "肉類は、肉汁等が漏れないように、ふたがしっかり閉まる専用の容器等に入れて10℃以下で保存する。"
+      },
+      {
+        "label_official": "2",
+        "text": "便所には、調理作業時に着用する外衣、帽子、履き物のまま入らないこと。"
+      },
+      {
+        "label_official": "3",
+        "text": "貯水槽を設置又は井戸水等を殺菌・ろ過して使用する場合は、遊離残留塩素が0.1ｍｇ／Ｌ以上であることを検査し、記録する。"
+      },
+      {
+        "label_official": "4",
+        "text": "調理・加工台の高さは、床面からのはね水による汚染を防止するため、床面から20ｃｍ以上にする。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "食品の安全、衛生対策に関する記述のうち、誤っているものはどれか。一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問41。調理施設の衛生対策。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の食品の安全、衛生対策に関する記述のうち、誤っているものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。肉類は、肉汁等が漏れないように、ふたがしっかり閉まる専用の容器等に入れて10度以下で保存する。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。便所には、調理作業時に着用する外衣、帽子、履き物のまま入らないこと。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。貯水槽を設置又は井戸水等を殺菌、ろ過して使用する場合は、遊離残留塩素がゼロ点イチミリグラム毎リットル以上であることを検査し、記録する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。調理、加工台の高さは、床面からのはね水による汚染を防止するため、床面から20センチメートル以上にする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "食品の安全、衛生対策に関する記述のうち、誤っているものはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。床から20センチメートルあれば調理台へのはね水を防げる、という記述が誤りです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「調理や加工をする台は床から20センチメートル以上」でした。床の水が跳ねると、食品や器具が汚れることがあります。大量調理施設では、食品や器具は原則、床から60センチメートル以上の場所で扱います。はね水を直接防げる食缶などを使う場合も、台は30センチメートル以上です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「肉汁が漏れない容器に肉を入れ、10度以下で保存」でした。肉汁をほかの食品へ移さず、冷たい状態を保ちます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「調理用の外衣、帽子、履物のまま便所へ入らない」でした。便所で付く汚れを調理場へ持ち込まないためです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「貯水槽や井戸水などでは残留塩素ゼロ点イチミリグラム毎リットル以上を確認」でした。水の衛生を保つため調べ、結果を記録します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "食品や調理器具を床のはね水から守るため、調理台の高さを確保します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "肉類は、肉汁等が漏れないように、ふたがしっかり閉まる専用の容器等に入れて10℃以下で保存する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "便所には、調理作業時に着用する外衣、帽子、履き物のまま入らないこと。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "貯水槽を設置又は井戸水等を殺菌・ろ過して使用する場合は、遊離残留塩素が0.1ｍｇ／Ｌ以上であることを検査し、記録する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "調理・加工台の高さは、床面からのはね水による汚染を防止するため、床面から20ｃｍ以上にする。",
+      "error_span": "調理・加工台の高さは、床面からのはね水による汚染を防止するため、床面から20ｃｍ以上にする。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "℃",
+      "meaning": "単位",
+      "reading": "度"
+    },
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "mg/L",
+      "meaning": "単位",
+      "reading": "ミリグラム毎リットル"
+    },
+    {
+      "literal": "0.1",
+      "meaning": "小数",
+      "reading": "ゼロ点イチ"
+    },
+    {
+      "literal": "・",
+      "meaning": "語や項目の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "cm",
+      "meaning": "単位",
+      "reading": "センチメートル"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "4番"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "大量調理施設での調理台の高さと衛生対策",
+      "source": "https://www.mhlw.go.jp/file/06-Seisakujouhou-11130500-Shokuhinanzenbu/0000168026.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "大量調理施設で汚染を防ぐ条件",
+      "rows": [
+        [
+          "肉の保存",
+          "ふた付きの専用容器で10℃以下"
+        ],
+        [
+          "便所",
+          "調理用の外衣・帽子・履物を持ち込まない"
+        ],
+        [
+          "水の管理",
+          "条件に該当するとき残留塩素を確認"
+        ],
+        [
+          "調理台",
+          "原則60 cm以上。汚染を防げる食缶などは30 cm以上"
+        ]
+      ],
+      "caption": "食品や器具を扱う場所は原則60 cm以上"
+    }
+  ]
+}

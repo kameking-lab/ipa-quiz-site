@@ -1,0 +1,266 @@
+{
+  "question_id": "tsushin1-2026-september-mondai-a-q33",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907e_mondaia.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907e_seitou.pdf"
+  },
+  "original": {
+    "prompt": "IPv4 アドレス「192.168.10.96/27」のネットワークで収容できるホストの最大数として，適当なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "14"
+      },
+      {
+        "label_official": "2",
+        "text": "30"
+      },
+      {
+        "label_official": "3",
+        "text": "62"
+      },
+      {
+        "label_official": "4",
+        "text": "126"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "このアイピーブイ4ネットワークで収容できるホストの最大数として、適当な値を一つ選びます。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問33。IPv4ネットワークの規模。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アイピーブイ4アドレス、192ドット168ドット10ドット96、プレフィックス長27のネットワークで収容できるホストの最大数として、適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。14。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。30。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。62。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。126。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "このアイピーブイ4ネットワークで収容できるホストの最大数として、適当な値を一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。ホスト用の部分が5ビットなので、32個のうち30個を機器に割り当てられます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "30台です。条件はアイピーブイ4の住所で、先頭の27ビットがネットワーク部です。住所全体は32ビットなので、機器用の残りは5ビットです。2の5乗は32です。ネットワーク全体を表す住所と、一斉送信の住所を1つずつ外すと30です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の14は、機器用の部分が4ビットの場合に、16から2を引いた値です。この問では5ビットです。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の62は、使い分ける部分が6ビットあれば得られます。今回は32ビットのうち27がすでに決まっています。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の126は、7ビットで全体128個の場合です。設問の範囲より広くなります。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "住所全体のうち、ネットワークを示す部分を引き、残りのビットで組合せの数を求めます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "14",
+      "error_span": "14",
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "30",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "62",
+      "error_span": "62",
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "126",
+      "error_span": "126",
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "−",
+      "meaning": "数の区切り又は差",
+      "reading": "ひく"
+    },
+    {
+      "literal": "/",
+      "meaning": "記号の読み",
+      "reading": "割る"
+    },
+    {
+      "literal": "^",
+      "meaning": "記号の読み",
+      "reading": "の"
+    },
+    {
+      "literal": "=",
+      "meaning": "記号の読み",
+      "reading": "イコール"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "アイピーブイ4の32ビットからネットワーク部の27ビットを引くと、ホスト部は5ビットです。2の5乗でアドレスは32個あります。ネットワークアドレスとブロードキャストアドレスを一つずつ除くため、ホストに使えるのは30個です。",
+      "source": [
+        "https://www.rfc-editor.org/rfc/rfc4632"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "IPv4で機器に割り当てられる数",
+      "caption": "ネットワーク部の27ビットは固定",
+      "rows": [
+        [
+          "機器を区別する部分",
+          "32 − 27 = 5ビット"
+        ],
+        [
+          "住所の総数",
+          "2⁵ = 32個"
+        ],
+        [
+          "機器に割当て可能",
+          "32 − 2 = 30個"
+        ]
+      ],
+      "pinned_numbers": [
+        "192.168.10.96/27",
+        "IPv4は32ビット",
+        "予約する住所は2個"
+      ],
+      "progressive": true,
+      "after_segment": "reason-9"
+    }
+  ]
+}

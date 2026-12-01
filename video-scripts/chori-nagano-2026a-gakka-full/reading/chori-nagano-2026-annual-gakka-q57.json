@@ -1,0 +1,255 @@
+{
+  "question_id": "chori-nagano-2026-annual-gakka-q57",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.nagano.lg.jp/shokusei/sangyo/shiken/chorishi/documents/8chtest.pdf#page=20",
+    "answer_url": "https://www.pref.nagano.lg.jp/shokusei/sangyo/shiken/chorishi/documents/8chseitou.pdf#page=1",
+    "law_reference_date": "2026-09-16"
+  },
+  "original": {
+    "prompt": "次の日本の料理様式に関する記述で、空欄に入る語句として、正しいものはどれか。『（　）は、鎖国中に中国人やオランダ人の料理が長崎地方の日本風の家庭料理に影響を与える折衷型の特有なものとして確立された。』",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "本膳料理"
+      },
+      {
+        "label_official": "2",
+        "text": "卓袱料理"
+      },
+      {
+        "label_official": "3",
+        "text": "懐石料理"
+      },
+      {
+        "label_official": "4",
+        "text": "普茶料理"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "日本の料理様式について、空欄に入る正しい語句を一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問57。日本料理の様式。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の日本の料理様式に関する記述で、空欄に入る語句として、正しいものはどれか。空欄は、鎖国中に中国人やオランダ人の料理が長崎地方の日本風の家庭料理に影響を与える折衷型の特有なものとして確立された。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。本膳料理。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。卓袱料理。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。懐石料理。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。普茶料理。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "日本の料理様式について、空欄に入る正しい語句を一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。長崎で外国の料理の影響を受けて生まれたのは卓袱料理です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、卓袱料理です。中国やオランダなどの食文化と長崎の料理が合わさり、大皿を囲んで取り分ける形式が知られています。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、懐石料理です。茶の湯の前に出す食事がもとで、長崎の折衷料理という説明には当てはまりません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、普茶料理です。中国から伝わった仏教の一派と結びついた精進料理です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "卓袱料理は長崎の国際交流、懐石は茶の湯、普茶は仏教という背景で見分けます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "本膳料理",
+      "error_span": "本膳料理",
+      "reason_mode": "brief",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "卓袱料理",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "懐石料理",
+      "error_span": "懐石料理",
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "普茶料理",
+      "error_span": "普茶料理",
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "『",
+      "meaning": "引用・項目の囲み",
+      "reading": ""
+    },
+    {
+      "literal": "』",
+      "meaning": "引用・項目の囲み",
+      "reading": ""
+    },
+    {
+      "literal": "( )",
+      "meaning": "空欄を示す括弧",
+      "reading": "空欄"
+    },
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "料理様式を背景で見分ける",
+      "rows": [
+        [
+          "卓袱料理",
+          "長崎で外国の料理の影響を受けた"
+        ],
+        [
+          "懐石料理",
+          "茶の湯"
+        ],
+        [
+          "普茶料理",
+          "仏教と結びついた精進料理"
+        ]
+      ],
+      "caption": "見た目より成立した場面を確認する"
+    }
+  ]
+}

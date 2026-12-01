@@ -1,0 +1,365 @@
+{
+  "question_id": "rinsho-kogishi-2025-annual-pm-q69",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaame.or.jp/ce/pdf/39pm.pdf",
+    "answer_url": "https://www.jaame.or.jp/ce/pdf/39ans.pdf",
+    "question_path": "data/questions/rinsho-kogishi/source-clean-followup.json"
+  },
+  "original": {
+    "prompt": "正しいのはどれか。\nａ．人工心肺装置を用いた体外循環中は高カリウム血症になる。\nｂ．インスリンはカリウムの細胞内への移動を促進する。\nｃ．低カリウム血症では不整脈が出やすくなる。\nｄ．低カリウム液は心筋保護時の心停止に用いられる。\nｅ．溶血すると低カリウム血症になる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ａ、ｂ"
+      },
+      {
+        "label_official": "2",
+        "text": "ａ、ｅ"
+      },
+      {
+        "label_official": "3",
+        "text": "ｂ、ｃ"
+      },
+      {
+        "label_official": "4",
+        "text": "ｃ、ｄ"
+      },
+      {
+        "label_official": "5",
+        "text": "ｄ、ｅ"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "体外循環とカリウムについて、正しいのはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問69。体外循環とカリウム。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "正しいのはどれか。エー、人工心肺装置を用いた体外循環中は高カリウム血症になる。ビー、インスリンはカリウムの細胞内への移動を促進する。シー、低カリウム血症では不整脈が出やすくなる。ディー、低カリウム液は心筋保護時の心停止に用いられる。イー、溶血すると低カリウム血症になる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、エー、ビー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、エー、イー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、ビー、シー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、シー、ディー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、ディー、イー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "体外循環とカリウムについて、正しいのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。インスリンはカリウムを細胞内へ移し、血液中のカリウムが少ないと脈が乱れやすくなります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "ビーの「インスリンが細胞内への移動を促す」と、シーの「低カリウム血症で不整脈が出やすい」です。カリウムの濃度は心臓の電気の働きに関わります。血液中の濃度が下がり過ぎると、拍動が乱れやすくなります。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番のエーは体外循環中にカリウムが上がるとします。循環中は血液が薄まったり、尿から出たりして下がることがあります。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番のイーは赤血球が壊れる溶血でカリウムが下がるとします。赤血球の中から出るため血液中では上がります。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番のディーは低カリウム液で心臓を停止させるとします。心筋保護に用いる代表的な液は高カリウムです。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は低カリウム液と、溶血でカリウムが下がるという組です。どちらもカリウムの高低が逆です。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "カリウムは主に細胞内にあります。血液から細胞へ入る場合と、細胞が壊れて外へ出る場合を区別します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ａ、ｂ",
+      "error_span": "ａ、ｂ",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ａ、ｅ",
+      "error_span": "ａ、ｅ",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "ｂ、ｃ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ｃ、ｄ",
+      "error_span": "ｃ、ｄ",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "ｄ、ｅ",
+      "error_span": "ｄ、ｅ",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-14"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "a",
+      "meaning": "記述のラベル",
+      "reading": "エー、"
+    },
+    {
+      "literal": "b",
+      "meaning": "記述のラベル",
+      "reading": "ビー、"
+    },
+    {
+      "literal": "c",
+      "meaning": "記述のラベル",
+      "reading": "シー、"
+    },
+    {
+      "literal": "d",
+      "meaning": "記述のラベル",
+      "reading": "ディー、"
+    },
+    {
+      "literal": "e",
+      "meaning": "記述のラベル",
+      "reading": "イー、"
+    },
+    {
+      "literal": "a",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "ビー"
+    },
+    {
+      "literal": "e",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "イー"
+    },
+    {
+      "literal": "c",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "シー"
+    },
+    {
+      "literal": "d",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "ディー"
+    },
+    {
+      "literal": "Na",
+      "meaning": "略語・用語の読み",
+      "reading": "エヌエー"
+    },
+    {
+      "literal": "K",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "ケー"
+    },
+    {
+      "literal": "ATPase",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "エーティーピーエーエスイー"
+    },
+    {
+      "literal": "-",
+      "meaning": "項目・型番の区切り",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "血液と細胞のカリウム",
+      "caption": "カリウムが移る向きに注目",
+      "rows": [
+        [
+          "インスリン",
+          "カリウムを細胞内へ移す"
+        ],
+        [
+          "溶血",
+          "赤血球からカリウムが出る"
+        ],
+        [
+          "血液中のカリウムが少ない",
+          "不整脈が出やすい"
+        ]
+      ],
+      "after_segment": "reason-10"
+    }
+  ]
+}

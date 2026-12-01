@@ -1,0 +1,308 @@
+{
+  "question_id": "rinsho-kogishi-2025-annual-pm-q80",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaame.or.jp/ce/pdf/39pm.pdf",
+    "answer_url": "https://www.jaame.or.jp/ce/pdf/39ans.pdf",
+    "question_path": "data/questions/rinsho-kogishi/2025-annual-pm-qf10.json"
+  },
+  "original": {
+    "prompt": "図のように7 m/sの速さで滑ってきた質量2 kgの物体が傾斜角30°の斜面を登って行った。最高点に達したときの高さH［m］に最も近いのはどれか。\nただし、水平面および斜面での摩擦は無視できるものとし、重力加速度の大きさを9.8 m/s²とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "2.5"
+      },
+      {
+        "label_official": "2",
+        "text": "5"
+      },
+      {
+        "label_official": "3",
+        "text": "10"
+      },
+      {
+        "label_official": "4",
+        "text": "20"
+      },
+      {
+        "label_official": "5",
+        "text": "25"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "斜面を登った物体が最高点に達したときの高さに、最も近いのはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問80。斜面を登る物体の高さ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図のように7メートル毎秒の速さで滑ってきた質量2キログラムの物体が傾斜角30度の斜面を登って行った。最高点に達したときの高さエイチ、単位はメートル、に最も近いのはどれか。ただし、水平面および斜面での摩擦は無視できるものとし、重力加速度の大きさを9.8メートル毎秒毎秒とする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-4",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "質量2キログラムの物体が速さ7メートル毎秒で傾斜角30度の斜面を登る。最高点の鉛直高さはエイチ。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、2.5。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、5。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、10。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、20。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、25。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "斜面を登った物体が最高点に達したときの高さに、最も近いのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-11",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。動くエネルギーが高さのエネルギーに変わり、2.5メートルまで上がります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "2.5メートルです。条件は速さが毎秒7メートル、質量が2キログラム、摩擦なしです。重力加速度は毎秒毎秒9.8メートルです。初めの運動エネルギーは質量の半分に速さの二乗を掛けます。頂上でこれが位置エネルギーになります。両方から質量を消すと、高さは49を19.6で割った2.5メートルです。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "摩擦がなければ、初めの速さで決まるエネルギーが、そのまま高さに変わります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "2.5",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "5",
+      "error_span": "5",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "10",
+      "error_span": "10",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "20",
+      "error_span": "20",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "25",
+      "error_span": "25",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m/s",
+      "meaning": "測定単位",
+      "reading": "メートル毎秒"
+    },
+    {
+      "literal": "kg",
+      "meaning": "測定単位",
+      "reading": "キログラム"
+    },
+    {
+      "literal": "°",
+      "meaning": "測定単位",
+      "reading": "度"
+    },
+    {
+      "literal": "m/s²",
+      "meaning": "測定単位",
+      "reading": "メートル毎秒毎秒"
+    },
+    {
+      "literal": "m",
+      "meaning": "測定単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "H",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "エイチ"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "摩擦を無視できるので、初めの運動エネルギーはすべて重力による位置エネルギーに変わります。式の両辺で質量を消すと、高さは速さ7の二乗を、重力加速度9.8の2倍で割った値になります。49を19.6で割って2.5メートルです。",
+      "source": "https://www.jaame.or.jp/ce/past-test.html"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "斜面を登る物体の最高点",
+      "caption": "摩擦がなければ高さは斜面の角度によらない",
+      "rows": [
+        [
+          "エネルギーのつり合い",
+          "mv²/2 = mgH"
+        ],
+        [
+          "高さ",
+          "H = v²/(2g)"
+        ],
+        [
+          "代入",
+          "7² ÷ (2 × 9.8) = 2.5 m"
+        ]
+      ],
+      "pinned_numbers": [
+        "7 m/s（初めの速さ）",
+        "2 kg（質量）",
+        "30°（斜面）",
+        "9.8 m/s²（重力加速度）"
+      ],
+      "progressive": true,
+      "after_segment": "reason-12"
+    }
+  ]
+}

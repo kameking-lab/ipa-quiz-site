@@ -1,0 +1,269 @@
+{
+  "question_id": "rinsho-kogishi-2025-annual-pm-q84",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaame.or.jp/ce/pdf/39pm.pdf",
+    "answer_url": "https://www.jaame.or.jp/ce/pdf/39ans.pdf",
+    "question_path": "data/questions/rinsho-kogishi/footer-only-followup.json"
+  },
+  "original": {
+    "prompt": "ガソリンを燃焼させて得た1 秒あたり320 kJ の熱量を利用し、96 kW の出力を発生させるガソリンエンジンがある。このエンジンの熱効率［％］はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "3.3"
+      },
+      {
+        "label_official": "2",
+        "text": "18"
+      },
+      {
+        "label_official": "3",
+        "text": "30"
+      },
+      {
+        "label_official": "4",
+        "text": "70"
+      },
+      {
+        "label_official": "5",
+        "text": "82"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "エンジンの熱効率、単位はパーセント、はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問84。熱機関の効率。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ガソリンを燃焼させて得た1秒あたり320キロジュールの熱量を利用し、96キロワットの出力を発生させるガソリンエンジンがある。このエンジンの熱効率、単位はパーセント、はどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、3.3。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、18。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、30。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、70。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、82。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エンジンの熱効率、単位はパーセント、はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。1秒当たりの出力と投入した熱を同じ単位にすると、効率は30パーセントです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "30パーセントです。条件は1秒に320キロジュールの熱を入れ、出力は96キロワットです。1キロワットは1秒当たり1キロジュールなので、入れた熱は320キロワットに相当します。96を320で割ると0.30、つまり30パーセントです。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-11",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "熱効率は入れた熱のうち、役に立つ仕事として出ていく割合です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "3.3",
+      "error_span": "3.3",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "18",
+      "error_span": "18",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "30",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "70",
+      "error_span": "70",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "82",
+      "error_span": "82",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-10"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "測定単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "kJ",
+      "meaning": "測定単位",
+      "reading": "キロジュール"
+    },
+    {
+      "literal": "kW",
+      "meaning": "測定単位",
+      "reading": "キロワット"
+    },
+    {
+      "literal": "96/320",
+      "meaning": "分子と分母を持つ分数",
+      "reading": "320分の96"
+    },
+    {
+      "literal": "=",
+      "meaning": "等号",
+      "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "エンジンの熱効率を求める",
+      "caption": "出力を投入した熱の速さで割る",
+      "rows": [
+        [
+          "投入する熱",
+          "320 kJ/s = 320 kW"
+        ],
+        [
+          "効率の割合",
+          "96 kW ÷ 320 kW = 0.30"
+        ],
+        [
+          "百分率",
+          "0.30 × 100 = 30％"
+        ]
+      ],
+      "pinned_numbers": [
+        "320 kJ/s（入力）",
+        "96 kW（出力）"
+      ],
+      "progressive": true,
+      "after_segment": "reason-10"
+    }
+  ]
+}

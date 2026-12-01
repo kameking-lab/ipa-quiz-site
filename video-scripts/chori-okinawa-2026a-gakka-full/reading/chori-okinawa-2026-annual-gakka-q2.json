@@ -1,0 +1,271 @@
+{
+  "question_id": "chori-okinawa-2026-annual-gakka-q2",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/027/372/r8cho_qa.pdf#page=2",
+    "answer_url": "https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/027/372/r8cho_qa.pdf#page=23",
+    "law_reference_date": "2026-04-23"
+  },
+  "original": {
+    "prompt": "次のうち、人口動態統計に関わる語句の説明として、正しいものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "人口動態統計 － 健康保険法にもとづく公衆衛生上の基礎資料"
+      },
+      {
+        "label_official": "2",
+        "text": "出生率 － 人口10，000に対する年間出生数"
+      },
+      {
+        "label_official": "3",
+        "text": "乳児死亡率 － 10年間の出生数1，000に対する乳児死亡数割合"
+      },
+      {
+        "label_official": "4",
+        "text": "合計特殊出生率 － 15歳から49歳の女性の年齢別出生率の合計"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "人口動態統計に関わる語句の説明として、正しいものはどれか。一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。人口動態統計。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のうち、人口動態統計に関わる語句の説明として、正しいものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。人口動態統計、健康保険法にもとづく公衆衛生上の基礎資料。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。出生率、人口10000に対する年間出生数。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。乳児死亡率、10年間の出生数1000に対する乳児死亡数割合。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。合計特殊出生率、15歳から49歳の女性の年齢別出生率の合計。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "人口動態統計に関わる語句の説明として、正しいものはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。合計特殊出生率は、15歳から49歳までの女性の年齢別出生率を足した値です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、15歳から49歳までの出生率の合計です。その年の率で一生を過ごすと仮定したときの、子どもの数の目安になります。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、人口動態統計を健康保険法に基づくとしています。出生や死亡などの届出が集計のもとです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、乳児死亡率の分母を10年間の出生数としています。その年の出生千人あたりの、1歳未満の死亡数で表します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "出生率の分母は人口千人です。年齢別の率を足す指標とは、分母や意味が異なります。",
+      "transform_codes": [
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "人口動態統計 － 健康保険法にもとづく公衆衛生上の基礎資料",
+      "error_span": "人口動態統計 － 健康保険法にもとづく公衆衛生上の基礎資料",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "出生率 － 人口10，000に対する年間出生数",
+      "error_span": "出生率 － 人口10，000に対する年間出生数",
+      "reason_mode": "brief",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "乳児死亡率 － 10年間の出生数1，000に対する乳児死亡数割合",
+      "error_span": "乳児死亡率 － 10年間の出生数1，000に対する乳児死亡数割合",
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "合計特殊出生率 － 15歳から49歳の女性の年齢別出生率の合計",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": " - ",
+      "meaning": "項目の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "0,",
+      "meaning": "桁区切りを含む数字",
+      "reading": "0"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "1,",
+      "meaning": "桁区切りを含む数字",
+      "reading": "1"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "4番"
+    },
+    {
+      "literal": "〜",
+      "meaning": "数値の範囲",
+      "reading": "から"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "合計特殊出生率は15〜49歳の女性の年齢別出生率を合計した値です。",
+      "source": "https://laws.e-gov.go.jp/law/211AC0000000070"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "人口動態の率の見方",
+      "rows": [
+        [
+          "出生率",
+          "人口1,000人あたり年間出生数"
+        ],
+        [
+          "乳児死亡率",
+          "年間出生1,000人あたりの1歳未満死亡数"
+        ],
+        [
+          "合計特殊出生率",
+          "15〜49歳の年齢別出生率を合計"
+        ]
+      ],
+      "caption": "分母と対象期間を確かめる"
+    }
+  ]
+}

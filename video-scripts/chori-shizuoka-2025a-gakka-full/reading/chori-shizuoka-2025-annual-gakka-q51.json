@@ -1,0 +1,236 @@
+{
+  "question_id": "chori-shizuoka-2025-annual-gakka-q51",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/024/968/r7chourishimondai.pdf#page=22",
+    "answer_url": "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/024/968/r7chourishikaitou.pdf#page=1",
+    "law_reference_date": "2025-11-09"
+  },
+  "original": {
+    "prompt": "次の調理器具に関する記述のうち、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "アルミニウム鍋は、鉄と比べ熱伝導が速いため冷めやすい。"
+      },
+      {
+        "label_official": "2",
+        "text": "スチームコンベクションオーブンは、品質管理が容易であり、料理ごとの加熱温度や時間の設定は不要である。"
+      },
+      {
+        "label_official": "3",
+        "text": "電磁調理器（ＩＨ調理器）のコンロ本体は、発熱しないため安全かつ清潔で、室内空気の汚染もない。"
+      },
+      {
+        "label_official": "4",
+        "text": "調理器具は省力手段として用いられ、その中で包丁と鍋類は、保有率、利用頻度とも高い器具である。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "調理器具に関する記述のうち、誤っているものはどれか。一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問51。調理器具と設定。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の調理器具に関する記述のうち、誤っているものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。アルミニウム鍋は、鉄と比べ熱伝導が速いため冷めやすい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。スチームコンベクションオーブンは、品質管理が容易であり、料理ごとの加熱温度や時間の設定は不要である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。電磁調理器、アイエイチ調理器、のコンロ本体は、発熱しないため安全かつ清潔で、室内空気の汚染もない。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。調理器具は省力手段として用いられ、その中で包丁と鍋類は、保有率、利用頻度とも高い器具である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "調理器具に関する記述のうち、誤っているものはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。料理ごとの加熱温度や時間を設定しなくてよい、という記述が誤りです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「スチームコンベクションオーブンは料理ごとの設定が不要」でした。この機器は蒸気や熱風で加熱します。同じ機器でも、蒸す料理と焼く料理では、使う方式や温度、時間をそれぞれ設定します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「アルミニウム鍋は鉄より熱が伝わりやすい」でした。熱が早く広がる材料なので、温度が変わりやすくなります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「アイエイチはコンロ本体より鍋が発熱する」でした。電気の作用で鍋が発熱し、火を使わず加熱します。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "温度を管理できるオーブンでも、料理に合わせて温度と時間を設定します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "アルミニウム鍋は、鉄と比べ熱伝導が速いため冷めやすい。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "スチームコンベクションオーブンは、品質管理が容易であり、料理ごとの加熱温度や時間の設定は不要である。",
+      "error_span": "スチームコンベクションオーブンは、品質管理が容易であり、料理ごとの加熱温度や時間の設定は不要である。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "電磁調理器（ＩＨ調理器）のコンロ本体は、発熱しないため安全かつ清潔で、室内空気の汚染もない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "調理器具は省力手段として用いられ、その中で包丁と鍋類は、保有率、利用頻度とも高い器具である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "IH",
+      "meaning": "英字の略語またはラベル",
+      "reading": "アイエイチ"
+    },
+    {
+      "literal": "(",
+      "meaning": "補足の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "補足の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "4番"
+    }
+  ]
+}

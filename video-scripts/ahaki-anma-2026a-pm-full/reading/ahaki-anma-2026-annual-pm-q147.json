@@ -1,0 +1,215 @@
+{
+  "question_id": "ahaki-anma-2026-annual-pm-q147",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://ahaki.or.jp/wordpress/wp-content/uploads/mondai_34_anma_pm.pdf",
+    "answer_url": "https://ahaki.or.jp/examination/data/seito_34_a.html",
+    "question_path": "data/questions/ahaki/ahaki-anma-2026-q147.json"
+  },
+  "original": {
+    "prompt": "次の症例について、問題147、148 の問いに答えよ。\n「80 歳の女性。主訴は疲労感。最近、疲れやすく動くのが面倒になった。病院ではサルコペニアと言われた。」\n\n診断基準に含まれるのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "脂肪量"
+      },
+      {
+        "label_official": "2",
+        "text": "骨密度"
+      },
+      {
+        "label_official": "3",
+        "text": "酸素飽和度"
+      },
+      {
+        "label_official": "4",
+        "text": "歩行速度"
+      }
+    ],
+    "answer_official_label": "1又は2又は3又は4",
+    "answer_official_labels": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "required_selections": 1
+  },
+  "ask": {
+    "text": "診断基準に含まれるのはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問147。共通症例の評価基準。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の症例について、問題147、148の問いに答えよ。80歳の女性。主訴は疲労感。最近、疲れやすく動くのが面倒になった。病院ではサルコペニアと言われた。診断基準に含まれるのはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、脂肪量。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、骨密度。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、酸素飽和度。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、歩行速度。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "診断基準に含まれるのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "採点では、1番から4番までのどれを一つ選んでも正答です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1又は2又は3又は4"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "公式正答表では、4つの選択肢のうち、いずれか一つが正答です。サルコペニアは、筋肉の量や力が落ち、動きにくくなる状態です。歩行速度は体を動かす力を調べる指標です。脂肪量、骨密度、酸素飽和度は、それぞれ脂肪、骨、血液中の酸素を測る値です。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "summary-10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "サルコペニアの評価では、筋力、筋量、体を動かす力を調べます。歩行速度は体を動かす力の指標です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "脂肪量",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-9"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "骨密度",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-9"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "酸素飽和度",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-9"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "歩行速度",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-9"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式正答表では、1番から4番までのいずれか一つが採点上の正答です。学習上は、サルコペニアの評価では筋力、筋量や筋質、身体機能を区別します。歩行速度は身体機能の評価に用います。脂肪量、骨密度、酸素飽和度を同じ評価項目として覚える必要はありません。",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6322506/"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "問147の採点と身体機能の評価",
+      "caption": "公式表では1つ選べば正答",
+      "rows": [
+        [
+          "採点上の正答",
+          "1番・2番・3番・4番のうちいずれか1つ"
+        ],
+        [
+          "身体機能の評価に使うもの",
+          "歩行速度"
+        ]
+      ],
+      "after_segment": "reason-9"
+    }
+  ]
+}

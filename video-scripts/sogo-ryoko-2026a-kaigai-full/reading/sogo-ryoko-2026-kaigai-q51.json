@@ -1,0 +1,238 @@
+{
+  "question_id": "sogo-ryoko-2026-kaigai-q51",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://static.jata-net.or.jp/wp/wp-content/uploads/2026/11/r8-exam-questions-04.pdf",
+    "answer_url": "https://static.jata-net.or.jp/wp/wp-content/uploads/2026/11/r8-exam-answers.pdf",
+    "law_reference_date": "2026-08-01"
+  },
+  "original": {
+    "prompt": "次の国と空港コードとの組合せのうち、空港コード①及び②の両方が当該国の空港として所在しているものをすべて選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "インドネシア − CGK − DPS"
+      },
+      {
+        "label_official": "b",
+        "text": "オーストラリア − BNE − OOL"
+      },
+      {
+        "label_official": "c",
+        "text": "フランス − MRS − ORD"
+      }
+    ],
+    "answer_official_label": [
+      "a",
+      "b"
+    ]
+  },
+  "ask": {
+    "text": "国と空港コードとの組合せのうち、空港コード1番及び2番の両方が当該国の空港として所在しているものをすべて選びなさい。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問51。国と国際空港のコード。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の国と空港コードとの組合せのうち、空港コード1番及び2番の両方が当該国の空港として所在しているものをすべて選びなさい。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-a",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー。国名はインドネシア。空港コード1番はシージーケー、2番はディーピーエス。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "choice-b",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー。国名はオーストラリア。空港コード1番はビーエヌイー、2番はオーオーエル。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "choice-c",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー。国名はフランス。空港コード1番はエムアールエス、2番はオーアールディー。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "国と空港コードとの組合せのうち、空港コード1番及び2番の両方が当該国の空港として所在しているものをすべて選びなさい。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-a",
+      "role": "reveal",
+      "source_ref": "choices[a]",
+      "say": "正解は2つです。エー。インドネシアのシージーケーとディーピーエスです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "reveal-b",
+      "role": "reveal",
+      "source_ref": "choices[b]",
+      "say": "続いてビー。オーストラリアのビーエヌイーとオーオーエルです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "エーは、インドネシアにシージーケーとディーピーエスがあるという組合せです。シージーケーはジャカルタのスカルノハッタ国際空港、ディーピーエスはバリ島のデンパサールの空港です。両方とも同じ国にあります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-b",
+      "role": "reason",
+      "source_ref": "choices[b]",
+      "say": "ビー。オーストラリアにビーエヌイーとオーオーエルがあるという組合せです。前者はブリスベン、後者はゴールドコーストの空港です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "reason-c",
+      "role": "reason",
+      "source_ref": "choices[c]",
+      "say": "シー。フランスにエムアールエスとオーアールディーがあるとしています。前者はマルセイユですが、後者は米国シカゴのオヘア国際空港です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "空港コード2つをそれぞれ都市名に戻し、両方が同じ国にあるか確かめます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "correct",
+      "judgement_span": "インドネシア − CGK − DPS",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason"
+      ]
+    },
+    {
+      "choice_label": "b",
+      "verdict": "correct",
+      "judgement_span": "オーストラリア − BNE − OOL",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-b"
+      ]
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "フランス − MRS − ORD",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-c"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "CGK",
+      "meaning": "英字の読み",
+      "reading": "シージーケー"
+    },
+    {
+      "literal": "DPS",
+      "meaning": "英字の読み",
+      "reading": "ディーピーエス"
+    },
+    {
+      "literal": "BNE",
+      "meaning": "英字の読み",
+      "reading": "ビーエヌイー"
+    },
+    {
+      "literal": "OOL",
+      "meaning": "英字の読み",
+      "reading": "オーオーエル"
+    },
+    {
+      "literal": "MRS",
+      "meaning": "英字の読み",
+      "reading": "エムアールエス"
+    },
+    {
+      "literal": "ORD",
+      "meaning": "英字の読み",
+      "reading": "オーアールディー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "空港コードと国",
+      "rows": [
+        [
+          "CGK・DPS",
+          "ジャカルタ・デンパサール、インドネシア"
+        ],
+        [
+          "BNE・OOL",
+          "ブリスベン・ゴールドコースト、オーストラリア"
+        ],
+        [
+          "MRS・ORD",
+          "マルセイユはフランス、シカゴは米国"
+        ]
+      ],
+      "caption": "片方だけ合う組合せに注意",
+      "after_segment": "reason"
+    }
+  ]
+}

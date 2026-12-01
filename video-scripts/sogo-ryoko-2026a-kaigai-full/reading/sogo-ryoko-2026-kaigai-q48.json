@@ -1,0 +1,203 @@
+{
+  "question_id": "sogo-ryoko-2026-kaigai-q48",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://static.jata-net.or.jp/wp/wp-content/uploads/2026/11/r8-exam-questions-04.pdf",
+    "answer_url": "https://static.jata-net.or.jp/wp/wp-content/uploads/2026/11/r8-exam-answers.pdf",
+    "law_reference_date": "2026-08-01"
+  },
+  "original": {
+    "prompt": "次の記述のうち、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "「ジャーマンツイン」とは、 1 つのベッドボードにマットレスを 2 つ並べたツインルームのことをいう。"
+      },
+      {
+        "label_official": "b",
+        "text": "「アジョイニングルーム」とは、隣り合わせの客室を客室の内側に設けられた扉でつなぐ続き部屋で、廊下に出ることなく部屋の行き来ができる部屋のことをいう。"
+      },
+      {
+        "label_official": "c",
+        "text": "「ピッツァマルゲリータ（Pizza Margherita）」とは、トマト、モッツァレラチーズ、バジルを用いたシンプルなもので、バジルの緑、モッツァレラチーズの白、トマトの赤がイタリア国旗を表しているといわれるピッツァのことである。"
+      },
+      {
+        "label_official": "d",
+        "text": "「ナシゴレン（Nasi Goreng）」 とは、「ナシ」 が「ご飯」、「ゴレン」 が「揚げる、 炒める」という意味で、インドネシアやマレーシアの焼き飯のことである。"
+      }
+    ],
+    "answer_official_label": "b"
+  },
+  "ask": {
+    "text": "ホテルの客室や各国の料理の説明で、誤っているものを一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問48。ホテルの客室と各国の料理。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述のうち、誤っているものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-a",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー。ジャーマンツイン、とは、1つのベッドボードにマットレスを2つ並べたツインルームのことをいう。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "choice-b",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー。アジョイニングルーム、とは、隣り合わせの客室を客室の内側に設けられた扉でつなぐ続き部屋で、廊下に出ることなく部屋の行き来ができる部屋のことをいう。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "choice-c",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー。ピッツァマルゲリータ、ピッツァ・マルゲリータ、とは、トマト、モッツァレラチーズ、バジルを用いたシンプルなもので、バジルの緑、モッツァレラチーズの白、トマトの赤がイタリア国旗を表しているといわれるピッツァのことである。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "choice-d",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー。ナシゴレン、ナシ・ゴレン、とは、ナシ、が、ご飯、ゴレン、が、揚げる、炒める、という意味で、インドネシアやマレーシアの焼き飯のことである。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ホテルの客室や各国の料理の説明で、誤っているものを一つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-b",
+      "role": "reveal",
+      "source_ref": "choices[b]",
+      "say": "正解はビー。内側の扉でつながる部屋をアジョイニングルームとする記述です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "ビーは、部屋の中の扉で隣の部屋へ行ける客室をアジョイニングルームとしています。隣り合う部屋を内側の扉でつないだものは、コネクティングルームと呼びます。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-c",
+      "role": "reason",
+      "source_ref": "choices[c]",
+      "say": "シー。マルゲリータでトマト、モッツァレラ、バジルが使われるという記述です。赤、白、緑がイタリア国旗にちなむといわれます。",
+      "transform_codes": [],
+      "choice_label": "c"
+    },
+    {
+      "id": "reason-d",
+      "role": "reason",
+      "source_ref": "choices[d]",
+      "say": "ディー。ナシゴレンは、インドネシアやマレーシアで食べる炒めご飯です。ナシはご飯、ゴレンは揚げる、炒めるという意味です。",
+      "transform_codes": [],
+      "choice_label": "d"
+    },
+    {
+      "id": "reason-a",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "エー。ジャーマンツインは、1つのベッドボードに2つのマットレスを並べた部屋です。",
+      "transform_codes": [],
+      "choice_label": "a"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "アジョイニングは隣り合う部屋で、扉でつながる部屋はコネクティングです。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "correct",
+      "judgement_span": "「ジャーマンツイン」とは、 1 つのベッドボードにマットレスを 2 つ並べたツインルームのことをいう。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-a"
+      ]
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "「アジョイニングルーム」とは、隣り合わせの客室を客室の内側に設けられた扉でつなぐ続き部屋で、廊下に出ることなく部屋の行き来ができる部屋のことをいう。",
+      "error_span": "「アジョイニングルーム」とは、隣り合わせの客室を客室の内側に設けられた扉でつなぐ続き部屋で、廊下に出ることなく部屋の行き来ができる部屋のことをいう。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason"
+      ]
+    },
+    {
+      "choice_label": "c",
+      "verdict": "correct",
+      "judgement_span": "「ピッツァマルゲリータ（Pizza Margherita）」とは、トマト、モッツァレラチーズ、バジルを用いたシンプルなもので、バジルの緑、モッツァレラチーズの白、トマトの赤がイタリア国旗を表しているといわれるピッツァのことである。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-c"
+      ]
+    },
+    {
+      "choice_label": "d",
+      "verdict": "correct",
+      "judgement_span": "「ナシゴレン（Nasi Goreng）」 とは、「ナシ」 が「ご飯」、「ゴレン」 が「揚げる、 炒める」という意味で、インドネシアやマレーシアの焼き飯のことである。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-d"
+      ]
+    }
+  ],
+  "visuals": []
+}

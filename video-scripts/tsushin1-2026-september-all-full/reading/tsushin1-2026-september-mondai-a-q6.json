@@ -1,0 +1,346 @@
+{
+  "question_id": "tsushin1-2026-september-mondai-a-q6",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907e_mondaia.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907e_seitou.pdf"
+  },
+  "original": {
+    "prompt": "下図において，送信側の電力を絶対デシベルで表した値 P₁ ＝ 0［dBm］，この回路網の伝送量 A ＝ －10［dB］のとき，受信側の電力 P₂［mW］の値として，適当なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "0.01［mW］"
+      },
+      {
+        "label_official": "2",
+        "text": "0.1 ［mW］"
+      },
+      {
+        "label_official": "3",
+        "text": "10 ［mW］"
+      },
+      {
+        "label_official": "4",
+        "text": "100 ［mW］"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "受信側の電力をミリワットで表した適当な値を一つ選びます。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。回路網の伝送量。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-3",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "送信側の電力ピー添字1が回路網に入り、受信側に電力ピー添字2が出ます。回路網の伝送量はエーです。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-4",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図において、送信側の電力を絶対デシベルで表した値、ピー添字1、イコール、0ディービーエム、この回路網の伝送量、エー、イコールマイナス10デシベルのとき、受信側の電力、ピー添字2ミリワットの値として、適当なものは次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。0.01ミリワット。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。0.1ミリワット。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。10ミリワット。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。100ミリワット。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-9",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "受信側の電力をミリワットで表した適当な値を一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-10",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。送信の1ミリワットが10分の1になるので、受信は0.1ミリワットです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "0.1ミリワットです。条件は送信が0ディービーエムで、回路ではマイナス10デシベルです。0ディービーエムは基準と同じ1ミリワットです。電力のマイナス10デシベルは10分の1なので、受信は0.1ミリワットです。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の0.01ミリワットは、1ミリワットに対して100分の1です。これはマイナス20デシベルに当たります。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の10ミリワットは送信の10倍です。マイナスの伝送量は電力が減ることを表します。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の100ミリワットは送信の100倍です。回路の前より大きくなる条件ではありません。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "ディービーエムは電力そのものを基準と比べた表し方で、ディービーは前後の比を表します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "0.01［mW］",
+      "error_span": "0.01［mW］",
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "0.1 ［mW］",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "10 ［mW］",
+      "error_span": "10 ［mW］",
+      "reason_mode": "brief",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "100 ［mW］",
+      "error_span": "100 ［mW］",
+      "reason_mode": "brief",
+      "covered_by": "reason-14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "₁",
+      "meaning": "添字・電荷",
+      "reading": "添字1"
+    },
+    {
+      "literal": "₂",
+      "meaning": "添字・電荷",
+      "reading": "添字2"
+    },
+    {
+      "literal": "[dBm]",
+      "meaning": "数値の単位",
+      "reading": "ディービーエム"
+    },
+    {
+      "literal": "[dB]",
+      "meaning": "数値の単位",
+      "reading": "デシベル"
+    },
+    {
+      "literal": "[mW]",
+      "meaning": "数値の単位",
+      "reading": "ミリワット"
+    },
+    {
+      "literal": "-",
+      "meaning": "数の符号",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "P",
+      "meaning": "英字・式・略語の読み",
+      "reading": "ピー"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字・式・略語の読み",
+      "reading": "エー"
+    },
+    {
+      "literal": "=",
+      "meaning": "記号の読み",
+      "reading": "イコール"
+    },
+    {
+      "literal": " [mW]",
+      "meaning": "数値の単位",
+      "reading": "ミリワット"
+    },
+    {
+      "literal": "mW",
+      "meaning": "単位",
+      "reading": "ミリワット"
+    },
+    {
+      "literal": "dBm",
+      "meaning": "単位",
+      "reading": "ディービーエム"
+    },
+    {
+      "literal": "dB",
+      "meaning": "単位",
+      "reading": "デシベル"
+    },
+    {
+      "literal": "−",
+      "meaning": "記号の読み",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "mW",
+      "meaning": "英字・式・略語の読み",
+      "reading": "エムダブリュー"
+    },
+    {
+      "literal": "+",
+      "meaning": "記号の読み",
+      "reading": "プラス"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "伝送後の電力をmWに直す",
+      "caption": "0 dBmの基準は1 mW",
+      "rows": [
+        [
+          "送信電力",
+          "0 dBm = 1 mW"
+        ],
+        [
+          "伝送による比",
+          "−10 dB = 10⁻¹ = 0.1倍"
+        ],
+        [
+          "受信電力",
+          "1 mW × 0.1 = 0.1 mW"
+        ]
+      ],
+      "pinned_numbers": [
+        "0 dBm（送信）",
+        "−10 dB（伝送量）",
+        "基準1 mW"
+      ],
+      "progressive": true,
+      "after_segment": "reason-11"
+    }
+  ]
+}

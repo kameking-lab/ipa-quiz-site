@@ -1,0 +1,271 @@
+{
+  "question_id": "jidosha-2026-first-3-diesel-q23",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_3d.pdf#page=7",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_kai.pdf"
+  },
+  "original": {
+    "prompt": "図に示すA－B間の合成抵抗が6Ωの場合、Rの抵抗値として、適切なものは次のうちどれか。ただし、配線の抵抗はないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "8Ω"
+      },
+      {
+        "label_official": "2",
+        "text": "24Ω"
+      },
+      {
+        "label_official": "3",
+        "text": "36Ω"
+      },
+      {
+        "label_official": "4",
+        "text": "48Ω"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "エーとビーの間の合成抵抗が6オームの場合、抵抗アールの値として適切なものを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問23。電気回路の合成抵抗。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice",
+      "role": "figure_notice",
+      "source_ref": null,
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーとビーの間の合成抵抗が6オームの場合、アールの抵抗値として、適切なものは次のうちどれか。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ただし、配線の抵抗はないものとする。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-1",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "端子エーとビーの間に三つの枝が並列につながっています。上の枝は24オームが二つ直列、中央の枝は7オームと1オームが直列です。別の枝には、値が未知の抵抗アールがあります。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。8オーム。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。24オーム。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。36オーム。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。48オーム。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エーとビーの間の合成抵抗が6オームの場合、抵抗アールの値として適切なものを一つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-4",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。48オームです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "4番は48オームです。全体は6オームです。上の枝は24オームが2つ、真ん中は7オームと1オームです。各枝の中は直列なので、足して上が48オーム、真ん中が8オームです。枝同士は並列なので、抵抗の逆数を足します。未知の枝の逆数は、全体の6分の1から48分の1と8分の1を引いた値です。分母を48にそろえると、8から1と6を引いて48分の1です。ひっくり返して48オームです。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "直列は抵抗を足し、並列は各枝の逆数を足します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "8Ω",
+      "error_span": "8Ω",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "24Ω",
+      "error_span": "24Ω",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "36Ω",
+      "error_span": "36Ω",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "48Ω",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Ω",
+      "meaning": "数量の単位",
+      "reading": "オーム"
+    },
+    {
+      "literal": "R",
+      "meaning": "英字の読み",
+      "reading": "アール"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "並列の回路から未知の抵抗を求める",
+      "rows": [
+        [
+          "上と中央の枝",
+          "24 + 24 = 48 Ω／7 + 1 = 8 Ω"
+        ],
+        [
+          "Rの逆数",
+          "1/6 − 1/48 − 1/8"
+        ],
+        [
+          "分母を48にそろえる",
+          "(8 − 1 − 6) / 48 = 1/48"
+        ],
+        [
+          "逆数を戻す",
+          "Rは48 Ω"
+        ]
+      ],
+      "caption": "枝の中は直列、枝同士は並列",
+      "progressive": true,
+      "pinned_numbers": [
+        "6 Ω 全体",
+        "24 Ω × 2 上の枝",
+        "7 Ωと1 Ω 中央の枝"
+      ],
+      "after_segment": "reason"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/automotive/cbf474aaedd1d36082a8669e1d54da68b632df87b96450a5fb63407fbd52e1ce.webp"
+  ],
+  "figure_regions": [
+    [
+      0.376,
+      0.123,
+      0.645,
+      0.273
+    ]
+  ]
+}

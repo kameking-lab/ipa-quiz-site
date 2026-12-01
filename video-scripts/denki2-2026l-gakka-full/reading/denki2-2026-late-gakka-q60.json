@@ -1,0 +1,224 @@
+{
+  "question_id": "denki2-2026-late-gakka-q60",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.fcip-shiken.jp/pdf/r08_2dg_mondai.pdf#page=24",
+    "answer_url": "https://www.fcip-shiken.jp/pdf/r08_2dg_mondai.pdf#page=27"
+  },
+  "original": {
+    "prompt": "建設業における衛生管理者に関する記述として，「 労働安全衛生法」上，誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "事業者は，衛生管理者を選任すべき事由が発生した日から14 日以内に選任しなければならない。"
+      },
+      {
+        "label_official": "2",
+        "text": "事業者は，常時使用する労働者が10 人以上50 人未満となる事業場には，衛生管理者を選任しなければならない。"
+      },
+      {
+        "label_official": "3",
+        "text": "事業者は，衛生管理者を選任したときは，当該事業場の所轄労働基準監督署長に報告しなければならない。"
+      },
+      {
+        "label_official": "4",
+        "text": "事業者は，衛生管理者に，労働災害の原因の調査に関することのうち，衛生に係る技術的事項を管理させなければならない。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "建設業における衛生管理者に関する記述として、労働安全衛生法上、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問60。衛生管理者の選任と業務。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建設業における衛生管理者に関する記述として、労働安全衛生法上、誤っているものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。事業者は、衛生管理者を選任すべき事由が発生した日から14日以内に選任しなければならない。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。事業者は、常時使用する労働者が10人以上50人未満となる事業場には、衛生管理者を選任しなければならない。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。事業者は、衛生管理者を選任したときは、当該事業場の所轄労働基準監督署長に報告しなければならない。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。事業者は、衛生管理者に、労働災害の原因の調査に関することのうち、衛生に係る技術的事項を管理させなければならない。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建設業における衛生管理者に関する記述として、労働安全衛生法上、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。常時10人以上50人未満の事業場で衛生管理者を選ぶという記述です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、常時働く人が10人以上50人未満の事業場で、衛生管理者を選ぶとしています。衛生管理者を選ぶのは、常時50人以上の事業場です。建設業では、常時10人以上50人未満は、安全衛生推進者を選ぶ規模に当たります。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。選ぶ必要が生じてから14日以内とする記述です。選任の期限です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。選任後に、所轄の労働基準監督署長へ報告するという記述です。事業者が報告します。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。労災の原因調査に関する衛生の技術的事項を管理させるという記述です。衛生管理者の役割に入ります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "常時50人以上が、衛生管理者を選ぶ人数の基準です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "事業者は，衛生管理者を選任すべき事由が発生した日から14 日以内に選任しなければならない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "事業者は，常時使用する労働者が10 人以上50 人未満となる事業場には，衛生管理者を選任しなければならない。",
+      "error_span": "事業者は，常時使用する労働者が10 人以上50 人未満となる事業場には，衛生管理者を選任しなければならない。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "事業者は，衛生管理者を選任したときは，当該事業場の所轄労働基準監督署長に報告しなければならない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "事業者は，衛生管理者に，労働災害の原因の調査に関することのうち，衛生に係る技術的事項を管理させなければならない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "建設業の衛生管理と人数",
+      "rows": [
+        [
+          "10人以上50人未満",
+          "安全衛生推進者を選任"
+        ],
+        [
+          "50人以上",
+          "衛生管理者を選任"
+        ],
+        [
+          "衛生管理者の期限",
+          "必要が生じた日から14日以内"
+        ]
+      ],
+      "caption": "人数は常時使用する労働者で数える",
+      "after_segment": "reason-main"
+    }
+  ]
+}

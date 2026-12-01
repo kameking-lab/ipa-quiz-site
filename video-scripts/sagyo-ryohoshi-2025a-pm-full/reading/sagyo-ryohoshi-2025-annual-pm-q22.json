@@ -1,0 +1,236 @@
+{
+  "question_id": "sagyo-ryohoshi-2025-annual-pm-q22",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-09b_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-09seitou.pdf"
+  },
+  "original": {
+    "prompt": "医療現場の情報管理で適切なのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "患者情報は患者の同意がなくても家族に伝えてよい。"
+      },
+      {
+        "label_official": "2",
+        "text": "電子カルテのID とパスワードは同じ部署内で共有して運用できる。"
+      },
+      {
+        "label_official": "3",
+        "text": "医療情報へのアクセスは業務上の必要性がある場合に限り許可される。"
+      },
+      {
+        "label_official": "4",
+        "text": "個人名が含まれないカルテ番号のみの書類は通常のゴミで処理してよい。"
+      },
+      {
+        "label_official": "5",
+        "text": "診療記録の開示は患者から求められても病院側の裁量で断ることができる。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "医療現場の情報管理で適切なのはどれか。一つ選びます。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。医療情報の管理。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "医療現場の情報管理で適切なのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。患者情報は患者の同意がなくても家族に伝えてよい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。電子カルテのアイディー、とパスワードは同じ部署内で共有して運用できる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。医療情報へのアクセスは業務上の必要性がある場合に限り許可される。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。個人名が含まれないカルテ番号のみの書類は通常のゴミで処理してよい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。診療記録の開示は患者から求められても病院側の裁量で断ることができる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "医療現場の情報管理で適切なのはどれか。一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。医療情報へのアクセスは業務上の必要性がある場合に限り許可される、という記述です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "医療情報は個人情報の中でも機微性が高く、守秘義務の対象です。そのため、業務上必要な者だけが、必要な範囲でアクセスするという最小限の原則で管理します。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について。家族であっても第三者にあたります。原則として本人の同意が必要です。同意なく伝えてよいのは、法令に基づく場合など限られた例外のみです。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番について。アイディーとパスワードは個人ごとに管理します。共有すると、誰が操作したかを追跡できず、不正アクセスや情報漏えいの危険が高まります。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番について。カルテ番号は、他の情報と照合すれば個人を識別できます。個人情報を含む書類は、シュレッダーや溶解処理などで適切に廃棄します。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番について。患者本人から開示を求められた場合、原則として応じる必要があります。法に定める例外事由がなければ、病院の裁量だけで断ることはできません。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "3が適切です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "患者情報は患者の同意がなくても家族に伝えてよい。",
+      "error_span": "患者情報は患者の同意がなくても家族に伝えてよい。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "電子カルテのID とパスワードは同じ部署内で共有して運用できる。",
+      "error_span": "電子カルテのID とパスワードは同じ部署内で共有して運用できる。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "医療情報へのアクセスは業務上の必要性がある場合に限り許可される。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "個人名が含まれないカルテ番号のみの書類は通常のゴミで処理してよい。",
+      "error_span": "個人名が含まれないカルテ番号のみの書類は通常のゴミで処理してよい。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "診療記録の開示は患者から求められても病院側の裁量で断ることができる。",
+      "error_span": "診療記録の開示は患者から求められても病院側の裁量で断ることができる。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ID",
+      "meaning": "英字・式・略語の読み",
+      "reading": "アイディー"
+    }
+  ]
+}

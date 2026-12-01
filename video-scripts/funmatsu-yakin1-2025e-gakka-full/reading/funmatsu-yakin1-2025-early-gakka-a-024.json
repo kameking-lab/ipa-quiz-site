@@ -1,0 +1,164 @@
+{
+  "question_id": "funmatsu-yakin1-2025-early-gakka-a-024",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B08-%E7%B2%89%E6%9C%AB%E5%86%B6%E9%87%91%EF%BC%88%E6%88%90%E5%BD%A2%E3%83%BB%E5%86%8D%E5%9C%A7%E7%B8%AE%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B08-%E7%B2%89%E6%9C%AB%E5%86%B6%E9%87%91%EF%BC%88%E6%88%90%E5%BD%A2%E3%83%BB%E5%86%8D%E5%9C%A7%E7%B8%AE%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "ダイス鋼を使用して金型を作る場合、一般に、ダイは60HRC以上、上下パンチは55～60HRCになるように硬度差をつける。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "ダイを60エイチアールシー以上、上下パンチを55から60とする記述は正しいですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。ダイとパンチの硬さ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ダイス鋼を使用して金型を作る場合、一般に、ダイは60エイチアールシー以上、上下パンチは55から60エイチアールシーになるように硬度差をつける。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる、正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ、誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ダイを60エイチアールシー以上、上下パンチを55から60とする記述は正しいですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる。ダイを60エイチアールシー以上、上下のパンチを55から60にする硬さの組合せです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "reason-6",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "記述は「ダイを60以上、上下のパンチを55から60にする」でした。ダイは粉を入れる外側の型で、パンチは粉を上下から押す部品です。ダイの内側は粉がこすれるので、すり減りにくい硬さが求められます。エイチアールシーはロックウェル硬さの値です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "設問のダイス鋼では、ダイとパンチに必要な硬さを別々に定めます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "ダイは60HRC以上、上下パンチは55～60HRC",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-6"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "ダイは60HRC以上、上下パンチは55～60HRC",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-6"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "~",
+      "meaning": "演算、前後関係又は範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "HRC",
+      "meaning": "略語、元素記号又は項目の読み",
+      "reading": "エイチアールシー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-6",
+      "kind": "table",
+      "title": "ダイス鋼の金型の硬さ",
+      "rows": [
+        [
+          "ダイ",
+          "60 HRC以上"
+        ],
+        [
+          "上下パンチ",
+          "55〜60 HRC"
+        ]
+      ],
+      "caption": "粉と接するダイの内側は摩耗を抑える"
+    }
+  ]
+}

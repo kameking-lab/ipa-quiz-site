@@ -1,0 +1,346 @@
+{
+  "question_id": "khk-hanbai2-2026-annual-houki-q1",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8KX.pdf",
+    "answer_url": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "次の記述のうち、正しいものはどれか。\n\nイ.高圧ガス保安法は、高圧ガスによる災害を防止して公共の安全を確保する目的のため、高圧ガスの製造、貯蔵、販売及び移動を規制することのみを定めている。\n\nロ.収容定員 300 人以上である劇場は、液化石油ガス保安規則に定める第一種保安物件である。\n\nハ.圧力が 0.2 メガパスカルとなる場合の温度が 35 度以下である液化ガスは、現在の圧力が 0.1メガパスカルであっても、高圧ガスである。",
+    "conditions": [
+      "この問題は、令和8年4月1日現在施行されている高圧ガス保安法に係る法令に基づく。経済産業大臣が危険のおそれがないと認めた場合等における規定は適用しない。「都道府県知事等」とは、都道府県知事又は高圧ガス保安法に関する事務を処理する指定都市の長をいう。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ロ"
+      },
+      {
+        "label_official": "2",
+        "text": "ハ"
+      },
+      {
+        "label_official": "3",
+        "text": "イ、ロ"
+      },
+      {
+        "label_official": "4",
+        "text": "ロ、ハ"
+      },
+      {
+        "label_official": "5",
+        "text": "イ、ロ、ハ"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "高圧ガス保安法などに関して、正しい組合せを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。高圧ガス保安法の目的と定義。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "condition",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "この問題は、令和8年4月1日現在施行されている高圧ガス保安法に係る法令に基づく。経済産業大臣が危険のおそれがないと認めた場合等における規定は適用しない。都道府県知事等とは、都道府県知事又は高圧ガス保安法に関する事務を処理する指定都市の長をいう。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述のうち、正しいものはどれか。記述イ。高圧ガス保安法は、高圧ガスによる災害を防止して公共の安全を確保する目的のため、高圧ガスの製造、貯蔵、販売及び移動を規制することのみを定めている。記述ロ。収容定員300人以上である劇場は、液化石油ガス保安規則に定める第一種保安物件である。記述ハ。圧力がゼロ点ニメガパスカルとなる場合の温度が35度以下である液化ガスは、現在の圧力がゼロ点イチメガパスカルであっても、高圧ガスである。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。記述ロ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。記述ハ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。記述イ、記述ロ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。記述ロ、記述ハ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。記述イ、記述ロ、記述ハ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "高圧ガス保安法などに関して、正しい組合せを一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。ロの劇場と、ハの液化ガスの記述が正しい組合せです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "ロの「定員300人以上の劇場」は、多くの人が集まるため保護する対象で、第1種保安物件に入ります。ハは「35度以下で圧力がゼロ点ニメガパスカルになる液化ガス」でした。今の圧力だけを見るのでなく、その圧力に達する温度で判断する条件です。イは「規制は製造、貯蔵、販売、移動のみ」でした。消費や容器の取扱いも対象で、事業者自らが安全を守る活動も促します。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "法律の範囲は「のみ」に注意し、液化ガスの判定では圧力と温度をセットで見ます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ロ",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ハ",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "イ、ロ",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "ロ、ハ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "イ、ロ、ハ",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "「",
+      "meaning": "引用・項目の囲み",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "引用・項目の囲み",
+      "reading": ""
+    },
+    {
+      "literal": "イ",
+      "meaning": "記述のラベル",
+      "reading": "記述イ。"
+    },
+    {
+      "literal": "ロ",
+      "meaning": "記述のラベル",
+      "reading": "記述ロ。"
+    },
+    {
+      "literal": "ハ",
+      "meaning": "記述のラベル",
+      "reading": "記述ハ。"
+    },
+    {
+      "literal": "0.2",
+      "meaning": "小数",
+      "reading": "ゼロ点ニ"
+    },
+    {
+      "literal": "0.1",
+      "meaning": "小数",
+      "reading": "ゼロ点イチ"
+    },
+    {
+      "literal": "\n",
+      "meaning": "改行",
+      "reading": "。"
+    },
+    {
+      "literal": " ",
+      "meaning": "文字間の空白",
+      "reading": ""
+    },
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "4番"
+    },
+    {
+      "literal": "5",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "5番"
+    },
+    {
+      "literal": "MPa",
+      "meaning": "単位",
+      "reading": "メガパスカル"
+    },
+    {
+      "literal": "・",
+      "meaning": "語や項目の区切り",
+      "reading": "、"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "記述ロ。正しい。液化石油ガス保安規則でも、収容定員300人以上の劇場は第一種保安物件に含まれます。記述ハ。正しい。35度以下で圧力0.2 MPaとなる液化ガスは高圧ガスに当たります。現在の圧力が0.1 MPaでも対象外にはなりません。記述イ。誤り。法の目的には、消費や容器の取扱いの規制、自主保安活動の促進も含まれます。製造・貯蔵・販売・移動のみとは定めていない。",
+      "source": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8KX.pdf"
+    },
+    {
+      "claim": "記述ロ。正しい。液化石油ガス保安規則でも、収容定員300人以上の劇場は第一種保安物件に含まれます。記述ハ。正しい。35度以下で圧力0.2 MPaとなる液化ガスは高圧ガスに当たります。現在の圧力が0.1 MPaでも対象外にはなりません。記述イ。誤り。法の目的には、消費や容器の取扱いの規制、自主保安活動の促進も含まれます。製造・貯蔵・販売・移動のみとは定めていない。",
+      "source": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+    },
+    {
+      "claim": "記述ロ。正しい。液化石油ガス保安規則でも、収容定員300人以上の劇場は第一種保安物件に含まれます。記述ハ。正しい。35度以下で圧力0.2 MPaとなる液化ガスは高圧ガスに当たります。現在の圧力が0.1 MPaでも対象外にはなりません。記述イ。誤り。法の目的には、消費や容器の取扱いの規制、自主保安活動の促進も含まれます。製造・貯蔵・販売・移動のみとは定めていない。",
+      "source": "https://laws.e-gov.go.jp/law/326AC0000000204_20251001_507AC0000000044"
+    },
+    {
+      "claim": "記述ロ。正しい。液化石油ガス保安規則でも、収容定員300人以上の劇場は第一種保安物件に含まれます。記述ハ。正しい。35度以下で圧力0.2 MPaとなる液化ガスは高圧ガスに当たります。現在の圧力が0.1 MPaでも対象外にはなりません。記述イ。誤り。法の目的には、消費や容器の取扱いの規制、自主保安活動の促進も含まれます。製造・貯蔵・販売・移動のみとは定めていない。",
+      "source": "https://laws.e-gov.go.jp/law/341M50000400050_20250801_507M60000400057"
+    },
+    {
+      "claim": "記述ロ。正しい。液化石油ガス保安規則でも、収容定員300人以上の劇場は第一種保安物件に含まれます。記述ハ。正しい。35度以下で圧力0.2 MPaとなる液化ガスは高圧ガスに当たります。現在の圧力が0.1 MPaでも対象外にはなりません。記述イ。誤り。法の目的には、消費や容器の取扱いの規制、自主保安活動の促進も含まれます。製造・貯蔵・販売・移動のみとは定めていない。",
+      "source": "https://laws.e-gov.go.jp/law/341M50000400052_20251001_507M60000400065"
+    },
+    {
+      "claim": "記述ロ。正しい。液化石油ガス保安規則でも、収容定員300人以上の劇場は第一種保安物件に含まれます。記述ハ。正しい。35度以下で圧力0.2 MPaとなる液化ガスは高圧ガスに当たります。現在の圧力が0.1 MPaでも対象外にはなりません。記述イ。誤り。法の目的には、消費や容器の取扱いの規制、自主保安活動の促進も含まれます。製造・貯蔵・販売・移動のみとは定めていない。",
+      "source": "https://laws.e-gov.go.jp/law/326AC0000000204"
+    },
+    {
+      "claim": "記述ロ。正しい。液化石油ガス保安規則でも、収容定員300人以上の劇場は第一種保安物件に含まれます。記述ハ。正しい。35度以下で圧力0.2 MPaとなる液化ガスは高圧ガスに当たります。現在の圧力が0.1 MPaでも対象外にはなりません。記述イ。誤り。法の目的には、消費や容器の取扱いの規制、自主保安活動の促進も含まれます。製造・貯蔵・販売・移動のみとは定めていない。",
+      "source": "https://laws.e-gov.go.jp/law/341M50000400052"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "高圧ガス保安法の範囲と判定",
+      "rows": [
+        [
+          "イ",
+          "消費・容器の取扱いも規制"
+        ],
+        [
+          "ロ",
+          "定員300人以上の劇場は第1種保安物件"
+        ],
+        [
+          "ハ",
+          "0.2 MPaになる温度が35℃以下かを確認"
+        ]
+      ],
+      "caption": "液化ガスは現在の圧力だけで判断しない"
+    }
+  ]
+}

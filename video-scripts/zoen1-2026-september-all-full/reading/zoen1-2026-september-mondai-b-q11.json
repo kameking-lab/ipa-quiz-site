@@ -1,0 +1,216 @@
+{
+  "question_id": "zoen1-2026-september-mondai-b-q11",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907z_mondaib.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907z_seitou.pdf"
+  },
+  "original": {
+    "prompt": "建設工事における品質管理に関する記述のうち，適当でないものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "品質標準は，施工に際して実現しようとする品質の目標であり，設計品質に対して余裕のある設定としなければならない。"
+      },
+      {
+        "label_official": "2",
+        "text": "ヒストグラムは，データが規格値を満足しているかどうかを確かめるものとして用いられる。"
+      },
+      {
+        "label_official": "3",
+        "text": "管理図は，一般に工程の安定性を判定するために使用され，点の並び方にかかわらず，点が全て管理限界線内にあれば，工程が安定している状態にあると判定される。"
+      },
+      {
+        "label_official": "4",
+        "text": "管理しようとする品質特性は，最終品質（設計品質）に影響を及ぼすと考えられるもののうち，できるだけ工程の初期で測定できるもの，または，早期に結果が得られるものがよい。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "建設工事における品質管理に関する記述のうち、適当でないものはどれか。一つ選びます。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。建設工事の品質管理。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建設工事における品質管理に関する記述のうち、適当でないものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。品質標準は、施工に際して実現しようとする品質の目標であり、設計品質に対して余裕のある設定としなければならない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ヒストグラムは、データが規格値を満足しているかどうかを確かめるものとして用いられる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。管理図は、一般に工程の安定性を判定するために使用され、点の並び方にかかわらず、点が全て管理限界線内にあれば、工程が安定している状態にあると判定される。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。管理しようとする品質特性は、最終品質、設計品質、に影響を及ぼすと考えられるもののうち、できるだけ工程の初期で測定できるもの、または、早期に結果が得られるものがよい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建設工事における品質管理に関する記述のうち、適当でないものはどれか。一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。管理図の点が限界の内側にあれば、並び方にかかわらず安定とする記述が誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "管理図で点が限界の内側なら、並び方にかかわらず安定だとする内容でした。管理図の点は、測った順番に並びます。限界を超えなくても連続して上がったり、中心より上に集まったりすれば、工程の変化を疑います。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は設計で求める品質を満たせるよう、施工の目標に余裕を持たせる内容でした。測定のばらつきも見込んで決めます。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番のヒストグラムは測定値の分布を表示します。規格の上下の線を重ねると、範囲から外れる値を確認できます。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は結果が早く分かる品質特性を選ぶ内容でした。施工中の早い段階で測ると、不具合を修正しやすくなります。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "管理図は、限界を超えていないかと、時間に沿った偏りや変化の両方を見ます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "品質標準は，施工に際して実現しようとする品質の目標であり，設計品質に対して余裕のある設定としなければならない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ヒストグラムは，データが規格値を満足しているかどうかを確かめるものとして用いられる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "点の並び方にかかわらず",
+      "error_span": "点の並び方にかかわらず",
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "管理しようとする品質特性は，最終品質（設計品質）に影響を及ぼすと考えられるもののうち，できるだけ工程の初期で測定できるもの，または，早期に結果が得られるものがよい。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "工程が安定しているかの確認",
+      "caption": "点の位置と並びの両方を見る",
+      "rows": [
+        [
+          "限界の確認",
+          "点が管理限界を超えていないか"
+        ],
+        [
+          "並びの確認",
+          "片側への偏りや連続した上昇・下降がないか"
+        ]
+      ],
+      "after_segment": "reason-9"
+    }
+  ]
+}

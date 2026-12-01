@@ -1,0 +1,219 @@
+{
+  "question_id": "kyoin-tokyo-2026-annual-senmon-18",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kyoinsaiyopr.metro.tokyo.lg.jp/recruit/exam_r8/%E5%95%8F%E9%A1%8C/%E5%B0%8F%E5%AD%A6%E6%A0%A1%E5%85%A8%E7%A7%91.pdf",
+    "answer_url": "https://www.kyoinsaiyopr.metro.tokyo.lg.jp/recruit/exam_r8/%E6%AD%A3%E7%AD%94%E8%A1%A8/%E5%B0%8F%E5%AD%A6%E6%A0%A1%E5%85%A8%E7%A7%91.pdf"
+  },
+  "original": {
+    "prompt": "次の記述ア～ウは、それぞれ三色食品群のいずれかの食品群に関するものである。ア～ウと、食品群との組合せとして適切なものは、下の1～4のうちのどれか。\n\nア　ごはん、パン、マヨネーズが含まれる。\nイ　魚、肉、卵が含まれる。\nウ　にんじん、トマト、きのこが含まれる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ア：黄群　イ：赤群　ウ：緑群"
+      },
+      {
+        "label_official": "2",
+        "text": "ア：黄群　イ：緑群　ウ：赤群"
+      },
+      {
+        "label_official": "3",
+        "text": "ア：赤群　イ：黄群　ウ：緑群"
+      },
+      {
+        "label_official": "4",
+        "text": "ア：緑群　イ：赤群　ウ：黄群"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "記述アからウと三色食品群の組合せとして、適切なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。三色食品群。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述アからウは、それぞれ三色食品群のいずれかの食品群に関するものである。アからウと、食品群との組合せとして適切なものは、下の1から4のうちのどれか。記述ア。ごはん、パン、マヨネーズが含まれる。記述イ。魚、肉、卵が含まれる。記述ウ。にんじん、トマト、きのこが含まれる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。アは、黄群、イは、赤群、ウは、緑群。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。アは、黄群、イは、緑群、ウは、赤群。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。アは、赤群、イは、黄群、ウは、緑群。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。アは、緑群、イは、赤群、ウは、黄群。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "記述アからウと三色食品群の組合せとして、適切なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。アが黄群、イが赤群、ウが緑群です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、ごはんやパンなどが黄、魚や肉や卵は赤、野菜やきのこは緑という組合せです。この分け方は見た目の色で決めません。黄は主に体を動かすエネルギー、赤は体を作る材料、緑は体の調子を整える働きです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "食品の色ではなく、体の中での主な役割で分類します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "ア：黄群　イ：赤群　ウ：緑群",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ア：黄群　イ：緑群　ウ：赤群",
+      "error_span": "ア：黄群　イ：緑群　ウ：赤群",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ア：赤群　イ：黄群　ウ：緑群",
+      "error_span": "ア：赤群　イ：黄群　ウ：緑群",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ア：緑群　イ：赤群　ウ：黄群",
+      "error_span": "ア：緑群　イ：赤群　ウ：黄群",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ア",
+      "meaning": "記述のラベル",
+      "reading": "記述ア。"
+    },
+    {
+      "literal": "イ",
+      "meaning": "記述のラベル",
+      "reading": "記述イ。"
+    },
+    {
+      "literal": "ウ",
+      "meaning": "記述のラベル",
+      "reading": "記述ウ。"
+    },
+    {
+      "literal": "~",
+      "meaning": "範囲",
+      "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "3色の食品群と主な働き",
+      "rows": [
+        [
+          "黄群",
+          "エネルギー／ごはん・パン・油脂"
+        ],
+        [
+          "赤群",
+          "体を作る／魚・肉・卵"
+        ],
+        [
+          "緑群",
+          "体の調子を整える／野菜・きのこ"
+        ]
+      ],
+      "caption": "食品の見た目の色とは別",
+      "after_segment": "reason-main"
+    }
+  ]
+}

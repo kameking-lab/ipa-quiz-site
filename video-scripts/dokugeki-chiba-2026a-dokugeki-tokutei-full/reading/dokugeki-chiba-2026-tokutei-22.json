@@ -1,0 +1,299 @@
+{
+  "question_id": "dokugeki-chiba-2026-tokutei-22",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.chiba.lg.jp/yakumu/dokugeki/documents/r8mondai3-tokutei.pdf",
+    "answer_url": "https://www.pref.chiba.lg.jp/yakumu/dokugeki/documents/r8kaitou3-tokutei.pdf"
+  },
+  "original": {
+    "prompt": "問２ 次の各設問に答えなさい。\n\n（22）3.0mol/L 硫酸10.0mL を過不足なく中和するために必要な4.0mol/L 水\n酸化カルシウム水溶液は何mLか。正しいものを下欄から一つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "5.0mL"
+      },
+      {
+        "label_official": "2",
+        "text": "7.5mL"
+      },
+      {
+        "label_official": "3",
+        "text": "10.0mL"
+      },
+      {
+        "label_official": "4",
+        "text": "12.5mL"
+      },
+      {
+        "label_official": "5",
+        "text": "15.0mL"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "硫酸を過不足なく中和する水酸化カルシウム水溶液は何ミリリットルか。一つ選びます。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。硫酸の中和。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "3.0モル毎リットル、硫酸10.0ミリリットル、を過不足なく中和するために必要な4.0モル毎リットル、水酸化カルシウム水溶液は何ミリリットルか。正しいものを選択肢から一つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。5.0ミリリットル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。7.5ミリリットル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。10.0ミリリットル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。12.5ミリリットル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。15.0ミリリットル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "硫酸を過不足なく中和する水酸化カルシウム水溶液は何ミリリットルか。一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。硫酸と水酸化カルシウムは同じモル数で反応します。必要な体積は7.5ミリリットルです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "7.5ミリリットルです。条件は硫酸が1リットル当たり3.0モルで10.0ミリリットル、水酸化カルシウムは1リットル当たり4.0モルです。硫酸は1分子分で水素イオンを2個出します。相手も1単位で水酸化物イオンを2個出すので、モル数は1対1です。硫酸は3.0に0.0100を掛けて0.030モルです。0.030を4.0で割ると0.0075リットルです。ミリリットルに直すと7.5です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "summary-11",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "酸と塩基が反応する比を確かめてから、モル数を水溶液の体積に直します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "5.0mL",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "7.5mL",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "10.0mL",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "12.5mL",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "15.0mL",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mol/L",
+      "meaning": "単位",
+      "reading": "モル毎リットル"
+    },
+    {
+      "literal": "mL",
+      "meaning": "単位",
+      "reading": "ミリリットル"
+    },
+    {
+      "literal": "mol",
+      "meaning": "単位",
+      "reading": "モル"
+    },
+    {
+      "literal": ":",
+      "meaning": "記号の読み",
+      "reading": "対"
+    },
+    {
+      "literal": "H₂SO₄+Ca(OH)₂→CaSO₄+2H₂O",
+      "meaning": "式・略語の読み",
+      "reading": "硫酸と水酸化カルシウムが反応して、硫酸カルシウムと水ができます"
+    },
+    {
+      "literal": "L",
+      "meaning": "単位",
+      "reading": "リットル"
+    },
+    {
+      "literal": "=",
+      "meaning": "記号の読み",
+      "reading": "イコール"
+    },
+    {
+      "literal": "×",
+      "meaning": "記号の読み",
+      "reading": "かける"
+    },
+    {
+      "literal": "÷",
+      "meaning": "記号の読み",
+      "reading": "割る"
+    },
+    {
+      "literal": "₂",
+      "meaning": "化学式の原子数",
+      "reading": "2"
+    },
+    {
+      "literal": "Ca",
+      "meaning": "略語・元素記号の読み",
+      "reading": "シー、エー"
+    },
+    {
+      "literal": "OH",
+      "meaning": "英字・式・略語の読み",
+      "reading": "オーエイチ"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "中和に必要な体積",
+      "caption": "酸と塩基の物質量の比は1対1",
+      "rows": [
+        [
+          "硫酸の物質量",
+          "3.0 mol/L × 0.0100 L = 0.030 mol"
+        ],
+        [
+          "塩基の物質量",
+          "硫酸と同じ0.030 mol"
+        ],
+        [
+          "求める体積",
+          "0.030 mol ÷ 4.0 mol/L = 0.0075 L = 7.5 mL"
+        ]
+      ],
+      "pinned_numbers": [
+        "3.0 mol/L（硫酸）",
+        "10.0 mL（硫酸）",
+        "4.0 mol/L（水酸化カルシウム）"
+      ],
+      "progressive": true,
+      "after_segment": "reason-10"
+    }
+  ]
+}

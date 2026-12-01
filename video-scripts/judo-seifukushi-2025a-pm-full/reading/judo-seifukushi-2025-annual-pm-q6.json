@@ -1,0 +1,236 @@
+{
+  "question_id": "judo-seifukushi-2025-annual-pm-q6",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.zaijusei.com/doc/2026_34_gogo.pdf#page=6",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken16/dl/seitou.pdf#page=2",
+    "question_path": "data/questions/judo-seifukushi/questions.json"
+  },
+  "original": {
+    "prompt": "肥満によって発がんリスクが上がるのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "肺がん"
+      },
+      {
+        "label_official": "2",
+        "text": "胃がん"
+      },
+      {
+        "label_official": "3",
+        "text": "大腸がん"
+      },
+      {
+        "label_official": "4",
+        "text": "食道がん"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "肥満によって発がんリスクが上がるのはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。肥満と発がんリスク。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "肥満によって発がんリスクが上がるのはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、肺がん。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、胃がん。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、大腸がん。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、食道がん。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "肥満によって発がんリスクが上がるのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。大腸がんです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "本問の公式正答は3、大腸がん、です。肥満は大腸がんの発症リスク上昇と関連します。ただし、米国国立がん研究所、エヌシーアイ、は食道腺がんや胃上部のがんも肥満と関連するがんに挙げています。したがって、公式採点では3を選びますが、胃がん、食道がん全般が肥満と無関係だと覚えてはいけません。部位や組織型が指定されていない肢2、4との排他的な区別までは、この資料で確定できません。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。本問の公式正答ではありません。エヌシーアイが肥満との関連について一貫した根拠を示しているがんの一覧に、肺がんは含まれていません。このことだけで、あらゆる条件で関連がないと断定はしません。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。本問の公式正答ではありません。ただし、胃がんを一括して肥満と無関係とはいえません。エヌシーアイは胃上部のがんを肥満と関連するがんに挙げており、部位を区別する必要があります。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。本問の公式正答ではありません。ただし、食道腺がんには肥満との関連があります。食道がんを組織型で区別せず、すべて肥満と無関係と説明することはできません。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "肥満は大腸がんの発症リスク上昇と関連します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "肺がん",
+      "error_span": "肺がん",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "胃がん",
+      "error_span": "胃がん",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "大腸がん",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-9"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "食道がん",
+      "error_span": "食道がん",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "NCI",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "エヌシーアイ"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "本問の公式正答は3（大腸がん）です。肥満は大腸がんの発症リスク上昇と関連します。ただし、米国国立がん研究所（NCI）は食道腺がんや胃上部のがんも肥満と関連するがんに挙げています。したがって、公式採点では3を選びますが、胃がん・食道がん全般が肥満と無関係だと覚えてはいけません。部位や組織型が指定されていない肢2・4との排他的な区別までは、この資料で確定できません。",
+      "source": "https://www.cancer.gov/about-cancer/causes-prevention/risk/obesity/obesity-fact-sheet"
+    }
+  ]
+}

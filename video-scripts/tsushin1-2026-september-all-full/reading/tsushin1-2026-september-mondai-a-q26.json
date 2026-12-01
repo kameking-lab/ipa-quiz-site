@@ -1,0 +1,209 @@
+{
+  "question_id": "tsushin1-2026-september-mondai-a-q26",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907e_mondaia.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907e_seitou.pdf"
+  },
+  "original": {
+    "prompt": "無線通信で使用するアンテナに関する次の記述のうち，適当でないものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "八木アンテナは，1/2 波長ダイポールアンテナを放射器として中央に置き，その後方約 1/4 波長のところに反射器，前方約 1/4 波長のところに導波器を配置したアンテナである。"
+      },
+      {
+        "label_official": "2",
+        "text": "コーナレフレクタアンテナは，反射器を利用して指向性を鋭くしている。"
+      },
+      {
+        "label_official": "3",
+        "text": "オフセットパラボラアンテナは，伝搬路となるパラボラ反射鏡の前面に一次放射器を置かないことで，サイドローブ特性を改善している。"
+      },
+      {
+        "label_official": "4",
+        "text": "ブラウンアンテナは，同軸ケーブルの内部導体を 1/2 波長だけ上に伸ばして放射素子とし， 同軸ケーブルの外部導体に長さ 1/2 波長の地線を放射状に複数本付けたものである。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "無線通信で使用するアンテナに関する次の記述のうち、適当でないものはどれか。一つ選びます。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問26。無線通信用アンテナ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "無線通信で使用するアンテナに関する次の記述のうち、適当でないものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。八木アンテナは、1割る2、波長ダイポールアンテナを放射器として中央に置き、その後方約、1割る4、波長のところに反射器、前方約、1割る4、波長のところに導波器を配置したアンテナである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。コーナレフレクタアンテナは、反射器を利用して指向性を鋭くしている。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。オフセットパラボラアンテナは、伝搬路となるパラボラ反射鏡の前面に一次放射器を置かないことで、サイドローブ特性を改善している。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ブラウンアンテナは、同軸ケーブルの内部導体を、1割る2、波長だけ上に伸ばして放射素子とし、同軸ケーブルの外部導体に長さ、1割る2、波長の地線を放射状に複数本付けたものである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "無線通信で使用するアンテナに関する次の記述のうち、適当でないものはどれか。一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。ブラウンアンテナの基本形では、垂直の素子と地線は約4分の1波長です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "「放射素子も地線も2分の1波長」が誤りです。ブラウンアンテナは垂直の素子と、根元から外へ伸びる地線で構成します。基本形では、どちらの長さもおよそ4分の1波長です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の八木アンテナでは、電波を出す素子の後ろに反射器、前に導波器を置き、特定の方向に電波を強めます。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番のコーナレフレクタでは、角のある反射器で、電波がよく届く向きを絞ります。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番のオフセットパラボラは、電波を出す部分を反射鏡の正面からずらします。遮りが減り、不要な方向への放射を抑えやすくなります。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "ブラウンアンテナは、上へ伸びる棒と、その根元から放射状に広がる線を区別します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "八木アンテナは，1/2 波長ダイポールアンテナを放射器として中央に置き，その後方約 1/4 波長のところに反射器，前方約 1/4 波長のところに導波器を配置したアンテナである。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "コーナレフレクタアンテナは，反射器を利用して指向性を鋭くしている。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "オフセットパラボラアンテナは，伝搬路となるパラボラ反射鏡の前面に一次放射器を置かないことで，サイドローブ特性を改善している。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "ブラウンアンテナは，同軸ケーブルの内部導体を 1/2 波長だけ上に伸ばして放射素子とし， 同軸ケーブルの外部導体に長さ 1/2 波長の地線を放射状に複数本付けたものである。",
+      "error_span": "ブラウンアンテナは，同軸ケーブルの内部導体を 1/2 波長だけ上に伸ばして放射素子とし， 同軸ケーブルの外部導体に長さ 1/2 波長の地線を放射状に複数本付けたものである。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "/",
+      "meaning": "分数又は比の読み",
+      "reading": "割る"
+    }
+  ]
+}

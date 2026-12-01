@@ -1,0 +1,220 @@
+{
+  "question_id": "ahaki-anma-2026-annual-pm-q136",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://ahaki.or.jp/wordpress/wp-content/uploads/mondai_34_anma_pm.pdf",
+    "answer_url": "https://ahaki.or.jp/examination/data/seito_34_a.html",
+    "question_path": "data/questions/ahaki/ahaki-anma-2026.json"
+  },
+  "original": {
+    "prompt": "瘀血による腹痛の特徴はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "夜に痛みが強まる。"
+      },
+      {
+        "label_official": "2",
+        "text": "排便により軽快する。"
+      },
+      {
+        "label_official": "3",
+        "text": "痛む場所は一定しない。"
+      },
+      {
+        "label_official": "4",
+        "text": "食事により痛みが和らぐ。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "瘀血による腹痛の特徴はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問136。瘀血と腹痛。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "瘀血による腹痛の特徴はどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、夜に痛みが強まる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、排便により軽快する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、痛む場所は一定しない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、食事により痛みが和らぐ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "瘀血による腹痛の特徴はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。瘀血の痛みは、夜に強まることがあります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "「夜に痛みが強まる」です。瘀血は、東洋医学で血の巡りが滞る状態です。痛む場所が定まりやすく、刺すような痛みが夜に強くなることがあります。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の排便で軽くなる痛みは、便やガスなど腸の中の状態に影響される場合があります。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は痛む場所が移るとします。瘀血では一般に、痛む場所が定まります。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は食べると和らぐ痛みです。空腹などで悪化する痛みから考える所見です。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "夜に強まり、場所がほぼ決まっていて刺すように痛む腹痛は、瘀血の特徴です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "夜に",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-9"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "排便により軽快する。",
+      "error_span": "排便により軽快する。",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "一定しない",
+      "error_span": "一定しない",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "食事により痛みが和らぐ。",
+      "error_span": "食事により痛みが和らぐ。",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-12"
+      ]
+    }
+  ]
+}

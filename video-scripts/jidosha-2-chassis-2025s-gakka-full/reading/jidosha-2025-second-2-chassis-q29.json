@@ -1,0 +1,242 @@
+{
+  "question_id": "jidosha-2025-second-2-chassis-q29",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2025/20260322_2c.pdf#page=8",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2025/20260322_kai.pdf"
+  },
+  "original": {
+    "prompt": "「道路運送車両の保安基準」及び「道路運送車両の保安基準の細目を定める告示」に照らし、最高速度が100 km/hであり、車両総重量が車両重量の1.2倍を超え、積車状態における車両の重心の高さが空車状態における車両の重心の高さを超える四輪の小型自動車に関する次の文章の（ ）に当てはまるものとして、適切なものはどれか。空車状態において、自動車を左側及び右側に、それぞれ（ ）まで傾けた場合に転覆しないこと。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "25°"
+      },
+      {
+        "label_official": "2",
+        "text": "30°"
+      },
+      {
+        "label_official": "3",
+        "text": "35°"
+      },
+      {
+        "label_official": "4",
+        "text": "40°"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "道路運送車両の保安基準及び道路運送車両の保安基準の細目を定める告示で、転覆安定性の適切なものを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問29。小型自動車の転覆安定性。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "道路運送車両の保安基準、及び、道路運送車両の保安基準の細目を定める告示、に照らし、最高速度が100キロメートル毎時であり、車両総重量が車両重量の1.2倍を超え、積車状態における車両の重心の高さが空車状態における車両の重心の高さを超える四輪の小型自動車に関する次の文章の空欄に当てはまるものとして、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "空車状態において、自動車を左側及び右側に、それぞれ空欄まで傾けた場合に転覆しないこと。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。25度。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。30度。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。35度。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。40度。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "道路運送車両の保安基準及び道路運送車両の保安基準の細目を定める告示で、転覆安定性の適切なものを一つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-3",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。35度です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "3番は35度です。条件は、最高速度が時速100キロで、積んだときに重心が高くなり、車両総重量が車両重量の1.2倍を超える四輪小型車です。転覆しないことを確認するのは、荷物を積んでいない状態です。左右それぞれ35度まで傾けます。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "傾ける向きは左右の両側で、この問の角度は空車状態で35度です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "25°",
+      "error_span": "25°",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "30°",
+      "error_span": "30°",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "35°",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "40°",
+      "error_span": "40°",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "（ ）",
+      "meaning": "穴埋め箇所",
+      "reading": "空欄"
+    },
+    {
+      "literal": " km/h",
+      "meaning": "数量の単位",
+      "reading": "キロメートル毎時"
+    },
+    {
+      "literal": "°",
+      "meaning": "数量の単位",
+      "reading": "度"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "小型自動車の転覆安定性の判定根拠",
+      "source": "https://www.mlit.go.jp/jidosha/jidosha_fr7_000007.html"
+    },
+    {
+      "claim": "道路運送車両の保安基準における小型自動車の転覆安定性の判定根拠",
+      "source": "https://laws.e-gov.go.jp/law/326M50000800067"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "この小型車の転覆安定性",
+      "rows": [
+        [
+          "車の状態",
+          "空車"
+        ],
+        [
+          "傾ける向き",
+          "左と右のそれぞれ"
+        ],
+        [
+          "確認する角度",
+          "35°まで"
+        ]
+      ],
+      "caption": "積車時の重心などは車両を区分する条件",
+      "after_segment": "reason"
+    }
+  ]
+}

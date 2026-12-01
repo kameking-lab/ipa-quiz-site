@@ -1,0 +1,214 @@
+{
+  "question_id": "dokugeki-tokyo-2026-nougyou-26",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.hokeniryo.metro.tokyo.lg.jp/documents/d/hokeniryo/r8nougyo",
+    "answer_url": "https://www.hokeniryo.metro.tokyo.lg.jp/documents/d/hokeniryo/r8seito",
+    "law_reference_date": "2026-07-12"
+  },
+  "original": {
+    "prompt": "次の化学式の【　】で示した原子の酸化数として、正しい組合せはどれか。\n\nａ H₂【O】₂\n\nｂ 【Cr】₂O₇²⁻\n\nｃ 【Cl】₂",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ａ：－１ ／ ｂ：＋６ ／ ｃ：０"
+      },
+      {
+        "label_official": "2",
+        "text": "ａ：－１ ／ ｂ：＋３ ／ ｃ：－１"
+      },
+      {
+        "label_official": "3",
+        "text": "ａ：－２ ／ ｂ：＋３ ／ ｃ：０"
+      },
+      {
+        "label_official": "4",
+        "text": "ａ：－２ ／ ｂ：＋６ ／ ｃ：－１"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "エーの酸素、ビーのクロム、シーの塩素の酸化数の正しい組合せはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問26。原子の酸化数。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の化学式で指定した原子の酸化数の、正しい組合せはどれか。エー、エイチ2オー2の酸素原子。ビー、シーアール2オー7、電荷はマイナス2、のクロム原子。シー、シーエル2の塩素原子。",
+      "transform_codes": [
+        "oral_reference",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、エーはマイナス1、ビーはプラス6、シーは0。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、エーはマイナス1、ビーはプラス3、シーはマイナス1。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、エーはマイナス2、ビーはプラス3、シーは0。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、エーはマイナス2、ビーはプラス6、シーはマイナス1。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エーの酸素、ビーのクロム、シーの塩素の酸化数の正しい組合せはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。酸化数は、エーがマイナス1、ビーがプラス6、シーが0です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-8",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「過酸化水素の酸素がマイナス1、二クロム酸イオンのクロムがプラス6、単体の塩素が0」でした。過酸化物の酸素にはマイナス1の規則を使います。二クロム酸イオン全体はマイナス2で、酸素7個の合計はマイナス14です。残りのプラス12をクロム2個で分けます。単体の塩素の酸化数は0です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "イオンでは酸化数の合計を全体の電荷にそろえ、単体は0とします。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "ａ：－１ ／ ｂ：＋６ ／ ｃ：０",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-8"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ａ：－１ ／ ｂ：＋３ ／ ｃ：－１",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-8"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ａ：－２ ／ ｂ：＋３ ／ ｃ：０",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-8"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ａ：－２ ／ ｂ：＋６ ／ ｃ：－１",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-8"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Cr₂O₇²⁻",
+      "meaning": "二クロム酸イオンの式と電荷",
+      "reading": "シーアール2オー7、電荷はマイナス2"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "calc",
+      "title": "酸化数の求め方",
+      "rows": [
+        [
+          "過酸化水素の酸素",
+          "−1"
+        ],
+        [
+          "二クロム酸イオンのクロム",
+          "(−2 − (−14)) ÷ 2 ＝ ＋6"
+        ],
+        [
+          "単体の塩素",
+          "0"
+        ]
+      ],
+      "caption": "イオン全体の電荷と酸化数の合計が一致",
+      "pinned_numbers": [
+        "酸素 −2",
+        "酸素原子の個数",
+        "イオン全体の電荷"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,245 @@
+{
+  "question_id": "jidosha-2026-first-2-gasoline-q38",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_2g.pdf#page=14",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_kai.pdf"
+  },
+  "original": {
+    "prompt": "「道路運送車両の保安基準」及び「道路運送車両の保安基準の細目を定める告示」に照らし、四輪の小型自動車の前部霧灯に関する基準の記述として、不適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "灯光の色は、白色又は淡黄色であり、その全てが同一であること。"
+      },
+      {
+        "label_official": "2",
+        "text": "同時に3個以上点灯しないように取り付けられていること。"
+      },
+      {
+        "label_official": "3",
+        "text": "点灯操作状態を運転者席の運転者に表示する装置を備えること。"
+      },
+      {
+        "label_official": "4",
+        "text": "照明部の最外縁は、自動車の最外側から600mm以内となるように取り付けられていること。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "道路運送車両の保安基準及び道路運送車両の保安基準の細目を定める告示で、前部霧灯の不適切なものを一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問38。小型自動車の前部霧灯。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "道路運送車両の保安基準、及び、道路運送車両の保安基準の細目を定める告示、に照らし、四輪の小型自動車の前部霧灯に関する基準の記述として、不適切なものは次のうちどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。灯光の色は、白色又は淡黄色であり、その全てが同一であること。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。同時に3個以上点灯しないように取り付けられていること。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。点灯操作状態を運転者席の運転者に表示する装置を備えること。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。照明部の最外縁は、自動車の最外側から600ミリメートル以内となるように取り付けられていること。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "道路運送車両の保安基準及び道路運送車両の保安基準の細目を定める告示で、前部霧灯の不適切なものを一つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-4",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。前部霧灯の外縁を車の最外側から600ミリメートル以内とする記述です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "4番は、霧灯の外側の縁が車の外側から600ミリ以内という記述です。ここで測るのは車の横方向です。試験の条件に当たる四輪の小型自動車では、車の最外側から照明部の最外縁まで、400ミリ以内が基準です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。灯光は白または淡い黄色で、色をそろえるという記述です。左右で別々の色にはできません。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。同時に3個以上が点灯しないという記述です。3個を含めて認めないため、同時に点灯できるのは2個までです。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。運転席に点灯の操作状態を示す装置が必要という記述です。前の灯りがどう操作されているかを運転者が確認できます。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "距離を測る始点は車の最外側、終点は前部霧灯の照明部の最外縁です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "灯光の色は、白色又は淡黄色であり、その全てが同一であること。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "同時に3個以上点灯しないように取り付けられていること。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-2"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "点灯操作状態を運転者席の運転者に表示する装置を備えること。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-3"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "600mm以内",
+      "error_span": "600mm以内",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mm",
+      "meaning": "数量の単位",
+      "reading": "ミリメートル"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "道路運送車両の保安基準における小型自動車の前部霧灯の判定根拠",
+      "source": "https://laws.e-gov.go.jp/law/326M50000800067"
+    },
+    {
+      "claim": "道路運送車両の保安基準の細目を定める告示における小型自動車の前部霧灯の判定根拠",
+      "source": "https://www.mlit.go.jp/jidosha/jidosha_fr7_000007.html"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "4輪の小型自動車の前部霧灯",
+      "rows": [
+        [
+          "横方向の位置",
+          "車の最外側から400 mm以内"
+        ],
+        [
+          "色",
+          "白色または淡黄色で統一"
+        ],
+        [
+          "同時点灯",
+          "最大2個"
+        ],
+        [
+          "運転席",
+          "点灯操作状態を表示"
+        ]
+      ],
+      "caption": "400 mmの測り始めは車の最外側",
+      "after_segment": "reason"
+    }
+  ]
+}

@@ -1,0 +1,287 @@
+{
+  "question_id": "kenchikushi2-2026-annual-III-q6",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/R8_2k_3_4.pdf",
+    "answer_url": "https://www.jaeic.or.jp/.assets/R08_2k_gokakukizyun.pdf",
+    "paper_page": 5,
+    "question_path": "data/qualification-staging/kenchikushi2/2026-III.ts",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "図のような長さL(m)の柱(材端条件は、一端自由、他端固定とする。)に圧縮力Pが作用したとき、次のLとIとの組合せのうち、弾性座屈荷重が最も大きくなるものはどれか。ただし、Iは断面二次モーメントの最小値とし、それぞれの柱は同一の材質で、断面は一様とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "L：2 m、I：2×10⁻⁵ m⁴"
+      },
+      {
+        "label_official": "2",
+        "text": "L：3 m、I：4×10⁻⁵ m⁴"
+      },
+      {
+        "label_official": "3",
+        "text": "L：4 m、I：8×10⁻⁵ m⁴"
+      },
+      {
+        "label_official": "4",
+        "text": "L：5 m、I：15×10⁻⁵ m⁴"
+      },
+      {
+        "label_official": "5",
+        "text": "L：6 m、I：18×10⁻⁵ m⁴"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "柱の長さと断面二次モーメントの組合せで、弾性座屈荷重が最も大きいものはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。弾性座屈。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図のような長さエル、単位はメートル、の柱、材端条件は、一端自由、他端固定とする。に圧縮力ピーが作用したとき、次のエルとアイとの組合せのうち、弾性座屈荷重が最も大きくなるものはどれか。ただし、アイは断面二次モーメントの最小値とし、それぞれの柱は同一の材質で、断面は一様とする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-4",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "柱の下端は固定で、上端は自由です。上端から真下に軸方向圧縮力ピーがかかります。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、エル、2メートル、アイ、2かける10のマイナス5乗エムの4乗。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、エル、3メートル、アイ、4かける10のマイナス5乗エムの4乗。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、エル、4メートル、アイ、8かける10のマイナス5乗エムの4乗。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、エル、5メートル、アイ、15かける10のマイナス5乗エムの4乗。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、エル、6メートル、アイ、18かける10のマイナス5乗エムの4乗。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "柱の長さと断面二次モーメントの組合せで、弾性座屈荷重が最も大きいものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-11",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。エル、5メートル、アイ、15かける10のマイナス5乗エムの4乗です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "オイラー座屈荷重では、分子が円周率の2乗、ヤング率、断面二次モーメントの積で、分母が有効長の2乗です。この支持条件では有効長は柱の長さの2倍です。材質と支持条件は共通なので、断面二次モーメントを柱の長さの2乗で割って比べます。指数の10のマイナス5乗を共通にすると、順に0.500、約0.444、0.500、0.600、0.500なので、4番が最大です。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "材質と支持が同じなら、断面二次モーメントと長さの2乗との比で比べます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "L：2 m、I：2×10⁻⁵ m⁴",
+      "error_span": "L：2 m、I：2×10⁻⁵ m⁴",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "L：3 m、I：4×10⁻⁵ m⁴",
+      "error_span": "L：3 m、I：4×10⁻⁵ m⁴",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "L：4 m、I：8×10⁻⁵ m⁴",
+      "error_span": "L：4 m、I：8×10⁻⁵ m⁴",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "L：5 m、I：15×10⁻⁵ m⁴",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "L：6 m、I：18×10⁻⁵ m⁴",
+      "error_span": "L：6 m、I：18×10⁻⁵ m⁴",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m",
+      "meaning": "測定単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "L",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "エル"
+    },
+    {
+      "literal": "P",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "ピー"
+    },
+    {
+      "literal": "I",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "アイ"
+    },
+    {
+      "literal": "⁻⁵",
+      "meaning": "指数",
+      "reading": "のマイナス5乗"
+    },
+    {
+      "literal": "⁴",
+      "meaning": "指数",
+      "reading": "の4乗"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "かける"
+    },
+    {
+      "literal": "m",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "エム"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ]
+}

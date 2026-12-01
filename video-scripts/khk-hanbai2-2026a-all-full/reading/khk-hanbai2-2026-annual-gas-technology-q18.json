@@ -1,0 +1,343 @@
+{
+  "question_id": "khk-hanbai2-2026-annual-gas-technology-q18",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8KY.pdf",
+    "answer_url": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+  },
+  "original": {
+    "prompt": "バルク供給方式の設備に関する次の記述のうち、正しいものはどれか。\n\nイ.新型バルクローリは、充てん作業中にローリの操作箱内で規定値以上のLPガス濃度を検出した場合に充てんを自動的に停止する機能を有している。\n\nロ.新型バルクローリには、誤発進防止装置が設けてある。\n\nハ.新型バルクローリは、充てん作業中、操作箱(附属品操作箱)が開くと、充てんを自動的に停止する機能を有している。\n\nニ.バルク貯槽の安全弁を連結弁方式の元弁から取り外す際、元弁はあらかじめ手動で閉止する必要がある。",
+    "conditions": [
+      "問題中において特に記述のない場合、圧力は絶対圧力で表す。「標準状態」は温度0 ℃、圧力0.1013 MPa（絶対圧力）の状態を表す。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "イ、ロ"
+      },
+      {
+        "label_official": "2",
+        "text": "イ、ハ"
+      },
+      {
+        "label_official": "3",
+        "text": "ロ、ニ"
+      },
+      {
+        "label_official": "4",
+        "text": "イ、ロ、ハ"
+      },
+      {
+        "label_official": "5",
+        "text": "ロ、ハ、ニ"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "バルク供給方式の設備について、正しい組合せを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。バルク供給方式の設備。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "condition",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "問題中において特に記述のない場合、圧力は絶対圧力で表す。標準状態は温度0度、圧力ゼロ点イチゼロイチサンメガパスカル、絶対圧力、の状態を表す。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "バルク供給方式の設備に関する次の記述のうち、正しいものはどれか。記述イ。新型バルクローリは、充てん作業中にローリの操作箱内で規定値以上のエルピーガス濃度を検出した場合に充てんを自動的に停止する機能を有している。記述ロ。新型バルクローリには、誤発進防止装置が設けてある。記述ハ。新型バルクローリは、充てん作業中、操作箱、附属品操作箱、が開くと、充てんを自動的に停止する機能を有している。記述ニ。バルク貯槽の安全弁を連結弁方式の元弁から取り外す際、元弁はあらかじめ手動で閉止する必要がある。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。記述イ、記述ロ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。記述イ、記述ハ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。記述ロ、記述ニ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。記述イ、記述ロ、記述ハ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。記述ロ、記述ハ、記述ニ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "バルク供給方式の設備について、正しい組合せを一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。イの濃度を検知したときの停止、ロの誤発進防止、ハの操作箱を開けたときの停止が正しい組合せです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "イは「操作箱のガス濃度が規定値に達すると充てんを止める」でした。ガスが漏れた状態で作業が続くのを防ぎます。ロの「誤発進防止装置がある」は、充てん作業が終わる前に車が動くのを防ぐ仕組みです。ハの「附属品操作箱が開くと自動停止する」も、新型ローリの保安機能です。ニは「連結弁方式の元弁を事前に手動で閉じる」でした。設問の方式は、安全弁を外す動作に連動して元弁が閉じる構造です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ローリの自動停止と誤発進防止、貯槽の元弁が閉じる仕組みを分けて考えます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "イ、ロ",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "イ、ハ",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ロ、ニ",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "イ、ロ、ハ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "ロ、ハ、ニ",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "MPa",
+      "meaning": "単位",
+      "reading": "メガパスカル"
+    },
+    {
+      "literal": "℃",
+      "meaning": "単位",
+      "reading": "度"
+    },
+    {
+      "literal": "0.1013",
+      "meaning": "小数",
+      "reading": "ゼロ点イチゼロイチサン"
+    },
+    {
+      "literal": "「",
+      "meaning": "引用・項目の囲み",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "引用・項目の囲み",
+      "reading": ""
+    },
+    {
+      "literal": "(",
+      "meaning": "補足の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "補足の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": " ",
+      "meaning": "文字間の空白",
+      "reading": ""
+    },
+    {
+      "literal": "イ",
+      "meaning": "記述のラベル",
+      "reading": "記述イ。"
+    },
+    {
+      "literal": "ロ",
+      "meaning": "記述のラベル",
+      "reading": "記述ロ。"
+    },
+    {
+      "literal": "ハ",
+      "meaning": "記述のラベル",
+      "reading": "記述ハ。"
+    },
+    {
+      "literal": "ニ",
+      "meaning": "記述のラベル",
+      "reading": "記述ニ。"
+    },
+    {
+      "literal": "LP",
+      "meaning": "略語または記号",
+      "reading": "エルピー"
+    },
+    {
+      "literal": "\n",
+      "meaning": "改行",
+      "reading": "。"
+    },
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "4番"
+    },
+    {
+      "literal": "5",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "5番"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "記述イ。正しい。新型バルクローリには操作箱内のガス濃度を検知し、規定値以上なら充てんを自動停止する機能があります。記述ロ。正しい。充てん中の誤発進を防ぐため、ローリには誤発進防止装置を設けている。記述ハ。正しい。充てん作業中に附属品操作箱が開いた場合も、自動停止する機能を備えている。記述ニ。誤り。連結弁方式の元弁は安全弁を取り外す操作に伴って閉止する構造です。あらかじめ手動で元弁を閉じるとの説明は異なる。",
+      "source": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8KY.pdf"
+    },
+    {
+      "claim": "記述イ。正しい。新型バルクローリには操作箱内のガス濃度を検知し、規定値以上なら充てんを自動停止する機能があります。記述ロ。正しい。充てん中の誤発進を防ぐため、ローリには誤発進防止装置を設けている。記述ハ。正しい。充てん作業中に附属品操作箱が開いた場合も、自動停止する機能を備えている。記述ニ。誤り。連結弁方式の元弁は安全弁を取り外す操作に伴って閉止する構造です。あらかじめ手動で元弁を閉じるとの説明は異なる。",
+      "source": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "バルク供給の安全機能",
+      "rows": [
+        [
+          "操作箱のガス濃度が上昇",
+          "充てんを自動停止"
+        ],
+        [
+          "充てん作業中に操作箱が開く",
+          "充てんを自動停止"
+        ],
+        [
+          "誤発進防止",
+          "作業中の車両の移動を防ぐ"
+        ],
+        [
+          "連結弁方式",
+          "安全弁を外す動作に連動"
+        ]
+      ],
+      "caption": "何をきっかけに作動するかに注目"
+    }
+  ]
+}

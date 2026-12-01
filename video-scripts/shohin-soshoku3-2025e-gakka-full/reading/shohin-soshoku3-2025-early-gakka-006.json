@@ -1,0 +1,153 @@
+{
+  "question_id": "shohin-soshoku3-2025-early-gakka-006",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-D26-%E5%95%86%E5%93%81%E8%A3%85%E9%A3%BE%E5%B1%95%E7%A4%BA%EF%BC%88%E5%95%86%E5%93%81%E8%A3%85%E9%A3%BE%E5%B1%95%E7%A4%BA%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-D26-%E5%95%86%E5%93%81%E8%A3%85%E9%A3%BE%E5%B1%95%E7%A4%BA%EF%BC%88%E5%95%86%E5%93%81%E8%A3%85%E9%A3%BE%E5%B1%95%E7%A4%BA%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "アイドマ(AIDMA)の法則は、消費者が商品に注目し、購買に至るまでの心理移行の過程を表したものである。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "購買までの心理についての記述は正しいですか、誤っていますか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。購買までの心理。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アイドマの法則は、消費者が商品に注目し、購買に至るまでの心理移行の過程を表したものである。",
+      "transform_codes": [
+        "oral_reference",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる、正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ、誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "購買までの心理についての記述は正しいですか、誤っていますか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる。アイドマが、商品に気づいて買うまでの心理の移り変わりを表すという記述です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "reason-6",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "記述は「注目してから購入するまでの心の動き」でした。例えば店先で文房具に気づくのが注意です。機能を知りたくなるのが関心で、欲しいと思うのが欲求です。後で思い出せるようになるのが記憶で、買うのが行動です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "アイドマは、注意、関心、欲求、記憶、行動の順です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "商品に注目し、購買に至るまでの心理移行の過程",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-6"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "商品に注目し、購買に至るまでの心理移行の過程",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-6"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-6",
+      "kind": "steps",
+      "title": "AIDMAの流れ",
+      "rows": [
+        [
+          "注意・関心",
+          "気づいて詳しく知りたくなる"
+        ],
+        [
+          "欲求・記憶",
+          "欲しくなり、商品を覚える"
+        ],
+        [
+          "行動",
+          "実際に買う"
+        ]
+      ],
+      "caption": "商品の存在に気づいてから買うまで"
+    }
+  ]
+}

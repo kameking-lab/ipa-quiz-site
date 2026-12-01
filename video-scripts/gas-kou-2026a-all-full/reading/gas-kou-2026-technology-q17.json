@@ -1,0 +1,272 @@
+{
+  "question_id": "gas-kou-2026-technology-q17",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jia-page.or.jp/files/user/doc/exam/q_kou_R8.pdf",
+    "answer_url": "https://www.jia-page.or.jp/files/user/doc/exam/a_kou_R8.pdf",
+    "question_path": "data/questions/gas/kou/ready.json"
+  },
+  "original": {
+    "prompt": "導管の維持管理に関する次の記述のうち、誤っているものはいくつあるか。\nイ　半導体式ガス検知器は、低濃度での感度が非常に高いため、数ppm~1%の微量ガスの検知に有効である。\nロ　樹脂ライニング系の更生修理工法は、地震時漏えい予防として有効である。\nハ　パイプロケーターは、地中に向けて電磁波を入射し、埋設管で反射した電磁波を測定することにより、埋設位置を探査する方法である。\nニ　応急修理用スリーブ工法は、高圧導管が損傷もしくは貫通に至った場合に、ガスの置換、損傷部の取り替えを行うことなく応急処置する工法である。\nホ　鋼製修理バンド工法は、管体の修理箇所に鋼製修理バンドをすみ肉溶接により取り付ける工法である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1個"
+      },
+      {
+        "label_official": "2",
+        "text": "2個"
+      },
+      {
+        "label_official": "3",
+        "text": "3個"
+      },
+      {
+        "label_official": "4",
+        "text": "4個"
+      },
+      {
+        "label_official": "5",
+        "text": "5個"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "導管の維持管理について、誤っているものはいくつあるか。",
+    "direction": "incorrect",
+    "selection": "count"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。導管の維持管理。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "導管の維持管理に関する次の記述のうち、誤っているものはいくつあるか。イ、半導体式ガス検知器は、低濃度での感度が非常に高いため、数ピーピーエムから1パーセントの微量ガスの検知に有効である。ロ、樹脂ライニング系の更生修理工法は、地震時漏えい予防として有効である。ハ、パイプロケーターは、地中に向けて電磁波を入射し、埋設管で反射した電磁波を測定することにより、埋設位置を探査する方法である。ニ、応急修理用スリーブ工法は、高圧導管が損傷もしくは貫通に至った場合に、ガスの置換、損傷部の取り替えを行うことなく応急処置する工法である。ホ、鋼製修理バンド工法は、管体の修理箇所に鋼製修理バンドをすみ肉溶接により取り付ける工法である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、1個。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、2個。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、3個。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、4個。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、5個。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "導管の維持管理について、誤っているものはいくつあるか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。ロとハの2つが誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "ロは管の内部を樹脂で覆う補修を、地震時の漏れを防ぐ方法としています。主な目的は、既設管の漏れを修理することです。ハのパイプロケーターは、電磁誘導などで地中の管を探します。地中で反射した波を検出するのは地中レーダーです。イの半導体式の検知器は微量のガスに反応します。ニのスリーブは、管の外側から一時的に漏れを抑える部材です。ホの鋼製修理バンドは、設問の工法では管に溶接して付けます。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary-11",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "漏れを調べる機器、埋めた管を探す機器、管を補修する方法は目的が違います。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1個",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "2個",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "3個",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "4個",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "5個",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-10"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "測定単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "イ",
+      "meaning": "記述のラベル",
+      "reading": "イ、"
+    },
+    {
+      "literal": "ロ",
+      "meaning": "記述のラベル",
+      "reading": "ロ、"
+    },
+    {
+      "literal": "ハ",
+      "meaning": "記述のラベル",
+      "reading": "ハ、"
+    },
+    {
+      "literal": "ニ",
+      "meaning": "記述のラベル",
+      "reading": "ニ、"
+    },
+    {
+      "literal": "ホ",
+      "meaning": "記述のラベル",
+      "reading": "ホ、"
+    },
+    {
+      "literal": "~",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "ppm",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "ピーピーエム"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "埋設した管の位置を調べる方法",
+      "caption": "方式ごとに利用する反応が違う",
+      "rows": [
+        [
+          "パイプロケーター",
+          "電磁誘導などを利用"
+        ],
+        [
+          "地中レーダー",
+          "地中で反射する電磁波を利用"
+        ]
+      ],
+      "after_segment": "reason-10"
+    }
+  ]
+}

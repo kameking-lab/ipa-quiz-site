@@ -1,0 +1,252 @@
+{
+  "question_id": "kensetsu-kikai-seibi2-2025-early-gakka-b-007",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B48-%E5%BB%BA%E8%A8%AD%E6%A9%9F%E6%A2%B0%E6%95%B4%E5%82%99%EF%BC%88%E5%BB%BA%E8%A8%AD%E6%A9%9F%E6%A2%B0%E6%95%B4%E5%82%99%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=5",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B48-%E5%BB%BA%E8%A8%AD%E6%A9%9F%E6%A2%B0%E6%95%B4%E5%82%99%EF%BC%88%E5%BB%BA%E8%A8%AD%E6%A9%9F%E6%A2%B0%E6%95%B4%E5%82%99%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "油圧ショベルのエンジンは動いているのにバケットレバーを操作しても全く動かなかった。この現象への対応として、次のうち適切でないものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "ブームやアームは動くので、パイロットバルブに異常がないか調べた。"
+      },
+      {
+        "label_official": "ロ",
+        "text": "ブームやアームは動くので、コントロールバルブに異常がないか調べた。"
+      },
+      {
+        "label_official": "ハ",
+        "text": "ブームやアームは動くので、バケットシリンダに異常がないか調べた。"
+      },
+      {
+        "label_official": "ニ",
+        "text": "ブームやアームは動くので、センタジョイントに異常がないか調べた。"
+      }
+    ],
+    "answer_official_label": "ニ"
+  },
+  "ask": {
+    "text": "この現象への対応として、次のうち適切でないものはどれか。一つ選べ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問7。油圧ショベルの故障診断。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "油圧ショベルのエンジンは動いているのにバケットレバーを操作しても全く動かなかった。この現象への対応として、次のうち適切でないものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ブームやアームは動くので、パイロットバルブに異常がないか調べた。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。ブームやアームは動くので、コントロールバルブに異常がないか調べた。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。ブームやアームは動くので、バケットシリンダに異常がないか調べた。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。ブームやアームは動くので、センタジョイントに異常がないか調べた。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この現象への対応として、次のうち適切でないものはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ニ]",
+      "say": "正解はニ。バケットだけが動かないときにセンタジョイントを調べる、というニが不適切です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニは「ブームやアームは動くので、センタジョイントを調べる」でした。センタジョイントは、回る上の部分と走る下の部分の間で油を通す部品です。バケットだけが動かないときは、バケットの信号や油の回路を先に調べます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「パイロットバルブを調べる」でした。操作した合図を油の圧力で送る部品なので、合図が届いているかを確認できます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロは「コントロールバルブを調べる」でした。バケットへ油を送る向きを切り替える部品です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハは「バケットシリンダを調べる」でした。油の圧力で伸び縮みしてバケットを動かす部品です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "バケットが動かないときは、操作の合図、油の切替え、油圧で動く部品の順に考えます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "ブームやアームは動くので、パイロットバルブに異常がないか調べた。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "ブームやアームは動くので、コントロールバルブに異常がないか調べた。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "ブームやアームは動くので、バケットシリンダに異常がないか調べた。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "correct",
+      "judgement_span": "センタジョイント",
+      "error_span": "センタジョイント",
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "イ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "イ"
+    },
+    {
+      "literal": "ロ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "ロ"
+    },
+    {
+      "literal": "ハ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "ハ"
+    },
+    {
+      "literal": "ニ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "steps",
+      "title": "バケットだけが動かないとき",
+      "rows": [
+        [
+          "操作信号",
+          "パイロットバルブ"
+        ],
+        [
+          "油の切替え",
+          "コントロールバルブ"
+        ],
+        [
+          "動作",
+          "バケットシリンダ"
+        ]
+      ],
+      "caption": "バケット専用の油圧系統をたどる"
+    }
+  ]
+}

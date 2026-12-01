@@ -1,0 +1,256 @@
+{
+  "question_id": "shino-kunrenshi-2025-annual-pm-q62",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-10b_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-10seitou.pdf"
+  },
+  "original": {
+    "prompt": "斜視手術中の合併症はどれか。2 つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "眼内炎"
+      },
+      {
+        "label_official": "2",
+        "text": "強膜穿孔"
+      },
+      {
+        "label_official": "3",
+        "text": "筋の喪失"
+      },
+      {
+        "label_official": "4",
+        "text": "結膜囊胞"
+      },
+      {
+        "label_official": "5",
+        "text": "結膜縫合離開"
+      }
+    ],
+    "answer_official_label": [
+      "2",
+      "3"
+    ]
+  },
+  "ask": {
+    "text": "斜視手術中の合併症はどれか。2つ選びます。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問62。斜視手術中の合併症。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "斜視手術中の合併症はどれか。2つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。眼内炎。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。強膜穿孔。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。筋の喪失。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。結膜囊胞。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。結膜縫合離開。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "斜視手術中の合併症はどれか。2つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": [
+        "choices[2]",
+        "choices[3]"
+      ],
+      "say": "正解は2番と3番。眼球の壁に穴が開くことと、扱っていた筋を見失うことです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": [
+        "2",
+        "3"
+      ]
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": [
+        "choices[2]",
+        "choices[3]"
+      ],
+      "say": "強膜穿孔と筋の喪失です。強膜は、白眼をつくる眼球の壁です。手術中にこの壁を貫くと強膜穿孔です。また、外した筋が奥へ引き込まれ、見失われると筋の喪失です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の眼内炎は、眼の内部で起きる炎症です。術中に開いた傷などが原因になることはありますが、通常は術後に明らかになります。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の結膜嚢胞は、結膜に袋状のものができる合併症で、術後に現れます。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の結膜縫合離開は、縫い合わせた結膜が後から開くことです。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-14",
+      "role": "summary",
+      "source_ref": [
+        "choices[2]",
+        "choices[3]"
+      ],
+      "say": "眼球や筋を操作しているときに起こる合併症と、手術後に現れるものを分けます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "眼内炎",
+      "error_span": "眼内炎",
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "強膜穿孔",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "筋の喪失",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "結膜囊胞",
+      "error_span": "結膜囊胞",
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "結膜縫合離開",
+      "error_span": "結膜縫合離開",
+      "reason_mode": "brief",
+      "covered_by": "reason-13"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "斜視手術の合併症が現れる時期",
+      "caption": "設問は手術中の合併症を選ぶ",
+      "rows": [
+        [
+          "術中",
+          "強膜穿孔・筋の喪失"
+        ],
+        [
+          "術後に現れるもの",
+          "眼内炎・結膜嚢胞・結膜縫合離開"
+        ]
+      ],
+      "after_segment": "reason-10"
+    }
+  ]
+}

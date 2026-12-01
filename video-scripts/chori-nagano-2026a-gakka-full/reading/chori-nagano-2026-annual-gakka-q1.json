@@ -1,0 +1,269 @@
+{
+  "question_id": "chori-nagano-2026-annual-gakka-q1",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.nagano.lg.jp/shokusei/sangyo/shiken/chorishi/documents/8chtest.pdf#page=1",
+    "answer_url": "https://www.pref.nagano.lg.jp/shokusei/sangyo/shiken/chorishi/documents/8chseitou.pdf#page=1",
+    "law_reference_date": "2026-09-16"
+  },
+  "original": {
+    "prompt": "次の公衆衛生に関する記述のうち、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ウィンスロウは、\n「公衆衛生とは、地域社会の組織的な努力により疾病を予防し、寿命を延長し肉体的・精神的健康と能率の増進を図る科学であり、技術である。」と定義づけている。"
+      },
+      {
+        "label_official": "2",
+        "text": "日本国憲法第25条に、\n「すべて国民は健康で文化的な最低限度の生活を営む権利を有する。国は、すべての生活部面について社会福祉、社会保障および公衆衛生の向上および増進に努めなければならない。」と規定している。"
+      },
+      {
+        "label_official": "3",
+        "text": "公衆衛生活動とは、社会生活をしているすべての人々の健康の維持増進、疾病予防を目的とする活動である。"
+      },
+      {
+        "label_official": "4",
+        "text": "健康寿命とは、日常生活に介護等を必要としながら、心身ともに自立した活動的な状態で生活できる期間をいう。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "公衆衛生に関する記述のうち、誤っているものはどれか。一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。公衆衛生と健康。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の公衆衛生に関する記述のうち、誤っているものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ウィンスロウは。公衆衛生とは、地域社会の組織的な努力により疾病を予防し、寿命を延長し肉体的、精神的健康と能率の増進を図る科学であり、技術である。と定義づけている。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。日本国憲法第25条に。すべて国民は健康で文化的な最低限度の生活を営む権利を有する。国は、すべての生活部面について社会福祉、社会保障および公衆衛生の向上および増進に努めなければならない。と規定している。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。公衆衛生活動とは、社会生活をしているすべての人々の健康の維持増進、疾病予防を目的とする活動である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。健康寿命とは、日常生活に介護等を必要としながら、心身ともに自立した活動的な状態で生活できる期間をいう。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "公衆衛生に関する記述のうち、誤っているものはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。介護などが必要な期間を含めた健康寿命の説明が誤りです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、介護などを必要としながら自立している期間としています。健康寿命は、健康上の問題で日常生活が制限されずに暮らせる期間を表します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、地域社会が組織的に病気を予防するという定義です。ウィンスロウは、寿命を延ばし、体と心の健康を高めることも含めました。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、憲法第25条です。健康で文化的な最低限度の生活を送る権利と、公衆衛生などを向上させる国の責務を示します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、人々の健康の維持増進と病気の予防です。個人への治療に限らず、住民全体に関わる活動です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "平均寿命は0歳の平均余命です。健康寿命では生活の制限がない期間を見ます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ウィンスロウは、\n「公衆衛生とは、地域社会の組織的な努力により疾病を予防し、寿命を延長し肉体的・精神的健康と能率の増進を図る科学であり、技術である。」と定義づけている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "日本国憲法第25条に、\n「すべて国民は健康で文化的な最低限度の生活を営む権利を有する。国は、すべての生活部面について社会福祉、社会保障および公衆衛生の向上および増進に努めなければならない。」と規定している。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "公衆衛生活動とは、社会生活をしているすべての人々の健康の維持増進、疾病予防を目的とする活動である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "健康寿命とは、日常生活に介護等を必要としながら、心身ともに自立した活動的な状態で生活できる期間をいう。",
+      "error_span": "健康寿命とは、日常生活に介護等を必要としながら、心身ともに自立した活動的な状態で生活できる期間をいう。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "語や項目の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "「",
+      "meaning": "引用・項目の囲み",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "引用・項目の囲み",
+      "reading": ""
+    },
+    {
+      "literal": "\n",
+      "meaning": "改行",
+      "reading": "。"
+    },
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "平均寿命と健康寿命",
+      "rows": [
+        [
+          "平均寿命",
+          "0歳の平均余命"
+        ],
+        [
+          "健康寿命",
+          "健康上の制限なく日常生活を送れる期間"
+        ]
+      ],
+      "caption": "何の期間を数えるかを見分ける"
+    }
+  ]
+}

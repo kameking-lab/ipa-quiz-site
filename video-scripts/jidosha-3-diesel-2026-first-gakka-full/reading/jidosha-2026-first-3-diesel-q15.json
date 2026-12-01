@@ -1,0 +1,244 @@
+{
+  "question_id": "jidosha-2026-first-3-diesel-q15",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_3d.pdf#page=5",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_kai.pdf"
+  },
+  "original": {
+    "prompt": "燃料（軽油）に関する記述として、不適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "一般に軽油は、着火点が250～350℃で、やや黄色味を帯びている。"
+      },
+      {
+        "label_official": "2",
+        "text": "寒冷地では、一般に流動点の低い特1号又は1号が用いられている。"
+      },
+      {
+        "label_official": "3",
+        "text": "軽油は、適度な粘度をもち、ガソリンに比べてやや重く、着火性がよい。"
+      },
+      {
+        "label_official": "4",
+        "text": "流動点とは、軽油を静止させ冷却したときに流動し得る最低の温度のことである。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "燃料、軽油、に関する記述として、不適切なものは次のうちどれか。一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問15。軽油の性質。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "燃料、軽油、に関する記述として、不適切なものは次のうちどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。一般に軽油は、着火点が250から350度で、やや黄色味を帯びている。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。寒冷地では、一般に流動点の低い特1号又は1号が用いられている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。軽油は、適度な粘度をもち、ガソリンに比べてやや重く、着火性がよい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。流動点とは、軽油を静止させ冷却したときに流動し得る最低の温度のことである。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "燃料、軽油、に関する記述として、不適切なものは次のうちどれか。一つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-2",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。寒冷地に特1号または1号の軽油を用いるという記述です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "2番では、寒い地域で特1号か1号を使うとしていました。流動点は、液が流れ続けられる低さの目安です。より冷えても流れる軽油が必要なときには、3号や特3号を使います。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。軽油の着火点を250から350度とし、やや黄色いという記述です。試験では一般的な目安として扱われます。着火点は混ざっている成分や測定条件で変わります。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。軽油はガソリンよりやや重く、着火性が良いという記述です。圧縮で熱くなった空気に噴く燃料なので、火がつきやすいことが大切です。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。冷やした液が流れる最低の温度を流動点とする記述です。流動点が低いほど、寒さの中でも流れやすい目安になります。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "寒い地域ほど、低い温度でも流れる軽油が必要です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "一般に軽油は、着火点が250～350℃で、やや黄色味を帯びている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "特1号又は1号",
+      "error_span": "特1号又は1号",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "軽油は、適度な粘度をもち、ガソリンに比べてやや重く、着火性がよい。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-3"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "流動点とは、軽油を静止させ冷却したときに流動し得る最低の温度のことである。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-4"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "～",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "℃",
+      "meaning": "数量の単位",
+      "reading": "度"
+    },
+    {
+      "literal": "ENEOS",
+      "meaning": "英字の読み",
+      "reading": "イーエヌイーオーエス"
+    },
+    {
+      "literal": "SDS",
+      "meaning": "英字の読み",
+      "reading": "エスディーエス"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "軽油の温度に関わる用語",
+      "rows": [
+        [
+          "着火点",
+          "点火源を使わずに火がつく温度の目安"
+        ],
+        [
+          "流動点",
+          "冷やしても流れ得る最低温度"
+        ],
+        [
+          "寒冷地向け",
+          "3号・特3号"
+        ]
+      ],
+      "caption": "火のつき方と液の流れやすさ",
+      "after_segment": "reason"
+    }
+  ]
+}

@@ -1,0 +1,287 @@
+{
+  "question_id": "kankoji1-2026-september-mondai-a-q44",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907k_mondaia.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907k_seitou.pdf",
+    "paper_page": 20
+  },
+  "original": {
+    "prompt": "設計図書に記載する「配管材料」に関する記述のうち、適当でないものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "銅管のＬタイプは、Ｍタイプより管の肉厚が大きい。"
+      },
+      {
+        "label_official": "2",
+        "text": "水道用硬質ポリ塩化ビニル管の VP と HIVP では、HIVP の方が管の肉厚が大きい。"
+      },
+      {
+        "label_official": "3",
+        "text": "圧力配管用炭素鋼鋼管は、スケジュール番号の大きい方が管の肉厚が大きい。"
+      },
+      {
+        "label_official": "4",
+        "text": "水道用硬質塩化ビニルライニング鋼管の原管は、排水用硬質塩化ビニルライニング鋼管の原管より管の肉厚が大きい。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "設計図書に記載する配管材料に関する記述のうち、適当でないものはどれか。一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問44。管の肉厚。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "設計図書に記載する配管材料に関する記述のうち、適当でないものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。銅管のエルタイプは、エムタイプより管の肉厚が大きい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。水道用硬質ポリ塩化ビニル管のブイピーとエイチアイブイピーでは、エイチアイブイピーの方が管の肉厚が大きい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。圧力配管用炭素鋼鋼管は、スケジュール番号の大きい方が管の肉厚が大きい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。水道用硬質塩化ビニルライニング鋼管の原管は、排水用硬質塩化ビニルライニング鋼管の原管より管の肉厚が大きい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "設計図書に記載する配管材料に関する記述のうち、適当でないものはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。同じ呼び径のブイピーとエイチアイブイピーでは、肉厚は同じです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、エイチアイブイピーの肉厚が大きいとしています。この種類は衝撃に強い材料を使うものです。厚さを増した区分ではありません。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、銅管のエルタイプはエムタイプより厚いという説明です。銅管のタイプには厚さの区分があります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、圧力配管用鋼管ではスケジュール番号が大きいほど厚いという説明です。同じ呼び径で比較します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、水道用ライニング鋼管の原管は排水用の原管より厚いという説明です。圧力を受ける使い方が異なります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "管の記号が、厚さを表すのか、材質の性質を表すのかを確認します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "銅管のＬタイプは、Ｍタイプより管の肉厚が大きい。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "水道用硬質ポリ塩化ビニル管の VP と HIVP では、HIVP の方が管の肉厚が大きい。",
+      "error_span": "水道用硬質ポリ塩化ビニル管の VP と HIVP では、HIVP の方が管の肉厚が大きい。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "圧力配管用炭素鋼鋼管は、スケジュール番号の大きい方が管の肉厚が大きい。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "水道用硬質塩化ビニルライニング鋼管の原管は、排水用硬質塩化ビニルライニング鋼管の原管より管の肉厚が大きい。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "「",
+      "meaning": "引用・項目の囲み",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "引用・項目の囲み",
+      "reading": ""
+    },
+    {
+      "literal": "L",
+      "meaning": "英字の略語またはラベル",
+      "reading": "エル"
+    },
+    {
+      "literal": "M",
+      "meaning": "英字の略語またはラベル",
+      "reading": "エム"
+    },
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "VP",
+      "meaning": "英字の略語またはラベル",
+      "reading": "ブイピー"
+    },
+    {
+      "literal": "HIVP",
+      "meaning": "英字の略語またはラベル",
+      "reading": "エイチアイブイピー"
+    },
+    {
+      "literal": " ",
+      "meaning": "文字間の空白",
+      "reading": ""
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "管の記号で変わるもの",
+      "caption": "同じ呼び径で比較する",
+      "rows": [
+        [
+          "VPとHIVP",
+          "厚さは同じ、HIVPは耐衝撃性が高い"
+        ],
+        [
+          "銅管LとM",
+          "Lのほうが厚い"
+        ],
+        [
+          "鋼管のスケジュール番号",
+          "大きいほど厚い"
+        ]
+      ]
+    }
+  ]
+}

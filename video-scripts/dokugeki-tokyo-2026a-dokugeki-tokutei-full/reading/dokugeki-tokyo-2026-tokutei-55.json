@@ -1,0 +1,252 @@
+{
+  "question_id": "dokugeki-tokyo-2026-tokutei-55",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.hokeniryo.metro.tokyo.lg.jp/documents/d/hokeniryo/r8tokutei",
+    "answer_url": "https://www.hokeniryo.metro.tokyo.lg.jp/documents/d/hokeniryo/r8seito",
+    "law_reference_date": "2026-07-12"
+  },
+  "original": {
+    "prompt": "次のａ～ｄのうち、劇物に該当するものとして、正しいものはどれか。\n\nａ 水酸化カリウムを２０％含有する製剤\n\nｂ 水酸化カリウムを１０％含有する製剤\n\nｃ 水酸化カリウムを６％含有する製剤\n\nｄ 水酸化カリウムを１％含有する製剤",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ａのみ"
+      },
+      {
+        "label_official": "2",
+        "text": "ａ、ｂのみ"
+      },
+      {
+        "label_official": "3",
+        "text": "ａ、ｂ、ｃのみ"
+      },
+      {
+        "label_official": "4",
+        "text": "ａ、ｂ、ｃ、ｄすべて"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "水酸化カリウムの含有率が異なる製剤のうち、劇物に該当するものの組合せはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問55。水酸化カリウム製剤の規制。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のエーからディーのうち、劇物に該当するものとして、正しいものはどれか。エー、水酸化カリウムを20パーセント含有する製剤。ビー、水酸化カリウムを10パーセント含有する製剤。シー、水酸化カリウムを6パーセント含有する製剤。ディー、水酸化カリウムを1パーセント含有する製剤",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、エーのみ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、エー、ビーのみ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、エー、ビー、シーのみ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、エー、ビー、シー、ディーすべて。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "水酸化カリウムの含有率が異なる製剤のうち、劇物に該当するものの組合せはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。20パーセント、10パーセント、6パーセントのエー、ビー、シーです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-8",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、エー、ビー、シーだけを含んでいます。水酸化カリウムの製剤は、含有率が5パーセントを超えると劇物に該当します。ディーの1パーセントは、指定から外れる5パーセント以下の範囲です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "6パーセントは対象に入り、5パーセントちょうどは範囲から外れます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ａのみ",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-8"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ａ、ｂのみ",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-8"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "ａ、ｂ、ｃのみ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-8"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ａ、ｂ、ｃ、ｄすべて",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-8"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "a",
+      "meaning": "記述又は項目のラベル",
+      "reading": "エー、"
+    },
+    {
+      "literal": "b",
+      "meaning": "記述又は項目のラベル",
+      "reading": "ビー、"
+    },
+    {
+      "literal": "c",
+      "meaning": "記述又は項目のラベル",
+      "reading": "シー、"
+    },
+    {
+      "literal": "d",
+      "meaning": "記述又は項目のラベル",
+      "reading": "ディー、"
+    },
+    {
+      "literal": "%",
+      "meaning": "計量単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "~",
+      "meaning": "演算、前後関係又は範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "a",
+      "meaning": "略語、元素記号又は項目の読み",
+      "reading": "エー"
+    },
+    {
+      "literal": "d",
+      "meaning": "略語、元素記号又は項目の読み",
+      "reading": "ディー"
+    },
+    {
+      "literal": "b",
+      "meaning": "略語、元素記号又は項目の読み",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "略語、元素記号又は項目の読み",
+      "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "compare",
+      "title": "水酸化カリウム製剤の濃度基準",
+      "rows": [
+        [
+          "20%、10%、6%",
+          "指定の対象"
+        ],
+        [
+          "1%",
+          "指定から除外"
+        ]
+      ],
+      "caption": "5%を超える製剤が劇物"
+    }
+  ]
+}

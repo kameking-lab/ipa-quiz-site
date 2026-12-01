@@ -1,0 +1,162 @@
+{
+  "question_id": "hyoso1-2025-early-gakka-a-025",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B84-%E8%A1%A8%E8%A3%85%EF%BC%88%E8%A1%A8%E5%85%B7%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B84-%E8%A1%A8%E8%A3%85%EF%BC%88%E8%A1%A8%E5%85%B7%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "古い書画の修復を行う場合、事前処理として、作品に膠等を用いて色止めをすることがある。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "この記述は、正しいか、誤りか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問25。古い書画の色止め。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "古い書画の修復を行う場合、事前処理として、作品に膠等を用いて色止めをすることがある。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。記述が正しい。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。記述が誤り。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は、正しいか、誤りか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる。古い書画を修復する前に、膠などで色止めをすることがあるという記述です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[○]",
+      "say": "記述は「古い書画の修復前に膠などで色止めを行う」でした。色止めは、水を使う工程で絵や文字の色が動きにくくする準備です。膠は、動物由来のたんぱく質を使う接着材料です。色が流れやすいかなど、作品の状態を見て処置します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "古い書画では、必要に応じて水を使う処置の前に色を安定させます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "膠等を用いて色止めをする",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "膠等を用いて色止めをする",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "steps",
+      "title": "古い書画の色止め",
+      "rows": [
+        [
+          "事前確認",
+          "色が水で動きやすいかを見る"
+        ],
+        [
+          "必要な場合",
+          "膠などで色止めをしてから進む"
+        ]
+      ],
+      "caption": "作品の状態に応じて事前に処置する"
+    }
+  ]
+}

@@ -1,0 +1,282 @@
+{
+  "question_id": "chori-okinawa-2026-annual-gakka-q18",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/027/372/r8cho_qa.pdf#page=8",
+    "answer_url": "https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/027/372/r8cho_qa.pdf#page=23",
+    "law_reference_date": "2026-04-23"
+  },
+  "original": {
+    "prompt": "次のうち、ビタミンに関する記述として、正しいものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ビタミンCは脂溶性ビタミンであり、血液凝固因子の合成に必要である。"
+      },
+      {
+        "label_official": "2",
+        "text": "ビタミンB 6 は水溶性ビタミンであり、たんぱく質の代 謝の補酵素として機能する。"
+      },
+      {
+        "label_official": "3",
+        "text": "ビタミンB 1 は脂溶性ビタミンであり、脂質の代謝の補 酵素として機能する。"
+      },
+      {
+        "label_official": "4",
+        "text": "ビタミンＫの摂取においては、食事由来だけでなく、適度な日光浴も重要である。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "ビタミンに関する記述として、正しいものはどれか。一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。ビタミンの働き。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のうち、ビタミンに関する記述として、正しいものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ビタミンシーは脂溶性ビタミンであり、血液凝固因子の合成に必要である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ビタミンビー6は水溶性ビタミンであり、たんぱく質の代謝の補酵素として機能する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ビタミンビー1は脂溶性ビタミンであり、脂質の代謝の補酵素として機能する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ビタミンケーの摂取においては、食事由来だけでなく、適度な日光浴も重要である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ビタミンに関する記述として、正しいものはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。ビタミンビーシックスは水溶性で、アミノ酸の代謝に関わります。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、水溶性とたんぱく質の代謝です。アミノ酸が体の中で変化するときに酵素を助けます。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、ビタミンシーを脂溶性で血液凝固に関わるとしています。シーは水溶性で、凝固に関係するのはケーです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、ビーワンを脂溶性で脂質の代謝に関わるとしています。ビーワンは水溶性で、糖質の代謝を助けます。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "日光で皮膚に作られるのは主にビタミンディーです。働きと溶けやすさを分けます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ビタミンCは脂溶性ビタミンであり、血液凝固因子の合成に必要である。",
+      "error_span": "ビタミンCは脂溶性ビタミンであり、血液凝固因子の合成に必要である。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "ビタミンB 6 は水溶性ビタミンであり、たんぱく質の代 謝の補酵素として機能する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ビタミンB 1 は脂溶性ビタミンであり、脂質の代謝の補 酵素として機能する。",
+      "error_span": "ビタミンB 1 は脂溶性ビタミンであり、脂質の代謝の補 酵素として機能する。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ビタミンＫの摂取においては、食事由来だけでなく、適度な日光浴も重要である。",
+      "error_span": "ビタミンＫの摂取においては、食事由来だけでなく、適度な日光浴も重要である。",
+      "reason_mode": "brief",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "C",
+      "meaning": "英字の略語またはラベル",
+      "reading": "シー"
+    },
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字の略語またはラベル",
+      "reading": "ビー"
+    },
+    {
+      "literal": " ",
+      "meaning": "文字間の空白",
+      "reading": ""
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "K",
+      "meaning": "英字の略語またはラベル",
+      "reading": "ケー"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "4番"
+    },
+    {
+      "literal": "₆",
+      "meaning": "添字",
+      "reading": "6"
+    },
+    {
+      "literal": "₁",
+      "meaning": "添字",
+      "reading": "1"
+    },
+    {
+      "literal": "D",
+      "meaning": "英字の略語またはラベル",
+      "reading": "ディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "ビタミンと体内での働き",
+      "rows": [
+        [
+          "B₆",
+          "水溶性、アミノ酸の代謝"
+        ],
+        [
+          "B₁",
+          "水溶性、糖質の代謝"
+        ],
+        [
+          "K",
+          "脂溶性、血液凝固"
+        ],
+        [
+          "D",
+          "脂溶性、皮膚でも合成"
+        ]
+      ],
+      "caption": "水溶性と脂溶性を区別する"
+    }
+  ]
+}

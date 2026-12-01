@@ -1,0 +1,264 @@
+{
+  "question_id": "kankoji1-2026-september-mondai-b-q17",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907k_mondaib.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907k_seitou.pdf",
+    "paper_page": 8
+  },
+  "original": {
+    "prompt": "スプリンクラー設備に関する記述のうち、「消防法」上、誤っているものはどれか。ただし、特定施設水道連結型スプリンクラー設備は除く。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "予作動式は、スプリンクラーヘッドが開放した場合に1 分以内に当該スプリンクラーヘッドから放水できるものとする。"
+      },
+      {
+        "label_official": "2",
+        "text": "加圧送水装置には、スプリンクラーヘッドにおける放水圧力が 1.0 MPa を超えないための措置を講じる。"
+      },
+      {
+        "label_official": "3",
+        "text": "スプリンクラーヘッドが開放型の場合、配管の末端には末端試験弁を設ける。"
+      },
+      {
+        "label_official": "4",
+        "text": "消防ポンプ自動車が容易に接近することのできる位置に、双口形の送水口を設ける。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "スプリンクラー設備に関する記述のうち、消防法上、誤っているものはどれか。一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。スプリンクラー法規。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "スプリンクラー設備に関する記述のうち、消防法上、誤っているものはどれか。ただし、特定施設水道連結型スプリンクラー設備は除く。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。予作動式は、スプリンクラーヘッドが開放した場合に1分以内に当該スプリンクラーヘッドから放水できるものとする。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。加圧送水装置には、スプリンクラーヘッドにおける放水圧力が1点ゼロメガパスカルを超えないための措置を講じる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。スプリンクラーヘッドが開放型の場合、配管の末端には末端試験弁を設ける。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。消防ポンプ自動車が容易に接近することのできる位置に、双口形の送水口を設ける。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "スプリンクラー設備に関する記述のうち、消防法上、誤っているものはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。管の末端に試験弁を置く規定は、閉鎖型ヘッドの場合です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、開放型ヘッドの場合に末端試験弁を設けるとしています。閉鎖型の設備では、末端試験弁から試験用に水を流し、流水を検知できるかなどを確かめます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、予作動式でヘッドが開いてから1分以内に放水できる条件です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、ヘッドの放水圧力が1メガパスカルを超えないための措置です。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、消防車が近づきやすい所に双口形の送水口を設ける説明です。消防車から水を送るための入口です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "末端で水を流す試験と、消防車から水を送り込む口は別の設備です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "予作動式は、スプリンクラーヘッドが開放した場合に1 分以内に当該スプリンクラーヘッドから放水できるものとする。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "加圧送水装置には、スプリンクラーヘッドにおける放水圧力が 1.0 MPa を超えないための措置を講じる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "スプリンクラーヘッドが開放型の場合、配管の末端には末端試験弁を設ける。",
+      "error_span": "スプリンクラーヘッドが開放型の場合、配管の末端には末端試験弁を設ける。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "消防ポンプ自動車が容易に接近することのできる位置に、双口形の送水口を設ける。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "「",
+      "meaning": "引用・項目の囲み",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "引用・項目の囲み",
+      "reading": ""
+    },
+    {
+      "literal": " ",
+      "meaning": "文字間の空白",
+      "reading": ""
+    },
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "MPa",
+      "meaning": "単位",
+      "reading": "メガパスカル"
+    },
+    {
+      "literal": "1.0",
+      "meaning": "小数",
+      "reading": "1点ゼロ"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "4番"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "末端試験弁は主に閉鎖型ヘッド設備の作動確認のために設けるもので、開放型に設けるという説明は誤りです。",
+      "source": "https://laws.e-gov.go.jp/law/323AC1000000186"
+    }
+  ]
+}

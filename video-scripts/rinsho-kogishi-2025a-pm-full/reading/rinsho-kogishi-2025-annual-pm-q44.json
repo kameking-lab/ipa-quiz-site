@@ -1,0 +1,278 @@
+{
+  "question_id": "rinsho-kogishi-2025-annual-pm-q44",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaame.or.jp/ce/pdf/39pm.pdf",
+    "answer_url": "https://www.jaame.or.jp/ce/pdf/39ans.pdf",
+    "question_path": "data/questions/rinsho-kogishi/2025-annual-pm-qf10.json"
+  },
+  "original": {
+    "prompt": "同じ病棟において小電力医用テレメータによる混信の原因とならないのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "近接するチャネルの使用"
+      },
+      {
+        "label_official": "2",
+        "text": "異なるメーカの同一チャネルの使用"
+      },
+      {
+        "label_official": "3",
+        "text": "ゾーン表示色の異なる送信機の使用"
+      },
+      {
+        "label_official": "4",
+        "text": "同一ゾーンにおける同一バンドの送信機の使用"
+      },
+      {
+        "label_official": "5",
+        "text": "テレメータ・テレコントロール機器使用下でのバンド3 の使用"
+      }
+    ],
+    "answer_official_label": "3又は4",
+    "answer_official_labels": [
+      "3",
+      "4"
+    ],
+    "required_selections": 1
+  },
+  "ask": {
+    "text": "小電力医用テレメータによる混信の原因とならないのはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問44。小電力医用テレメータ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "同じ病棟において小電力医用テレメータによる混信の原因とならないのはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、近接するチャネルの使用。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、異なるメーカの同一チャネルの使用。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、ゾーン表示色の異なる送信機の使用。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、同一ゾーンにおける同一バンドの送信機の使用。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、テレメータ、テレコントロール機器使用下でのバンド3の使用。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "小電力医用テレメータによる混信の原因とならないのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "公式の採点では、3番か4番のどちらか一つを選ぶと正答です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3又は4"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "3番のゾーン表示の色と、4番の同じバンドの使用です。ゾーン表示の色は、送信機を取り違えないための目印です。バンドは周波数のまとまりで、その中に複数のチャネルがあります。同じバンドでも、チャネルが適切に離れていれば共存できます。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の近接するチャネルでは、周波数が近すぎて電波が互いに影響するおそれがあります。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番はメーカーが違っても同じチャネルです。周波数が重なるため、混信の原因になります。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は別のテレメータなどとバンド3を併用します。他の機器が使う周波数と重なり、電波が干渉することがあります。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "送信機を識別する色と、電波の周波数を示すバンドやチャネルを区別します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "近接するチャネルの使用",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "異なるメーカの同一チャネルの使用",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "ゾーン表示色の異なる送信機の使用",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "同一ゾーンにおける同一バンドの送信機の使用",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "テレメータ・テレコントロール機器使用下でのバンド3 の使用",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-13"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式正答表では3番か4番のいずれか一つが正解です。ゾーンの表示色は識別のための目印です。同じバンドを使っても、同一チャネルや干渉しやすい近接チャネルを避ければ共存できます。",
+      "source": "https://www.jaame.or.jp/ce/past-test.html"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "医用テレメータで混信を考える",
+      "caption": "同じバンドでも違うチャネルを使える",
+      "rows": [
+        [
+          "ゾーン表示色",
+          "見分けるための目印"
+        ],
+        [
+          "バンド",
+          "複数のチャネルを含むまとまり"
+        ],
+        [
+          "同一・近接チャネル",
+          "混信の原因になり得る"
+        ]
+      ],
+      "after_segment": "reason-10"
+    }
+  ]
+}

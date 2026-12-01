@@ -1,0 +1,181 @@
+{
+  "question_id": "shohin-soshoku3-2025-early-gakka-004",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-D26-%E5%95%86%E5%93%81%E8%A3%85%E9%A3%BE%E5%B1%95%E7%A4%BA%EF%BC%88%E5%95%86%E5%93%81%E8%A3%85%E9%A3%BE%E5%B1%95%E7%A4%BA%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-D26-%E5%95%86%E5%93%81%E8%A3%85%E9%A3%BE%E5%B1%95%E7%A4%BA%EF%BC%88%E5%95%86%E5%93%81%E8%A3%85%E9%A3%BE%E5%B1%95%E7%A4%BA%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "マーチャンダイズプレゼンテーション(MP)は、VMDの考え方をもとにマーチャンダイジングを的確に視覚伝達することをいい、その表現方法としてVP、PP及びアイテムプレゼンテーション(IP)がある。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "商品計画の視覚伝達についての記述は正しいですか、誤っていますか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。商品計画の視覚伝達。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "マーチャンダイズプレゼンテーション、エムピー、は、ブイエムディーの考え方をもとにマーチャンダイジングを的確に視覚伝達することをいい、その表現方法としてブイピー、ピーピー及びアイテムプレゼンテーション、アイピー、がある。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる、正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ、誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "商品計画の視覚伝達についての記述は正しいですか、誤っていますか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる。エムピーの表現にブイピー、ピーピー、アイピーがあるという記述です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "reason-6",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "記述は「エムピーには3つの表現方法がある」でした。エムピーは店の商品計画を目で分かる形にすることです。ブイピーで売場の全体像を伝えます。ピーピーで目玉商品を見せ、アイピーでは商品を選びやすく整理します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "店全体の印象、注目してほしい商品、選びやすくする陳列を組み合わせます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "VP、PP及びアイテムプレゼンテーション(IP)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-6"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "VP、PP及びアイテムプレゼンテーション(IP)",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-6"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "MP",
+      "meaning": "略語、元素記号又は項目の読み",
+      "reading": "エムピー"
+    },
+    {
+      "literal": "VMD",
+      "meaning": "略語、元素記号又は項目の読み",
+      "reading": "ブイエムディー"
+    },
+    {
+      "literal": "VP",
+      "meaning": "略語、元素記号又は項目の読み",
+      "reading": "ブイピー"
+    },
+    {
+      "literal": "PP",
+      "meaning": "略語、元素記号又は項目の読み",
+      "reading": "ピーピー"
+    },
+    {
+      "literal": "IP",
+      "meaning": "略語、元素記号又は項目の読み",
+      "reading": "アイピー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-6",
+      "kind": "term_list",
+      "title": "MPの3つの表現方法",
+      "rows": [
+        [
+          "VP",
+          "売場のテーマを見せる"
+        ],
+        [
+          "PP",
+          "重点商品を見せる"
+        ],
+        [
+          "IP",
+          "商品を整理して提示する"
+        ]
+      ],
+      "caption": "売場の印象から商品選びまで"
+    }
+  ]
+}

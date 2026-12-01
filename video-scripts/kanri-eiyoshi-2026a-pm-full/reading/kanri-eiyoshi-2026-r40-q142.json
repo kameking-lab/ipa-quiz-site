@@ -1,0 +1,263 @@
+{
+  "question_id": "kanri-eiyoshi-2026-r40-q142",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/content/10900000/001663682.pdf#page=24",
+    "answer_url": "https://www.mhlw.go.jp/content/10900000/001683038.pdf"
+  },
+  "original": {
+    "prompt": "国民健康・栄養調査における、ある世帯の食物摂取状況調査の記録である（表）。この記録から、栄子さんが摂取したほうれんそう（生）の可食部の重量（g）を算出する。ほうれんそう・生の廃棄率を10％としたとき、最も適当なのはどれか。１つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "60"
+      },
+      {
+        "label_official": "2",
+        "text": "90"
+      },
+      {
+        "label_official": "3",
+        "text": "108"
+      },
+      {
+        "label_official": "4",
+        "text": "120"
+      },
+      {
+        "label_official": "5",
+        "text": "135"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "ほうれんそう・生の廃棄率が10パーセントのとき、栄子さんの可食部の重量で最も適当なのを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問142。ほうれんそうの可食部重量。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "国民健康・栄養調査における、ある世帯の食物摂取状況調査の記録である、表。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "この記録から、栄子さんが摂取したほうれんそう、生、の可食部の重量空欄ジーを算出する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ほうれんそう・生の廃棄率を10パーセントとしたとき、最も適当なのはどれか。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-4",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "1つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-1",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "料理はほうれんそうとウインナーのソテーです。生のほうれんそう300グラム、廃棄部込みで、捨てるのは株元です。ウインナー4本、サラダ油小さじ1、塩とこしょうは少々。配分は、太郎さん1、花子さん1、栄子さん2、残食1で、ほかの人の数字はありません。下向きの矢印は、下の食材にも同じ配分を使うことを表します。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。60。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。90。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。108。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。120。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。135。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ほうれんそう・生の廃棄率が10パーセントのとき、栄子さんの可食部の重量で最も適当なのを一つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-3",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。108です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "太郎さん1、花子さん1、栄子さん2、残食1を足すと5です。ほうれんそうの使用量300グラムに5分の2を掛けると、栄子さんの分は廃棄部込みで120グラムです。可食部はその90パーセントなので、120グラムに0.90を掛けて108グラムです。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "料理全体の重量を摂取割合で分け、廃棄率を差し引いて可食部の重量にします。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "60",
+      "error_span": "60",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "90",
+      "error_span": "90",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "108",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "120",
+      "error_span": "120",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "135",
+      "error_span": "135",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "数量の単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "（g）",
+      "meaning": "空欄の識別子",
+      "reading": "空欄ジー"
+    },
+    {
+      "literal": "g",
+      "meaning": "数量の単位",
+      "reading": "グラム"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": ""
+    }
+  ]
+}

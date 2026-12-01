@@ -1,0 +1,239 @@
+{
+  "question_id": "tsushin1-2026-september-mondai-a-q15",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907e_mondaia.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907e_seitou.pdf"
+  },
+  "original": {
+    "prompt": "コンピュータの中央処理装置に関する次の記述のうち，適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "中央処理装置は，主記憶装置から取り出されたプログラムの命令を中央処理装置内部のレジスタに一時格納し，順に読み出して実行する。"
+      },
+      {
+        "label_official": "2",
+        "text": "プログラムを構成する命令のオペランド部には演算命令，転送命令，分岐命令などの命令コードが指定される。"
+      },
+      {
+        "label_official": "3",
+        "text": "中央処理装置の性能を示す指標である CPI は，1秒間に何百万回の命令を実行できるかを表したものである。"
+      },
+      {
+        "label_official": "4",
+        "text": "コンピュータの処理を複数の中央処理装置に分散させて処理速度を向上させる手法をパイプライン処理という。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "コンピュータの中央処理装置に関する次の記述のうち、適当なものはどれか。一つ選びます。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。中央処理装置。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "コンピュータの中央処理装置に関する次の記述のうち、適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。中央処理装置は、主記憶装置から取り出されたプログラムの命令を中央処理装置内部のレジスタに一時格納し、順に読み出して実行する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。プログラムを構成する命令のオペランド部には演算命令、転送命令、分岐命令などの命令コードが指定される。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。中央処理装置の性能を示す指標である、シーピーアイ、は、1秒間に何百万回の命令を実行できるかを表したものである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。コンピュータの処理を複数の中央処理装置に分散させて処理速度を向上させる手法をパイプライン処理という。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "コンピュータの中央処理装置に関する次の記述のうち、適当なものはどれか。一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。メモリから読み出した命令は、中央処理装置の内部に一時的に置いて実行します。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "「主記憶から読んだ命令をレジスタへ一時的に置き、順に実行する」です。レジスタは中央処理装置の中にある、すぐ読み書きできる小さな記憶場所です。命令をそこに取り込み、何をする命令かを調べて実行します。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は演算や転送などの指示がオペランド部に入るとします。その部分は対象の値や場所です。何をするかは命令コードが指定します。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番はシーピーアイを1秒に実行する命令数とします。これは1命令に平均いくつのクロック周期が必要かを表します。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は処理を複数の中央処理装置に分散するとします。パイプライン処理は、一つの装置で複数の命令の違う段階を重ねて進めます。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "命令は、まずメモリから取り出し、意味を読み解き、それから実行します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "中央処理装置は，主記憶装置から取り出されたプログラムの命令を中央処理装置内部のレジスタに一時格納し，順に読み出して実行する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "プログラムを構成する命令のオペランド部には演算命令，転送命令，分岐命令などの命令コードが指定される。",
+      "error_span": "プログラムを構成する命令のオペランド部には演算命令，転送命令，分岐命令などの命令コードが指定される。",
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "中央処理装置の性能を示す指標である CPI は，1秒間に何百万回の命令を実行できるかを表したものである。",
+      "error_span": "中央処理装置の性能を示す指標である CPI は，1秒間に何百万回の命令を実行できるかを表したものである。",
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "コンピュータの処理を複数の中央処理装置に分散させて処理速度を向上させる手法をパイプライン処理という。",
+      "error_span": "コンピュータの処理を複数の中央処理装置に分散させて処理速度を向上させる手法をパイプライン処理という。",
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "CPI",
+      "meaning": "英字・式・略語の読み",
+      "reading": "シーピーアイ"
+    },
+    {
+      "literal": "CPU",
+      "meaning": "英字・式・略語の読み",
+      "reading": "シーピーユー"
+    },
+    {
+      "literal": "MIPS",
+      "meaning": "英字・式・略語の読み",
+      "reading": "エムアイピーエス"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "中央処理装置が命令を実行する流れ",
+      "caption": "命令を小さな内部記憶に取り込む",
+      "rows": [
+        [
+          "取出し",
+          "主記憶からレジスタへ"
+        ],
+        [
+          "解読",
+          "何を行う命令かを確認"
+        ],
+        [
+          "実行",
+          "指定の処理を行う"
+        ]
+      ],
+      "after_segment": "reason-9"
+    }
+  ]
+}

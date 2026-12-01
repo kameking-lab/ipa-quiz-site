@@ -1,0 +1,270 @@
+{
+  "question_id": "denki1-2026-annual-gakka-q3",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.fcip-shiken.jp/pdf/r08_1dg_mondai.pdf#page=3",
+    "answer_url": "https://www.fcip-shiken.jp/pdf/r08_1dg_mondai.pdf#page=44"
+  },
+  "original": {
+    "prompt": "図に示すR L C直列回路に交流電圧を加えたとき，当該回路の有効電力の値〔 W 〕\nとして，正しいものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "340  W"
+      },
+      {
+        "label_official": "2",
+        "text": "430  W"
+      },
+      {
+        "label_official": "3",
+        "text": "1 200  W"
+      },
+      {
+        "label_official": "4",
+        "text": "2 000  W"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "交流回路の有効電力で、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。交流回路の有効電力。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "直列回路です。100ボルトの交流電源に、抵抗アール3オーム、誘導性リアクタンス、エックスの添字エル、8オーム、容量性リアクタンス、エックスの添字シー、4オームが直列につながっています。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "説明したアールエルシー直列回路に交流電圧を加えたとき、当該回路の有効電力の値、ダブリュー、として、正しいものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。340ワット。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。430ワット。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。1200ワット。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。2000ワット。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "交流回路の有効電力で、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。1200ワットです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は1200ワットです。電源は100ボルト、抵抗は3オーム、コイルとコンデンサのリアクタンスは8オームと4オームです。リアクタンスは差し引き4オーム。3と4をそれぞれ二乗して足し、平方根を取ると回路全体で5オームです。100を5で割ると20アンペア。これを二乗して抵抗の3を掛けると、1200ワットです。1番。340ワットは、電流20アンペアの二乗に3オームを掛けた値と合いません。2番。430ワットも、20アンペアが3オームで消費する電力には足りません。4番。2000ワットは、抵抗3オームの代わりに回路全体の5オームを掛けた値です。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "電流は回路全体のインピーダンスで求め、消費される電力は抵抗で求めます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "340  W",
+      "error_span": "340  W",
+      "reason_mode": "brief",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "430  W",
+      "error_span": "430  W",
+      "reason_mode": "brief",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "1 200  W",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "2 000  W",
+      "error_span": "2 000  W",
+      "reason_mode": "brief",
+      "covered_by": "reason-main"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "R",
+      "meaning": "英字・略号",
+      "reading": "アール"
+    },
+    {
+      "literal": "L",
+      "meaning": "英字・略号",
+      "reading": "エル"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字・略号",
+      "reading": "シー"
+    },
+    {
+      "literal": "W",
+      "meaning": "英字・略号",
+      "reading": "ダブリュー"
+    },
+    {
+      "literal": "W",
+      "meaning": "単位",
+      "reading": "ワット"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "直列回路の有効電力",
+      "rows": [
+        [
+          "リアクタンスの差",
+          "8 Ω − 4 Ω = 4 Ω"
+        ],
+        [
+          "全体のインピーダンス",
+          "√(3² + 4²) = 5 Ω"
+        ],
+        [
+          "回路を流れる電流",
+          "100 V ÷ 5 Ω = 20 A"
+        ],
+        [
+          "抵抗の消費電力",
+          "20² × 3 = 1,200 W"
+        ]
+      ],
+      "caption": "有効電力の式に使う抵抗は3 Ω",
+      "progressive": true,
+      "pinned_numbers": [
+        "8 Ω",
+        "4 Ω",
+        "3 Ω",
+        "5 Ω",
+        "100 V",
+        "20 A",
+        "1,200 W"
+      ],
+      "after_segment": "reason-main"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/denki1/2026/q3-official-figure.png"
+  ]
+}

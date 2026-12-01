@@ -1,0 +1,329 @@
+{
+  "question_id": "tsushin1-2026-september-mondai-a-q2",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907e_mondaia.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907e_seitou.pdf"
+  },
+  "original": {
+    "prompt": "下図に示す磁性体の磁束密度 B［T］と磁界の強さ H［A/m］の曲線に関する次の記述のうち，適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "①～②の曲線は，無負荷飽和曲線と呼ばれる。"
+      },
+      {
+        "label_official": "2",
+        "text": "②～③～④～⑤～②の曲線は，負荷特性曲線と呼ばれる。"
+      },
+      {
+        "label_official": "3",
+        "text": "②～③～④～⑤～②の曲線を一まわりするときに消費される電気エネルギーは，この曲線内の面積に比例する。"
+      },
+      {
+        "label_official": "4",
+        "text": "図に示す a は保磁力を表し，b は残留磁気を表す。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "磁性体の磁束密度と磁界の強さの曲線について、適当な記述を一つ選びます。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。磁性体の磁化曲線。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-3",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "横軸が磁界の強さエイチ、縦軸が磁束密度ビーです。原点1から2へ向かう曲線と、2、3、4、5を通って2に戻る輪があります。小文字エーは縦方向、小文字ビーは横方向の距離を表します。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-4",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図に示された磁性体の磁束密度、ビー、単位はテスラ、と磁界の強さ、エイチ、単位はアンペア毎メートル、の曲線に関する次の記述のうち、適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。点1から点2の曲線は無負荷飽和曲線と呼ばれる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。点2、3、4、5を通って2に戻る曲線は負荷特性曲線と呼ばれる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。点2、3、4、5を通って2に戻る曲線を一まわりするときに消費される電気エネルギーは、その曲線内の面積に比例する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。縦方向の小文字エーは保磁力を表し、横方向の小文字ビーは残留磁気を表す。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-9",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "磁性体の磁束密度と磁界の強さの曲線について、適当な記述を一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-10",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。閉じた曲線の内側の面積が、磁化を一周させるときの損失に対応します。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "2から3、4、5を経て2へ戻る曲線の面積です。磁性体は、外からの磁界を変えると磁化しますが、その変化には履歴が残ります。一周で失われるエネルギーは、同じ体積の材料なら、履歴を表す曲線の内側の面積に比例します。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の1から2は、初めて磁界を強くしたときの初磁化曲線です。無負荷飽和曲線という名前ではありません。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の2から始まり2に戻る閉じた曲線は、ヒステリシス曲線です。磁化がたどった履歴を表します。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番はエーとビーの意味が逆です。縦軸で磁界がゼロでも残る値が残留磁気で、横軸で磁束密度をゼロに戻す磁界が保磁力です。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "磁界を強めてから戻すと、磁束密度は同じ道を通りません。一周してできる面積に注目します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "①～②の曲線は，無負荷飽和曲線と呼ばれる。",
+      "error_span": "①～②の曲線は，無負荷飽和曲線と呼ばれる。",
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "②～③～④～⑤～②の曲線は，負荷特性曲線と呼ばれる。",
+      "error_span": "②～③～④～⑤～②の曲線は，負荷特性曲線と呼ばれる。",
+      "reason_mode": "brief",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "②～③～④～⑤～②の曲線を一まわりするときに消費される電気エネルギーは，この曲線内の面積に比例する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "図に示す a は保磁力を表し，b は残留磁気を表す。",
+      "error_span": "図に示す a は保磁力を表し，b は残留磁気を表す。",
+      "reason_mode": "brief",
+      "covered_by": "reason-14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "[T]",
+      "meaning": "単位表示",
+      "reading": "、単位はテスラ、"
+    },
+    {
+      "literal": "[A/m]",
+      "meaning": "単位表示",
+      "reading": "、単位はアンペア毎メートル、"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字・式・略語の読み",
+      "reading": "ビー"
+    },
+    {
+      "literal": "H",
+      "meaning": "英字・式・略語の読み",
+      "reading": "エイチ"
+    },
+    {
+      "literal": "-",
+      "meaning": "記号の読み",
+      "reading": "ハイフン"
+    },
+    {
+      "literal": "①",
+      "meaning": "原文の丸付き番号",
+      "reading": "記述1"
+    },
+    {
+      "literal": "②",
+      "meaning": "原文の丸付き番号",
+      "reading": "記述2"
+    },
+    {
+      "literal": "③",
+      "meaning": "原文の丸付き番号",
+      "reading": "記述3"
+    },
+    {
+      "literal": "④",
+      "meaning": "原文の丸付き番号",
+      "reading": "記述4"
+    },
+    {
+      "literal": "⑤",
+      "meaning": "原文の丸付き番号",
+      "reading": "記述5"
+    },
+    {
+      "literal": "→",
+      "meaning": "記号の読み",
+      "reading": "から、次に"
+    },
+    {
+      "literal": "dB",
+      "meaning": "英字・式・略語の読み",
+      "reading": "ディービー"
+    },
+    {
+      "literal": "a",
+      "meaning": "英字・式・略語の読み",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "英字・式・略語の読み",
+      "reading": "ビー"
+    },
+    {
+      "literal": "=",
+      "meaning": "記号の読み",
+      "reading": "イコール"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "磁化に履歴が残る曲線",
+      "caption": "閉じた曲線の面積はエネルギーの損失に対応",
+      "rows": [
+        [
+          "縦軸との交点",
+          "磁界を0にしても磁束密度が残る"
+        ],
+        [
+          "横軸との交点",
+          "残った磁束密度を0にするための磁界"
+        ]
+      ],
+      "after_segment": "reason-11"
+    }
+  ]
+}

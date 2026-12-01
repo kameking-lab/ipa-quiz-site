@@ -1,0 +1,276 @@
+{
+  "question_id": "ahaki-anma-2026-annual-pm-q110",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://ahaki.or.jp/wordpress/wp-content/uploads/mondai_34_anma_pm.pdf",
+    "answer_url": "https://ahaki.or.jp/examination/data/seito_34_a.html",
+    "question_path": "data/questions/ahaki/ahaki-anma-2026.json"
+  },
+  "original": {
+    "prompt": "頸椎症の経過観察記録においてSOAP 形式で記録する場合、O に該当す るのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "頸部に鈍い痛みがある。"
+      },
+      {
+        "label_official": "2",
+        "text": "ジャクソンテスト陽性である。"
+      },
+      {
+        "label_official": "3",
+        "text": "神経根が障害されている可能性が高い。"
+      },
+      {
+        "label_official": "4",
+        "text": "頸肩部の筋に対して温熱療法を行う。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "頸椎症の経過観察記録においてエスオーエーピー形式で記録する場合、オーに該当するのはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問110。経過観察の記録形式。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "頸椎症の経過観察記録においてエスオーエーピー形式で記録する場合、オーに該当するのはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、頸部に鈍い痛みがある。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、ジャクソンテスト陽性である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、神経根が障害されている可能性が高い。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、頸肩部の筋に対して温熱療法を行う。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "頸椎症の経過観察記録においてエスオーエーピー形式で記録する場合、オーに該当するのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。検査で確認したジャクソンテスト陽性が、客観的な情報です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "ジャクソンテストが陽性という所見です。ソープ形式のオーは、検査や観察で確かめた客観的な情報です。施術者が検査して得た陽性という結果が、それに当たります。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の首の鈍い痛みは、本人が感じて伝えた主観的な情報です。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の神経根が障害されていそうだという内容は、情報をもとに判断した評価です。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の温熱療法を行うという記述は、これからどうするかという計画です。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "本人の訴え、検査で確認した所見、所見の評価、今後の計画を順に分けます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "頸部に鈍い痛みがある。",
+      "error_span": "頸部に鈍い痛みがある。",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "ジャクソンテスト陽性である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-9"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "神経根が障害されている可能性が高い。",
+      "error_span": "神経根が障害されている可能性が高い。",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "頸肩部の筋に対して温熱療法を行う。",
+      "error_span": "頸肩部の筋に対して温熱療法を行う。",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "SOAP",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "エスオーエーピー"
+    },
+    {
+      "literal": "O",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "オー"
+    },
+    {
+      "literal": "S",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "エス"
+    },
+    {
+      "literal": "A",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "エー"
+    },
+    {
+      "literal": "P",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "ピー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "SOAP形式で記録する4つの内容",
+      "caption": "検査で得た所見はO",
+      "rows": [
+        [
+          "S・主観的情報",
+          "首に鈍い痛みがある"
+        ],
+        [
+          "O・客観的情報",
+          "ジャクソンテスト陽性"
+        ],
+        [
+          "A・評価",
+          "神経根の障害を疑う"
+        ],
+        [
+          "P・計画",
+          "温熱療法を行う"
+        ]
+      ],
+      "after_segment": "reason-9"
+    }
+  ]
+}

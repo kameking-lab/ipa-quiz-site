@@ -1,0 +1,285 @@
+{
+  "question_id": "chori-tochigi-2026-annual-gakka-q55",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.tochigi.lg.jp/e07/documents/r8chouri_mondai.pdf#page=16",
+    "answer_url": "https://www.pref.tochigi.lg.jp/e07/documents/r8chouri_kaitou.pdf#page=1",
+    "law_reference_date": "2026-08-05"
+  },
+  "original": {
+    "prompt": "次のビタミンに関する記述のうち、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "ビタミン A（レチノール）は、空気（酸素）にふれなければ、熱、酸などに対して安定である。"
+      },
+      {
+        "label_official": "イ",
+        "text": "ビタミン B1（チアミン）は、水溶性のビタミンで、アルカリに弱い。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ビタミン C（アスコルビン酸）は、空気中の酸素により酸化されやすく、それが加熱により促進される。"
+      },
+      {
+        "label_official": "エ",
+        "text": "ナイアシンは、化学的にきわめて不安定なビタミンで、調理により変化しやすい。"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "ビタミンに関する記述のうち、誤っているものはどれか。一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問55。ビタミンと調理。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のビタミンに関する記述のうち、誤っているものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。ビタミンエー、レチノール、は、空気、酸素、にふれなければ、熱、酸などに対して安定である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ビタミンビー1、チアミン、は、水溶性のビタミンで、アルカリに弱い。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。ビタミンシー、アスコルビン酸、は、空気中の酸素により酸化されやすく、それが加熱により促進される。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。ナイアシンは、化学的にきわめて不安定なビタミンで、調理により変化しやすい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ビタミンに関する記述のうち、誤っているものはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。ナイアシンが調理で極めて変化しやすいとした点が誤りです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、ナイアシンが化学的に不安定としています。ナイアシンは比較的安定ですが、水に溶けるので調理液に移ることはあります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、酸素に触れなければビタミンエーが比較的安定という説明です。酸素に触れると酸化の影響を受けます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、ビタミンビーワンが水溶性でアルカリに弱いという説明です。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、ビタミンシーが酸素で酸化されやすく、加熱で進む説明です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "成分が化学的に壊れることと、水に溶けて食品から移ることは違います。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "ビタミン A（レチノール）は、空気（酸素）にふれなければ、熱、酸などに対して安定である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "ビタミン B1（チアミン）は、水溶性のビタミンで、アルカリに弱い。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "ビタミン C（アスコルビン酸）は、空気中の酸素により酸化されやすく、それが加熱により促進される。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "ナイアシンは、化学的にきわめて不安定なビタミンで、調理により変化しやすい。",
+      "error_span": "ナイアシンは、化学的にきわめて不安定なビタミンで、調理により変化しやすい。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "英字の略語またはラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "(",
+      "meaning": "補足の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "補足の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": " ",
+      "meaning": "文字間の空白",
+      "reading": ""
+    },
+    {
+      "literal": "ア",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "ア"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字の略語またはラベル",
+      "reading": "ビー"
+    },
+    {
+      "literal": "イ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "イ"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字の略語またはラベル",
+      "reading": "シー"
+    },
+    {
+      "literal": "ウ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "ウ"
+    },
+    {
+      "literal": "エ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "エ"
+    },
+    {
+      "literal": "₁",
+      "meaning": "添字",
+      "reading": "1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "調理によるビタミンの損失",
+      "rows": [
+        [
+          "ナイアシン",
+          "比較的安定、水には溶ける"
+        ],
+        [
+          "ビタミンC",
+          "酸化されやすく、加熱で進む"
+        ]
+      ],
+      "caption": "成分が変わる場合と調理液に移る場合"
+    }
+  ]
+}

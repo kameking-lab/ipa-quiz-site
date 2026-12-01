@@ -1,0 +1,230 @@
+{
+  "question_id": "denki2-2026-late-gakka-q21",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.fcip-shiken.jp/pdf/r08_2dg_mondai.pdf#page=9",
+    "answer_url": "https://www.fcip-shiken.jp/pdf/r08_2dg_mondai.pdf#page=27"
+  },
+  "original": {
+    "prompt": "低圧屋内配線の施設場所と工事の種類の組合せとして，「 電気設備の技術基準とその解釈」上，不適当なものはどれか。",
+    "conditions": [
+      "ただし，低圧屋内配線は，事務所ビルに施設するものとする。施設場所　　　　　　　　　　　工事の種類"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "乾燥した点検できない隠ぺい場所　　　合成樹脂管工事"
+      },
+      {
+        "label_official": "2",
+        "text": "乾燥した点検できない隠ぺい場所　　　金属可とう電線管工事"
+      },
+      {
+        "label_official": "3",
+        "text": "湿気の多い展開した場所　　　　　　　金属管工事"
+      },
+      {
+        "label_official": "4",
+        "text": "湿気の多い展開した場所　　　　　　　金属ダクト工事"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "電気設備の技術基準とその解釈上、施設場所と工事の種類の不適当な組合せを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。施設場所による低圧屋内配線の工法。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "低圧屋内配線の施設場所と工事の種類の組合せとして、電気設備の技術基準とその解釈上、不適当なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-0",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ただし、低圧屋内配線は、事務所ビルに施設するものとする。施設場所工事の種類。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。施設場所は、乾燥した点検できない隠ぺい場所。工事の種類は、合成樹脂管工事。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。施設場所は、乾燥した点検できない隠ぺい場所。工事の種類は、金属可とう電線管工事。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。施設場所は、湿気の多い展開した場所。工事の種類は、金属管工事。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。施設場所は、湿気の多い展開した場所。工事の種類は、金属ダクト工事。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "電気設備の技術基準とその解釈上、施設場所と工事の種類の不適当な組合せを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。湿気が多く配線が見える場所での金属ダクト工事です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、湿気の多い展開場所と金属ダクト工事の組合せです。展開場所とは、配線が露出している場所です。技術基準の解釈では、湿気の多い展開場所に金属ダクト工事は使えません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。乾いた点検できない隠ぺい場所と合成樹脂管工事の組合せです。この区分で認められる工法です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。同じ乾いた隠ぺい場所と金属可とう電線管工事の組合せです。これも設問では認められます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。湿気の多い展開場所と金属管工事の組合せです。所定の防湿対策などを行えば使えます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "配線工事は、湿気の有無と、配線が見えるかを合わせて確認します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "乾燥した点検できない隠ぺい場所　　　合成樹脂管工事",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "乾燥した点検できない隠ぺい場所　　　金属可とう電線管工事",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "湿気の多い展開した場所　　　　　　　金属管工事",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "湿気の多い展開した場所　　　　　　　金属ダクト工事",
+      "error_span": "湿気の多い展開した場所　　　　　　　金属ダクト工事",
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "湿気の多い展開場所での工事",
+      "rows": [
+        [
+          "金属管工事",
+          "所定の湿気対策を施して使用可"
+        ],
+        [
+          "金属ダクト工事",
+          "この場所には使用できない"
+        ]
+      ],
+      "caption": "金属管と金属ダクトを区別",
+      "after_segment": "reason-main"
+    }
+  ]
+}

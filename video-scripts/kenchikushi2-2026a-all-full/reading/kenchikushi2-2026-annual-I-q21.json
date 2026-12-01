@@ -1,0 +1,268 @@
+{
+  "question_id": "kenchikushi2-2026-annual-I-q21",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/R8_2k_1_2.pdf",
+    "answer_url": "https://www.jaeic.or.jp/.assets/R08_2k_gokakukizyun.pdf",
+    "paper_page": 9,
+    "question_path": "data/qualification-staging/kenchikushi2/2026-I.ts",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "給排水衛生設備に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "水道直結直圧方式は、水道本管の水圧のみで建築物内の必要箇所に給水する方式である。"
+      },
+      {
+        "label_official": "2",
+        "text": "便器の洗浄水に中水を利用する場合、温水洗浄便座の給水には、別途、上水を用いる。"
+      },
+      {
+        "label_official": "3",
+        "text": "サーモスタット湯水混合水栓は、あらかじめ温度調整ハンドルで設定した温度で吐水するので、火傷の心配が少ない水栓である。"
+      },
+      {
+        "label_official": "4",
+        "text": "自然流下式の排水立て管の管径は、一般に、上層階より下層階のほうを大きくする。"
+      },
+      {
+        "label_official": "5",
+        "text": "FF式給湯機を用いる場合は、燃焼のための換気設備を別に設ける必要はない。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "給排水衛生設備について、最も不適当なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。給排水衛生設備。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "給排水衛生設備に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、水道直結直圧方式は、水道本管の水圧のみで建築物内の必要箇所に給水する方式である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、便器の洗浄水に中水を利用する場合、温水洗浄便座の給水には、別途、上水を用いる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、サーモスタット湯水混合水栓は、あらかじめ温度調整ハンドルで設定した温度で吐水するので、火傷の心配が少ない水栓である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、自然流下式の排水立て管の管径は、一般に、上層階より下層階のほうを大きくする。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、エフエフ式給湯機を用いる場合は、燃焼のための換気設備を別に設ける必要はない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "給排水衛生設備について、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。自然流下式の排水立て管の管径は、一般に、上層階より下層階のほうを大きくする。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "自然流下式排水立て管は、一般に最下部の最大排水負荷を処理できる管径に全体をそろえる。上層階から下層階へ順に管径を大きくする計画ではない。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。水道直結直圧方式は受水槽や増圧ポンプを介さず、水道本管の圧力を利用して給水する。必要な水圧が得られる範囲で採用する。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。中水は便器の洗浄には使えるが、人体に直接用いる温水洗浄便座の給水には上水を用い、系統を分離する。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。サーモスタット湯水混合水栓は給水、給湯条件の変動に対して混合比を調整し、設定した吐水温度を保つことで火傷の危険を減らす。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番。エフエフ式は屋外から燃焼用空気を取り入れて屋外へ強制排気する密閉式で、室内空気を燃焼に使わない。その機器の燃焼用として別の室内換気設備を設ける必要はない。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "自然流下式排水立て管は、一般に最下部の最大排水負荷を処理できる管径に全体をそろえる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "水道直結直圧方式は、水道本管の水圧のみで建築物内の必要箇所に給水する方式である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "便器の洗浄水に中水を利用する場合、温水洗浄便座の給水には、別途、上水を用いる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "サーモスタット湯水混合水栓は",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "自然流下式の排水立て管の管径は、一般に、上層階より下層階のほうを大きくする。",
+      "error_span": "自然流下式の排水立て管の管径は、一般に、上層階より下層階のほうを大きくする。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "FF式給湯機を用いる場合は、燃焼のための換気設備を別に設ける必要はない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-14"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "FF",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "エフエフ"
+    }
+  ]
+}

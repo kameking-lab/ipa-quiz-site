@@ -1,0 +1,356 @@
+{
+  "question_id": "rinsho-kogishi-2025-annual-pm-q83",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaame.or.jp/ce/pdf/39pm.pdf",
+    "answer_url": "https://www.jaame.or.jp/ce/pdf/39ans.pdf",
+    "question_path": "data/questions/rinsho-kogishi/source-clean-followup.json"
+  },
+  "original": {
+    "prompt": "観血式血圧測定においてトランスデューサの高さを心臓より30 cm 低い位置で測定した場合の血圧は133／93 mmHg であった。心臓の位置で測定した血圧［mmHg］はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "103／63"
+      },
+      {
+        "label_official": "2",
+        "text": "110／47"
+      },
+      {
+        "label_official": "3",
+        "text": "110／70"
+      },
+      {
+        "label_official": "4",
+        "text": "133／70"
+      },
+      {
+        "label_official": "5",
+        "text": "133／93"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "心臓の位置で測定した血圧、単位はミリメートル水銀柱、はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問83。血圧と測定位置。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "観血式血圧測定においてトランスデューサの高さを心臓より30センチメートル低い位置で測定した場合の血圧は93分の133ミリメートル水銀柱であった。心臓の位置で測定した血圧、単位はミリメートル水銀柱、はどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、63分の103。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、47分の110。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、70分の110。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、70分の133。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、93分の133。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "心臓の位置で測定した血圧、単位はミリメートル水銀柱、はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。30センチ低い計器では余分な圧力が加わります。補正すると、上110、下70の選択肢が最も近いです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "上が110、下が70ミリメートル水銀柱です。条件は、心臓より30センチ低い所で、上133、下93です。30センチの水柱は300ミリメートルです。水銀は水の約13.6倍の密度なので、300を13.6で割ると、水銀柱の高さは約22ミリメートルです。上と下の両方から約22を引きます。約111と71に最も近い選択肢は、110と70です。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は上と下から30ずつ引いた値です。高さの30センチは、そのまま30ミリメートル水銀柱にはなりません。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は上と下で異なる値を引いています。同じ高さの差なので、補正する圧力は共通です。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は下の値だけを補正しています。上にも同じ液の重さが加わっています。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は低い所での表示をそのまま使っています。心臓の高さへ戻すには補正します。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "測る場所が心臓より低い場合、液の重さによる圧力が加わって高く表示されます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "103／63",
+      "error_span": "103／63",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "110／47",
+      "error_span": "110／47",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "110／70",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "133／70",
+      "error_span": "133／70",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "133／93",
+      "error_span": "133／93",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-14"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mmHg",
+      "meaning": "測定単位",
+      "reading": "ミリメートル水銀柱"
+    },
+    {
+      "literal": "cm",
+      "meaning": "測定単位",
+      "reading": "センチメートル"
+    },
+    {
+      "literal": "133/93",
+      "meaning": "分子と分母を持つ分数",
+      "reading": "93分の133"
+    },
+    {
+      "literal": "103/63",
+      "meaning": "分子と分母を持つ分数",
+      "reading": "63分の103"
+    },
+    {
+      "literal": "110/47",
+      "meaning": "分子と分母を持つ分数",
+      "reading": "47分の110"
+    },
+    {
+      "literal": "110/70",
+      "meaning": "分子と分母を持つ分数",
+      "reading": "70分の110"
+    },
+    {
+      "literal": "133/70",
+      "meaning": "分子と分母を持つ分数",
+      "reading": "70分の133"
+    },
+    {
+      "literal": "-",
+      "meaning": "範囲または演算",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "=",
+      "meaning": "等号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "mmH",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "エムエムエイチ"
+    },
+    {
+      "literal": "O",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "オー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "計器の高さによる血圧の補正",
+      "caption": "心臓より低い位置では液の重さが加わる",
+      "rows": [
+        [
+          "30 cmの水柱の換算",
+          "300 ÷ 13.6 ≈ 22 mmHg"
+        ],
+        [
+          "心臓の高さへ補正",
+          "133 − 約22、93 − 約22"
+        ],
+        [
+          "最も近い選択肢",
+          "110/70 mmHg"
+        ]
+      ],
+      "pinned_numbers": [
+        "心臓より30 cm低い",
+        "表示133/93 mmHg",
+        "補正は両方に同じ量"
+      ],
+      "progressive": true,
+      "after_segment": "reason-10"
+    }
+  ]
+}

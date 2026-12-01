@@ -1,0 +1,201 @@
+{
+  "question_id": "sogo-ryoko-2026-kaigai-q43",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://static.jata-net.or.jp/wp/wp-content/uploads/2026/11/r8-exam-questions-04.pdf",
+    "answer_url": "https://static.jata-net.or.jp/wp/wp-content/uploads/2026/11/r8-exam-answers.pdf",
+    "law_reference_date": "2026-08-01"
+  },
+  "original": {
+    "prompt": "次の絵画作品とその作品が収蔵されている施設との組合せのうち、正しいものをすべて選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "「最後の晩餐」（ダヴィンチ） − システィーナ礼拝堂（バチカン）"
+      },
+      {
+        "label_official": "b",
+        "text": "「真珠の耳飾りの少女」（フェルメール）− マウリッツハイス美術館（ハーグ）"
+      },
+      {
+        "label_official": "c",
+        "text": "「印象・日の出」(モネ) − オルセー美術館（パリ）"
+      }
+    ],
+    "answer_official_label": "b"
+  },
+  "ask": {
+    "text": "絵画作品とその作品が収蔵されている施設との組合せのうち、正しいものをすべて選びなさい。",
+    "direction": "correct",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問43。絵画作品と所蔵施設。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の絵画作品とその作品が収蔵されている施設との組合せのうち、正しいものをすべて選びなさい。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-a",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー。最後の晩餐、ダヴィンチ、とシスティーナ礼拝堂、バチカン。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "choice-b",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー。真珠の耳飾りの少女、フェルメール、とマウリッツハイス美術館、ハーグ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "choice-c",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー。印象・日の出、モネ、とオルセー美術館、パリ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "絵画作品とその作品が収蔵されている施設との組合せのうち、正しいものをすべて選びなさい。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-b",
+      "role": "reveal",
+      "source_ref": "choices[b]",
+      "say": "正解はビー。真珠の耳飾りの少女とマウリッツハイス美術館です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "ビーは、フェルメールの真珠の耳飾りの少女と、オランダのハーグにあるマウリッツハイス美術館の組合せです。この美術館が作品を収蔵しています。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-a",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "エー。ダヴィンチの最後の晩餐を、システィーナ礼拝堂と組み合わせています。実際はミラノのサンタ・マリア・デッレ・グラツィエ修道院の食堂に描かれています。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "reason-c",
+      "role": "reason",
+      "source_ref": "choices[c]",
+      "say": "シー。モネの印象・日の出をオルセー美術館としています。パリにある別の美術館、マルモッタン・モネ美術館が収蔵しています。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "作品名、画家、収蔵施設をセットで確認します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "最後の晩餐",
+      "error_span": "最後の晩餐",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-a"
+      ]
+    },
+    {
+      "choice_label": "b",
+      "verdict": "correct",
+      "judgement_span": "真珠の耳飾りの少女",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason"
+      ]
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "印象・日の出",
+      "error_span": "印象・日の出",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-c"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "絵画がある施設",
+      "rows": [
+        [
+          "最後の晩餐",
+          "ミラノのサンタ・マリア・デッレ・グラツィエ修道院"
+        ],
+        [
+          "真珠の耳飾りの少女",
+          "ハーグのマウリッツハイス"
+        ],
+        [
+          "印象・日の出",
+          "パリのマルモッタン・モネ美術館"
+        ]
+      ],
+      "caption": "都市が合っていても施設名まで確認",
+      "after_segment": "reason"
+    }
+  ]
+}

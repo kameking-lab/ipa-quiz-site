@@ -1,0 +1,393 @@
+{
+  "question_id": "kisho-66-senmon-q12",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jmbsc.or.jp/jp/examination/z/cwfe_66_z_correction1.zip",
+    "answer_url": "https://www.jmbsc.or.jp/jp/examination/z/cwfe_66_z_correction1.zip",
+    "paper_member": "gakka(senmon_mondai).pdf",
+    "paper_page": 9,
+    "answer_member": "cwfe_66_a(gakkajitsugi_kaitourei).pdf",
+    "question_path": "data/questions/kisho/study-data.json"
+  },
+  "original": {
+    "prompt": "表は、ある地点の1日〜10日の日最高気温の実況および気象会社X、Yによる日最高気温の予報を示したものである。予報精度の検証について述べた次の文(a)〜(c)の正誤の組み合わせとして正しいものを、下記の①〜⑤の中から1つ選べ。ただし、見逃し率は全予報数に対する割合とする。\n\n(a) 実況で夏日になった日を抜き出して、日最高気温の予報の系統的な偏りを平均誤差(ME)により求めると、X社の予報には正の偏りがある。\n(b) 実況で猛暑日になった日を抜き出して、日最高気温の予報精度を二乗平均平方根誤差(RMSE)により評価すると、Y社の方がX社より予報精度が高い。\n(c) この期間の真夏日の予報の見逃し率は、X社の方がY社よりも低い。",
+    "conditions": [
+      "| |1日|2日|3日|4日|5日|6日|7日|8日|9日|10日|\n|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|\n|実況(℃)|24|29|31|35|38|41|40|36|34|30|\n|X社予報(℃)|23|30|30|34|37|40|41|37|34|29|\n|Y社予報(℃)|24|27|29|35|40|41|40|35|35|29|"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "(a)正／(b)正／(c)誤"
+      },
+      {
+        "label_official": "2",
+        "text": "(a)正／(b)誤／(c)正"
+      },
+      {
+        "label_official": "3",
+        "text": "(a)誤／(b)正／(c)正"
+      },
+      {
+        "label_official": "4",
+        "text": "(a)誤／(b)誤／(c)正"
+      },
+      {
+        "label_official": "5",
+        "text": "(a)誤／(b)誤／(c)誤"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "日最高気温の予報精度について、正誤の組み合わせとして正しいものを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。最高気温の予報精度。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "表は、ある地点の1日から10日の日最高気温の実況および気象会社エックス、ワイによる日最高気温の予報を示したものである。予報精度の検証について述べた次の文エー、からシー、の正誤の組み合わせとして正しいものを、下記の1番から5番の中から1つ選べ。ただし、見逃し率は全予報数に対する割合とする。記述エー、実況で夏日になった日を抜き出して、日最高気温の予報の系統的な偏りを平均誤差、エムイー、により求めると、エックス社の予報には正の偏りがある。記述ビー、実況で猛暑日になった日を抜き出して、日最高気温の予報精度を二乗平均平方根誤差、アールエムエスイー、により評価すると、ワイ社の方がエックス社より予報精度が高い。シー、この期間の真夏日の予報の見逃し率は、エックス社の方がワイ社よりも低い。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "日最高気温の単位は度です。日ごとに、実況、エックス社予報、ワイ社予報の順で読みます。1日、24、23、24。2日、29、30、27。3日、31、30、29。4日、35、34、35。5日、38、37、40。6日、41、40、41。7日、40、41、40。8日、36、37、35。9日、34、34、35。10日、30、29、29。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、記述エーは正しい、記述ビーは正しい、記述シーは誤り。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、記述エーは正しい、記述ビーは誤り、記述シーは正しい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、記述エーは誤り、記述ビーは正しい、記述シーは正しい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、記述エーは誤り、記述ビーは誤り、記述シーは正しい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、記述エーは誤り、記述ビーは誤り、記述シーは誤り。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-9",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "日最高気温の予報精度について、正誤の組み合わせとして正しいものを一つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-10",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。エーとビーは誤りで、シーが正しいです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "平均誤差が正か、どちらの二乗平均平方根誤差が小さいか、見逃し率はどちらが低いかという問題でした。夏日は25度以上で、実況では2日から10日までの9日です。エックス社の予報から実際の気温を引いて足すと、マイナス2度です。9で割るので平均誤差は負です。猛暑日は35度以上の5日です。それぞれ誤差を2乗して足すと、両社とも合計が5になります。5日で割って1、その平方根も1度です。真夏日は30度以上です。これを外したのはエックス社が10日の1回、ワイ社が3日と10日の2回です。全10回で割ると10パーセントと20パーセントです。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番はエックス社の平均の偏りを正とします。実際の気温より低い予報が積み重なり、差の合計はマイナス2度です。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は夏日の平均誤差を正としています。予報から実況を引いた合計が負なので、9で割った平均も負です。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は猛暑日の精度がワイ社のほうが高いとしています。二乗した誤差の合計も対象の日数も同じなので、指標は両社で同じです。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は真夏日の見逃し率がエックス社のほうが低いというシーを誤りとします。同じ全10回が分母で、見逃しはエックス社が1回、ワイ社が2回です。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-16",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "平均誤差、二乗平均平方根誤差、見逃し率は、それぞれ違う特徴を測ります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "(a)正",
+      "error_span": "(a)正",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "(a)正",
+      "error_span": "(a)正",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "(b)正",
+      "error_span": "(b)正",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-14"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "(a)誤／(b)誤／(c)正",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "(c)誤",
+      "error_span": "(c)誤",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-15"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(a) ",
+      "meaning": "原典の記述ラベル",
+      "reading": "記述エー、"
+    },
+    {
+      "literal": "(b) ",
+      "meaning": "原典の記述ラベル",
+      "reading": "記述ビー、"
+    },
+    {
+      "literal": "①",
+      "meaning": "番号",
+      "reading": "1番"
+    },
+    {
+      "literal": "⑤",
+      "meaning": "番号",
+      "reading": "5番"
+    },
+    {
+      "literal": "(a)",
+      "meaning": "記述・対象のラベル",
+      "reading": "エー、"
+    },
+    {
+      "literal": "(c)",
+      "meaning": "記述・対象のラベル",
+      "reading": "シー、"
+    },
+    {
+      "literal": "〜",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "X",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "エックス"
+    },
+    {
+      "literal": "Y",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "ワイ"
+    },
+    {
+      "literal": "ME",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "エムイー"
+    },
+    {
+      "literal": "RMSE",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "アールエムエスイー"
+    },
+    {
+      "literal": "℃",
+      "meaning": "測定単位",
+      "reading": "度"
+    },
+    {
+      "literal": "(b)",
+      "meaning": "記述・対象のラベル",
+      "reading": "ビー、"
+    },
+    {
+      "literal": "2/9",
+      "meaning": "分子と分母を持つ分数",
+      "reading": "9分の2"
+    },
+    {
+      "literal": "−",
+      "meaning": "減算または負符号",
+      "reading": "マイナス"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "最高気温の予報精度を3つの指標で比較",
+      "caption": "夏日と猛暑日は実況で対象日を選ぶ",
+      "rows": [
+        [
+          "夏日・X社の平均誤差",
+          "−2 ℃ ÷ 9 ≒ −0.22 ℃"
+        ],
+        [
+          "猛暑日・両社のRMSE",
+          "√(5 ÷ 5) ＝ 1 ℃"
+        ],
+        [
+          "真夏日の見逃し率",
+          "X社 1/10。Y社 2/10"
+        ]
+      ],
+      "pinned_numbers": [
+        "25 ℃以上（夏日）",
+        "35 ℃以上（猛暑日）",
+        "30 ℃以上（真夏日）",
+        "10回（全予報数）"
+      ],
+      "progressive": true,
+      "after_segment": "reason-11"
+    }
+  ]
+}

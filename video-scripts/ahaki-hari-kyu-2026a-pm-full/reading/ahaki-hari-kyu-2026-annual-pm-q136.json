@@ -1,0 +1,220 @@
+{
+  "question_id": "ahaki-hari-kyu-2026-annual-pm-q136",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://ahaki.or.jp/wordpress/wp-content/uploads/mondai_34_harikyu_pm.pdf",
+    "answer_url": "https://ahaki.or.jp/examination/data/seito_34_hk.html",
+    "question_path": "data/questions/ahaki/ahaki-hari-kyu-2026.json"
+  },
+  "original": {
+    "prompt": "アトピー性皮膚炎の生活指導について誤っているのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "室内を清掃してアレルゲンの除去に努める。"
+      },
+      {
+        "label_official": "2",
+        "text": "発汗時には汗をシャワーで流す。"
+      },
+      {
+        "label_official": "3",
+        "text": "入浴後は保湿剤を塗布する。"
+      },
+      {
+        "label_official": "4",
+        "text": "顔面の痒みは手掌で叩いて対処する。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "アトピー性皮膚炎の生活指導について誤っているのはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問136。アトピー性皮膚炎の生活指導。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アトピー性皮膚炎の生活指導について誤っているのはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、室内を清掃してアレルゲンの除去に努める。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、発汗時には汗をシャワーで流す。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、入浴後は保湿剤を塗布する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、顔面の痒みは手掌で叩いて対処する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "アトピー性皮膚炎の生活指導について誤っているのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。顔のかゆみを手でたたくと、刺激で皮膚の状態が悪くなることがあります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "「顔のかゆみを手のひらでたたく」です。アトピー性皮膚炎では、皮膚を守る働きが弱まり、炎症とかゆみが起きます。たたく刺激を繰り返すと、皮膚が傷つき、炎症が悪化することがあります。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の室内を掃除する方法は、ダニやほこりなど、アレルギーの原因になり得るものを減らす目的です。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の汗をシャワーで流す方法は、汗が肌に残って刺激になるのを減らします。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の入浴後の保湿は、皮膚から水分が失われて乾燥するのを防ぎます。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "皮膚の炎症があるときは、刺激を減らし、汗や乾燥への対策を考えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "室内を清掃してアレルゲンの除去に努める。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "発汗時には汗をシャワーで流す。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "入浴後は保湿剤を塗布する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "手掌で叩いて",
+      "error_span": "手掌で叩いて",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-9"
+      ]
+    }
+  ]
+}

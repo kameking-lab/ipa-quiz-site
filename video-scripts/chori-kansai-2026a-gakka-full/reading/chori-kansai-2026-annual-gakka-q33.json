@@ -1,0 +1,236 @@
+{
+  "question_id": "chori-kansai-2026-annual-gakka-q33",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kouiki-kansai.jp/material/files/group/3/r8cyouri_mondai.pdf#page=14",
+    "answer_url": "https://www.kouiki-kansai.jp/material/files/group/3/r8cyouri_mondai.pdf#page=27",
+    "law_reference_date": "2026-07-12"
+  },
+  "original": {
+    "prompt": "カビによる中毒に関する記述について、誤っているものを一つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "食品にカビが付着して産生する毒により起こる。"
+      },
+      {
+        "label_official": "2",
+        "text": "カビが産生する毒は、マイコトキシンとよばれる。"
+      },
+      {
+        "label_official": "3",
+        "text": "全てのカビが産生する毒には、弱い発がん性がみられる。"
+      },
+      {
+        "label_official": "4",
+        "text": "アフラトキシンは、カビ毒の一種である。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "カビによる中毒に関する記述について、誤っているものを一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問33。かび毒と健康。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "カビによる中毒に関する記述について、誤っているものを一つ選べ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。食品にカビが付着して産生する毒により起こる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。カビが産生する毒は、マイコトキシンとよばれる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。全てのカビが産生する毒には、弱い発がん性がみられる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。アフラトキシンは、カビ毒の一種である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "カビによる中毒に関する記述について、誤っているものを一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。すべてのかびが作る毒に弱い発がん性がある、という説明が誤りです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、すべてのかびが毒を作り、弱い発がん性を持つように述べています。かびの種類や毒素によって性質は異なり、強い発がん性が問題になるものもあります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、食品についたかびが作る毒で起きる中毒です。かびそのものによる感染と違い、すでに食品に作られた毒が原因です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、かびの作る毒をマイコトキシンと呼ぶ説明です。個別の毒の名前ではなく、かび毒の総称です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、アフラトキシンをかび毒の一種としています。かび毒の中でも発がん性で知られる例です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "マイコトキシンは総称、アフラトキシンはその中の具体的な毒素です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "食品にカビが付着して産生する毒により起こる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "カビが産生する毒は、マイコトキシンとよばれる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "全てのカビが産生する毒には、弱い発がん性がみられる。",
+      "error_span": "全てのカビが産生する毒には、弱い発がん性がみられる。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "アフラトキシンは、カビ毒の一種である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "4番"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字の略語またはラベル",
+      "reading": "ビー"
+    }
+  ]
+}

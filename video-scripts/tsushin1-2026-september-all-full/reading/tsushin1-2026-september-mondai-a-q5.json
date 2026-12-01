@@ -1,0 +1,293 @@
+{
+  "question_id": "tsushin1-2026-september-mondai-a-q5",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907e_mondaia.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907e_seitou.pdf"
+  },
+  "original": {
+    "prompt": "ある事象 A，B，C があり，その生起確率がそれぞれ 0.5，0.25，0.25 とした場合， それらの事象から1 つが選ばれるときの平均情報量（エントロピー）H［bit］の値として，適当なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "－1.5 ［bit］"
+      },
+      {
+        "label_official": "2",
+        "text": "－0.13［bit］"
+      },
+      {
+        "label_official": "3",
+        "text": "0.13［bit］"
+      },
+      {
+        "label_official": "4",
+        "text": "1.5 ［bit］"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "電気通信技術について、適当なものを一つ選びます。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。平均情報量。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある事象、エー、ビー、シー、があり、その生起確率がそれぞれ、0.5,0.25,0.25、とした場合、それらの事象から1つが選ばれるときの平均情報量、エントロピー、エイチ、単位はビット、の値として、適当なものは次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。マイナス1.5ビット。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。マイナス0.13ビット。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。0.13ビット。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。1.5ビット。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "電気通信技術について、適当なものを一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。3つの事象がそれぞれ0.5ビットずつ平均に寄与し、合計は1.5ビットです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "1.5ビットです。確率は0.5、0.25、0.25です。2分の1の出来事の情報量は1ビット、4分の1は2ビットです。起こる確率を重みにして、0.5に1を掛け、0.25に2を掛けます。後者は2つあるので、0.5を3つ足して1.5になります。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番はマイナス1.5です。確率の対数は負ですが、定義ではその符号を反対にして情報量を求めます。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番のマイナス0.13は、符号と単位に注意します。ビットでは底が2の対数で求め、情報量は負になりません。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の0.13ビットは、3つの事象の寄与を足した値に比べて小さいです。1つ目だけでも0.5ビットです。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "確率の低い出来事ほど、起きたときに新しく知る情報は多くなります。平均では確率も掛けます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "－1.5 ［bit］",
+      "error_span": "－1.5 ［bit］",
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "－0.13［bit］",
+      "error_span": "－0.13［bit］",
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "0.13［bit］",
+      "error_span": "0.13［bit］",
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "1.5 ［bit］",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "[bit]",
+      "meaning": "単位表示",
+      "reading": "、単位はビット、"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字・式・略語の読み",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字・式・略語の読み",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字・式・略語の読み",
+      "reading": "シー"
+    },
+    {
+      "literal": "H",
+      "meaning": "英字・式・略語の読み",
+      "reading": "エイチ"
+    },
+    {
+      "literal": " [bit]",
+      "meaning": "数値の単位",
+      "reading": "ビット"
+    },
+    {
+      "literal": "-",
+      "meaning": "数の符号",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "[bit]",
+      "meaning": "数値の単位",
+      "reading": "ビット"
+    },
+    {
+      "literal": "bit",
+      "meaning": "単位",
+      "reading": "ビット"
+    },
+    {
+      "literal": "=",
+      "meaning": "記号の読み",
+      "reading": "イコール"
+    },
+    {
+      "literal": "+",
+      "meaning": "記号の読み",
+      "reading": "プラス"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "平均情報量を求める",
+      "caption": "情報量に起こる確率を掛けて合計",
+      "rows": [
+        [
+          "Aの寄与",
+          "0.5 × 1 bit = 0.5 bit"
+        ],
+        [
+          "BとCの寄与",
+          "それぞれ0.25 × 2 bit = 0.5 bit"
+        ],
+        [
+          "合計",
+          "0.5 + 0.5 + 0.5 = 1.5 bit"
+        ]
+      ],
+      "pinned_numbers": [
+        "P(A) = 0.5",
+        "P(B) = P(C) = 0.25",
+        "対数の底は2"
+      ],
+      "progressive": true,
+      "after_segment": "reason-9"
+    }
+  ]
+}

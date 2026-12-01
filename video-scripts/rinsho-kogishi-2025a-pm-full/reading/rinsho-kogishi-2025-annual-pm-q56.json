@@ -1,0 +1,307 @@
+{
+  "question_id": "rinsho-kogishi-2025-annual-pm-q56",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaame.or.jp/ce/pdf/39pm.pdf",
+    "answer_url": "https://www.jaame.or.jp/ce/pdf/39ans.pdf",
+    "question_path": "data/questions/rinsho-kogishi/2025-annual-pm-qf10.json"
+  },
+  "original": {
+    "prompt": "図の回路で V_o［V］はどれか。\nただし、ダイオードは理想ダイオードとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "−2"
+      },
+      {
+        "label_official": "2",
+        "text": "2"
+      },
+      {
+        "label_official": "3",
+        "text": "3"
+      },
+      {
+        "label_official": "4",
+        "text": "5"
+      },
+      {
+        "label_official": "5",
+        "text": "8"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "理想ダイオードを含む回路の出力電圧は何ボルトか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問56。ダイオードの回路。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図の回路でブイ、添字オー、単位はボルト、はどれか。ただし、ダイオードは理想ダイオードとする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-4",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "5ボルトと3ボルトの電源が、それぞれ順方向の理想ダイオードを介して出力に接続された回路。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、マイナス2。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、2。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、3。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、5。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、8。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "理想ダイオードを含む回路の出力電圧は何ボルトか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-11",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。高い方の5ボルトが出力になり、3ボルト側からの電流は止まります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "5ボルトです。条件は、3ボルトと5ボルトの電源からそれぞれダイオードが出力につながります。5ボルト側が電流を通すと、出力も5ボルトになります。3ボルト側は出力側の方が高くなり、逆向きの状態なので電流を通しません。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "理想ダイオードは、向きが合う時だけ電流を通し、通すときに電圧は下がらないと考えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "−2",
+      "error_span": "−2",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "2",
+      "error_span": "2",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "3",
+      "error_span": "3",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "5",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "8",
+      "error_span": "8",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "V",
+      "meaning": "測定単位",
+      "reading": "ボルト"
+    },
+    {
+      "literal": "V_o",
+      "meaning": "添字",
+      "reading": "ブイ、添字オー"
+    },
+    {
+      "literal": "−",
+      "meaning": "減算または負符号",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "=",
+      "meaning": "等号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "V",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "ブイ"
+    },
+    {
+      "literal": "o",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "オー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "2つのダイオードは、各電源から出力の共通点へ向かう順方向に接続されています。これは最大値を選ぶ論理和回路です。5 V側のダイオードが導通するとV oは5 Vになります。このとき3 V側のダイオードは、アノード3 V、カソード5 Vで逆バイアスになり遮断されます。よってV o = 5 Vです。",
+      "source": "https://www.jaame.or.jp/ce/past-test.html"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "ダイオードで高い電圧を選ぶ",
+      "caption": "理想ダイオードは導通しているときの電圧降下が0 V",
+      "rows": [
+        [
+          "5 V側",
+          "電流を通し、出力が5 Vになる"
+        ],
+        [
+          "3 V側",
+          "出力側が高くなり、電流を通さない"
+        ]
+      ],
+      "pinned_numbers": [
+        "入力3 V・5 V",
+        "理想ダイオード"
+      ],
+      "progressive": true,
+      "after_segment": "reason-12"
+    }
+  ]
+}

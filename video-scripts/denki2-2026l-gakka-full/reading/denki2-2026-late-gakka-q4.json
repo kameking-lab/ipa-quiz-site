@@ -1,0 +1,225 @@
+{
+  "question_id": "denki2-2026-late-gakka-q4",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.fcip-shiken.jp/pdf/r08_2dg_mondai.pdf#page=3",
+    "answer_url": "https://www.fcip-shiken.jp/pdf/r08_2dg_mondai.pdf#page=27"
+  },
+  "original": {
+    "prompt": "回転速度1500 min⁻¹のときの誘導起電力が100 Vの他励式直流発電機を，回転速度1200 min⁻¹で運転したときの誘導起電力の値〔V〕として，正しいものはどれか。",
+    "conditions": [
+      "ただし，界磁電流は一定とする。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "64 V"
+      },
+      {
+        "label_official": "2",
+        "text": "80 V"
+      },
+      {
+        "label_official": "3",
+        "text": "100 V"
+      },
+      {
+        "label_official": "4",
+        "text": "125 V"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "他励式直流発電機の誘導起電力について、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。他励式直流発電機の誘導起電力。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "回転速度が毎分1500回転のとき、誘導起電力が100ボルトの他励式直流発電機を、毎分1200回転で運転したときの誘導起電力の値、単位はボルト、として正しいものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-0",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ただし、界磁電流は一定とする。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。64ボルト。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。80ボルト。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。100ボルト。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。125ボルト。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "他励式直流発電機の誘導起電力について、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。80ボルトです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は80ボルトです。この発電機では、磁界を作る電流が同じなら、発電する電圧は回転速度に比例します。毎分1500回転で100ボルトです。毎分1200回転はその0.8倍なので、100ボルトにも0.8を掛けて、80ボルトです。1番。64ボルトは100ボルトに0.8を2回掛けた値です。回転速度には比例するので掛けるのは1回です。3番。100ボルトは毎分1500回転のときの値です。速度が下がると起電力も下がります。4番。125ボルトは、回転速度の比を逆にして掛けた値です。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "回転速度を変えた割合を、そのまま起電力に掛けます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "64 V",
+      "error_span": "64 V",
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "80 V",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "100 V",
+      "error_span": "100 V",
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "125 V",
+      "error_span": "125 V",
+      "reason_mode": "brief",
+      "covered_by": "reason-main"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "V",
+      "meaning": "単位",
+      "reading": "ボルト"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "回転速度を下げたときの起電力",
+      "rows": [
+        [
+          "元の運転",
+          "1,500 min⁻¹ で 100 V"
+        ],
+        [
+          "回転速度の比",
+          "1,200 ÷ 1,500 = 0.8"
+        ],
+        [
+          "新しい起電力",
+          "100 V × 0.8 = 80 V"
+        ]
+      ],
+      "caption": "界磁電流が同じときの比例関係",
+      "progressive": true,
+      "pinned_numbers": [
+        "1,500 min⁻¹",
+        "1,200 min⁻¹",
+        "100 V",
+        "0.8（比）",
+        "80 V"
+      ],
+      "after_segment": "reason-main"
+    }
+  ]
+}

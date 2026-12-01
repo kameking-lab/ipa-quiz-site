@@ -1,0 +1,155 @@
+{
+  "question_id": "kai-toku3-2023-february-kogaku-q5",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/3/kai-toku-3-kogaku.pdf",
+    "answer_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/3/kai-toku-3-kogaku-kaito.pdf"
+  },
+  "original": {
+    "prompt": "無線電話装置の電源ヒューズが切れたときは、代わりに銅線を使用すればよい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "正",
+        "text": "正しい"
+      },
+      {
+        "label_official": "誤",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "誤"
+  },
+  "ask": {
+    "text": "この記述は正しいですか、誤りですか。いずれか一つ選びます。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。電源ヒューズの交換。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "無線電話装置の電源ヒューズが切れたときは、代わりに銅線を使用すればよい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[正]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[誤]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "ask-5",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいですか、誤りですか。いずれか一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-6",
+      "role": "reveal",
+      "source_ref": "choices[誤]",
+      "say": "正解はばつ。切れたヒューズの代わりに銅線を使う、という記述が誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "reason-7",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "電源ヒューズが切れたら、銅線で代用するという記述でした。ヒューズは、決められた値より大きな電流が流れると切れます。これで回路の発熱を防ぎます。銅線でつなぐと、この保護が働きません。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "summary-8",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ヒューズは回路を守る部品なので、交換には指定された種類と定格のものを使います。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "正",
+      "verdict": "incorrect",
+      "judgement_span": "代わりに銅線を使用すればよい",
+      "error_span": "代わりに銅線を使用すればよい",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-7"
+    },
+    {
+      "choice_label": "誤",
+      "verdict": "correct",
+      "judgement_span": "代わりに銅線を使用すればよい",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-7"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "正",
+      "meaning": "命題が正しいという解答",
+      "reading": "まる"
+    },
+    {
+      "literal": "誤",
+      "meaning": "命題が誤っているという解答",
+      "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "ヒューズが回路を守る仕組み",
+      "caption": "定格は部品に指定された電流などの値",
+      "rows": [
+        [
+          "指定のヒューズ",
+          "大き過ぎる電流が続くと切れる"
+        ],
+        [
+          "銅線で代用",
+          "必要なときに回路を切れない"
+        ]
+      ],
+      "after_segment": "reason-7"
+    }
+  ]
+}

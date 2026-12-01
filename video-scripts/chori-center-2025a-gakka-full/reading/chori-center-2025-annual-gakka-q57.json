@@ -1,0 +1,223 @@
+{
+  "question_id": "chori-center-2025-annual-gakka-q57",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.gifu.lg.jp/uploaded/attachment/476320.pdf#page=16",
+    "answer_url": "https://www.pref.gifu.lg.jp/uploaded/attachment/476321.pdf#page=1",
+    "law_reference_date": "2025-10-25"
+  },
+  "original": {
+    "prompt": "日本の料理様式に関する記述で、空欄に入る語句として、正しいものを一つ選びない。『（　）は、江戸時代に中国から長崎に伝わり、オランダの料理の影響を受けながら形を成した和洋中の折衷料理である。』",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "本膳料理"
+      },
+      {
+        "label_official": "2",
+        "text": "普茶料理"
+      },
+      {
+        "label_official": "3",
+        "text": "懐石料理"
+      },
+      {
+        "label_official": "4",
+        "text": "卓袱料理"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "日本の料理様式の空欄に入る語句として、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問57。日本の料理様式。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "日本の料理様式に関する記述で、空欄に入る語句として、正しいものを一つ選びなさい。空欄は、江戸時代に中国から長崎に伝わり、オランダの料理の影響を受けながら形を成した和洋中の折衷料理である。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。本膳料理。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。普茶料理。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。懐石料理。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。卓袱料理。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "日本の料理様式の空欄に入る語句として、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。卓袱料理です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の卓袱料理は、長崎で、中国やオランダなどの食文化の影響を受けて発達した料理様式です。異なる地域の食べ方を取り入れた折衷料理として、他の日本料理の形式と区別できます。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。本膳料理は、膳に料理を並べて供する日本の伝統的な儀礼料理です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。普茶料理は、中国から伝わった禅宗の精進料理です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。懐石料理は、茶事で茶を飲む前に出す料理です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "長崎で多様な食文化が混ざった料理様式が卓袱料理です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "本膳料理",
+      "error_span": "本膳料理",
+      "reason_mode": "brief",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "普茶料理",
+      "error_span": "普茶料理",
+      "reason_mode": "brief",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "懐石料理",
+      "error_span": "懐石料理",
+      "reason_mode": "brief",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "卓袱料理",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "term_list",
+      "title": "日本料理の様式と手がかり",
+      "rows": [
+        [
+          "卓袱料理",
+          "長崎の折衷料理"
+        ],
+        [
+          "本膳料理",
+          "膳を用いる儀礼料理"
+        ],
+        [
+          "普茶料理",
+          "中国から伝わった精進料理"
+        ],
+        [
+          "懐石料理",
+          "茶事で茶の前に出す料理"
+        ]
+      ],
+      "caption": "生まれた背景や出す場面を確認",
+      "after_segment": "reason-main"
+    }
+  ]
+}

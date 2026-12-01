@@ -1,0 +1,246 @@
+{
+  "question_id": "dokugeki-chiba-2026-nougyou-16",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.chiba.lg.jp/yakumu/dokugeki/documents/r8mondai2-nougyou.pdf",
+    "answer_url": "https://www.pref.chiba.lg.jp/yakumu/dokugeki/documents/r8kaitou2-nougyou.pdf"
+  },
+  "original": {
+    "prompt": "問１ 次の各設問に答えなさい。\n\n（16）毒物劇物営業者が毒物又は劇物を販売する時までに、譲受人に対し提供\nしなければならない情報の内容に関する次の記述について、毒物及び劇物\n取締法施行規則第十三条の十二に規定されていないものを下欄から一つ選\nびなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "毒物又は劇物の別"
+      },
+      {
+        "label_official": "2",
+        "text": "漏出時の措置"
+      },
+      {
+        "label_official": "3",
+        "text": "安定性及び反応性"
+      },
+      {
+        "label_official": "4",
+        "text": "廃棄上の注意"
+      },
+      {
+        "label_official": "5",
+        "text": "環境への影響"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "毒物及び劇物取締法施行規則に、譲受人への提供情報として規定されていないものを一つ選びます。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。譲受人への提供情報。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "毒物劇物営業者が毒物又は劇物を販売する時までに、譲受人に対し提供しなければならない情報の内容に関する次の記述について、毒物及び劇物取締法施行規則第十三条の十二に規定されていないものを選択肢から一つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。毒物又は劇物の別。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。漏出時の措置。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。安定性及び反応性。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。廃棄上の注意。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。環境への影響。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "毒物及び劇物取締法施行規則に、譲受人への提供情報として規定されていないものを一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。この条文の列挙にないものは、環境への影響です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "「環境への影響」です。施行規則第13条の12は、渡す物の区分や、漏れたときの対処など、取り扱いに関わる情報を列挙します。「環境への影響」という項目は、その条文には並んでいません。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の「毒物又は劇物の別」は、どちらの区分かを受け取る人に知らせる項目です。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の「漏出時の措置」は、漏れが起きたときの対応で、規定に挙げられています。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の「安定性及び反応性」は、物が変化しにくいか、他と反応しやすいかを知らせる項目です。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の「廃棄上の注意」は、不要になった物を安全に処分するための情報です。これも列挙にあります。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[5]",
+      "say": "買い手に渡す情報はさまざまです。設問で指定された条文の列挙を確認します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "毒物又は劇物の別",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "漏出時の措置",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "安定性及び反応性",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "廃棄上の注意",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "環境への影響",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "SDS",
+      "meaning": "略語・元素記号の読み",
+      "reading": "エスディーエス"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "環境への影響は同条の列挙項目にない。",
+      "source": [
+        "https://laws.e-gov.go.jp/law/325AC0000000303",
+        "https://laws.e-gov.go.jp/law/330CO0000000261",
+        "https://laws.e-gov.go.jp/law/326M50000100004"
+      ]
+    }
+  ]
+}

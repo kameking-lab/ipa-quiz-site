@@ -1,0 +1,297 @@
+{
+  "question_id": "kankoji1-2026-september-mondai-b-q1",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907k_mondaib.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907k_seitou.pdf",
+    "paper_page": 2
+  },
+  "original": {
+    "prompt": "工事の「申請書等」と「提出先」の組合せとして適当でないものはどれか。［申請書等］／［提出先］",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "騒音規制法の特定建設作業実施届出書 市町村長"
+      },
+      {
+        "label_official": "2",
+        "text": "道路の道路占用許可申請書 警察署長"
+      },
+      {
+        "label_official": "3",
+        "text": "労働安全衛生法の第一種圧力容器設置届 労働基準監督署長"
+      },
+      {
+        "label_official": "4",
+        "text": "建設工事に係る資材の再資源化等に関する法律における対象建設工事の届出書 ／ 都道府県知事、又は政令で定めた市区町長及び条例で定めのある市町村"
+      }
+    ],
+    "answer_official_label": [
+      "2",
+      "4"
+    ],
+    "accepted_answer_combinations": [
+      [
+        "2"
+      ],
+      [
+        "4"
+      ]
+    ]
+  },
+  "ask": {
+    "text": "工事の申請書等と提出先の組合せとして適当でないものはどれか。一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。工事届出先。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "工事の申請書等と提出先の組合せとして適当でないものはどれか。申請書等、提出先。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。申請書等は、騒音規制法の特定建設作業実施届出書。提出先は、市町村長。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。申請書等は、道路の道路占用許可申請書。提出先は、警察署長。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。申請書等は、労働安全衛生法の第一種圧力容器設置届。提出先は、労働基準監督署長。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。申請書等は、建設工事に係る資材の再資源化等に関する法律における対象建設工事の届出書。提出先は、都道府県知事、又は政令で定めた市区町長及び条例で定めのある市町村。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "工事の申請書等と提出先の組合せとして適当でないものはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "公式訂正後は2番か4番のどちらか1つで正解です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、道路占用許可を警察署長に申請するとしています。道路に設備などを置いて継続して使う占用の申請先は道路管理者です。4番は、再資源化に関する届出先の末尾を市町村としています。提出先は、その権限を持つ市町村長などの行政庁として示します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、騒音規制法の特定建設作業の届出を市町村長に出す組合せです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、第一種圧力容器の設置届と労働基準監督署長です。容器を設置する場所を管轄する署長に提出します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "警察署長に申請するのは道路使用許可です。占用許可と、工事で道路を一時使用する許可は別です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "騒音規制法の特定建設作業実施届出書 市町村長",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "道路の道路占用許可申請書 警察署長",
+      "error_span": "道路の道路占用許可申請書 警察署長",
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "労働安全衛生法の第一種圧力容器設置届 労働基準監督署長",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "建設工事に係る資材の再資源化等に関する法律における対象建設工事の届出書 ／ 都道府県知事、又は政令で定めた市区町長及び条例で定めのある市町村",
+      "error_span": "建設工事に係る資材の再資源化等に関する法律における対象建設工事の届出書 ／ 都道府県知事、又は政令で定めた市区町長及び条例で定めのある市町村",
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "/",
+      "meaning": "並列表記の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "「",
+      "meaning": "引用・項目の囲み",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "引用・項目の囲み",
+      "reading": ""
+    },
+    {
+      "literal": "[",
+      "meaning": "引用・項目の囲み",
+      "reading": ""
+    },
+    {
+      "literal": "]",
+      "meaning": "引用・項目の囲み",
+      "reading": ""
+    },
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "4番"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "道路占用許可の申請先は道路管理者です。警察署長に申請するのは道路使用許可です。また、4番は提出先を市町村としていますが、提出先として示すべきなのは権限のある行政庁です。",
+      "source": "https://laws.e-gov.go.jp/law/343AC0000000098"
+    },
+    {
+      "claim": "道路占用許可の申請先は道路管理者です。警察署長に申請するのは道路使用許可です。また、4番は提出先を市町村としていますが、提出先として示すべきなのは権限のある行政庁です。",
+      "source": "https://laws.e-gov.go.jp/law/347AC0000000057"
+    },
+    {
+      "claim": "道路占用許可の申請先は道路管理者です。警察署長に申請するのは道路使用許可です。また、4番は提出先を市町村としていますが、提出先として示すべきなのは権限のある行政庁です。",
+      "source": "https://laws.e-gov.go.jp/law/412AC0000000104"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "申請書や届出の提出先",
+      "caption": "公式訂正後は2番または4番で正解",
+      "rows": [
+        [
+          "道路占用許可",
+          "道路管理者"
+        ],
+        [
+          "道路使用許可",
+          "警察署長"
+        ],
+        [
+          "特定建設作業の届出",
+          "市町村長"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,222 @@
+{
+  "question_id": "jidosha-2025-second-3-motorcycle-q17",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2025/20260322_3n.pdf#page=5",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2025/20260322_kai.pdf"
+  },
+  "original": {
+    "prompt": "ダイヤモンド・フレームの特徴に関する記述として、適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "乗降が容易なように、メーン・フレームを下側へ湾曲させている。"
+      },
+      {
+        "label_official": "2",
+        "text": "フレーム断面形状はボックス構造として、ねじれなどの応力にも対応している。"
+      },
+      {
+        "label_official": "3",
+        "text": "ダウン・チューブがエンジンを抱えこんだ環状をしており、強度、剛性に優れている。"
+      },
+      {
+        "label_official": "4",
+        "text": "ダウン・チューブとフレーム中央のエンジン部が中断しており、エンジンのクランクケースをフレームの一部として使用している。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "ダイヤモンドフレームの特徴に関する記述として、適切なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。ダイヤモンドフレーム。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ダイヤモンドフレームの特徴に関する記述として、適切なものは次のうちどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。乗降が容易なように、メーンフレームを下側へ湾曲させている。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。フレーム断面形状はボックス構造として、ねじれなどの応力にも対応している。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ダウンチューブがエンジンを抱えこんだ環状をしており、強度、剛性に優れている。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ダウンチューブとフレーム中央のエンジン部が中断しており、エンジンのクランクケースをフレームの一部として使用している。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ダイヤモンドフレームの特徴に関する記述として、適切なものを1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。クランクケースをフレームの一部として使うという記述です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、エンジンの下を囲む骨組みが途中で切れ、エンジン自体を骨組みに使うという話です。ダイヤモンド型では、エンジンのクランクケースも力を支えます。クランクケースはエンジンの回転軸などを収める外側の箱です。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。下側に曲げて乗り降りしやすくするという記述です。足を通しやすい低い骨組みは、アンダボーン型の特徴です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。箱形の断面でねじれに耐えるという記述です。それは部材の断面形状の説明で、エンジンを骨組みに使うという特徴を表していません。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。下の管がエンジンを囲む輪になるという記述です。これは、ゆりかごの形に囲むクレードル型の特徴です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ダイヤモンド型は、エンジンを囲む下側の骨組みの一部をエンジンに受け持たせます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "乗降が容易なように、メーン・フレームを下側へ湾曲させている。",
+      "error_span": "乗降が容易なように、メーン・フレームを下側へ湾曲させている。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "フレーム断面形状はボックス構造として、ねじれなどの応力にも対応している。",
+      "error_span": "フレーム断面形状はボックス構造として、ねじれなどの応力にも対応している。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ダウン・チューブがエンジンを抱えこんだ環状をしており、強度、剛性に優れている。",
+      "error_span": "ダウン・チューブがエンジンを抱えこんだ環状をしており、強度、剛性に優れている。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "ダウン・チューブとフレーム中央のエンジン部が中断しており、エンジンのクランクケースをフレームの一部として使用している。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "骨組みとエンジンの関係",
+      "rows": [
+        [
+          "ダイヤモンド型",
+          "ケースを骨組みの一部に使う"
+        ],
+        [
+          "クレードル型",
+          "下側の管がエンジンを囲む"
+        ],
+        [
+          "アンダボーン型",
+          "上を低くして足を通しやすい"
+        ]
+      ],
+      "caption": "エンジンの下に骨組みがあるか",
+      "after_segment": "reason-main"
+    }
+  ]
+}

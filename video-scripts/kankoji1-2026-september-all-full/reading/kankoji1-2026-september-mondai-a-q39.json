@@ -1,0 +1,231 @@
+{
+  "question_id": "kankoji1-2026-september-mondai-a-q39",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907k_mondaia.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907k_seitou.pdf",
+    "paper_page": 18
+  },
+  "original": {
+    "prompt": "冷却塔に関する記述のうち、適当でないものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "密閉形冷却塔は、開放形冷却塔に比べて熱交換器等の空気抵抗が大きくなるため、送風機動力が大きくなる。"
+      },
+      {
+        "label_official": "2",
+        "text": "外気温度が低い冬期に冷却塔を運転する場合、白煙防止対策として、冷却塔の吹出し空気を加熱してから大気に放出する方法等がある。"
+      },
+      {
+        "label_official": "3",
+        "text": "冷却水のスケールは、補給水中のカルシウム等の硬度成分が濃縮されて塩類が析出したもので、連続的なブロー等により、スケール障害を抑制する。"
+      },
+      {
+        "label_official": "4",
+        "text": "レンジとは、冷却塔出口空気と入口空気の温度差をいう。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "冷却塔に関する記述のうち、適当でないものはどれか。一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問39。冷却塔。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "冷却塔に関する記述のうち、適当でないものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。密閉形冷却塔は、開放形冷却塔に比べて熱交換器等の空気抵抗が大きくなるため、送風機動力が大きくなる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。外気温度が低い冬期に冷却塔を運転する場合、白煙防止対策として、冷却塔の吹出し空気を加熱してから大気に放出する方法等がある。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。冷却水のスケールは、補給水中のカルシウム等の硬度成分が濃縮されて塩類が析出したもので、連続的なブロー等により、スケール障害を抑制する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。レンジとは、冷却塔出口空気と入口空気の温度差をいう。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "冷却塔に関する記述のうち、適当でないものはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。冷却塔のレンジは、入口と出口の冷却水の温度差です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、冷却塔の入口空気と出口空気の温度差としています。測る対象は空気ではなく、冷却塔を通る水です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、密閉形の空気抵抗が大きいという説明です。空気が熱交換器を通るときに抵抗を受け、送風機の動力が必要になります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、排出する空気を加熱し、冬の白い霧を抑える方法です。湿った空気が冷たい外気で霧になるのを抑えます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、硬度成分が濃くなって固まるスケールです。一部の水を排出して補給するブローで濃縮を抑えます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "冷却塔の水が何度下がったかがレンジです。空気の出入口の温度差と混同しません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "密閉形冷却塔は、開放形冷却塔に比べて熱交換器等の空気抵抗が大きくなるため、送風機動力が大きくなる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "外気温度が低い冬期に冷却塔を運転する場合、白煙防止対策として、冷却塔の吹出し空気を加熱してから大気に放出する方法等がある。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "冷却水のスケールは、補給水中のカルシウム等の硬度成分が濃縮されて塩類が析出したもので、連続的なブロー等により、スケール障害を抑制する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "レンジとは、冷却塔出口空気と入口空気の温度差をいう。",
+      "error_span": "レンジとは、冷却塔出口空気と入口空気の温度差をいう。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "4番"
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "question_id": "shohin-soshoku3-2025-early-gakka-020",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-D26-%E5%95%86%E5%93%81%E8%A3%85%E9%A3%BE%E5%B1%95%E7%A4%BA%EF%BC%88%E5%95%86%E5%93%81%E8%A3%85%E9%A3%BE%E5%B1%95%E7%A4%BA%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=4",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-D26-%E5%95%86%E5%93%81%E8%A3%85%E9%A3%BE%E5%B1%95%E7%A4%BA%EF%BC%88%E5%95%86%E5%93%81%E8%A3%85%E9%A3%BE%E5%B1%95%E7%A4%BA%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "アールヌーボーは、パリを中心とする1920～1930年代の装飾様式であり、抽象的・幾何学的な形状や模様などに特徴がある。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "装飾様式についての記述は正しいですか、誤っていますか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。装飾様式。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アールヌーボーは、パリを中心とする1920から1930年代の装飾様式であり、抽象的、幾何学的な形状や模様などに特徴がある。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる、正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ、誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "装飾様式についての記述は正しいですか、誤っていますか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。幾何学的な模様を特徴とする1920年代から1930年代の様式を、アールヌーボーとする記述は誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "reason-6",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "記述は「1920年代から1930年代の幾何学的な模様がアールヌーボー」でした。直線や規則的な形が目立つ説明は、アールデコに当たります。アールヌーボーでは、草のつるのように、植物を思わせる曲線がよく使われます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "植物のような曲線はアールヌーボー、幾何学的な模様はアールデコの手がかりです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "1920～1930年代の装飾様式であり、抽象的・幾何学的な形状や模様",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-6"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "1920～1930年代の装飾様式であり、抽象的・幾何学的な形状や模様",
+      "error_span": "1920～1930年代の装飾様式であり、抽象的・幾何学的な形状や模様",
+      "reason_mode": "detailed",
+      "covered_by": "reason-6"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "~",
+      "meaning": "演算、前後関係又は範囲",
+      "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-6",
+      "kind": "compare",
+      "title": "装飾様式の線と形",
+      "rows": [
+        [
+          "アールヌーボー",
+          "植物を思わせる曲線"
+        ],
+        [
+          "アールデコ",
+          "規則的な形や幾何学模様"
+        ]
+      ],
+      "caption": "曲線か、規則的な形かで見分ける"
+    }
+  ]
+}

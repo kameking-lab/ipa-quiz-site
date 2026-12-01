@@ -1,0 +1,148 @@
+{
+  "question_id": "shashin1-2025-early-gakka-a-015",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B90-%E5%86%99%E7%9C%9F%EF%BC%88%E8%82%96%E5%83%8F%E5%86%99%E7%9C%9F%E3%83%87%E3%82%B8%E3%82%BF%E3%83%AB%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B90-%E5%86%99%E7%9C%9F%EF%BC%88%E8%82%96%E5%83%8F%E5%86%99%E7%9C%9F%E3%83%87%E3%82%B8%E3%82%BF%E3%83%AB%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "照明比は、被写体の位置でのメインライト、フィルライトそれぞれの照明の強さの比である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "照明比の定義についての記述は正しいですか、誤っていますか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。照明比の定義。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "照明比は、被写体の位置でのメインライト、フィルライトそれぞれの照明の強さの比である。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる、正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ、誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "照明比の定義についての記述は正しいですか、誤っていますか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。照明比を主光と補助光の強さだけの比とする記述は誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "reason-6",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "記述は「メインライトとフィルライトそれぞれの強さの比」でした。照明比で比べるのは、被写体の明るい部分と暗い部分です。例えば明るい側に主光も補助光も届くなら、両方の光を足します。暗い側には補助光だけが届くと考えます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "照明比は、個々のライトの強さよりも、被写体の明部と暗部に届いた光で考えます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "メインライト、フィルライトそれぞれの照明の強さの比",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-6"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "メインライト、フィルライトそれぞれの照明の強さの比",
+      "error_span": "メインライト、フィルライトそれぞれの照明の強さの比",
+      "reason_mode": "detailed",
+      "covered_by": "reason-6"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-6",
+      "kind": "compare",
+      "title": "被写体の明るい側と暗い側",
+      "rows": [
+        [
+          "明部",
+          "主光と補助光が届く"
+        ],
+        [
+          "暗部",
+          "補助光が届く"
+        ]
+      ],
+      "caption": "照明比は被写体に生じる明暗を比べる"
+    }
+  ]
+}

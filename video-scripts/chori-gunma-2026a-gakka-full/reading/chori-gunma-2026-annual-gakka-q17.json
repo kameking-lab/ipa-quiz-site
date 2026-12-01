@@ -1,0 +1,207 @@
+{
+  "question_id": "chori-gunma-2026-annual-gakka-q17",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.gunma.jp/uploaded/attachment/716740.pdf#page=7",
+    "answer_url": "https://www.pref.gunma.jp/uploaded/attachment/716743.pdf#page=1",
+    "law_reference_date": "2026-09-08"
+  },
+  "original": {
+    "prompt": "次の水分に関する記述のうち、誤っているものを選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "水分は、食事バランスガイドのイラストで、コマの軸として表現されている。"
+      },
+      {
+        "label_official": "2",
+        "text": "体内の水分のバランスは、口渇感による水分摂取と腎臓の排尿調節作用によって保たれている。"
+      },
+      {
+        "label_official": "3",
+        "text": "体内の水分は、栄養素など多くの物質を全身に運ぶ働きがある。"
+      },
+      {
+        "label_official": "4",
+        "text": "成人の身体は、水分が体重の約80％を占めている。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "次の水分に関する記述のうち、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。体内の水分。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の水分に関する記述のうち、誤っているものを選びなさい。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。水分は、食事バランスガイドのイラストで、コマの軸として表現されている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。体内の水分のバランスは、口渇感による水分摂取と腎臓の排尿調節作用によって保たれている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。体内の水分は、栄養素など多くの物質を全身に運ぶ働きがある。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。成人の身体は、水分が体重の約80パーセントを占めている。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "次の水分に関する記述のうち、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。成人の体水分が約80パーセントという記述です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、成人の体重の約80パーセントが水分だとしています。割合は年齢や体格などで変わりますが、成人の目安は約60パーセントです。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。コマの軸が水分を表すという記述です。食事バランスガイドでは、軸に水やお茶を描いています。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。のどの渇きと腎臓で水分を調節するという記述です。飲む量と尿で出す量の両方で調節します。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。水分が栄養素などを運ぶという記述です。血液中の水分は、溶けた物質を体の各部へ運びます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "体内の水は、物質を運ぶ役割も果たします。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "水分は、食事バランスガイドのイラストで、コマの軸として表現されている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "体内の水分のバランスは、口渇感による水分摂取と腎臓の排尿調節作用によって保たれている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "体内の水分は、栄養素など多くの物質を全身に運ぶ働きがある。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "成人の身体は、水分が体重の約80％を占めている。",
+      "error_span": "成人の身体は、水分が体重の約80％を占めている。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "単位",
+      "reading": "パーセント"
+    }
+  ],
+  "visuals": []
+}

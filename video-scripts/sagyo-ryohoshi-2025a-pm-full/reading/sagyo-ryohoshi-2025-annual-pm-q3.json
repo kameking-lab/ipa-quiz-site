@@ -1,0 +1,266 @@
+{
+  "question_id": "sagyo-ryohoshi-2025-annual-pm-q3",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-09b_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-09seitou.pdf"
+  },
+  "original": {
+    "prompt": "次の文により、2 、3 の問いに答えよ。\n　65 歳の男性。右利き。右頭頂葉の脳梗塞による片麻痺。MMSE 19/30 点。\nBrunnstrom 法ステージは上肢・手指、下肢ともにⅢ。回復期リハビリテーション病\n棟で作業療法が開始された。検査結果（別冊No. 1）を別に示す。\n\nこの患者の作業療法で最も適切なのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ペグ法"
+      },
+      {
+        "label_official": "2",
+        "text": "間隔伸長法"
+      },
+      {
+        "label_official": "3",
+        "text": "自己教示法"
+      },
+      {
+        "label_official": "4",
+        "text": "問題解決訓練"
+      },
+      {
+        "label_official": "5",
+        "text": "プリズム適応療法"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "この患者の作業療法として最も適切なものを一つ選びます。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。右頭頂葉病変の作業療法。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-2",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "別冊ナンバー1はビーアイティー通常検査の得点表です。線分抹消試験は36点満点中14点、文字抹消試験は40点満点中3点、星印抹消試験は54点満点中12点、模写試験は4点満点中1点、線分二等分試験は9点満点中2点、描画試験は3点満点中0点で、合計は146点満点中32点です。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "同じ65歳の男性です。右利きで、右頭頂葉の脳梗塞による片麻痺があります。エムエムエスイーは30点満点中19点。ブルンストローム法ステージは上肢、手指、下肢ともに3です。回復期リハビリテーション病棟で作業療法が始まりました。検査結果は別冊ナンバー1です。この患者の作業療法で最も適切なのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ペグ法。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。間隔伸長法。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。自己教示法。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。問題解決訓練。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。プリズム適応療法。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-9",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この患者の作業療法として最も適切なものを一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-10",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。プリズム適応療法です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "共通症例の右頭頂葉病変とビーアイティー成績は左半側空間無視に合致する。プリズム適応療法では視野を右へずらすプリズム眼鏡を装着して指さしなどの反復課題を行い、視覚と運動のずれへの適応を利用する。眼鏡を外した後の左方向への後効果などを介して無視の改善を図る方法です。記憶に対するペグ法、間隔伸長法、自己教示や問題解決訓練より、本問の主な障害に直接対応する。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について。ペグ法は覚えたい情報を既知の手掛かりと結び付ける記憶方略です。右頭頂葉病変による左半側空間無視を主な標的とする本問で、最も直接的な選択とはならない。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番について。間隔伸長法は同じ情報を再生する間隔を段階的に延ばす記憶訓練です。記憶障害への活用は考えられるが、左側空間の見落としに特化した方法ではない。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番について。自己教示法は手順や行動の目標を言葉で確認しながら遂行する方略で、行動の統制や遂行機能の支援に用いる。左半側空間無視への直接的介入としては5が適切です。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番について。問題解決訓練は課題の把握、選択肢の検討、計画と結果の評価を練習する。遂行機能障害への支援として有用だが、症例の半側空間無視に最も対応する選択ではない。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-16",
+      "role": "summary",
+      "source_ref": "choices[5]",
+      "say": "ただし効果には個人差があり、実生活での安全確認や他の介入と組み合わせて評価する。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ペグ法",
+      "error_span": "ペグ法",
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "間隔伸長法",
+      "error_span": "間隔伸長法",
+      "reason_mode": "detailed",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "自己教示法",
+      "error_span": "自己教示法",
+      "reason_mode": "detailed",
+      "covered_by": "reason-14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "問題解決訓練",
+      "error_span": "問題解決訓練",
+      "reason_mode": "detailed",
+      "covered_by": "reason-15"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "プリズム適応療法",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "BIT",
+      "meaning": "英字・式・略語の読み",
+      "reading": "ビーアイティー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": ""
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "共通症例の右頭頂葉病変とビーアイティー成績は左半側空間無視に合致する。プリズム適応療法では視野を右へずらすプリズム眼鏡を装着して指さしなどの反復課題を行い、視覚と運動のずれへの適応を利用する。眼鏡を外した後の左方向への後効果などを介して無視の改善を図る方法です。記憶に対するペグ法、間隔伸長法、自己教示や問題解決訓練より、本問の主な障害に直接対応する。",
+      "source": [
+        "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-09b_02.pdf",
+        "https://pubmed.ncbi.nlm.nih.gov/29558241/"
+      ]
+    }
+  ]
+}

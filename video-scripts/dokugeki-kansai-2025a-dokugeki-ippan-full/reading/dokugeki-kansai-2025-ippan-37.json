@@ -1,0 +1,287 @@
+{
+  "question_id": "dokugeki-kansai-2025-ippan-37",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kouiki-kansai.jp/material/files/group/12/01_R7dokugekishiken_ippan.pdf",
+    "answer_url": "https://www.kouiki-kansai.jp/material/files/group/12/R7dokugeki_kaitou.pdf",
+    "law_reference_date": "2025-12-06"
+  },
+  "original": {
+    "prompt": "次の物質を含有する製剤に関する記述について、（　）の中に入れるべき字句の正しい組合せを選べ。なお、市販品の有無は問わない。\n\n・酸化第二水銀（別名 酸化水銀(Ⅱ)）として５％以下を含有する製剤は、（ ａ ）の指定から除外される。\n\n・クレゾールとして５％以下を含有する製剤は、（ ｂ ）の指定から除外される。\n\n・アセトニトリルとして（ ｃ ）％以下を含有する製剤は、劇物の指定から除外される。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ａ：劇物 ／ ｂ：劇物 ／ ｃ：２０"
+      },
+      {
+        "label_official": "2",
+        "text": "ａ：劇物 ／ ｂ：毒物 ／ ｃ：２０"
+      },
+      {
+        "label_official": "3",
+        "text": "ａ：劇物 ／ ｂ：毒物 ／ ｃ：４０"
+      },
+      {
+        "label_official": "4",
+        "text": "ａ：毒物 ／ ｂ：劇物 ／ ｃ：２０"
+      },
+      {
+        "label_official": "5",
+        "text": "ａ：毒物 ／ ｂ：劇物 ／ ｃ：４０"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "製剤の指定除外に関する空欄の字句の正しい組合せはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問37。製剤の指定除外。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の物質を含有する製剤に関する記述について、空欄の中に入れるべき字句の正しい組合せを選べ。なお、市販品の有無は問わない。酸化第二水銀、別名酸化水銀、2価、として5パーセント以下を含有する製剤は、空欄エーの指定から除外される。クレゾールとして5パーセント以下を含有する製剤は、空欄ビーの指定から除外される。アセトニトリルとして空欄シーパーセント以下を含有する製剤は、劇物の指定から除外される。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、エー、劇物、ビー、劇物、シー、20。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、エー、劇物、ビー、毒物、シー、20。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、エー、劇物、ビー、毒物、シー、40。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、エー、毒物、ビー、劇物、シー、20。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、エー、毒物、ビー、劇物、シー、40。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "製剤の指定除外に関する空欄の字句の正しい組合せはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。設問の除外区分はエーが毒物、ビーが劇物で、シーは40パーセントです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「酸化水銀の製剤は毒物の欄、クレゾールの製剤は劇物の欄、アセトニトリルは40パーセント」でした。この問題は、成分そのものの区分と、配合した製剤について定めた除外条件を読み分けます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "製剤の指定は、成分の名前だけでなく、指定令でその製剤に適用される条件を確認します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ａ：劇物 ／ ｂ：劇物 ／ ｃ：２０",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ａ：劇物 ／ ｂ：毒物 ／ ｃ：２０",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ａ：劇物 ／ ｂ：毒物 ／ ｃ：４０",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ａ：毒物 ／ ｂ：劇物 ／ ｃ：２０",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "ａ：毒物 ／ ｂ：劇物 ／ ｃ：４０",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "( )",
+      "meaning": "空欄のラベル",
+      "reading": "空欄"
+    },
+    {
+      "literal": "( a )",
+      "meaning": "空欄のラベル",
+      "reading": "空欄エー"
+    },
+    {
+      "literal": "( b )",
+      "meaning": "空欄のラベル",
+      "reading": "空欄ビー"
+    },
+    {
+      "literal": "( c )",
+      "meaning": "空欄のラベル",
+      "reading": "空欄シー"
+    },
+    {
+      "literal": "%",
+      "meaning": "計量単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "(Ⅱ)",
+      "meaning": "酸化数や価数",
+      "reading": "、2価"
+    },
+    {
+      "literal": "a",
+      "meaning": "記述又は項目のラベル",
+      "reading": "エー、"
+    },
+    {
+      "literal": "/",
+      "meaning": "並列する項目の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "b",
+      "meaning": "略語、元素記号又は項目の読み",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "略語、元素記号又は項目の読み",
+      "reading": "シー"
+    },
+    {
+      "literal": ":",
+      "meaning": "ラベル又は記述の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "a",
+      "meaning": "略語、元素記号又は項目の読み",
+      "reading": "エー"
+    },
+    {
+      "literal": "II",
+      "meaning": "略語、元素記号又は項目の読み",
+      "reading": "アイアイ"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "ａは酸化水銀(II)の該当製剤は毒物の指定から除外されます。ｂはクレゾールの該当製剤は劇物の指定から除外されます。ｃは設問のアセトニトリルの除外基準は40％以下です。",
+      "source": "https://laws.e-gov.go.jp/law/325AC0000000303"
+    },
+    {
+      "claim": "ａは酸化水銀(II)の該当製剤は毒物の指定から除外されます。ｂはクレゾールの該当製剤は劇物の指定から除外されます。ｃは設問のアセトニトリルの除外基準は40％以下です。",
+      "source": "https://laws.e-gov.go.jp/law/326M50000100004"
+    },
+    {
+      "claim": "ａは酸化水銀(II)の該当製剤は毒物の指定から除外されます。ｂはクレゾールの該当製剤は劇物の指定から除外されます。ｃは設問のアセトニトリルの除外基準は40％以下です。",
+      "source": "https://laws.e-gov.go.jp/law/340CO0000000002"
+    }
+  ]
+}

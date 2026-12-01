@@ -1,0 +1,272 @@
+{
+  "question_id": "dokugeki-tokyo-2026-tokutei-44",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.hokeniryo.metro.tokyo.lg.jp/documents/d/hokeniryo/r8tokutei",
+    "answer_url": "https://www.hokeniryo.metro.tokyo.lg.jp/documents/d/hokeniryo/r8seito",
+    "law_reference_date": "2026-07-12"
+  },
+  "original": {
+    "prompt": "次の記述の（ ① ）～（ ③ ）にあてはまる字句として、正しい組合せはどれか。\n\nアンモニアは、（ ① ）気体で、毒物及び劇物取締法により（ ② ）％以下を含有するものを除き、劇物に指定されている。工業的製法としてハーバー・ボッシュ法があり、反応時の窒素と水素の物質量の比は（ ③ ）である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "①：刺激臭のある ／ ②：１ ／ ③：１：１"
+      },
+      {
+        "label_official": "2",
+        "text": "①：無臭の ／ ②：１ ／ ③：１：３"
+      },
+      {
+        "label_official": "3",
+        "text": "①：刺激臭のある ／ ②：１０ ／ ③：１：３"
+      },
+      {
+        "label_official": "4",
+        "text": "①：無臭の ／ ②：１０ ／ ③：１：１"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "毒物及び劇物取締法によるアンモニアの規制と製法について、空欄の正しい組合せはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問44。アンモニアの性状と製法。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述の空欄1から空欄3にあてはまる字句として、正しい組合せはどれか。アンモニアは、空欄1気体で、毒物及び劇物取締法により空欄2パーセント以下を含有するものを除き、劇物に指定されている。工業的製法としてハーバー、ボッシュ法があり、反応時の窒素と水素の物質量の比は空欄3である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、1番、刺激臭のある、2番、1、3番、1対1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、1番、無臭の、2番、1、3番、1対3。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、1番、刺激臭のある、2番、10、3番、1対3。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、1番、無臭の、2番、10、3番、1対1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "毒物及び劇物取締法によるアンモニアの規制と製法について、空欄の正しい組合せはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。刺激臭があり、劇物指定の除外は10パーセント以下、窒素と水素の比は1対3です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-8",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、刺激臭、10パーセント、1対3の並びです。窒素分子1個には窒素原子が2個あります。そこからアンモニアが2分子できるので、水素原子は合わせて6個、つまり水素分子は3個要ります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "濃度の区切りと、反応式で数える分子の比を区別します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "①：刺激臭のある ／ ②：１ ／ ③：１：１",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-8"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "①：無臭の ／ ②：１ ／ ③：１：３",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-8"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "①：刺激臭のある ／ ②：１０ ／ ③：１：３",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-8"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "①：無臭の ／ ②：１０ ／ ③：１：１",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-8"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "( ① )",
+      "meaning": "空欄のラベル",
+      "reading": "空欄1"
+    },
+    {
+      "literal": "( ③ )",
+      "meaning": "空欄のラベル",
+      "reading": "空欄3"
+    },
+    {
+      "literal": "( ② )",
+      "meaning": "空欄のラベル",
+      "reading": "空欄2"
+    },
+    {
+      "literal": "%",
+      "meaning": "計量単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "~",
+      "meaning": "演算、前後関係又は範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "①",
+      "meaning": "丸数字の項目ラベル",
+      "reading": "1番、"
+    },
+    {
+      "literal": "②",
+      "meaning": "丸数字の項目ラベル",
+      "reading": "2番、"
+    },
+    {
+      "literal": "③",
+      "meaning": "丸数字の項目ラベル",
+      "reading": "3番、"
+    },
+    {
+      "literal": ":",
+      "meaning": "比",
+      "reading": "対"
+    },
+    {
+      "literal": ":",
+      "meaning": "ラベル又は記述の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "mol",
+      "meaning": "計量単位",
+      "reading": "モル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "calc",
+      "title": "アンモニアの合成で原子数をそろえる",
+      "rows": [
+        [
+          "窒素",
+          "1 × N₂ で N が2個"
+        ],
+        [
+          "生成物",
+          "2 × NH₃ で H が6個"
+        ],
+        [
+          "水素",
+          "3 × H₂ で H が6個"
+        ]
+      ],
+      "caption": "窒素と水素の分子数の比は 1 : 3",
+      "pinned_numbers": [
+        "窒素 1 分子",
+        "水素 3 分子",
+        "アンモニア 2 分子"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,218 @@
+{
+  "question_id": "jidosha-2026-first-2-diesel-q36",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_2d.pdf#page=15",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_kai.pdf"
+  },
+  "original": {
+    "prompt": "「道路運送車両の保安基準」に照らし、自動車の輪荷重に関する基準として、適切なものは次のうちどれか。ただし、牽引自動車のうち告示で定めるものは除く。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "5tを超えてはならない。"
+      },
+      {
+        "label_official": "2",
+        "text": "8tを超えてはならない。"
+      },
+      {
+        "label_official": "3",
+        "text": "10tを超えてはならない。"
+      },
+      {
+        "label_official": "4",
+        "text": "20tを超えてはならない。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "道路運送車両の保安基準、に照らし、自動車の輪荷重に関する基準として、適切なものは次のうちどれか。一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問36。自動車の輪荷重。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "道路運送車両の保安基準、に照らし、自動車の輪荷重に関する基準として、適切なものは次のうちどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ただし、牽引自動車のうち告示で定めるものは除く。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。5トンを超えてはならない。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。8トンを超えてはならない。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。10トンを超えてはならない。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。20トンを超えてはならない。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "道路運送車両の保安基準、に照らし、自動車の輪荷重に関する基準として、適切なものは次のうちどれか。一つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。輪荷重は5トンを超えてはならないという記述です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "1番は、1つの車輪にかかる荷重が5トンを超えてはならない、という記述です。輪荷重は、車全体の重さではなく、車輪が路面の1か所に伝える荷重です。問題が除いている特定の牽引車を除くと、この基準では5トンが上限です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "輪荷重は各車輪について見ます。問題の条件では5トンちょうどまでは範囲内です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "5tを超えてはならない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "8tを超えてはならない。",
+      "error_span": "8tを超えてはならない。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "10tを超えてはならない。",
+      "error_span": "10tを超えてはならない。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "20tを超えてはならない。",
+      "error_span": "20tを超えてはならない。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "t",
+      "meaning": "数量の単位",
+      "reading": "トン"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "自動車の輪荷重の判定根拠",
+      "source": "https://laws.e-gov.go.jp/law/326M50000800067"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "車両にかかる荷重の見方",
+      "rows": [
+        [
+          "輪荷重",
+          "車輪ごとに路面へ伝える荷重"
+        ],
+        [
+          "この問題での上限",
+          "5 t"
+        ]
+      ],
+      "caption": "設問の指定する牽引車は対象外",
+      "after_segment": "reason"
+    }
+  ]
+}

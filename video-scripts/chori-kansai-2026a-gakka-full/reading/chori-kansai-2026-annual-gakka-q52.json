@@ -1,0 +1,253 @@
+{
+  "question_id": "chori-kansai-2026-annual-gakka-q52",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kouiki-kansai.jp/material/files/group/3/r8cyouri_mondai.pdf#page=22",
+    "answer_url": "https://www.kouiki-kansai.jp/material/files/group/3/r8cyouri_mondai.pdf#page=27",
+    "law_reference_date": "2026-07-12"
+  },
+  "original": {
+    "prompt": "米調理の味付け飯に関する記述について、正しいものを一つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "炊き込み飯は、米の浸漬時に調味料を加えると、柔らかく炊き上がる。"
+      },
+      {
+        "label_official": "2",
+        "text": "ピラフは、洗米した生米を油脂で炒めて炊く、炒め飯に分類される。"
+      },
+      {
+        "label_official": "3",
+        "text": "チャーハンをぱらりと仕上げるためには、低温で加熱しながら表面を煎り焼いてから炒める。"
+      },
+      {
+        "label_official": "4",
+        "text": "すし飯を作る際、飯を冷ましてから合わせ酢を混ぜると、調味料の浸透が良い。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "米調理の味付け飯に関する記述について、正しいものを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問52。味付け飯の調理。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "米調理の味付け飯に関する記述について、正しいものを一つ選べ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。炊き込み飯は、米の浸漬時に調味料を加えると、柔らかく炊き上がる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ピラフは、洗米した生米を油脂で炒めて炊く、炒め飯に分類される。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。チャーハンをぱらりと仕上げるためには、低温で加熱しながら表面を煎り焼いてから炒める。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。すし飯を作る際、飯を冷ましてから合わせ酢を混ぜると、調味料の浸透が良い。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "米調理の味付け飯に関する記述について、正しいものを一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。ピラフは、生米を油脂で炒めてから炊く調理です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、洗った生米を油脂で炒めて炊くとしています。すでに炊いた飯を炒めるチャーハンと、作業の順序が違います。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、浸漬時に調味料を加えると柔らかくなるとしています。塩分などを最初から加えると米が水を吸いにくいため、十分に吸水させてから調味します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、チャーハンを低温で炒める方法です。ぱらりと仕上げるためには、十分に熱した鍋で短時間に炒めます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、飯を冷ましてから合わせ酢を混ぜるとしています。すし飯は飯が熱いうちに合わせ酢を混ぜます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "米を加熱する前、炊いた直後、炒めるときのどこで調味するかを分けます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "炊き込み飯は、米の浸漬時に調味料を加えると、柔らかく炊き上がる。",
+      "error_span": "炊き込み飯は、米の浸漬時に調味料を加えると、柔らかく炊き上がる。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "ピラフは、洗米した生米を油脂で炒めて炊く、炒め飯に分類される。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "チャーハンをぱらりと仕上げるためには、低温で加熱しながら表面を煎り焼いてから炒める。",
+      "error_span": "チャーハンをぱらりと仕上げるためには、低温で加熱しながら表面を煎り焼いてから炒める。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "すし飯を作る際、飯を冷ましてから合わせ酢を混ぜると、調味料の浸透が良い。",
+      "error_span": "すし飯を作る際、飯を冷ましてから合わせ酢を混ぜると、調味料の浸透が良い。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "米料理の工程の違い",
+      "rows": [
+        [
+          "ピラフ",
+          "生米を油脂で炒めてから炊く"
+        ],
+        [
+          "チャーハン",
+          "炊いた飯を炒める"
+        ],
+        [
+          "すし飯",
+          "熱い飯に合わせ酢を混ぜる"
+        ]
+      ],
+      "caption": "米が生か炊いた後かに注目する"
+    }
+  ]
+}

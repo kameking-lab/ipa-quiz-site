@@ -1,0 +1,258 @@
+{
+  "question_id": "jidosha-2026-first-2-gasoline-q10",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_2g.pdf#page=5",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_kai.pdf"
+  },
+  "original": {
+    "prompt": "自動車の排気ガスに関する記述として、不適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "NOxの発生は、理論空燃比付近で最大となり、それより空燃比が小さい（濃い）場合や大きい（薄い）場合は急激に低下する。"
+      },
+      {
+        "label_official": "2",
+        "text": "空気の供給不足などにより燃料が不完全燃焼したときのCOは、「2C＋O₂＝2CO」のように発生する。"
+      },
+      {
+        "label_official": "3",
+        "text": "クエンチング・ゾーン（消炎層）にある燃え残りの混合気は、排気行程中にピストンにより押し出されて未燃焼ガスとして排出される。"
+      },
+      {
+        "label_official": "4",
+        "text": "CO₂濃度は、理論空燃比付近で最小となり、それより空燃比が大きい（薄い）領域では増加する。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "自動車の排気ガスに関する記述として、不適切なものは次のうちどれか。一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問10。自動車の排気ガス。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "自動車の排気ガスに関する記述として、不適切なものは次のうちどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エヌオーエックスの発生は、理論空燃比付近で最大となり、それより空燃比が小さい、濃い、場合や大きい、薄い、場合は急激に低下する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。空気の供給不足などにより燃料が不完全燃焼したときの一酸化炭素は、炭素の係数2たす酸素、オーの添え字2、イコール、一酸化炭素の係数2、のように発生する。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。クエンチング・ゾーン、消炎層、にある燃え残りの混合気は、排気行程中にピストンにより押し出されて未燃焼ガスとして排出される。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。二酸化炭素濃度は、理論空燃比付近で最小となり、それより空燃比が大きい、薄い、領域では増加する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "自動車の排気ガスに関する記述として、不適切なものは次のうちどれか。一つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-4",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。二酸化炭素の濃度が理論空燃比付近で最小になるという記述です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "4番では、二酸化炭素が、燃料を燃やすのにちょうどよい空気量の付近で一番薄いとしていました。十分に燃えるこの付近では二酸化炭素の濃度は高くなります。空気をさらに増やすと、余った空気で薄まり、濃度は下がります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。窒素酸化物が理論空燃比付近で多いという記述です。窒素と酸素は高温で反応しやすく、燃焼が高温になる条件で増えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。空気不足から一酸化炭素ができるという記述です。酸素が足りないと、燃料の炭素が二酸化炭素まで変化できません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。燃え残りが消炎層から排出されるという記述です。消炎層は、壁に熱を奪われ、炎が消える範囲です。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "空燃比は空気と燃料の割合で、排気ガスの成分ごとに増え方が異なります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "NOxの発生は、理論空燃比付近で最大となり、それより空燃比が小さい（濃い）場合や大きい（薄い）場合は急激に低下する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "空気の供給不足などにより燃料が不完全燃焼したときのCOは、「2C＋O₂＝2CO」のように発生する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-2"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "クエンチング・ゾーン（消炎層）にある燃え残りの混合気は、排気行程中にピストンにより押し出されて未燃焼ガスとして排出される。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-3"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "最小",
+      "error_span": "最小",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "NOx",
+      "meaning": "記号または略称の読み",
+      "reading": "エヌオーエックス"
+    },
+    {
+      "literal": "2C+O₂=2CO",
+      "meaning": "化学反応式",
+      "reading": "炭素の係数2たす酸素、オーの添え字2、イコール、一酸化炭素の係数2"
+    },
+    {
+      "literal": "CO",
+      "meaning": "記号または略称の読み",
+      "reading": "一酸化炭素"
+    },
+    {
+      "literal": "CO₂",
+      "meaning": "記号または略称の読み",
+      "reading": "二酸化炭素"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "term_list",
+      "title": "排気に現れる成分",
+      "rows": [
+        [
+          "CO₂",
+          "燃料の炭素が十分燃えると生じる"
+        ],
+        [
+          "NOₓ",
+          "高温で窒素と酸素が反応"
+        ],
+        [
+          "CO",
+          "酸素不足による不完全燃焼"
+        ],
+        [
+          "未燃焼ガス",
+          "冷たい壁などで燃え残る"
+        ]
+      ],
+      "caption": "成分によって発生の仕組みが違う",
+      "after_segment": "reason"
+    }
+  ]
+}

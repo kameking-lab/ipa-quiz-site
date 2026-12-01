@@ -1,0 +1,391 @@
+{
+  "question_id": "rinsho-kogishi-2025-annual-pm-q65",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaame.or.jp/ce/pdf/39pm.pdf",
+    "answer_url": "https://www.jaame.or.jp/ce/pdf/39ans.pdf",
+    "question_path": "data/questions/rinsho-kogishi/footer-only-followup.json"
+  },
+  "original": {
+    "prompt": "人工呼吸器からの離脱の障害となるのはどれか。\nａ．動脈血液ガスでpH が7.40\nｂ．FIO2 = 0.21 でPaO2 が70 mmHg\nｃ．FIO2 = 0.21 でPaCO2 が70 mmHg\nｄ．自力での痰の喀出が困難\nｅ．自発呼吸回数が20 回/分",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ａ、ｂ"
+      },
+      {
+        "label_official": "2",
+        "text": "ａ、ｅ"
+      },
+      {
+        "label_official": "3",
+        "text": "ｂ、ｃ"
+      },
+      {
+        "label_official": "4",
+        "text": "ｃ、ｄ"
+      },
+      {
+        "label_official": "5",
+        "text": "ｄ、ｅ"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "人工呼吸器からの離脱の障害となる記述の組合せはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問65。人工呼吸器からの離脱。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "人工呼吸器からの離脱の障害となるのはどれか。エー、動脈血液ガスでピーエイチが7.40。ビー、エフアイオー2イコール0.21でピーエーオー2が70ミリメートル水銀柱。シー、エフアイオー2イコール0.21でピーエーシーオー2が70ミリメートル水銀柱。ディー、自力での痰の喀出が困難。イー、自発呼吸回数が20回毎分。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、エー、ビー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、エー、イー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、ビー、シー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、シー、ディー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、ディー、イー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "人工呼吸器からの離脱の障害となる記述の組合せはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。二酸化炭素を十分に吐き出せず、たんも自力で出せないことが、離脱を難しくします。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "シーの「動脈血の二酸化炭素分圧が70」と、ディーの「たんを自力で出せない」です。二酸化炭素が高いのは、換気が不十分という手掛かりです。たんが出せないと、管を外したあとに空気の通り道を保ちにくくなります。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番のピーエイチ7.40は正常範囲です。室内気で酸素分圧が70という値も、この設問では離脱の障害として選びません。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番のピーエイチ7.40と1分20回の呼吸は、この設問では障害を示す組合せではありません。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の酸素分圧70と二酸化炭素分圧70は同じ数でも意味が違います。換気の障害を示すのは二酸化炭素です。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番のたんを出せない点は障害です。1分20回という自発呼吸の頻度だけでは障害と判断しません。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "人工呼吸器を外せるかは、酸素を取り込むことに加え、二酸化炭素やたんを出せるかも見ます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ａ、ｂ",
+      "error_span": "ａ、ｂ",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ａ、ｅ",
+      "error_span": "ａ、ｅ",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ｂ、ｃ",
+      "error_span": "ｂ、ｃ",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "ｃ、ｄ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "ｄ、ｅ",
+      "error_span": "ｄ、ｅ",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-14"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "PaCO",
+      "meaning": "略語・用語の読み",
+      "reading": "ピーエーシーオー"
+    },
+    {
+      "literal": "PaO",
+      "meaning": "略語・用語の読み",
+      "reading": "ピーエーオー"
+    },
+    {
+      "literal": "pH",
+      "meaning": "略語・用語の読み",
+      "reading": "ピーエイチ"
+    },
+    {
+      "literal": "/分",
+      "meaning": "頻度の単位",
+      "reading": "毎分"
+    },
+    {
+      "literal": "mmHg",
+      "meaning": "測定単位",
+      "reading": "ミリメートル水銀柱"
+    },
+    {
+      "literal": "a",
+      "meaning": "記述のラベル",
+      "reading": "エー、"
+    },
+    {
+      "literal": "b",
+      "meaning": "記述のラベル",
+      "reading": "ビー、"
+    },
+    {
+      "literal": "c",
+      "meaning": "記述のラベル",
+      "reading": "シー、"
+    },
+    {
+      "literal": "d",
+      "meaning": "記述のラベル",
+      "reading": "ディー、"
+    },
+    {
+      "literal": "e",
+      "meaning": "記述のラベル",
+      "reading": "イー、"
+    },
+    {
+      "literal": "=",
+      "meaning": "等号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "FIO",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "エフアイオー"
+    },
+    {
+      "literal": "a",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "ビー"
+    },
+    {
+      "literal": "e",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "イー"
+    },
+    {
+      "literal": "c",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "シー"
+    },
+    {
+      "literal": "d",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "ディー"
+    },
+    {
+      "literal": "room air",
+      "meaning": "略語・用語の読み",
+      "reading": "室内気"
+    },
+    {
+      "literal": "(c)",
+      "meaning": "記述・対象のラベル",
+      "reading": "シー、"
+    },
+    {
+      "literal": "(d)",
+      "meaning": "記述・対象のラベル",
+      "reading": "ディー、"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "人工呼吸器を外すときに見る力",
+      "caption": "空気を出し入れし、気道を保てるか",
+      "rows": [
+        [
+          "換気",
+          "二酸化炭素を吐き出す。PaCO₂ 70 mmHgは高い"
+        ],
+        [
+          "気道を保つ力",
+          "たんを自力で出せるか"
+        ]
+      ],
+      "after_segment": "reason-10"
+    }
+  ]
+}

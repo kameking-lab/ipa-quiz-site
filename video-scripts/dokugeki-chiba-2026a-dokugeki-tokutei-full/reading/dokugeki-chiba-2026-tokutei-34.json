@@ -1,0 +1,275 @@
+{
+  "question_id": "dokugeki-chiba-2026-tokutei-34",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.chiba.lg.jp/yakumu/dokugeki/documents/r8mondai3-tokutei.pdf",
+    "answer_url": "https://www.pref.chiba.lg.jp/yakumu/dokugeki/documents/r8kaitou3-tokutei.pdf"
+  },
+  "original": {
+    "prompt": "問２ 次の各設問に答えなさい。\n\n（34）次のうち、大気圧下（1.01×105Pa）の水の融点を絶対温度Ｋ（単位：\nケルビン）で示したものとして、正しいものを下欄から一つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "－196K"
+      },
+      {
+        "label_official": "2",
+        "text": "－78K"
+      },
+      {
+        "label_official": "3",
+        "text": "173K"
+      },
+      {
+        "label_official": "4",
+        "text": "273K"
+      },
+      {
+        "label_official": "5",
+        "text": "373K"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "大気圧下での水の融点を絶対温度で表すといくらか。正しいものを一つ選びます。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問34。水の融点。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のうち、大気圧下、1.01かける10の5乗パスカル、の水の融点を絶対温度ケー、単位対ケルビン、で示したものとして、正しいものを選択肢から一つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。マイナス196ケルビン。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。マイナス78ケルビン。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。173ケルビン。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。273ケルビン。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。373ケルビン。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "大気圧下での水の融点を絶対温度で表すといくらか。正しいものを一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。大気圧で氷がとける温度は摂氏0度で、約273ケルビンです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "273ケルビンです。条件は、大気圧で氷が水になる温度です。摂氏では0度です。ケルビンは、摂氏の値に約273を加えて表せるので、摂氏0度は約273ケルビンです。373ケルビンは、この圧力で水が沸騰する温度に近い値です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "summary-11",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "摂氏とケルビンは、温度差の大きさが同じで、目盛りの0の位置が異なります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "－196K",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "－78K",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "173K",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "273K",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "373K",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1.01×105Pa",
+      "meaning": "式・略語の読み",
+      "reading": "1.01かける10の5乗パスカル"
+    },
+    {
+      "literal": "K",
+      "meaning": "英字・式・略語の読み",
+      "reading": "ケー"
+    },
+    {
+      "literal": ":",
+      "meaning": "記号の読み",
+      "reading": "対"
+    },
+    {
+      "literal": "K",
+      "meaning": "単位",
+      "reading": "ケルビン"
+    },
+    {
+      "literal": "-",
+      "meaning": "数の符号",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "−",
+      "meaning": "数の符号",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "°C",
+      "meaning": "単位",
+      "reading": "度"
+    },
+    {
+      "literal": "=",
+      "meaning": "記号の読み",
+      "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "氷の融点をケルビンに換算",
+      "caption": "大気圧での融点は0℃",
+      "rows": [
+        [
+          "0℃から換算",
+          "0 + 273.15 = 273.15 K"
+        ],
+        [
+          "選択肢の値に丸める",
+          "273 K"
+        ]
+      ],
+      "pinned_numbers": [
+        "0℃（水の融点）",
+        "1.01 × 10⁵ Pa",
+        "273.15（換算で加える値）"
+      ],
+      "progressive": true,
+      "after_segment": "reason-10"
+    }
+  ]
+}

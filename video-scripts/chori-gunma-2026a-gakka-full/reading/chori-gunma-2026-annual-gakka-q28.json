@@ -1,0 +1,237 @@
+{
+  "question_id": "chori-gunma-2026-annual-gakka-q28",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.gunma.jp/uploaded/attachment/716740.pdf#page=10",
+    "answer_url": "https://www.pref.gunma.jp/uploaded/attachment/716743.pdf#page=1",
+    "law_reference_date": "2026-09-08"
+  },
+  "original": {
+    "prompt": "次の黄色ブドウ球菌に関する記述のうち、正しいものを選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "人の腸管内に常在する偏性嫌気性菌である。"
+      },
+      {
+        "label_official": "2",
+        "text": "産生するエンテロトキシンは、100℃で30分間加熱すると分解される。"
+      },
+      {
+        "label_official": "3",
+        "text": "食中毒の症状は、吐き気や嘔吐が激しく、38℃～39℃の発熱を特徴とする。"
+      },
+      {
+        "label_official": "4",
+        "text": "潜伏期間は1～6時間で、感染型の食中毒と比べて非常に短い。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "次の黄色ブドウ球菌に関する記述のうち、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問28。黄色ブドウ球菌。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の黄色ブドウ球菌に関する記述のうち、正しいものを選びなさい。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。人の腸管内に常在する偏性嫌気性菌である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。産生するエンテロトキシンは、100度で30分間加熱すると分解される。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。食中毒の症状は、吐き気や嘔吐が激しく、38度から39度の発熱を特徴とする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。潜伏期間は1から6時間で、感染型の食中毒と比べて非常に短い。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "次の黄色ブドウ球菌に関する記述のうち、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。潜伏期間が1時間から6時間と短いという記述です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、黄色ブドウ球菌の食中毒が食べてから1時間から6時間ほどで現れるという記述です。潜伏期間は、食べてから症状が出るまでの時間です。すでに食品にできた毒素を取り込むと、発症までの時間が短くなります。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。腸管内に常在し、酸素があると育たないという説明です。黄色ブドウ球菌は皮膚や鼻にも存在し、酸素がある場所でも生育できます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。加熱すれば食品内の毒素が分解されるという説明です。この毒素は熱に強く、食品を温め直すだけでは対策になりません。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。吐き気やおう吐に加え、高い熱が特徴だとしています。急な吐き気やおう吐が主な症状で、高熱は通常の特徴ではありません。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "手洗いなどで、食品に菌を付けないことが大切です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "人の腸管内に常在する偏性嫌気性菌である。",
+      "error_span": "人の腸管内に常在する偏性嫌気性菌である。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "産生するエンテロトキシンは、100℃で30分間加熱すると分解される。",
+      "error_span": "産生するエンテロトキシンは、100℃で30分間加熱すると分解される。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "食中毒の症状は、吐き気や嘔吐が激しく、38℃～39℃の発熱を特徴とする。",
+      "error_span": "食中毒の症状は、吐き気や嘔吐が激しく、38℃～39℃の発熱を特徴とする。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "潜伏期間は1～6時間で、感染型の食中毒と比べて非常に短い。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "℃",
+      "meaning": "単位",
+      "reading": "度"
+    },
+    {
+      "literal": "~",
+      "meaning": "範囲",
+      "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "黄色ブドウ球菌食中毒の予防",
+      "rows": [
+        [
+          "調理前",
+          "手洗いなどで菌を付けない"
+        ],
+        [
+          "温度管理",
+          "調理した食品を適切に保管"
+        ],
+        [
+          "食後",
+          "症状が早く出ることがある"
+        ]
+      ],
+      "caption": "作り直しや加熱に頼らず汚染を防ぐ",
+      "after_segment": "reason-main"
+    }
+  ]
+}

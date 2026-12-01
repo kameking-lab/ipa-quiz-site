@@ -1,0 +1,253 @@
+{
+  "question_id": "sogo-ryoko-2026-kokunai-q27",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://static.jata-net.or.jp/wp/wp-content/uploads/2026/11/r8-exam-questions-03.pdf",
+    "answer_url": "https://static.jata-net.or.jp/wp/wp-content/uploads/2026/11/r8-exam-answers.pdf",
+    "law_reference_date": "2026-08-01"
+  },
+  "original": {
+    "prompt": "次の日本航空の運賃から、搭乗便出発の 55 日前に取り消し、払い戻しをした場合、取消手数料が税抜運賃額の約 5 ％ 相当額であるものだけをすべて選んでいるものはどれか。\n\n(ア) セイバー運賃\n\n(イ) スペシャルセイバー運賃\n\n(ウ) プロモーション運賃",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "(ア) (イ)"
+      },
+      {
+        "label_official": "b",
+        "text": "(ア) (ウ)"
+      },
+      {
+        "label_official": "c",
+        "text": "(イ) (ウ)"
+      },
+      {
+        "label_official": "d",
+        "text": "(ア) (イ) (ウ)"
+      }
+    ],
+    "answer_official_label": "d"
+  },
+  "ask": {
+    "text": "日本航空で出発55日前の取消手数料が税抜運賃額の約5パーセントとなるものをすべて選んだ組合せを一つ選べ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問27。日本航空の取消手数料。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の日本航空の運賃から、搭乗便出発の55日前に取り消し、払い戻しをした場合、取消手数料が税抜運賃額の約5パーセント相当額であるものだけをすべて選んでいるものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "記述ア、セイバー運賃。記述イ、スペシャルセイバー運賃。記述ウ、プロモーション運賃。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-a",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー。記述アと記述イ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "choice-b",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー。記述アと記述ウ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "choice-c",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー。記述イと記述ウ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "choice-d",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー。記述アと記述イと記述ウ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "日本航空で出発55日前の取消手数料が税抜運賃額の約5パーセントとなるものをすべて選んだ組合せを一つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-d",
+      "role": "reveal",
+      "source_ref": "choices[d]",
+      "say": "正解はディー。セイバー、スペシャルセイバー、プロモーションの全てです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "ディーは、ア、イ、ウの3つを選ぶ組合せです。条件は出発の55日前に取り消して払い戻すことです。この時点では、名前が違う3つの運賃とも、税を除いた運賃のおよそ5パーセントが手数料です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-a",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "エー。セイバーとスペシャルセイバーを挙げる組合せです。プロモーションも55日前なら同じ割合です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "reason-b",
+      "role": "reason",
+      "source_ref": "choices[b]",
+      "say": "ビー。セイバーとプロモーションを挙げる組合せです。スペシャルセイバーもこの時点は同じ割合です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "reason-c",
+      "role": "reason",
+      "source_ref": "choices[c]",
+      "say": "シー。スペシャルセイバーとプロモーションを挙げる組合せです。セイバーも対象に入ります。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "この問では、取消しの日が出発55日前で、3つとも基準は税抜運賃です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "(ア) (イ)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-a"
+      ]
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "(ア) (ウ)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-b"
+      ]
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "(イ) (ウ)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-c"
+      ]
+    },
+    {
+      "choice_label": "d",
+      "verdict": "correct",
+      "judgement_span": "(ア) (イ) (ウ)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "数量の単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": " %",
+      "meaning": "数量の単位",
+      "reading": "パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "出発55日前に取り消した場合",
+      "rows": [
+        [
+          "セイバー",
+          "税抜運賃の約5%"
+        ],
+        [
+          "スペシャルセイバー",
+          "税抜運賃の約5%"
+        ],
+        [
+          "プロモーション",
+          "税抜運賃の約5%"
+        ]
+      ],
+      "caption": "3つとも同じ率",
+      "after_segment": "reason"
+    }
+  ]
+}

@@ -1,0 +1,228 @@
+{
+  "question_id": "denki1-2026-annual-gakka-q62",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.fcip-shiken.jp/pdf/r08_1dg_mondai.pdf#page=31",
+    "answer_url": "https://www.fcip-shiken.jp/pdf/r08_1dg_mondai.pdf#page=44"
+  },
+  "original": {
+    "prompt": "図に示す利益図表において，ア～ウに当てはまる語句の組合せとして，適当なものは\nどれか。\nア イの領域 ウの領域",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "変動原価 損失 利益"
+      },
+      {
+        "label_official": "2",
+        "text": "変動原価 利益 損失"
+      },
+      {
+        "label_official": "3",
+        "text": "固定原価 損失 利益"
+      },
+      {
+        "label_official": "4",
+        "text": "固定原価 利益 損失"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "利益図表において、アからウに当てはまる語句の組合せとして、適当なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問62。損益分岐点。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "横軸は施工出来高エックス、縦軸は工事総原価ワイです。原点を通るワイイコールエックスの直線と、縦軸を空欄アの高さで横切る原価曲線は、損益分岐点で交わります。分岐点より左で二つの線に挟まれた範囲が空欄イ、右で二つの線に挟まれた範囲が空欄ウです。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "説明した利益図表において、アからウに当てはまる語句の組合せとして、適当なものはどれか。アイの領域ウの領域。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。アは変動原価、イの領域は損失、ウの領域は利益。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。アは変動原価、イの領域は利益、ウの領域は損失。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。アは固定原価、イの領域は損失、ウの領域は利益。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。アは固定原価、イの領域は利益、ウの領域は損失。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "利益図表において、アからウに当てはまる語句の組合せとして、適当なものを1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。アが固定原価、イが損失、ウが利益の組合せです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、アが固定原価、イが損失、ウが利益です。工事出来高がゼロのときでも原価の線が縦軸の途中から始まります。その高さ、アは工事量に関係なくかかる固定原価です。分岐点より左のイは原価が収益を上回るので損失、右のウは収益が原価を上回るので利益です。1番。アを変動原価、イを損失、ウを利益としています。領域は合っていますが、出来高ゼロでも残るアは固定原価です。2番。アを変動原価、イを利益、ウを損失としています。アは固定原価で、原価が収益より高いイは損失です。4番。アを固定原価とする点は合っていますが、イとウの利益と損失が逆です。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "出来高がゼロのときの原価と、線が交わる前後で収益と原価のどちらが大きいかを見ます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "変動原価 損失 利益",
+      "error_span": "変動原価 損失 利益",
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "変動原価 利益 損失",
+      "error_span": "変動原価 利益 損失",
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "固定原価 損失 利益",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "固定原価 利益 損失",
+      "error_span": "固定原価 利益 損失",
+      "reason_mode": "brief",
+      "covered_by": "reason-main"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "~",
+      "meaning": "範囲",
+      "reading": "から"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "利益図表にある3か所",
+      "rows": [
+        [
+          "ア",
+          "出来高が0でも残る固定原価"
+        ],
+        [
+          "イ",
+          "原価が収益を上回る損失"
+        ],
+        [
+          "ウ",
+          "収益が原価を上回る利益"
+        ]
+      ],
+      "caption": "損益分岐点は収益と原価が等しい",
+      "after_segment": "reason-main"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/denki1/2026/q62-official-figure.png"
+  ]
+}

@@ -1,0 +1,290 @@
+{
+  "question_id": "chori-okinawa-2026-annual-gakka-q51",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/027/372/r8cho_qa.pdf#page=19",
+    "answer_url": "https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/027/372/r8cho_qa.pdf#page=23",
+    "law_reference_date": "2026-04-23"
+  },
+  "original": {
+    "prompt": "次のうち、調理による食品成分の変化に関する記述として、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "大豆たんぱく質は、塩化マグネシウムの添加で凝固しやすくなる。"
+      },
+      {
+        "label_official": "2",
+        "text": "生のでん粉であるα‐でん粉は、水を加えて加熱すると糊化 し、β‐でん粉に変化する。"
+      },
+      {
+        "label_official": "3",
+        "text": "ヘット（牛脂）の融点は40～50℃で、冷えて固まると口に入れても溶けないため、熱い料理に向いている。"
+      },
+      {
+        "label_official": "4",
+        "text": "ほうれん草のカロテンは、ゆでたときよりも油で炒めたときのほうが損失は少ない。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "調理による食品成分の変化に関する記述として、誤っているものはどれか。一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。調理による食品成分の変化。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のうち、調理による食品成分の変化に関する記述として、誤っているものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。大豆たんぱく質は、塩化マグネシウムの添加で凝固しやすくなる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。生のでん粉であるアルファでん粉は、水を加えて加熱すると糊化し、ベータでん粉に変化する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ヘット、牛脂、の融点は40から50度で、冷えて固まると口に入れても溶けないため、熱い料理に向いている。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ほうれん草のカロテンは、ゆでたときよりも油で炒めたときのほうが損失は少ない。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "調理による食品成分の変化に関する記述として、誤っているものはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。生のでん粉はベータで、水を加えて加熱するとアルファになります。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、生のでん粉と糊化後のでん粉の名前を入れ替えています。加熱ででん粉の粒が水を吸い、糊になる変化がアルファ化です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、塩化マグネシウムで大豆のたんぱく質が固まる説明です。にがりを使う豆腐作りがこの例です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、牛脂が40度から50度で溶けるという説明です。融点が比較的高く、冷えると口の中で溶けにくい脂です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、ほうれん草を油で炒めると、ゆでた場合に比べてカロテンの損失が少ないという説明です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "でん粉ではベータからアルファが糊化です。糊化したものが冷えるなどして変化するのは老化です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "大豆たんぱく質は、塩化マグネシウムの添加で凝固しやすくなる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "生のでん粉であるα‐でん粉は、水を加えて加熱すると糊化 し、β‐でん粉に変化する。",
+      "error_span": "生のでん粉であるα‐でん粉は、水を加えて加熱すると糊化 し、β‐でん粉に変化する。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ヘット（牛脂）の融点は40～50℃で、冷えて固まると口に入れても溶けないため、熱い料理に向いている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ほうれん草のカロテンは、ゆでたときよりも油で炒めたときのほうが損失は少ない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": " ",
+      "meaning": "文字間の空白",
+      "reading": ""
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "～",
+      "meaning": "数値の範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "℃",
+      "meaning": "単位",
+      "reading": "度"
+    },
+    {
+      "literal": "(",
+      "meaning": "補足の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "補足の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "4番"
+    },
+    {
+      "literal": "α",
+      "meaning": "略語または記号",
+      "reading": "アルファ"
+    },
+    {
+      "literal": "β",
+      "meaning": "略語または記号",
+      "reading": "ベータ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "steps",
+      "title": "でん粉の糊化と老化",
+      "rows": [
+        [
+          "加熱前",
+          "βでん粉"
+        ],
+        [
+          "水を加えて加熱",
+          "糊化してαでん粉になる"
+        ],
+        [
+          "冷却、時間の経過",
+          "老化"
+        ]
+      ],
+      "caption": "生のでん粉はβでん粉"
+    }
+  ]
+}

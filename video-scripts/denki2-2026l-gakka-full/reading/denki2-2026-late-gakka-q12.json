@@ -1,0 +1,225 @@
+{
+  "question_id": "denki2-2026-late-gakka-q12",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.fcip-shiken.jp/pdf/r08_2dg_mondai.pdf#page=6",
+    "answer_url": "https://www.fcip-shiken.jp/pdf/r08_2dg_mondai.pdf#page=27"
+  },
+  "original": {
+    "prompt": "変電所に設置する油入変圧器の内部異常を検出するための継電器として，最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "過電圧継電器"
+      },
+      {
+        "label_official": "2",
+        "text": "比率差動継電器"
+      },
+      {
+        "label_official": "3",
+        "text": "地絡過電流継電器"
+      },
+      {
+        "label_official": "4",
+        "text": "ブッフホルツ継電器"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "変電所に設置する油入変圧器の内部異常を検出するための継電器として、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。油入変圧器の内部異常検出。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "変電所に設置する油入変圧器の内部異常を検出するための継電器として、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。過電圧継電器。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。比率差動継電器。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。地絡過電流継電器。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ブッフホルツ継電器。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "変電所に設置する油入変圧器の内部異常を検出するための継電器として、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。過電圧継電器です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の過電圧継電器は、電圧が高くなり過ぎたことを検出する機器です。油入り変圧器の内部の異常は、両側の電流の差、地絡電流、油から出るガスなどを手掛かりにして見つけます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。比率差動継電器は、変圧器の入り口と出口の電流を換算して比べ、内部の異常を検出します。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。地絡過電流継電器は、異常で大地側に流れた電流を検出します。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。ブッフホルツ継電器は、油入り変圧器の内部事故で発生するガスや急な油の動きを検出します。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "どの継電器かは、電圧、電流、油の変化のどれを感知するかで判断します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "過電圧継電器",
+      "error_span": "過電圧継電器",
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "比率差動継電器",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "地絡過電流継電器",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "ブッフホルツ継電器",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "継電器が検出するもの",
+      "rows": [
+        [
+          "過電圧",
+          "電圧の上昇"
+        ],
+        [
+          "比率差動",
+          "変圧器の両側の電流差"
+        ],
+        [
+          "地絡過電流",
+          "地絡で流れる電流"
+        ],
+        [
+          "ブッフホルツ",
+          "ガスや油の動き"
+        ]
+      ],
+      "caption": "内部異常に直結する現象を探す",
+      "after_segment": "reason-main"
+    }
+  ]
+}

@@ -1,0 +1,237 @@
+{
+  "question_id": "chori-center-2025-annual-gakka-q38",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.gifu.lg.jp/uploaded/attachment/476320.pdf#page=11",
+    "answer_url": "https://www.pref.gifu.lg.jp/uploaded/attachment/476321.pdf#page=1",
+    "law_reference_date": "2025-10-25"
+  },
+  "original": {
+    "prompt": "「大量調理施設衛生管理マニュアル」における検食に関する記述で、空欄に入る語句の組み合わせとして、正しいものを一つ選びなさい。『検食は、原材料及び調理済み食品を食品ごとに 50 g 程度ずつ清潔な容器（ビニール袋等）に入れ、密封し、（A）以下で（B）以上保存すること。』",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "−15 ℃ ── 1 週間"
+      },
+      {
+        "label_official": "2",
+        "text": "−15 ℃ ── 2 週間"
+      },
+      {
+        "label_official": "3",
+        "text": "−20 ℃ ── 1 週間"
+      },
+      {
+        "label_official": "4",
+        "text": "−20 ℃ ── 2 週間"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "大量調理施設衛生管理マニュアルの検食の保存条件で、正しい組み合わせを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問38。検食の保存条件。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "大量調理施設衛生管理マニュアルにおける検食に関する記述で、空欄に入る語句の組み合わせとして、正しいものを一つ選びなさい。検食は、原材料及び調理済み食品を食品ごとに、50グラム程度ずつ清潔な容器、ビニール袋等、に入れ、密封し、空欄エー以下で空欄ビー以上保存すること。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。空欄エーは、マイナス15度。空欄ビーは、1週間。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。空欄エーは、マイナス15度。空欄ビーは、2週間。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。空欄エーは、マイナス20度。空欄ビーは、1週間。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。空欄エーは、マイナス20度。空欄ビーは、2週間。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "大量調理施設衛生管理マニュアルの検食の保存条件で、正しい組み合わせを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。マイナス20度で2週間です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、検食をマイナス20度以下で、2週間以上保存するという組合せです。検食は、事故があったときに調べるために残しておく食品です。原材料とでき上がった食品を、食品ごとに分けて保存します。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "原因の調査に使えるように、決められた低い温度と保存期間の両方を守ります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "−15 ℃ ── 1 週間",
+      "error_span": "−15 ℃ ── 1 週間",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "−15 ℃ ── 2 週間",
+      "error_span": "−15 ℃ ── 2 週間",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "−20 ℃ ── 1 週間",
+      "error_span": "−20 ℃ ── 1 週間",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "−20 ℃ ── 2 週間",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(A)",
+      "meaning": "穴埋めのラベル",
+      "reading": "空欄エー"
+    },
+    {
+      "literal": "(B)",
+      "meaning": "穴埋めのラベル",
+      "reading": "空欄ビー"
+    },
+    {
+      "literal": "g",
+      "meaning": "単位",
+      "reading": "グラム"
+    },
+    {
+      "literal": "℃",
+      "meaning": "単位",
+      "reading": "度"
+    },
+    {
+      "literal": "−",
+      "meaning": "負符号または減算",
+      "reading": "マイナス"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "調査用に保存する検食",
+      "rows": [
+        [
+          "対象",
+          "原材料・調理済み食品"
+        ],
+        [
+          "温度",
+          "−20 ℃以下"
+        ],
+        [
+          "期間",
+          "2週間以上"
+        ]
+      ],
+      "caption": "温度と期間をセットで確認",
+      "after_segment": "reason-main"
+    }
+  ]
+}

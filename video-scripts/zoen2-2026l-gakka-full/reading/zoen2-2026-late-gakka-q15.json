@@ -1,0 +1,205 @@
+{
+  "question_id": "zoen2-2026-late-gakka-q15",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/11/20261116z_mondaia.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/11/20261116z_seitou.pdf"
+  },
+  "original": {
+    "prompt": "運動施設に関する記述のうち，適当でないものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "サッカー場のフィールドの長軸方向は，その地域の恒風方向と直交させることが望ましい。"
+      },
+      {
+        "label_official": "2",
+        "text": "野球場の方位は，競技者を主体とした場合，本塁を北側に，投手板を南側に配置することが望ましい。"
+      },
+      {
+        "label_official": "3",
+        "text": "テニスコートの長軸方向は，南北方向を基準に，若干北西～南東に振ることが望ましい。"
+      },
+      {
+        "label_official": "4",
+        "text": "陸上競技場のメインスタンドは，トラックの東側に配置することが望ましい。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "運動施設に関する記述のうち、適当でないものはどれか。一つ選びます。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。運動施設の方位。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "運動施設に関する記述のうち、適当でないものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。サッカー場のフィールドの長軸方向は、その地域の恒風方向と直交させることが望ましい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。野球場の方位は、競技者を主体とした場合、本塁を北側に、投手板を南側に配置することが望ましい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。テニスコートの長軸方向は、南北方向を基準に、若干北西から南東に振ることが望ましい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。陸上競技場のメインスタンドは、トラックの東側に配置することが望ましい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "運動施設に関する記述のうち、適当でないものはどれか。一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。陸上競技場のメインスタンドをトラックの東側に置く、という記述が誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "メインスタンドを東側に置くという内容でした。東側の観客席からはトラックを西へ向いて見るので、午後は西日が視線の先から来ます。それを避けるには、主な客席をトラックの西側に置きます。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番はサッカー場の長い辺を、よく吹く風と直角にするという内容でした。風上のゴールと風下のゴールで、有利さが変わるのを抑えます。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は競技者を主体に、本塁を北、投手板を南にするという配置でした。野球では、選手がボールを見る向きと日差しを考えます。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番はテニスコートをおもに南北に向け、少し北西から南東へ振るという内容でした。プレー中に朝夕の太陽を正面に見る時間が長くならない配慮です。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "競技施設の向きは、よく吹く風と、選手や観客の視線に対する日差しで考えます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "サッカー場のフィールドの長軸方向は，その地域の恒風方向と直交させることが望ましい。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "野球場の方位は，競技者を主体とした場合，本塁を北側に，投手板を南側に配置することが望ましい。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "テニスコートの長軸方向は，南北方向を基準に，若干北西～南東に振ることが望ましい。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "トラックの東側",
+      "error_span": "トラックの東側",
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "~",
+      "meaning": "記号の読み",
+      "reading": "から"
+    }
+  ]
+}

@@ -1,0 +1,290 @@
+{
+  "question_id": "mokuzo-kenchikushi-2026-annual-I-q5",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/R8_mk_1_2.pdf",
+    "answer_url": "https://www.jaeic.or.jp/.assets/R08_mk_gokakukizyun.pdf",
+    "paper_page": 3,
+    "question_path": "data/qualification-staging/kenchikushi2/mokuzo-2026-I.ts",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "光・色彩に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "北緯35度の地点における夏至の日の南中時の太陽高度は、約80度である。"
+      },
+      {
+        "label_official": "2",
+        "text": "昼光率は、全天空照度に対する、室内におけるある点の昼光による照度の割合である。"
+      },
+      {
+        "label_official": "3",
+        "text": "天空日射量は、一般に、大気透過率が高くなるほど増加する。"
+      },
+      {
+        "label_official": "4",
+        "text": "点光源による受照面の照度は、光源からの距離の二乗に反比例する。"
+      },
+      {
+        "label_official": "5",
+        "text": "進出色は、周囲よりも飛び出して見える色をいい、暖色や高明度色が該当する。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "光、色彩について、最も不適当なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。光と色彩。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "光、色彩に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、北緯35度の地点における夏至の日の南中時の太陽高度は、約80度である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、昼光率は、全天空照度に対する、室内におけるある点の昼光による照度の割合である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、天空日射量は、一般に、大気透過率が高くなるほど増加する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、点光源による受照面の照度は、光源からの距離の二乗に反比例する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、進出色は、周囲よりも飛び出して見える色をいい、暖色や高明度色が該当する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "光、色彩について、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。天空日射量は、一般に、大気透過率が高くなるほど増加する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "大気透過率が高いほど直達成分は増えるが、大気による散乱が少なくなり天空日射量は一般に減少する。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。夏至の南中高度は90マイナス35プラス約23.4イコール約78.4度なので、約80度という値は妥当。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。昼光率は直射日光を除いた屋外全天空照度に対する室内の対象点の昼光照度の割合である。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。点光源による照度は入射角等の条件が同じなら距離の二乗に反比例し、距離2倍で4分の1になる。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番。暖色や明度の高い色は周囲より前へ出て見える傾向があり、進出色として扱われる。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "大気透過率が高いほど直達成分は増えるが、大気による散乱が少なくなり天空日射量は一般に減少する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "北緯35度の地点における夏至の日の南中時の太陽高度は、約80度である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "昼光率は、全天空照度に対する、室内におけるある点の昼光による照度の割合である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "天空日射量は、一般に、大気透過率が高くなるほど増加する。",
+      "error_span": "天空日射量は、一般に、大気透過率が高くなるほど増加する。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "点光源による受照面の照度は、光源からの距離の二乗に反比例する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "進出色は、周囲よりも飛び出して見える色をいい、暖色や高明度色が該当する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-14"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "°",
+      "meaning": "測定単位",
+      "reading": "度"
+    },
+    {
+      "literal": "−",
+      "meaning": "減算",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "+",
+      "meaning": "加算または正符号",
+      "reading": "プラス"
+    },
+    {
+      "literal": "=",
+      "meaning": "等号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "1/4",
+      "meaning": "分子と分母を持つ分数",
+      "reading": "4分の1"
+    }
+  ]
+}

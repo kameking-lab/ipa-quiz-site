@@ -1,0 +1,223 @@
+{
+  "question_id": "jidosha-2026-first-3-gasoline-q15",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_3g.pdf#page=5",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_kai.pdf"
+  },
+  "original": {
+    "prompt": "電子制御装置に用いられるセンサに関する記述として、適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "水温センサのサーミスタ（負特性）は、冷却水温度が低いときほど抵抗値は低く（小さく）なる。"
+      },
+      {
+        "label_official": "2",
+        "text": "吸気温センサは、エンジンに吸入される空気の温度と空燃比の状態を検出している。"
+      },
+      {
+        "label_official": "3",
+        "text": "バキューム・センサの圧力信号の電圧特性は、圧力が真空から大気圧に近付くほど出力電圧が小さくなる。"
+      },
+      {
+        "label_official": "4",
+        "text": "空燃比センサの出力特性は、リーン（薄い）になるほど、空燃比センサ出力は高くなる。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "電子制御装置に用いられるセンサに関する記述として、適切なものは次のうちどれか。一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問15。電子制御装置のセンサ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "電子制御装置に用いられるセンサに関する記述として、適切なものは次のうちどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。水温センサのサーミスタ、負特性、は、冷却水温度が低いときほど抵抗値は低く、小さく、なる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。吸気温センサは、エンジンに吸入される空気の温度と空燃比の状態を検出している。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。バキューム・センサの圧力信号の電圧特性は、圧力が真空から大気圧に近付くほど出力電圧が小さくなる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。空燃比センサの出力特性は、リーン、薄い、になるほど、空燃比センサ出力は高くなる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "電子制御装置に用いられるセンサに関する記述として、適切なものは次のうちどれか。一つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-4",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。薄い混合気ほど空燃比センサの出力が高くなるという記述です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "4番は、燃料に対する空気の割合が増えると、出力が高くなるという話です。空燃比センサは排気に残る酸素を手がかりにします。この問題のセンサでは、空気が多い側に移るほど、出力が高くなる特性です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。冷却水温が下がると抵抗が小さくなるという記述です。負特性のサーミスタは、温度が低いほど抵抗が大きい部品です。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。吸気の温度と空燃比を検出するという記述です。吸気温センサの担当は、エンジンに入る空気の温度です。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。吸気管の圧力が外気に近づくと出力が小さくなるという記述です。この型では、圧力が高くなるほど出力が高くなります。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "センサが受け取る物理量と、その結果として電気信号が増えるかを別々に見ます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "水温センサのサーミスタ（負特性）は、冷却水温度が低いときほど抵抗値は低く（小さく）なる。",
+      "error_span": "水温センサのサーミスタ（負特性）は、冷却水温度が低いときほど抵抗値は低く（小さく）なる。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "吸気温センサは、エンジンに吸入される空気の温度と空燃比の状態を検出している。",
+      "error_span": "吸気温センサは、エンジンに吸入される空気の温度と空燃比の状態を検出している。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-2"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "バキューム・センサの圧力信号の電圧特性は、圧力が真空から大気圧に近付くほど出力電圧が小さくなる。",
+      "error_span": "バキューム・センサの圧力信号の電圧特性は、圧力が真空から大気圧に近付くほど出力電圧が小さくなる。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-3"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "空燃比センサの出力特性は、リーン（薄い）になるほど、空燃比センサ出力は高くなる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "センサが受け取る情報",
+      "rows": [
+        [
+          "水温センサ",
+          "低温ほど抵抗が大きい"
+        ],
+        [
+          "吸気温センサ",
+          "吸い込む空気の温度"
+        ],
+        [
+          "バキューム・センサ",
+          "問題の型では高圧ほど出力が高い"
+        ],
+        [
+          "空燃比センサ",
+          "問題の型では希薄側ほど出力が高い"
+        ]
+      ],
+      "caption": "物理量と出力の変化をセットで",
+      "after_segment": "reason"
+    }
+  ]
+}

@@ -1,0 +1,264 @@
+{
+  "question_id": "kankoji1-2026-september-mondai-a-q16",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907k_mondaia.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907k_seitou.pdf",
+    "paper_page": 9
+  },
+  "original": {
+    "prompt": "空気調和方式に関する記述のうち、適当でないものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "定風量単一ダクト方式は、各空調対象室間で時刻別負荷変動パターンが異なる場合、各室内温度のアンバランスが生じやすい。"
+      },
+      {
+        "label_official": "2",
+        "text": "ペリメーター空気処理方式は、コールドドラフトの防止に有効である。"
+      },
+      {
+        "label_official": "3",
+        "text": "変風量単一ダクト方式に用いる変風量（VAV）ユニットは、試運転時の風量調整が行いやすい。"
+      },
+      {
+        "label_official": "4",
+        "text": "床吹出し方式は、暖房運転時の居住域における垂直方向の温度差が大きい。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "空気調和方式に関する記述のうち、適当でないものはどれか。一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。空気調和方式。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "空気調和方式に関する記述のうち、適当でないものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。定風量単一ダクト方式は、各空調対象室間で時刻別負荷変動パターンが異なる場合、各室内温度のアンバランスが生じやすい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ペリメーター空気処理方式は、コールドドラフトの防止に有効である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。変風量単一ダクト方式に用いる変風量、ブイエーブイ、ユニットは、試運転時の風量調整が行いやすい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。床吹出し方式は、暖房運転時の居住域における垂直方向の温度差が大きい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "空気調和方式に関する記述のうち、適当でないものはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。床から温風を出す方式で、上下の温度差が大きいとした点が誤りです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、床吹出し暖房で人が過ごす範囲の上下の温度差が大きいとしています。足元から温風を供給するため、上部ばかり暖まる状態を抑えられます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、定風量の単一ダクトで部屋ごとの温度がそろいにくいという説明です。部屋ごとに必要な冷暖房の量が違うと、同じように風を送るだけでは追従できません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、窓などに近い区域を別に空調し、冷たい下降気流を防ぐ説明です。ペリメーターは建物の外周側を指します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、変風量ユニットの調整がしやすいという説明です。部屋ごとの必要風量に対応できます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "空調方式を比べるときは、風が出る位置と、部屋ごとに風量を変えられるかを見ます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "定風量単一ダクト方式は、各空調対象室間で時刻別負荷変動パターンが異なる場合、各室内温度のアンバランスが生じやすい。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ペリメーター空気処理方式は、コールドドラフトの防止に有効である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "変風量単一ダクト方式に用いる変風量（VAV）ユニットは、試運転時の風量調整が行いやすい。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "床吹出し方式は、暖房運転時の居住域における垂直方向の温度差が大きい。",
+      "error_span": "床吹出し方式は、暖房運転時の居住域における垂直方向の温度差が大きい。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "VAV",
+      "meaning": "英字の略語またはラベル",
+      "reading": "ブイエーブイ"
+    },
+    {
+      "literal": "(",
+      "meaning": "補足の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "補足の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "空調方式と室内の温度",
+      "caption": "部屋や場所ごとの冷暖房の違いを考える",
+      "rows": [
+        [
+          "定風量の単一ダクト",
+          "各室の負荷が異なると温度がそろいにくい"
+        ],
+        [
+          "床吹出し暖房",
+          "足元の冷えを抑える"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,242 @@
+{
+  "question_id": "kankoji1-2026-september-mondai-b-q22",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907k_mondaib.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907k_seitou.pdf",
+    "paper_page": 11
+  },
+  "original": {
+    "prompt": "公共工事における施工計画等に関する記述のうち、適当でないものはどれか。適当でないものは二つあるので、二つとも答えなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "仮設、施工方法等その他工事目的物を完成するために必要な一切の手段は、特別の定めがない場合、受注者がその責任において定める。"
+      },
+      {
+        "label_official": "2",
+        "text": "工事原価とは、純工事費と現場管理費を合わせた費用のことであり、現場従業員の給与等の現場経費は含まない。"
+      },
+      {
+        "label_official": "3",
+        "text": "総合試運転調整では、各機器単体の試運転を行うとともに、配管系、ダクト系に異常がないことを確認した後、システム全体の調整を行う。"
+      },
+      {
+        "label_official": "4",
+        "text": "工種別施工計画書は、受注者の責において作成されるものであるため、監督員に提出する必要はない。"
+      }
+    ],
+    "answer_official_label": [
+      "2",
+      "4"
+    ]
+  },
+  "ask": {
+    "text": "公共工事における施工計画等に関する記述のうち、適当でないものはどれか。適当でないものを二つとも答えなさい。",
+    "direction": "incorrect",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。施工計画。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "公共工事における施工計画等に関する記述のうち、適当でないものはどれか。適当でないものは二つあるので、二つとも答えなさい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。仮設、施工方法等その他工事目的物を完成するために必要な一切の手段は、特別の定めがない場合、受注者がその責任において定める。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。工事原価とは、純工事費と現場管理費を合わせた費用のことであり、現場従業員の給与等の現場経費は含まない。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。総合試運転調整では、各機器単体の試運転を行うとともに、配管系、ダクト系に異常がないことを確認した後、システム全体の調整を行う。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。工種別施工計画書は、受注者の責において作成されるものであるため、監督員に提出する必要はない。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "公共工事における施工計画等に関する記述のうち、適当でないものはどれか。適当でないものを二つとも答えなさい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番と4番。工事原価から現場経費を除く2番と、施工計画書の提出を不要とする4番が誤りです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、工事原価に現場管理費を含めながら、現場従業員の給与などを除くとしています。そうした費用は現場管理費に入ります。4番は、受注者が工種別施工計画書を作るので提出は不要としています。作成の責任が受注者にあっても、監督員に提出します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、特別の定めがなければ、仮設や施工方法を受注者が決める説明です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、機器単体を動かし、配管とダクトを確認してからシステム全体を調整する説明です。全体を動かす前に各部分を確かめます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "書類を作る責任と、できた書類を提出する手続は両方必要です。費用は現場を運営する費用まで含めます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "仮設、施工方法等その他工事目的物を完成するために必要な一切の手段は、特別の定めがない場合、受注者がその責任において定める。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "工事原価とは、純工事費と現場管理費を合わせた費用のことであり、現場従業員の給与等の現場経費は含まない。",
+      "error_span": "工事原価とは、純工事費と現場管理費を合わせた費用のことであり、現場従業員の給与等の現場経費は含まない。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "総合試運転調整では、各機器単体の試運転を行うとともに、配管系、ダクト系に異常がないことを確認した後、システム全体の調整を行う。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "工種別施工計画書は、受注者の責において作成されるものであるため、監督員に提出する必要はない。",
+      "error_span": "工種別施工計画書は、受注者の責において作成されるものであるため、監督員に提出する必要はない。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "工事原価と施工計画書",
+      "caption": "費用に含めるものと書類の提出を確認する",
+      "rows": [
+        [
+          "工事原価",
+          "純工事費に現場管理費を加える"
+        ],
+        [
+          "工種別施工計画書",
+          "受注者が作り、監督員へ提出"
+        ]
+      ]
+    }
+  ]
+}

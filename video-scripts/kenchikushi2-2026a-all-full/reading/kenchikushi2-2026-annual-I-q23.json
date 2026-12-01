@@ -1,0 +1,287 @@
+{
+  "question_id": "kenchikushi2-2026-annual-I-q23",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/R8_2k_1_2.pdf",
+    "answer_url": "https://www.jaeic.or.jp/.assets/R08_2k_gokakukizyun.pdf",
+    "paper_page": 10,
+    "question_path": "data/qualification-staging/kenchikushi2/2026-I.ts",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "電気設備に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "400 Vの低圧用電動機には、Ｄ種接地工事を行う。"
+      },
+      {
+        "label_official": "2",
+        "text": "配線の許容電流値は、主に周囲温度、電線離隔距離により変化する。"
+      },
+      {
+        "label_official": "3",
+        "text": "テレビ共同受信設備における分波器は、混合された異なる周波数帯域信号を選別して取り出すための機器である。"
+      },
+      {
+        "label_official": "4",
+        "text": "低圧屋内配線におけるケーブルラックには、一般に、絶縁電線を直接敷設してはならない。"
+      },
+      {
+        "label_official": "5",
+        "text": "合成樹脂管を曲げる場合は、原則として、曲げ半径を配管の内側で管内径の６倍以上とし、断面が著しく変形しないように施工する。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "電気設備について、最も不適当なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問23。電気設備。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "電気設備に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、400ボルトの低圧用電動機には、ディー種接地工事を行う。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、配線の許容電流値は、主に周囲温度、電線離隔距離により変化する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、テレビ共同受信設備における分波器は、混合された異なる周波数帯域信号を選別して取り出すための機器である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、低圧屋内配線におけるケーブルラックには、一般に、絶縁電線を直接敷設してはならない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、合成樹脂管を曲げる場合は、原則として、曲げ半径を配管の内側で管内径の6倍以上とし、断面が著しく変形しないように施工する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "電気設備について、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。400ボルトの低圧用電動機には、ディー種接地工事を行うです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "低圧機器の金属製外箱等への接地は、原則として使用電圧300ボルト以下ではディー種、300ボルト超ではシー種とする。400ボルトの低圧電動機はシー種接地工事の区分に当たる。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。許容電流は電線の発熱と放熱の釣合いに左右される。周囲温度が高い場合や電線間隔が狭く相互に加熱される場合は、許容電流が低下する。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。分波器は混合されている異なる周波数帯の信号を分ける。信号を複数の端子へ配る分配器とは役割が異なる。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。ケーブルラックは一般にケーブルを支持する設備で、外装保護のない絶縁電線をそのまま直接敷設する工事方法ではない。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番。合成樹脂管の曲げは原則として内側の曲げ半径を管内径の6倍以上とし、管のつぶれや通線障害、電線の損傷を防ぐ。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "低圧機器の金属製外箱等への接地は、原則として使用電圧300ボルト以下ではディー種、300ボルト超ではシー種とする。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "400 Vの低圧用電動機には、Ｄ種接地工事を行う。",
+      "error_span": "400 Vの低圧用電動機には、Ｄ種接地工事を行う。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "配線の許容電流値は、主に周囲温度、電線離隔距離により変化する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "テレビ共同受信設備における分波器は、混合された異なる周波数帯域信号を選別して取り出すための機器である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "低圧屋内配線におけるケーブルラックには、一般に、絶縁電線を直接敷設してはならない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "原則として",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-14"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "V",
+      "meaning": "測定単位",
+      "reading": "ボルト"
+    },
+    {
+      "literal": "D",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "ディー"
+    },
+    {
+      "literal": "C",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "シー"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "低圧機器の金属製外箱等への接地は、原則として使用電圧300 V以下ではD種、300 V超ではC種とする。400 Vの低圧電動機はC種接地工事の区分に当たる。",
+      "source": "https://www.meti.go.jp/policy/safety_security/industrial_safety/oshirase/2025/11/251120-23.pdf"
+    }
+  ]
+}

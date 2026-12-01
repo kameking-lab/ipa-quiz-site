@@ -1,0 +1,246 @@
+{
+  "question_id": "zoen1-2026-september-mondai-b-q26",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907z_mondaib.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907z_seitou.pdf"
+  },
+  "original": {
+    "prompt": "本工事のケヤキの溝掘式根回しに関する記述として，適当なものを全て選びなさい。",
+    "conditions": [
+      "根回し工のケヤキは、再整備区域内に植栽されているものについて、次年度以降に移植することを予定している。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "太根を残しながら鉢周りを掘り込み，この内，支持根となる力根を三方又は四方に残し， 他の太根などは鉢に沿って切断した。"
+      },
+      {
+        "label_official": "2",
+        "text": "環状はく皮のため，鉢周りに接した部分から幅3 cm 程度，養分の流通を阻害しないよう内皮を残して外皮を取り除いた。"
+      },
+      {
+        "label_official": "3",
+        "text": "風により木が倒れることや，新根が切断されることを防ぐため，支柱を取り付けた。"
+      },
+      {
+        "label_official": "4",
+        "text": "樹木の生理作用を調節するために，地上部の枝葉を剪定し，切断を行った地下部の根系とのバランスをとった。"
+      }
+    ],
+    "answer_official_label": [
+      "1",
+      "3",
+      "4"
+    ]
+  },
+  "ask": {
+    "text": "この工事でのケヤキの溝掘式根回しについて、適当なものを全て選びます。",
+    "direction": "correct",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問26。ケヤキの溝掘式根回し。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "根回し工のケヤキは、再整備区域内に植栽されているものについて、次年度以降に移植することを予定している。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "本工事のケヤキの溝掘式根回しに関する記述として、適当なものを全て選びなさい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。太根を残しながら鉢周りを掘り込み、この内、支持根となる力根を三方又は四方に残し、他の太根などは鉢に沿って切断した。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。環状はく皮のため、鉢周りに接した部分から幅3センチメートル、程度、養分の流通を阻害しないよう内皮を残して外皮を取り除いた。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。風により木が倒れることや、新根が切断されることを防ぐため、支柱を取り付けた。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。樹木の生理作用を調節するために、地上部の枝葉を剪定し、切断を行った地下部の根系とのバランスをとった。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この工事でのケヤキの溝掘式根回しについて、適当なものを全て選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": [
+        "choices[1]",
+        "choices[3]",
+        "choices[4]"
+      ],
+      "say": "正解は1番と3番と4番。力根を残して他の太根を切り、支柱で固定し、枝葉と根の量を調整します。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": [
+        "1",
+        "3",
+        "4"
+      ]
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": [
+        "choices[1]",
+        "choices[3]",
+        "choices[4]"
+      ],
+      "say": "1番は木を支える力根を残す、3番は支柱で固定する、4番は枝葉の量を調整する内容でした。支えの根を何方向かに残して、他の太根の先を切ります。支柱は風で木が倒れたり揺れたりするのを防ぎ、伸びたばかりの根が切れにくくします。地上の枝葉を減らすと、根を切って水を吸う力が落ちた分との釣り合いがとれます。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は根の外皮だけを輪のように取り、内皮を残す内容でした。内皮を残して養分が通り続けると、新しい根を出させる根回しの効果を得にくくなります。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary-12",
+      "role": "summary",
+      "source_ref": [
+        "choices[1]",
+        "choices[3]",
+        "choices[4]"
+      ],
+      "say": "移植に備えて根を処理するときは、木が倒れない支えと、新しい根が切れない固定が必要です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "太根を残しながら鉢周りを掘り込み，この内，支持根となる力根を三方又は四方に残し， 他の太根などは鉢に沿って切断した。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "養分の流通を阻害しないよう内皮を残して",
+      "error_span": "養分の流通を阻害しないよう内皮を残して",
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "風により木が倒れることや，新根が切断されることを防ぐため，支柱を取り付けた。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "樹木の生理作用を調節するために，地上部の枝葉を剪定し，切断を行った地下部の根系とのバランスをとった。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "cm",
+      "meaning": "単位",
+      "reading": "センチメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "ケヤキの溝掘式根回し",
+      "caption": "根を切った木を支える",
+      "rows": [
+        [
+          "根の処理",
+          "力根を残し、ほかの太根を切る"
+        ],
+        [
+          "支柱",
+          "揺れと倒伏を防ぎ新根を守る"
+        ],
+        [
+          "枝葉の調整",
+          "地下の根の量との釣り合いを取る"
+        ]
+      ],
+      "after_segment": "reason-10"
+    }
+  ]
+}

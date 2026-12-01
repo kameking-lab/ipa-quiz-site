@@ -1,0 +1,220 @@
+{
+  "question_id": "tsushin1-2026-september-mondai-a-q38",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907e_mondaia.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907e_seitou.pdf"
+  },
+  "original": {
+    "prompt": "信頼性設計の考え方であるフェールセーフに関する記述として，適当なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "故障や操作ミス，設計上の不具合などの障害が発生することをあらかじめ予測しておき， 障害が発生したときに安全側に制御する。"
+      },
+      {
+        "label_official": "2",
+        "text": "システムに障害が発生したとき，障害が起こった部分を切り離すなどして必要最低限のシステム稼働を続ける。"
+      },
+      {
+        "label_official": "3",
+        "text": "構成部品の品質を高めたり，十分なテストを行ったりして，故障や障害の原因となる要素を取り除くことで信頼性を向上させる。"
+      },
+      {
+        "label_official": "4",
+        "text": "利用者が操作や取り扱い方を誤っても危険が生じない，あるいは誤った操作や危険な使い方ができないような構造や仕掛けを設計段階で組み込む。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "信頼性設計の考え方であるフェールセーフに関する記述として、適当なものは次のうちどれか。一つ選びます。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問38。フェールセーフ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "信頼性設計の考え方であるフェールセーフに関する記述として、適当なものは次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。故障や操作ミス、設計上の不具合などの障害が発生することをあらかじめ予測しておき、障害が発生したときに安全側に制御する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。システムに障害が発生したとき、障害が起こった部分を切り離すなどして必要最低限のシステム稼働を続ける。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。構成部品の品質を高めたり、十分なテストを行ったりして、故障や障害の原因となる要素を取り除くことで信頼性を向上させる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。利用者が操作や取り扱い方を誤っても危険が生じない、あるいは誤った操作や危険な使い方ができないような構造や仕掛けを設計段階で組み込む。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "信頼性設計の考え方であるフェールセーフに関する記述として、適当なものは次のうちどれか。一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。故障や操作ミスが起きたとき、装置を安全な状態へ移す設計です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "「障害が発生したとき、安全側に制御する」です。フェールセーフは、故障などが起きることを見込んで設計します。例えば、異常を検知した機械が止まり、危険な動きを続けないようにします。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の一部を切り離して最低限動かす考え方は、フェールソフトです。動かし続けることが目的です。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は品質や検査を改善し、故障の原因を減らします。事故が起きた後の動きを決める設計ではありません。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は操作を間違えても危険な動きをできなくする設計です。フールプルーフと呼びます。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "フェールセーフで問われるのは、故障を完全に防ぐことではなく、起きたあとの安全です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "故障や操作ミス，設計上の不具合などの障害が発生することをあらかじめ予測しておき， 障害が発生したときに安全側に制御する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "システムに障害が発生したとき，障害が起こった部分を切り離すなどして必要最低限のシステム稼働を続ける。",
+      "error_span": "システムに障害が発生したとき，障害が起こった部分を切り離すなどして必要最低限のシステム稼働を続ける。",
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "構成部品の品質を高めたり，十分なテストを行ったりして，故障や障害の原因となる要素を取り除くことで信頼性を向上させる。",
+      "error_span": "構成部品の品質を高めたり，十分なテストを行ったりして，故障や障害の原因となる要素を取り除くことで信頼性を向上させる。",
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "利用者が操作や取り扱い方を誤っても危険が生じない，あるいは誤った操作や危険な使い方ができないような構造や仕掛けを設計段階で組み込む。",
+      "error_span": "利用者が操作や取り扱い方を誤っても危険が生じない，あるいは誤った操作や危険な使い方ができないような構造や仕掛けを設計段階で組み込む。",
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "障害や操作ミスに備える設計",
+      "caption": "何を守るかで用語を見分ける",
+      "rows": [
+        [
+          "フェールセーフ",
+          "故障したときに安全な状態へ移る"
+        ],
+        [
+          "フェールソフト",
+          "故障部分を切り離し、一部機能を続ける"
+        ],
+        [
+          "フールプルーフ",
+          "危険な操作ができないようにする"
+        ]
+      ],
+      "after_segment": "reason-9"
+    }
+  ]
+}

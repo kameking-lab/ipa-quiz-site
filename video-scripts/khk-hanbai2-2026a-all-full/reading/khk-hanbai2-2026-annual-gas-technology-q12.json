@@ -1,0 +1,350 @@
+{
+  "question_id": "khk-hanbai2-2026-annual-gas-technology-q12",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8KY.pdf",
+    "answer_url": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+  },
+  "original": {
+    "prompt": "LPガスの燃焼に関する次の記述のうち、正しいものはどれか。\n\nイ.一次空気が不足したときに、炎の先端が黄色になって燃える現象をイエローチップという。\n\nロ.一般的なLPガス燃焼器でLPガスを完全燃焼させるためには、理論空気量に加え、20 ~100 %の過剰空気が必要である。\n\nハ.フラッシュバック(逆火)は、点火時には起こるが、消火時には起こらない。\n\nニ.リフティングとは、炎口から噴出する混合ガスの燃焼速度に比べて噴出速度がバランス点より小さくなったときに起こる現象である。",
+    "conditions": [
+      "問題中において特に記述のない場合、圧力は絶対圧力で表す。「標準状態」は温度0 ℃、圧力0.1013 MPa（絶対圧力）の状態を表す。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "イ、ロ"
+      },
+      {
+        "label_official": "2",
+        "text": "ロ、ニ"
+      },
+      {
+        "label_official": "3",
+        "text": "ハ、ニ"
+      },
+      {
+        "label_official": "4",
+        "text": "イ、ロ、ハ"
+      },
+      {
+        "label_official": "5",
+        "text": "イ、ハ、ニ"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "エルピーガスの燃焼について、正しい組合せを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。燃焼器の炎と空気。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "condition",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "問題中において特に記述のない場合、圧力は絶対圧力で表す。標準状態は温度0度、圧力ゼロ点イチゼロイチサンメガパスカル、絶対圧力、の状態を表す。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エルピーガスの燃焼に関する次の記述のうち、正しいものはどれか。記述イ。一次空気が不足したときに、炎の先端が黄色になって燃える現象をイエローチップという。記述ロ。一般的なエルピーガス燃焼器でエルピーガスを完全燃焼させるためには、理論空気量に加え、20から100パーセントの過剰空気が必要である。記述ハ。フラッシュバック、逆火、は、点火時には起こるが、消火時には起こらない。記述ニ。リフティングとは、炎口から噴出する混合ガスの燃焼速度に比べて噴出速度がバランス点より小さくなったときに起こる現象である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。記述イ、記述ロ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。記述ロ、記述ニ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。記述ハ、記述ニ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。記述イ、記述ロ、記述ハ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。記述イ、記述ハ、記述ニ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エルピーガスの燃焼について、正しい組合せを一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。イのイエローチップと、ロの理論量を超える空気が必要だという記述が正しい組合せです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "イの「一次空気が足りず炎の先が黄色になる」はイエローチップです。一次空気とは燃える前にガスに混ぜる空気です。ロは「完全燃焼には理論空気量に加え、20パーセントから100パーセントの過剰空気が必要」でした。実際の燃焼器では、空気を余分に送らないとうまく混ざらない部分があります。ハは「逆火は消火時には起きない」でした。炎がガスの通り道へ戻る逆火は、消すときにも起こり得ます。ニは「ガスが遅いと炎が浮く」でした。リフティングは、出てくるガスが速すぎて、炎が口から離れる現象です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "炎の色、口より内側に戻るか、口から離れるかで、燃え方の異常を区別します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "イ、ロ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ロ、ニ",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ハ、ニ",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "イ、ロ、ハ",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "イ、ハ、ニ",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "MPa",
+      "meaning": "単位",
+      "reading": "メガパスカル"
+    },
+    {
+      "literal": "℃",
+      "meaning": "単位",
+      "reading": "度"
+    },
+    {
+      "literal": "0.1013",
+      "meaning": "小数",
+      "reading": "ゼロ点イチゼロイチサン"
+    },
+    {
+      "literal": "「",
+      "meaning": "引用・項目の囲み",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "引用・項目の囲み",
+      "reading": ""
+    },
+    {
+      "literal": "(",
+      "meaning": "補足の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "補足の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": " ",
+      "meaning": "文字間の空白",
+      "reading": ""
+    },
+    {
+      "literal": "イ",
+      "meaning": "記述のラベル",
+      "reading": "記述イ。"
+    },
+    {
+      "literal": "ロ",
+      "meaning": "記述のラベル",
+      "reading": "記述ロ。"
+    },
+    {
+      "literal": "ハ",
+      "meaning": "記述のラベル",
+      "reading": "記述ハ。"
+    },
+    {
+      "literal": "ニ",
+      "meaning": "記述のラベル",
+      "reading": "記述ニ。"
+    },
+    {
+      "literal": " ~",
+      "meaning": "数値の範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "%",
+      "meaning": "単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "LP",
+      "meaning": "略語または記号",
+      "reading": "エルピー"
+    },
+    {
+      "literal": "\n",
+      "meaning": "改行",
+      "reading": "。"
+    },
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "4番"
+    },
+    {
+      "literal": "5",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "5番"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "記述イ。正しい。一次空気が不足すると炎先端が黄色になるイエローチップを生じる。適切な空気との混合が必要です。記述ロ。正しい。一般的なLPガス燃焼器では、完全燃焼のため理論空気量より多い空気が必要であり、設問の過剰空気量は適切です。記述ハ。誤り。逆火は点火時だけでなく消火時にも起こり得る。発生する時期を点火時だけに限定している点が誤り。記述ニ。誤り。リフティングは噴出速度が燃焼速度に対して大きくなり、炎が炎口から離れる現象です。速度関係が逆に書かれている。",
+      "source": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8KY.pdf"
+    },
+    {
+      "claim": "記述イ。正しい。一次空気が不足すると炎先端が黄色になるイエローチップを生じる。適切な空気との混合が必要です。記述ロ。正しい。一般的なLPガス燃焼器では、完全燃焼のため理論空気量より多い空気が必要であり、設問の過剰空気量は適切です。記述ハ。誤り。逆火は点火時だけでなく消火時にも起こり得る。発生する時期を点火時だけに限定している点が誤り。記述ニ。誤り。リフティングは噴出速度が燃焼速度に対して大きくなり、炎が炎口から離れる現象です。速度関係が逆に書かれている。",
+      "source": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "燃焼器に出る3つの現象",
+      "rows": [
+        [
+          "イエローチップ",
+          "一次空気の不足で炎の先が黄色"
+        ],
+        [
+          "逆火",
+          "炎がガスの通り道へ戻る"
+        ],
+        [
+          "リフティング",
+          "噴出が速すぎて炎が口から離れる"
+        ]
+      ],
+      "caption": "炎がどこにあるかと空気の混ざり方を見る"
+    }
+  ]
+}

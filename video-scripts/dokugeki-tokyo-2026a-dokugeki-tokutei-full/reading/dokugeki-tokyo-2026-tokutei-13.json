@@ -1,0 +1,254 @@
+{
+  "question_id": "dokugeki-tokyo-2026-tokutei-13",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.hokeniryo.metro.tokyo.lg.jp/documents/d/hokeniryo/r8tokutei",
+    "answer_url": "https://www.hokeniryo.metro.tokyo.lg.jp/documents/d/hokeniryo/r8seito",
+    "law_reference_date": "2026-07-12"
+  },
+  "original": {
+    "prompt": "毒物劇物営業者又は特定毒物研究者における劇物を取り扱う設備等に関する記述及びその取扱いに係る劇物の事故の際に講じる措置に関する記述の正誤について、正しい組合せはどれか。\n\nａ 毒物劇物輸入業者の営業所において、劇物を貯蔵する場所には、劇物を含有する粉じん、蒸気又は廃水の処理に要する設備又は器具を備え付けなければならない。\n\nｂ 毒物劇物販売業者が、劇物を貯蔵する場所が性質上かぎをかけることができないため、その周囲に堅固なさくを設けた。\n\nｃ 特定毒物研究者の取り扱う劇物が盗難にあった場合において、直ちに、その旨を警察署に届け出なければならない。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ａ：正 ／ ｂ：正 ／ ｃ：正"
+      },
+      {
+        "label_official": "2",
+        "text": "ａ：正 ／ ｂ：正 ／ ｃ：誤"
+      },
+      {
+        "label_official": "3",
+        "text": "ａ：正 ／ ｂ：誤 ／ ｃ：正"
+      },
+      {
+        "label_official": "4",
+        "text": "ａ：誤 ／ ｂ：正 ／ ｃ：正"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "毒物劇物営業者などの劇物の設備と事故時の措置について、正誤の正しい組合せはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。設備と事故時の措置。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "毒物劇物営業者又は特定毒物研究者における劇物を取り扱う設備等に関する記述及びその取扱いに係る劇物の事故の際に講じる措置に関する記述の正誤について、正しい組合せはどれか。エー、毒物劇物輸入業者の営業所において、劇物を貯蔵する場所には、劇物を含有する粉じん、蒸気又は廃水の処理に要する設備又は器具を備え付けなければならない。ビー、毒物劇物販売業者が、劇物を貯蔵する場所が性質上かぎをかけることができないため、その周囲に堅固なさくを設けた。シー、特定毒物研究者の取り扱う劇物が盗難にあった場合において、直ちに、その旨を警察署に届け出なければならない。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、エーは正しい、ビーは正しい、シーは正しい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、エーは正しい、ビーは正しい、シーは誤り。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、エーは正しい、ビーは誤り、シーは正しい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、エーは誤り、ビーは正しい、シーは正しい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "毒物劇物営業者などの劇物の設備と事故時の措置について、正誤の正しい組合せはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。貯蔵場所の囲いと盗難時の届出は正しく、輸入業の設備としたエーは誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-8",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「エーが誤り、ビーとシーが正しい」でした。粉じんや廃水などを処理する設備は、設問の製造所の基準です。ビーの、施錠できない貯蔵場所を堅固な柵で囲う基準は正しいです。シーの盗難は、直ちに警察署へ届け出ます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "製造所の設備、貯蔵場所の保護、盗難時の届出を分けて確認します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ａ：正 ／ ｂ：正 ／ ｃ：正",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-8"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ａ：正 ／ ｂ：正 ／ ｃ：誤",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-8"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ａ：正 ／ ｂ：誤 ／ ｃ：正",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-8"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "ａ：誤 ／ ｂ：正 ／ ｃ：正",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-8"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "a",
+      "meaning": "記述又は項目のラベル",
+      "reading": "エー、"
+    },
+    {
+      "literal": "b",
+      "meaning": "記述又は項目のラベル",
+      "reading": "ビー、"
+    },
+    {
+      "literal": "c",
+      "meaning": "記述又は項目のラベル",
+      "reading": "シー、"
+    },
+    {
+      "literal": "b",
+      "meaning": "判定する記述のラベル",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "判定する記述のラベル",
+      "reading": "シー"
+    },
+    {
+      "literal": "/",
+      "meaning": "並列する項目の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "a",
+      "meaning": "判定する記述のラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "a",
+      "meaning": "略語、元素記号又は項目の読み",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "略語、元素記号又は項目の読み",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "略語、元素記号又は項目の読み",
+      "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "table",
+      "title": "設備の基準と盗難時の対応",
+      "rows": [
+        [
+          "処理設備",
+          "製造所の設備基準"
+        ],
+        [
+          "施錠できない貯蔵場所",
+          "堅固な柵"
+        ],
+        [
+          "盗難",
+          "直ちに警察署へ届出"
+        ]
+      ],
+      "caption": "いつ、どの場所に必要かを確認"
+    }
+  ]
+}

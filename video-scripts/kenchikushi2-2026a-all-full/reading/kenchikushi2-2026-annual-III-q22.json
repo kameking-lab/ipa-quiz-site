@@ -1,0 +1,286 @@
+{
+  "question_id": "kenchikushi2-2026-annual-III-q22",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/R8_2k_3_4.pdf",
+    "answer_url": "https://www.jaeic.or.jp/.assets/R08_2k_gokakukizyun.pdf",
+    "paper_page": 12,
+    "question_path": "data/qualification-staging/kenchikushi2/2026-III.ts",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "コンクリートの材料に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "コンクリート中に含まれる塩化物イオン量は、原則として、1m³につき0.30kg以下とする必要がある。"
+      },
+      {
+        "label_official": "2",
+        "text": "コンクリートの骨材は、適切な粒形及び粒度分布を有したものでないと、コンクリート打設時のワーカビリティー低下の原因となる。"
+      },
+      {
+        "label_official": "3",
+        "text": "AE剤は、コンクリート中に無数の微細な気泡を生じさせることから、凍結融解に対する抵抗性を低下させる。"
+      },
+      {
+        "label_official": "4",
+        "text": "高炉スラグ微粉末を使用することにより、硬化後のコンクリートの水密性や化学抵抗性を向上させることができる。"
+      },
+      {
+        "label_official": "5",
+        "text": "コンクリート用練混ぜ水の水質は、コンクリートの凝結時間、硬化後の強度に大きな影響を及ぼす。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "コンクリートの材料について、最も不適当なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。コンクリートの材料。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "コンクリートの材料に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、コンクリート中に含まれる塩化物イオン量は、原則として、1立方メートルにつき0.30キログラム以下とする必要がある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、コンクリートの骨材は、適切な粒形及び粒度分布を有したものでないと、コンクリート打設時のワーカビリティー低下の原因となる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、エーイー剤は、コンクリート中に無数の微細な気泡を生じさせることから、凍結融解に対する抵抗性を低下させる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、高炉スラグ微粉末を使用することにより、硬化後のコンクリートの水密性や化学抵抗性を向上させることができる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、コンクリート用練混ぜ水の水質は、コンクリートの凝結時間、硬化後の強度に大きな影響を及ぼす。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "コンクリートの材料について、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。エーイー剤は、コンクリート中に無数の微細な気泡を生じさせることから、凍結融解に対する抵抗性を低下させる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "エーイー剤が作る微細な独立気泡は、凍結による水の膨張を緩和する空間となる。適切な空気量の確保により凍結融解抵抗性は向上する。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。コンクリートの塩化物イオン量は、鉄筋腐食の防止のため原則として1立方メートル当たり0.30キログラム以下に管理する。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。粒形、粒度が不適切な骨材では流動性や材料分離抵抗性が低下し、打込みや締固めが難しくなることがある。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。高炉スラグ微粉末の利用は組織の緻密化等によって、水密性や化学的な抵抗性の改善に役立つ。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番。練混ぜ水に含まれる不純物等はセメントの凝結、硬化や強度発現に影響するため、所定の水質を確保する必要がある。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "エーイー剤が作る微細な独立気泡は、凍結による水の膨張を緩和する空間となる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "原則として",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "コンクリートの骨材は、適切な粒形及び粒度分布を有したものでないと、コンクリート打設時のワーカビリティー低下の原因となる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "AE剤は、コンクリート中に無数の微細な気泡を生じさせることから、凍結融解に対する抵抗性を低下させる。",
+      "error_span": "AE剤は、コンクリート中に無数の微細な気泡を生じさせることから、凍結融解に対する抵抗性を低下させる。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "高炉スラグ微粉末を使用することにより、硬化後のコンクリートの水密性や化学抵抗性を向上させることができる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "コンクリート用練混ぜ水の水質は、コンクリートの凝結時間、硬化後の強度に大きな影響を及ぼす。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-14"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m³",
+      "meaning": "測定単位",
+      "reading": "立方メートル"
+    },
+    {
+      "literal": "kg",
+      "meaning": "測定単位",
+      "reading": "キログラム"
+    },
+    {
+      "literal": "AE",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "エーイー"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "AE剤が作る微細な独立気泡は、凍結による水の膨張を緩和する空間となる。適切な空気量の確保により凍結融解抵抗性は向上する。",
+      "source": "https://www.mlit.go.jp/gobuild/content/001888816.pdf"
+    }
+  ]
+}

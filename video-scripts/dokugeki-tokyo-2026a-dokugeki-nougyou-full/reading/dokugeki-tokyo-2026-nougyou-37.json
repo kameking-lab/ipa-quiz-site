@@ -1,0 +1,224 @@
+{
+  "question_id": "dokugeki-tokyo-2026-nougyou-37",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.hokeniryo.metro.tokyo.lg.jp/documents/d/hokeniryo/r8nougyo",
+    "answer_url": "https://www.hokeniryo.metro.tokyo.lg.jp/documents/d/hokeniryo/r8seito",
+    "law_reference_date": "2026-07-12"
+  },
+  "original": {
+    "prompt": "次は、１，３－ジカルバモイルチオ－２－（Ｎ，Ｎ－ジメチルアミノ）－プロパン塩酸塩（カルタップとも呼ばれる。）に関する記述である。（ 36 ）～（ 40 ）の問いに答えなさい。\n\n１，３－ジカルバモイルチオ－２－（Ｎ，Ｎ－ジメチルアミノ）－プロパン塩酸塩（カルタップとも呼ばれる。）は（ ① ）。１，３－ジカルバモイルチオ－２－（Ｎ，Ｎ－ジメチルアミノ）－プロパン塩酸塩を含有する製剤は、毒物及び劇物取締法により（ ② ）に指定されている。化学式は（ ③ ）である。農薬としての用途は（ ④ ）であり、最も適切な廃棄方法は（ ⑤ ）である。\n\n（ ② ）にあてはまるものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "毒物"
+      },
+      {
+        "label_official": "2",
+        "text": "２％を超えて含有するものは毒物、２％以下を含有するものは劇物"
+      },
+      {
+        "label_official": "3",
+        "text": "劇物"
+      },
+      {
+        "label_official": "4",
+        "text": "２％以下を含有するものを除き、劇物"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "毒物及び劇物取締法によるカルタップ製剤の指定で、空欄2に入る正しいものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問37。カルタップ製剤の規制。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "カルタップ、別名を1、3、ジカルバモイルチオ、2、エヌ、エヌ、ジメチルアミノ、プロパン塩酸塩という物質の続きです。毒物及び劇物取締法によるカルタップ含有製剤の規制区分は空欄2です。空欄2にあてはまるものはどれか。",
+      "transform_codes": [
+        "oral_reference",
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、毒物。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、2パーセントを超えて含有するものは毒物、2パーセント以下を含有するものは劇物。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、劇物。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、2パーセント以下を含有するものを除き、劇物。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "毒物及び劇物取締法によるカルタップ製剤の指定で、空欄2に入る正しいものはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。カルタップの製剤は劇物で、2パーセント以下を含むものは指定から除かれます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-8",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「2パーセント以下を除いて劇物」でした。「以下」には2パーセントちょうども入ります。判定に使うのはカルタップの含有率です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「含有率によって毒物と劇物に分かれる」でした。この問の規定は、劇物から除く条件を述べています。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "2パーセント以下が指定から除かれるという境界を読み取ります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "毒物",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-8"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "２％を超えて含有するものは毒物、２％以下を含有するものは劇物",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "劇物",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-8"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "２％以下を含有するものを除き、劇物",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-8"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "( ② )",
+      "meaning": "空欄のラベル",
+      "reading": "空欄2"
+    },
+    {
+      "literal": "%",
+      "meaning": "計量単位",
+      "reading": "パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "compare",
+      "title": "カルタップ製剤の劇物指定",
+      "rows": [
+        [
+          "2%以下",
+          "指定から除外"
+        ],
+        [
+          "2%を超える",
+          "劇物に該当"
+        ]
+      ],
+      "caption": "2%ちょうどは「以下」に入る"
+    }
+  ]
+}

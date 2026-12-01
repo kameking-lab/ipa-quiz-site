@@ -1,0 +1,271 @@
+{
+  "question_id": "sagyo-ryohoshi-2025-annual-pm-q9",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-09b_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-09seitou.pdf"
+  },
+  "original": {
+    "prompt": "73 歳の女性。3 年前から特に誘因なく歩行時の左膝痛が出現し、徐々に悪化し\nてきたため外来を受診した。左膝の熱感、腫脹なく関節裂隙の圧痛を軽度に認め\nた。立位のX 線写真（別冊No. 2）を別に示す。\n　この患者の指導で推奨されるのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "安　静"
+      },
+      {
+        "label_official": "2",
+        "text": "正　座"
+      },
+      {
+        "label_official": "3",
+        "text": "階段昇降"
+      },
+      {
+        "label_official": "4",
+        "text": "水中歩行"
+      },
+      {
+        "label_official": "5",
+        "text": "ジョギング"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "歩くと左膝が痛むこの患者への指導で推奨されるものを一つ選びます。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。歩行時の膝痛と指導。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-3",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "別冊ナンバー2は立った姿勢で正面から撮った左膝のエックス線写真です。膝関節の内側で、大腿骨と脛骨の間の隙間が外側より狭く見えます。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-4",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "73歳の女性。3年前から特に誘因なく歩行時の左膝痛が出現し、徐々に悪化してきたため外来を受診した。左膝の熱感、腫脹なく関節裂隙の圧痛を軽度に認めた。立位のエックス、線写真、別冊ナンバー、2、を別に示す。この患者の指導で推奨されるのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。安静。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。正座。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。階段昇降。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。水中歩行。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ジョギング。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "歩くと左膝が痛むこの患者への指導で推奨されるものを一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-11",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。水中歩行です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "慢性の膝痛と、立位エックス線でみられる内側関節裂隙の狭小化や骨の変化は変形性膝関節症を示唆する。水中歩行は浮力によって膝への荷重を減らしながら、筋活動や歩行運動を行える。痛みに合わせた活動量の調整は必要だが、長期間の安静は筋力低下を招きやすい。正座は深い膝屈曲を要し、階段昇降やジョギングは膝の負担が大きくなりやすい。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について。疼痛が強いときは活動量を調整するが、安静を主な指導として続けると筋力や活動性を低下させやすい。症状に合わせて負担の少ない運動を続けることが重要です。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番について。正座は膝を深く屈曲する姿勢で、変形性膝関節症では痛みや動作の困難を生じやすい。生活動作の工夫として椅子の使用などを検討する。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番について。階段昇降は平地歩行より大きな膝への負荷を要し、痛みを誘発しやすい。症例の運動として最も推奨されるのは、荷重を軽減できる水中歩行です。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-16",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番について。ジョギングは着地を繰り返すため膝への衝撃が大きくなりやすい。慢性の膝痛があり関節の変性を示す本症例に、最初に推奨する運動とはならない。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-17",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "症状と全身状態を確認し、負担の少ない運動を継続するという視点で選ぶ。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "安　静",
+      "error_span": "安　静",
+      "reason_mode": "detailed",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "正　座",
+      "error_span": "正　座",
+      "reason_mode": "detailed",
+      "covered_by": "reason-14"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "階段昇降",
+      "error_span": "階段昇降",
+      "reason_mode": "detailed",
+      "covered_by": "reason-15"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "水中歩行",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "ジョギング",
+      "error_span": "ジョギング",
+      "reason_mode": "detailed",
+      "covered_by": "reason-16"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "No.",
+      "meaning": "式・略語の読み",
+      "reading": "ナンバー"
+    },
+    {
+      "literal": "X",
+      "meaning": "英字・式・略語の読み",
+      "reading": "エックス"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ]
+}

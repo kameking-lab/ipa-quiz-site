@@ -1,0 +1,225 @@
+{
+  "question_id": "jidosha-2025-second-2-chassis-q06",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2025/20260322_2c.pdf#page=3",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2025/20260322_kai.pdf"
+  },
+  "original": {
+    "prompt": "アクスル及びサスペンションに関する記述として、不適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ロール・センタの位置は、一般に車軸懸架式のサスペンションに比べて独立懸架式のサスペンションの方が低い。"
+      },
+      {
+        "label_official": "2",
+        "text": "ボデーのバウンシングに対する固有振動数は、一般に1.3 Hz～2.5 Hz程度になるようにばね定数が設定されている。"
+      },
+      {
+        "label_official": "3",
+        "text": "ローリングする角度を小さくするためには、スプリングのばね定数を小さくすることと、左右のスプリングの取り付け位置の間隔を狭くすることが必要である。"
+      },
+      {
+        "label_official": "4",
+        "text": "車軸懸架式のサスペンションは、左右のホイールを1本のアクスルでつなぎ、ホイールに掛かる荷重をアクスルで支持している。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "アクスル及びサスペンションに関する記述として、不適切なものは次のうちどれか。一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問6。アクスルとサスペンション。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アクスル及びサスペンションに関する記述として、不適切なものは次のうちどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ロール・センタの位置は、一般に車軸懸架式のサスペンションに比べて独立懸架式のサスペンションの方が低い。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ボデーのバウンシングに対する固有振動数は、一般に1.3ヘルツから2.5ヘルツ程度になるようにばね定数が設定されている。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ローリングする角度を小さくするためには、スプリングのばね定数を小さくすることと、左右のスプリングの取り付け位置の間隔を狭くすることが必要である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。車軸懸架式のサスペンションは、左右のホイールを1本のアクスルでつなぎ、ホイールに掛かる荷重をアクスルで支持している。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "アクスル及びサスペンションに関する記述として、不適切なものは次のうちどれか。一つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-3",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。車体の傾きを抑えるために柔らかいばねを狭い間隔で付けるという記述です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "3番は、ばねを柔らかくして左右の間隔を狭くするという話です。車が曲がると左右に傾き、外側のばねが縮みます。硬いばねは縮みにくく、左右の間隔が広いほど、ばねは傾きに対抗しやすくなります。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。独立懸架の方がロール・センタが低いという記述です。ロール・センタは、車体が横に傾くときに回転の基準となる位置です。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。車体の上下の揺れを1.3から2.5ヘルツ程度にするという記述です。これは、車体が自然に揺れる速さの代表値です。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。車軸懸架式で左右の輪を1本の車軸でつなぐという記述です。左右の輪の位置は、共通の車軸の動きに影響されます。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "車体の傾きを抑えるには、ばねの硬さと左右の取り付け間隔が効きます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "ロール・センタの位置は、一般に車軸懸架式のサスペンションに比べて独立懸架式のサスペンションの方が低い。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "ボデーのバウンシングに対する固有振動数は、一般に1.3 Hz～2.5 Hz程度になるようにばね定数が設定されている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-2"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ローリングする角度を小さくするためには、スプリングのばね定数を小さくすることと、左右のスプリングの取り付け位置の間隔を狭くすることが必要である。",
+      "error_span": "ローリングする角度を小さくするためには、スプリングのばね定数を小さくすることと、左右のスプリングの取り付け位置の間隔を狭くすることが必要である。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "車軸懸架式のサスペンションは、左右のホイールを1本のアクスルでつなぎ、ホイールに掛かる荷重をアクスルで支持している。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-4"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "～",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": " Hz",
+      "meaning": "数量の単位",
+      "reading": "ヘルツ"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "車体の横の傾きを抑える方向",
+      "rows": [
+        [
+          "ばね定数を大きく",
+          "同じ力でも縮みにくい"
+        ],
+        [
+          "左右のばねを離す",
+          "傾きに対抗する作用が大きい"
+        ]
+      ],
+      "caption": "ローリングは車体が左右に傾く動き",
+      "after_segment": "reason"
+    }
+  ]
+}

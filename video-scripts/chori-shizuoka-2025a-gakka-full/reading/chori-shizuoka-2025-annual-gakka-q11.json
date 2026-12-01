@@ -1,0 +1,269 @@
+{
+  "question_id": "chori-shizuoka-2025-annual-gakka-q11",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/024/968/r7chourishimondai.pdf#page=7",
+    "answer_url": "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/024/968/r7chourishikaitou.pdf#page=1",
+    "law_reference_date": "2025-11-09"
+  },
+  "original": {
+    "prompt": "次の食生活の現状と推移の記述のうち、正しいものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "脂質のエネルギー比率は50％で最近わずかに増加傾向にあり、20歳以上では男性の方が脂質のエネルギー摂取率は高い傾向にある。"
+      },
+      {
+        "label_official": "2",
+        "text": "1人1日当たりのエネルギー摂取量の推移は減少傾向を示しており、1日当たりのエネルギー摂取量については、1,000ｋｃａｌである。"
+      },
+      {
+        "label_official": "3",
+        "text": "食塩摂取量は、減少傾向を示しているが、年齢とともに増加する。"
+      },
+      {
+        "label_official": "4",
+        "text": "野菜摂取量は、近年増加傾向を示しており、1日当たりの目標摂取量である350ｇをほとんどの人が摂取している。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "食生活の現状と推移の記述のうち、正しいものはどれか。一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。日本の食生活の推移。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の食生活の現状と推移の記述のうち、正しいものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。脂質のエネルギー比率は50パーセントで最近わずかに増加傾向にあり、20歳以上では男性の方が脂質のエネルギー摂取率は高い傾向にある。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。1人1日当たりのエネルギー摂取量の推移は減少傾向を示しており、1日当たりのエネルギー摂取量については、1000キロカロリーである。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。食塩摂取量は、減少傾向を示しているが、年齢とともに増加する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。野菜摂取量は、近年増加傾向を示しており、1日当たりの目標摂取量である350グラムをほとんどの人が摂取している。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "食生活の現状と推移の記述のうち、正しいものはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。食塩の摂取量は減少傾向ですが、設問が参照する結果では年齢が高い層で多めという記述です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「食塩摂取量は減っているが、年齢とともに増える」でした。長期的な変化は、年を変えて調査結果を比べます。年齢による違いは、同じ調査で年齢の層を比べます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「脂質は平均でエネルギーの50パーセント」でした。平均でエネルギーの半分を占めるほどには達していません。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「平均のエネルギー摂取量は1日1000キロカロリー」でした。設問の統計での平均は、それより多いです。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「ほとんどの人が目標の野菜350グラムを取る」でした。成人の平均は、その目標量に届いていません。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "食生活の調査では、年ごとの傾向と、その年の年齢層ごとの違いを分けて読みます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "脂質のエネルギー比率は50％で最近わずかに増加傾向にあり、20歳以上では男性の方が脂質のエネルギー摂取率は高い傾向にある。",
+      "error_span": "脂質のエネルギー比率は50％で最近わずかに増加傾向にあり、20歳以上では男性の方が脂質のエネルギー摂取率は高い傾向にある。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "1人1日当たりのエネルギー摂取量の推移は減少傾向を示しており、1日当たりのエネルギー摂取量については、1,000ｋｃａｌである。",
+      "error_span": "1人1日当たりのエネルギー摂取量の推移は減少傾向を示しており、1日当たりのエネルギー摂取量については、1,000ｋｃａｌである。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "食塩摂取量は、減少傾向を示しているが、年齢とともに増加する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "野菜摂取量は、近年増加傾向を示しており、1日当たりの目標摂取量である350ｇをほとんどの人が摂取している。",
+      "error_span": "野菜摂取量は、近年増加傾向を示しており、1日当たりの目標摂取量である350ｇをほとんどの人が摂取している。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "1,",
+      "meaning": "桁区切りを含む数字",
+      "reading": "1"
+    },
+    {
+      "literal": "kcal",
+      "meaning": "単位",
+      "reading": "キロカロリー"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "g",
+      "meaning": "単位",
+      "reading": "グラム"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "食塩摂取量の推移と年齢差",
+      "rows": [
+        [
+          "長期の推移",
+          "年の違う調査を比較"
+        ],
+        [
+          "年齢差",
+          "同じ調査の年齢層を比較"
+        ]
+      ],
+      "caption": "比べる相手が違う"
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "question_id": "chori-kanagawa-2026-annual-gakka-q17",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.kanagawa.jp/documents/5214/r8monndai.pdf#page=7",
+    "answer_url": "https://www.pref.kanagawa.jp/documents/5214/r8kaitou.pdf#page=1",
+    "law_reference_date": "2026-07-12"
+  },
+  "original": {
+    "prompt": "次の記述の（　）に入る語句として、正しいものを1つ選びなさい。\n（　）は、熱量素には分類されない。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ショ糖"
+      },
+      {
+        "label_official": "2",
+        "text": "飽和脂肪酸"
+      },
+      {
+        "label_official": "3",
+        "text": "鉄"
+      },
+      {
+        "label_official": "4",
+        "text": "可欠（非必須）アミノ酸"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "記述の空欄に入る語句として、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。熱量素。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述の空欄に入る語句として、正しいものを1つ選びなさい。空欄は、熱量素には分類されない。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ショ糖。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。飽和脂肪酸。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。鉄。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。可欠、非必須、アミノ酸。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "記述の空欄に入る語句として、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。鉄です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の鉄は、体に必要な無機質です。血液が酸素を運ぶのを助けますが、体内で燃料として使われてエネルギーを出す成分ではありません。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。ショ糖は炭水化物です。消化で糖に分かれてエネルギー源になります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。飽和脂肪酸は脂質の成分です。体の中でエネルギー源として利用できます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。可欠アミノ酸はたんぱく質の構成成分です。分解され、エネルギーを得るのに使われることもあります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "鉄などの無機質は体の働きを助けますが、熱量素には分類しません。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ショ糖",
+      "error_span": "ショ糖",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "飽和脂肪酸",
+      "error_span": "飽和脂肪酸",
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "鉄",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "可欠（非必須）アミノ酸",
+      "error_span": "可欠（非必須）アミノ酸",
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "( )",
+      "meaning": "穴埋めの空欄",
+      "reading": "空欄"
+    }
+  ],
+  "visuals": []
+}

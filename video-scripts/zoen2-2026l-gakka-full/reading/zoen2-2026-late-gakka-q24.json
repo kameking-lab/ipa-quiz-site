@@ -1,0 +1,212 @@
+{
+  "question_id": "zoen2-2026-late-gakka-q24",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/11/20261116z_mondaia.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/11/20261116z_seitou.pdf"
+  },
+  "original": {
+    "prompt": "施工計画に向けた事前調査は，その後の施工計画の良否に影響を及ぼすが，次の\n\n（イ），（ロ）の記述のうち，事前調査の一般的な調査項目に該当するものは「○」，該当しないものは「×」として，適当な組合せはどれか。\n\n（イ） 施工方法や施工機械の選択\n\n（ロ） 建設副産物の処理方法・処理条件\n\n（イ） （ロ）",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "○ ○"
+      },
+      {
+        "label_official": "2",
+        "text": "○ ×"
+      },
+      {
+        "label_official": "3",
+        "text": "× ○"
+      },
+      {
+        "label_official": "4",
+        "text": "× ×"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "施工管理について、該当しないものを一つ選びます。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。施工前の調査。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "施工計画に向けた事前調査は、その後の施工計画の良否に影響を及ぼすが、次の記述イ、記述ロの記述のうち、事前調査の一般的な調査項目に該当するものは、まる、該当しないものは、かける、として、適当な組合せはどれか。記述イ。施工方法や施工機械の選択。記述ロ。建設副産物の処理方法、処理条件。選択肢は、記述イ、記述ロの順です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。記述イはまる、記述ロはまる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。記述イはまる、記述ロはばつ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。記述イはばつ、記述ロはまる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。記述イはばつ、記述ロはばつ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "施工管理について、該当しないものを一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。施工方法や機械の選択と、建設副産物の処理条件の両方が事前調査に含まれます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "イの施工方法や機械と、ロの建設副産物の処理は、どちらも事前に調べます。たとえば狭い場所では機械が通れるか確認します。また、掘った土など工事から出る建設副産物は、どこが引き取るか、どんな条件で受け入れるかを調べます。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番はロの副産物の処理方法を事前調査の対象から外しています。処理先と受入条件が分かると、運ぶ手順も計画できます。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番はイの機械選びを外しています。現場の広さや地面の状態に合わせて、施工方法を考えます。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番はどちらも対象から外しています。使う機械と処理先を着工前に調べることで、後の手戻りを減らせます。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "工事の前に、作業のやり方と、工事で出るものの行き先を見通しておきます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "○ ○",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "×",
+      "error_span": "×",
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "×",
+      "error_span": "×",
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "×",
+      "error_span": "×",
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "×",
+      "meaning": "記号の読み",
+      "reading": "かける"
+    },
+    {
+      "literal": "○",
+      "meaning": "記号の読み",
+      "reading": "まる"
+    }
+  ]
+}

@@ -1,0 +1,220 @@
+{
+  "question_id": "ahaki-anma-2026-annual-pm-q140",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://ahaki.or.jp/wordpress/wp-content/uploads/mondai_34_anma_pm.pdf",
+    "answer_url": "https://ahaki.or.jp/examination/data/seito_34_a.html",
+    "question_path": "data/questions/ahaki/ahaki-anma-2026.json"
+  },
+  "original": {
+    "prompt": "次の症例について、問題139、140 の問いに答えよ。\n 「48 歳の女性。便秘がちで、2 週間前から残便感がある。排便時、肛門部に弱い痛\nみと鮮血がありイボ状の隆起を触れるが自然に戻る。腹痛、排膿はない。仕事は長時\n間の座業、中学生の双子がいる。」\n\n本患者への生活指導として最も適切なのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "肛門部を冷やす。"
+      },
+      {
+        "label_official": "2",
+        "text": "いきんで便を出し切る。"
+      },
+      {
+        "label_official": "3",
+        "text": "水分を多めに摂る。"
+      },
+      {
+        "label_official": "4",
+        "text": "毎日腹筋運動をする。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "本患者への生活指導として最も適切なのはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問140。共通症例の生活指導。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の症例について、問題139、140の問いに答えよ。48歳の女性。便秘がちで、2週間前から残便感がある。排便時、肛門部に弱い痛。みと鮮血がありイボ状の隆起を触れるが自然に戻る。腹痛、排膿はない。仕事は長時。間の座業、中学生の双子がいる。本患者への生活指導として最も適切なのはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、肛門部を冷やす。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、いきんで便を出し切る。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、水分を多めに摂る。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、毎日腹筋運動をする。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "本患者への生活指導として最も適切なのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。水分を取って便を硬くしないことが、いきみを減らす助けになります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "水分を多めに取るという選択肢です。便が硬くなると、出すときに強くいきみ、肛門のふくらみに負担がかかります。適度に水分を取ることは、便を出しやすい状態に保つ助けになります。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は肛門部を冷やす方法です。この例で続く便秘への対策になりません。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の「いきんで出し切る」は、肛門に強い圧がかかり、痔核が悪くなることがあります。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は毎日の腹筋運動です。設問で優先するのは、便の硬さと排便時のいきみを改善することです。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "便を出すたびに強く力を入れずに済むよう、便が硬くならない工夫をします。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "肛門部を冷やす。",
+      "error_span": "肛門部を冷やす。",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "いきんで便を出し切る。",
+      "error_span": "いきんで便を出し切る。",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "水分を多めに摂る。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-9"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "毎日腹筋運動をする。",
+      "error_span": "毎日腹筋運動をする。",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-12"
+      ]
+    }
+  ]
+}

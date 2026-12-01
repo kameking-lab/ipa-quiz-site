@@ -1,0 +1,237 @@
+{
+  "question_id": "zoen1-2026-september-mondai-b-q25",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907z_mondaib.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907z_seitou.pdf"
+  },
+  "original": {
+    "prompt": "本工事のシラカシの移植に関する記述として，適当なものを全て選びなさい。",
+    "conditions": [
+      "高木移植工のシラカシは、再整備区域内に生育しているものであり、前年に根回しを行っている。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "運搬に際し，梢から下方へ，幹に近い内側の枝から外枝へという順序で，枝をまとめて縄で幹に引きつけて結びとめた。"
+      },
+      {
+        "label_official": "2",
+        "text": "植え穴は，根鉢が余裕をもって入る大きさとし，穴の底は土を細かく砕いて柔らかくし， 中央をやや高く仕上げた。"
+      },
+      {
+        "label_official": "3",
+        "text": "埋め戻す際に，養分を吸収しやすいように，根に直接触れるように肥料を施した。"
+      },
+      {
+        "label_official": "4",
+        "text": "埋め戻した後に，雨水や灌水を集めて浸透しやすくするため，鉢の外周に沿って浅い溝を掘って水鉢を切った。"
+      }
+    ],
+    "answer_official_label": [
+      "1",
+      "2",
+      "4"
+    ]
+  },
+  "ask": {
+    "text": "この工事でのシラカシの移植について、適当なものを全て選びます。",
+    "direction": "correct",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問25。シラカシの移植。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "高木移植工のシラカシは、再整備区域内に生育しているものであり、前年に根回しを行っている。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "本工事のシラカシの移植に関する記述として、適当なものを全て選びなさい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。運搬に際し、梢から下方へ、幹に近い内側の枝から外枝へという順序で、枝をまとめて縄で幹に引きつけて結びとめた。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。植え穴は、根鉢が余裕をもって入る大きさとし、穴の底は土を細かく砕いて柔らかくし、中央をやや高く仕上げた。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。埋め戻す際に、養分を吸収しやすいように、根に直接触れるように肥料を施した。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。埋め戻した後に、雨水や灌水を集めて浸透しやすくするため、鉢の外周に沿って浅い溝を掘って水鉢を切った。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この工事でのシラカシの移植について、適当なものを全て選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": [
+        "choices[1]",
+        "choices[2]",
+        "choices[4]"
+      ],
+      "say": "正解は1番と2番と4番。枝を縄でまとめ、根鉢に合う穴を用意し、埋め戻した後に水鉢を作ります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": [
+        "1",
+        "2",
+        "4"
+      ]
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": [
+        "choices[1]",
+        "choices[2]",
+        "choices[4]"
+      ],
+      "say": "1番は運ぶ前に枝をまとめ、2番は根鉢が入る植え穴を用意し、4番は水鉢を作る内容でした。枝を幹に寄せると運ぶ途中で折れにくくなります。根鉢は根の周りの土のかたまりです。それが余裕をもって入る穴に置きます。埋め戻した後の浅い水鉢には水が集まり、根の周りへしみ込みます。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は肥料を直接根に触れさせる内容でした。肥料が濃い状態で根に当たると、根を傷めるおそれがあります。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-12",
+      "role": "summary",
+      "source_ref": [
+        "choices[1]",
+        "choices[2]",
+        "choices[4]"
+      ],
+      "say": "木を運ぶ間は枝と根を守り、植えた後は水が根に届くようにします。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "運搬に際し，梢から下方へ，幹に近い内側の枝から外枝へという順序で，枝をまとめて縄で幹に引きつけて結びとめた。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "植え穴は，根鉢が余裕をもって入る大きさとし，穴の底は土を細かく砕いて柔らかくし， 中央をやや高く仕上げた。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "根に直接触れる",
+      "error_span": "根に直接触れる",
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "埋め戻した後に，雨水や灌水を集めて浸透しやすくするため，鉢の外周に沿って浅い溝を掘って水鉢を切った。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "シラカシの移植で枝と根を守る",
+      "caption": "根に水が届くように植える",
+      "rows": [
+        [
+          "運搬前",
+          "枝を幹に寄せて結ぶ"
+        ],
+        [
+          "植え付け",
+          "根鉢に余裕を持たせた穴に置く"
+        ],
+        [
+          "埋戻し後",
+          "周りに浅い水鉢を作る"
+        ]
+      ],
+      "after_segment": "reason-10"
+    }
+  ]
+}

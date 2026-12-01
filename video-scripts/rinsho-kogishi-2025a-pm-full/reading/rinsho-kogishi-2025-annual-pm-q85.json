@@ -1,0 +1,311 @@
+{
+  "question_id": "rinsho-kogishi-2025-annual-pm-q85",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaame.or.jp/ce/pdf/39pm.pdf",
+    "answer_url": "https://www.jaame.or.jp/ce/pdf/39ans.pdf",
+    "question_path": "data/questions/rinsho-kogishi/source-clean-followup.json"
+  },
+  "original": {
+    "prompt": "正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "血液はニュートン流体である。"
+      },
+      {
+        "label_official": "2",
+        "text": "生体軟組織の変形挙動は線形である。"
+      },
+      {
+        "label_official": "3",
+        "text": "筋肉の音響インピーダンスは骨よりも大きい。"
+      },
+      {
+        "label_official": "4",
+        "text": "エラスチンのヤング率はコラーゲンよりも大きい。"
+      },
+      {
+        "label_official": "5",
+        "text": "生体組織の力学的挙動は弾性要素と粘性要素の直並列モデルで表される。"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "生体組織の力学について、正しいのはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問85。生体組織の力学。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "正しいのはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、血液はニュートン流体である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、生体軟組織の変形挙動は線形である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、筋肉の音響インピーダンスは骨よりも大きい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、エラスチンのヤング率はコラーゲンよりも大きい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、生体組織の力学的挙動は弾性要素と粘性要素の直並列モデルで表される。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "生体組織の力学について、正しいのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。体の組織は、ばねのように戻る働きと、時間をかけて変形する働きを組み合わせて表せます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "「弾性要素と粘性要素を直列や並列に組んだモデルで表す」です。弾性は、力を取り除くと元に戻ろうとする性質です。粘性は、変形する速さに関わります。生体組織には両方があるので、組み合わせて表します。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は血液をニュートン流体とします。血液は流れ方によって粘りの程度が変わるため、一般に非ニュートン流体です。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は軟組織が直線的に変形するとします。強く引っ張ると硬くなるなど、力と変形が単純に比例しないことがあります。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は筋肉の方が骨より音響インピーダンスが大きいとします。音の伝わり方に関わるこの値は、骨の方が大きいです。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番はエラスチンの方がコラーゲンよりヤング率が大きいとします。伸びにくさを表すこの値はコラーゲンの方が大きいです。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[5]",
+      "say": "体を引っ張ったときの変形は、力の大きさに加え、力をかけた時間にも左右されます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "血液はニュートン流体である。",
+      "error_span": "血液はニュートン流体である。",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "生体軟組織の変形挙動は線形である。",
+      "error_span": "生体軟組織の変形挙動は線形である。",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "筋肉の音響インピーダンスは骨よりも大きい。",
+      "error_span": "筋肉の音響インピーダンスは骨よりも大きい。",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "エラスチンのヤング率はコラーゲンよりも大きい。",
+      "error_span": "エラスチンのヤング率はコラーゲンよりも大きい。",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-14"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "生体組織の力学的挙動は弾性要素と粘性要素の直並列モデルで表される。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Voigt",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "ブイオーアイジーティー"
+    },
+    {
+      "literal": "Maxwell",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "エムエーエックスダブリューイーエルエル"
+    },
+    {
+      "literal": "-",
+      "meaning": "項目・型番の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "かける"
+    },
+    {
+      "literal": "MPa",
+      "meaning": "測定単位",
+      "reading": "メガパスカル"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "生体組織の変形を表す2つの要素",
+      "caption": "元に戻る性質と、時間が関わる性質",
+      "rows": [
+        [
+          "弾性要素",
+          "ばねのように元に戻ろうとする"
+        ],
+        [
+          "粘性要素",
+          "変形の速さに応じて抵抗する"
+        ]
+      ],
+      "after_segment": "reason-10"
+    }
+  ]
+}

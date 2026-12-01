@@ -1,0 +1,233 @@
+{
+  "question_id": "denki1-2026-annual-gakka-q35",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.fcip-shiken.jp/pdf/r08_1dg_mondai.pdf#page=16",
+    "answer_url": "https://www.fcip-shiken.jp/pdf/r08_1dg_mondai.pdf#page=44"
+  },
+  "original": {
+    "prompt": "建築物の中央監視制御装置の機能に関する記述として，最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "スケジュール制御は，設定したタイムスケジュール( 曜日，日時等を含む )に従い，登録した機器の自動発停制御を行う。"
+      },
+      {
+        "label_official": "2",
+        "text": "機器稼働履歴監視は，機器の運転時間，運転回数，故障回数等を積算し，設定した値を超えた場合，表示装置に表示し警報を発する。"
+      },
+      {
+        "label_official": "3",
+        "text": "グラフィック表示は，設備ごと又は階ごとの系統図，平面図を表示装置に出力し，機器の状態，警報，計測値をシンボルの色変化，点滅等で行うとともに，計測値を\nデジタル値で表示する。"
+      },
+      {
+        "label_official": "4",
+        "text": "自動力率制御は，警報が発せられた場合に，設定された優先順位に従って負荷の遮断及び復帰を行う。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "建築物の中央監視制御装置の機能に関する記述として、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問35。中央監視制御。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築物の中央監視制御装置の機能に関する記述として、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。スケジュール制御は、設定したタイムスケジュール、曜日、日時等を含む、に従い、登録した機器の自動発停制御を行う。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。機器稼働履歴監視は、機器の運転時間、運転回数、故障回数等を積算し、設定した値を超えた場合、表示装置に表示し警報を発する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。グラフィック表示は、設備ごと又は階ごとの系統図、平面図を表示装置に出力し、機器の状態、警報、計測値をシンボルの色変化、点滅等で行うとともに、計測値をデジタル値で表示する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。自動力率制御は、警報が発せられた場合に、設定された優先順位に従って負荷の遮断及び復帰を行う。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築物の中央監視制御装置の機能に関する記述として、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。自動力率制御で負荷を優先順位どおり遮断・復帰するという記述です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、自動力率制御が、警報時に負荷を順に止めたり戻したりするという記述です。負荷を止めて需要電力を抑えるのはデマンド制御などです。力率の制御では、コンデンサをつないだり外したりして交流回路の無効電力を調整します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。設定した曜日や時刻で機器を動かしたり止めたりするのがスケジュール制御です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。運転時間や故障回数などを積み上げ、設定値を超えたら知らせるのが稼働履歴監視です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。平面図や系統図に設備の状態や値を出すのがグラフィック表示です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "使用電力が増えたときの負荷制御と、力率を整える制御を分けます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "スケジュール制御は，設定したタイムスケジュール( 曜日，日時等を含む )に従い，登録した機器の自動発停制御を行う。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "機器稼働履歴監視は，機器の運転時間，運転回数，故障回数等を積算し，設定した値を超えた場合，表示装置に表示し警報を発する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "グラフィック表示は，設備ごと又は階ごとの系統図，平面図を表示装置に出力し，機器の状態，警報，計測値をシンボルの色変化，点滅等で行うとともに，計測値を\nデジタル値で表示する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "自動力率制御は，警報が発せられた場合に，設定された優先順位に従って負荷の遮断及び復帰を行う。",
+      "error_span": "自動力率制御は，警報が発せられた場合に，設定された優先順位に従って負荷の遮断及び復帰を行う。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "中央監視制御の機能",
+      "rows": [
+        [
+          "スケジュール",
+          "曜日や時刻で発停"
+        ],
+        [
+          "稼働履歴",
+          "運転時間や故障回数を積算"
+        ],
+        [
+          "デマンド",
+          "必要に応じ負荷を止めて需要を抑える"
+        ],
+        [
+          "自動力率",
+          "コンデンサを切り替えて調整"
+        ]
+      ],
+      "caption": "何を調整する制御かを区別",
+      "after_segment": "reason-main"
+    }
+  ]
+}

@@ -1,0 +1,228 @@
+{
+  "question_id": "shashin1-2025-early-gakka-b-017",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B90-%E5%86%99%E7%9C%9F%EF%BC%88%E8%82%96%E5%83%8F%E5%86%99%E7%9C%9F%E3%83%87%E3%82%B8%E3%82%BF%E3%83%AB%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=6",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B90-%E5%86%99%E7%9C%9F%EF%BC%88%E8%82%96%E5%83%8F%E5%86%99%E7%9C%9F%E3%83%87%E3%82%B8%E3%82%BF%E3%83%AB%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "接写撮影時に被写体面で測定した露光値では露光不足になる場合、補正する実効絞り値を求める式として、正しいものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "実効絞り値＝測定絞り値－レンズの焦点距離／レンズの主点からフィルム面までの距離"
+      },
+      {
+        "label_official": "ロ",
+        "text": "実効絞り値＝測定絞り値×レンズの焦点距離／レンズの主点からフィルム面までの距離"
+      },
+      {
+        "label_official": "ハ",
+        "text": "実効絞り値＝測定絞り値＋レンズの焦点距離／レンズの主点からフィルム面までの距離"
+      },
+      {
+        "label_official": "ニ",
+        "text": "実効絞り値＝測定絞り値×レンズの主点からフィルム面までの距離／レンズの焦点距離"
+      }
+    ],
+    "answer_official_label": "ニ"
+  },
+  "ask": {
+    "text": "接写で露光不足を補う実効絞り値の式として、正しいものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問42。接写時の実効絞り。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "接写撮影時に被写体面で測定した露光値では露光不足になる場合、補正する実効絞り値を求める式として、正しいものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、実効絞り値は、測定絞り値から、レンズの焦点距離をレンズの主点からフィルム面までの距離で割った値を引いたものです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ、実効絞り値は、測定絞り値に、レンズの焦点距離をレンズの主点からフィルム面までの距離で割った値を掛けたものです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ、実効絞り値は、測定絞り値に、レンズの焦点距離をレンズの主点からフィルム面までの距離で割った値を足したものです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ、実効絞り値は、測定絞り値に、レンズの主点からフィルム面までの距離をレンズの焦点距離で割った値を掛けたものです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "接写で露光不足を補う実効絞り値の式として、正しいものはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ニ]",
+      "say": "正解はニ。測定絞り値に、フィルムまでの距離を焦点距離で割った値を掛ける式です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "reason-8",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニは「測定絞り値に、レンズの主点からフィルム面までの距離を焦点距離で割った値を掛ける」でした。主点は、レンズで距離を考えるために使う基準点です。接写では、レンズとフィルム面の距離が伸び、面に届く光が少なくなります。距離を焦点距離で割った倍率を測定値に掛けると、実際の暗さに対応する実効絞り値になります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "接写では主点からフィルムまでの距離が長くなる分、実効絞り値が大きくなります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "実効絞り値＝測定絞り値－レンズの焦点距離／レンズの主点からフィルム面までの距離",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-8"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "実効絞り値＝測定絞り値×レンズの焦点距離／レンズの主点からフィルム面までの距離",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-8"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "実効絞り値＝測定絞り値＋レンズの焦点距離／レンズの主点からフィルム面までの距離",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-8"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "correct",
+      "judgement_span": "実効絞り値＝測定絞り値×レンズの主点からフィルム面までの距離／レンズの焦点距離",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-8"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "／",
+      "meaning": "割り算",
+      "reading": "分子の値を分母の値で割る"
+    },
+    {
+      "literal": "×",
+      "meaning": "掛け算",
+      "reading": "掛ける"
+    },
+    {
+      "literal": "＝",
+      "meaning": "等式",
+      "reading": "は"
+    },
+    {
+      "literal": "－",
+      "meaning": "引き算",
+      "reading": "引く"
+    },
+    {
+      "literal": "＋",
+      "meaning": "足し算",
+      "reading": "足す"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "calc",
+      "title": "接写の実効絞り値",
+      "rows": [
+        [
+          "補正する倍率",
+          "主点からフィルム面までの距離 ÷ 焦点距離"
+        ],
+        [
+          "実効絞り値",
+          "測定絞り値 × 補正する倍率"
+        ]
+      ],
+      "caption": "接写で伸びる距離を分子に置く",
+      "pinned_numbers": [
+        "測定絞り値",
+        "主点からフィルム面までの距離",
+        "焦点距離"
+      ]
+    }
+  ]
+}

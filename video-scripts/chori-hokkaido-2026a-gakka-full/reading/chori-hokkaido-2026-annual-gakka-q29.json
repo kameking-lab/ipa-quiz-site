@@ -1,0 +1,222 @@
+{
+  "question_id": "chori-hokkaido-2026-annual-gakka-q29",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.hokkaido.lg.jp/fs/1/3/2/2/4/0/7/1/_/R8%20%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=7",
+    "answer_url": "https://www.pref.hokkaido.lg.jp/fs/1/3/2/2/4/0/7/2/_/R8%20%E8%A7%A3%E7%AD%94.pdf#page=1",
+    "law_reference_date": "2026-08-25"
+  },
+  "original": {
+    "prompt": "腸管出血性大腸菌Ｏ157による食中毒に関する記述のうち、正しいものを1つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "潜伏期間は24～48時間で、症状に吐き気、嘔吐、下痢等があるが、血便はない。"
+      },
+      {
+        "label_official": "2",
+        "text": "原因食品は主に、カキやはまぐり、ほたて貝などの二枚貝である。"
+      },
+      {
+        "label_official": "3",
+        "text": "冬期に発生件数が増加する。"
+      },
+      {
+        "label_official": "4",
+        "text": "乳幼児や高齢者では、溶血性尿毒症症候群（HUS）を併発し、死亡することもある。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "腸管出血性大腸菌オー、1、5、7による食中毒に関する記述のうち、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問29。腸管出血性大腸菌。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "腸管出血性大腸菌オー、1、5、7による食中毒に関する記述のうち、正しいものを1つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。潜伏期間は24から48時間で、症状に吐き気、嘔吐、下痢等があるが、血便はない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。原因食品は主に、カキやはまぐり、ほたて貝などの二枚貝である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。冬期に発生件数が増加する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。乳幼児や高齢者では、溶血性尿毒症症候群、エイチ、ユー、エス、を併発し、死亡することもある。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "腸管出血性大腸菌オー、1、5、7による食中毒に関する記述のうち、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。乳幼児や高齢者では重い合併症が出ることがあるという記述です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、乳幼児や高齢者などが、溶血性尿毒症症候群を起こして死亡することもあるという記述です。この合併症では、赤血球が壊れたり腎臓の働きが悪くなったりします。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。潜伏期間が1日から2日で血便はないとしています。発症まで通常は数日で、血便が出ることがあります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。カキやはまぐりなど二枚貝を主な原因としています。加熱が不十分な牛肉や、菌で汚染された野菜などでも起きます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。冬に増加するとしています。腸管出血性大腸菌の感染は夏に多くなる傾向があります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "腸管出血性大腸菌では、血便や重い合併症が起きることがあります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "潜伏期間は24～48時間で、症状に吐き気、嘔吐、下痢等があるが、血便はない。",
+      "error_span": "潜伏期間は24～48時間で、症状に吐き気、嘔吐、下痢等があるが、血便はない。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "原因食品は主に、カキやはまぐり、ほたて貝などの二枚貝である。",
+      "error_span": "原因食品は主に、カキやはまぐり、ほたて貝などの二枚貝である。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "冬期に発生件数が増加する。",
+      "error_span": "冬期に発生件数が増加する。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "乳幼児や高齢者では、溶血性尿毒症症候群（HUS）を併発し、死亡することもある。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "O157",
+      "meaning": "英字・略号",
+      "reading": "オー、1、5、7"
+    },
+    {
+      "literal": "~",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "HUS",
+      "meaning": "英字・略号",
+      "reading": "エイチ、ユー、エス"
+    }
+  ],
+  "visuals": []
+}

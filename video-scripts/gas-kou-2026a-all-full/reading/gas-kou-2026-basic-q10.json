@@ -1,0 +1,285 @@
+{
+  "question_id": "gas-kou-2026-basic-q10",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jia-page.or.jp/files/user/doc/exam/q_kou_R8.pdf",
+    "answer_url": "https://www.jia-page.or.jp/files/user/doc/exam/a_kou_R8.pdf",
+    "question_path": "data/questions/gas/kou/ready.json"
+  },
+  "original": {
+    "prompt": "流体に関する次の記述のうち、誤っているものはいくつあるか。\nイ ディフューザには、下流での圧力を増加させる機能がある。\nロ 直円管内の完全に発達した層流における損失ヘッドは、平均流速に比例する。\nハ 直円管内の完全に発達した層流における管摩擦係数は、管壁面の粗さに依存しない。\nニ オリフィスメーターでは、流量が圧力差に比例する原理を利用して計測する。\nホ ピトー管で測定される流速は、測定される差圧が2倍になると、2倍になる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1"
+      },
+      {
+        "label_official": "2",
+        "text": "2"
+      },
+      {
+        "label_official": "3",
+        "text": "3"
+      },
+      {
+        "label_official": "4",
+        "text": "4"
+      },
+      {
+        "label_official": "5",
+        "text": "5"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "流体について、誤っているものはいくつあるか。",
+    "direction": "incorrect",
+    "selection": "count"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。流量と流速。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "流体に関する次の記述のうち、誤っているものはいくつあるか。イ、ディフューザには、下流での圧力を増加させる機能がある。ロ、直円管内の完全に発達した層流における損失ヘッドは、平均流速に比例する。ハ、直円管内の完全に発達した層流における管摩擦係数は、管壁面の粗さに依存しない。ニ、オリフィスメーターでは、流量が圧力差に比例する原理を利用して計測する。ホ、ピトー管で測定される流速は、測定される差圧が2倍になると、2倍になる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、1。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、2。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、3。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、4。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、5。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "流体について、誤っているものはいくつあるか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。ニとホの2つが誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "ニとホは、差圧が増えた分だけ流量や流速も増えるとしました。オリフィスメーターは穴の前後で圧力を比べ、ピトー管は流れの速さを圧力差に変えて測ります。どちらも、求める量は差圧の平方根に比例します。イのディフューザは流れを遅くして下流の圧力を上げます。ロの整った層流では、流速に応じて圧力の損失が増えます。ハの層流の摩擦係数は、管壁の粗さによりません。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary-11",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "差圧を2倍にしても、それを平方根で読む計器の値は2倍になりません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "3",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "4",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "5",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-10"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "イ",
+      "meaning": "記述のラベル",
+      "reading": "イ、"
+    },
+    {
+      "literal": "ロ",
+      "meaning": "記述のラベル",
+      "reading": "ロ、"
+    },
+    {
+      "literal": "ハ",
+      "meaning": "記述のラベル",
+      "reading": "ハ、"
+    },
+    {
+      "literal": "ニ",
+      "meaning": "記述のラベル",
+      "reading": "ニ、"
+    },
+    {
+      "literal": "ホ",
+      "meaning": "記述のラベル",
+      "reading": "ホ、"
+    },
+    {
+      "literal": "√2",
+      "meaning": "平方根",
+      "reading": "ルート2"
+    },
+    {
+      "literal": "=",
+      "meaning": "等号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "f",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "エフ"
+    },
+    {
+      "literal": "Re",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "アールイー"
+    },
+    {
+      "literal": "/",
+      "meaning": "商または項目の区切り",
+      "reading": "割る"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "差圧を使う2つの計器",
+      "caption": "差圧が2倍なら、出る値は約1.41倍",
+      "rows": [
+        [
+          "オリフィスメーター",
+          "流量は差圧の平方根に比例"
+        ],
+        [
+          "ピトー管",
+          "流速は差圧の平方根に比例"
+        ]
+      ],
+      "after_segment": "reason-10"
+    }
+  ]
+}

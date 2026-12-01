@@ -1,0 +1,283 @@
+{
+  "question_id": "chori-tochigi-2026-annual-gakka-q27",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.tochigi.lg.jp/e07/documents/r8chouri_mondai.pdf#page=9",
+    "answer_url": "https://www.pref.tochigi.lg.jp/e07/documents/r8chouri_kaitou.pdf#page=1",
+    "law_reference_date": "2026-08-05"
+  },
+  "original": {
+    "prompt": "次の食品の保存に関する記述のうち、正しいものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "放射線照射法は、国内では、じゃがいもの発芽防止の目的での使用に限り認められている。"
+      },
+      {
+        "label_official": "イ",
+        "text": "加圧加熱殺菌法（レトルト殺菌法）では、一般に中心温度 80℃で4分相当の加熱を行う。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "酢漬け法では、食品の pH が高くなることで、微生物の発育が阻止される。"
+      },
+      {
+        "label_official": "エ",
+        "text": "缶詰法は、食品中のビタミンCを破壊することなく、長期保存することが可能である。"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "食品の保存に関する記述のうち、正しいものはどれか。一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問27。食品の保存。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の食品の保存に関する記述のうち、正しいものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。放射線照射法は、国内では、じゃがいもの発芽防止の目的での使用に限り認められている。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。加圧加熱殺菌法、レトルト殺菌法、では、一般に中心温度80度で4分相当の加熱を行う。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。酢漬け法では、食品のペーハーが高くなることで、微生物の発育が阻止される。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。缶詰法は、食品中のビタミンシーを破壊することなく、長期保存することが可能である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "食品の保存に関する記述のうち、正しいものはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。国内で食品への放射線照射が認められる例は、じゃがいもの発芽防止です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、じゃがいもの発芽を抑える目的での照射です。国内で認められている目的に合います。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、レトルト殺菌を中心80度で4分としています。代表的な条件は、中心部120度で4分、または同等以上です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、酢漬けでピーエイチが高くなるとしています。酢を加えるとピーエイチは下がり、酸性になります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、缶詰でビタミンシーが壊れないとしています。工程で加熱するため、成分の一部は失われます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "保存法は、温度、酸性、照射の目的など、方法ごとの条件を確認します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "放射線照射法は、国内では、じゃがいもの発芽防止の目的での使用に限り認められている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "加圧加熱殺菌法（レトルト殺菌法）では、一般に中心温度 80℃で4分相当の加熱を行う。",
+      "error_span": "加圧加熱殺菌法（レトルト殺菌法）では、一般に中心温度 80℃で4分相当の加熱を行う。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "酢漬け法では、食品の pH が高くなることで、微生物の発育が阻止される。",
+      "error_span": "酢漬け法では、食品の pH が高くなることで、微生物の発育が阻止される。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "缶詰法は、食品中のビタミンCを破壊することなく、長期保存することが可能である。",
+      "error_span": "缶詰法は、食品中のビタミンCを破壊することなく、長期保存することが可能である。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ア",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "ア"
+    },
+    {
+      "literal": "℃",
+      "meaning": "単位",
+      "reading": "度"
+    },
+    {
+      "literal": "(",
+      "meaning": "補足の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "補足の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": " ",
+      "meaning": "文字間の空白",
+      "reading": ""
+    },
+    {
+      "literal": "イ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "イ"
+    },
+    {
+      "literal": "pH",
+      "meaning": "略語または記号",
+      "reading": "ペーハー"
+    },
+    {
+      "literal": "ウ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "ウ"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字の略語またはラベル",
+      "reading": "シー"
+    },
+    {
+      "literal": "エ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "エ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "保存法と変える条件",
+      "rows": [
+        [
+          "放射線照射",
+          "じゃがいもの発芽防止"
+        ],
+        [
+          "酢漬け",
+          "pHを下げる"
+        ],
+        [
+          "レトルト殺菌",
+          "圧力をかけ高温で加熱"
+        ]
+      ],
+      "caption": "放射線照射の国内での用途は限られる"
+    }
+  ]
+}

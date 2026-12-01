@@ -1,0 +1,241 @@
+{
+  "question_id": "chori-shizuoka-2025-annual-gakka-q21",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/024/968/r7chourishimondai.pdf#page=10",
+    "answer_url": "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/024/968/r7chourishikaitou.pdf#page=1",
+    "law_reference_date": "2025-11-09"
+  },
+  "original": {
+    "prompt": "次の病態と栄養に関する記述のうち、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "腎臓病では、基本は食塩を1日10ｇ未満の食事をすれば、病態に関わらず水分を制限する必要はない。"
+      },
+      {
+        "label_official": "2",
+        "text": "便秘とは、毎日排便が無い状態あるいは、毎日排便があっても、十分量排出できず、残便感、腹痛等が生じている状態をいう。"
+      },
+      {
+        "label_official": "3",
+        "text": "痛風は、プリン体の代謝異常によって起こり、血中の尿酸値が異常に高くなる。"
+      },
+      {
+        "label_official": "4",
+        "text": "肥満とは、体脂肪が過剰に蓄積した状態であり、過体重の状態とは異なるため、体脂肪を測定・評価することが望ましい。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "病態と栄養に関する記述のうち、誤っているものはどれか。一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。病態に応じた栄養。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の病態と栄養に関する記述のうち、誤っているものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。腎臓病では、基本は食塩を1日10グラム未満の食事をすれば、病態に関わらず水分を制限する必要はない。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。便秘とは、毎日排便が無い状態あるいは、毎日排便があっても、十分量排出できず、残便感、腹痛等が生じている状態をいう。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。痛風は、プリン体の代謝異常によって起こり、血中の尿酸値が異常に高くなる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。肥満とは、体脂肪が過剰に蓄積した状態であり、過体重の状態とは異なるため、体脂肪を測定、評価することが望ましい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "病態と栄養に関する記述のうち、誤っているものはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。腎臓病では病状にかかわらず水分を制限する必要がない、という記述が誤りです。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「食塩を1日10グラム未満にすれば、病状に関わらず水分の制限はいらない」でした。腎臓は体の余分な水や塩分を外へ出します。働きが落ちたときの食塩や水分の決め方は、腎臓の状態などで変わります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「毎日排便があっても残便感などがあれば便秘に当たる」でした。回数だけでなく、十分に出せているかなども見ます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「痛風はプリン体の代謝と尿酸に関係する」でした。プリン体が体で分解されると尿酸になります。尿酸が増えると結晶が関節などにたまり、痛みを起こすことがあります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「肥満は体脂肪がたまりすぎた状態」でした。同じ体重でも筋肉と脂肪の割合は違うので、体重だけでは同じように判断できません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "腎臓病の食塩や水分は、病状に応じて判断します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "腎臓病では、基本は食塩を1日10ｇ未満の食事をすれば、病態に関わらず水分を制限する必要はない。",
+      "error_span": "腎臓病では、基本は食塩を1日10ｇ未満の食事をすれば、病態に関わらず水分を制限する必要はない。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "便秘とは、毎日排便が無い状態あるいは、毎日排便があっても、十分量排出できず、残便感、腹痛等が生じている状態をいう。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "痛風は、プリン体の代謝異常によって起こり、血中の尿酸値が異常に高くなる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "肥満とは、体脂肪が過剰に蓄積した状態であり、過体重の状態とは異なるため、体脂肪を測定・評価することが望ましい。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "g",
+      "meaning": "単位",
+      "reading": "グラム"
+    },
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "・",
+      "meaning": "語や項目の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "4番"
+    }
+  ]
+}

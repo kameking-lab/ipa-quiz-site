@@ -1,0 +1,254 @@
+{
+  "question_id": "chori-shizuoka-2025-annual-gakka-q48",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/024/968/r7chourishimondai.pdf#page=21",
+    "answer_url": "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/024/968/r7chourishikaitou.pdf#page=1",
+    "law_reference_date": "2025-11-09"
+  },
+  "original": {
+    "prompt": "次の加熱調理に関する記述のうち、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "加熱調理操作のうち、水を主な熱媒体とするものを湿式加熱という。"
+      },
+      {
+        "label_official": "2",
+        "text": "揚げ物は、180℃前後の高温で加熱され、食品及び衣の脱水・吸油が行われる。"
+      },
+      {
+        "label_official": "3",
+        "text": "電子レンジ加熱は、水分を含まない食品を短時間で加熱できる。"
+      },
+      {
+        "label_official": "4",
+        "text": "煮る操作は、熱源も材料の範囲も広く、加熱調理の中心になっている。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "加熱調理に関する記述のうち、誤っているものはどれか。一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問48。加熱調理の方法。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の加熱調理に関する記述のうち、誤っているものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。加熱調理操作のうち、水を主な熱媒体とするものを湿式加熱という。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。揚げ物は、180度前後の高温で加熱され、食品及び衣の脱水、吸油が行われる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。電子レンジ加熱は、水分を含まない食品を短時間で加熱できる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。煮る操作は、熱源も材料の範囲も広く、加熱調理の中心になっている。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "加熱調理に関する記述のうち、誤っているものはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。水分を含まない食品を電子レンジで短時間に加熱できる、という記述が誤りです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「水分を含まない食品でも電子レンジで短時間に加熱」でした。電子レンジは、食品の水分などが電磁波のエネルギーを吸収して温まる仕組みです。水分の少ない食品では、同じように短時間で加熱できるとは限りません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「水を主に使って熱を伝えるのが湿式加熱」でした。煮たりゆでたりするときは、水や煮汁から熱が伝わります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「揚げ物は180度前後の油で、衣などから水が抜け、油を吸う」でした。油は水より高い温度で食材に熱を伝えます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "どのように熱が届くかは、水、油、電子レンジで違います。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "加熱調理操作のうち、水を主な熱媒体とするものを湿式加熱という。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "揚げ物は、180℃前後の高温で加熱され、食品及び衣の脱水・吸油が行われる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "電子レンジ加熱は、水分を含まない食品を短時間で加熱できる。",
+      "error_span": "電子レンジ加熱は、水分を含まない食品を短時間で加熱できる。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "煮る操作は、熱源も材料の範囲も広く、加熱調理の中心になっている。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "℃",
+      "meaning": "単位",
+      "reading": "度"
+    },
+    {
+      "literal": "・",
+      "meaning": "語や項目の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "加熱の方法と熱の伝わり方",
+      "rows": [
+        [
+          "湿式加熱",
+          "水や煮汁で熱を移す"
+        ],
+        [
+          "揚げる",
+          "高温の油で熱を移す"
+        ],
+        [
+          "電子レンジ",
+          "食品の水分などが電磁波を吸収"
+        ]
+      ],
+      "caption": "食材の水分も電子レンジの加熱に関わる"
+    }
+  ]
+}

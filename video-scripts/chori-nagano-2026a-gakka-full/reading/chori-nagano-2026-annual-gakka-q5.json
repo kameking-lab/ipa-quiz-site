@@ -1,0 +1,281 @@
+{
+  "question_id": "chori-nagano-2026-annual-gakka-q5",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.nagano.lg.jp/shokusei/sangyo/shiken/chorishi/documents/8chtest.pdf#page=2",
+    "answer_url": "https://www.pref.nagano.lg.jp/shokusei/sangyo/shiken/chorishi/documents/8chseitou.pdf#page=1",
+    "law_reference_date": "2026-09-16"
+  },
+  "original": {
+    "prompt": "次の疾病予防に関する記述のうち、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "感染症が発生するには、①感染源、②感染経路、③感受性の3つの条件が必要である。"
+      },
+      {
+        "label_official": "2",
+        "text": "腸管出血性大腸菌感染症は、乳幼児、高齢者等のハイリスク群が感染した場合、重症化して溶血性尿毒症症候群（ＨＵＳ）を併発し死に至ることがある。"
+      },
+      {
+        "label_official": "3",
+        "text": "平成6年の予防接種法改正により、予防接種は努力義務とされ、「義務接種」から「勧奨接種」に変更された。"
+      },
+      {
+        "label_official": "4",
+        "text": "「糖尿病が強く疑われる者」の割合は、平成25年から令和5年までの10年間でみると、男女とも有意に増加している。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "疾病予防に関する記述のうち、誤っているものはどれか。一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。疾病の予防。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の疾病予防に関する記述のうち、誤っているものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。感染症が発生するには、丸1感染源、丸2感染経路、丸3感受性の3つの条件が必要である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。腸管出血性大腸菌感染症は、乳幼児、高齢者等のハイリスク群が感染した場合、重症化して溶血性尿毒症症候群、エイチユーエス、を併発し死に至ることがある。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。平成6年の予防接種法改正により、予防接種は努力義務とされ、義務接種から勧奨接種に変更された。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。糖尿病が強く疑われる者の割合は、平成25年から令和5年までの10年間でみると、男女とも有意に増加している。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "疾病予防に関する記述のうち、誤っているものはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。糖尿病が強く疑われる人の割合が、男女とも有意に増えたという説明が誤りです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、10年間で男女とも有意に増加としています。増減は調査の値だけでなく、統計的に確かめられた傾向かどうかで判定します。設問の調査結果はその説明には当たりません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、感染源、経路、感受性です。病原体が、うつる経路を通って感染しうる人に届くと、感染が成立することがあります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、乳幼児や高齢者が腸管出血性大腸菌に感染した場合の重症化です。腎臓の働きなどに影響する溶血性尿毒症症候群を起こすことがあります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、平成6年の予防接種法改正で努力義務になったという説明です。義務接種から、接種を勧める仕組みへ変わりました。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "統計の記述では、対象期間と、男女の両方に同じ傾向が出たかを確認します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "感染症が発生するには、①感染源、②感染経路、③感受性の3つの条件が必要である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "腸管出血性大腸菌感染症は、乳幼児、高齢者等のハイリスク群が感染した場合、重症化して溶血性尿毒症症候群（ＨＵＳ）を併発し死に至ることがある。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "平成6年の予防接種法改正により、予防接種は努力義務とされ、「義務接種」から「勧奨接種」に変更された。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "「糖尿病が強く疑われる者」の割合は、平成25年から令和5年までの10年間でみると、男女とも有意に増加している。",
+      "error_span": "「糖尿病が強く疑われる者」の割合は、平成25年から令和5年までの10年間でみると、男女とも有意に増加している。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "①",
+      "meaning": "丸囲みの番号",
+      "reading": "丸1"
+    },
+    {
+      "literal": "②",
+      "meaning": "丸囲みの番号",
+      "reading": "丸2"
+    },
+    {
+      "literal": "③",
+      "meaning": "丸囲みの番号",
+      "reading": "丸3"
+    },
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "HUS",
+      "meaning": "英字の略語またはラベル",
+      "reading": "エイチユーエス"
+    },
+    {
+      "literal": "(",
+      "meaning": "補足の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "補足の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "「",
+      "meaning": "引用・項目の囲み",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "引用・項目の囲み",
+      "reading": ""
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "4番"
+    },
+    {
+      "literal": "・",
+      "meaning": "語や項目の区切り",
+      "reading": "、"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "令和5年国民健康・栄養調査の報告は、平成25年からの10年間に男女とも有意な増加があったとはしていない。",
+      "source": "https://laws.e-gov.go.jp/law/323AC0000000068"
+    }
+  ]
+}

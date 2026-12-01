@@ -1,0 +1,273 @@
+{
+  "question_id": "rinsho-kogishi-2025-annual-pm-q82",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaame.or.jp/ce/pdf/39pm.pdf",
+    "answer_url": "https://www.jaame.or.jp/ce/pdf/39ans.pdf",
+    "question_path": "data/questions/rinsho-kogishi/2025-annual-pm-qf10.json"
+  },
+  "original": {
+    "prompt": "粘性率4 × 10-3 Pa・s の流体が内径3 mm の直円管内を平均速度12 cm/s で流れている。この流れのレイノルズ数と等しくなるように、粘性率1 × 10-3 Pa・s の流体を内径9 mm の直円管内に流したときの平均速度［cm/s］はどれか。\nただし、流体の密度は等しいものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "0.25"
+      },
+      {
+        "label_official": "2",
+        "text": "1"
+      },
+      {
+        "label_official": "3",
+        "text": "9"
+      },
+      {
+        "label_official": "4",
+        "text": "16"
+      },
+      {
+        "label_official": "5",
+        "text": "144"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "最初の流れとレイノルズ数が同じになる平均速度はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問82。レイノルズ数と流速。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "粘性率4かける10のマイナス3乗パスカル秒の流体が内径3ミリメートルの直円管内を平均速度12センチメートル毎秒で流れている。この流れのレイノルズ数と等しくなるように、粘性率1かける10のマイナス3乗パスカル秒の流体を内径9ミリメートルの直円管内に流したときの平均速度、センチメートル毎秒、はどれか。ただし、流体の密度は等しいものとする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、0.25。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、1。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、9。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、16。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、144。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "最初の流れとレイノルズ数が同じになる平均速度はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。管の内径は3倍で、粘性率は元の4分の1です。速さを元の12分の1にすると同じ値です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "毎秒1センチメートルです。最初は内径3ミリ、速さが毎秒12センチ、粘性率は千分の4です。次は内径9ミリ、粘性率は千分の1で、密度は同じです。レイノルズ数は、流れの勢いと粘りの影響を比べる値です。内径が3倍、粘性率が4分の1なら、速さが同じでは12倍です。そこで速さを12分の1にします。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary-11",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "同じ密度では、速さと管の内径の積を、粘性率で割った値をそろえます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "0.25",
+      "error_span": "0.25",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "1",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "9",
+      "error_span": "9",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "16",
+      "error_span": "16",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "144",
+      "error_span": "144",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-10"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "-3",
+      "meaning": "負の指数",
+      "reading": "のマイナス3乗"
+    },
+    {
+      "literal": "Pa・s",
+      "meaning": "測定単位",
+      "reading": "パスカル秒"
+    },
+    {
+      "literal": "cm/s",
+      "meaning": "測定単位",
+      "reading": "センチメートル毎秒"
+    },
+    {
+      "literal": "mm",
+      "meaning": "測定単位",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "かける"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "レイノルズ数は、密度、平均速度、管の内径を掛けて粘性率で割った値です。密度が同じなので、平均速度と内径の積を粘性率で割った比を等しくします。内径は3倍、粘性率は4分の1になったので、同じレイノルズ数を保つには速度は12分の1です。毎秒12センチメートルの12分の1で、毎秒1センチメートルになります。",
+      "source": "https://www.jaame.or.jp/ce/past-test.html"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "同じレイノルズ数になる速さ",
+      "caption": "密度が同じなので、内径と粘性率の変化を見る",
+      "rows": [
+        [
+          "内径の変化",
+          "9 ÷ 3 = 3倍"
+        ],
+        [
+          "粘性率の変化",
+          "1/4。分母なので影響は4倍"
+        ],
+        [
+          "必要な平均速度",
+          "12 cm/s ÷ (3 × 4) = 1 cm/s"
+        ]
+      ],
+      "pinned_numbers": [
+        "12 cm/s（初めの平均速度）",
+        "3 mm → 9 mm（内径）",
+        "4 × 10⁻³ → 1 × 10⁻³ Pa・s（粘性率）"
+      ],
+      "progressive": true,
+      "after_segment": "reason-10"
+    }
+  ]
+}

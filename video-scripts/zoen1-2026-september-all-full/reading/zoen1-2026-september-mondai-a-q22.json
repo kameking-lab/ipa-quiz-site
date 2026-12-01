@@ -1,0 +1,242 @@
+{
+  "question_id": "zoen1-2026-september-mondai-a-q22",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907z_mondaia.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907z_seitou.pdf"
+  },
+  "original": {
+    "prompt": "コンクリートの施工に関する記述のうち，適当でないものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "日平均気温が4 ℃ 以下になることが予想されたので，所要のワーカビリティーが得られる範囲内で，単位水量をできるだけ少なくした。"
+      },
+      {
+        "label_official": "2",
+        "text": "2層以上に分けてコンクリートを打ち込む際，コンクリートの1層の打ち込み高さを 45 cm として棒状バイブレータによる振動締固めを行った。"
+      },
+      {
+        "label_official": "3",
+        "text": "普通ポルトランドセメントを用いたコンクリートの養生に当たり，日平均気温が 10 ℃ 以上 15 ℃ 未満の日が続いたので，湿潤養生期間を5 日とした。"
+      },
+      {
+        "label_official": "4",
+        "text": "仕上げ作業後，コンクリートが固まり始めるまでの間に発生したひび割れは，こてを用いたタンピングによって修復した。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "コンクリートの施工に関する記述のうち、適当でないものはどれか。一つ選びます。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。コンクリートの養生。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "コンクリートの施工に関する記述のうち、適当でないものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。日平均気温が4度、以下になることが予想されたので、所要のワーカビリティーが得られる範囲内で、単位水量をできるだけ少なくした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。2層以上に分けてコンクリートを打ち込む際、コンクリートの1層の打ち込み高さを、45センチメートル、として棒状バイブレータによる振動締固めを行った。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。普通ポルトランドセメントを用いたコンクリートの養生に当たり、日平均気温が、10度、以上、15度、未満の日が続いたので、湿潤養生期間を5日とした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。仕上げ作業後、コンクリートが固まり始めるまでの間に発生したひび割れは、こてを用いたタンピングによって修復した。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "コンクリートの施工に関する記述のうち、適当でないものはどれか。一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。日平均気温が10度以上15度未満のとき、普通ポルトランドセメントの湿潤養生を5日とした記述が誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "日平均気温が10度以上15度未満で、普通ポルトランドセメントを湿った状態に5日保つという内容でした。セメントは水と反応して固まります。気温が低いと強度が出るまで時間がかかるので、この区分では7日が目安です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は平均が4度以下になる見込みなので水の量を減らす内容でした。作業に必要な扱いやすさを保ちつつ、水を少なくします。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は1層を45センチメートルにして棒状の機械で振動を与える内容でした。厚くし過ぎず、各層の空気を抜いて締め固めます。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は固まり始める前のひびを、こてでたたいて修復する内容でした。この作業をタンピングと呼びます。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "湿潤養生の日数はセメントの種類と日平均気温で選び、設問の条件では7日が目安です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "日平均気温が4 ℃ 以下になることが予想されたので，所要のワーカビリティーが得られる範囲内で，単位水量をできるだけ少なくした。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "2層以上に分けてコンクリートを打ち込む際，コンクリートの1層の打ち込み高さを 45 cm として棒状バイブレータによる振動締固めを行った。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "湿潤養生期間を5 日",
+      "error_span": "湿潤養生期間を5 日",
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "仕上げ作業後，コンクリートが固まり始めるまでの間に発生したひび割れは，こてを用いたタンピングによって修復した。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "°C",
+      "meaning": "単位",
+      "reading": "度"
+    },
+    {
+      "literal": "cm",
+      "meaning": "単位",
+      "reading": "センチメートル"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "普通ポルトランドセメントの湿潤養生は、日平均気温が10度以上15度未満なら7日が目安です。",
+      "source": [
+        "https://www.mlit.go.jp/tec/r08dobokukoujikyoutsuusiyousyo/honbun01_syo03_setsu06.html"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "普通ポルトランドセメントの湿潤養生",
+      "caption": "日平均気温の区分で日数を選ぶ",
+      "rows": [
+        [
+          "日平均気温",
+          "10 ℃以上15 ℃未満"
+        ],
+        [
+          "湿潤養生",
+          "7日が目安"
+        ]
+      ],
+      "after_segment": "reason-9"
+    }
+  ]
+}

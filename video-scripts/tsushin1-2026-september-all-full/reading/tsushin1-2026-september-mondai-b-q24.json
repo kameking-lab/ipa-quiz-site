@@ -1,0 +1,220 @@
+{
+  "question_id": "tsushin1-2026-september-mondai-b-q24",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907e_mondaib.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907e_seitou.pdf"
+  },
+  "original": {
+    "prompt": "工程管理で使用するネットワーク工程表のクリティカルパスに関する次の記述のうち，適当でないものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "クリティカルパスを構成する作業は工期に大きく影響し，施工段階では最重点管理経路となる。"
+      },
+      {
+        "label_official": "2",
+        "text": "クリティカルパス上の各作業のトータルフロート，フリーフロートはすべてゼロである。"
+      },
+      {
+        "label_official": "3",
+        "text": "クリティカルパス以外の経路でも，フロートを使い切ってしまうとその経路がクリティカルパスになる。"
+      },
+      {
+        "label_official": "4",
+        "text": "クリティカルパスとはネットワークのすべての経路の中で時間的に最も短い経路である。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "工程管理で使用するネットワーク工程表のクリティカルパスに関する次の記述のうち、適当でないものはどれか。一つ選びます。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。ネットワーク工程表の経路。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "工程管理で使用するネットワーク工程表のクリティカルパスに関する次の記述のうち、適当でないものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。クリティカルパスを構成する作業は工期に大きく影響し、施工段階では最重点管理経路となる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。クリティカルパス上の各作業のトータルフロート、フリーフロートはすべてゼロである。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。クリティカルパス以外の経路でも、フロートを使い切ってしまうとその経路がクリティカルパスになる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。クリティカルパスとはネットワークのすべての経路の中で時間的に最も短い経路である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "工程管理で使用するネットワーク工程表のクリティカルパスに関する次の記述のうち、適当でないものはどれか。一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。全体の工期を決めるのは、作業時間を合計して最も長くかかる経路です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "「時間的に最も短い経路」が誤りです。工程の経路は、順に行う作業のつながりです。全体が終わるには、どの経路も終える必要があります。一番時間がかかる経路が全体の工期を決めます。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の工期に大きく影響する経路という説明は合います。経路上で遅れると、全体の完成も遅れます。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番のフロートは時間の余裕です。工期への余裕も、次の作業を遅らせない余裕も、この経路上ではゼロです。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番のように別の経路でも、余裕を使い切ると、同じように遅れが全体に直結する経路になります。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "いくつかの経路が同時に進むと、最後まで残る経路が終わるまで全体は完成しません。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "クリティカルパスを構成する作業は工期に大きく影響し，施工段階では最重点管理経路となる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "クリティカルパス上の各作業のトータルフロート，フリーフロートはすべてゼロである。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "クリティカルパス以外の経路でも，フロートを使い切ってしまうとその経路がクリティカルパスになる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "最も短い",
+      "error_span": "最も短い",
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "全体の工期が決まる考え方",
+      "caption": "すべての作業経路が終わるまで工事は完成しない",
+      "rows": [
+        [
+          "各経路",
+          "つながる作業の所要時間を合計"
+        ],
+        [
+          "最も時間がかかる経路",
+          "クリティカルパス"
+        ],
+        [
+          "その経路の作業",
+          "遅れると全体も遅れる"
+        ]
+      ],
+      "after_segment": "reason-9"
+    }
+  ]
+}

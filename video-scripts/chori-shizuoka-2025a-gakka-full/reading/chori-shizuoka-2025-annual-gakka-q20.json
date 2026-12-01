@@ -1,0 +1,231 @@
+{
+  "question_id": "chori-shizuoka-2025-annual-gakka-q20",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/024/968/r7chourishimondai.pdf#page=10",
+    "answer_url": "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/024/968/r7chourishikaitou.pdf#page=1",
+    "law_reference_date": "2025-11-09"
+  },
+  "original": {
+    "prompt": "次の乳幼児期の栄養に関する記述のうち、正しいものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "母乳に含まれるＩｇA等の免疫物質は、分娩後1ヶ月頃から、急激に増加する。"
+      },
+      {
+        "label_official": "2",
+        "text": "はちみつは、満1歳まではボツリヌス菌による食中毒の危険があるため与えない。"
+      },
+      {
+        "label_official": "3",
+        "text": "離乳食は、母乳または粉乳を十分に与えた後に与えるとよい。"
+      },
+      {
+        "label_official": "4",
+        "text": "運動が活発になり、心や体の発育が盛んであるため、体重当たりの食事摂取基準は、成人より少なめに設定されている。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "乳幼児期の栄養に関する記述のうち、正しいものはどれか。一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。乳幼児期の栄養。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の乳幼児期の栄養に関する記述のうち、正しいものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。母乳に含まれるアイジーエー等の免疫物質は、分娩後1ヶ月頃から、急激に増加する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。はちみつは、満1歳まではボツリヌス菌による食中毒の危険があるため与えない。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。離乳食は、母乳または粉乳を十分に与えた後に与えるとよい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。運動が活発になり、心や体の発育が盛んであるため、体重当たりの食事摂取基準は、成人より少なめに設定されている。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "乳幼児期の栄養に関する記述のうち、正しいものはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。乳児ボツリヌス症を防ぐため、満1歳まで蜂蜜を与えないという記述です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「満1歳までは蜂蜜を与えない」でした。乳児の腸は発達の途中です。乳児ボツリヌス症を防ぐため、1歳未満の子には蜂蜜を与えないと覚えます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「母乳の免疫物質は出産1か月ごろから急に増える」でした。感染を防ぐ働きに関わる成分は、出産の直後に出る初乳に多く含まれます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「乳幼児は体重当たりで成人より少なめに取る」でした。体が育つ時期なので、栄養素によっては体重当たりで成人より多く必要です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "蜂蜜を与える年齢は、満1歳に達したかで判断します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "母乳に含まれるＩｇA等の免疫物質は、分娩後1ヶ月頃から、急激に増加する。",
+      "error_span": "母乳に含まれるＩｇA等の免疫物質は、分娩後1ヶ月頃から、急激に増加する。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "はちみつは、満1歳まではボツリヌス菌による食中毒の危険があるため与えない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "離乳食は、母乳または粉乳を十分に与えた後に与えるとよい。",
+      "error_span": "離乳食は、母乳または粉乳を十分に与えた後に与えるとよい。",
+      "reason_mode": "brief",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "運動が活発になり、心や体の発育が盛んであるため、体重当たりの食事摂取基準は、成人より少なめに設定されている。",
+      "error_span": "運動が活発になり、心や体の発育が盛んであるため、体重当たりの食事摂取基準は、成人より少なめに設定されている。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "IgA",
+      "meaning": "英字の略語またはラベル",
+      "reading": "アイジーエー"
+    },
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "4番"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "1歳未満の乳児には、乳児ボツリヌス症を防ぐため、はちみつを与えない。",
+      "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000161461.html"
+    }
+  ]
+}

@@ -1,0 +1,283 @@
+{
+  "question_id": "rinsho-kogishi-2025-annual-pm-q73",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaame.or.jp/ce/pdf/39pm.pdf",
+    "answer_url": "https://www.jaame.or.jp/ce/pdf/39ans.pdf",
+    "question_path": "data/questions/rinsho-kogishi/source-clean-followup.json"
+  },
+  "original": {
+    "prompt": "人工心肺における安全管理上、必須でないのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "レベルセンサを貯血槽に設置する。"
+      },
+      {
+        "label_official": "2",
+        "text": "送血ポンプの手動装置を常備する。"
+      },
+      {
+        "label_official": "3",
+        "text": "ローラポンプ送血で流量計を設置する。"
+      },
+      {
+        "label_official": "4",
+        "text": "送血圧力計を送血ポンプと人工肺の間に設置する。"
+      },
+      {
+        "label_official": "5",
+        "text": "送血フィルタもしくはエアトラップを送血回路に設置する。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "人工心肺における安全管理上、必須でないのはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問73。人工心肺の安全管理。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "人工心肺における安全管理上、必須でないのはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、レベルセンサを貯血槽に設置する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、送血ポンプの手動装置を常備する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、ローラポンプ送血で流量計を設置する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、送血圧力計を送血ポンプと人工肺の間に設置する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、送血フィルタもしくはエアトラップを送血回路に設置する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "人工心肺における安全管理上、必須でないのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。ローラポンプでは回転数などから流量を見積もれるため、流量計は設問上の必須項目ではありません。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "「ローラポンプ送血で流量計を設置する」です。ローラポンプは、回る部品が管を押して血液を送ります。管の太さと回転の速さから流れる量を見積もれるため、この設問では流量計を必須としません。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の貯血槽のレベルセンサは、血液をためる容器の液面が下がり過ぎるのを知らせます。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の手動装置は、機器の故障や停電でも、血液を送るポンプを動かすために備えます。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番はポンプと人工肺の間の圧力計です。人工肺に入る前の回路の圧力を監視します。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番のフィルタやエアトラップは、血液に混じった粒や気泡が患者へ送られるのを防ぎます。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "血液が足りない、圧力が高い、気泡が入る、電力がなくなるなどに備える装置を見分けます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "レベルセンサを貯血槽に設置する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "送血ポンプの手動装置を常備する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "ローラポンプ送血で流量計を設置する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "送血圧力計を送血ポンプと人工肺の間に設置する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "送血フィルタもしくはエアトラップを送血回路に設置する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-14"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "人工心肺で安全を守る装置",
+      "caption": "機器と、防ぐ事故を結び付ける",
+      "rows": [
+        [
+          "レベルセンサ",
+          "貯血槽の液面が下がり過ぎないか"
+        ],
+        [
+          "手動装置",
+          "停電や故障時にポンプを動かせるか"
+        ],
+        [
+          "圧力計",
+          "送血回路の圧力が上がり過ぎないか"
+        ],
+        [
+          "フィルタ・エアトラップ",
+          "気泡などが患者へ届かないか"
+        ]
+      ],
+      "after_segment": "reason-10"
+    }
+  ]
+}

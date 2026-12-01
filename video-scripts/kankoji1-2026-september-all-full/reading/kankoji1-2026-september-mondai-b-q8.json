@@ -1,0 +1,279 @@
+{
+  "question_id": "kankoji1-2026-september-mondai-b-q8",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907k_mondaib.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907k_seitou.pdf",
+    "paper_page": 4
+  },
+  "original": {
+    "prompt": "保温、保冷に関する記述のうち、適当でないものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "機械室内の露出の冷温水管にグラスウール保温材で保温する場合、保温筒、ポリエチレンフィルム、原紙、鉄線、アルミガラスクロスの順に施工する。"
+      },
+      {
+        "label_official": "2",
+        "text": "ステンレス鋼板製貯湯タンク（SUS 444 製を除く。）は、エポキシ系塗装により保温材と絶縁する。"
+      },
+      {
+        "label_official": "3",
+        "text": "絶縁継手回り（絶縁フランジを含む。）は、金属製のラッキングを行ってはならない。"
+      },
+      {
+        "label_official": "4",
+        "text": "蒸気管が壁、床等を貫通する場合は、貫通部分及びその面から 25 mm 程度は保温被覆は行わない。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "保温、保冷に関する記述のうち、適当でないものはどれか。一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。保温保冷施工。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "保温、保冷に関する記述のうち、適当でないものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。機械室内の露出の冷温水管にグラスウール保温材で保温する場合、保温筒、ポリエチレンフィルム、原紙、鉄線、アルミガラスクロスの順に施工する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ステンレス鋼板製貯湯タンク、エスユーエス444製を除く。は、エポキシ系塗装により保温材と絶縁する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。絶縁継手回り、絶縁フランジを含む。は、金属製のラッキングを行ってはならない。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。蒸気管が壁、床等を貫通する場合は、貫通部分及びその面から25ミリメートル程度は保温被覆は行わない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "保温、保冷に関する記述のうち、適当でないものはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。グラスウールの保温筒は、外側の防湿層より先に鉄線で固定します。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、フィルムと原紙の後に鉄線を巻く順序です。先に保温筒を鉄線で固定し、その外側に水蒸気を通しにくい層を続けて設けます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、特定の鋼種を除き、ステンレス製の貯湯タンクと保温材を塗装で隔てる説明です。保温材に含まれる成分などによる腐食を防ぎます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、絶縁継手のまわりを金属の外装で囲わない方法です。外装の金属が絶縁の両側をつなぐと、電気を通してしまいます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、蒸気管が壁や床を通る位置と、面から25ミリ程度で保温被覆をしない例です。貫通部での取り合いを考えた条件です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "断熱材を固定する順序と、水蒸気や電気を通さないための処置を分けて考えます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "機械室内の露出の冷温水管にグラスウール保温材で保温する場合、保温筒、ポリエチレンフィルム、原紙、鉄線、アルミガラスクロスの順に施工する。",
+      "error_span": "機械室内の露出の冷温水管にグラスウール保温材で保温する場合、保温筒、ポリエチレンフィルム、原紙、鉄線、アルミガラスクロスの順に施工する。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ステンレス鋼板製貯湯タンク（SUS 444 製を除く。）は、エポキシ系塗装により保温材と絶縁する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "絶縁継手回り（絶縁フランジを含む。）は、金属製のラッキングを行ってはならない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "蒸気管が壁、床等を貫通する場合は、貫通部分及びその面から 25 mm 程度は保温被覆は行わない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "SUS",
+      "meaning": "英字の略語またはラベル",
+      "reading": "エスユーエス"
+    },
+    {
+      "literal": "(",
+      "meaning": "補足の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "補足の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": " ",
+      "meaning": "文字間の空白",
+      "reading": ""
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "mm",
+      "meaning": "単位",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "steps",
+      "title": "露出冷温水管の保温の順序",
+      "caption": "鉄線は防湿層より先に施工する",
+      "rows": [
+        [
+          "保温筒",
+          "配管のまわりを覆う"
+        ],
+        [
+          "鉄線",
+          "保温筒を固定"
+        ],
+        [
+          "防湿層と外装",
+          "外側を覆う"
+        ]
+      ]
+    }
+  ]
+}

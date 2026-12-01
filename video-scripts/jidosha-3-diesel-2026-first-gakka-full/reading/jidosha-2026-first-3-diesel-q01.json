@@ -1,0 +1,217 @@
+{
+  "question_id": "jidosha-2026-first-3-diesel-q01",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_3d.pdf#page=2",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_kai.pdf"
+  },
+  "original": {
+    "prompt": "ディーゼル・エンジンに関する記述として、適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ディーゼル・ノックは、噴射時期が早過ぎるときや圧縮圧力が高いときなどに発生しやすい。"
+      },
+      {
+        "label_official": "2",
+        "text": "ディーゼル・エンジンの熱効率は、約20～24％である。"
+      },
+      {
+        "label_official": "3",
+        "text": "4サイクル・エンジンは、クランクシャフトが1回転する間に1サイクルの作用を完了する。"
+      },
+      {
+        "label_official": "4",
+        "text": "1kgの軽油を完全燃焼させるのに必要な空気の質量は、理論上約15kgとされている。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "ディーゼル・エンジンに関する記述として、適切なものは次のうちどれか。一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問1。ジーゼルエンジンの燃焼。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ディーゼル・エンジンに関する記述として、適切なものは次のうちどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ディーゼル・ノックは、噴射時期が早過ぎるときや圧縮圧力が高いときなどに発生しやすい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ディーゼル・エンジンの熱効率は、約20から24パーセントである。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。4サイクル・エンジンは、クランクシャフトが1回転する間に1サイクルの作用を完了する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。1キログラムの軽油を完全燃焼させるのに必要な空気の質量は、理論上約15キログラムとされている。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ディーゼル・エンジンに関する記述として、適切なものは次のうちどれか。一つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-4",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。軽油1キログラムの完全燃焼に理論上は空気が約15キログラム必要という記述です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "4番は、軽油1キログラムに対して空気が約15キログラム必要という話です。軽油の炭素と水素を完全に燃やすには、酸素の量が決まります。空気には酸素以外も含まれるため、必要な空気は燃料よりずっと重くなります。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。早過ぎる噴射や高い圧縮圧力でノックが起きやすいという記述です。圧縮で温度が高まると、噴射した燃料が早く着火し、燃えずにたまる分を減らせます。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。熱効率は約20から24パーセントという記述です。熱効率は、燃料が出した熱のうち仕事に変わった割合です。この範囲はディーゼルの代表値として低過ぎます。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。クランク1回転で4サイクルの作用が終わるという記述です。吸入、圧縮、膨張、排気はそれぞれ半回転で、全部で2回転です。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "約15対1は、軽油が完全に燃えるのに必要な空気の質量の目安です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ディーゼル・ノックは、噴射時期が早過ぎるときや圧縮圧力が高いときなどに発生しやすい。",
+      "error_span": "ディーゼル・ノックは、噴射時期が早過ぎるときや圧縮圧力が高いときなどに発生しやすい。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ディーゼル・エンジンの熱効率は、約20～24％である。",
+      "error_span": "ディーゼル・エンジンの熱効率は、約20～24％である。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-2"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "4サイクル・エンジンは、クランクシャフトが1回転する間に1サイクルの作用を完了する。",
+      "error_span": "4サイクル・エンジンは、クランクシャフトが1回転する間に1サイクルの作用を完了する。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-3"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "1kgの軽油を完全燃焼させるのに必要な空気の質量は、理論上約15kgとされている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "～",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "%",
+      "meaning": "数量の単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "kg",
+      "meaning": "数量の単位",
+      "reading": "キログラム"
+    }
+  ],
+  "visuals": []
+}

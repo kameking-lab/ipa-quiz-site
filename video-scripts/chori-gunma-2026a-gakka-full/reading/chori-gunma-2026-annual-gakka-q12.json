@@ -1,0 +1,223 @@
+{
+  "question_id": "chori-gunma-2026-annual-gakka-q12",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.gunma.jp/uploaded/attachment/716740.pdf#page=5",
+    "answer_url": "https://www.pref.gunma.jp/uploaded/attachment/716743.pdf#page=1",
+    "law_reference_date": "2026-09-08"
+  },
+  "original": {
+    "prompt": "次の野菜の分類とその種類に関する組合せのうち、誤っているものを選びなさい。野菜の分類 種 類",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "葉菜類 ― ほうれん草、キャベツ"
+      },
+      {
+        "label_official": "2",
+        "text": "根菜類 ― かぶ、ごぼう"
+      },
+      {
+        "label_official": "3",
+        "text": "果菜類 ― なす、かぼちゃ"
+      },
+      {
+        "label_official": "4",
+        "text": "茎菜類 ― きゅうり、さやいんげん"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "次の野菜の分類とその種類に関する組合せのうち、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。野菜の分類。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の野菜の分類とその種類に関する組合せのうち、誤っているものを選びなさい。野菜の分類種類。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。分類は、葉菜類。種類は、ほうれん草、キャベツ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。分類は、根菜類。種類は、かぶ、ごぼう。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。分類は、果菜類。種類は、なす、かぼちゃ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。分類は、茎菜類。種類は、きゅうり、さやいんげん。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "次の野菜の分類とその種類に関する組合せのうち、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。きゅうりとさやいんげんを茎菜類とする組合せです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、きゅうりとさやいんげんを茎菜類に入れています。食べるのは茎ではなく果実やさやですから、果菜類です。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。ほうれん草とキャベツは、主に葉を食べる葉菜類です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。かぶとごぼうは、主に根の部分を食べる根菜類です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。なすとかぼちゃは、果実を食べる果菜類です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "野菜は、普段どの部分を食べるかで分類できます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "葉菜類 ― ほうれん草、キャベツ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "根菜類 ― かぶ、ごぼう",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "果菜類 ― なす、かぼちゃ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "茎菜類 ― きゅうり、さやいんげん",
+      "error_span": "茎菜類 ― きゅうり、さやいんげん",
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "野菜の分類",
+      "rows": [
+        [
+          "葉菜類",
+          "ほうれん草、キャベツ"
+        ],
+        [
+          "根菜類",
+          "かぶ、ごぼう"
+        ],
+        [
+          "果菜類",
+          "なす、かぼちゃ、きゅうりなど"
+        ],
+        [
+          "茎菜類",
+          "アスパラガスなど"
+        ]
+      ],
+      "caption": "食べる部位が分類の手掛かり",
+      "after_segment": "reason-main"
+    }
+  ]
+}

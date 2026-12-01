@@ -1,0 +1,280 @@
+{
+  "question_id": "sogo-ryoko-2026-yakkan-q6",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://static.jata-net.or.jp/wp/wp-content/uploads/2026/11/r8-exam-questions-02.pdf#page=4",
+    "answer_url": "https://static.jata-net.or.jp/wp/wp-content/uploads/2026/11/r8-exam-answers.pdf",
+    "law_reference_date": "2026-08-01"
+  },
+  "original": {
+    "prompt": "募集型企画旅行における次の記述のうち、変更補償金の支払いが必要となるものはどれか。（変更補償金の額は、いずれも約款に定める支払いが必要な最低額を上回っているものとする。）",
+    "conditions": [
+      "標準旅行業約款に関する問題です。該当する選択肢を一つ選びます。"
+    ],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "確定書面に記載したA レストランの過剰予約受付により、旅行開始前に旅行業者がB レストランに変更したため旅行者が契約を解除したとき。"
+      },
+      {
+        "label_official": "b",
+        "text": "確定書面には「羽田空港発宮古島空港行き直行便利用」と記載されていたが、航空会社の過剰予約受付により、実際には同じ航空会社の那覇空港乗継便に変更となったとき。"
+      },
+      {
+        "label_official": "c",
+        "text": "契約書面にはC ホテルのダブルルーム利用と記載したが、実際には同ホテルの過剰予約受付により同ホテルのツインルーム利用に変更となったとき。"
+      },
+      {
+        "label_official": "d",
+        "text": "確定書面に記載した航空便が旅行業者の手配ミスにより変更され、契約書面に記載した旅行終了日が変更となったとき。"
+      }
+    ],
+    "answer_official_label": "c"
+  },
+  "ask": {
+    "text": "募集型企画旅行で変更補償金の支払いが必要となるものを一つ選べ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問6。変更補償金の対象。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "標準旅行業約款に関する問題です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1-2",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "該当する選択肢を一つ選びます。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "募集型企画旅行における次の記述のうち、変更補償金の支払いが必要となるものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "変更補償金の額は、いずれも約款に定める支払いが必要な最低額を上回っているものとする。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-a",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー。確定書面に記載したエーレストランの過剰予約受付により、旅行開始前に旅行業者がビーレストランに変更したため旅行者が契約を解除したとき。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "choice-b",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー。確定書面には、羽田空港発宮古島空港行き直行便利用、と記載されていたが、航空会社の過剰予約受付により、実際には同じ航空会社の那覇空港乗継便に変更となったとき。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "choice-c",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー。契約書面にはシーホテルのダブルルーム利用と記載したが、実際には同ホテルの過剰予約受付により同ホテルのツインルーム利用に変更となったとき。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "choice-d",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー。確定書面に記載した航空便が旅行業者の手配ミスにより変更され、契約書面に記載した旅行終了日が変更となったとき。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "募集型企画旅行で変更補償金の支払いが必要となるものを一つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-c",
+      "role": "reveal",
+      "source_ref": "choices[c]",
+      "say": "正解はシー。過剰予約でホテルのダブルをツインに変更した場合です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "シーは、予約を取り過ぎて、ベッドが大きい1台の部屋から、2台の部屋に変わった場合です。同じホテルでも客室の種類は契約の条件です。過剰予約を理由にこの条件が変わった場合は、旅程保証の変更補償金を支払う対象です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-a",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "エー。予約を取り過ぎたレストランを変え、旅行者が契約を解除する場合です。解除された部分の変更については変更補償金を支払いません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "reason-b",
+      "role": "reason",
+      "source_ref": "choices[b]",
+      "say": "ビー。国内の直行便を同じ航空会社の乗継便にする場合です。直行から乗継への変更が対象になる規定は、日本と外国との間の便に使います。",
+      "transform_codes": [],
+      "choice_label": "b"
+    },
+    {
+      "id": "reason-d",
+      "role": "reason",
+      "source_ref": "choices[d]",
+      "say": "ディー。業者の手配ミスで帰る日が変わった場合です。過失による損害賠償の責任が明らかなら、変更補償金の支払いでは扱いません。",
+      "transform_codes": [],
+      "choice_label": "d"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "変更補償金を判断するときは、何が変わったかと、なぜ変わったかを確認します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "確定書面に記載したA レストランの過剰予約受付により、旅行開始前に旅行業者がB レストランに変更したため旅行者が契約を解除したとき。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-a"
+      ]
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "確定書面には「羽田空港発宮古島空港行き直行便利用」と記載されていたが、航空会社の過剰予約受付により、実際には同じ航空会社の那覇空港乗継便に変更となったとき。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-b"
+      ]
+    },
+    {
+      "choice_label": "c",
+      "verdict": "correct",
+      "judgement_span": "契約書面にはC ホテルのダブルルーム利用と記載したが、実際には同ホテルの過剰予約受付により同ホテルのツインルーム利用に変更となったとき。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason"
+      ]
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "確定書面に記載した航空便が旅行業者の手配ミスにより変更され、契約書面に記載した旅行終了日が変更となったとき。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-d"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "英字の読み",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字の読み",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字の読み",
+      "reading": "シー"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "標準旅行業約款における変更補償金の対象の判定根拠",
+      "source": "https://www.mlit.go.jp/kankocho/seisaku_seido/ryokogyoho/yakkan.html"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "何が変わったかと変更補償金",
+      "rows": [
+        [
+          "過剰予約で客室の種類を変更",
+          "支払いの対象"
+        ],
+        [
+          "変更を理由に契約解除",
+          "解除した部分は対象外"
+        ],
+        [
+          "国内線で直行から乗継へ",
+          "この変更だけでは対象外"
+        ],
+        [
+          "手配ミスで賠償責任が明らか",
+          "損害賠償で扱う"
+        ]
+      ],
+      "caption": "変更の理由と契約を解除したかも見る",
+      "after_segment": "reason"
+    }
+  ]
+}

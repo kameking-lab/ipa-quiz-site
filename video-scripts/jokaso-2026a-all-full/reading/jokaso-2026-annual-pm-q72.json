@@ -1,0 +1,273 @@
+{
+  "question_id": "jokaso-2026-annual-pm-q72",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jeces.or.jp/files/libs/4553/202610261619471400.pdf#page=18",
+    "answer_url": "https://www.jeces.or.jp/files/libs/4560/202610280936067724.pdf"
+  },
+  "original": {
+    "prompt": "大腸菌数に関する記述として、最も不適当なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "消毒後の放流水を対象とする測定項目は、残留塩素及び大腸菌数である。"
+      },
+      {
+        "label_official": "2",
+        "text": "処理水に残留塩素が検出されれば、大腸菌数が減少していると判断され  る。"
+      },
+      {
+        "label_official": "3",
+        "text": "水質汚濁防止法における浄化槽の放流水にかかる排水基準は、令和7 年  度より、大腸菌数として1 mL につき800 CFU 以下に変更された。"
+      },
+      {
+        "label_official": "4",
+        "text": "試料を採取する場合は、滅菌容器を試料で2 ~3 回共洗いしてから採取  を行う。"
+      },
+      {
+        "label_official": "5",
+        "text": "大腸菌数は、大腸菌群数よりも的確に糞便汚染を捉えることができる。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "大腸菌数に関する記述として、最も不適当なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問72。大腸菌数。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "大腸菌数に関する記述として、最も不適当なものは次のうちどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。消毒後の放流水を対象とする測定項目は、残留塩素及び大腸菌数である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。処理水に残留塩素が検出されれば、大腸菌数が減少していると判断される。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。水質汚濁防止法における浄化槽の放流水にかかる排水基準は、令和7年度より、大腸菌数として1ミリリットルにつき800、シー、エフ、ユー、以下に変更された。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。試料を採取する場合は、滅菌容器を試料で2から3回共洗いしてから採取を行う。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。大腸菌数は、大腸菌群数よりも的確に糞便汚染を捉えることができる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "大腸菌数に関する記述として、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。大腸菌数の採水前に滅菌容器を試料で共洗いすることです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、滅菌してある容器の中を、採取する水で2回から3回すすいでから試料を取るという記述です。大腸菌数を調べる採水では、容器を滅菌した状態でそのまま使います。残留塩素の影響を止める薬剤などが入っている場合も、すすぐと失われます。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。消毒した放流水の残留塩素と大腸菌数を測るという記述です。どちらも消毒の状態を確認します。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。残留塩素が出れば大腸菌が減ったと判断するという記述です。残留塩素は消毒が働いた目安ですが、大腸菌数そのものは測定で確認します。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。令和7年度から1ミリリットル当たり800コロニー形成単位以下という記述です。設問の排水基準の大腸菌数です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番。大腸菌数は大腸菌群数より、ふん便による汚染をとらえやすい指標です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "試料で容器をすすぐ一般的な方法と、微生物検査での滅菌容器の扱いを区別します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "消毒後の放流水を対象とする測定項目は、残留塩素及び大腸菌数である。",
+      "error_span": "消毒後の放流水を対象とする測定項目は、残留塩素及び大腸菌数である。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "処理水に残留塩素が検出されれば、大腸菌数が減少していると判断され  る。",
+      "error_span": "処理水に残留塩素が検出されれば、大腸菌数が減少していると判断され  る。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "水質汚濁防止法における浄化槽の放流水にかかる排水基準は、令和7 年  度より、大腸菌数として1 mL につき800 CFU 以下に変更された。",
+      "error_span": "水質汚濁防止法における浄化槽の放流水にかかる排水基準は、令和7 年  度より、大腸菌数として1 mL につき800 CFU 以下に変更された。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "試料を採取する場合は、滅菌容器を試料で2 ~3 回共洗いしてから採取  を行う。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "大腸菌数は、大腸菌群数よりも的確に糞便汚染を捉えることができる。",
+      "error_span": "大腸菌数は、大腸菌群数よりも的確に糞便汚染を捉えることができる。",
+      "reason_mode": "brief",
+      "covered_by": "reason-5"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mL",
+      "meaning": "単位",
+      "reading": "ミリリットル"
+    },
+    {
+      "literal": "CFU",
+      "meaning": "英字・略号",
+      "reading": "シー、エフ、ユー"
+    },
+    {
+      "literal": " ~",
+      "meaning": "範囲",
+      "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "放流水の大腸菌数を調べる",
+      "rows": [
+        [
+          "採水容器",
+          "滅菌容器を共洗いせず使用"
+        ],
+        [
+          "令和7年度からの基準",
+          "800 CFU/mL以下"
+        ],
+        [
+          "残留塩素",
+          "消毒の目安、大腸菌数自体は別に測定"
+        ]
+      ],
+      "caption": "滅菌状態を保って採水",
+      "after_segment": "reason-main"
+    }
+  ]
+}

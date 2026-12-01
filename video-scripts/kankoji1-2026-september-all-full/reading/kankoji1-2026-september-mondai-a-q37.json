@@ -1,0 +1,249 @@
+{
+  "question_id": "kankoji1-2026-september-mondai-a-q37",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907k_mondaia.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907k_seitou.pdf",
+    "paper_page": 17
+  },
+  "original": {
+    "prompt": "浄化槽に関する記述のうち、適当でないものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "合併処理の二次処理工程では、微生物を利用した生物学的処理方式が採用され、生物膜法と活性汚泥法に大別される。"
+      },
+      {
+        "label_official": "2",
+        "text": "生物膜法は、接触材の表面に付着した生物膜により、浄化する方式である。"
+      },
+      {
+        "label_official": "3",
+        "text": "浄化槽の設置は風通しの良い場所とし、積雪寒冷地を除き、車庫、建築物内への設置は避ける。"
+      },
+      {
+        "label_official": "4",
+        "text": "生物膜法には、長時間ばっ気方式と回転板接触方式がある。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "浄化槽に関する記述のうち、適当でないものはどれか。一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問37。浄化槽処理方式。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "浄化槽に関する記述のうち、適当でないものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。合併処理の二次処理工程では、微生物を利用した生物学的処理方式が採用され、生物膜法と活性汚泥法に大別される。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。生物膜法は、接触材の表面に付着した生物膜により、浄化する方式である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。浄化槽の設置は風通しの良い場所とし、積雪寒冷地を除き、車庫、建築物内への設置は避ける。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。生物膜法には、長時間ばっ気方式と回転板接触方式がある。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "浄化槽に関する記述のうち、適当でないものはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。長時間ばっ気方式は、活性汚泥法の仲間です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、長時間ばっ気を回転板接触と同じ生物膜法に入れています。長時間ばっ気は、水中の微生物の集まりに長時間空気を送り、汚れを分解させます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、合併処理の二次処理で微生物を使う説明です。生物膜法と活性汚泥法などの方式があります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、接触材の表面の生物膜を利用する説明です。微生物が物の表面に付いて働きます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、浄化槽を風通しのよい所に設ける説明です。寒冷地などを除き、建物内などを避けます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "微生物が物の表面に付く方式か、水中で働く方式かを手がかりにします。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "合併処理の二次処理工程では、微生物を利用した生物学的処理方式が採用され、生物膜法と活性汚泥法に大別される。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "生物膜法は、接触材の表面に付着した生物膜により、浄化する方式である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "浄化槽の設置は風通しの良い場所とし、積雪寒冷地を除き、車庫、建築物内への設置は避ける。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "生物膜法には、長時間ばっ気方式と回転板接触方式がある。",
+      "error_span": "生物膜法には、長時間ばっ気方式と回転板接触方式がある。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "微生物を利用する浄化槽の方式",
+      "caption": "微生物がどこにいるかを確認する",
+      "rows": [
+        [
+          "生物膜法",
+          "接触材の表面で働く、回転板接触など"
+        ],
+        [
+          "活性汚泥法",
+          "水中の微生物が働く、長時間ばっ気など"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,279 @@
+{
+  "question_id": "kenchikushi2-2026-annual-I-q24",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/R8_2k_1_2.pdf",
+    "answer_url": "https://www.jaeic.or.jp/.assets/R08_2k_gokakukizyun.pdf",
+    "paper_page": 10,
+    "question_path": "data/qualification-staging/kenchikushi2/2026-I.ts",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "消防用設備等に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "水噴霧消火設備は、油火災の消火に適している。"
+      },
+      {
+        "label_official": "2",
+        "text": "屋内消火栓設備は、屋内に設置された消火栓箱の中に収納されたホース、ノズルなどを引き出して消火にあたる設備である。"
+      },
+      {
+        "label_official": "3",
+        "text": "住宅用消火器は、蓄圧式で再充塡ができる。"
+      },
+      {
+        "label_official": "4",
+        "text": "非常警報設備の非常ベルは、音響装置の中心から１m離れた位置で90 dB以上の音圧が必要である。"
+      },
+      {
+        "label_official": "5",
+        "text": "自動火災報知設備の定温式感知器は、周囲温度が一定の温度以上になったときに作動する。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "消防用設備等について、最も不適当なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。消防用設備等。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "消防用設備等に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、水噴霧消火設備は、油火災の消火に適している。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、屋内消火栓設備は、屋内に設置された消火栓箱の中に収納されたホース、ノズルなどを引き出して消火にあたる設備である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、住宅用消火器は、蓄圧式で再充塡ができる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、非常警報設備の非常ベルは、音響装置の中心から1メートル離れた位置で90デシベル以上の音圧が必要である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、自動火災報知設備の定温式感知器は、周囲温度が一定の温度以上になったときに作動する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "消防用設備等について、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。住宅用消火器は、蓄圧式で再充塡ができる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "住宅用消火器は蓄圧式で、消火剤を再充塡できない構造とする。蓄圧式であることと再充塡の可否を分けて判断する。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。水を細かい霧状にする水噴霧消火設備は、冷却作用などを利用して油火災にも適用される。油面に棒状の水を直接かける場合とは区別する。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。屋内消火栓設備は箱に収納したホース、ノズルなどを取り出し、給水を受けて初期消火に用いる設備である。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。非常ベルの音響性能は、音響装置の中心から1メートル離れた位置で90デシベル以上の音圧を確保するという基準で評価する。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番。定温式感知器は周囲温度が所定の温度以上になったときに作動する。温度上昇の速さを検出する差動式とは検出原理が異なる。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "住宅用消火器は蓄圧式で、消火剤を再充塡できない構造とする。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "水噴霧消火設備は、油火災の消火に適している。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "屋内消火栓設備は",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "住宅用消火器は、蓄圧式で再充塡ができる。",
+      "error_span": "住宅用消火器は、蓄圧式で再充塡ができる。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "非常警報設備の非常ベルは、音響装置の中心から１m離れた位置で90 dB以上の音圧が必要である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "自動火災報知設備の定温式感知器は、周囲温度が一定の温度以上になったときに作動する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-14"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m",
+      "meaning": "測定単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "dB",
+      "meaning": "測定単位",
+      "reading": "デシベル"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "住宅用消火器は蓄圧式で、消火剤を再充塡できない構造とする。蓄圧式であることと再充塡の可否を分けて判断する。",
+      "source": "https://www.jfema.or.jp/about/span/"
+    }
+  ]
+}

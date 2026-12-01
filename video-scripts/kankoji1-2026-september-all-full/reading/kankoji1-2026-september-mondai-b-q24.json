@@ -1,0 +1,262 @@
+{
+  "question_id": "kankoji1-2026-september-mondai-b-q24",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907k_mondaib.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907k_seitou.pdf",
+    "paper_page": 12
+  },
+  "original": {
+    "prompt": "品質管理に関する記述のうち、適当でないものはどれか。適当でないものは二つあるので、二つとも答えなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "管工事の品質に影響を与える要因としては、現場加工材料の良否、機器の据付け状況等がある。"
+      },
+      {
+        "label_official": "2",
+        "text": "配管やダクトの防火区画貫通部の穴埋めは、抜取検査で確認する。"
+      },
+      {
+        "label_official": "3",
+        "text": "ISO 9000 ファミリー規格は、製品やサービスを作り出すプロセスに関する規格である。"
+      },
+      {
+        "label_official": "4",
+        "text": "計数抜取検査は、ロットの特性値がほぼ正規分布とみなせる場合に適用する。"
+      }
+    ],
+    "answer_official_label": [
+      "2",
+      "4"
+    ]
+  },
+  "ask": {
+    "text": "品質管理に関する記述のうち、適当でないものはどれか。適当でないものを二つとも答えなさい。",
+    "direction": "incorrect",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。設備工事の品質管理。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "品質管理に関する記述のうち、適当でないものはどれか。適当でないものは二つあるので、二つとも答えなさい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。管工事の品質に影響を与える要因としては、現場加工材料の良否、機器の据付け状況等がある。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。配管やダクトの防火区画貫通部の穴埋めは、抜取検査で確認する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。アイエスオー9000ファミリー規格は、製品やサービスを作り出すプロセスに関する規格である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。計数抜取検査は、ロットの特性値がほぼ正規分布とみなせる場合に適用する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "品質管理に関する記述のうち、適当でないものはどれか。適当でないものを二つとも答えなさい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番と4番。防火区画の穴埋めを抜取りで済ませる2番と、計数抜取検査に正規分布を当てはめる4番が誤りです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、配管やダクトが防火区画を通る部分の穴埋めを抜取検査としています。火や煙が隙間から広がると危険なので、すべての箇所を確認します。4番は、特性値の正規分布を前提としています。測定値を使う計量式の考え方で、計数式では不良の個数などを数えます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、現場で加工した材料や機器の据付けが品質に影響する説明です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、アイエスオー9000ファミリーが製品やサービスを作り出す過程に関わるという説明です。品質を保つための管理のしくみを扱います。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "安全に関わる全数検査と、代表を選んで調べる抜取検査を区別します。抜取検査でも、数える場合と測る場合があります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "管工事の品質に影響を与える要因としては、現場加工材料の良否、機器の据付け状況等がある。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "配管やダクトの防火区画貫通部の穴埋めは、抜取検査で確認する。",
+      "error_span": "配管やダクトの防火区画貫通部の穴埋めは、抜取検査で確認する。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ISO 9000 ファミリー規格は、製品やサービスを作り出すプロセスに関する規格である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "計数抜取検査は、ロットの特性値がほぼ正規分布とみなせる場合に適用する。",
+      "error_span": "計数抜取検査は、ロットの特性値がほぼ正規分布とみなせる場合に適用する。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "ISO",
+      "meaning": "英字の略語またはラベル",
+      "reading": "アイエスオー"
+    },
+    {
+      "literal": " ",
+      "meaning": "文字間の空白",
+      "reading": ""
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "4番"
+    },
+    {
+      "literal": "・",
+      "meaning": "語や項目の区切り",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "検査の範囲とデータの違い",
+      "caption": "防火区画の穴埋めは全箇所を確認する",
+      "rows": [
+        [
+          "全数検査",
+          "対象をすべて確認"
+        ],
+        [
+          "計数抜取検査",
+          "不良などの個数を数える"
+        ],
+        [
+          "計量抜取検査",
+          "長さなどの測定値を使う"
+        ]
+      ]
+    }
+  ]
+}

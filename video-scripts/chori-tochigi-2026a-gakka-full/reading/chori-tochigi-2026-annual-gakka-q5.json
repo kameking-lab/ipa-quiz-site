@@ -1,0 +1,274 @@
+{
+  "question_id": "chori-tochigi-2026-annual-gakka-q5",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.tochigi.lg.jp/e07/documents/r8chouri_mondai.pdf#page=3",
+    "answer_url": "https://www.pref.tochigi.lg.jp/e07/documents/r8chouri_kaitou.pdf#page=1",
+    "law_reference_date": "2026-08-05"
+  },
+  "original": {
+    "prompt": "次の廃棄物処理に関する記述のうち、正しいものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "廃棄物処理に関する施策の基本は、廃棄物の排出抑制（Reduce）、再利用（Reuse）、再資源化（Recycle）を柱とするもので、3R 政策といわれている。"
+      },
+      {
+        "label_official": "イ",
+        "text": "資源の再利用を促進するために、家電リサイクル法が定められているが、テレビ、洗濯機などの資源は、市町村が回収することが義務付けられている。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "産業廃棄物は一般廃棄物と同様、市町村の責任で処理することが、廃棄物処理法により規定されている。"
+      },
+      {
+        "label_official": "エ",
+        "text": "一般の家庭で排出される粗大ごみは、一般廃棄物に分類されない。"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "廃棄物処理に関する記述のうち、正しいものはどれか。一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。廃棄物処理の施策。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の廃棄物処理に関する記述のうち、正しいものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。廃棄物処理に関する施策の基本は、廃棄物の排出抑制、リデュース、再利用、リユース、再資源化、リサイクル、を柱とするもので、スリーアール政策といわれている。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。資源の再利用を促進するために、家電リサイクル法が定められているが、テレビ、洗濯機などの資源は、市町村が回収することが義務付けられている。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。産業廃棄物は一般廃棄物と同様、市町村の責任で処理することが、廃棄物処理法により規定されている。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。一般の家庭で排出される粗大ごみは、一般廃棄物に分類されない。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "廃棄物処理に関する記述のうち、正しいものはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。スリーアールは排出抑制、再利用、再資源化です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、出るごみを減らす、繰り返し使う、資源に戻す、の3つです。捨てる前からごみを減らす取り組みです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、家電リサイクル法の対象家電を市町村が回収する義務としています。原則として小売業者が引き取り、製造業者などが再商品化します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、産業廃棄物を市町村の責任としています。排出した事業者に処理責任があります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、家庭の粗大ごみを一般廃棄物から外しています。家具など家庭から出る粗大ごみも一般廃棄物です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ごみを減らす3つの行動と、捨てた後の処理を誰が担うかを区別します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "廃棄物処理に関する施策の基本は、廃棄物の排出抑制（Reduce）、再利用（Reuse）、再資源化（Recycle）を柱とするもので、3R 政策といわれている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "資源の再利用を促進するために、家電リサイクル法が定められているが、テレビ、洗濯機などの資源は、市町村が回収することが義務付けられている。",
+      "error_span": "資源の再利用を促進するために、家電リサイクル法が定められているが、テレビ、洗濯機などの資源は、市町村が回収することが義務付けられている。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "産業廃棄物は一般廃棄物と同様、市町村の責任で処理することが、廃棄物処理法により規定されている。",
+      "error_span": "産業廃棄物は一般廃棄物と同様、市町村の責任で処理することが、廃棄物処理法により規定されている。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "一般の家庭で排出される粗大ごみは、一般廃棄物に分類されない。",
+      "error_span": "一般の家庭で排出される粗大ごみは、一般廃棄物に分類されない。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(",
+      "meaning": "補足の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "補足の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": " ",
+      "meaning": "文字間の空白",
+      "reading": ""
+    },
+    {
+      "literal": "ア",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "ア"
+    },
+    {
+      "literal": "イ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "イ"
+    },
+    {
+      "literal": "ウ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "ウ"
+    },
+    {
+      "literal": "エ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "エ"
+    },
+    {
+      "literal": "R",
+      "meaning": "英字の略語またはラベル",
+      "reading": "アール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "3Rの意味",
+      "rows": [
+        [
+          "Reduce",
+          "ごみの発生を抑える"
+        ],
+        [
+          "Reuse",
+          "繰り返し使う"
+        ],
+        [
+          "Recycle",
+          "資源に戻す"
+        ]
+      ],
+      "caption": "資源として使うまでの行動を分ける"
+    }
+  ]
+}

@@ -1,0 +1,269 @@
+{
+  "question_id": "kenchikushi2-2026-annual-II-q23",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/R8_2k_1_2.pdf",
+    "answer_url": "https://www.jaeic.or.jp/.assets/R08_2k_gokakukizyun.pdf",
+    "paper_page": 23,
+    "question_path": "data/qualification-staging/kenchikushi2/2026-II.ts",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "次の記述のうち、「消防法」上、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "「消防法」は、火災を予防し、警戒し及び鎮圧し、国民の生命、身体及び財産を火災から保護するとともに、火災又は地震等の災害による被害を軽減すること等を目的とする。"
+      },
+      {
+        "label_official": "2",
+        "text": "患者を入院させるための施設を有する診療所には、原則として、自動火災報知設備を設置しなければならない。"
+      },
+      {
+        "label_official": "3",
+        "text": "店舗兼用住宅の店舗部分には、住宅用防災機器を設置しなくてもよい。"
+      },
+      {
+        "label_official": "4",
+        "text": "火災が発生した場合において避難するために用いる誘導標識は、避難設備に含まれる。"
+      },
+      {
+        "label_official": "5",
+        "text": "指定確認検査機関は、消防長又は消防署長の同意を得ずに、準防火地域内の一戸建て住宅について建築基準法第6条の2第1項による確認をすることができる。"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "消防法上、誤っているものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問23。消防法。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述のうち、消防法上、誤っているものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、消防法は、火災を予防し、警戒し及び鎮圧し、国民の生命、身体及び財産を火災から保護するとともに、火災又は地震等の災害による被害を軽減すること等を目的とする。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、患者を入院させるための施設を有する診療所には、原則として、自動火災報知設備を設置しなければならない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、店舗兼用住宅の店舗部分には、住宅用防災機器を設置しなくてもよい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、火災が発生した場合において避難するために用いる誘導標識は、避難設備に含まれる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、指定確認検査機関は、消防長又は消防署長の同意を得ずに、準防火地域内の一戸建て住宅について建築基準法第6条の2第1項による確認をすることができる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "消防法上、誤っているものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。指定確認検査機関は、消防長又は消防署長の同意を得ずに、準防火地域内の一戸建て住宅について建築基準法第6条の2第1項による確認をすることができるという記述です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "住宅の確認で消防同意を省略できる例外は、防火地域及び準防火地域以外の区域についてのもの。準防火地域内の一戸建て住宅にはこの例外を適用できない。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。消防法第1条は火災の予防、警戒、鎮圧と生命、身体、財産の保護、火災、地震等の被害軽減等を目的としている。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。有床診療所は消防法施行令別表第1の所定の用途に該当し、原則として面積にかかわらず自動火災報知設備の設置対象である。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。住宅用防災機器の設置対象は住宅の用に供する部分であり、店舗兼用住宅の店舗部分にはこの住宅用防災機器の規定は適用されない。別途の消防用設備の要否は区別する。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。誘導標識は、消防法施行令の消防用設備等の区分では避難設備に含まれる。消火設備や警報設備とは区別される。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[5]",
+      "say": "住宅の確認で消防同意を省略できる例外は、防火地域及び準防火地域以外の区域についてのもの。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "「消防法」は、火災を予防し、警戒し及び鎮圧し、国民の生命、身体及び財産を火災から保護するとともに、火災又は地震等の災害による被害を軽減すること等を目的とする。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "原則として",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "店舗兼用住宅の店舗部分には、住宅用防災機器を設置しなくてもよい。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "火災が発生した場合において避難するために用いる誘導標識は、避難設備に含まれる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-14"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "指定確認検査機関は、消防長又は消防署長の同意を得ずに、準防火地域内の一戸建て住宅について建築基準法第6条の2第1項による確認をすることができる。",
+      "error_span": "指定確認検査機関は、消防長又は消防署長の同意を得ずに、準防火地域内の一戸建て住宅について建築基準法第6条の2第1項による確認をすることができる。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "住宅の確認で消防同意を省略できる例外は、防火地域及び準防火地域以外の区域についてのもの。準防火地域内の一戸建て住宅にはこの例外を適用できない。",
+      "source": "https://laws.e-gov.go.jp/law/323AC1000000186_20250601_504AC0000000068"
+    },
+    {
+      "claim": "住宅の確認で消防同意を省略できる例外は、防火地域及び準防火地域以外の区域についてのもの。準防火地域内の一戸建て住宅にはこの例外を適用できない。",
+      "source": "https://laws.e-gov.go.jp/law/336CO0000000037_20251001_507CO0000000085"
+    }
+  ]
+}

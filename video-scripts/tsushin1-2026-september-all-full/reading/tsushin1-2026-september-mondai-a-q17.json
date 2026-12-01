@@ -1,0 +1,313 @@
+{
+  "question_id": "tsushin1-2026-september-mondai-a-q17",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907e_mondaia.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907e_seitou.pdf"
+  },
+  "original": {
+    "prompt": "下図に示す理想的な演算増幅器（オペアンプ）を使った増幅回路に関する次の記述のうち，適当でないものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "R₂を流れる電流はそのまま R₁に流れる。"
+      },
+      {
+        "label_official": "2",
+        "text": "本回路の a 点の電位は V_in［V］である。"
+      },
+      {
+        "label_official": "3",
+        "text": "入力電圧 V_in と出力電圧 V_out は逆位相である。"
+      },
+      {
+        "label_official": "4",
+        "text": "電圧増幅度 A は，A ＝ V_out/V_in ＝ 1 ＋ R₂/R₁ である。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "理想的な演算増幅器を使った増幅回路について、適当でないものを一つ選びます。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。演算増幅器の回路。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-3",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "演算増幅器のプラス入力に入力電圧をつなぎます。マイナス入力の接続点、小文字エーは、抵抗アール添字1で接地され、抵抗アール添字2で出力側へつながります。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-4",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図に示された理想的な演算増幅器、オペアンプ、を使った増幅回路に関する次の記述のうち、適当でないものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。アール添字2を流れる電流はそのまま、アール添字1に流れる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。本回路の、エー、点の電位は、ブイ添字アイエヌ、単位はボルト、である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。入力電圧、ブイ添字アイエヌ、と出力電圧、ブイ添字オーユーティー、は逆位相である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。電圧増幅度エーは、出力電圧を入力電圧で割った値であり、1にアール添字2をアール添字1で割った値を足したものです。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-9",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "理想的な演算増幅器を使った増幅回路について、適当でないものを一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-10",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。この回路は非反転型です。出力の増減は、入力と同じ向きです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "「入力と出力が逆位相」が誤りです。図では入力をオペアンプのプラス端子へ加えています。これは非反転型です。非反転とは、入力が上がれば出力も上がるという意味です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番では2つの抵抗を流れる電流を比べています。理想オペアンプの入力には電流が入らないので、同じ電流が続けて流れます。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番のエー点はマイナス端子につながります。出力の一部を戻すと、この電位はプラス側の入力と同じになります。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の増幅度は1にアール2をアール1で割った値を足します。正の値なので、出力の向きは反転しません。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "信号をプラス入力に加える増幅回路では、出力を入力と同じ向きに変化させます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "R₂を流れる電流はそのまま R₁に流れる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "本回路の a 点の電位は V_in［V］である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "逆位相",
+      "error_span": "逆位相",
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "電圧増幅度 A は，A ＝ V_out/V_in ＝ 1 ＋ R₂/R₁ である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "₁",
+      "meaning": "添字・電荷",
+      "reading": "添字1"
+    },
+    {
+      "literal": "₂",
+      "meaning": "添字・電荷",
+      "reading": "添字2"
+    },
+    {
+      "literal": "R",
+      "meaning": "英字・式・略語の読み",
+      "reading": "アール"
+    },
+    {
+      "literal": "[V]",
+      "meaning": "単位表示",
+      "reading": "、単位はボルト、"
+    },
+    {
+      "literal": "a",
+      "meaning": "英字・式・略語の読み",
+      "reading": "エー"
+    },
+    {
+      "literal": "V",
+      "meaning": "英字・式・略語の読み",
+      "reading": "ブイ"
+    },
+    {
+      "literal": "in",
+      "meaning": "英字・式・略語の読み",
+      "reading": "アイエヌ"
+    },
+    {
+      "literal": "_",
+      "meaning": "記号の読み",
+      "reading": "添字"
+    },
+    {
+      "literal": "out",
+      "meaning": "英字・式・略語の読み",
+      "reading": "オーユーティー"
+    },
+    {
+      "literal": "+",
+      "meaning": "記号の読み",
+      "reading": "プラス"
+    },
+    {
+      "literal": "−",
+      "meaning": "記号の読み",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "=",
+      "meaning": "記号の読み",
+      "reading": "イコール"
+    },
+    {
+      "literal": "/",
+      "meaning": "記号の読み",
+      "reading": "割る"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "非反転増幅回路の増幅度と向き",
+      "caption": "プラス端子に入力を加える",
+      "rows": [
+        [
+          "電圧増幅度",
+          "1 + R₂/R₁"
+        ],
+        [
+          "入力と出力の位相",
+          "同じ向きに変化"
+        ]
+      ],
+      "after_segment": "reason-11"
+    }
+  ]
+}

@@ -1,0 +1,242 @@
+{
+  "question_id": "tsushin1-2026-september-mondai-b-q8",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907e_mondaib.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907e_seitou.pdf"
+  },
+  "original": {
+    "prompt": "「労働安全衛生法」上，作業主任者の選任を必要としない作業は，次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "高さが6 m の構造のローリングタワーの組立ての作業"
+      },
+      {
+        "label_official": "2",
+        "text": "高さが8 m のコンクリート造の無線局舎の解体の作業"
+      },
+      {
+        "label_official": "3",
+        "text": "地下に設置されたマンホール内部での光ファイバケーブルの敷設の作業"
+      },
+      {
+        "label_official": "4",
+        "text": "掘削面の高さが 1.5 m の地山の掘削（ずい道及びたて坑以外の坑の掘削を除く。）の作業"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "労働安全衛生法、上、作業主任者の選任を必要としない作業は、次のうちどれか。一つ選びます。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。作業主任者の選任。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "労働安全衛生法、上、作業主任者の選任を必要としない作業は、次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。高さが6メートル、の構造のローリングタワーの組立ての作業。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。高さが8メートル、のコンクリート造の無線局舎の解体の作業。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。地下に設置されたマンホール内部での光ファイバケーブルの敷設の作業。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。掘削面の高さが、1.5メートル、の地山の掘削、ずい道及びたて坑以外の坑の掘削を除く。の作業。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "労働安全衛生法、上、作業主任者の選任を必要としない作業は、次のうちどれか。一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。地山の掘削面が1.5メートルなら、2メートル以上の選任基準に届きません。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "掘削面の高さが1.5メートルの地山の掘削です。地山は、盛り土などで作ったものではない地盤です。この種類の掘削で作業主任者を選ぶ高さの基準は、掘削面が2メートル以上です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の6メートルのローリングタワーは移動できる足場です。高さ5メートル以上の足場の組立ては選任対象です。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番のコンクリート造の建物は8メートルです。5メートル以上の解体なので選任対象です。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の地下マンホールには酸素が不足する危険があります。該当する危険作業では作業主任者を選びます。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "作業主任者が必要かは、作業場所の危険と、工事の種類ごとの高さの基準で判断します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "高さが6 m の構造のローリングタワーの組立ての作業",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "高さが8 m のコンクリート造の無線局舎の解体の作業",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "地下に設置されたマンホール内部での光ファイバケーブルの敷設の作業",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "掘削面の高さが 1.5 m の地山の掘削（ずい道及びたて坑以外の坑の掘削を除く。）の作業",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m",
+      "meaning": "単位",
+      "reading": "メートル"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "作業主任者は作業の種類だけでなく高さや危険場所の条件で要否を判断する。地山の掘削では掘削面の高さ2メートル以上が対象なので、1.5メートルは届かない。",
+      "source": [
+        "https://laws.e-gov.go.jp/law/347AC0000000057",
+        "https://laws.e-gov.go.jp/law/347M50002000032"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "作業主任者を選ぶ高さの例",
+      "caption": "作業の種類ごとに基準を照合",
+      "rows": [
+        [
+          "足場の組立てなど",
+          "高さ5 m以上"
+        ],
+        [
+          "コンクリート造工作物の解体など",
+          "高さ5 m以上"
+        ],
+        [
+          "該当する地山の掘削",
+          "掘削面の高さ2 m以上"
+        ]
+      ],
+      "after_segment": "reason-9"
+    }
+  ]
+}

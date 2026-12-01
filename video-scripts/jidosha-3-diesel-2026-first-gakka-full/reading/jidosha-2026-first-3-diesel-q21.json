@@ -1,0 +1,260 @@
+{
+  "question_id": "jidosha-2026-first-3-diesel-q21",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_3d.pdf#page=6",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_kai.pdf"
+  },
+  "original": {
+    "prompt": "次に示す諸元のエンジンの圧縮比について、適切なものは次のうちどれか。ただし、円周率は3.14として計算しなさい。シリンダ内径：140mm、ピストンのストローク：200mm、燃焼室容積：196cm³。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "14.7"
+      },
+      {
+        "label_official": "2",
+        "text": "15.7"
+      },
+      {
+        "label_official": "3",
+        "text": "16.7"
+      },
+      {
+        "label_official": "4",
+        "text": "23.4"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "次に示す諸元のエンジンの圧縮比について、適切なものは次のうちどれか。一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問21。エンジンの圧縮比。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次に示す諸元のエンジンの圧縮比について、適切なものは次のうちどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ただし、円周率は3.14として計算しなさい。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-1",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "シリンダの内径は140ミリメートル、ピストンのストロークは200ミリメートル、燃焼室容積は196立方センチメートルです。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。14.7。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。15.7。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。16.7。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。23.4。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "次に示す諸元のエンジンの圧縮比について、適切なものは次のうちどれか。一つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-3",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。16.7です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "3番は16.7です。条件は内径140ミリ、行程200ミリ、燃焼室196立方センチメートルです。円周率は3.14です。内径は14センチなので半径は7センチ、行程は20センチです。円の面積は3.14に7の2乗を掛けます。それに20を掛け、ピストンが動いた分の体積を3077.2と求めます。上まで押しても残る196を足すと、下げたときの全体は3273.2です。これを196で割ると16.7です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "圧縮比は、ピストンを下げたときの全容積を、押し上げたときに残る容積で割ります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "14.7",
+      "error_span": "14.7",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "15.7",
+      "error_span": "15.7",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "16.7",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "23.4",
+      "error_span": "23.4",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mm",
+      "meaning": "数量の単位",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "cm³",
+      "meaning": "数量の単位",
+      "reading": "立方センチメートル"
+    },
+    {
+      "literal": "cm",
+      "meaning": "数量の単位",
+      "reading": "センチメートル"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "気筒の寸法から圧縮比を求める",
+      "rows": [
+        [
+          "単位をそろえる",
+          "半径7 cm／行程20 cm"
+        ],
+        [
+          "行程容積",
+          "3.14 × 7² × 20 = 3,077.2 cm³"
+        ],
+        [
+          "下げたときの全容積",
+          "3,077.2 + 196 = 3,273.2 cm³"
+        ],
+        [
+          "圧縮比",
+          "3,273.2 ÷ 196 = 16.7"
+        ]
+      ],
+      "caption": "半径と直径を取り違えない",
+      "progressive": true,
+      "pinned_numbers": [
+        "140 mm 内径",
+        "200 mm 行程",
+        "196 cm³ 燃焼室",
+        "円周率3.14"
+      ],
+      "after_segment": "reason"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/automotive/c005174433c2c0fff8d01f6a5b96fe7df9e4a65a3d73dac0ed97acbc91e53a10.webp"
+  ],
+  "figure_regions": [
+    [
+      0.389,
+      0.492,
+      0.667,
+      0.58
+    ]
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "question_id": "kai-toku3-2023-february-houki-q15",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/3/kai-toku-3-hoki.pdf",
+    "answer_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/3/kai-toku-3-hoki-kaito.pdf",
+    "law_reference_date": "2023-02-28"
+  },
+  "original": {
+    "prompt": "船舶局は、遭難通信に次ぐ優先順位で緊急通信を取り扱わなければならない。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "正",
+        "text": "正しい"
+      },
+      {
+        "label_official": "誤",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "正"
+  },
+  "ask": {
+    "text": "この記述は正しいですか、誤りですか。いずれか一つ選びます。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。緊急通信の優先順位。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "船舶局は、遭難通信に次ぐ優先順位で緊急通信を取り扱わなければならない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[正]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[誤]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "ask-5",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいですか、誤りですか。いずれか一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-6",
+      "role": "reveal",
+      "source_ref": "choices[正]",
+      "say": "正解はまる。緊急通信は、遭難通信の次に扱います。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "reason-7",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "緊急通信の順番は遭難通信の次という記述でした。遭難通信は、人や船に重大な危険があり、助けが必要なときの通信です。船などの安全に関わる急ぎの連絡である緊急通信は、その次に回します。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "summary-8",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "受信した通信の優先順位は、遭難、緊急の順です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "正",
+      "verdict": "correct",
+      "judgement_span": "遭難通信に次ぐ優先順位",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-7"
+    },
+    {
+      "choice_label": "誤",
+      "verdict": "incorrect",
+      "judgement_span": "遭難通信に次ぐ優先順位",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-7"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "正",
+      "meaning": "命題が正しいという解答",
+      "reading": "まる"
+    },
+    {
+      "literal": "誤",
+      "meaning": "命題が誤っているという解答",
+      "reading": "ばつ"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "船舶局で緊急通信を取り扱う優先順位は、遭難通信の次です。",
+      "source": [
+        "https://laws.e-gov.go.jp/api/2/law_data/325AC0000000131?asof=2023-02-28"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "緊急通信の優先順位",
+      "caption": "危険が迫る遭難通信が最優先",
+      "rows": [
+        [
+          "1. 遭難通信",
+          "重大な危険で救助が必要"
+        ],
+        [
+          "2. 緊急通信",
+          "安全に関する急ぎの用件"
+        ]
+      ],
+      "after_segment": "reason-7"
+    }
+  ]
+}

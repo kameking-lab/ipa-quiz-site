@@ -1,0 +1,247 @@
+{
+  "question_id": "sagyo-ryohoshi-2025-annual-pm-q99",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-09b_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-09seitou.pdf"
+  },
+  "original": {
+    "prompt": "ACT で正しいのはどれか。2 つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "日中に限定した支援を行う。"
+      },
+      {
+        "label_official": "2",
+        "text": "精神障害が軽度な患者が対象である。"
+      },
+      {
+        "label_official": "3",
+        "text": "チームでのケアマネジメントを行う。"
+      },
+      {
+        "label_official": "4",
+        "text": "短時間であっても頻回に利用者への訪問を行う。"
+      },
+      {
+        "label_official": "5",
+        "text": "スタッフ1 人当たりの受持患者数を25 人程度に抑えることが推奨される。"
+      }
+    ],
+    "answer_official_label": [
+      "3",
+      "4"
+    ]
+  },
+  "ask": {
+    "text": "エーシーティー、で正しいのはどれか。2つ選びます。",
+    "direction": "correct",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問99。包括型地域生活支援。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーシーティー、で正しいのはどれか。2つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。日中に限定した支援を行う。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。精神障害が軽度な患者が対象である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。チームでのケアマネジメントを行う。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。短時間であっても頻回に利用者への訪問を行う。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。スタッフ1人当たりの受持患者数を25人程度に抑えることが推奨される。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エーシーティー、で正しいのはどれか。2つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": [
+        "choices[3]",
+        "choices[4]"
+      ],
+      "say": "正解は3番と4番です。3番。チームでのケアマネジメントを行う。4番。短時間であっても頻回に利用者への訪問を行う。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": [
+        "3",
+        "4"
+      ]
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": [
+        "choices[3]",
+        "choices[4]"
+      ],
+      "say": "エーシーティー、包括型地域生活支援プログラム、は、重い精神障害のある人が地域で生活を続けられるよう、多職種チームが利用者の自宅など生活の場へ出向いて支援する仕組みです。チーム全体で利用者を担当してケアマネジメントを行い、必要に応じて短時間でも頻回に訪問します。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について。エーシーティーは日中に限らず、24時間365日の対応体制を特徴とします。夜間や休日の危機対応も含みます。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番について。対象は、重度の精神障害があり、入退院を繰り返すなど従来の外来支援では地域生活の維持が難しい人です。軽度の人は対象ではありません。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番について。エーシーティーでは、スタッフ1人当たりの利用者数はおおむね10人程度に抑えることが推奨されています。25人程度という数字は大きすぎます。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-14",
+      "role": "summary",
+      "source_ref": [
+        "choices[3]",
+        "choices[4]"
+      ],
+      "say": "したがって3と4が正しい選択肢です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "日中に限定した支援を行う。",
+      "error_span": "日中に限定した支援を行う。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "精神障害が軽度な患者が対象である。",
+      "error_span": "精神障害が軽度な患者が対象である。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "チームでのケアマネジメントを行う。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "短時間であっても頻回に利用者への訪問を行う。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "スタッフ1 人当たりの受持患者数を25 人程度に抑えることが推奨される。",
+      "error_span": "スタッフ1 人当たりの受持患者数を25 人程度に抑えることが推奨される。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ACT",
+      "meaning": "英字・式・略語の読み",
+      "reading": "エーシーティー"
+    }
+  ]
+}

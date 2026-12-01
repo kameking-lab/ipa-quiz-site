@@ -1,0 +1,236 @@
+{
+  "question_id": "chori-okinawa-2026-annual-gakka-q57",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/027/372/r8cho_qa.pdf#page=21",
+    "answer_url": "https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/027/372/r8cho_qa.pdf#page=23",
+    "law_reference_date": "2026-04-23"
+  },
+  "original": {
+    "prompt": "次のうち、接客サービスに関する記述として、正しいものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ブッフェスタイルは原則として立食で、人数の増減に対応しやすいが、料理のロスが多い。"
+      },
+      {
+        "label_official": "2",
+        "text": "日本料理の宴席での会席料理では、給仕はすべて主客から行い、日本茶は一番初めに供する。"
+      },
+      {
+        "label_official": "3",
+        "text": "中国料理では、1卓6～8人の円卓を用いることが多く、出入り口から近いところに主客が座る。"
+      },
+      {
+        "label_official": "4",
+        "text": "西洋料理では、飲み物は客の右側から給仕し、料理は原則として、左側から給仕する。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "接客サービスに関する記述として、正しいものはどれか。一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。料理の給仕。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のうち、接客サービスに関する記述として、正しいものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ブッフェスタイルは原則として立食で、人数の増減に対応しやすいが、料理のロスが多い。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。日本料理の宴席での会席料理では、給仕はすべて主客から行い、日本茶は一番初めに供する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。中国料理では、1卓6から8人の円卓を用いることが多く、出入り口から近いところに主客が座る。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。西洋料理では、飲み物は客の右側から給仕し、料理は原則として、左側から給仕する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "接客サービスに関する記述として、正しいものはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。西洋料理では飲み物は右、料理は原則として左から給仕する、という設問です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、飲み物と料理で給仕する側を分けています。伝統的な給仕の形式としての説明です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、ブッフェは原則として立食としています。着席して食べる形式もあります。料理の取り方がブッフェの特徴です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、会席料理で日本茶を最初に出すとしています。日本茶は食事の終わりに出される例が一般的です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、中国料理の主客が入口に近く座るとしています。円卓では一般に入口から遠い側が上席です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "給仕する側、料理を出す順番、客の席順は、それぞれ別の慣習です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ブッフェスタイルは原則として立食で、人数の増減に対応しやすいが、料理のロスが多い。",
+      "error_span": "ブッフェスタイルは原則として立食で、人数の増減に対応しやすいが、料理のロスが多い。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "日本料理の宴席での会席料理では、給仕はすべて主客から行い、日本茶は一番初めに供する。",
+      "error_span": "日本料理の宴席での会席料理では、給仕はすべて主客から行い、日本茶は一番初めに供する。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "中国料理では、1卓6～8人の円卓を用いることが多く、出入り口から近いところに主客が座る。",
+      "error_span": "中国料理では、1卓6～8人の円卓を用いることが多く、出入り口から近いところに主客が座る。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "西洋料理では、飲み物は客の右側から給仕し、料理は原則として、左側から給仕する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "～",
+      "meaning": "数値の範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "4番"
+    }
+  ]
+}

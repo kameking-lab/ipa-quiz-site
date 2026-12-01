@@ -1,0 +1,236 @@
+{
+  "question_id": "chori-nagano-2026-annual-gakka-q22",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.nagano.lg.jp/shokusei/sangyo/shiken/chorishi/documents/8chtest.pdf#page=7",
+    "answer_url": "https://www.pref.nagano.lg.jp/shokusei/sangyo/shiken/chorishi/documents/8chseitou.pdf#page=1",
+    "law_reference_date": "2026-09-16"
+  },
+  "original": {
+    "prompt": "次の各世代の栄養に関する記述のうち、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "幼児期に良い食習慣を育てることは、一生の健康に役立つので、多様な食品を使ったバランスの良い献立を薄味で与える。"
+      },
+      {
+        "label_official": "2",
+        "text": "思春期は、乳幼児とならんで変化の激しい時期であるため、栄養の役割は大切であり、特に、たんぱく質、カルシウム、鉄が多く必要とされる。"
+      },
+      {
+        "label_official": "3",
+        "text": "成人期の食生活で重要なことは、生活習慣病の発症や重症化を予防することである。"
+      },
+      {
+        "label_official": "4",
+        "text": "高齢期には、そしゃく力・歯の機能が低下するので、飲み込みやすく、消化のよいものを工夫して与える。また、味覚が鈍くなるので、味付けはなるべく濃くする。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "各世代の栄養に関する記述のうち、誤っているものはどれか。一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。各世代の栄養。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の各世代の栄養に関する記述のうち、誤っているものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。幼児期に良い食習慣を育てることは、一生の健康に役立つので、多様な食品を使ったバランスの良い献立を薄味で与える。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。思春期は、乳幼児とならんで変化の激しい時期であるため、栄養の役割は大切であり、特に、たんぱく質、カルシウム、鉄が多く必要とされる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。成人期の食生活で重要なことは、生活習慣病の発症や重症化を予防することである。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。高齢期には、そしゃく力、歯の機能が低下するので、飲み込みやすく、消化のよいものを工夫して与える。また、味覚が鈍くなるので、味付けはなるべく濃くする。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "各世代の栄養に関する記述のうち、誤っているものはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。高齢期の食事はなるべく濃い味にする、という説明が誤りです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、食べやすく工夫すると同時に味を濃くするという説明です。食べにくさへの工夫は大切ですが、濃い味に頼ると塩分が多くなるため、だしや香りも利用します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、幼児に多様な食品を薄味で与えることです。この時期の食経験は、食習慣を身につける機会になります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、思春期にたんぱく質、カルシウム、鉄が多く必要としています。体の組織や骨が発達する時期だからです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、成人期の生活習慣病予防です。発症を防ぐだけでなく、進行を抑えることも食生活の目的になります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "かみにくさへの対策は形や硬さで考えます。味を濃くすることとは別です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "幼児期に良い食習慣を育てることは、一生の健康に役立つので、多様な食品を使ったバランスの良い献立を薄味で与える。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "思春期は、乳幼児とならんで変化の激しい時期であるため、栄養の役割は大切であり、特に、たんぱく質、カルシウム、鉄が多く必要とされる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "成人期の食生活で重要なことは、生活習慣病の発症や重症化を予防することである。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "高齢期には、そしゃく力・歯の機能が低下するので、飲み込みやすく、消化のよいものを工夫して与える。また、味覚が鈍くなるので、味付けはなるべく濃くする。",
+      "error_span": "高齢期には、そしゃく力・歯の機能が低下するので、飲み込みやすく、消化のよいものを工夫して与える。また、味覚が鈍くなるので、味付けはなるべく濃くする。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "・",
+      "meaning": "語や項目の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "4番"
+    }
+  ]
+}

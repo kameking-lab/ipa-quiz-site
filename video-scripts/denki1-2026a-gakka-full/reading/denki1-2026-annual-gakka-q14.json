@@ -1,0 +1,225 @@
+{
+  "question_id": "denki1-2026-annual-gakka-q14",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.fcip-shiken.jp/pdf/r08_1dg_mondai.pdf#page=9",
+    "answer_url": "https://www.fcip-shiken.jp/pdf/r08_1dg_mondai.pdf#page=44"
+  },
+  "original": {
+    "prompt": "風力発電に関する記述として，最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "プロペラ形風車は，風速変動に対する回転速度の制御が容易である。"
+      },
+      {
+        "label_official": "2",
+        "text": "ダリウス形風車は，垂直軸形のため，風向の変化に対して姿勢を変える必要がない。"
+      },
+      {
+        "label_official": "3",
+        "text": "ピッチ制御装置は，風車ロータ回転面を風向に追従させる装置である。"
+      },
+      {
+        "label_official": "4",
+        "text": "ナセルは，水平軸形風車においてタワーの上部に配置され，動力伝達装置，発電機，制御装置等を格納するもの及びその内容物の総称である。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "風力発電に関する記述として、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。風力発電。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "風力発電に関する記述として、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。プロペラ形風車は、風速変動に対する回転速度の制御が容易である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ダリウス形風車は、垂直軸形のため、風向の変化に対して姿勢を変える必要がない。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ピッチ制御装置は、風車ロータ回転面を風向に追従させる装置である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ナセルは、水平軸形風車においてタワーの上部に配置され、動力伝達装置、発電機、制御装置等を格納するもの及びその内容物の総称である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "風力発電に関する記述として、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。ピッチ制御で風向にロータを向けるという記述です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、ピッチ制御で風車の回転面を風に向けるとしています。風向きに合わせて風車の向きを変えるのはヨー制御です。ピッチ制御は、羽根自体の角度を変え、風から受け取る力を調節します。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。プロペラ形風車で回転速度を制御しやすいという記述です。羽根の角度や発電機側の調節を使えます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。ダリウス形は風向きで向きを変えないという記述です。軸が垂直で、水平面のどの向きからも風を受けられます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。ナセルは塔の上にあり、発電機や動力を伝える装置などを収める部分です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "風車の向きはヨー、羽根の角度はピッチです。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "プロペラ形風車は，風速変動に対する回転速度の制御が容易である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "ダリウス形風車は，垂直軸形のため，風向の変化に対して姿勢を変える必要がない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ピッチ制御装置は，風車ロータ回転面を風向に追従させる装置である。",
+      "error_span": "ピッチ制御装置は，風車ロータ回転面を風向に追従させる装置である。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "ナセルは，水平軸形風車においてタワーの上部に配置され，動力伝達装置，発電機，制御装置等を格納するもの及びその内容物の総称である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "風車の制御",
+      "rows": [
+        [
+          "ヨー",
+          "風向きに合わせて回転面を向ける"
+        ],
+        [
+          "ピッチ",
+          "羽根の角度を変える"
+        ],
+        [
+          "垂直軸形",
+          "水平面の風向きに合わせた向き変更が不要"
+        ]
+      ],
+      "caption": "何の向きを変えるかを区別",
+      "after_segment": "reason-main"
+    }
+  ]
+}

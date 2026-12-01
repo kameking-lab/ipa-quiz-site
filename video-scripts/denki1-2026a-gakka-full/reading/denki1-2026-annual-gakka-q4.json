@@ -1,0 +1,233 @@
+{
+  "question_id": "denki1-2026-annual-gakka-q4",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.fcip-shiken.jp/pdf/r08_1dg_mondai.pdf#page=4",
+    "answer_url": "https://www.fcip-shiken.jp/pdf/r08_1dg_mondai.pdf#page=44"
+  },
+  "original": {
+    "prompt": "内部抵抗rᵥ，最大目盛が1 Vの電圧計に，直列抵抗器Rₘ₁，Rₘ₂を図のように接続して測定範囲を拡大した。b及びcの端子で測定した場合のそれぞれの電圧計の最大指示値Vb及びVcの値〔V〕の組合せとして，適当なものはどれか。（各選択肢はVb／Vcの順）",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "3  V　　 5  V"
+      },
+      {
+        "label_official": "2",
+        "text": "3  V　　10  V"
+      },
+      {
+        "label_official": "3",
+        "text": "5  V　　10  V"
+      },
+      {
+        "label_official": "4",
+        "text": "5  V　　15  V"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "端子ビーとシーでの電圧計の最大指示値の組合せとして、適当なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。電圧計の倍率器。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "直流電圧計の内部抵抗は2000オームです。プラス端子から電圧計を通ると端子エー、4000オームの抵抗を通ると端子ビー、さらに14000オームの抵抗を通ると端子シーです。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "内部抵抗アールの添字ブイ、最大目盛が1ボルトの電圧計に、直列抵抗器アールの添字エム1とアールの添字エム2を接続して測定範囲を拡大した。ビー及びシーの端子で測定した場合の電圧計の最大指示値、ブイの添字ビーとブイの添字シーの組合せとして、適当なものはどれか。単位はボルトで、選択肢はビー、シーの順。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ビーで3ボルト、シーで5ボルト。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ビーで3ボルト、シーで10ボルト。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ビーで5ボルト、シーで10ボルト。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ビーで5ボルト、シーで15ボルト。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "端子ビーとシーでの電圧計の最大指示値の組合せとして、適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。端子ビーが3ボルト、端子シーが10ボルトです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、ビーが3ボルト、シーが10ボルトです。計器は内部抵抗2000オームで、1ボルトで最大を指します。1を2000で割ると、最大を指す電流は0.5ミリアンペアです。ビーまでの抵抗は2000と4000を足して6000オーム。シーまでは14000を足して2万オームです。どちらも0.5ミリアンペアを掛けて、3ボルトと10ボルトです。1番。ビー3ボルト、シー5ボルトの組合せです。ビーは合いますが、シーまでの2万オームに対応するのは10ボルトです。3番。ビー5ボルト、シー10ボルトの組合せです。シーは合い、ビーは6000オームなので3ボルトです。4番。ビー5ボルト、シー15ボルトでは、どちらも端子までの抵抗に同じ電流を掛けた値と異なります。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "端子までの抵抗の合計に、最大目盛を指すときの電流を掛けます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "3  V　　 5  V",
+      "error_span": "3  V　　 5  V",
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "3  V　　10  V",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "5  V　　10  V",
+      "error_span": "5  V　　10  V",
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "5  V　　15  V",
+      "error_span": "5  V　　15  V",
+      "reason_mode": "brief",
+      "covered_by": "reason-main"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "電圧計の測定範囲",
+      "rows": [
+        [
+          "計器の最大電流",
+          "1 V ÷ 2,000 Ω = 0.5 mA"
+        ],
+        [
+          "bまで",
+          "2,000 Ω + 4,000 Ω = 6,000 Ω"
+        ],
+        [
+          "cまで",
+          "6,000 Ω + 14,000 Ω = 20,000 Ω"
+        ],
+        [
+          "最大の指示値",
+          "bは3 V、cは10 V"
+        ]
+      ],
+      "caption": "最大を指す電流は同じ",
+      "progressive": true,
+      "pinned_numbers": [
+        "1 V",
+        "2,000 Ω",
+        "0.5 mA",
+        "4,000 Ω",
+        "6,000 Ω",
+        "14,000 Ω",
+        "20,000 Ω",
+        "3 V",
+        "10 V"
+      ],
+      "after_segment": "reason-main"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/denki1/2026/q4-official-figure.png"
+  ]
+}

@@ -1,0 +1,267 @@
+{
+  "question_id": "gas-kou-2026-technology-q6",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jia-page.or.jp/files/user/doc/exam/q_kou_R8.pdf",
+    "answer_url": "https://www.jia-page.or.jp/files/user/doc/exam/a_kou_R8.pdf",
+    "question_path": "data/questions/gas/kou/ready.json"
+  },
+  "original": {
+    "prompt": "製造設備の保安、防災に関する次の記述のうち、誤っているものはいくつあるか。\nイ　ベントスタックは、発生するふく射熱が周囲に障害を与えないよう適切な措置を講ずる必要がある。\nロ　遮断装置は、誤操作を防止し、かつ確実に操作することができる措置を講ずる必要がある。\nハ　埋設されていない液化ガス用貯槽であって貯蔵能力が500t(特定事業所に設置される場合にあっては1000t)以上のものには、適切な防液堤を設置しなければならない。\nニ　気化装置には、液化ガスが液体のまま気化装置から先へ流出することを防止する逆流防止装置が必要である。\nホ　台風接近時は徐々に気圧が低下し、相対的にLNG貯槽内の圧力は低下するため、事前に貯槽内の圧力を上げておく。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1個"
+      },
+      {
+        "label_official": "2",
+        "text": "2個"
+      },
+      {
+        "label_official": "3",
+        "text": "3個"
+      },
+      {
+        "label_official": "4",
+        "text": "4個"
+      },
+      {
+        "label_official": "5",
+        "text": "5個"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "製造設備の保安、防災について、誤っているものはいくつあるか。",
+    "direction": "incorrect",
+    "selection": "count"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。製造設備の保安と防災。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "製造設備の保安、防災に関する次の記述のうち、誤っているものはいくつあるか。イ、ベントスタックは、発生するふく射熱が周囲に障害を与えないよう適切な措置を講ずる必要がある。ロ、遮断装置は、誤操作を防止し、かつ確実に操作することができる措置を講ずる必要がある。ハ、埋設されていない液化ガス用貯槽であって貯蔵能力が500ティー、特定事業所に設置される場合にあっては1000ティー、以上のものには、適切な防液堤を設置しなければならない。ニ、気化装置には、液化ガスが液体のまま気化装置から先へ流出することを防止する逆流防止装置が必要である。ホ、台風接近時は徐々に気圧が低下し、相対的にエルエヌジー貯槽内の圧力は低下するため、事前に貯槽内の圧力を上げておく。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、1個。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、2個。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、3個。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、4個。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、5個。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "製造設備の保安、防災について、誤っているものはいくつあるか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。イ、ハ、ニ、ホの4つが誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "イは放散するベントスタックにも、燃焼の熱への対策が要るとしました。燃やす設備はフレアスタックです。ロの遮断装置は誤操作を防ぎ、確実に動かせるようにする内容で正しいです。ハの防液堤は、漏れた液の拡大を防ぐ囲いで、対象となる容量基準は事業所の区分で異なります。ニの気化装置で止めたいのは、液が気化せずに流れ出ることです。ホは外の気圧が下がるときに内圧を上げる内容でした。外側の圧力が下がれば、内外の圧力差はもともと大きくなります。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-11",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "放散、燃焼、液の流出防止、貯槽の圧力管理は、それぞれ目的が違います。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1個",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "2個",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "3個",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "4個",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "5個",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-10"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "イ",
+      "meaning": "記述のラベル",
+      "reading": "イ、"
+    },
+    {
+      "literal": "ロ",
+      "meaning": "記述のラベル",
+      "reading": "ロ、"
+    },
+    {
+      "literal": "ハ",
+      "meaning": "記述のラベル",
+      "reading": "ハ、"
+    },
+    {
+      "literal": "ニ",
+      "meaning": "記述のラベル",
+      "reading": "ニ、"
+    },
+    {
+      "literal": "ホ",
+      "meaning": "記述のラベル",
+      "reading": "ホ、"
+    },
+    {
+      "literal": "t",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "ティー"
+    },
+    {
+      "literal": "LNG",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "エルエヌジー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "ベントスタックとフレアスタック",
+      "caption": "ガスをどう処理するかで区別",
+      "rows": [
+        [
+          "ベントスタック",
+          "ガスを放散する"
+        ],
+        [
+          "フレアスタック",
+          "ガスを燃やす。燃焼の放射熱に備える"
+        ]
+      ],
+      "after_segment": "reason-10"
+    }
+  ]
+}

@@ -1,0 +1,264 @@
+{
+  "question_id": "denki1-2026-annual-gakka-q75",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.fcip-shiken.jp/pdf/r08_1dg_mondai.pdf#page=37",
+    "answer_url": "https://www.fcip-shiken.jp/pdf/r08_1dg_mondai.pdf#page=44"
+  },
+  "original": {
+    "prompt": "監視カメラ設備の施工に関する記述として，最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "屋外カメラのハウジングは，水などの浸入に対する保護等級として，IP 66 のものを使用した。"
+      },
+      {
+        "label_official": "2",
+        "text": "ネットワークカメラ( IP カメラ )の信号線は，専用のコンバータを用いて既設の同軸ケーブルを流用した。"
+      },
+      {
+        "label_official": "3",
+        "text": "ネットワークカメラ( IP カメラ )には，PoE タイプのスイッチングハブからLANケーブルを用いて電力を供給した。"
+      },
+      {
+        "label_official": "4",
+        "text": "屋外カメラの雷保護として，信号ケーブル及び電源ケーブルの監視装置本体側のみにサージ防護デバイス( SPD )を設けた。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "監視カメラ設備の施工に関する記述として、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問75。監視カメラ施工。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "監視カメラ設備の施工に関する記述として、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。屋外カメラのハウジングは、水などの浸入に対する保護等級として、アイ、ピー、66、のものを使用した。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ネットワークカメラ、アイ、ピー、カメラ、の信号線は、専用のコンバータを用いて既設の同軸ケーブルを流用した。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ネットワークカメラ、アイ、ピー、カメラ、には、ピー、オー、イー、タイプのスイッチングハブからランケーブルを用いて電力を供給した。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。屋外カメラの雷保護として、信号ケーブル及び電源ケーブルの監視装置本体側のみにサージ防護デバイス、エス、ピー、ディー、を設けた。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "監視カメラ設備の施工に関する記述として、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。サージ防護デバイスを監視装置側だけに付けることです。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、屋外カメラの雷対策を監視装置の側だけで行うとしています。雷で一時的な高電圧が生じると、信号線や電源線を伝わって屋外のカメラや屋内の機器に届きます。守る機器の位置と侵入経路を見て、カメラ側も含めて防護を考えます。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。屋外の容器をアイピー66にするという記述です。ほこりの侵入や強い噴流水に対する保護がある等級です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。専用の変換器で既設の同軸線をネットワーク信号に使うという記述です。変換器が対応していれば利用できます。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。ピーオーイー対応のハブから通信ケーブルで給電するという記述です。対応するカメラに、通信と電力を同じ線で届けられます。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "雷対策は、守る機器と過電圧が伝わる経路を合わせて確認します。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "屋外カメラのハウジングは，水などの浸入に対する保護等級として，IP 66 のものを使用した。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "ネットワークカメラ( IP カメラ )の信号線は，専用のコンバータを用いて既設の同軸ケーブルを流用した。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "ネットワークカメラ( IP カメラ )には，PoE タイプのスイッチングハブからLANケーブルを用いて電力を供給した。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "屋外カメラの雷保護として，信号ケーブル及び電源ケーブルの監視装置本体側のみにサージ防護デバイス( SPD )を設けた。",
+      "error_span": "屋外カメラの雷保護として，信号ケーブル及び電源ケーブルの監視装置本体側のみにサージ防護デバイス( SPD )を設けた。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "IP",
+      "meaning": "英字・略号",
+      "reading": "アイ、ピー"
+    },
+    {
+      "literal": "LAN",
+      "meaning": "略号",
+      "reading": "ラン"
+    },
+    {
+      "literal": "PoE",
+      "meaning": "英字・略号",
+      "reading": "ピー、オー、イー"
+    },
+    {
+      "literal": "SPD",
+      "meaning": "英字・略号",
+      "reading": "エス、ピー、ディー"
+    },
+    {
+      "literal": "IP66",
+      "meaning": "英字・略号",
+      "reading": "アイ、ピー、6、6"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "屋外監視カメラの施工",
+      "rows": [
+        [
+          "容器",
+          "IP66は防じんと強い噴流水への保護"
+        ],
+        [
+          "既設同軸",
+          "対応する変換器で伝送"
+        ],
+        [
+          "PoE",
+          "通信ケーブル経由で給電"
+        ],
+        [
+          "雷対策",
+          "監視装置側と屋外の機器側を検討"
+        ]
+      ],
+      "caption": "信号線と電源線の両方を確認",
+      "after_segment": "reason-main"
+    }
+  ]
+}

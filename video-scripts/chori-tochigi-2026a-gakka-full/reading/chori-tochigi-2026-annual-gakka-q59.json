@@ -1,0 +1,267 @@
+{
+  "question_id": "chori-tochigi-2026-annual-gakka-q59",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.tochigi.lg.jp/e07/documents/r8chouri_mondai.pdf#page=17",
+    "answer_url": "https://www.pref.tochigi.lg.jp/e07/documents/r8chouri_kaitou.pdf#page=1",
+    "law_reference_date": "2026-08-05"
+  },
+  "original": {
+    "prompt": "次の西洋料理とその食材・料理（例）の組合せのうち、正しいものはどれか。西洋料理 食材・料理（例）",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "ギリシャ料理 ― ムサカ・タラモサラダ"
+      },
+      {
+        "label_official": "イ",
+        "text": "フランス料理 ― ピロシキ・ボルシチ"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ロシア料理 ― ガスパチョ・パエリア"
+      },
+      {
+        "label_official": "エ",
+        "text": "スペイン料理 ― エスカルゴ・キッシュ"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "西洋料理とその食材、料理、例、の組合せのうち、正しいものはどれか。一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問59。西洋料理と食材。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の西洋料理とその食材、料理、例、の組合せのうち、正しいものはどれか。西洋料理食材、料理、例。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。西洋料理はギリシャ料理。食材や料理の例はムサカ、タラモサラダ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。西洋料理はフランス料理。食材や料理の例はピロシキ、ボルシチ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。西洋料理はロシア料理。食材や料理の例はガスパチョ、パエリア。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。西洋料理はスペイン料理。食材や料理の例はエスカルゴ、キッシュ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "西洋料理とその食材、料理、例、の組合せのうち、正しいものはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。ムサカとタラモサラダはギリシャ料理の組合せです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、ギリシャとムサカ、タラモサラダです。ムサカはなすなどを重ねて焼く料理で、タラモサラダは魚卵を使います。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、ロシアとガスパチョ、パエリアです。冷たいスープのガスパチョも、米料理のパエリアも、スペインと結びつきます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、スペインとエスカルゴ、キッシュです。食用のかたつむりの料理や、卵液を入れて焼くキッシュはフランス料理で知られます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "国名だけで覚えず、なすの重ね焼き、冷たいスープ、米料理といった中身を手がかりにします。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "ギリシャ料理 ― ムサカ・タラモサラダ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "フランス料理 ― ピロシキ・ボルシチ",
+      "error_span": "フランス料理 ― ピロシキ・ボルシチ",
+      "reason_mode": "brief",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "ロシア料理 ― ガスパチョ・パエリア",
+      "error_span": "ロシア料理 ― ガスパチョ・パエリア",
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "スペイン料理 ― エスカルゴ・キッシュ",
+      "error_span": "スペイン料理 ― エスカルゴ・キッシュ",
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "語や項目の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "(",
+      "meaning": "補足の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "補足の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": " ",
+      "meaning": "文字間の空白",
+      "reading": ""
+    },
+    {
+      "literal": "ア",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "ア"
+    },
+    {
+      "literal": "イ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "イ"
+    },
+    {
+      "literal": "ウ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "ウ"
+    },
+    {
+      "literal": "エ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "エ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "料理名と関係する国",
+      "rows": [
+        [
+          "ギリシャ",
+          "ムサカ、タラモサラダ"
+        ],
+        [
+          "スペイン",
+          "ガスパチョ、パエリア"
+        ],
+        [
+          "フランス",
+          "エスカルゴ、キッシュ"
+        ]
+      ],
+      "caption": "料理の形や材料も手がかりにする"
+    }
+  ]
+}

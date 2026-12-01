@@ -1,0 +1,285 @@
+{
+  "question_id": "kankoji1-2026-september-mondai-a-q22",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907k_mondaia.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907k_seitou.pdf",
+    "paper_page": 12
+  },
+  "original": {
+    "prompt": "在室人員 30 人の居室の二酸化炭素濃度を 1.0 × 10⁻³ m³/m³ 以下に保つために、必要な最小換気量として、適当なものはどれか。ただし、外気中の二酸化炭素濃度は 0.4 × 10⁻³ m³/m³、人体からの二酸化炭素発生量は 0.02 m³/（h・人）とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "600 m³/h"
+      },
+      {
+        "label_official": "2",
+        "text": "800 m³/h"
+      },
+      {
+        "label_official": "3",
+        "text": "1,000 m³/h"
+      },
+      {
+        "label_official": "4",
+        "text": "1,200 m³/h"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "必要換気量について、適当なものはどれか。一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。必要換気量。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "在室人員30人の居室の二酸化炭素濃度を1点ゼロかける10のマイナス3乗立方メートル当たり立方メートル以下に保つために、必要な最小換気量として、適当なものはどれか。ただし、外気中の二酸化炭素濃度はゼロ点ヨンかける10のマイナス3乗立方メートル当たり立方メートル、人体からの二酸化炭素発生量はゼロ点ゼロニ1人1時間当たり立方メートルとする。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。600立方メートル毎時。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。800立方メートル毎時。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。1000立方メートル毎時。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。1200立方メートル毎時。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "必要換気量について、適当なものはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。必要な最小換気量は、毎時千立方メートルです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、毎時千立方メートルです。30人がいて、1人の二酸化炭素発生量は毎時0.02立方メートルです。全員で毎時0.6立方メートル。室内の上限0.001から外気の0.0004を引くと0.0006です。0.6を0.0006で割ると千になります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "外気にも二酸化炭素があるので、室内の上限をそのまま使わず、外気との濃度差で割ります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "600 m³/h",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "800 m³/h",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "1,000 m³/h",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "1,200 m³/h",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "0 × 10⁻³",
+      "meaning": "十の負のべき",
+      "reading": "0かける10のマイナス3乗"
+    },
+    {
+      "literal": "4 × 10⁻³",
+      "meaning": "十の負のべき",
+      "reading": "4かける10のマイナス3乗"
+    },
+    {
+      "literal": "m³/(h・人)",
+      "meaning": "単位",
+      "reading": "1人1時間当たり立方メートル"
+    },
+    {
+      "literal": "m³/m³",
+      "meaning": "単位",
+      "reading": "立方メートル当たり立方メートル"
+    },
+    {
+      "literal": "1.0",
+      "meaning": "小数",
+      "reading": "1点ゼロ"
+    },
+    {
+      "literal": "0.4",
+      "meaning": "小数",
+      "reading": "ゼロ点ヨン"
+    },
+    {
+      "literal": "0.02",
+      "meaning": "小数",
+      "reading": "ゼロ点ゼロニ"
+    },
+    {
+      "literal": " ",
+      "meaning": "文字間の空白",
+      "reading": ""
+    },
+    {
+      "literal": "m³/h",
+      "meaning": "単位",
+      "reading": "立方メートル毎時"
+    },
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "1,",
+      "meaning": "桁区切りを含む数字",
+      "reading": "1"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "calc",
+      "title": "二酸化炭素の濃度から換気量を求める",
+      "caption": "外気にも含まれる分を差し引く",
+      "rows": [
+        [
+          "全員の発生量",
+          "0.02 × 30 ＝ 0.6 m³/h"
+        ],
+        [
+          "外気との濃度差",
+          "0.001 − 0.0004 ＝ 0.0006"
+        ],
+        [
+          "必要換気量",
+          "0.6 ÷ 0.0006 ＝ 1,000 m³/h"
+        ]
+      ],
+      "pinned_numbers": [
+        "30人、1人あたり0.02 m³/h",
+        "室内の上限0.001 m³/m³",
+        "外気0.0004 m³/m³"
+      ]
+    }
+  ]
+}

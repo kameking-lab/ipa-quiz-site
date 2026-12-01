@@ -1,0 +1,231 @@
+{
+  "question_id": "zoen2-2026-late-gakka-q32",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/11/20261116z_mondaia.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/11/20261116z_seitou.pdf"
+  },
+  "original": {
+    "prompt": "移動式クレーンの作業に関する記述のうち，「労働安全衛生法」上，誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "移動式クレーン運転士免許を受けた者を，つり上げ荷重 4.9 t の移動式クレーンの運転の業務に就かせた。"
+      },
+      {
+        "label_official": "2",
+        "text": "移動式クレーンの運転について，一定の合図を定め，合図を行う者を指名して，その者に合図を行わせた。"
+      },
+      {
+        "label_official": "3",
+        "text": "つり上げ荷重1 t 未満の移動式クレーンの玉掛け業務を行う際，当該業務に関する安全のための特別の教育を修了した者を，当該業務に就かせた。"
+      },
+      {
+        "label_official": "4",
+        "text": "移動式クレーンを用いて定格荷重を超える荷をつり上げる際，鉄板を敷設した上で，フックの外れ止め装置を使用し，荷をつり上げた。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "移動式クレーンの作業について、労働安全衛生法上、誤っているものを一つ選びます。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問32。移動式クレーンの作業。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "移動式クレーンの作業に関する記述のうち、労働安全衛生法、上、誤っているものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。移動式クレーン運転士免許を受けた者を、つり上げ荷重、4.9トン、の移動式クレーンの運転の業務に就かせた。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。移動式クレーンの運転について、一定の合図を定め、合図を行う者を指名して、その者に合図を行わせた。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。つり上げ荷重1トン、未満の移動式クレーンの玉掛け業務を行う際、当該業務に関する安全のための特別の教育を修了した者を、当該業務に就かせた。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。移動式クレーンを用いて定格荷重を超える荷をつり上げる際、鉄板を敷設した上で、フックの外れ止め装置を使用し、荷をつり上げた。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "移動式クレーンの作業について、労働安全衛生法上、誤っているものを一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。移動式クレーンで、定格荷重を超える荷をつり上げた記述が誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "敷鉄板と外れ止めを使って、定格荷重を超える荷を上げる内容でした。定格荷重は、作業の条件で安全につれる荷の重さの限度です。鉄板は地面を支え、外れ止めはフックから荷が外れにくくします。これらで機械の定格荷重が増えることはありません。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は免許を持つ人が4.9トンのクレーンを運転する内容でした。移動式クレーン運転士の免許で、そのクレーンを運転できます。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は合図の方法と担当者を決める内容でした。運転者が同じ意味の合図を受けられるようにします。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番はつり上げ荷重1トン未満の機械の玉掛けに、特別教育の修了者を就かせる内容でした。玉掛けは、荷をつるためのロープなどを取り付ける作業です。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "クレーンで荷を持ち上げる前に、作業の条件に合う定格荷重を確認します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "移動式クレーン運転士免許を受けた者を，つり上げ荷重 4.9 t の移動式クレーンの運転の業務に就かせた。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "移動式クレーンの運転について，一定の合図を定め，合図を行う者を指名して，その者に合図を行わせた。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "つり上げ荷重1 t 未満の移動式クレーンの玉掛け業務を行う際，当該業務に関する安全のための特別の教育を修了した者を，当該業務に就かせた。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "定格荷重を超える荷",
+      "error_span": "定格荷重を超える荷",
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "t",
+      "meaning": "単位",
+      "reading": "トン"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "移動式クレーンの荷をつる条件",
+      "caption": "定格荷重の範囲で作業する",
+      "rows": [
+        [
+          "敷鉄板",
+          "設置する地面を支える"
+        ],
+        [
+          "外れ止め",
+          "フックから外れるのを防ぐ"
+        ],
+        [
+          "定格荷重",
+          "作業条件に応じた安全の上限"
+        ]
+      ],
+      "after_segment": "reason-9"
+    }
+  ]
+}

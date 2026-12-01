@@ -1,0 +1,320 @@
+{
+  "question_id": "gas-kou-2026-basic-q6",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jia-page.or.jp/files/user/doc/exam/q_kou_R8.pdf",
+    "answer_url": "https://www.jia-page.or.jp/files/user/doc/exam/a_kou_R8.pdf",
+    "question_path": "data/questions/gas/kou/ready.json"
+  },
+  "original": {
+    "prompt": "メタン及び水素が完全燃焼する反応(気体状態)の標準反応熱を、それぞれ－801kJ/mol、－242kJ/molとするとき、以下に示す反応の標準反応熱(kJ/mol)として、最も近い値はどれか。ただし、(g)は気体状態を示す。\nCO₂(g)＋4H₂(g)→CH₄(g)＋2H₂O(g)",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "－559"
+      },
+      {
+        "label_official": "2",
+        "text": "－167"
+      },
+      {
+        "label_official": "3",
+        "text": "167"
+      },
+      {
+        "label_official": "4",
+        "text": "559"
+      },
+      {
+        "label_official": "5",
+        "text": "1043"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "二酸化炭素と水素からメタンと水蒸気ができる反応の標準反応熱に、最も近い値はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。標準反応熱。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "メタン及び水素が完全燃焼する反応、気体状態、の標準反応熱を、それぞれマイナス801キロジュール毎モル、マイナス242キロジュール毎モルとするとき、以下に示す反応の標準反応熱、単位はキロジュール毎モル、として、最も近い値はどれか。ただし、化学式に付くジーは気体状態を示す。シーオーツー、気体、プラス、4エイチツー、気体。反応の矢印の先は、シーエイチフォー、気体、プラス、2エイチツーオー、気体。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、マイナス559。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、マイナス167。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、167。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、559。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、1043。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "二酸化炭素と水素からメタンと水蒸気ができる反応の標準反応熱に、最も近い値はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。標準反応熱は、マイナス167キロジュール毎モルです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "マイナス167という選択肢でした。条件は、メタンを燃やすと1モルでマイナス801、水素はマイナス242キロジュールです。目的の式はメタンを作る向きなので、メタンの燃焼を逆にし、プラス801にします。水素は4モル使うので、マイナス242を4倍し、マイナス968です。2つの反応式を足して共通の物質を両側から消すと、設問の式になります。熱も足して、801引く968でマイナス167です。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番はマイナス559です。水素の反応熱に、設問どおり4モル分の値を使うと、167の大きさになります。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番はプラス167です。反応熱の大きさは167ですが、水素側のマイナス968が大きいので、符号は負です。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は559です。この値はメタンの801から水素1モルの242を引くと出ます。必要なのは4モル分です。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は1043です。801と242の大きさを足した値で、反応を逆にしたときの符号と水素の係数が反映されていません。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "反応を反対にするなら熱の符号を変え、反応の量を変えるなら熱量も同じ倍数にします。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "－559",
+      "error_span": "－559",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "－167",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "167",
+      "error_span": "167",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "559",
+      "error_span": "559",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "1043",
+      "error_span": "1043",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-14"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "−",
+      "meaning": "減算",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "kJ/mol",
+      "meaning": "測定単位",
+      "reading": "キロジュール毎モル"
+    },
+    {
+      "literal": "mol",
+      "meaning": "測定単位",
+      "reading": "モル"
+    },
+    {
+      "literal": "+",
+      "meaning": "加算または正符号",
+      "reading": "プラス"
+    },
+    {
+      "literal": "=",
+      "meaning": "等号",
+      "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "反応式を組み替えた熱の計算",
+      "caption": "係数と符号を反応式に合わせる",
+      "rows": [
+        [
+          "メタンの燃焼を逆にする",
+          "−(−801) ＝ ＋801 kJ/mol"
+        ],
+        [
+          "水素の燃焼を4倍する",
+          "4 × (−242) ＝ −968 kJ/mol"
+        ],
+        [
+          "標準反応熱",
+          "801 − 968 ＝ −167 kJ/mol"
+        ]
+      ],
+      "pinned_numbers": [
+        "−801 kJ/mol（メタンの燃焼）",
+        "−242 kJ/mol（水素の燃焼）",
+        "4 mol（反応式の水素）"
+      ],
+      "progressive": true,
+      "after_segment": "reason-10"
+    }
+  ]
+}

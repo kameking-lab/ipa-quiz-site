@@ -1,0 +1,233 @@
+{
+  "question_id": "tsushin1-2026-september-mondai-a-q46",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907e_mondaia.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907e_seitou.pdf"
+  },
+  "original": {
+    "prompt": "レーダ雨量計に関する次の記述のうち，適当でないものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "目的とする観測範囲によって用いられる周波数は複数あり，きめ細かい観測を目的とする局地用レーダ雨量計には X バンドレーダが用いられる。"
+      },
+      {
+        "label_official": "2",
+        "text": "MP レーダ（マルチパラメータレーダ）は，落下中の雨滴がつぶれた形をしている性質を利用し，偏波間位相差から高精度に降雨強度を推定している。"
+      },
+      {
+        "label_official": "3",
+        "text": "山岳でレーダの電波が遮へいされることを回避するため，アンテナを複数の仰角で回転させて観測しているため，仰角やレーダの設置標高により遠方での観測高度が異なる。"
+      },
+      {
+        "label_official": "4",
+        "text": "C バンドレーダは，降雨減衰が X バンドレーダに比べて大きく，強い降水があると観測不能となる領域が発生するが，複数のレーダによるネットワークを構築しカバーしている。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "レーダ雨量計に関する次の記述のうち、適当でないものはどれか。一つ選びます。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問46。レーダ雨量計。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "レーダ雨量計に関する次の記述のうち、適当でないものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。目的とする観測範囲によって用いられる周波数は複数あり、きめ細かい観測を目的とする局地用レーダ雨量計には、エックス、バンドレーダが用いられる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エムピー、レーダ、マルチパラメータレーダ、は、落下中の雨滴がつぶれた形をしている性質を利用し、偏波間位相差から高精度に降雨強度を推定している。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。山岳でレーダの電波が遮へいされることを回避するため、アンテナを複数の仰角で回転させて観測しているため、仰角やレーダの設置標高により遠方での観測高度が異なる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。シー、バンドレーダは、降雨減衰が、エックス、バンドレーダに比べて大きく、強い降水があると観測不能となる領域が発生するが、複数のレーダによるネットワークを構築しカバーしている。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "レーダ雨量計に関する次の記述のうち、適当でないものはどれか。一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。雨で電波が弱まりやすいのは、シーバンドよりエックスバンドです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "「シーバンドはエックスバンドより降雨減衰が大きい」が誤りです。エックスバンドの方が波長が短く、雨で電波が弱くなる影響を受けやすいです。シーバンドはその影響が比較的小さく、広域観測に使われます。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番のエックスバンドは、狭い範囲の雨を細かくとらえる局地観測に使います。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番のマルチパラメータレーダは、雨滴が横につぶれやすい性質を利用します。電波の振れ方を変えて測り、雨の強さを推定します。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の仰角はアンテナを上に向ける角度です。角度を変えると、山を避けたり、別の高さを観測したりできます。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "短い波長は局地の雨を細かく見やすい一方、強い雨を通ると弱くなりやすいです。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "目的とする観測範囲によって用いられる周波数は複数あり，きめ細かい観測を目的とする局地用レーダ雨量計には X バンドレーダが用いられる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "MP レーダ（マルチパラメータレーダ）は，落下中の雨滴がつぶれた形をしている性質を利用し，偏波間位相差から高精度に降雨強度を推定している。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "山岳でレーダの電波が遮へいされることを回避するため，アンテナを複数の仰角で回転させて観測しているため，仰角やレーダの設置標高により遠方での観測高度が異なる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "X バンドレーダに比べて大きく",
+      "error_span": "X バンドレーダに比べて大きく",
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "X",
+      "meaning": "英字・式・略語の読み",
+      "reading": "エックス"
+    },
+    {
+      "literal": "MP",
+      "meaning": "英字・式・略語の読み",
+      "reading": "エムピー"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字・式・略語の読み",
+      "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "雨量レーダに使う波長の違い",
+      "caption": "エックスバンドの方が雨による減衰が大きい",
+      "rows": [
+        [
+          "Xバンド",
+          "局地を細かく観測"
+        ],
+        [
+          "Cバンド",
+          "減衰が比較的小さく、広域観測に向く"
+        ]
+      ],
+      "after_segment": "reason-9"
+    }
+  ]
+}

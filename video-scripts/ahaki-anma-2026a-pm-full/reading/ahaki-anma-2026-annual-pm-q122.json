@@ -1,0 +1,242 @@
+{
+  "question_id": "ahaki-anma-2026-annual-pm-q122",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://ahaki.or.jp/wordpress/wp-content/uploads/mondai_34_anma_pm.pdf",
+    "answer_url": "https://ahaki.or.jp/examination/data/seito_34_a.html",
+    "question_path": "data/questions/ahaki/ahaki-anma-2026.json"
+  },
+  "original": {
+    "prompt": "次の症例で今後絞扼される可能性が最も高い神経はどれか。\n「18 歳の男性。10 歳のときに柔道の試合で左の上腕骨外側顆骨折の既往がある。年齢とともに同側の外反肘が進行している。」",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "正中神経"
+      },
+      {
+        "label_official": "2",
+        "text": "尺骨神経"
+      },
+      {
+        "label_official": "3",
+        "text": "橈骨神経"
+      },
+      {
+        "label_official": "4",
+        "text": "内側前腕皮神経"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "次の症例で今後絞扼される可能性が最も高い神経はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問122。症例と神経の絞扼。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の症例で今後絞扼される可能性が最も高い神経はどれか。18歳の男性。10歳のときに柔道の試合で左の上腕骨外側顆骨折の既往がある。年齢とともに同側の外反肘が進行している。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、正中神経。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、尺骨神経。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、橈骨神経。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、内側前腕皮神経。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "次の症例で今後絞扼される可能性が最も高い神経はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。ひじの内側を通る尺骨神経が、外反の進行で引っ張られます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "尺骨神経です。外反肘は、ひじを伸ばしたとき前腕が体の外側へ強く開く形です。ひじの内側を通る尺骨神経は、変形が進むと引き伸ばされたり圧迫されたりします。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の正中神経は、主にひじの前面を通って前腕へ向かいます。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の橈骨神経は、ひじの外側寄りから前腕へ向かいます。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の内側前腕皮神経は、前腕の内側の皮膚の感覚を伝えます。この変形で負担がかかる代表は尺骨神経です。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "骨折から年数が経ってひじの形が変わると、内側の尺骨神経に負担がかかります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "正中神経",
+      "error_span": "正中神経",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "尺骨神経",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-9"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "橈骨神経",
+      "error_span": "橈骨神経",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "内側前腕皮神経",
+      "error_span": "内側前腕皮神経",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "外反肘で負担を受ける神経",
+      "caption": "骨折から年数が経って現れることがある",
+      "rows": [
+        [
+          "ひじの形",
+          "前腕が外に開く"
+        ],
+        [
+          "内側を通る神経",
+          "尺骨神経"
+        ],
+        [
+          "生じる負担",
+          "引っ張りや圧迫"
+        ]
+      ],
+      "after_segment": "reason-9"
+    }
+  ]
+}

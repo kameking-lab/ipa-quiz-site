@@ -1,0 +1,140 @@
+{
+  "question_id": "sogo-ryoko-2026-yakkan-q27",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://static.jata-net.or.jp/wp/wp-content/uploads/2026/11/r8-exam-questions-02.pdf#page=11",
+    "answer_url": "https://static.jata-net.or.jp/wp/wp-content/uploads/2026/11/r8-exam-answers.pdf",
+    "law_reference_date": "2026-08-01"
+  },
+  "original": {
+    "prompt": "受託手荷物は、その旅客の搭乗する航空機で運送するが、搭載量の関係その他やむを得ない事由があるときは、当該手荷物の搭載可能な航空機によって、運送することがある。",
+    "conditions": [
+      "日本航空の国内旅客運送約款に照らし、記述が正しい場合はエー、誤っている場合はビーを一つ選びます。"
+    ],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "正しい"
+      },
+      {
+        "label_official": "b",
+        "text": "誤っている"
+      }
+    ],
+    "answer_official_label": "a"
+  },
+  "ask": {
+    "text": "日本航空の国内旅客運送約款で、受託手荷物の運送便の記述が正しいか、誤っているかを一つ選べ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問27。国内線の受託手荷物の運送便。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "日本航空の国内旅客運送約款に照らし、記述が正しい場合はエー、誤っている場合はビーを一つ選びます。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "受託手荷物は、その旅客の搭乗する航空機で運送するが、搭載量の関係その他やむを得ない事由があるときは、当該手荷物の搭載可能な航空機によって、運送することがある。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-a",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー。正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "choice-b",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー。誤っている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "日本航空の国内旅客運送約款で、受託手荷物の運送便の記述が正しいか、誤っているかを一つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-a",
+      "role": "reveal",
+      "source_ref": "choices[a]",
+      "say": "正解はエー。正しい記述です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "問題は、預けた荷物を旅客と同じ飛行機で運べないことがある、という記述です。通常は同じ飛行機で運びます。ただし積める量の都合など、やむを得ない理由があれば、その荷物を積める別の飛行機で運ぶ場合があります。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "預けた荷物の輸送は、旅客と同じ便が原則で、積めない事情があれば例外があります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "correct",
+      "judgement_span": "正しい",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason"
+      ]
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "誤っている",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "日本航空の国内旅客運送約款の国内線の受託手荷物の運送便に関する規定",
+      "source": "https://www.jal.co.jp/jp/ja/dom/carriage/"
+    }
+  ],
+  "visuals": []
+}

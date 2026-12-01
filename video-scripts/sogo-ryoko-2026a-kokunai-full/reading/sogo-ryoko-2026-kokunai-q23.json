@@ -1,0 +1,363 @@
+{
+  "question_id": "sogo-ryoko-2026-kokunai-q23",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://static.jata-net.or.jp/wp/wp-content/uploads/2026/11/r8-exam-questions-03.pdf",
+    "answer_url": "https://static.jata-net.or.jp/wp/wp-content/uploads/2026/11/r8-exam-answers.pdf",
+    "law_reference_date": "2026-08-01"
+  },
+  "original": {
+    "prompt": "以下の行程（日帰り）を標準的装備の大型車で運行するとき、1 台あたりの貸切バスの運賃・料金の合計額で正しいものは次のうちどれか。\n\n[行程]\n\n|  |  | 時刻 | 距離 |\n| --- | --- | --- | --- |\n| 出庫 → 配車地 | 回送 | 17:00 → 17:30 | 15km |\n| 配車地 → 帰着地 | 旅客乗車走行・待機 | 17:30 → 21:30 | 80km |\n| 帰着地 → 帰庫 | 回送 | 21:30 → 22:00 | 15km |\n\n※「一般貸切旅客自動車運送事業の運賃・料金の変更命令について（令和 5 年 8 月 25 日付関東運輸局長公示、令和 7 年 9 月 26 日改正）」によるものとする。\n\n※運賃は時間・キロ併用制運賃とする。\n\n※時間制運賃（ 1 時間あたり）8,000 円とする。\n\n※キロ制運賃（ 1 km あたり）170 円とする。\n\n※運賃の割引、運賃・料金の消費税計算は行わないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "時間制運賃 8,000 円× 5 時間＝40,000 円 ①キロ制運賃 170 円×110 km＝18,700 円 ②深夜早朝運行料金 (8,000 円×20 ％)× 1 時間＝1,600 円 ③①＋②＋③＝ 60,300 円"
+      },
+      {
+        "label_official": "b",
+        "text": "時間制運賃 8,000 円× 5 時間＝40,000 円 ①キロ制運賃 170 円×110 km＝18,700 円 ②深夜早朝運行料金 (8,000 円×50 ％)× 1 時間＝4,000 円 ③①＋②＋③＝ 62,700 円"
+      },
+      {
+        "label_official": "c",
+        "text": "時間制運賃 8,000 円× 7 時間＝56,000 円 ①キロ制運賃 170 円×110 km＝18,700 円 ②深夜早朝運行料金 (8,000 円×20 ％)× 1 時間＝1,600 円 ③①＋②＋③＝ 76,300 円"
+      },
+      {
+        "label_official": "d",
+        "text": "時間制運賃 8,000 円× 7 時間＝56,000 円 ①キロ制運賃 170 円×110 km＝18,700 円 ②深夜早朝運行料金 (8,000 円×50 ％)× 1 時間＝4,000 円 ③①＋②＋③＝ 78,700 円"
+      }
+    ],
+    "answer_official_label": "c"
+  },
+  "ask": {
+    "text": "大型貸切バスの運賃・料金の合計額で、正しいものを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問23。貸切バスの運賃計算。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "日帰りの行程を標準的装備の大型車で運行するとき、1台あたりの貸切バスの運賃・料金の合計額で正しいものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "一般貸切旅客自動車運送事業の運賃・料金の変更命令について、令和5年8月25日付関東運輸局長公示、令和7年9月26日改正によるものとする。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "運賃は時間・キロ併用制運賃とする。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-4",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "時間制運賃は1時間あたり8000円。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-5",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "キロ制運賃は1キロメートルあたり170円。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-6",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "運賃の割引、運賃・料金の消費税計算は行わないものとする。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-1",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "行程は、17時に出庫し、17時30分に配車地へ到着。回送30分、15キロメートルです。17時30分から21時30分の4時間は旅客の乗車走行と待機、80キロメートルです。21時30分に帰着地を出て、22時に帰庫します。回送30分、15キロメートルです。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-a",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー。時間制運賃8000円かける5時間イコール40000円。丸1番。キロ制運賃170円かける110キロメートルイコール18700円。丸2番。深夜早朝運行料金、括弧内は8000円かける20パーセント、括弧閉じ、かける1時間イコール1600円。丸3番。合計は、丸1番たす丸2番たす丸3番イコール60300円。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "choice-b",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー。時間制運賃8000円かける5時間イコール40000円。丸1番。キロ制運賃170円かける110キロメートルイコール18700円。丸2番。深夜早朝運行料金、括弧内は8000円かける50パーセント、括弧閉じ、かける1時間イコール4000円。丸3番。合計は、丸1番たす丸2番たす丸3番イコール62700円。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "choice-c",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー。時間制運賃8000円かける7時間イコール56000円。丸1番。キロ制運賃170円かける110キロメートルイコール18700円。丸2番。深夜早朝運行料金、括弧内は8000円かける20パーセント、括弧閉じ、かける1時間イコール1600円。丸3番。合計は、丸1番たす丸2番たす丸3番イコール76300円。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "choice-d",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー。時間制運賃8000円かける7時間イコール56000円。丸1番。キロ制運賃170円かける110キロメートルイコール18700円。丸2番。深夜早朝運行料金、括弧内は8000円かける50パーセント、括弧閉じ、かける1時間イコール4000円。丸3番。合計は、丸1番たす丸2番たす丸3番イコール78700円。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "大型貸切バスの運賃・料金の合計額で、正しいものを一つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-c",
+      "role": "reveal",
+      "source_ref": "choices[c]",
+      "say": "正解はシー。合計76300円です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "シーは76300円です。出庫17時から帰庫22時までの5時間が元です。前後の点呼と点検を1時間ずつ加えて7時間です。時間の単価8000円を掛けて56000円です。空車の回送も含め15、80、15キロで、合計110キロです。1キロ170円を掛けると18700円です。22時からの点検1時間に、8000円の20パーセントの1600円を足し、合計76300円です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-b",
+      "role": "reason",
+      "source_ref": "choices[b]",
+      "say": "ビー。5時間で計算し、割増を50パーセントとする計算です。時間は7時間、深夜の割増は20パーセントです。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "reason-d",
+      "role": "reason",
+      "source_ref": "choices[d]",
+      "say": "ディー。7時間と110キロは合いますが、割増が4000円です。この条件では8000円の2割を1時間分で1600円です。",
+      "transform_codes": [
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "reason-a",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "エー。時間を5時間として合計60300円にする計算です。出庫の前と帰庫の後の点検を1時間ずつ含めます。",
+      "transform_codes": [],
+      "choice_label": "a"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "時間と距離の両方を数え、点検時間が深夜にかかれば割増も計算します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "時間制運賃 8,000 円× 5 時間＝40,000 円 ①キロ制運賃 170 円×110 km＝18,700 円 ②深夜早朝運行料金 (8,000 円×20 ％)× 1 時間＝1,600 円 ③①＋②＋③＝ 60,300 円",
+      "error_span": "時間制運賃 8,000 円× 5 時間＝40,000 円 ①キロ制運賃 170 円×110 km＝18,700 円 ②深夜早朝運行料金 (8,000 円×20 ％)× 1 時間＝1,600 円 ③①＋②＋③＝ 60,300 円",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-a"
+      ]
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "時間制運賃 8,000 円× 5 時間＝40,000 円 ①キロ制運賃 170 円×110 km＝18,700 円 ②深夜早朝運行料金 (8,000 円×50 ％)× 1 時間＝4,000 円 ③①＋②＋③＝ 62,700 円",
+      "error_span": "時間制運賃 8,000 円× 5 時間＝40,000 円 ①キロ制運賃 170 円×110 km＝18,700 円 ②深夜早朝運行料金 (8,000 円×50 ％)× 1 時間＝4,000 円 ③①＋②＋③＝ 62,700 円",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-b"
+      ]
+    },
+    {
+      "choice_label": "c",
+      "verdict": "correct",
+      "judgement_span": "時間制運賃 8,000 円× 7 時間＝56,000 円 ①キロ制運賃 170 円×110 km＝18,700 円 ②深夜早朝運行料金 (8,000 円×20 ％)× 1 時間＝1,600 円 ③①＋②＋③＝ 76,300 円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason"
+      ]
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "時間制運賃 8,000 円× 7 時間＝56,000 円 ①キロ制運賃 170 円×110 km＝18,700 円 ②深夜早朝運行料金 (8,000 円×50 ％)× 1 時間＝4,000 円 ③①＋②＋③＝ 78,700 円",
+      "error_span": "時間制運賃 8,000 円× 7 時間＝56,000 円 ①キロ制運賃 170 円×110 km＝18,700 円 ②深夜早朝運行料金 (8,000 円×50 ％)× 1 時間＝4,000 円 ③①＋②＋③＝ 78,700 円",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-d"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "km",
+      "meaning": "数量の単位",
+      "reading": "キロメートル"
+    },
+    {
+      "literal": "①",
+      "meaning": "丸数字の参照",
+      "reading": "丸1番"
+    },
+    {
+      "literal": "②",
+      "meaning": "丸数字の参照",
+      "reading": "丸2番"
+    },
+    {
+      "literal": "③",
+      "meaning": "丸数字の参照",
+      "reading": "丸3番"
+    },
+    {
+      "literal": " km",
+      "meaning": "数量の単位",
+      "reading": "キロメートル"
+    },
+    {
+      "literal": " %",
+      "meaning": "数量の単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "+",
+      "meaning": "加算",
+      "reading": "たす"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "かける"
+    },
+    {
+      "literal": "=",
+      "meaning": "等式",
+      "reading": "イコール"
+    },
+    {
+      "literal": "%",
+      "meaning": "数量の単位",
+      "reading": "パーセント"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "貸切バスの時間・距離・割増",
+      "rows": [
+        [
+          "時間制",
+          "8,000円 × 7時間 = 56,000円"
+        ],
+        [
+          "キロ制",
+          "170円 × (15 + 80 + 15) km = 18,700円"
+        ],
+        [
+          "22時以降の点検",
+          "8,000円 × 20% × 1時間 = 1,600円"
+        ],
+        [
+          "合計",
+          "56,000 + 18,700 + 1,600 = 76,300円"
+        ]
+      ],
+      "caption": "出庫前・帰庫後の点呼と点検を各1時間加える",
+      "progressive": true,
+      "pinned_numbers": [
+        "17時出庫・22時帰庫",
+        "8,000円/時間",
+        "170円/km",
+        "20% 深夜割増"
+      ],
+      "after_segment": "reason"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/sogo-ryoko/2026-chartered-bus.webp"
+  ]
+}

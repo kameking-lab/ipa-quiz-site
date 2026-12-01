@@ -1,0 +1,272 @@
+{
+  "question_id": "dokugeki-kansai-2025-ippan-28",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kouiki-kansai.jp/material/files/group/12/01_R7dokugekishiken_ippan.pdf",
+    "answer_url": "https://www.kouiki-kansai.jp/material/files/group/12/R7dokugeki_kaitou.pdf",
+    "law_reference_date": "2025-12-06"
+  },
+  "original": {
+    "prompt": "次のコロイドに関する記述の正誤について、正しい組合せを選べ。\n\nａ コロイド粒子を分散させている物質を分散媒、コロイド粒子として分散している物質を分散質という。\n\nｂ デンプンなどのコロイド粒子を含むコロイド溶液のように、コロイド粒子が多数の水分子によって水和され、電解質を少量加えただけでは沈殿を生じないコロイドを親水コロイドという。\n\nｃ 小さな分子やイオンが半透膜を通過し、コロイド粒子が通過しない性質を利用して、コロイド溶液を精製する操作を凝析という。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ａ：正 ／ ｂ：正 ／ ｃ：正"
+      },
+      {
+        "label_official": "2",
+        "text": "ａ：正 ／ ｂ：正 ／ ｃ：誤"
+      },
+      {
+        "label_official": "3",
+        "text": "ａ：正 ／ ｂ：誤 ／ ｃ：誤"
+      },
+      {
+        "label_official": "4",
+        "text": "ａ：誤 ／ ｂ：正 ／ ｃ：誤"
+      },
+      {
+        "label_official": "5",
+        "text": "ａ：誤 ／ ｂ：誤 ／ ｃ：正"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "次のコロイドに関する記述の正誤について、正しい組合せを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問28。コロイド粒子と分散媒。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のコロイドに関する記述の正誤について、正しい組合せを選べ。エー、コロイド粒子を分散させている物質を分散媒、コロイド粒子として分散している物質を分散質という。ビー、デンプンなどのコロイド粒子を含むコロイド溶液のように、コロイド粒子が多数の水分子によって水和され、電解質を少量加えただけでは沈殿を生じないコロイドを親水コロイドという。シー、小さな分子やイオンが半透膜を通過し、コロイド粒子が通過しない性質を利用して、コロイド溶液を精製する操作を凝析という。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、エー、正、ビー、正、シー、正。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、エー、正、ビー、正、シー、誤。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、エー、正、ビー、誤、シー、誤。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、エー、誤、ビー、正、シー、誤。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、エー、誤、ビー、誤、シー、正。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "次のコロイドに関する記述の正誤について、正しい組合せを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。分散媒と分散質、親水コロイドの記述は正しく、半透膜で分ける方法を凝析とする記述は誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「エーとビーが正しく、シーが誤り」でした。エーでは、粒が広がる側の液が分散媒で、広がる粒の方が分散質です。ビーの親水コロイドでは、粒の周りに水分子が付きやすくなります。シーの半透膜で小さい成分だけ通す操作は、凝析ではなく透析です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "透析は膜で分け、凝析は分散していた粒を集めて沈める操作です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ａ：正 ／ ｂ：正 ／ ｃ：正",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "ａ：正 ／ ｂ：正 ／ ｃ：誤",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ａ：正 ／ ｂ：誤 ／ ｃ：誤",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ａ：誤 ／ ｂ：正 ／ ｃ：誤",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "ａ：誤 ／ ｂ：誤 ／ ｃ：正",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-9"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "a",
+      "meaning": "記述又は項目のラベル",
+      "reading": "エー、"
+    },
+    {
+      "literal": "b",
+      "meaning": "記述又は項目のラベル",
+      "reading": "ビー、"
+    },
+    {
+      "literal": "c",
+      "meaning": "記述又は項目のラベル",
+      "reading": "シー、"
+    },
+    {
+      "literal": "/",
+      "meaning": "並列する項目の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "b",
+      "meaning": "略語、元素記号又は項目の読み",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "略語、元素記号又は項目の読み",
+      "reading": "シー"
+    },
+    {
+      "literal": ":",
+      "meaning": "ラベル又は記述の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "a",
+      "meaning": "略語、元素記号又は項目の読み",
+      "reading": "エー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "compare",
+      "title": "コロイドを扱う用語",
+      "rows": [
+        [
+          "分散媒と分散質",
+          "粒が広がる側と、広がる粒"
+        ],
+        [
+          "親水コロイド",
+          "粒が水と結び付きやすい"
+        ],
+        [
+          "透析",
+          "小さい成分を半透膜で分ける"
+        ],
+        [
+          "凝析",
+          "分散した粒を集めて沈める"
+        ]
+      ],
+      "caption": "半透膜を使う方法が透析"
+    }
+  ]
+}

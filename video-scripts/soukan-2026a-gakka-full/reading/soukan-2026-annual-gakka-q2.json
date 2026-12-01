@@ -1,0 +1,321 @@
+{
+  "question_id": "soukan-2026-annual-gakka-q2",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.engineer.or.jp/c_topics/011/attached/attach_11991_1.pdf",
+    "answer_url": "https://www.engineer.or.jp/c_topics/003/attached/attach_3935_2.pdf",
+    "question_path": "data/questions/soukan/2026-annual.json",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "企業Xは，24億円の新設備の購入を計画している。新設備の購入により，10年間にわたり1年当たり17.5億円の売上高の増加が見込まれる。現金支出を伴う新設備の操業費は1年当たり12億円と想定されている。新設備は定額法で償却し，10年後の残存価額はゼロとする。税率は，40%と仮定する。次の期間のうち，回収期間法を用いて求めた回収期間に，最も近いものはどれか。ただし，上述した以外の費用や収益は無いものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "4.2年"
+      },
+      {
+        "label_official": "2",
+        "text": "4.4年"
+      },
+      {
+        "label_official": "3",
+        "text": "5.6年"
+      },
+      {
+        "label_official": "4",
+        "text": "6.6年"
+      },
+      {
+        "label_official": "5",
+        "text": "7.7年"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "回収期間法で求める回収期間に、最も近いものはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。設備投資の回収期間。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "企業エックスは、24億円の新設備の購入を計画している。新設備の購入により、10年間にわたり1年当たり17.5億円の売上高の増加が見込まれる。現金支出を伴う新設備の操業費は1年当たり12億円と想定されている。新設備は定額法で償却し、10年後の残存価額はゼロとする。税率は、40パーセントと仮定する。次の期間のうち、回収期間法を用いて求めた回収期間に、最も近いものはどれか。ただし、上述した以外の費用や収益は無いものとする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、4.2年。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、4.4年。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、5.6年。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、6.6年。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、7.7年。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "回収期間法で求める回収期間に、最も近いものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。回収期間は5.6年に最も近くなります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "5.6年に近いとする選択肢でした。条件は設備24億円、毎年の売上増17.5億円、操業の支払い12億円、税率40パーセントです。設備の代金は、会計上は10年に均等に配って毎年2.4億円の費用にします。これが減価償却です。売上増から操業の支払いと償却を引くと、利益は3.1億円です。その6割が税引後の1.86億円です。償却はその年に現金を払う費用ではないため、2.4億円を戻します。残る現金は年4.26億円で、24億円を割ると約5.63年です。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の4.4年は、売上増17.5億円から支払い12億円を引いた5.5億円で割ると出ます。税金を払う分だけ、実際に戻る現金は少なくなります。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の7.7年は、税を引く前の利益3.1億円で割った値です。実際の現金を求めるには、税を引き、現金が出ていかない償却費を戻します。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "回収期間は、最初の投資を、毎年手元に残る現金で割って求めます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "4.2年",
+      "error_span": "4.2年",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "4.4年",
+      "error_span": "4.4年",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "5.6年",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "6.6年",
+      "error_span": "6.6年",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "7.7年",
+      "error_span": "7.7年",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "測定単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "X",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "エックス"
+    },
+    {
+      "literal": "−",
+      "meaning": "減算",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "=",
+      "meaning": "等号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "÷",
+      "meaning": "除算",
+      "reading": "割る"
+    },
+    {
+      "literal": "≒",
+      "meaning": "近似等号",
+      "reading": "約"
+    },
+    {
+      "literal": "+",
+      "meaning": "加算または正符号",
+      "reading": "プラス"
+    },
+    {
+      "literal": "CF",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "シーエフ"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "回収期間は、投資額を毎年の税引後キャッシュフローで割って求めます。減価償却費は24億円を10年で割って、毎年2.4億円です。税引前利益は17.5億円から操業費12億円と償却費2.4億円を引いて3.1億円です。税率40パーセントを反映した税引後利益は1.86億円です。現金支出を伴わない償却費を足し戻すと、年間の税引後キャッシュフローは4.26億円です。24億円を4.26億円で割ると約5.63年なので、5.6年が最も近いです。",
+      "source": "https://www.engineer.or.jp/c_categories/index02022241.html"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "設備代金を回収するまでの計算",
+      "caption": "減価償却費には毎年の現金支出がない",
+      "rows": [
+        [
+          "減価償却費",
+          "24億円 ÷ 10年 ＝ 2.4億円/年"
+        ],
+        [
+          "税引前利益",
+          "17.5 − 12 − 2.4 ＝ 3.1億円/年"
+        ],
+        [
+          "税引後の現金",
+          "3.1 × (1 − 0.40) ＋ 2.4 ＝ 4.26億円/年"
+        ],
+        [
+          "回収期間",
+          "24 ÷ 4.26 ≒ 5.63年"
+        ]
+      ],
+      "pinned_numbers": [
+        "24億円（投資額）",
+        "10年・残存価額0円",
+        "17.5億円/年（売上増）",
+        "12億円/年（支出）",
+        "40%（税率）"
+      ],
+      "progressive": true,
+      "after_segment": "reason-10"
+    }
+  ]
+}

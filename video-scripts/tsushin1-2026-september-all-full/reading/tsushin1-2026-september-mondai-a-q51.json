@@ -1,0 +1,233 @@
+{
+  "question_id": "tsushin1-2026-september-mondai-a-q51",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907e_mondaia.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907e_seitou.pdf"
+  },
+  "original": {
+    "prompt": "情報通信装置に電力の供給を行う電源装置に関する次の記述のうち， 適当でないものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "DC-AC コンバータは，直流給電方式の電源システムで交流が必要な場合などに直流を交流に変換する装置で，パワー半導体デバイスを用いたスイッチング回路などが用いられる。"
+      },
+      {
+        "label_official": "2",
+        "text": "直流電源装置は，安定した直流電力を供給する装置で，浮動充電方式では交流電源を直流に変換し負荷に供給しながら負荷に並列に接続された蓄電池を充電する。"
+      },
+      {
+        "label_official": "3",
+        "text": "無停電電源装置は，商用電源が停止した場合に負荷に交流電力を供給する装置で，常時インバータ給電方式では通常時は商用電源からそのまま負荷に供給し，停電時に蓄電池からの出力に切り替えて供給する。"
+      },
+      {
+        "label_official": "4",
+        "text": "DC-DC コンバータは，直流電圧を異なる直流電圧に変換する装置であり，直流をいったん方形波交流に変えて昇圧又は降圧し，再度それを整流して直流に戻す方法などが用いられる。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "情報通信装置に電力の供給を行う電源装置に関する次の記述のうち、適当でないものはどれか。一つ選びます。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問51。情報通信装置の電源。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "情報通信装置に電力の供給を行う電源装置に関する次の記述のうち、適当でないものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ディーシーハイフンエーシー、コンバータは、直流給電方式の電源システムで交流が必要な場合などに直流を交流に変換する装置で、パワー半導体デバイスを用いたスイッチング回路などが用いられる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。直流電源装置は、安定した直流電力を供給する装置で、浮動充電方式では交流電源を直流に変換し負荷に供給しながら負荷に並列に接続された蓄電池を充電する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。無停電電源装置は、商用電源が停止した場合に負荷に交流電力を供給する装置で、常時インバータ給電方式では通常時は商用電源からそのまま負荷に供給し、停電時に蓄電池からの出力に切り替えて供給する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ディーシーハイフンディーシー、コンバータは、直流電圧を異なる直流電圧に変換する装置であり、直流をいったん方形波交流に変えて昇圧又は降圧し、再度それを整流して直流に戻す方法などが用いられる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "情報通信装置に電力の供給を行う電源装置に関する次の記述のうち、適当でないものはどれか。一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。常時インバータ給電は、停電していないときもインバータを通して電力を届けます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "「常時インバータ給電で、平常時に商用電源を直接届ける」が誤りです。インバータは直流を交流にする装置です。この方式では平常時にも、商用の交流を直流に変えてから、インバータで交流に戻して届けます。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番のディーシー・エーシー変換は、直流で給電している場所で交流が必要なときに使います。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の浮動充電は、負荷に直流を供給しながら、並列の蓄電池も充電するやり方です。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番のディーシー・ディーシー変換は、直流の電圧を変えます。途中で切り替えの速い波にし、変換後に直流へ戻す方法があります。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "「常時」は平常時にも使うという意味です。平常時と停電時の電力の経路を見ます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "DC-AC コンバータは，直流給電方式の電源システムで交流が必要な場合などに直流を交流に変換する装置で，パワー半導体デバイスを用いたスイッチング回路などが用いられる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "直流電源装置は，安定した直流電力を供給する装置で，浮動充電方式では交流電源を直流に変換し負荷に供給しながら負荷に並列に接続された蓄電池を充電する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "無停電電源装置は，商用電源が停止した場合に負荷に交流電力を供給する装置で，常時インバータ給電方式では通常時は商用電源からそのまま負荷に供給し，停電時に蓄電池からの出力に切り替えて供給する。",
+      "error_span": "無停電電源装置は，商用電源が停止した場合に負荷に交流電力を供給する装置で，常時インバータ給電方式では通常時は商用電源からそのまま負荷に供給し，停電時に蓄電池からの出力に切り替えて供給する。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "DC-DC コンバータは，直流電圧を異なる直流電圧に変換する装置であり，直流をいったん方形波交流に変えて昇圧又は降圧し，再度それを整流して直流に戻す方法などが用いられる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "DC",
+      "meaning": "英字・式・略語の読み",
+      "reading": "ディーシー"
+    },
+    {
+      "literal": "AC",
+      "meaning": "英字・式・略語の読み",
+      "reading": "エーシー"
+    },
+    {
+      "literal": "-",
+      "meaning": "記号の読み",
+      "reading": "ハイフン"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "常時インバータ給電の電力の経路",
+      "caption": "平常時も停電時もインバータを使う",
+      "rows": [
+        [
+          "平常時",
+          "商用交流を直流にし、インバータで交流へ"
+        ],
+        [
+          "停電時",
+          "蓄電池の直流をインバータで交流へ"
+        ]
+      ],
+      "after_segment": "reason-9"
+    }
+  ]
+}

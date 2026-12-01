@@ -1,0 +1,352 @@
+{
+  "question_id": "sogo-ryoko-2026-kokunai-q22",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://static.jata-net.or.jp/wp/wp-content/uploads/2026/11/r8-exam-questions-03.pdf",
+    "answer_url": "https://static.jata-net.or.jp/wp/wp-content/uploads/2026/11/r8-exam-answers.pdf",
+    "law_reference_date": "2026-08-01"
+  },
+  "original": {
+    "prompt": "長崎市内のホテルで、基本宿泊料が 1 泊室料 38,000 円（サービス料別・税金別）のツインルーム 1 室に大人の夫婦 2 人が観光で、食事なしで 3 泊（連泊）する場合、次の記述のうち正しいものはどれか。\n\n※モデル宿泊約款により算出するものとする。\n\n※サービス料は 10 ％ とする。\n\n※追加料金は発生しないものとする。\n\n※当該ホテルのチェックインは 14 時、チェックアウトは 11 時である。\n\n※宿泊客から宿泊契約解除の通知を受けた場合、当該ホテルの違約金の比率は下記のとおりで、宿泊客に違約金の支払い義務がある宿泊契約とする。\n\n| 契約解除の通知を受けた日 | 違約金 |\n| --- | --- |\n| 当日 | 50％ |\n| 前日 | 20％ |\n| 2日前 | 10％ |\n\n※長崎市の宿泊税の税率（抜粋）\n\n| 宿泊料金（1人1泊）【注】 | 税率 |\n| --- | --- |\n| 10,000円以上 20,000円未満 | 200円 |\n| 20,000円以上 | 500円 |\n\n【注】「宿泊料金」とは、「素泊まり料金（室料及びサービス料）」であり、食事代や消費税等は含まない。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "この宿泊に係る宿泊税は、200 円× 2 人× 3 泊＝1,200 円である。"
+      },
+      {
+        "label_official": "b",
+        "text": "この宿泊に係る消費税は、(38,000 円× 3 泊)×10 ％＝11,400 円である。"
+      },
+      {
+        "label_official": "c",
+        "text": "チェックインの際、宿泊客の都合により、 2 日目・ 3 日目の宿泊契約を解除し、 1 日目のみ宿泊した場合の違約金は、38,000 円×20 ％＋38,000 円×10 ％＝11,400 円である。"
+      },
+      {
+        "label_official": "d",
+        "text": "チェックアウト日に宿泊客が 15 時まで部屋を使用したときの追加料金は、19,000 円（サービス料別・消費税別）である。"
+      }
+    ],
+    "answer_official_label": "d"
+  },
+  "ask": {
+    "text": "モデル宿泊約款による長崎市の連泊時の税や料金について、正しいものを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問22。長崎市の宿泊料金。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "長崎市内のホテルで、基本宿泊料が1泊室料38000円、サービス料別、税金別のツインルーム1室に、大人の夫婦2人が観光で、食事なしで3泊連泊する場合、次の記述のうち正しいものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "モデル宿泊約款により算出するものとする。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "サービス料は10パーセント。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-4",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "追加料金は発生しないものとする。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-5",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ホテルのチェックインは14時、チェックアウトは11時である。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-6",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "宿泊客から契約解除の通知を受けた場合の違約金の比率は別に読み、宿泊客に違約金の支払い義務がある契約とする。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-1",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "通知日別の違約金は、当日50パーセント、前日20パーセント、2日前10パーセントです。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-2",
+      "role": "condition",
+      "source_ref": "figure-2",
+      "say": "長崎市の宿泊税は、一人一泊の宿泊料金が10000円以上20000円未満なら200円、20000円以上なら500円です。一人一泊の宿泊料金は、室料とサービス料を合わせた素泊まり料金です。食事代や消費税等は含みません。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-a",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー。この宿泊に係る宿泊税は、200円かける2人かける3泊イコール1200円である。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "choice-b",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー。この宿泊に係る消費税は、括弧内は38000円かける3泊、括弧閉じ、かける10パーセントイコール11400円である。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "choice-c",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー。チェックインの際、宿泊客の都合により、2日目・3日目の宿泊契約を解除し、1日目のみ宿泊した場合の違約金は、38000円かける20パーセントたす38000円かける10パーセントイコール11400円である。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "choice-d",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー。チェックアウト日に宿泊客が15時まで部屋を使用したときの追加料金は、19000円、サービス料別・消費税別、である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "モデル宿泊約款による長崎市の連泊時の税や料金について、正しいものを一つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-d",
+      "role": "reveal",
+      "source_ref": "choices[d]",
+      "say": "正解はディー。15時まで部屋を使った追加料金は税とサービス料を除いて19000円という記述です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "ディーは、11時のチェックアウトを過ぎて15時まで使い、追加料金を19000円とする話です。超過は4時間です。モデル宿泊約款では、3時間を超えて6時間までは室料の半分です。条件の室料38000円を2で割って19000円になります。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-a",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "エー。宿泊税を1人1泊200円とする計算です。38000円にサービス料を足し、2人で割ると20900円です。2万円以上なので500円の区分です。",
+      "transform_codes": [
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "reason-b",
+      "role": "reason",
+      "source_ref": "choices[b]",
+      "say": "ビー。消費税を11400円とする計算です。室料にサービス料を足した41800円が1泊分です。3泊分に10パーセントを掛けて12540円です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "reason-c",
+      "role": "reason",
+      "source_ref": "choices[c]",
+      "say": "シー。短くした2泊それぞれの違約金を足す記述です。連泊を途中で短くした場合、約款では短縮した日数にかかわらず、初日1日分を取ります。",
+      "transform_codes": [],
+      "choice_label": "c"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "超過時間で取る割合を決め、室料に掛けます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "この宿泊に係る宿泊税は、200 円× 2 人× 3 泊＝1,200 円である。",
+      "error_span": "この宿泊に係る宿泊税は、200 円× 2 人× 3 泊＝1,200 円である。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-a"
+      ]
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "この宿泊に係る消費税は、(38,000 円× 3 泊)×10 ％＝11,400 円である。",
+      "error_span": "この宿泊に係る消費税は、(38,000 円× 3 泊)×10 ％＝11,400 円である。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-b"
+      ]
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "チェックインの際、宿泊客の都合により、 2 日目・ 3 日目の宿泊契約を解除し、 1 日目のみ宿泊した場合の違約金は、38,000 円×20 ％＋38,000 円×10 ％＝11,400 円である。",
+      "error_span": "チェックインの際、宿泊客の都合により、 2 日目・ 3 日目の宿泊契約を解除し、 1 日目のみ宿泊した場合の違約金は、38,000 円×20 ％＋38,000 円×10 ％＝11,400 円である。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-c"
+      ]
+    },
+    {
+      "choice_label": "d",
+      "verdict": "correct",
+      "judgement_span": "チェックアウト日に宿泊客が 15 時まで部屋を使用したときの追加料金は、19,000 円（サービス料別・消費税別）である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "数量の単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "かける"
+    },
+    {
+      "literal": "=",
+      "meaning": "等式",
+      "reading": "イコール"
+    },
+    {
+      "literal": " %",
+      "meaning": "数量の単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "+",
+      "meaning": "加算",
+      "reading": "たす"
+    },
+    {
+      "literal": "÷",
+      "meaning": "除算",
+      "reading": "割る"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": ""
+    },
+    {
+      "id": "figure-2",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "チェックアウト後の室料",
+      "rows": [
+        [
+          "超過した時間",
+          "15時 − 11時 = 4時間"
+        ],
+        [
+          "適用する区分",
+          "3時間超〜6時間まで：室料の50%"
+        ],
+        [
+          "サービス料・消費税を除く額",
+          "38,000円 × 50% = 19,000円"
+        ]
+      ],
+      "caption": "室料をもとに追加分を求める",
+      "progressive": true,
+      "pinned_numbers": [
+        "室料38,000円/泊",
+        "チェックアウト11時",
+        "利用終了15時",
+        "サービス料10%"
+      ],
+      "after_segment": "reason"
+    }
+  ]
+}

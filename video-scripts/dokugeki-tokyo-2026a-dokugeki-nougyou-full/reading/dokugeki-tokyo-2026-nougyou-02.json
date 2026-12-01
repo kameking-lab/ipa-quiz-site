@@ -1,0 +1,201 @@
+{
+  "question_id": "dokugeki-tokyo-2026-nougyou-02",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.hokeniryo.metro.tokyo.lg.jp/documents/d/hokeniryo/r8nougyo",
+    "answer_url": "https://www.hokeniryo.metro.tokyo.lg.jp/documents/d/hokeniryo/r8seito",
+    "law_reference_date": "2026-07-12"
+  },
+  "original": {
+    "prompt": "次の毒物及び劇物取締法の条文について、空欄にあてはまる字句として、正しいものはどれか。\n\n（定義）第２条第１項この法律で「毒物」とは、別表第一に掲げる物であつて、医薬品及び （　） 以外のものをいう。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "危険物"
+      },
+      {
+        "label_official": "2",
+        "text": "化粧品"
+      },
+      {
+        "label_official": "3",
+        "text": "医薬部外品"
+      },
+      {
+        "label_official": "4",
+        "text": "食品"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "毒物及び劇物取締法の毒物の定義で、空欄に入る正しい字句はどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。毒物の定義。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の毒物及び劇物取締法の条文について、空欄にあてはまる字句として、正しいものはどれか。定義、第2条。第1項この法律で毒物とは、別表第一に掲げる物であつて、医薬品及び空欄以外のものをいう。",
+      "transform_codes": [
+        "oral_reference",
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、危険物。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、化粧品。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、医薬部外品。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、食品。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "毒物及び劇物取締法の毒物の定義で、空欄に入る正しい字句はどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。毒物の定義から除かれるものとして、医薬品と並ぶのは医薬部外品です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-8",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「医薬部外品」でした。毒物という法律上の区分は、単に体に害があるかだけで決まりません。この法律の定義では、医薬品と医薬部外品を除いています。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "法律上の定義を読むときは、対象に入る条件と、除かれるものを確認します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "危険物",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-8"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "化粧品",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-8"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "医薬部外品",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-8"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "食品",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-8"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "( )",
+      "meaning": "空欄のラベル",
+      "reading": "空欄"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "法は医薬品と医薬部外品を毒物の定義から除外する。",
+      "source": "https://laws.e-gov.go.jp/law/325AC0000000303"
+    },
+    {
+      "claim": "法は医薬品と医薬部外品を毒物の定義から除外する。",
+      "source": "https://laws.e-gov.go.jp/law/330CO0000000261"
+    },
+    {
+      "claim": "法は医薬品と医薬部外品を毒物の定義から除外する。",
+      "source": "https://laws.e-gov.go.jp/law/326M50000100004"
+    }
+  ]
+}

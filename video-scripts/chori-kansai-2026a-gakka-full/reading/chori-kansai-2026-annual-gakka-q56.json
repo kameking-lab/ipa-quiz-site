@@ -1,0 +1,253 @@
+{
+  "question_id": "chori-kansai-2026-annual-gakka-q56",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kouiki-kansai.jp/material/files/group/3/r8cyouri_mondai.pdf#page=23",
+    "answer_url": "https://www.kouiki-kansai.jp/material/files/group/3/r8cyouri_mondai.pdf#page=27",
+    "law_reference_date": "2026-07-12"
+  },
+  "original": {
+    "prompt": "大量調理に関する記述として、誤っているものを一つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "炒め物は、1回に炒める量を少なくすると仕上がりが良い。"
+      },
+      {
+        "label_official": "2",
+        "text": "水を媒体とする加熱調理操作では、少量調理と比べて温度上昇速度が緩慢であるため調理時間が長くなる。"
+      },
+      {
+        "label_official": "3",
+        "text": "加熱中の蒸発率が高いため、加える水又はだし汁の量を多くする。"
+      },
+      {
+        "label_official": "4",
+        "text": "余熱が大きいため、煮物は煮くずれを防ぐために、余熱を考慮した加熱条件にする。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "大量調理に関する記述として、誤っているものを一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問56。大量調理の特徴。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "大量調理に関する記述として、誤っているものを一つ選べ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。炒め物は、1回に炒める量を少なくすると仕上がりが良い。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。水を媒体とする加熱調理操作では、少量調理と比べて温度上昇速度が緩慢であるため調理時間が長くなる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。加熱中の蒸発率が高いため、加える水又はだし汁の量を多くする。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。余熱が大きいため、煮物は煮くずれを防ぐために、余熱を考慮した加熱条件にする。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "大量調理に関する記述として、誤っているものを一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。大量調理では蒸発率が高いので水を増やす、という説明が誤りです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、加熱中に水分の失われる割合が高いとしています。大きな鍋では中身の量に対する表面の割合が小さくなりやすく、同じ割合で水やだしを増やす必要はありません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、一度に炒める量を減らすと仕上がりがよいという説明です。食材を入れすぎると鍋の温度が下がりやすくなります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、水を使う加熱で温度が上がるまで時間がかかるとしています。一度に多くの水や食材を温めるためです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、煮物で余熱を考慮するとしています。火を止めた後も鍋の中の温度が下がりにくく、加熱が進みます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "大量調理では、材料を何倍にするかだけでなく、蒸発の割合と余熱の長さを見ます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "炒め物は、1回に炒める量を少なくすると仕上がりが良い。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "水を媒体とする加熱調理操作では、少量調理と比べて温度上昇速度が緩慢であるため調理時間が長くなる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "加熱中の蒸発率が高いため、加える水又はだし汁の量を多くする。",
+      "error_span": "加熱中の蒸発率が高いため、加える水又はだし汁の量を多くする。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "余熱が大きいため、煮物は煮くずれを防ぐために、余熱を考慮した加熱条件にする。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "大量調理で変わる加熱条件",
+      "rows": [
+        [
+          "蒸発率",
+          "中身の量に対して低くなりやすい"
+        ],
+        [
+          "温度上昇",
+          "水や食材が多いと時間がかかる"
+        ],
+        [
+          "余熱",
+          "火を止めた後も加熱が進みやすい"
+        ]
+      ],
+      "caption": "少量調理と同じ比率や時間では仕上がりが変わる"
+    }
+  ]
+}

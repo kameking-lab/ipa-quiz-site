@@ -1,0 +1,242 @@
+{
+  "question_id": "ahaki-hari-kyu-2026-annual-pm-q165",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://ahaki.or.jp/wordpress/wp-content/uploads/mondai_34_harikyu_pm.pdf",
+    "answer_url": "https://ahaki.or.jp/examination/data/seito_34_hk.html",
+    "question_path": "data/questions/ahaki/ahaki-hari-kyu-2026.json"
+  },
+  "original": {
+    "prompt": "アレルギーによりアルコール系消毒薬が使用できない患者に対して、施術 部位の消毒に適しているのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "イソプロパノール"
+      },
+      {
+        "label_official": "2",
+        "text": "クロルヘキシジングルコン酸塩"
+      },
+      {
+        "label_official": "3",
+        "text": "次亜塩素酸ナトリウム"
+      },
+      {
+        "label_official": "4",
+        "text": "ホルムアルデヒド"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "アレルギーによりアルコール系消毒薬が使用できない患者に対して、施術部位の消毒に適しているのはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問165。施術部位の消毒。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アレルギーによりアルコール系消毒薬が使用できない患者に対して、施術部位の消毒に適しているのはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、イソプロパノール。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、クロルヘキシジングルコン酸塩。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、次亜塩素酸ナトリウム。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、ホルムアルデヒド。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "アレルギーによりアルコール系消毒薬が使用できない患者に対して、施術部位の消毒に適しているのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。皮膚の消毒に使える非アルコール系の成分を選びます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "クロルヘキシジングルコン酸塩です。アルコールが使えない例では、アルコールを含まず皮膚に使える製剤に注目します。この成分には、その条件に合う皮膚消毒用の製剤があります。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番のイソプロパノールはアルコールの一種です。アルコール系を避けるこの例には使えません。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の次亜塩素酸ナトリウムは、器具などの消毒に用いられます。ここで問う施術部位の皮膚には適しません。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番のホルムアルデヒドは刺激の強い物質で、施術する皮膚の消毒には用いません。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "消毒薬は物を拭く用途と皮膚に使う用途を分け、使えない成分も確認します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "イソプロパノール",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "クロルヘキシジングルコン酸塩",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-9"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "次亜塩素酸ナトリウム",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ホルムアルデヒド",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "施術する皮膚と消毒薬",
+      "caption": "アルコール系を使えない場合",
+      "rows": [
+        [
+          "クロルヘキシジングルコン酸塩",
+          "皮膚用の非アルコール製剤がある"
+        ],
+        [
+          "イソプロパノール",
+          "アルコール系"
+        ],
+        [
+          "次亜塩素酸ナトリウム",
+          "器具などの消毒に用いる"
+        ]
+      ],
+      "after_segment": "reason-9"
+    }
+  ]
+}

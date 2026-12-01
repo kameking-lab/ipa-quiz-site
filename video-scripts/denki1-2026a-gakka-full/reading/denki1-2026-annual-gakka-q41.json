@@ -1,0 +1,202 @@
+{
+  "question_id": "denki1-2026-annual-gakka-q41",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.fcip-shiken.jp/pdf/r08_1dg_mondai.pdf#page=19",
+    "answer_url": "https://www.fcip-shiken.jp/pdf/r08_1dg_mondai.pdf#page=44"
+  },
+  "original": {
+    "prompt": "電気鉄道の直流き電方式に関する記述として，最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "レール漏れ電流により，周辺の埋設金属体に電食が発生する。"
+      },
+      {
+        "label_official": "2",
+        "text": "隣接する変電所と並列にき電する方式が標準的に用いられている。"
+      },
+      {
+        "label_official": "3",
+        "text": "回生電力失効対策として，複線区間では上下線一括き電が有効である。"
+      },
+      {
+        "label_official": "4",
+        "text": "三相電力をシリコン整流器で直流電力に変成するため，三相回路の電圧不平衡対策が必要である。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "電気鉄道の直流き電方式に関する記述として、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問41。直流き電。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "電気鉄道の直流き電方式に関する記述として、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。レール漏れ電流により、周辺の埋設金属体に電食が発生する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。隣接する変電所と並列にき電する方式が標準的に用いられている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。回生電力失効対策として、複線区間では上下線一括き電が有効である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。三相電力をシリコン整流器で直流電力に変成するため、三相回路の電圧不平衡対策が必要である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "電気鉄道の直流き電方式に関する記述として、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。直流き電で三相回路の電圧不平衡対策が必要という記述です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、三相の交流を直流に変えるため、三相回路の電圧の不つり合い対策が必要だとしています。直流き電の整流には三相を使います。電圧の不つり合いは、主に交流き電で列車が単相の大きな負荷になるときに問題になります。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。レールの漏れ電流で埋設金属が腐食するという記述です。直流が本来の戻り道から漏れて起きる電食です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。隣同士の変電所から並列に送るという記述です。両側から電気を送って電圧低下を抑えます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。上下線一括き電で回生電力を活用するという記述です。ブレーキで生じた電力を反対側の線の列車にも使えます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "電車へ直流を送る方式と、単相交流を送る方式で電源側への影響が違います。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "レール漏れ電流により，周辺の埋設金属体に電食が発生する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "隣接する変電所と並列にき電する方式が標準的に用いられている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "回生電力失効対策として，複線区間では上下線一括き電が有効である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "三相電力をシリコン整流器で直流電力に変成するため，三相回路の電圧不平衡対策が必要である。",
+      "error_span": "三相電力をシリコン整流器で直流電力に変成するため，三相回路の電圧不平衡対策が必要である。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    }
+  ],
+  "visuals": []
+}

@@ -1,0 +1,233 @@
+{
+  "question_id": "zoen2-2026-late-gakka-q21",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/11/20261116z_mondaia.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/11/20261116z_seitou.pdf"
+  },
+  "original": {
+    "prompt": "公園内の屋外照明に用いられる光源に関する次の記述の（Ａ），（Ｂ）に当てはまる語句の組合せとして，適当なものはどれか。「白色 LED ランプは，一般に，温度により性能が変わる光源であるため（Ａ）対策が重要である。また，高圧ナトリウムランプに比べて発光効率が（Ｂ）。」\n\n（Ａ） （Ｂ）",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "蓄熱 高い"
+      },
+      {
+        "label_official": "2",
+        "text": "蓄熱 低い"
+      },
+      {
+        "label_official": "3",
+        "text": "放熱 高い"
+      },
+      {
+        "label_official": "4",
+        "text": "放熱 低い"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "公園内の屋外照明に用いられる光源について、適当なものを一つ選びます。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。公園の屋外照明。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "公園内の屋外照明に用いられる光源に関する次の記述の空欄エー、空欄ビーに当てはまる語句の組合せとして、適当なものはどれか。白色、エルイーディー、ランプは、一般に、温度により性能が変わる光源であるため空欄エー対策が重要である。また、高圧ナトリウムランプに比べて発光効率が空欄ビー。選択肢は、空欄エー、空欄ビーの順です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。空欄エーは蓄熱、空欄ビーは高い。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。空欄エーは蓄熱、空欄ビーは低い。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。空欄エーは放熱、空欄ビーは高い。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。空欄エーは放熱、空欄ビーは低い。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "公園内の屋外照明に用いられる光源について、適当なものを一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。エーが放熱で、ビーが高い、です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "白色エルイーディーは熱を逃がす対策が必要で、発光効率は高いという組合せでした。熱がたまると、部品の温度が上がり性能が落ちやすくなります。対策は放熱です。発光効率は同じ電力でどれだけ光が出るかで、設問の比較では白色エルイーディーの方が高いです。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は効率が高いとしていますが、熱をためる蓄熱も選んでいます。部品を守るには、外へ熱を逃がします。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は蓄熱と効率が低いを選んでいます。熱を逃がし、設問のランプとの比較では効率が高い方です。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の放熱は合います。エルイーディーの発光効率を低いとする点が、設問の比較と逆です。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "白色エルイーディーを使うときは、光の効率と、部品の温度の両方を考えます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "蓄熱",
+      "error_span": "蓄熱",
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "蓄熱 低い",
+      "error_span": "蓄熱 低い",
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "放熱 高い",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "低い",
+      "error_span": "低い",
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(A)",
+      "meaning": "空欄・本文中の参照ラベル",
+      "reading": "空欄エー"
+    },
+    {
+      "literal": "(B)",
+      "meaning": "空欄・本文中の参照ラベル",
+      "reading": "空欄ビー"
+    },
+    {
+      "literal": "LED",
+      "meaning": "英字・式・略語の読み",
+      "reading": "エルイーディー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "白色LEDで考える2つの性質",
+      "caption": "設問の高圧ナトリウムランプとの比較",
+      "rows": [
+        [
+          "放熱",
+          "部品から熱を逃がす"
+        ],
+        [
+          "高い発光効率",
+          "同じ電力でより多くの光"
+        ]
+      ],
+      "after_segment": "reason-9"
+    }
+  ]
+}

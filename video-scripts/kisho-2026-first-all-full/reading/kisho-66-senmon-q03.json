@@ -1,0 +1,375 @@
+{
+  "question_id": "kisho-66-senmon-q03",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jmbsc.or.jp/jp/examination/z/cwfe_66_z_correction1.zip",
+    "answer_url": "https://www.jmbsc.or.jp/jp/examination/z/cwfe_66_z_correction1.zip",
+    "paper_member": "gakka(senmon_mondai).pdf",
+    "paper_page": 3,
+    "answer_member": "cwfe_66_a(gakkajitsugi_kaitourei).pdf",
+    "question_path": "data/questions/kisho/study-data.json"
+  },
+  "original": {
+    "prompt": "気象庁で運用している電波や光を利用した観測機器(a)〜(d)と、これらを用いて行う観測の対象ア〜オの組み合わせとして最も適切なものを、下記の①〜⑤の中から1つ選べ。\n\n【観測機器】(a) ドップラーレーダー、(b) 地上マイクロ波放射計、(c) シーロメーター、(d) ドップラーライダー。\n【観測対象】ア：降水強度分布、イ：上空のオゾン量、ウ：上空の水蒸気量、エ：非降水時における風の分布や低層ウィンドシアー、オ：雲底の高さ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ア／ウ／イ／オ"
+      },
+      {
+        "label_official": "2",
+        "text": "ア／ウ／オ／エ"
+      },
+      {
+        "label_official": "3",
+        "text": "ア／オ／ウ／エ"
+      },
+      {
+        "label_official": "4",
+        "text": "エ／イ／ウ／ア"
+      },
+      {
+        "label_official": "5",
+        "text": "エ／ウ／オ／ア"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "観測機器と観測の対象の組み合わせとして最も適切なものを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。電波や光を使う観測機器。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "気象庁で運用している電波や光を利用した観測機器エー、からディー、と、これらを用いて行う観測の対象アからオの組み合わせとして最も適切なものを、下記の1番から5番の中から1つ選べ。観測機器記述エー、ドップラーレーダー、記述ビー、地上マイクロ波放射計、記述シー、シーロメーター、記述ディー、ドップラーライダー。観測対象ア、降水強度分布、イ、上空のオゾン量、ウ、上空の水蒸気量、エ、非降水時における風の分布や低層ウィンドシアー、オ、雲底の高さ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、機器エーはア、機器ビーはウ、機器シーはイ、機器ディーはオ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、機器エーはア、機器ビーはウ、機器シーはオ、機器ディーはエ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、機器エーはア、機器ビーはオ、機器シーはウ、機器ディーはエ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、機器エーはエ、機器ビーはイ、機器シーはウ、機器ディーはア。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、機器エーはエ、機器ビーはウ、機器シーはオ、機器ディーはア。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "観測機器と観測の対象の組み合わせとして最も適切なものを一つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。機器の順に、降水、水蒸気、雲底の高さ、雨のないときの風です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "降水、水蒸気、雲底、雨のないときの風の組合せでした。ドップラーレーダーは雨や雪の粒で返る電波で、降水の強さを見ます。マイクロ波放射計は水蒸気などから出る電波を受け、上空の水蒸気の量を見積もります。シーロメーターは上へ光を放ち、雲の下の端までの距離を測ります。ドップラーライダーは空中の小さな粒から返る光を利用し、雨のないときも風を測れます。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番はシーロメーターでオゾンの量を測る組合せです。光で捉えるのは、雲の下の端の高さです。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番はマイクロ波放射計に雲底の高さを割り当てています。この機器の対象は、上空の水蒸気量です。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番はドップラーレーダーを雨のないときの風に割り当てています。降水の分布を測る機器として使うのは、雨や雪の粒から電波が返るためです。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番はドップラーライダーの対象を降水の強さとしています。小さな粒が返す光から、雨のないときの風を測れます。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "雨の粒に当たる電波、空気から出る電波、雲や粒子で返る光を、観測対象に合わせて使います。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "イ",
+      "error_span": "イ",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "ア／ウ／オ／エ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "オ",
+      "error_span": "オ",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "エ",
+      "error_span": "エ",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "ア",
+      "error_span": "ア",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-14"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(a) ",
+      "meaning": "原典の記述ラベル",
+      "reading": "記述エー、"
+    },
+    {
+      "literal": "(b) ",
+      "meaning": "原典の記述ラベル",
+      "reading": "記述ビー、"
+    },
+    {
+      "literal": "(c) ",
+      "meaning": "原典の記述ラベル",
+      "reading": "記述シー、"
+    },
+    {
+      "literal": "(d) ",
+      "meaning": "原典の記述ラベル",
+      "reading": "記述ディー、"
+    },
+    {
+      "literal": "①",
+      "meaning": "番号",
+      "reading": "1番"
+    },
+    {
+      "literal": "⑤",
+      "meaning": "番号",
+      "reading": "5番"
+    },
+    {
+      "literal": "(a)",
+      "meaning": "記述・対象のラベル",
+      "reading": "エー、"
+    },
+    {
+      "literal": "(d)",
+      "meaning": "記述・対象のラベル",
+      "reading": "ディー、"
+    },
+    {
+      "literal": "〜",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "②",
+      "meaning": "番号",
+      "reading": "2番"
+    },
+    {
+      "literal": "(オ)",
+      "meaning": "空欄・記述・対象のラベル",
+      "reading": "オ、"
+    },
+    {
+      "literal": "(エ)",
+      "meaning": "空欄・記述・対象のラベル",
+      "reading": "エ、"
+    },
+    {
+      "literal": "=",
+      "meaning": "等号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "(ウ)",
+      "meaning": "空欄・記述・対象のラベル",
+      "reading": "ウ、"
+    },
+    {
+      "literal": "(ア)",
+      "meaning": "空欄・記述・対象のラベル",
+      "reading": "ア、"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "観測機器と観測対象",
+      "caption": "電波と光の返り方や届き方を利用",
+      "rows": [
+        [
+          "ドップラーレーダー",
+          "降水の強さ"
+        ],
+        [
+          "地上マイクロ波放射計",
+          "水蒸気量"
+        ],
+        [
+          "シーロメーター",
+          "雲底の高さ"
+        ],
+        [
+          "ドップラーライダー",
+          "雨のないときの風"
+        ]
+      ],
+      "after_segment": "reason-10"
+    }
+  ]
+}

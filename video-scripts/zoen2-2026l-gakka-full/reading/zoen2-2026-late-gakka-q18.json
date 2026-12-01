@@ -1,0 +1,216 @@
+{
+  "question_id": "zoen2-2026-late-gakka-q18",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/11/20261116z_mondaia.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/11/20261116z_seitou.pdf"
+  },
+  "original": {
+    "prompt": "コンクリートに関する記述のうち，適当でないものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "モルタルとは，セメント，水，細骨材及び必要に応じて加える混和材料を練り混ぜたものである。"
+      },
+      {
+        "label_official": "2",
+        "text": "ワーカビリティーとは，材料分離を生じることなく，コンクリートの運搬，打込み，締固め，仕上げなどの作業のしやすさを示すものである。"
+      },
+      {
+        "label_official": "3",
+        "text": "打ち込んだコンクリートを型枠内で横移動しないようにするため，目的の位置ごとにコンクリートをおろして打ち込んだ。"
+      },
+      {
+        "label_official": "4",
+        "text": "コンクリート打込み後は，速やかにその表面の水分を逸散させるため，十分な乾燥状態に保つよう養生した。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "コンクリートに関する記述のうち、適当でないものはどれか。一つ選びます。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。コンクリートの施工。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "コンクリートに関する記述のうち、適当でないものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。モルタルとは、セメント、水、細骨材及び必要に応じて加える混和材料を練り混ぜたものである。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ワーカビリティーとは、材料分離を生じることなく、コンクリートの運搬、打込み、締固め、仕上げなどの作業のしやすさを示すものである。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。打ち込んだコンクリートを型枠内で横移動しないようにするため、目的の位置ごとにコンクリートをおろして打ち込んだ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。コンクリート打込み後は、速やかにその表面の水分を逸散させるため、十分な乾燥状態に保つよう養生した。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "コンクリートに関する記述のうち、適当でないものはどれか。一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。コンクリートを打ち込んでから、乾燥させるよう養生した、という記述が誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "打込み後は表面の水を早く蒸発させるという内容でした。セメントは水と反応して固まります。この反応を水和といいます。水が急に失われると反応が進みにくく、ひび割れの原因にもなるので、乾かさないよう保護します。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番のモルタルは、セメントと水に砂などの細かい骨材を混ぜます。この組合せには砂利のような大きい骨材は入りません。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番のワーカビリティーは、運ぶ、入れる、締め固める、仕上げる作業のしやすさです。骨材などが分かれて偏らないことも含みます。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は使う位置の近くにコンクリートをおろしたという内容でした。型枠の中で横に大きく動かすと材料が分かれるため、各位置に入れます。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "打込み直後は水の蒸発を抑え、セメントが水と反応できるようにします。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "モルタルとは，セメント，水，細骨材及び必要に応じて加える混和材料を練り混ぜたものである。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ワーカビリティーとは，材料分離を生じることなく，コンクリートの運搬，打込み，締固め，仕上げなどの作業のしやすさを示すものである。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "打ち込んだコンクリートを型枠内で横移動しないようにするため，目的の位置ごとにコンクリートをおろして打ち込んだ。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "十分な乾燥状態に保つ",
+      "error_span": "十分な乾燥状態に保つ",
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "コンクリート打込み後の養生",
+      "caption": "水和はセメントと水の反応",
+      "rows": [
+        [
+          "打込み後",
+          "表面の水が急に蒸発しないよう保護"
+        ],
+        [
+          "湿り気を保つ",
+          "水和が進み強度が出る"
+        ]
+      ],
+      "after_segment": "reason-9"
+    }
+  ]
+}

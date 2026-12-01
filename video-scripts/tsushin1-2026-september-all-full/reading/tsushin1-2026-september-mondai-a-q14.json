@@ -1,0 +1,234 @@
+{
+  "question_id": "tsushin1-2026-september-mondai-a-q14",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907e_mondaia.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907e_seitou.pdf"
+  },
+  "original": {
+    "prompt": "データ伝送における誤り検出・訂正に関する次の記述のうち，適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "水平垂直パリティ方式は，誤り箇所の特定と誤り訂正を行うことができ，2 ビットの誤りが発生したときでも誤り訂正ができる。"
+      },
+      {
+        "label_official": "2",
+        "text": "ARQ 方式は，送信側で情報データに誤り検出符号を付加して送信し，受信側で誤りを検出し，送信側に再送を要求する方式であり，制御回線が不要で伝送遅延も発生しない。"
+      },
+      {
+        "label_official": "3",
+        "text": "インタリーブとは，送信側でデータを並び替えて送信し，受信側で逆に並び替えて元に戻す方法であり，集中したバースト誤りが分散されるため，効果的な誤り訂正が可能になる。"
+      },
+      {
+        "label_official": "4",
+        "text": "FEC 方式は，送信側で情報データに誤り検出符号を付加して送信し，発生した誤りを受信側の符号判定時に訂正するものであり，条件によらず全ての誤りを訂正できる。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "データ伝送における誤り検出、訂正に関する次の記述のうち、適当なものはどれか。一つ選びます。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。データ伝送の誤り制御。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "データ伝送における誤り検出、訂正に関する次の記述のうち、適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。水平垂直パリティ方式は、誤り箇所の特定と誤り訂正を行うことができ、2、ビットの誤りが発生したときでも誤り訂正ができる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エーアールキュー、方式は、送信側で情報データに誤り検出符号を付加して送信し、受信側で誤りを検出し、送信側に再送を要求する方式であり、制御回線が不要で伝送遅延も発生しない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。インタリーブとは、送信側でデータを並び替えて送信し、受信側で逆に並び替えて元に戻す方法であり、集中したバースト誤りが分散されるため、効果的な誤り訂正が可能になる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エフイーシー、方式は、送信側で情報データに誤り検出符号を付加して送信し、発生した誤りを受信側の符号判定時に訂正するものであり、条件によらず全ての誤りを訂正できる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "データ伝送における誤り検出、訂正に関する次の記述のうち、適当なものはどれか。一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。データの順を並べ替えて送り、元に戻すと、連続した誤りが離れた位置に分かれます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "インタリーブの説明です。これは送り出すデータの順を変え、受け取ったら順を元に戻す方法です。送る途中で連続する部分がまとめて壊れても、元の順では誤りが散らばります。そのため、誤りを直す符号が働きやすくなります。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は水平垂直パリティで2ビットを訂正できるとします。表の行と列の確認で1ビットは特定できますが、2ビットを必ず直せません。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番のエーアールキューは再送を頼む方式です。頼むための通信や待つ時間が必要です。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番のエフイーシーは受信側で直す方法です。直せる誤りの数には、使う符号による上限があります。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "誤りが固まっていると直せない場合があります。並べ替えによって別々の場所に分散させます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "2 ビット",
+      "error_span": "2 ビット",
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "制御回線が不要",
+      "error_span": "制御回線が不要",
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "インタリーブとは，送信側でデータを並び替えて送信し，受信側で逆に並び替えて元に戻す方法であり，集中したバースト誤りが分散されるため，効果的な誤り訂正が可能になる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "全ての誤り",
+      "error_span": "全ての誤り",
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ARQ",
+      "meaning": "英字・式・略語の読み",
+      "reading": "エーアールキュー"
+    },
+    {
+      "literal": "FEC",
+      "meaning": "英字・式・略語の読み",
+      "reading": "エフイーシー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "インタリーブで誤りを分散する",
+      "caption": "集まった誤りを離れた位置に戻す",
+      "rows": [
+        [
+          "送信前",
+          "データの順を入れ替える"
+        ],
+        [
+          "通信中",
+          "連続する部分に誤りが起きる"
+        ],
+        [
+          "受信後",
+          "元の順に戻すと誤りが分散する"
+        ]
+      ],
+      "after_segment": "reason-9"
+    }
+  ]
+}

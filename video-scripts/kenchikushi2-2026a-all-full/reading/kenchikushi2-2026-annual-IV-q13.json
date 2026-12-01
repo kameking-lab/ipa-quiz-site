@@ -1,0 +1,274 @@
+{
+  "question_id": "kenchikushi2-2026-annual-IV-q13",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/R8_2k_3_4.pdf",
+    "answer_url": "https://www.jaeic.or.jp/.assets/R08_2k_gokakukizyun.pdf",
+    "paper_page": 18,
+    "question_path": "data/qualification-staging/kenchikushi2/2026-IV.ts",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "鉄骨工事に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "隅肉溶接の溶接長さは、有効溶接長さに隅肉サイズの1/2倍を加えたものとした。"
+      },
+      {
+        "label_official": "2",
+        "text": "溶接部にピットがあったので、不良部分を削り取り、補修溶接を行った。"
+      },
+      {
+        "label_official": "3",
+        "text": "ベースプレートの支持工法は、特記がなかったので、あと詰め中心塗り工法とし、無収縮モルタルを使用した。"
+      },
+      {
+        "label_official": "4",
+        "text": "筋かいによる補強作業は、建方の当日に行った。"
+      },
+      {
+        "label_official": "5",
+        "text": "架構の倒壊防止用に使用するワイヤロープは、建入れ直し用に兼用した。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "鉄骨工事について、最も不適当なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。鉄骨工事。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "鉄骨工事に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、隅肉溶接の溶接長さは、有効溶接長さに隅肉サイズの2分の1倍を加えたものとした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、溶接部にピットがあったので、不良部分を削り取り、補修溶接を行った。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、ベースプレートの支持工法は、特記がなかったので、あと詰め中心塗り工法とし、無収縮モルタルを使用した。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、筋かいによる補強作業は、建方の当日に行った。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、架構の倒壊防止用に使用するワイヤロープは、建入れ直し用に兼用した。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "鉄骨工事について、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。隅肉溶接の溶接長さは、有効溶接長さに隅肉サイズの2分の1倍を加えたものとした。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "隅肉溶接の有効長さは、全溶接長さから両端の不完全な部分として隅肉サイズの2倍を差し引いた長さ。全長は有効長さにサイズの2倍を加えるため、2分の1倍とする1が誤り。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。溶接部の有害なピット等は不良部分を除去して健全部を出し、適切な補修溶接を行う。単に上塗りして隠さない。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。特記がない場合の柱ベースの支持は、あと詰め中心塗り工法とし、無収縮モルタルを用いて荷重を確実に伝える。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。建方当日の架構を安定させるため、筋かい等による補強を当日中に行う。建入れ完了まで無補強で放置しない。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番。適切に計画した倒壊防止用のワイヤロープは建入れ直し用を兼ねることができる。必要な安定性を失わない状態で調整する。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "隅肉溶接の有効長さは、全溶接長さから両端の不完全な部分として隅肉サイズの2倍を差し引いた長さ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "隅肉溶接の溶接長さは、有効溶接長さに隅肉サイズの1/2倍を加えたものとした。",
+      "error_span": "隅肉溶接の溶接長さは、有効溶接長さに隅肉サイズの1/2倍を加えたものとした。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "溶接部にピットがあったので、不良部分を削り取り、補修溶接を行った。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "あと詰め中心塗り工法とし",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "筋かいによる補強作業は、建方の当日に行った。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "架構の倒壊防止用に使用するワイヤロープは、建入れ直し用に兼用した。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-14"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1/2",
+      "meaning": "分子と分母を持つ分数",
+      "reading": "2分の1"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "隅肉溶接の有効長さは、全溶接長さから両端の不完全な部分として隅肉サイズの2倍を差し引いた長さ。全長は有効長さにサイズの2倍を加えるため、1/2倍とする1が誤り。",
+      "source": "https://www.mlit.go.jp/gobuild/content/001888816.pdf"
+    }
+  ]
+}

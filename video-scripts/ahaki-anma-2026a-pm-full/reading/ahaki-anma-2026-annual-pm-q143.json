@@ -1,0 +1,230 @@
+{
+  "question_id": "ahaki-anma-2026-annual-pm-q143",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://ahaki.or.jp/wordpress/wp-content/uploads/mondai_34_anma_pm.pdf",
+    "answer_url": "https://ahaki.or.jp/examination/data/seito_34_a.html",
+    "question_path": "data/questions/ahaki/ahaki-anma-2026.json"
+  },
+  "original": {
+    "prompt": "次の症例について、問題143、144 の問いに答えよ。\n「43 歳の男性。主訴は日によって部位が異なる腰下肢痛。ストレスでイライラする。左右のSLR テスト、ケンプテスト、ペイステストは陰性。下肢の筋力、知覚、腱反射は正常。脈は弦を認める。」\n\n疾患として最も可能性が高いのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "心因性腰痛"
+      },
+      {
+        "label_official": "2",
+        "text": "梨状筋症候群"
+      },
+      {
+        "label_official": "3",
+        "text": "根性坐骨神経痛"
+      },
+      {
+        "label_official": "4",
+        "text": "腰部脊柱管狭窄症"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "疾患として最も可能性が高いのはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問143。共通症例の診断。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の症例について、問題143、144の問いに答えよ。43歳の男性。主訴は日によって部位が異なる腰下肢痛。ストレスでイライラする。左右のエスエルアールテスト、ケンプテスト、ペイステストは陰性。下肢の筋力、知覚、腱反射は正常。脈は弦を認める。疾患として最も可能性が高いのはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、心因性腰痛。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、梨状筋症候群。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、根性坐骨神経痛。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、腰部脊柱管狭窄症。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "疾患として最も可能性が高いのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。痛む場所が日によって変わり、神経の検査では異常が見られないため、心因性腰痛が最も合います。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "心因性腰痛です。痛む場所が日によって変わり、ストレスもあります。脚の筋力や感覚、反射は正常です。神経が圧迫されていると判断できる結果がなく、設問では心の負担が痛みに関わる状態が最も合います。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の梨状筋症候群では、殿部の奥で坐骨神経が刺激されます。設問のペイステストは陰性です。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の根性坐骨神経痛は、背骨に近いところで神経の根元が刺激されるものです。脚を持ち上げる検査などが手掛かりになります。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の腰部脊柱管狭窄症では、歩き続けると脚が痛み、休むと軽くなることがあります。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "症例では痛む位置が移り、ストレスとの関連があり、筋力や感覚などの神経の所見は保たれています。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "心因性腰痛",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-9"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "梨状筋症候群",
+      "error_span": "梨状筋症候群",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "根性坐骨神経痛",
+      "error_span": "根性坐骨神経痛",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "腰部脊柱管狭窄症",
+      "error_span": "腰部脊柱管狭窄症",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "SLR",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "エスエルアール"
+    }
+  ]
+}

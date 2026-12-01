@@ -1,0 +1,229 @@
+{
+  "question_id": "shino-kunrenshi-2025-annual-pm-q27",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-10b_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-10seitou.pdf"
+  },
+  "original": {
+    "prompt": "患者が検査について説明を求めた際の適切な対応はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "「心配ですね」と共感的態度で接する。"
+      },
+      {
+        "label_official": "2",
+        "text": "患者の理解度を確認しながら説明する。"
+      },
+      {
+        "label_official": "3",
+        "text": "正確に説明するため専門用語を多用する。"
+      },
+      {
+        "label_official": "4",
+        "text": "詳細な説明書を渡し読んで理解してもらう。"
+      },
+      {
+        "label_official": "5",
+        "text": "同じ質問の場合はすでに説明したことを伝える。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "患者が検査について説明を求めた際の適切な対応はどれか。一つ選びます。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問27。検査についての説明。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "患者が検査について説明を求めた際の適切な対応はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。心配ですね、と共感的態度で接する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。患者の理解度を確認しながら説明する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。正確に説明するため専門用語を多用する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。詳細な説明書を渡し読んで理解してもらう。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。同じ質問の場合はすでに説明したことを伝える。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "患者が検査について説明を求めた際の適切な対応はどれか。一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。患者がどう理解したかを確かめながら、検査を説明します。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "理解度を確認しながら説明する選択肢でした。患者は何をするのか、なぜ検査が必要なのかなどを知りたい場合があります。分かる言葉で話して、疑問が解けたかを確かめると、説明の不足を補えます。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の共感は役に立ちますが、検査を説明してほしいという質問にも答える必要があります。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は専門用語を多く使います。用語が分からなければ、内容が正確でも伝わりません。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の説明書は、後で読み返すために使えます。その場でも内容を伝え、質問を受けます。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は質問が同じなら説明済みと伝えます。理解しにくかった所がないかを確認し、言い方を変えて説明します。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "検査の説明は平易に伝え、患者が理解した内容を確認して足りない部分を補います。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "「心配ですね」と共感的態度で接する。",
+      "error_span": "「心配ですね」と共感的態度で接する。",
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "患者の理解度を確認しながら説明する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "正確に説明するため専門用語を多用する。",
+      "error_span": "正確に説明するため専門用語を多用する。",
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "詳細な説明書を渡し読んで理解してもらう。",
+      "error_span": "詳細な説明書を渡し読んで理解してもらう。",
+      "reason_mode": "brief",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "同じ質問の場合はすでに説明したことを伝える。",
+      "error_span": "同じ質問の場合はすでに説明したことを伝える。",
+      "reason_mode": "brief",
+      "covered_by": "reason-14"
+    }
+  ]
+}

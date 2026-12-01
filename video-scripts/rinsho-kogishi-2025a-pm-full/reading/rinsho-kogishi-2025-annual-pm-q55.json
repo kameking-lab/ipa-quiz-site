@@ -1,0 +1,306 @@
+{
+  "question_id": "rinsho-kogishi-2025-annual-pm-q55",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaame.or.jp/ce/pdf/39pm.pdf",
+    "answer_url": "https://www.jaame.or.jp/ce/pdf/39ans.pdf",
+    "question_path": "data/questions/rinsho-kogishi/2025-annual-pm-qf10.json"
+  },
+  "original": {
+    "prompt": "図の回路でEの起電力［V］はどれか。\nただし、Aは理想演算増幅器とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1"
+      },
+      {
+        "label_official": "2",
+        "text": "2"
+      },
+      {
+        "label_official": "3",
+        "text": "3"
+      },
+      {
+        "label_official": "4",
+        "text": "4"
+      },
+      {
+        "label_official": "5",
+        "text": "5"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "理想演算増幅器を含む回路の起電力イーは何ボルトか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問55。演算増幅器の回路。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図の回路でイーの起電力、単位はボルト、はどれか。ただし、エーは理想演算増幅器とする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-4",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "理想演算増幅器の回路。反転入力には2ボルトと起電力イーからそれぞれ1キロオームを介して接続し、出力のマイナス6ボルトから2キロオームで帰還する。",
+      "transform_codes": [
+        "figure",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、1。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、2。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、3。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、4。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、5。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "理想演算増幅器を含む回路の起電力イーは何ボルトか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-11",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。接続点に入る電流と出る電流を比べると、求める枝から1ミリアンペアが入り、電圧は1ボルトです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1ボルトです。条件は、2ボルトの電源と求める電源がそれぞれ1キロオームにつながり、帰還抵抗は2キロオームです。入力の接続点は0ボルトとみなします。2ボルトの枝から2ミリアンペアが入ります。帰還側には3ミリアンペア出るので、残りの1ミリアンペアが求める枝から入ります。1キロオームを掛けると1ボルトです。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "理想演算増幅器では入力端子に電流が流れません。その接続点で、電流の出入りを合わせます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "1",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "2",
+      "error_span": "2",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "3",
+      "error_span": "3",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "4",
+      "error_span": "4",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "5",
+      "error_span": "5",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "V",
+      "meaning": "測定単位",
+      "reading": "ボルト"
+    },
+    {
+      "literal": "E",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "イー"
+    },
+    {
+      "literal": "A",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "エー"
+    },
+    {
+      "literal": "kΩ",
+      "meaning": "測定単位",
+      "reading": "キロオーム"
+    },
+    {
+      "literal": "−",
+      "meaning": "減算または負符号",
+      "reading": "マイナス"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "非反転入力が接地されているので、負帰還がかかった反転入力も0ボルトとみなします。2ボルトの枝から1キロオームを通って2ミリアンペアが流れ込みます。帰還抵抗2キロオームには6ボルトがかかり、3ミリアンペアが出ていきます。起電力イーの枝からの電流は残りの1ミリアンペアなので、1キロオームを掛けると1ボルトです。",
+      "source": "https://www.jaame.or.jp/ce/past-test.html"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "演算増幅器の電流のつり合い",
+      "caption": "反転入力の接続点を0 Vとみなす",
+      "rows": [
+        [
+          "既知の電源から入る電流",
+          "2 V ÷ 1 kΩ = 2 mA"
+        ],
+        [
+          "帰還側へ出る電流",
+          "6 V ÷ 2 kΩ = 3 mA"
+        ],
+        [
+          "求める電源",
+          "残り1 mA × 1 kΩ = 1 V"
+        ]
+      ],
+      "pinned_numbers": [
+        "2 V",
+        "入力抵抗は各1 kΩ",
+        "帰還抵抗2 kΩ",
+        "出力−6 V"
+      ],
+      "progressive": true,
+      "after_segment": "reason-12"
+    }
+  ]
+}

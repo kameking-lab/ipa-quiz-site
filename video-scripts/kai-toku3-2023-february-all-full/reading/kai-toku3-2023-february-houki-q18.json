@@ -1,0 +1,165 @@
+{
+  "question_id": "kai-toku3-2023-february-houki-q18",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/3/kai-toku-3-hoki.pdf",
+    "answer_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/3/kai-toku-3-hoki-kaito.pdf",
+    "law_reference_date": "2023-02-28"
+  },
+  "original": {
+    "prompt": "無線従事者が電波法に違反したときは、その免許を取り消されるか、又は３箇月以内の期間を定めてその業務に従\n事することを停止されることがある。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "正",
+        "text": "正しい"
+      },
+      {
+        "label_official": "誤",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "正"
+  },
+  "ask": {
+    "text": "この記述は正しいですか、誤りですか。いずれか一つ選びます。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。無線従事者の行政処分。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "無線従事者が電波法に違反したときは、その免許を取り消されるか、又は３箇月以内の期間を定めてその業務に従事することを停止されることがある。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[正]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[誤]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "ask-5",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいですか、誤りですか。いずれか一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-6",
+      "role": "reveal",
+      "source_ref": "choices[正]",
+      "say": "正解はまる。電波法違反では、免許の取消しや3か月以内の業務停止を受けることがあります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "reason-7",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "資格を持つ人が電波法に違反すると、免許を取り消されたり、一定期間働けなくなったりするという記述でした。取消しは、資格の免許を失う処分です。期間を区切って業務を止める処分の上限は、3か月です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "summary-8",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "無線従事者の処分は、免許の取消しと、上限3か月の業務停止を区別します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "正",
+      "verdict": "correct",
+      "judgement_span": "３箇月以内の期間",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-7"
+    },
+    {
+      "choice_label": "誤",
+      "verdict": "incorrect",
+      "judgement_span": "３箇月以内の期間",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-7"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "正",
+      "meaning": "命題が正しいという解答",
+      "reading": "まる"
+    },
+    {
+      "literal": "誤",
+      "meaning": "命題が誤っているという解答",
+      "reading": "ばつ"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "無線従事者が電波法に違反したときは、免許の取消しや、３か月以内の業務停止を命じられる場合があります。",
+      "source": [
+        "https://laws.e-gov.go.jp/api/2/law_data/325AC0000000131?asof=2023-02-28"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "無線従事者の電波法違反",
+      "caption": "業務停止には期間の上限がある",
+      "rows": [
+        [
+          "免許取消し",
+          "無線従事者の免許を失う"
+        ],
+        [
+          "業務停止",
+          "3か月以内の期間に限り従事できない"
+        ]
+      ],
+      "after_segment": "reason-7"
+    }
+  ]
+}

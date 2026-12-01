@@ -1,0 +1,299 @@
+{
+  "question_id": "dokugeki-chiba-2026-nougyou-28",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.chiba.lg.jp/yakumu/dokugeki/documents/r8mondai2-nougyou.pdf",
+    "answer_url": "https://www.pref.chiba.lg.jp/yakumu/dokugeki/documents/r8kaitou2-nougyou.pdf"
+  },
+  "original": {
+    "prompt": "問２ 次の各設問に答えなさい。\n\n（28）プロパン3mol が完全燃焼したときに発生する二酸化炭素の量は何g\nか。正しいものを下欄から一つ選びなさい。ただし、原子量をH=1、\nC=12、O=16 とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "88g"
+      },
+      {
+        "label_official": "2",
+        "text": "132g"
+      },
+      {
+        "label_official": "3",
+        "text": "176g"
+      },
+      {
+        "label_official": "4",
+        "text": "264g"
+      },
+      {
+        "label_official": "5",
+        "text": "396g"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "プロパン3モルの完全燃焼で生じる二酸化炭素は何グラムか。一つ選びます。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問28。プロパンの燃焼。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "プロパン3モル、が完全燃焼したときに発生する二酸化炭素の量は何グラムか。正しいものを選択肢から一つ選びなさい。ただし、原子量をエイチイコール1、シーイコール12、オーイコール16、とする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。88グラム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。132グラム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。176グラム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。264グラム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。396グラム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "プロパン3モルの完全燃焼で生じる二酸化炭素は何グラムか。一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。炭素原子を数えると二酸化炭素は9モルで、質量は396グラムです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "396グラムです。条件はプロパン3モルで、炭素の原子量は12、酸素は16です。プロパン1分子の炭素は3個です。完全に燃えると、炭素1個ずつが二酸化炭素1分子になるので、プロパン3モルから二酸化炭素9モルができます。二酸化炭素1モルは、12に16の2倍を足した44グラムです。9に44を掛けると396グラムになります。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "summary-11",
+      "role": "summary",
+      "source_ref": "choices[5]",
+      "say": "完全燃焼ではプロパンの炭素がすべて二酸化炭素へ移ります。炭素の数から先に求めます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "88g",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "132g",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "176g",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "264g",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "396g",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mol",
+      "meaning": "単位",
+      "reading": "モル"
+    },
+    {
+      "literal": "H",
+      "meaning": "英字・式・略語の読み",
+      "reading": "エイチ"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字・式・略語の読み",
+      "reading": "シー"
+    },
+    {
+      "literal": "O",
+      "meaning": "英字・式・略語の読み",
+      "reading": "オー"
+    },
+    {
+      "literal": "=",
+      "meaning": "記号の読み",
+      "reading": "イコール"
+    },
+    {
+      "literal": "g",
+      "meaning": "単位",
+      "reading": "グラム"
+    },
+    {
+      "literal": "₂",
+      "meaning": "化学式の原子数",
+      "reading": "2"
+    },
+    {
+      "literal": "CO2",
+      "meaning": "英字・式・略語の読み",
+      "reading": "シーオー2"
+    },
+    {
+      "literal": "₃",
+      "meaning": "化学式の原子数",
+      "reading": "3"
+    },
+    {
+      "literal": "C3H8",
+      "meaning": "英字・式・略語の読み",
+      "reading": "シー3エイチ8"
+    },
+    {
+      "literal": "C₃H₈+5O₂→3CO₂+4H₂O",
+      "meaning": "式・略語の読み",
+      "reading": "シー、スリー、エイチ、エイトと、５分子のオー、ツーが反応して、３分子のシー、オー、ツーと４分子のエイチ、ツー、オーが生じます"
+    },
+    {
+      "literal": "×",
+      "meaning": "記号の読み",
+      "reading": "かける"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "プロパンから生じる二酸化炭素",
+      "caption": "炭素原子の数から二酸化炭素の量を求める",
+      "rows": [
+        [
+          "CO₂の物質量",
+          "3 mol × 3 = 9 mol"
+        ],
+        [
+          "CO₂のモル質量",
+          "12 + 16 × 2 = 44 g/mol"
+        ],
+        [
+          "CO₂の質量",
+          "9 mol × 44 g/mol = 396 g"
+        ]
+      ],
+      "pinned_numbers": [
+        "3 mol（プロパン）",
+        "C = 12",
+        "O = 16"
+      ],
+      "progressive": true,
+      "after_segment": "reason-10"
+    }
+  ]
+}

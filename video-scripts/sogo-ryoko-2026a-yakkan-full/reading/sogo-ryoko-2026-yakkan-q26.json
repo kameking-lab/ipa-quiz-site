@@ -1,0 +1,157 @@
+{
+  "question_id": "sogo-ryoko-2026-yakkan-q26",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://static.jata-net.or.jp/wp/wp-content/uploads/2026/11/r8-exam-questions-02.pdf#page=11",
+    "answer_url": "https://static.jata-net.or.jp/wp/wp-content/uploads/2026/11/r8-exam-answers.pdf",
+    "law_reference_date": "2026-08-01"
+  },
+  "original": {
+    "prompt": "会社は、旅客が他の旅客に不快感を与え又は迷惑を及ぼすおそれがあると認めた場合には、当該旅客の搭乗を拒絶し、又は降機させることができ、加えて当該行為の継続を防止するための措置として、当該行為者を拘束することができる。",
+    "conditions": [
+      "日本航空の国内旅客運送約款に照らし、記述が正しい場合はエー、誤っている場合はビーを一つ選びます。"
+    ],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "正しい"
+      },
+      {
+        "label_official": "b",
+        "text": "誤っている"
+      }
+    ],
+    "answer_official_label": "b"
+  },
+  "ask": {
+    "text": "日本航空の国内旅客運送約款で、搭乗拒絶と降機の記述が正しいか、誤っているかを一つ選べ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問26。国内線の搭乗拒絶と降機。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "日本航空の国内旅客運送約款に照らし、記述が正しい場合はエー、誤っている場合はビーを一つ選びます。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "会社は、旅客が他の旅客に不快感を与え又は迷惑を及ぼすおそれがあると認めた場合には、当該旅客の搭乗を拒絶し、又は降機させることができ、加えて当該行為の継続を防止するための措置として、当該行為者を拘束することができる。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-a",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー。正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "choice-b",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー。誤っている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "日本航空の国内旅客運送約款で、搭乗拒絶と降機の記述が正しいか、誤っているかを一つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-b",
+      "role": "reveal",
+      "source_ref": "choices[b]",
+      "say": "正解はビー。誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "問題は、ほかの客に不快感や迷惑を与えるおそれだけでも、搭乗を断ることに加え、拘束できるとする話でした。搭乗を断ったり飛行機から降ろしたりできる条件と、拘束などの安全措置を取れる条件は異なります。拘束を含む措置は、航空機の安全を害する行為などに対するものです。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "迷惑のおそれによる搭乗拒絶と、安全を守るための拘束を分けて判断します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "正しい",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason"
+      ]
+    },
+    {
+      "choice_label": "b",
+      "verdict": "correct",
+      "judgement_span": "誤っている",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "日本航空の国内旅客運送約款の国内線の搭乗拒絶と降機に関する規定",
+      "source": "https://www.jal.co.jp/jp/ja/dom/carriage/"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "国内線で取れる措置の条件",
+      "rows": [
+        [
+          "迷惑などのおそれ",
+          "搭乗拒絶や降機の対象"
+        ],
+        [
+          "航空機の安全を害する行為など",
+          "拘束を含む安全措置の対象"
+        ]
+      ],
+      "caption": "措置の種類で条件が違う",
+      "after_segment": "reason"
+    }
+  ]
+}

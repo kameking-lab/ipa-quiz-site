@@ -1,0 +1,275 @@
+{
+  "question_id": "chori-nagano-2026-annual-gakka-q24",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.nagano.lg.jp/shokusei/sangyo/shiken/chorishi/documents/8chtest.pdf#page=8",
+    "answer_url": "https://www.pref.nagano.lg.jp/shokusei/sangyo/shiken/chorishi/documents/8chseitou.pdf#page=1",
+    "law_reference_date": "2026-09-16"
+  },
+  "original": {
+    "prompt": "次の食物アレルギーに関する記述のうち、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "食物アレルギーは、アレルゲン（抗原）となる食品によって起こる。"
+      },
+      {
+        "label_official": "2",
+        "text": "アレルギー症状のうち、食事後数時間から数日後、あるいは数週間後に発症する「遅延型」は、重篤な症状にはあまりならない。"
+      },
+      {
+        "label_official": "3",
+        "text": "アレルギー症状のうち、血圧低下や意識障害を伴う「アナフィラキシーショック」は、生命に危険をもたらす。"
+      },
+      {
+        "label_official": "4",
+        "text": "現在の乳幼児期の食物アレルギー3大原因食品は、鶏卵、牛乳、大豆である。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "食物アレルギーに関する記述のうち、誤っているものはどれか。一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。食物アレルギー。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の食物アレルギーに関する記述のうち、誤っているものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。食物アレルギーは、アレルゲン、抗原、となる食品によって起こる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。アレルギー症状のうち、食事後数時間から数日後、あるいは数週間後に発症する遅延型は、重篤な症状にはあまりならない。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。アレルギー症状のうち、血圧低下や意識障害を伴うアナフィラキシーショックは、生命に危険をもたらす。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。現在の乳幼児期の食物アレルギー3大原因食品は、鶏卵、牛乳、大豆である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "食物アレルギーに関する記述のうち、誤っているものはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。乳幼児期の主な原因食品を鶏卵、牛乳、大豆とした点が誤りです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、原因食品3つの中に大豆を入れています。乳幼児期の代表的な組合せとして、この設問では鶏卵、牛乳、小麦を考えます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、アレルゲンとなる食品で反応が起こるという説明です。食品に含まれる成分に免疫が過剰に反応します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、遅延型で重い症状があまり起きないとしています。発症までの時間による分類で、個々の症状の重さは症例によります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、血圧低下や意識障害を伴うショックです。アナフィラキシーがこの状態に進むと、生命に関わります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "原因食品の順位は年齢や調査の対象で変わります。症状が急に全身に及ぶ場合の危険性も覚えておきます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "食物アレルギーは、アレルゲン（抗原）となる食品によって起こる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "アレルギー症状のうち、食事後数時間から数日後、あるいは数週間後に発症する「遅延型」は、重篤な症状にはあまりならない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "アレルギー症状のうち、血圧低下や意識障害を伴う「アナフィラキシーショック」は、生命に危険をもたらす。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "現在の乳幼児期の食物アレルギー3大原因食品は、鶏卵、牛乳、大豆である。",
+      "error_span": "現在の乳幼児期の食物アレルギー3大原因食品は、鶏卵、牛乳、大豆である。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(",
+      "meaning": "補足の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "補足の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "「",
+      "meaning": "引用・項目の囲み",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "引用・項目の囲み",
+      "reading": ""
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "4番"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "乳幼児で多い原因食品には鶏卵、牛乳、小麦が挙げられる。",
+      "source": "https://www.caa.go.jp/policies/policy/food_labeling/food_sanitation/allergy/"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "食物アレルギーの設問で見る違い",
+      "rows": [
+        [
+          "乳幼児の代表的な原因食品",
+          "鶏卵、牛乳、小麦"
+        ],
+        [
+          "アナフィラキシーショック",
+          "血圧低下、意識障害など"
+        ]
+      ],
+      "caption": "原因食品と症状の分類を分ける"
+    }
+  ]
+}

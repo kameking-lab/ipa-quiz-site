@@ -1,0 +1,329 @@
+{
+  "question_id": "kenchikushi2-2026-annual-III-q8",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/R8_2k_3_4.pdf",
+    "answer_url": "https://www.jaeic.or.jp/.assets/R08_2k_gokakukizyun.pdf",
+    "paper_page": 6,
+    "question_path": "data/qualification-staging/kenchikushi2/2026-III.ts",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "図のような方向に風を受ける建築物のA点における風圧力の大きさとして、最も適当なものは、次のうちどれか。ただし、速度圧は1,000N/m²とし、建築物の外圧係数及び内圧係数は、図に示す値とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "150N/m²"
+      },
+      {
+        "label_official": "2",
+        "text": "200N/m²"
+      },
+      {
+        "label_official": "3",
+        "text": "350N/m²"
+      },
+      {
+        "label_official": "4",
+        "text": "400N/m²"
+      },
+      {
+        "label_official": "5",
+        "text": "600N/m²"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "方向に風を受ける建築物のエー点における風圧力の大きさとして、最も適当なものは、どれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。風圧力。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図のような方向に風を受ける建築物のエー点における風圧力の大きさとして、最も適当なものは、次のうちどれか。ただし、速度圧は1000ニュートン毎平方メートルとし、建築物の外圧係数及び内圧係数は、図に示す値とする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-4",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "左から風を受ける切妻建築物の断面。外圧係数は風上壁プラス0.75、風上屋根マイナス1.00、風下屋根マイナス0.50、風下壁マイナス0.40。内圧係数マイナス0.20。エー点は風下壁。",
+      "transform_codes": [
+        "figure",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、150ニュートン毎平方メートル。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、200ニュートン毎平方メートル。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、350ニュートン毎平方メートル。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、400ニュートン毎平方メートル。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、600ニュートン毎平方メートル。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "方向に風を受ける建築物のエー点における風圧力の大きさとして、最も適当なものは、どれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-11",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。200ニュートン毎平方メートルです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "エー点は風下側壁で外圧係数マイナス0.40、内圧係数マイナス0.20。風力係数はマイナス0.40マイナス、マイナス0.20、イコールマイナス0.20で、風圧力の大きさは1000かける0.20イコール200ニュートン毎平方メートル。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。不正解。150ニュートン毎平方メートルではない。風圧力は外圧係数と内圧係数の差に速度圧を乗じて求める。係数を掛け合わせない。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。不正解。350ニュートン毎平方メートルではない。エー点は風下側の鉛直壁にあり、風上側壁や屋根の外圧係数を用いない。図のマイナス0.40を使う。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。不正解。400ニュートン毎平方メートルは外圧係数だけで計算した値。建築物内部の圧力も作用するため、外圧と内圧の差を考慮する必要がある。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-16",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番。不正解。600ニュートン毎平方メートルは係数の絶対値0.40と0.20を足した値。両係数が負なので差はマイナス0.20となり、その絶対値を使う。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-17",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "エー点は風下側壁で外圧係数マイナス0.40、内圧係数マイナス0.20。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "150N/m²",
+      "error_span": "150N/m²",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "200N/m²",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "350N/m²",
+      "error_span": "350N/m²",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-14"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "400N/m²",
+      "error_span": "400N/m²",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-15"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "600N/m²",
+      "error_span": "600N/m²",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-16"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "エー"
+    },
+    {
+      "literal": "N/m²",
+      "meaning": "測定単位",
+      "reading": "ニュートン毎平方メートル"
+    },
+    {
+      "literal": "+",
+      "meaning": "加算または正符号",
+      "reading": "プラス"
+    },
+    {
+      "literal": "−",
+      "meaning": "減算または負符号",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "=",
+      "meaning": "等号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "かける"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ]
+}

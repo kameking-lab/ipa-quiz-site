@@ -1,0 +1,268 @@
+{
+  "question_id": "mokuzo-kenchikushi-2026-annual-I-q18",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/R8_mk_1_2.pdf",
+    "answer_url": "https://www.jaeic.or.jp/.assets/R08_mk_gokakukizyun.pdf",
+    "paper_page": 7,
+    "question_path": "data/qualification-staging/kenchikushi2/mokuzo-2026-I.ts",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "環境に配慮した建築物の計画手法に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ダイレクトゲインは、窓から入射する日射熱を直接室内に取り込むものである。"
+      },
+      {
+        "label_official": "2",
+        "text": "エアフローウィンドウは、一般に、二重のガラスの間にブラインド等の遮光装置を設置し、室内空気を通すことで、熱負荷を低減する方法である。"
+      },
+      {
+        "label_official": "3",
+        "text": "ライトシェルフは、窓中段部に設置した庇であり、庇上部で反射光を天井部に取り入れ、庇下部では日射を遮蔽するものである。"
+      },
+      {
+        "label_official": "4",
+        "text": "パッシブデザインは、設備機器を用いず、建築物自体の配置・形状、窓の大きさ等を工夫することにより、暖房効果、冷却効果、照明効果等を得る設計手法である。"
+      },
+      {
+        "label_official": "5",
+        "text": "ソーラーチムニーは、居室などの南側に付室を設け、ここで集めた熱を室内に循環する方法である。"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "環境に配慮した建築物の計画手法について、最も不適当なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。環境に配慮した建築物の計画手法。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "環境に配慮した建築物の計画手法に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、ダイレクトゲインは、窓から入射する日射熱を直接室内に取り込むものである。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、エアフローウィンドウは、一般に、二重のガラスの間にブラインド等の遮光装置を設置し、室内空気を通すことで、熱負荷を低減する方法である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、ライトシェルフは、窓中段部に設置したひさしであり、ひさし上部で反射光を天井部に取り入れ、ひさし下部では日射を遮蔽するものである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、パッシブデザインは、設備機器を用いず、建築物自体の配置、形状、窓の大きさ等を工夫することにより、暖房効果、冷却効果、照明効果等を得る設計手法である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、ソーラーチムニーは、居室などの南側に付室を設け、ここで集めた熱を室内に循環する方法である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "環境に配慮した建築物の計画手法について、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。ソーラーチムニーは、居室などの南側に付室を設け、ここで集めた熱を室内に循環する方法である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "ソーラーチムニーは日射で煙突状空間の空気を暖め、浮力で自然換気を促す手法。南側付室で集熱し室内へ循環するのは付設温室等の方式。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。ダイレクトゲインは窓から日射を直接室内へ取り込み、床、壁等の蓄熱も利用して暖房効果を得る。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。エアフローウィンドウはガラス間に空気を流して日射熱等を排出し、ブラインドと併せて熱負荷を抑える。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。ライトシェルフは窓中段のひさし等で下部の日射を遮り、上面の反射光を天井へ導いて室奥の採光を助ける。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。パッシブデザインは配置、形状、開口等の建築的工夫によって、自然の熱、風、光を利用する設計手法。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[5]",
+      "say": "ソーラーチムニーは日射で煙突状空間の空気を暖め、浮力で自然換気を促す手法。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ダイレクトゲインは、窓から入射する日射熱を直接室内に取り込むものである。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "エアフローウィンドウは",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ライトシェルフは",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "パッシブデザインは",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-14"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "ソーラーチムニーは、居室などの南側に付室を設け、ここで集めた熱を室内に循環する方法である。",
+      "error_span": "ソーラーチムニーは、居室などの南側に付室を設け、ここで集めた熱を室内に循環する方法である。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "庇",
+      "meaning": "原典のルビ",
+      "reading": "ひさし"
+    }
+  ]
+}

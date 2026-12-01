@@ -1,0 +1,266 @@
+{
+  "question_id": "jidosha-2026-first-2-gasoline-q33",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_2g.pdf#page=12",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_kai.pdf"
+  },
+  "original": {
+    "prompt": "次の諸元を有するトラックの最大積載時の前軸荷重について、適切なものは次のうちどれか。ただし、乗員1人当たりの荷重は550Nで、その荷重は前車軸の中心に作用し、また、積載物の荷重は荷台に等分布にかかるものとする。ホイールベース5,000mm、空車時前軸荷重34,500N、空車時後軸荷重25,000N、最大積載荷重40,000N、乗車定員3人、荷台内側長さ6,400mm、リヤ・オーバハング（荷台内側まで）1,500mm。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "38,170N"
+      },
+      {
+        "label_official": "2",
+        "text": "41,650N"
+      },
+      {
+        "label_official": "3",
+        "text": "45,480N"
+      },
+      {
+        "label_official": "4",
+        "text": "49,750N"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "最大積載時の前軸荷重として、適切なものはどれか。一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問33。トラックの前軸荷重。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の諸元を有するトラックの最大積載時の前軸荷重について、適切なものは次のうちどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ただし、乗員1人当たりの荷重は550ニュートンで、その荷重は前車軸の中心に作用し、また、積載物の荷重は荷台に等分布にかかるものとする。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-1",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "ホイールベースは5000ミリメートル。空車時の前軸荷重は34500ニュートン、後軸荷重は25000ニュートン。最大積載荷重は40000ニュートン。乗車定員は3人。荷台内側長さは6400ミリメートル。荷台内側までのリヤ・オーバハングは1500ミリメートルです。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。38170ニュートン。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。41650ニュートン。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。45480ニュートン。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。49750ニュートン。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "最大積載時の前軸荷重として、適切なものはどれか。一つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-4",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。49750ニュートンです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "4番は49750ニュートンでした。前後の車軸の間は5000ミリです。空車で前に34500ニュートン、荷物は40000ニュートンです。荷台は6400ミリで、後ろへ1500ミリ張り出します。乗員は3人で、1人550ニュートンが前軸にかかります。荷物を均等に置くので、重心は荷台の真ん中です。長さの半分の3200ミリから張り出しを引くと、後軸より1700ミリ前です。後軸を支点にして、力と距離の積を比べます。荷物の40000に1700を掛け、5000で割ると、前軸の荷物分は13600ニュートンです。乗員分は550に3を掛けて1650ニュートンです。2つを空車の前軸荷重に足すと、49750ニュートンです。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "空車の前軸に、てこの関係を使った荷物分と、前軸に直接かかる乗員分を足します。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "38,170N",
+      "error_span": "38,170N",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "41,650N",
+      "error_span": "41,650N",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "45,480N",
+      "error_span": "45,480N",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "49,750N",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "N",
+      "meaning": "数量の単位",
+      "reading": "ニュートン"
+    },
+    {
+      "literal": "mm",
+      "meaning": "数量の単位",
+      "reading": "ミリメートル"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "最大積載時の前軸荷重",
+      "rows": [
+        [
+          "荷物の重心",
+          "6,400 mm ÷ 2 − 1,500 mm = 1,700 mm"
+        ],
+        [
+          "前軸の荷物分",
+          "40,000 N × 1,700 ÷ 5,000 = 13,600 N"
+        ],
+        [
+          "前軸の乗員分",
+          "550 N × 3 = 1,650 N"
+        ],
+        [
+          "前軸荷重",
+          "34,500 + 13,600 + 1,650 = 49,750 N"
+        ]
+      ],
+      "caption": "荷物の力は前後で分け、乗員の力は前軸に足す",
+      "progressive": true,
+      "pinned_numbers": [
+        "5,000 mm 車軸間",
+        "6,400 mm 荷台長",
+        "1,500 mm 張り出し",
+        "40,000 N 荷物",
+        "34,500 N 空車前軸",
+        "550 N/人 × 3人"
+      ],
+      "after_segment": "reason"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/automotive/bb5810374222cbee712574439941f0a55622eba48557ad26f471a902160f4dc2.webp"
+  ],
+  "figure_regions": [
+    [
+      0.133,
+      0.568,
+      0.66,
+      0.672
+    ]
+  ]
+}

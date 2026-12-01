@@ -1,0 +1,268 @@
+{
+  "question_id": "zoen1-2026-september-mondai-b-q2",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907z_mondaib.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907z_seitou.pdf"
+  },
+  "original": {
+    "prompt": "次に示す条件で，ほぐした土量 1,500 m³ の土を運搬するために必要な最小日数として，正しいものはどれか。 ただし，人員や機械などは現場に用意されており，準備及び跡片付けなどの時間は考慮しないものとする。 〔条件〕 ・ダンプトラックの台数 ：3 台 ・ダンプトラックの積載量（ほぐした土量） ：5 m³ ・ダンプトラックのサイクルタイム ：30 分 ・ダンプトラックの作業効率 ：0.9 ・ダンプトラックの1 日平均作業時間 ：6 時間 ・土量換算係数 ：1.0",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "7 日"
+      },
+      {
+        "label_official": "2",
+        "text": "8 日"
+      },
+      {
+        "label_official": "3",
+        "text": "9 日"
+      },
+      {
+        "label_official": "4",
+        "text": "10 日"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "ほぐした土1500立方メートルの運搬に必要な最小日数として、正しいものを一つ選びます。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。ダンプトラックの運搬日数。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次に示す条件で、ほぐした土量、1500、立方メートルの土を運搬するために必要な最小日数として、正しいものはどれか。ただし、人員や機械などは現場に用意されており、準備及び跡片付けなどの時間は考慮しないものとする。条件、ダンプトラックの台数、対3台、ダンプトラックの積載量、ほぐした土量、対5、立方メートル、ダンプトラックのサイクルタイム、対30分、ダンプトラックの作業効率、対0.9、ダンプトラックの1日平均作業時間、対6時間、土量換算係数、対1.0。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。7日。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。8日。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。9日。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。10日。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ほぐした土1500立方メートルの運搬に必要な最小日数として、正しいものを一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。必要な日数は、10日です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "10日という選択肢でした。土は1500立方メートルで、車は3台です。1台には5立方メートル積め、往復30分で、作業効率0.9、1日6時間です。1時間で2往復できます。5に2と0.9を掛けると、1台が1時間に運ぶ量は9立方メートルです。3台が6時間働くと、1日162です。1500を162で割ると約9.26日で、端数を切り上げて10日です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の7日では、162掛ける7で1134立方メートルしか運べません。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の8日では1日あたり162を8倍して1296立方メートルで、1500に届きません。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の9日では1458立方メートルで、まだ42立方メートル残ります。そのため、もう1日必要です。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "端数の日が必要なら、残った量を運び終える日を数えて切り上げます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "7 日",
+      "error_span": "7 日",
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "8 日",
+      "error_span": "8 日",
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "9 日",
+      "error_span": "9 日",
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "10 日",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m³",
+      "meaning": "面積・体積等の単位",
+      "reading": "立方メートル"
+    },
+    {
+      "literal": ":",
+      "meaning": "記号の読み",
+      "reading": "対"
+    },
+    {
+      "literal": "=",
+      "meaning": "記号の読み",
+      "reading": "イコール"
+    },
+    {
+      "literal": "×",
+      "meaning": "記号の読み",
+      "reading": "かける"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "1台は30分で1サイクルなので、1時間に2サイクルです。積載量5立方メートルに2と作業効率0.9をかけると、1台は毎時9立方メートルを運べます。3台が1日6時間働くと162立方メートルなので、1500を162で割ると約9.26日です。",
+      "source": [
+        "https://www.rinya.maff.go.jp/j/sekou/gijutu/attach/pdf/bugakarisankou-58.pdf"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "土を運び終えるまでの日数",
+      "caption": "9日では42 m³残る",
+      "rows": [
+        [
+          "1台・1時間",
+          "5 × (60 ÷ 30) × 0.9 ＝ 9 m³"
+        ],
+        [
+          "3台・1日",
+          "9 × 3 × 6 ＝ 162 m³"
+        ],
+        [
+          "必要日数",
+          "1,500 ÷ 162 ≒ 9.26。切り上げて10日"
+        ]
+      ],
+      "pinned_numbers": [
+        "1,500 m³（ほぐした土）",
+        "3台・5 m³/台（車と積載量）",
+        "30分（1往復）",
+        "0.9（作業効率）",
+        "6時間/日（作業時間）"
+      ],
+      "progressive": true,
+      "after_segment": "reason-9"
+    }
+  ]
+}

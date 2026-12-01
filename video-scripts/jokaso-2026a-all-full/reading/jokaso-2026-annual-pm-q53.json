@@ -1,0 +1,234 @@
+{
+  "question_id": "jokaso-2026-annual-pm-q53",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jeces.or.jp/files/libs/4553/202610261619471400.pdf#page=10",
+    "answer_url": "https://www.jeces.or.jp/files/libs/4560/202610280936067724.pdf"
+  },
+  "original": {
+    "prompt": "性能評価型小型浄化槽の保守点検作業として、最も不適当なものは次のう\n ちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "処理水移送装置の移送用バルブの全閉、全開を繰り返し、移送装置を洗  浄した。"
+      },
+      {
+        "label_official": "2",
+        "text": "空気配管のオリフィスを掃除した後、移送水量を再度測定した。"
+      },
+      {
+        "label_official": "3",
+        "text": "昼間より夜間の水量負荷が高いため、自動逆洗の開始時間を日中に設定  した。"
+      },
+      {
+        "label_official": "4",
+        "text": "清掃時期が近いため、自動逆洗時における逆洗排水の移送時間を短縮し  た。"
+      },
+      {
+        "label_official": "5",
+        "text": "一次処理装置に設けられた流量調整装置の移送水量が、循環水量を下ま  わるよう調整した。"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "性能評価型小型浄化槽の保守点検作業として、最も不適当なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問53。小型浄化槽の保守点検。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "性能評価型小型浄化槽の保守点検作業として、最も不適当なものは次のうちどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。処理水移送装置の移送用バルブの全閉、全開を繰り返し、移送装置を洗浄した。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。空気配管のオリフィスを掃除した後、移送水量を再度測定した。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。昼間より夜間の水量負荷が高いため、自動逆洗の開始時間を日中に設定した。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。清掃時期が近いため、自動逆洗時における逆洗排水の移送時間を短縮した。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。一次処理装置に設けられた流量調整装置の移送水量が、循環水量を下まわるよう調整した。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "性能評価型小型浄化槽の保守点検作業として、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。一次処理の移送量を循環水量より少なくすることです。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、一次処理から送る水を、槽に戻ってくる水の量より少なくするという調節です。送り出す水には、新たに入ってきた水だけでなく、戻ってきた水も含まれます。戻る分より少なく送ると、入ってきた水を十分に先へ送れません。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。移送バルブを開閉して洗うという記述です。装置内の付着物を流すためです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。オリフィスの掃除後に水量を再測定する記述です。管の絞りを掃除すると流れる量が変わることがあります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。夜間より水量の少ない日中に逆洗を設定するという記述です。負荷の低い時間を選びます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。清掃が近いときに逆洗排水を移す時間を短くするという記述です。汚泥などをためる余裕に合わせて調節するものです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "移送量には、流入する分と循環して戻る分を見込みます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "処理水移送装置の移送用バルブの全閉、全開を繰り返し、移送装置を洗  浄した。",
+      "error_span": "処理水移送装置の移送用バルブの全閉、全開を繰り返し、移送装置を洗  浄した。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "空気配管のオリフィスを掃除した後、移送水量を再度測定した。",
+      "error_span": "空気配管のオリフィスを掃除した後、移送水量を再度測定した。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "昼間より夜間の水量負荷が高いため、自動逆洗の開始時間を日中に設定  した。",
+      "error_span": "昼間より夜間の水量負荷が高いため、自動逆洗の開始時間を日中に設定  した。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "清掃時期が近いため、自動逆洗時における逆洗排水の移送時間を短縮し  た。",
+      "error_span": "清掃時期が近いため、自動逆洗時における逆洗排水の移送時間を短縮し  た。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "一次処理装置に設けられた流量調整装置の移送水量が、循環水量を下ま  わるよう調整した。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    }
+  ],
+  "visuals": []
+}

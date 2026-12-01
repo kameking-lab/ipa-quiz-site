@@ -1,0 +1,267 @@
+{
+  "question_id": "jidosha-2026-first-2-diesel-q05",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_2d.pdf#page=3",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_kai.pdf"
+  },
+  "original": {
+    "prompt": "着火順序1－5－3－6－2－4の4サイクル直列6シリンダ・エンジンに関する次の文章の（イ）と（ロ）に当てはまるものとして、下の組み合わせのうち、適切なものはどれか。第2シリンダが圧縮行程の上死点にあり、この位置からクランクシャフトを回転方向に420°回転させたとき、吸入行程の下死点にあるのは（イ）である。その状態から第5シリンダのバルブをオーバーラップの上死点状態にするためには、クランクシャフトを回転方向に（ロ）回転させる必要がある。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "第2シリンダ／300°"
+      },
+      {
+        "label_official": "2",
+        "text": "第2シリンダ／420°"
+      },
+      {
+        "label_official": "3",
+        "text": "第6シリンダ／300°"
+      },
+      {
+        "label_official": "4",
+        "text": "第6シリンダ／420°"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "着火順序とエンジンの行程で、適切なものを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問5。着火順序とエンジンの行程。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "着火順序1、5、3、6、2、4の4サイクル直列6シリンダ・エンジンに関する次の文章の空欄イと空欄ロに当てはまるものとして、これから読む組み合わせのうち、適切なものはどれか。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "第2シリンダが圧縮行程の上死点にあり、この位置からクランクシャフトを回転方向に420度回転させたとき、吸入行程の下死点にあるのは空欄イである。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "その状態から第5シリンダのバルブをオーバーラップの上死点状態にするためには、クランクシャフトを回転方向に空欄ロ回転させる必要がある。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。第2シリンダ、300度。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。第2シリンダ、420度。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。第6シリンダ、300度。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。第6シリンダ、420度。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "着火順序とエンジンの行程で、適切なものを一つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-3",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。第6シリンダと300度です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "3番は第6シリンダと300度です。条件は6気筒の4サイクルで、着火順は1、5、3、6、2、4です。1周の周期720度を6で割ると、着火の間隔は120度です。第2の着火を出発点にすると、直前の第6の着火は120度手前です。着火から膨張、排気、吸入の3行程を進むと540度です。第6は出発から420度で吸入の終わり、一番下に来ます。第5は、出発から360度で次に着火します。その360度後、最初から720度で弁の開きが重なります。420度からそこまでは300度です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "各気筒の着火時刻を決めてから、同じ気筒の弁やピストンの位置を追います。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "第2シリンダ／300°",
+      "error_span": "第2シリンダ／300°",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "第2シリンダ／420°",
+      "error_span": "第2シリンダ／420°",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "第6シリンダ／300°",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "第6シリンダ／420°",
+      "error_span": "第6シリンダ／420°",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "（イ）",
+      "meaning": "空欄の識別子",
+      "reading": "空欄イ"
+    },
+    {
+      "literal": "（ロ）",
+      "meaning": "空欄の識別子",
+      "reading": "空欄ロ"
+    },
+    {
+      "literal": "1-5-3-6-2-4",
+      "meaning": "項目をたどる順序",
+      "reading": "1、5、3、6、2、4"
+    },
+    {
+      "literal": "°",
+      "meaning": "数量の単位",
+      "reading": "度"
+    },
+    {
+      "literal": "/",
+      "meaning": "並記の区切り",
+      "reading": ""
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "着火順から2つの位置を求める",
+      "rows": [
+        [
+          "着火間隔",
+          "720° ÷ 6 = 120°"
+        ],
+        [
+          "第6の吸入下死点",
+          "−120° + 540° = 420°"
+        ],
+        [
+          "第5のオーバラップ上死点",
+          "360° + 360° = 720°"
+        ],
+        [
+          "そこまで残る角度",
+          "720° − 420° = 300°"
+        ]
+      ],
+      "caption": "出発点は第2気筒の圧縮上死点",
+      "progressive": true,
+      "pinned_numbers": [
+        "6気筒",
+        "4サイクル",
+        "720°/サイクル",
+        "420° 回転"
+      ],
+      "after_segment": "reason"
+    }
+  ]
+}

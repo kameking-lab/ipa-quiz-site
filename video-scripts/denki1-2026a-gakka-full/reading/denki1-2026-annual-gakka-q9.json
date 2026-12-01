@@ -1,0 +1,243 @@
+{
+  "question_id": "denki1-2026-annual-gakka-q9",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.fcip-shiken.jp/pdf/r08_1dg_mondai.pdf#page=7",
+    "answer_url": "https://www.fcip-shiken.jp/pdf/r08_1dg_mondai.pdf#page=44",
+    "law_reference_date": "2026-07-12"
+  },
+  "original": {
+    "prompt": "電力系統の電気計算に用いられるパーセント法に関する記述として，最も不適当な\nものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "％ インピーダンスは，定格電圧に対して，定格電流が流れた場合に生じるインピーダンス降下をパーセントで表したものである。"
+      },
+      {
+        "label_official": "2",
+        "text": "発電機及び変圧器のそれぞれの％ インピーダンスは，機器の自己容量ベースから基準容量ベースに換算する必要がある。"
+      },
+      {
+        "label_official": "3",
+        "text": "変圧器の％ インピーダンスは電圧比を乗じて，求める側の送電電圧に換算する必要がある。"
+      },
+      {
+        "label_official": "4",
+        "text": "送電線の％ インピーダンスは，％ 抵抗分と％ リアクタンス分からなる。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "電力系統の電気計算に用いられるパーセント法に関する記述として、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。パーセント法。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "電力系統の電気計算に用いられるパーセント法に関する記述として、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。パーセントインピーダンスは、定格電圧に対して、定格電流が流れた場合に生じるインピーダンス降下をパーセントで表したものである。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。発電機及び変圧器のそれぞれのパーセントインピーダンスは、機器の自己容量ベースから基準容量ベースに換算する必要がある。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。変圧器のパーセントインピーダンスは電圧比を乗じて、求める側の送電電圧に換算する必要がある。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。送電線のパーセントインピーダンスは、パーセント抵抗分とパーセントリアクタンス分からなる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "電力系統の電気計算に用いられるパーセント法に関する記述として、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。変圧器のパーセントインピーダンスに電圧比を掛けるという記述です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、変圧器の値に電圧比を掛けて反対側へ換算するとしています。パーセント法では、両側で変圧比に対応した基準電圧を使い、容量の基準をそろえます。基準に対する割合なので、さらに変圧比を掛ける必要はありません。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。定格電流による電圧降下を定格電圧に対する割合で表すという定義です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。発電機や変圧器ごとの自己容量を共通の基準容量に換算すると、同じ基準で計算できます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。送電線のパーセントインピーダンスは、抵抗分とリアクタンス分に分けられます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "基準容量をそろえる換算と、変圧比を重ねて掛けることを区別します。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "％ インピーダンスは，定格電圧に対して，定格電流が流れた場合に生じるインピーダンス降下をパーセントで表したものである。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "発電機及び変圧器のそれぞれの％ インピーダンスは，機器の自己容量ベースから基準容量ベースに換算する必要がある。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "変圧器の％ インピーダンスは電圧比を乗じて，求める側の送電電圧に換算する必要がある。",
+      "error_span": "変圧器の％ インピーダンスは電圧比を乗じて，求める側の送電電圧に換算する必要がある。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "送電線の％ インピーダンスは，％ 抵抗分と％ リアクタンス分からなる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "単位",
+      "reading": "パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "パーセント法でそろえる基準",
+      "rows": [
+        [
+          "容量",
+          "機器ごとの自己容量から共通基準へ"
+        ],
+        [
+          "電圧",
+          "変圧器の両側で変圧比に対応する基準"
+        ],
+        [
+          "変圧器の％インピーダンス",
+          "さらに電圧比を掛けない"
+        ]
+      ],
+      "caption": "割合を出す基準を先に決める",
+      "after_segment": "reason-main"
+    }
+  ]
+}

@@ -1,0 +1,246 @@
+{
+  "question_id": "jidosha-2026-first-2-diesel-q21",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_2d.pdf#page=10",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_kai.pdf"
+  },
+  "original": {
+    "prompt": "タイヤに関する次の文章の（イ）と（ロ）に当てはまるものとして、下の組み合わせのうち、適切なものはどれか。タイヤのエア圧が（イ）ほど、タイヤの変形が（ロ）ので、転がり抵抗係数は小さくなる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "高い／小さい"
+      },
+      {
+        "label_official": "2",
+        "text": "高い／大きい"
+      },
+      {
+        "label_official": "3",
+        "text": "低い／小さい"
+      },
+      {
+        "label_official": "4",
+        "text": "低い／大きい"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "タイヤに関する次の文章の空欄イと空欄ロに当てはまるものとして、組み合わせのうち、適切なものはどれか。一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問21。タイヤの転がり抵抗。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "タイヤに関する次の文章の空欄イと空欄ロに当てはまるものとして、これから読む組み合わせのうち、適切なものはどれか。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "タイヤのエア圧が空欄イほど、タイヤの変形が空欄ロので、転がり抵抗係数は小さくなる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。高い、小さい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。高い、大きい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。低い、小さい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。低い、大きい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "タイヤに関する次の文章の空欄イと空欄ロに当てはまるものとして、組み合わせのうち、適切なものはどれか。一つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。イは高い、ロは小さいです。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "1番は、空気圧が高いほどタイヤの変形が小さい組合せです。タイヤは転がる間、地面に当たる所がつぶれたり元に戻ったりします。そのときに力の一部を失うので、変形が小さければ転がる抵抗も小さくなります。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。高い圧力で大きく変形する組合せです。空気圧が高いとタイヤを内から支える力が増え、地面に当たる所がつぶれにくくなります。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。低い圧力でも変形が小さい組合せです。内側の支えが弱いと、重さで大きくつぶれます。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。低い圧力で変形が大きいという組合せです。その場合は転がるときの損失が大きくなります。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "空気圧と転がり抵抗の間には、タイヤがどれだけ変形するかが関係します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "高い／小さい",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "高い／大きい",
+      "error_span": "高い／大きい",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-2"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "低い／小さい",
+      "error_span": "低い／小さい",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-3"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "低い／大きい",
+      "error_span": "低い／大きい",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-4"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "（イ）",
+      "meaning": "空欄の識別子",
+      "reading": "空欄イ"
+    },
+    {
+      "literal": "（ロ）",
+      "meaning": "空欄の識別子",
+      "reading": "空欄ロ"
+    },
+    {
+      "literal": "/",
+      "meaning": "並記の区切り",
+      "reading": ""
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "空気圧から転がり抵抗まで",
+      "rows": [
+        [
+          "空気圧が高い",
+          "変形が小さく、転がり抵抗が小さい"
+        ],
+        [
+          "空気圧が低い",
+          "変形が大きく、転がり抵抗が大きい"
+        ]
+      ],
+      "caption": "空気圧と変形の関係",
+      "after_segment": "reason"
+    }
+  ]
+}

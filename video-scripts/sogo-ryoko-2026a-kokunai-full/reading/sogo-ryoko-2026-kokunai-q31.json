@@ -1,0 +1,297 @@
+{
+  "question_id": "sogo-ryoko-2026-kokunai-q31",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://static.jata-net.or.jp/wp/wp-content/uploads/2026/11/r8-exam-questions-03.pdf",
+    "answer_url": "https://static.jata-net.or.jp/wp/wp-content/uploads/2026/11/r8-exam-answers.pdf",
+    "law_reference_date": "2026-08-01"
+  },
+  "original": {
+    "prompt": "以下のＪＲ券を 10 月 11 日に払いもどしをした場合の払いもどし額で、正しいものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "23,880 円×0.3＝7,164 円 →7,160 円23,880 円−7,160 円＝ 16,720 円"
+      },
+      {
+        "label_official": "b",
+        "text": "(6,700 円＋4,190 円＋4,190 円)×0.3＝4,524 円 →4,520 円23,880 円−4,520 円−220 円＝ 19,140 円"
+      },
+      {
+        "label_official": "c",
+        "text": "(4,190 円＋4,190 円)×0.3＝2,514 円 →2,510 円23,880 円−2,510 円−220 円＝ 21,150 円"
+      },
+      {
+        "label_official": "d",
+        "text": "4,190 円×0.3＝1,257 円 →1,250 円23,880 円−1,250 円−220 円＝ 22,410 円"
+      }
+    ],
+    "answer_official_label": "c"
+  },
+  "ask": {
+    "text": "福井から東京都区内までの鉄道券を10月11日に払い戻す場合、正しい金額を一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問31。グリーン券を含む鉄道券の払戻し。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "以下のジェイアール券を10月11日に払いもどしをした場合の払いもどし額で、正しいものは次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-1",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "福井から東京都区内までの乗車券、新幹線特急券、グリーン券です。乗車券は10月15日まで有効。10月12日、福井13時03分発、金沢13時39分着のつるぎ20号、11号車11番エー席。金沢で乗り継ぎ、13時50分発、東京16時20分着のかがやき534号、11号車12番エー席。各席はグリーン席で禁煙です。券面の都区市内各駅下車前途無効。発行日は2026年10月1日、総額23880円で、乗車券8800円、特急料金6700円、グリーン料金4190円と乗継分のグリーン料金4190円です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-a",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー。23880円かける0.3イコール7164円。端数を切り捨てて7160円。続いて23880円と7160円イコール16720円。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "choice-b",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー。括弧内は6700円たす4190円たす4190円、括弧閉じ、かける0.3イコール4524円。端数を切り捨てて4520円。続いて23880円と4520円と220円イコール19140円。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "choice-c",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー。括弧内は4190円たす4190円、括弧閉じ、かける0.3イコール2514円。端数を切り捨てて2510円。続いて23880円と2510円と220円イコール21150円。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "choice-d",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー。4190円かける0.3イコール1257円。端数を切り捨てて1250円。続いて23880円と1250円と220円イコール22410円。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "福井から東京都区内までの鉄道券を10月11日に払い戻す場合、正しい金額を一つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-c",
+      "role": "reveal",
+      "source_ref": "choices[c]",
+      "say": "正解はシー。払戻しは21150円です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "シーは21150円です。券の総額は23880円で、払戻しは出発の前日です。つるぎとかがやきのグリーン料金は、4190円ずつで合計8380円です。その30パーセントは2514円で、10円未満を切り捨てて2510円です。さらに乗車券の手数料220円もかかります。総額から2510円と220円を引くと、21150円になります。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-a",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "エー。総額23880円の30パーセントを手数料とする計算です。割合を掛けるのはグリーン料金2列車分です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "reason-b",
+      "role": "reason",
+      "source_ref": "choices[b]",
+      "say": "ビー。特急料金6700円も30パーセントの計算に入れる選択肢です。この券では、グリーン料金の8380円に掛けます。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "reason-d",
+      "role": "reason",
+      "source_ref": "choices[d]",
+      "say": "ディー。グリーン料金4190円の1区間だけに割合を掛ける計算です。つるぎとかがやきの両方を足してから計算します。",
+      "transform_codes": [],
+      "choice_label": "d"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "手数料の割合を掛けるのは、券面全体ではなく2列車分のグリーン料金です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "23,880 円×0.3＝7,164 円 →7,160 円23,880 円−7,160 円＝ 16,720 円",
+      "error_span": "23,880 円×0.3＝7,164 円 →7,160 円23,880 円−7,160 円＝ 16,720 円",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-a"
+      ]
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "(6,700 円＋4,190 円＋4,190 円)×0.3＝4,524 円 →4,520 円23,880 円−4,520 円−220 円＝ 19,140 円",
+      "error_span": "(6,700 円＋4,190 円＋4,190 円)×0.3＝4,524 円 →4,520 円23,880 円−4,520 円−220 円＝ 19,140 円",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-b"
+      ]
+    },
+    {
+      "choice_label": "c",
+      "verdict": "correct",
+      "judgement_span": "(4,190 円＋4,190 円)×0.3＝2,514 円 →2,510 円23,880 円−2,510 円−220 円＝ 21,150 円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason"
+      ]
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "4,190 円×0.3＝1,257 円 →1,250 円23,880 円−1,250 円−220 円＝ 22,410 円",
+      "error_span": "4,190 円×0.3＝1,257 円 →1,250 円23,880 円−1,250 円−220 円＝ 22,410 円",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-d"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "JR",
+      "meaning": "記号または略称の読み",
+      "reading": "ジェイアール"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "かける"
+    },
+    {
+      "literal": "=",
+      "meaning": "等式",
+      "reading": "イコール"
+    },
+    {
+      "literal": "+",
+      "meaning": "加算",
+      "reading": "たす"
+    },
+    {
+      "literal": "%",
+      "meaning": "数量の単位",
+      "reading": "パーセント"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "グリーン券を含む払戻し額",
+      "rows": [
+        [
+          "グリーン料金2列車分",
+          "4,190 + 4,190 = 8,380円"
+        ],
+        [
+          "グリーン券の手数料",
+          "8,380 × 30% = 2,514円 → 2,510円"
+        ],
+        [
+          "払戻し額",
+          "23,880 − 2,510 − 220 = 21,150円"
+        ]
+      ],
+      "caption": "手数料の10円未満は切り捨て",
+      "progressive": true,
+      "pinned_numbers": [
+        "23,880円 券面総額",
+        "4,190円 × 2列車",
+        "30% 前日の割合",
+        "220円 乗車券手数料"
+      ],
+      "after_segment": "reason"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/sogo-ryoko/2026-jr-ticket.webp"
+  ]
+}

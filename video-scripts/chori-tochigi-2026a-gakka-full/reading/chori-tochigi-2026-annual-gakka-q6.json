@@ -1,0 +1,290 @@
+{
+  "question_id": "chori-tochigi-2026-annual-gakka-q6",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.tochigi.lg.jp/e07/documents/r8chouri_mondai.pdf#page=3",
+    "answer_url": "https://www.pref.tochigi.lg.jp/e07/documents/r8chouri_kaitou.pdf#page=1",
+    "law_reference_date": "2026-08-05"
+  },
+  "original": {
+    "prompt": "次の大気汚染に関する記述のうち、正しいものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "二酸化硫黄（SO2）は硫黄酸化物の1つで、無色で刺激臭があり、イタイイタイ病の原因物質である。"
+      },
+      {
+        "label_official": "イ",
+        "text": "ダイオキシン類は、無色で刺激臭がある気体であり、環境中で分解されやすく、人間の体内では特に筋肉組織に蓄積する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "光化学スモッグは、大気中の一次汚染物質である窒素酸化物や炭化水素（揮発性有機化合物）が太陽光の作用により反応し、オゾンなどのオキシダントが発生した状態をいう。"
+      },
+      {
+        "label_official": "エ",
+        "text": "PM2.5 は、大気中に浮遊している直径 10μm 以下の微小粒子状物質である。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "大気汚染に関する記述のうち、正しいものはどれか。一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。大気汚染のしくみ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の大気汚染に関する記述のうち、正しいものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。二酸化硫黄、エスオー2、は硫黄酸化物の1つで、無色で刺激臭があり、イタイイタイ病の原因物質である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ダイオキシン類は、無色で刺激臭がある気体であり、環境中で分解されやすく、人間の体内では特に筋肉組織に蓄積する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。光化学スモッグは、大気中の一次汚染物質である窒素酸化物や炭化水素、揮発性有機化合物、が太陽光の作用により反応し、オゾンなどのオキシダントが発生した状態をいう。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。ピーエム2点ゴは、大気中に浮遊している直径10マイクロメートル以下の微小粒子状物質である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "大気汚染に関する記述のうち、正しいものはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。太陽光で窒素酸化物などが反応して、光化学スモッグが発生します。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、窒素酸化物と揮発性有機化合物が日光を受けて反応する説明です。反応でオゾンなどが生じ、大気の状態が悪化します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、二酸化硫黄をイタイイタイ病の原因としています。イタイイタイ病に結びつくのはカドミウムです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、ダイオキシン類を分解されやすく筋肉にたまる気体としています。分解されにくく、脂肪にたまりやすい性質があります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[エ]",
+      "say": "ピーエム2.5の大きさの目安は直径2.5マイクロメートル以下です。10マイクロメートルではありません。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "二酸化硫黄（SO2）は硫黄酸化物の1つで、無色で刺激臭があり、イタイイタイ病の原因物質である。",
+      "error_span": "二酸化硫黄（SO2）は硫黄酸化物の1つで、無色で刺激臭があり、イタイイタイ病の原因物質である。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "ダイオキシン類は、無色で刺激臭がある気体であり、環境中で分解されやすく、人間の体内では特に筋肉組織に蓄積する。",
+      "error_span": "ダイオキシン類は、無色で刺激臭がある気体であり、環境中で分解されやすく、人間の体内では特に筋肉組織に蓄積する。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "光化学スモッグは、大気中の一次汚染物質である窒素酸化物や炭化水素（揮発性有機化合物）が太陽光の作用により反応し、オゾンなどのオキシダントが発生した状態をいう。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "PM2.5 は、大気中に浮遊している直径 10μm 以下の微小粒子状物質である。",
+      "error_span": "PM2.5 は、大気中に浮遊している直径 10μm 以下の微小粒子状物質である。",
+      "reason_mode": "brief",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "SO",
+      "meaning": "英字の略語またはラベル",
+      "reading": "エスオー"
+    },
+    {
+      "literal": "(",
+      "meaning": "補足の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "補足の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "ア",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "ア"
+    },
+    {
+      "literal": "イ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "イ"
+    },
+    {
+      "literal": "ウ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "ウ"
+    },
+    {
+      "literal": "μm",
+      "meaning": "単位",
+      "reading": "マイクロメートル"
+    },
+    {
+      "literal": "2.5",
+      "meaning": "小数",
+      "reading": "2点ゴ"
+    },
+    {
+      "literal": "PM",
+      "meaning": "英字の略語またはラベル",
+      "reading": "ピーエム"
+    },
+    {
+      "literal": " ",
+      "meaning": "文字間の空白",
+      "reading": ""
+    },
+    {
+      "literal": "エ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "エ"
+    },
+    {
+      "literal": "µm",
+      "meaning": "単位",
+      "reading": "マイクロメートル"
+    },
+    {
+      "literal": "SPM",
+      "meaning": "英字の略語またはラベル",
+      "reading": "エスピーエム"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "steps",
+      "title": "光化学スモッグができる流れ",
+      "rows": [
+        [
+          "反応前",
+          "窒素酸化物、揮発性有機化合物"
+        ],
+        [
+          "光の作用",
+          "大気中で反応"
+        ],
+        [
+          "反応後",
+          "オゾンなどが発生"
+        ]
+      ],
+      "caption": "日光の作用で別の汚染物質が生じる"
+    }
+  ]
+}

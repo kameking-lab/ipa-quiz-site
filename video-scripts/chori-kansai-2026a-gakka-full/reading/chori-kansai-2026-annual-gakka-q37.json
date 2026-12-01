@@ -1,0 +1,253 @@
+{
+  "question_id": "chori-kansai-2026-annual-gakka-q37",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kouiki-kansai.jp/material/files/group/3/r8cyouri_mondai.pdf#page=16",
+    "answer_url": "https://www.kouiki-kansai.jp/material/files/group/3/r8cyouri_mondai.pdf#page=27",
+    "law_reference_date": "2026-07-12"
+  },
+  "original": {
+    "prompt": "食品の保存や殺菌法に関する記述について、誤っているものを一つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "乾燥法は、食品を乾燥させることにより水分活性を低くし、微生物が発育しにくい状態にして保存する方法である。"
+      },
+      {
+        "label_official": "2",
+        "text": "低温貯蔵法は、低温で微生物の活動を抑える方法である。"
+      },
+      {
+        "label_official": "3",
+        "text": "食品を真空包装し、無酸素状態にすることで、品質の劣化や微生物の増殖を完全に抑えることができる。"
+      },
+      {
+        "label_official": "4",
+        "text": "放射線照射法は日本では、ジャガイモの発芽防止の目的で食品への照射が認められている。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "食品の保存や殺菌法に関する記述について、誤っているものを一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問37。食品の保存と殺菌。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "食品の保存や殺菌法に関する記述について、誤っているものを一つ選べ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。乾燥法は、食品を乾燥させることにより水分活性を低くし、微生物が発育しにくい状態にして保存する方法である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。低温貯蔵法は、低温で微生物の活動を抑える方法である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。食品を真空包装し、無酸素状態にすることで、品質の劣化や微生物の増殖を完全に抑えることができる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。放射線照射法は日本では、ジャガイモの発芽防止の目的で食品への照射が認められている。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "食品の保存や殺菌法に関する記述について、誤っているものを一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。真空包装で品質低下や微生物の増殖を完全に抑えられる、という説明が誤りです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、酸素を減らせば微生物が一切増えないとしています。酸素の少ないところで増殖できる菌もいるので、真空包装した食品でも適切な保存温度などが必要です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、乾燥させて水分活性を下げる方法です。微生物が使える水を減らして、増えにくくします。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、低温で微生物の活動を抑える方法です。温度を下げると、微生物の増殖を遅らせることができます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、ジャガイモの発芽を抑えるための放射線照射です。日本で食品への照射が認められている例として挙げられます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "保存法は、水分、温度、酸素などの条件を変えて食品を保ちます。それぞれ抑えられる変化に限りがあります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "乾燥法は、食品を乾燥させることにより水分活性を低くし、微生物が発育しにくい状態にして保存する方法である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "低温貯蔵法は、低温で微生物の活動を抑える方法である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "食品を真空包装し、無酸素状態にすることで、品質の劣化や微生物の増殖を完全に抑えることができる。",
+      "error_span": "食品を真空包装し、無酸素状態にすることで、品質の劣化や微生物の増殖を完全に抑えることができる。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "放射線照射法は日本では、ジャガイモの発芽防止の目的で食品への照射が認められている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "食品の保存法で変える条件",
+      "rows": [
+        [
+          "乾燥",
+          "微生物が使える水分を減らす"
+        ],
+        [
+          "低温",
+          "微生物の活動を抑える"
+        ],
+        [
+          "真空包装",
+          "酸素を減らす"
+        ]
+      ],
+      "caption": "真空包装はすべての微生物を抑えるわけではない"
+    }
+  ]
+}

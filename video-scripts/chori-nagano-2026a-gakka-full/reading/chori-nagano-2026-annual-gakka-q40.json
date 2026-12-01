@@ -1,0 +1,259 @@
+{
+  "question_id": "chori-nagano-2026-annual-gakka-q40",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.nagano.lg.jp/shokusei/sangyo/shiken/chorishi/documents/8chtest.pdf#page=14",
+    "answer_url": "https://www.pref.nagano.lg.jp/shokusei/sangyo/shiken/chorishi/documents/8chseitou.pdf#page=1",
+    "law_reference_date": "2026-09-16"
+  },
+  "original": {
+    "prompt": "次のゼラチンの調理に関する記述のうち、正しいものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ゼラチンの凝固温度は40℃である。"
+      },
+      {
+        "label_official": "2",
+        "text": "ゼラチンの主成分は、炭水化物である。"
+      },
+      {
+        "label_official": "3",
+        "text": "ゼリーとして使用される濃度は、液に対するゼラチン濃度が通常1．5～4％程度だが、この範囲ではゼラチン濃度が高いほどくずれやすい。"
+      },
+      {
+        "label_official": "4",
+        "text": "ゼラチン液は、キウイフルーツを加えると分解し固まらなくなる。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "ゼラチンの調理に関する記述のうち、正しいものはどれか。一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問40。ゼラチンの調理。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のゼラチンの調理に関する記述のうち、正しいものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ゼラチンの凝固温度は40度である。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ゼラチンの主成分は、炭水化物である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ゼリーとして使用される濃度は、液に対するゼラチン濃度が通常1点ゴから4パーセント程度だが、この範囲ではゼラチン濃度が高いほどくずれやすい。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ゼラチン液は、キウイフルーツを加えると分解し固まらなくなる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ゼラチンの調理に関する記述のうち、正しいものはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。生のキウイフルーツを加えると、ゼラチンが固まりにくくなります。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、キウイを加えるとゼラチンが分解される説明です。生のキウイにはたんぱく質を分解する酵素があり、ゼラチンの網目を作りにくくします。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、ゼラチンの凝固温度を40度としています。ゼラチン液は、そこからさらに冷やされて固まります。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、ゼラチンの濃度が高いほど崩れやすいとしています。同じ材料や冷却条件であれば、濃いほうが一般にしっかり固まります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "ゼラチンはたんぱく質です。たんぱく質を分解する生の果物を加えるときは、固まり方が変わります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ゼラチンの凝固温度は40℃である。",
+      "error_span": "ゼラチンの凝固温度は40℃である。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ゼラチンの主成分は、炭水化物である。",
+      "error_span": "ゼラチンの主成分は、炭水化物である。",
+      "reason_mode": "brief",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ゼリーとして使用される濃度は、液に対するゼラチン濃度が通常1．5～4％程度だが、この範囲ではゼラチン濃度が高いほどくずれやすい。",
+      "error_span": "ゼリーとして使用される濃度は、液に対するゼラチン濃度が通常1．5～4％程度だが、この範囲ではゼラチン濃度が高いほどくずれやすい。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "ゼラチン液は、キウイフルーツを加えると分解し固まらなくなる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "℃",
+      "meaning": "単位",
+      "reading": "度"
+    },
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "～",
+      "meaning": "数値の範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "%",
+      "meaning": "単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "1.5",
+      "meaning": "小数",
+      "reading": "1点ゴ"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "ゼラチンを固める条件",
+      "rows": [
+        [
+          "冷やす",
+          "網目ができ、水分を抱える"
+        ],
+        [
+          "生のキウイを加える",
+          "酵素がゼラチンを分解する"
+        ]
+      ],
+      "caption": "ゼラチンはたんぱく質でできている"
+    }
+  ]
+}

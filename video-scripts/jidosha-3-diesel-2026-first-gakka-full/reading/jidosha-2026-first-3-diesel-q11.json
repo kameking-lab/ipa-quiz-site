@@ -1,0 +1,242 @@
+{
+  "question_id": "jidosha-2026-first-3-diesel-q11",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_3d.pdf#page=4",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_kai.pdf"
+  },
+  "original": {
+    "prompt": "冷却装置に関する記述として、不適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "不凍液の混合率が60％の冷却水は、冷却水温度が－60℃の場合は凍結する。"
+      },
+      {
+        "label_official": "2",
+        "text": "サーモスタットのジグル・バルブは、冷却水の循環系統内に残留している空気があるときに開く。"
+      },
+      {
+        "label_official": "3",
+        "text": "出口制御式のサーモスタットは、開弁温度を82～88℃と入口制御式に比べて約5～7℃高めに設定している。"
+      },
+      {
+        "label_official": "4",
+        "text": "プレッシャ型ラジエータ・キャップのバキューム・バルブの開弁圧の点検は、ラジエータ・キャップ・テスタを用いて行う。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "冷却装置に関する記述として、不適切なものは次のうちどれか。一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問11。エンジンの冷却装置。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "冷却装置に関する記述として、不適切なものは次のうちどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。不凍液の混合率が60パーセントの冷却水は、冷却水温度がマイナス60度の場合は凍結する。",
+      "transform_codes": [
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。サーモスタットのジグル・バルブは、冷却水の循環系統内に残留している空気があるときに開く。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。出口制御式のサーモスタットは、開弁温度を82から88度と入口制御式に比べて約5から7度高めに設定している。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。プレッシャ型ラジエータ・キャップのバキューム・バルブの開弁圧の点検は、ラジエータ・キャップ・テスタを用いて行う。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "冷却装置に関する記述として、不適切なものは次のうちどれか。一つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-4",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。バキューム・バルブの開弁圧をキャップ・テスタで点検するという記述です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "4番は、ラジエータ・キャップにある負圧用の弁の圧力をテスタで測るという話でした。このテスタで開く圧力を測るのは、高過ぎる圧力を逃がすプレッシャ・バルブです。冷えて内側の圧力が下がったときに開く弁とは役割が違います。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。不凍液60パーセントの冷却水がマイナス60度で凍るという記述です。これは問題での代表的な条件で、実際の凍る温度は製品の配合で変わります。",
+      "transform_codes": [
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。出口制御式の開弁が82から88度で、入口制御式より約5から7度高いという記述です。この試験で使う目安で、車種ごとの設定は異なります。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。空気が残るとジグル・バルブが開くという記述です。小さな弁が開いて、残った空気を通します。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "キャップでは、加圧されて開く弁と、冷えて圧力が下がると開く弁を区別します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "不凍液の混合率が60％の冷却水は、冷却水温度が－60℃の場合は凍結する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "サーモスタットのジグル・バルブは、冷却水の循環系統内に残留している空気があるときに開く。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-2"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "出口制御式のサーモスタットは、開弁温度を82～88℃と入口制御式に比べて約5～7℃高めに設定している。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-3"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "プレッシャ型ラジエータ・キャップのバキューム・バルブの開弁圧の点検は、ラジエータ・キャップ・テスタを用いて行う。",
+      "error_span": "プレッシャ型ラジエータ・キャップのバキューム・バルブの開弁圧の点検は、ラジエータ・キャップ・テスタを用いて行う。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "数量の単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "℃",
+      "meaning": "数量の単位",
+      "reading": "度"
+    },
+    {
+      "literal": "-",
+      "meaning": "負の値",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "～",
+      "meaning": "範囲",
+      "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "ラジエータ・キャップの2つの弁",
+      "rows": [
+        [
+          "プレッシャ・バルブ",
+          "圧力が高くなると開く／開弁圧をテスタで測る"
+        ],
+        [
+          "バキューム・バルブ",
+          "冷えて内側の圧力が下がると開く"
+        ]
+      ],
+      "caption": "どちら向きの圧力差で動くか",
+      "after_segment": "reason"
+    }
+  ]
+}

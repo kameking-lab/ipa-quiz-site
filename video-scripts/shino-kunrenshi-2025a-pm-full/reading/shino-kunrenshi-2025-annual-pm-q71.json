@@ -1,0 +1,260 @@
+{
+  "question_id": "shino-kunrenshi-2025-annual-pm-q71",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-10b_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-10seitou.pdf"
+  },
+  "original": {
+    "prompt": "76歳の女性。15年前からの複視が徐々に悪化していると訴え来院した。視力は右1.0（矯正不能）、左0.9（1.0×＋0.75 D）。眼位は遠見で6Δ外斜視16Δ左上斜視、近見で16Δ外斜視14Δ左上斜視である。Bielschowsky頭部傾斜試験で左傾斜時に左上斜視が増大する。小学生のころの写真で、右への頭部傾斜がみられる。全身疾患や頭部外傷の既往はない。\nこの患者で考えられるのはどれか。2つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "水平融像幅が広い。"
+      },
+      {
+        "label_official": "2",
+        "text": "外方回旋複視がある。"
+      },
+      {
+        "label_official": "3",
+        "text": "自然治癒がみられる。"
+      },
+      {
+        "label_official": "4",
+        "text": "左下斜筋の過動がある。"
+      },
+      {
+        "label_official": "5",
+        "text": "右方視で複視が増大する。"
+      }
+    ],
+    "answer_official_label": [
+      "4",
+      "5"
+    ]
+  },
+  "ask": {
+    "text": "長年の複視が悪化したこの患者で考えられるものを二つ選びます。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問71。頭部傾斜と複視の事例。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "76歳の女性。15年前からの複視が徐々に悪化していると訴え来院した。視力は右1.0、矯正不能、左0.9、プラス0.75ディオプトリーのレンズで視力1.0。眼位は遠見で6プリズムディオプトリー外斜視16プリズムディオプトリー左上斜視、近見で16プリズムディオプトリー外斜視14プリズムディオプトリー左上斜視である。ビールショウスキー頭部傾斜試験で左傾斜時に左上斜視が増大する。小学生のころの写真で、右への頭部傾斜がみられる。全身疾患や頭部外傷の既往はない。この患者で考えられるのはどれか。2つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。水平融像幅が広い。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。外方回旋複視がある。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。自然治癒がみられる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。左下斜筋の過動がある。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。右方視で複視が増大する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "長年の複視が悪化したこの患者で考えられるものを二つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": [
+        "choices[4]",
+        "choices[5]"
+      ],
+      "say": "正解は4番と5番。左の下斜筋の働きが目立ち、右を見ると複視が強くなります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": [
+        "4",
+        "5"
+      ]
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": [
+        "choices[4]",
+        "choices[5]"
+      ],
+      "say": "左下斜筋の過動と、右を見たときに増える複視です。幼い頃から頭を右に傾け、左に傾けると上下のずれが強くなります。左上斜筋の麻痺を考えます。右を見ると左眼が鼻側を向き、下へ動かす力の不足が目立ちます。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は左右に離れた複視です。上斜筋の麻痺では、主に上下に像が分かれます。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は像が傾く回旋複視です。生まれつきの麻痺では、長い間に見え方を補うため、急に発症した場合ほど自覚しません。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の自然回復は、急に起きた麻痺の一部では見られます。小さい頃からの頭の傾きがあるこの例では考えにくいです。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-14",
+      "role": "summary",
+      "source_ref": [
+        "choices[4]",
+        "choices[5]"
+      ],
+      "say": "左の上斜筋が弱いと、左眼を鼻側へ向けたときに上下のずれが大きくなります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "水平融像幅が広い。",
+      "error_span": "水平融像幅が広い。",
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "外方回旋複視がある。",
+      "error_span": "外方回旋複視がある。",
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "自然治癒がみられる。",
+      "error_span": "自然治癒がみられる。",
+      "reason_mode": "brief",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "左下斜筋の過動がある。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "右方視で複視が増大する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Bielschowsky",
+      "meaning": "人名の読み",
+      "reading": "ビールショウスキー"
+    },
+    {
+      "literal": "+",
+      "meaning": "数の符号",
+      "reading": "プラス"
+    },
+    {
+      "literal": "(4)",
+      "meaning": "空欄・本文中の参照ラベル",
+      "reading": "4番"
+    },
+    {
+      "literal": "(5)",
+      "meaning": "空欄・本文中の参照ラベル",
+      "reading": "5番"
+    }
+  ]
+}

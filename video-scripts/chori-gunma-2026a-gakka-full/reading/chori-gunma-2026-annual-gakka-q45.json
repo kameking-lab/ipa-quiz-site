@@ -1,0 +1,224 @@
+{
+  "question_id": "chori-gunma-2026-annual-gakka-q45",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.gunma.jp/uploaded/attachment/716740.pdf#page=14",
+    "answer_url": "https://www.pref.gunma.jp/uploaded/attachment/716743.pdf#page=1",
+    "law_reference_date": "2026-09-08"
+  },
+  "original": {
+    "prompt": "次の調理器具の分類と主な調理器具の組合せのうち、誤っているものを選びなさい。分 類 主 な 調 理 器 具",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "計量用器具 ― はかり、温度計、タイマー"
+      },
+      {
+        "label_official": "2",
+        "text": "混合・撹拌用器具 ― しゃもじ、へら、フライ返し"
+      },
+      {
+        "label_official": "3",
+        "text": "ろ過用器具 ― 粉ふるい、茶こし、シノワ"
+      },
+      {
+        "label_official": "4",
+        "text": "圧搾用器具 ― すり鉢、ポテトマッシャー、ミートチョッパー"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "次の調理器具の分類と主な調理器具の組合せのうち、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問45。調理器具の用途。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の調理器具の分類と主な調理器具の組合せのうち、誤っているものを選びなさい。分類主な調理器具。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。分類は、計量用器具。主な調理器具は、はかり、温度計、タイマー。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。分類は、混合、撹拌用器具。主な調理器具は、しゃもじ、へら、フライ返し。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。分類は、ろ過用器具。主な調理器具は、粉ふるい、茶こし、シノワ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。分類は、圧搾用器具。主な調理器具は、すり鉢、ポテトマッシャー、ミートチョッパー。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "次の調理器具の分類と主な調理器具の組合せのうち、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。すり鉢などを圧搾用器具とする組合せです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、すり鉢、ポテトマッシャー、ミートチョッパーを圧搾用としています。すり鉢はすりつぶし、マッシャーは押しつぶし、チョッパーは細かく切ります。圧搾は、押して液体などをしぼり出す操作です。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。はかり、温度計、タイマーは計量用です。重さ、温度、時間をそれぞれ測ります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。しゃもじ、へら、フライ返しは材料を混ぜたり動かしたりするのに使います。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。粉ふるい、茶こし、シノワは網などでこし分ける器具です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "材料を細かくする道具と、液をしぼり出す道具を分けます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "計量用器具 ― はかり、温度計、タイマー",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "混合・撹拌用器具 ― しゃもじ、へら、フライ返し",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "ろ過用器具 ― 粉ふるい、茶こし、シノワ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "圧搾用器具 ― すり鉢、ポテトマッシャー、ミートチョッパー",
+      "error_span": "圧搾用器具 ― すり鉢、ポテトマッシャー、ミートチョッパー",
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "器具と操作",
+      "rows": [
+        [
+          "計量",
+          "はかり・温度計・タイマー"
+        ],
+        [
+          "混合・かくはん",
+          "しゃもじ・へらなど"
+        ],
+        [
+          "ろ過",
+          "粉ふるい・茶こし・シノワ"
+        ],
+        [
+          "粉砕や磨砕など",
+          "すり鉢・マッシャー・ミートチョッパー"
+        ]
+      ],
+      "caption": "圧搾は液をしぼり出す操作",
+      "after_segment": "reason-main"
+    }
+  ]
+}

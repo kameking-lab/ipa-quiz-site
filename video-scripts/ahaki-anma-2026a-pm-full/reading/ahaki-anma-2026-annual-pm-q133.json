@@ -1,0 +1,242 @@
+{
+  "question_id": "ahaki-anma-2026-annual-pm-q133",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://ahaki.or.jp/wordpress/wp-content/uploads/mondai_34_anma_pm.pdf",
+    "answer_url": "https://ahaki.or.jp/examination/data/seito_34_a.html",
+    "question_path": "data/questions/ahaki/ahaki-anma-2026.json"
+  },
+  "original": {
+    "prompt": "次の症例の病証に対する治療方針として最も適切なのはどれか。\n「27 歳の女性。今朝から耳閉感を伴う強い耳鳴りがする。昨夜、深酒と甘い物の過食をした。めまいや頭重感もある。舌質は紅、舌苔は黄膩、脈は滑数を認める。」",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "脾陽を補う。"
+      },
+      {
+        "label_official": "2",
+        "text": "腎陰を補う。"
+      },
+      {
+        "label_official": "3",
+        "text": "痰火を除く。"
+      },
+      {
+        "label_official": "4",
+        "text": "瘀血を除く。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "次の症例の病証に対する治療方針として最も適切なのはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問133。症例の治療方針。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の症例の病証に対する治療方針として最も適切なのはどれか。27歳の女性。今朝から耳閉感を伴う強い耳鳴りがする。昨夜、深酒と甘い物の過食をした。めまいや頭重感もある。舌質は紅、舌苔は黄膩、脈は滑数を認める。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、脾陽を補う。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、腎陰を補う。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、痰火を除く。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、瘀血を除く。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "次の症例の病証に対する治療方針として最も適切なのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。急な強い耳鳴りと、赤い舌に黄色く粘る舌苔から、痰火を除く方針です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "痰火を除く方針です。東洋医学で痰火は、巡りの悪い水分に熱が加わった状態です。食べ過ぎや酒の後に頭が重く、急な耳鳴りが出ました。赤い舌と黄色く粘る苔、速い脈も熱の手掛かりです。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の脾陽を補うのは、胃腸を温める力が不足し、腹が冷えるような場合です。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の腎陰を補うのは、体の潤いが不足する病証の方針です。この例では急な強い症状と粘る苔が目立ちます。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の瘀血を除く方針は、血が滞った病証に用います。設問の黄色く粘る苔は水分の滞りと熱を示す所見です。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "頭が重いという所見と、舌や脈の熱の反応を合わせ、痰火の病証を考えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "脾陽を補う。",
+      "error_span": "脾陽を補う。",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "腎陰を補う。",
+      "error_span": "腎陰を補う。",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "痰火を除く。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-9"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "瘀血を除く。",
+      "error_span": "瘀血を除く。",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "耳鳴りに伴う痰火の手掛かり",
+      "caption": "急な耳鳴りと舌、脈を合わせて見る",
+      "rows": [
+        [
+          "頭重感と粘る舌苔",
+          "水分が滞る所見"
+        ],
+        [
+          "赤い舌、黄色い舌苔、速い脈",
+          "熱の所見"
+        ],
+        [
+          "治療方針",
+          "痰火を除く"
+        ]
+      ],
+      "after_segment": "reason-9"
+    }
+  ]
+}

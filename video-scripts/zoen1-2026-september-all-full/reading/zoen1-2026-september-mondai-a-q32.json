@@ -1,0 +1,212 @@
+{
+  "question_id": "zoen1-2026-september-mondai-a-q32",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907z_mondaia.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907z_seitou.pdf"
+  },
+  "original": {
+    "prompt": "施工計画に関する記述のうち，適当でないものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "資材計画の立案に当たっては，材料や仮設材を使用予定に合わせて現場に搬入し，材料や仮設材の不足による手待ち時間の発生をできるだけ減らすよう検討する必要がある。"
+      },
+      {
+        "label_official": "2",
+        "text": "環境保全計画の立案に当たっては，資材の運搬経路として，通勤通学などの歩行者が多く，歩車道が分離されていない道路をできるだけ避けるよう検討する必要がある。"
+      },
+      {
+        "label_official": "3",
+        "text": "安全管理計画の立案に当たっては，職種別の所要人数を算定する際，1 ～2 割の割増しを行い，病欠などによる工程の遅れを防ぐことができるよう検討する必要がある。"
+      },
+      {
+        "label_official": "4",
+        "text": "出来形管理計画の立案に当たっては，施工過程での測定値などのデータを速やかに整理・処理し，その結果を常に現在の施工に反映することができるよう検討する必要がある。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "施工計画に関する記述のうち、適当でないものはどれか。一つ選びます。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問32。施工計画の種類。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "施工計画に関する記述のうち、適当でないものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。資材計画の立案に当たっては、材料や仮設材を使用予定に合わせて現場に搬入し、材料や仮設材の不足による手待ち時間の発生をできるだけ減らすよう検討する必要がある。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。環境保全計画の立案に当たっては、資材の運搬経路として、通勤通学などの歩行者が多く、歩車道が分離されていない道路をできるだけ避けるよう検討する必要がある。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。安全管理計画の立案に当たっては、職種別の所要人数を算定する際、1、から2、割の割増しを行い、病欠などによる工程の遅れを防ぐことができるよう検討する必要がある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。出来形管理計画の立案に当たっては、施工過程での測定値などのデータを速やかに整理、処理し、その結果を常に現在の施工に反映することができるよう検討する必要がある。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "施工計画に関する記述のうち、適当でないものはどれか。一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。職種ごとの人数や欠員への備えを、安全管理計画とする記述が誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "職種ごとに必要な人を数え、病気で休む人がいても遅れないよう余裕を持つ内容でした。これは工事に必要な人手を計画する労務計画です。安全管理計画は、作業時の危険を減らす手順や設備を決めます。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は材料を使う日程に合わせて運ぶ資材計画でした。先に必要な物をそろえて、材料待ちを防ぎます。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は歩行者が多い道をできるだけ避けて資材を運ぶ計画でした。周辺の利用者への影響を抑える環境保全の検討です。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は施工中の測定値を整理し、すぐ作業に反映する出来形管理です。できた部分の大きさなどを、設計の値に合わせます。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "必要人数を見積もり欠員に備えるのは、人手を管理する労務計画です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "資材計画の立案に当たっては，材料や仮設材を使用予定に合わせて現場に搬入し，材料や仮設材の不足による手待ち時間の発生をできるだけ減らすよう検討する必要がある。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "環境保全計画の立案に当たっては，資材の運搬経路として，通勤通学などの歩行者が多く，歩車道が分離されていない道路をできるだけ避けるよう検討する必要がある。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "安全管理計画",
+      "error_span": "安全管理計画",
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "出来形管理計画の立案に当たっては，施工過程での測定値などのデータを速やかに整理・処理し，その結果を常に現在の施工に反映することができるよう検討する必要がある。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "~",
+      "meaning": "記号の読み",
+      "reading": "から"
+    },
+    {
+      "literal": "(3)",
+      "meaning": "空欄・本文中の参照ラベル",
+      "reading": "3番"
+    }
+  ]
+}

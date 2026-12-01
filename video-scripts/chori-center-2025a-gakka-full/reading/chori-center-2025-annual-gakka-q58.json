@@ -1,0 +1,223 @@
+{
+  "question_id": "chori-center-2025-annual-gakka-q58",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.gifu.lg.jp/uploaded/attachment/476320.pdf#page=16",
+    "answer_url": "https://www.pref.gifu.lg.jp/uploaded/attachment/476321.pdf#page=1",
+    "law_reference_date": "2025-10-25"
+  },
+  "original": {
+    "prompt": "イタリア料理の献立構成の中の「antipasto」として、正しいものを一つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "第一の皿（パスタ、リゾットなど）"
+      },
+      {
+        "label_official": "2",
+        "text": "第二の皿（肉や魚介を使った料理）"
+      },
+      {
+        "label_official": "3",
+        "text": "前菜"
+      },
+      {
+        "label_official": "4",
+        "text": "食前酒"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "イタリア料理の献立構成の中のアンティパストとして、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問58。イタリア料理の献立構成。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "イタリア料理の献立構成の中のアンティパストとして、正しいものを一つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。第一の皿、パスタ、リゾットなど。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。第二の皿、肉や魚介を使った料理。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。前菜。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。食前酒。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "イタリア料理の献立構成の中のアンティパストとして、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。前菜です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は前菜です。イタリア料理のアンティパストは、コースでパスタや主な料理の前に出す料理です。続く皿には、パスタなどのプリモ・ピアットと、肉や魚などのセコンド・ピアットがあります。4番。食前酒はアペリティーヴォと呼びます。前菜は飲み物ではなく料理です。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。パスタやリゾットなどの第1の皿は、プリモ・ピアットと呼びます。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。肉や魚を使う第2の皿は、セコンド・ピアットと呼びます。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "アンティパストは料理の前菜で、食事の前に飲む食前酒とは別です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "第一の皿（パスタ、リゾットなど）",
+      "error_span": "第一の皿（パスタ、リゾットなど）",
+      "reason_mode": "brief",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "第二の皿（肉や魚介を使った料理）",
+      "error_span": "第二の皿（肉や魚介を使った料理）",
+      "reason_mode": "brief",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "前菜",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "食前酒",
+      "error_span": "食前酒",
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "antipasto",
+      "meaning": "略号",
+      "reading": "アンティパスト"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "timeline",
+      "title": "イタリア料理のコースの初め",
+      "rows": [
+        [
+          "アンティパスト",
+          "前菜"
+        ],
+        [
+          "プリモ・ピアット",
+          "第1の皿／パスタ・リゾットなど"
+        ],
+        [
+          "セコンド・ピアット",
+          "第2の皿／肉・魚など"
+        ]
+      ],
+      "caption": "食前酒はアペリティーヴォ",
+      "after_segment": "reason-main"
+    }
+  ]
+}

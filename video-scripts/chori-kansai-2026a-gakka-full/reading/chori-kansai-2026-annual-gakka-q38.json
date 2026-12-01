@@ -1,0 +1,288 @@
+{
+  "question_id": "chori-kansai-2026-annual-gakka-q38",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kouiki-kansai.jp/material/files/group/3/r8cyouri_mondai.pdf#page=16",
+    "answer_url": "https://www.kouiki-kansai.jp/material/files/group/3/r8cyouri_mondai.pdf#page=27",
+    "law_reference_date": "2026-07-12"
+  },
+  "original": {
+    "prompt": "食品衛生対策に関する記述について、誤っているものを一つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "学校給食などの集団給食施設においては、検食を－20℃以下で 2 週間以上の保存が求められている。"
+      },
+      {
+        "label_official": "2",
+        "text": "冷蔵や冷凍では細菌の増殖は抑えられ、死滅させることもできる。"
+      },
+      {
+        "label_official": "3",
+        "text": "食中毒予防の三原則とは、「つけない」、「増やさない」、\n「やっつける」である。"
+      },
+      {
+        "label_official": "4",
+        "text": "腸炎ビブリオの予防対策として、魚介類を飲用適の流水でよく洗う。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "食品衛生対策に関する記述について、誤っているものを一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問38。食品の衛生管理。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "食品衛生対策に関する記述について、誤っているものを一つ選べ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。学校給食などの集団給食施設においては、検食をマイナス20度以下で2週間以上の保存が求められている。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。冷蔵や冷凍では細菌の増殖は抑えられ、死滅させることもできる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。食中毒予防の三原則とは、つけない、増やさない。やっつけるである。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。腸炎ビブリオの予防対策として、魚介類を飲用適の流水でよく洗う。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "食品衛生対策に関する記述について、誤っているものを一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。冷蔵や冷凍で細菌を死滅させられる、という説明が誤りです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、低温で増殖を抑え、死滅もさせるとしています。冷蔵や冷凍で増えにくくなっても、生き残った菌は解凍後に増えることがあります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、検食をマイナス20度以下で2週間以上保存するという説明です。食中毒が疑われた場合に、食品を調べて原因をたどれるように残します。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、魚介類を飲める水の流水で洗う対策です。海水由来の腸炎ビブリオを食品や器具から洗い流し、汚染を減らします。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "食中毒予防では、低温保管は増やさない対策です。加熱などのやっつける対策と目的を分けます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "学校給食などの集団給食施設においては、検食を－20℃以下で 2 週間以上の保存が求められている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "冷蔵や冷凍では細菌の増殖は抑えられ、死滅させることもできる。",
+      "error_span": "冷蔵や冷凍では細菌の増殖は抑えられ、死滅させることもできる。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "食中毒予防の三原則とは、「つけない」、「増やさない」、\n「やっつける」である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "腸炎ビブリオの予防対策として、魚介類を飲用適の流水でよく洗う。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "-",
+      "meaning": "負号",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "℃",
+      "meaning": "単位",
+      "reading": "度"
+    },
+    {
+      "literal": " ",
+      "meaning": "文字間の空白",
+      "reading": ""
+    },
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "「",
+      "meaning": "引用・項目の囲み",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "引用・項目の囲み",
+      "reading": ""
+    },
+    {
+      "literal": "\n",
+      "meaning": "改行",
+      "reading": "。"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "4番"
+    },
+    {
+      "literal": "−",
+      "meaning": "演算・関係の記号",
+      "reading": "ひく"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "食中毒予防の3原則",
+      "rows": [
+        [
+          "つけない",
+          "手洗い、器具の使い分けなど"
+        ],
+        [
+          "増やさない",
+          "温度と保管時間を管理"
+        ],
+        [
+          "やっつける",
+          "十分な加熱など"
+        ]
+      ],
+      "caption": "冷蔵・冷凍は主に増殖を抑える"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "集団給食施設の検食と衛生管理",
+      "source": "https://www.mhlw.go.jp/file/06-Seisakujouhou-11130500-Shokuhinanzenbu/0000168026.pdf"
+    }
+  ]
+}

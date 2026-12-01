@@ -1,0 +1,239 @@
+{
+  "question_id": "denki1-2026-annual-gakka-q83",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.fcip-shiken.jp/pdf/r08_1dg_mondai.pdf#page=40",
+    "answer_url": "https://www.fcip-shiken.jp/pdf/r08_1dg_mondai.pdf#page=44",
+    "law_reference_date": "2026-07-12"
+  },
+  "original": {
+    "prompt": "建築物に関する記述として，「 建築基準法 」上，定められていないものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "高さ31 m をこえる建築物には，政令で定めるものを除き，非常用の昇降機を設けなければならない。"
+      },
+      {
+        "label_official": "2",
+        "text": "高さ20 m をこえる建築物には，周囲の状況により安全上支障がない場合を除き，有効に避雷設備を設けなければならない。"
+      },
+      {
+        "label_official": "3",
+        "text": "建築とは，建築物を新築，増築，改築又は移転することをいう。"
+      },
+      {
+        "label_official": "4",
+        "text": "建築設備の一種以上について行う過半の修繕は，大規模の修繕である。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "建築物に関する記述として、建築基準法上、定められていないものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問83。建築基準法の定義。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築物に関する記述として、建築基準法上、定められていないものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。高さ31メートルをこえる建築物には、政令で定めるものを除き、非常用の昇降機を設けなければならない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。高さ20メートルをこえる建築物には、周囲の状況により安全上支障がない場合を除き、有効に避雷設備を設けなければならない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。建築とは、建築物を新築、増築、改築又は移転することをいう。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。建築設備の一種以上について行う過半の修繕は、大規模の修繕である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築物に関する記述として、建築基準法上、定められていないものを1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。建築設備の一種以上の過半の修繕を大規模の修繕とする記述です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、建築設備の一種以上で過半を直すと大規模の修繕になるとしています。建築基準法のこの定義は、壁、柱、梁などの主要構造部を対象とします。その一種以上について半分を超えて修繕する場合です。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。高さ31メートルを超える建築物に非常用の昇降機を設けるという記述です。政令の例外を除いた原則です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。高さ20メートルを超える建築物に避雷設備を設けるという記述です。周囲の状況などで安全上支障がない場合は例外です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。建築とは、新築、増築、改築、移転をすることです。法令上の定義に合っています。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "どれだけ修繕するかに加え、修繕するのが主要構造部かを確認します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "高さ31 m をこえる建築物には，政令で定めるものを除き，非常用の昇降機を設けなければならない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "高さ20 m をこえる建築物には，周囲の状況により安全上支障がない場合を除き，有効に避雷設備を設けなければならない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "建築とは，建築物を新築，増築，改築又は移転することをいう。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "建築設備の一種以上について行う過半の修繕は，大規模の修繕である。",
+      "error_span": "建築設備の一種以上について行う過半の修繕は，大規模の修繕である。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m",
+      "meaning": "単位",
+      "reading": "メートル"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "建築基準法の定義と原則",
+      "rows": [
+        [
+          "大規模の修繕",
+          "主要構造部の1種以上の過半を修繕"
+        ],
+        [
+          "非常用昇降機",
+          "高さ31 m超で原則必要"
+        ],
+        [
+          "避雷設備",
+          "高さ20 m超で原則必要"
+        ]
+      ],
+      "caption": "設備の修繕と主要構造部の修繕を区別",
+      "after_segment": "reason-main"
+    }
+  ]
+}

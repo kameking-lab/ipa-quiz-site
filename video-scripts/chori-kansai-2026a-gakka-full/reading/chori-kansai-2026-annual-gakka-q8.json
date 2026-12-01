@@ -1,0 +1,275 @@
+{
+  "question_id": "chori-kansai-2026-annual-gakka-q8",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kouiki-kansai.jp/material/files/group/3/r8cyouri_mondai.pdf#page=6",
+    "answer_url": "https://www.kouiki-kansai.jp/material/files/group/3/r8cyouri_mondai.pdf#page=27",
+    "law_reference_date": "2026-07-12"
+  },
+  "original": {
+    "prompt": "生活習慣病に関する記述について、正しいものを一つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "悪性新生物（がん）の死亡数は、部位別では男女とも胃がんが増加傾向である。"
+      },
+      {
+        "label_official": "2",
+        "text": "糖尿病の判定は、血糖値のみで判断されている。"
+      },
+      {
+        "label_official": "3",
+        "text": "内臓脂肪型肥満とは、腹囲が男性で 90cm 以上、女性で 85cm 以上の者をいう。"
+      },
+      {
+        "label_official": "4",
+        "text": "高血圧症の主な要因となる生活習慣は、ナトリウム（塩分）やアルコールの過剰摂取、運動不足などである。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "生活習慣病に関する記述について、正しいものを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。生活習慣病の要因。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "生活習慣病に関する記述について、正しいものを一つ選べ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。悪性新生物、がん、の死亡数は、部位別では男女とも胃がんが増加傾向である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。糖尿病の判定は、血糖値のみで判断されている。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。内臓脂肪型肥満とは、腹囲が男性で90センチメートル以上、女性で85センチメートル以上の者をいう。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。高血圧症の主な要因となる生活習慣は、ナトリウム、塩分、やアルコールの過剰摂取、運動不足などである。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "生活習慣病に関する記述について、正しいものを一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。塩分やアルコールの取り過ぎと運動不足は、高血圧の要因です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、高血圧につながる生活習慣を挙げています。塩分を取り過ぎると体が水分を保ちやすくなり、血圧が上がる要因になります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、男女とも胃がんによる死亡数が増えているとしています。設問が前提とする傾向として、男女とも増加とはいえません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、糖尿病を血糖値だけで判定するとしています。一定期間の血糖の状態を示すヘモグロビンエーワンシーなども使って判断します。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "3番の腹囲は男女が逆です。設問で使う基準は男性85センチ以上、女性90センチ以上です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "悪性新生物（がん）の死亡数は、部位別では男女とも胃がんが増加傾向である。",
+      "error_span": "悪性新生物（がん）の死亡数は、部位別では男女とも胃がんが増加傾向である。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "糖尿病の判定は、血糖値のみで判断されている。",
+      "error_span": "糖尿病の判定は、血糖値のみで判断されている。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "内臓脂肪型肥満とは、腹囲が男性で 90cm 以上、女性で 85cm 以上の者をいう。",
+      "error_span": "内臓脂肪型肥満とは、腹囲が男性で 90cm 以上、女性で 85cm 以上の者をいう。",
+      "reason_mode": "brief",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "高血圧症の主な要因となる生活習慣は、ナトリウム（塩分）やアルコールの過剰摂取、運動不足などである。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(",
+      "meaning": "補足の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "補足の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "cm",
+      "meaning": "単位",
+      "reading": "センチメートル"
+    },
+    {
+      "literal": " ",
+      "meaning": "文字間の空白",
+      "reading": ""
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "4番"
+    },
+    {
+      "literal": "HbA",
+      "meaning": "英字の略語またはラベル",
+      "reading": "エイチビーエー"
+    },
+    {
+      "literal": "c",
+      "meaning": "英字の略語またはラベル",
+      "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "生活習慣病で混同しやすい数値と指標",
+      "rows": [
+        [
+          "腹囲",
+          "男性85 cm以上、女性90 cm以上"
+        ],
+        [
+          "糖尿病",
+          "血糖値やHbA1cなどで判断"
+        ],
+        [
+          "高血圧の要因",
+          "塩分・飲酒の過剰、運動不足"
+        ]
+      ],
+      "caption": "腹囲の基準は男女を取り違えない"
+    }
+  ]
+}

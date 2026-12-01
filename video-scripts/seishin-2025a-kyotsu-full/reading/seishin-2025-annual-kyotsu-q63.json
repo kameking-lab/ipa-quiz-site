@@ -1,0 +1,263 @@
+{
+  "question_id": "seishin-2025-annual-kyotsu-q63",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.sssc.or.jp/shakai/past_exam/pdf/no38/sp_am_09_38.pdf",
+    "answer_url": "https://www.sssc.or.jp/seishin/past_exam/pdf/no28/se_kijun_seitou.pdf"
+  },
+  "original": {
+    "prompt": "事例を読んで，次のうち，Ａさんが利用できる制度として，適切なものを2つ選びなさい。\n〔事　例〕\nＡさん（55歳）は，放火の被害に遭い，ケガはなかったものの自宅が全焼した。Ａさんは，加害者の受刑中の処遇状況を知りたいと考えている。また，加害者の仮釈放の審理が行われる場合には，審理する機関に対して仮釈放に対する自身の考えを伝えたいと思っている。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "被害者等通知制度"
+      },
+      {
+        "label_official": "2",
+        "text": "検察審査会に対する審査申立制度"
+      },
+      {
+        "label_official": "3",
+        "text": "国選被害者参加弁護士制度"
+      },
+      {
+        "label_official": "4",
+        "text": "被害者参加制度"
+      },
+      {
+        "label_official": "5",
+        "text": "意見等聴取制度"
+      }
+    ],
+    "answer_official_label": [
+      "1",
+      "5"
+    ]
+  },
+  "ask": {
+    "text": "被害者であるエーさんが利用できる適切な制度を二つ選びます。",
+    "direction": "correct",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問63。犯罪被害者の制度利用。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "事例を読んで、次のうち、エーさんが利用できる制度として、適切なものを2つ選びなさい。事例。エーさん、55歳、は、放火の被害に遭い、ケガはなかったものの自宅が全焼した。エーさんは、加害者の受刑中の処遇状況を知りたいと考えている。また、加害者の仮釈放の審理が行われる場合には、審理する機関に対して仮釈放に対する自身の考えを伝えたいと思っている。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。被害者等通知制度。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。検察審査会に対する審査申立制度。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。国選被害者参加弁護士制度。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。被害者参加制度。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。意見等聴取制度。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "被害者であるエーさんが利用できる適切な制度を二つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": [
+        "choices[1]",
+        "choices[5]"
+      ],
+      "say": "正解は1番と5番。被害者等通知制度で受刑中の状況を知り、意見等聴取制度で仮釈放に関する考えを伝えられます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": [
+        "1",
+        "5"
+      ]
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": [
+        "choices[1]",
+        "choices[5]"
+      ],
+      "say": "被害者等通知制度と意見等聴取制度です。通知制度では、希望する被害者が刑務所での処遇などを知ることができます。意見等聴取制度では、仮釈放の審理を行う機関に、被害者が考えや気持ちを伝えられます。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の検察審査会への申立ては、起訴しないという判断に納得できない場合の制度です。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の国選被害者参加弁護士制度は、刑事裁判に参加する被害者が国費で弁護士を付けられる制度です。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の被害者参加制度は、一定の事件の刑事裁判に参加するものです。事例ではすでに加害者が受刑中です。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-14",
+      "role": "summary",
+      "source_ref": [
+        "choices[1]",
+        "choices[5]"
+      ],
+      "say": "刑が確定した後に、情報を受け取りたいときと、仮釈放について意見を伝えたいときでは制度が違います。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "被害者等通知制度",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "検察審査会に対する審査申立制度",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "国選被害者参加弁護士制度",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "被害者参加制度",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "意見等聴取制度",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "英字・式・略語の読み",
+      "reading": "エー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "刑が確定した後の被害者支援",
+      "caption": "事例の2つの希望を制度に結び付ける",
+      "rows": [
+        [
+          "受刑中の処遇を知りたい",
+          "被害者等通知制度"
+        ],
+        [
+          "仮釈放について意見を届けたい",
+          "意見等聴取制度"
+        ]
+      ],
+      "after_segment": "reason-10"
+    }
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "question_id": "dokugeki-tokyo-2026-tokutei-43",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.hokeniryo.metro.tokyo.lg.jp/documents/d/hokeniryo/r8tokutei",
+    "answer_url": "https://www.hokeniryo.metro.tokyo.lg.jp/documents/d/hokeniryo/r8seito",
+    "law_reference_date": "2026-07-12"
+  },
+  "original": {
+    "prompt": "次の記述の（ ① ）～（ ③ ）にあてはまる字句として、正しい組合せはどれか。\n\n硫酸は、（ ① ）の液体で、比重は水より（ ② ）。硫酸を（ ③ ）％を超えて含有する製剤は、毒物及び劇物取締法により劇物に指定されている。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "①：可燃性 ／ ②：小さい ／ ③：１０"
+      },
+      {
+        "label_official": "2",
+        "text": "①：可燃性 ／ ②：大きい ／ ③：５"
+      },
+      {
+        "label_official": "3",
+        "text": "①：不燃性 ／ ②：小さい ／ ③：５"
+      },
+      {
+        "label_official": "4",
+        "text": "①：不燃性 ／ ②：大きい ／ ③：１０"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "毒物及び劇物取締法による硫酸の規制と性状について、空欄の正しい組合せはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問43。硫酸の性状と規制。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述の空欄1から空欄3にあてはまる字句として、正しい組合せはどれか。硫酸は、空欄1の液体で、比重は水より空欄2。硫酸を空欄3パーセントを超えて含有する製剤は、毒物及び劇物取締法により劇物に指定されている。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、1番、可燃性、2番、小さい、3番、10。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、1番、可燃性、2番、大きい、3番、5。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、1番、不燃性、2番、小さい、3番、5。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、1番、不燃性、2番、大きい、3番、10。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "毒物及び劇物取締法による硫酸の規制と性状について、空欄の正しい組合せはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。不燃性で水より比重が大きく、製剤の区切りは10パーセントです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-8",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、不燃性、水より大きな比重、10パーセントという組合せです。同じ体積で比べると硫酸は水より重く、液自体は燃えません。設問の劇物指定は10パーセントを超える製剤なので、10パーセントちょうどはここに含めません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "10パーセントを超えるかどうかを、境目の値まで含めて判断します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "①：可燃性 ／ ②：小さい ／ ③：１０",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-8"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "①：可燃性 ／ ②：大きい ／ ③：５",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-8"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "①：不燃性 ／ ②：小さい ／ ③：５",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-8"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "①：不燃性 ／ ②：大きい ／ ③：１０",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-8"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "( ① )",
+      "meaning": "空欄のラベル",
+      "reading": "空欄1"
+    },
+    {
+      "literal": "( ③ )",
+      "meaning": "空欄のラベル",
+      "reading": "空欄3"
+    },
+    {
+      "literal": "( ② )",
+      "meaning": "空欄のラベル",
+      "reading": "空欄2"
+    },
+    {
+      "literal": "%",
+      "meaning": "計量単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "~",
+      "meaning": "演算、前後関係又は範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "①",
+      "meaning": "丸数字の項目ラベル",
+      "reading": "1番、"
+    },
+    {
+      "literal": "②",
+      "meaning": "丸数字の項目ラベル",
+      "reading": "2番、"
+    },
+    {
+      "literal": "③",
+      "meaning": "丸数字の項目ラベル",
+      "reading": "3番、"
+    },
+    {
+      "literal": ":",
+      "meaning": "ラベル又は記述の区切り",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "table",
+      "title": "硫酸の性質と濃度基準",
+      "rows": [
+        [
+          "燃焼性",
+          "不燃性"
+        ],
+        [
+          "比重",
+          "水より大きい"
+        ],
+        [
+          "製剤の劇物指定",
+          "10%を超える"
+        ]
+      ],
+      "caption": "境目の10%は「超える」に含まない"
+    }
+  ]
+}
