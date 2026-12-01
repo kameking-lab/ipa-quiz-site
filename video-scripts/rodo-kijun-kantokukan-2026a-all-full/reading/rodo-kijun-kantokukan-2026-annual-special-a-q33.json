@@ -142,7 +142,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。存在しない、パレート最適、4番。",
+      "say": "正解は1番。順に、存在しない、パレート最適、丸4です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -153,7 +153,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "エーの行最小値の最大は4番の2、ビーが選べる列最大値の最小は1番の3なので、純粋戦略の均衡はない。",
+      "say": "1番を表で確かめます。エーは各行の最低点を見ます。上から0、0、1、2で、最低点が最も高いのは丸4です。ビーはエーの得点を抑えます。各列の最高点は左から3、6、8、6なので、その最小は3です。2と3が一致せず、お互いが同時に最善となる組合せはありません。丸2と丸3の組合せは、一方を良くすれば他方が悪くなるのでパレート最適です。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -165,7 +165,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ビーはエーが2番を選ぶと4番でエーの利得を0に下げられるため、2番、3番は支配戦略均衡ではない。行2番の最小値は0で、行4番の2より小さい。",
+      "say": "2番は丸2と丸3を支配戦略均衡とします。ビーが丸4に移れば、エーの得点を8から0に下げられます。",
       "transform_codes": [
         "format",
         "label",
@@ -178,7 +178,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ゼロサムなので指定の組合せはパレート最適である。ただし最大の行最小値2と最小の列最大値3は一致せず、純粋均衡はなく、エーのマクシミンは4番である。",
+      "say": "3番のパレート最適は合います。純粋戦略の均衡は0個で、最低点を高くする手は丸4です。",
       "transform_codes": [
         "format",
         "label",
@@ -191,7 +191,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。パレート最適という部分は合うが、純粋戦略の均衡が二つあるわけではない。各行の最小値0、0、1、2の最大は4番の2である。",
+      "say": "4番もパレート最適は合います。丸2の最低点は0なので、2を確保できる丸4が有利です。",
       "transform_codes": [
         "format",
         "label",
@@ -204,7 +204,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。行4番が最大の最低利得を保証する。ただし2番、3番ではビーが4番に変えて利得を改善でき、どのセルにも相互の最適反応の組合せがない。",
+      "say": "5番が挙げる丸4はエーのマクシミンです。互いに戦略を変える理由がない点は、表の中にありません。",
       "transform_codes": [
         "format",
         "label",
@@ -217,7 +217,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "ゼロサムでは一方を悪化させずに他方を改善できないため、2番、3番の組合せもパレート最適である。",
+      "say": "均衡では、相手の手を固定したとき双方が自分の手を変える必要がありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -237,32 +237,32 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "存在しない、支配戦略均衡、②",
-      "error_span": "存在しない、支配戦略均衡、②",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "二つである、パレート最適、①",
-      "error_span": "二つである、パレート最適、①",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "二つである、パレート最適、②",
-      "error_span": "二つである、パレート最適、②",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "二つである、支配戦略均衡、④",
-      "error_span": "二つである、支配戦略均衡、④",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -306,6 +306,37 @@
       "literal": "(1番から4番)",
       "meaning": "式または注記の範囲",
       "reading": "、1番から4番、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "calc",
+      "title": "ゼロサムゲームの行と列を比べる",
+      "rows": [
+        [
+          "Aの行最小値",
+          "0、0、1、2。最大は④の2"
+        ],
+        [
+          "Bが抑える列最大値",
+          "3、6、8、6。最小は①の3"
+        ],
+        [
+          "純粋戦略の均衡",
+          "2と3が一致しないので0個"
+        ],
+        [
+          "パレート最適",
+          "利得の和が一定なので、どちらかの改善は他方の悪化"
+        ]
+      ],
+      "caption": "2と3の比較で、互いに最善となる交点があるかを判定する",
+      "pinned_numbers": [
+        "AとBは4戦略",
+        "Bの利得はAの利得の符号を反転"
+      ],
+      "progressive": true
     }
   ]
 }
