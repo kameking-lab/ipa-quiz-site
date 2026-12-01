@@ -131,7 +131,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。ビーエーディーエスです。",
+      "say": "正解は3番。段取りの力を調べるBADSを選びます。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "会話の話題が急に変わることや、段取り良く片付けられないことは、目的を保ち、行動を計画、順序化、修正する遂行機能の障害を疑う所見です。ビーエーディーエスは日常生活で問題になる遂行機能を課題と質問紙で評価する。初期には本人の課題遂行の観察や家族からの情報も合わせ、注意障害や記憶障害との関係を整理する。",
+      "say": "BADSは遂行機能を調べる検査です。ここでは麻痺がなくても、片付けを順序立てて進められません。話題を保てないこともあり、目標に沿って行動をまとめる力を調べます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。ビーアイティーは線分抹消や模写などを用いて半側空間無視を評価する検査です。本問では左右の空間の見落としより、段取りや行動の統制の障害が主な所見です。",
+      "say": "1番のBITは、空間の片側を見落とす半側空間無視を調べます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -157,7 +157,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。シーエーエスは標準意欲評価法で、意欲、自発性低下の程度を捉える。段取りを立てて活動する能力を直接評価する検査としては、遂行機能を扱うビーエーディーエスが適切です。",
+      "say": "2番のCASは、活動を自分から始める意欲や自発性の低下を調べます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -165,7 +165,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。エスエルティーエーは標準失語症検査で、聴く、話す、読む、書くなどの言語機能を評価する。会話中の話題転換だけから失語を主障害と考えることはできない。",
+      "say": "4番のSLTAは、聞く、話す、読む、書くなど、失語症の言語機能を調べます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -173,7 +173,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。エイチディーエスハイフンアールは見当識や記憶などを調べる改訂長谷川式簡易知能評価スケールです。遂行機能の問題を日常課題に即して把握するという本問の目的にはビーエーディーエスが合う。",
+      "say": "5番のHDS-Rは、記憶や見当識などから認知症の可能性をみる検査です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -181,7 +181,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "ビーアイティーは半側空間無視、エスエルティーエーは失語、エイチディーエスハイフンアールは認知症スクリーニングなど、検査が主に対象とする機能を区別する。",
+      "say": "目標に合わせて計画し、順序を整え、必要ならやり方を変える力が遂行機能です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -192,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "BIT",
       "error_span": "BIT",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -200,7 +200,7 @@
       "verdict": "incorrect",
       "judgement_span": "CAS",
       "error_span": "CAS",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -208,7 +208,7 @@
       "verdict": "correct",
       "judgement_span": "BADS",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -216,7 +216,7 @@
       "verdict": "incorrect",
       "judgement_span": "SLTA",
       "error_span": "SLTA",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -224,7 +224,7 @@
       "verdict": "incorrect",
       "judgement_span": "HDS-R",
       "error_span": "HDS-R",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     }
   ],
@@ -263,6 +263,32 @@
       "literal": "-",
       "meaning": "記号の読み",
       "reading": "ハイフン"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "検査が答える問い",
+      "caption": "片付けの段取りが崩れる症例",
+      "rows": [
+        [
+          "BADS",
+          "計画を立てて実行できるか"
+        ],
+        [
+          "CAS",
+          "行動を自分から始められるか"
+        ],
+        [
+          "SLTA",
+          "ことばを理解し表現できるか"
+        ],
+        [
+          "BIT",
+          "空間の片側を見落としていないか"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

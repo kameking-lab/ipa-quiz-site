@@ -151,7 +151,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。足の爪を切る。床に座り、左膝を外に開いて足を手元に寄せます、という記述です。",
+      "say": "正解は2番。左脚を外へ開いて足の爪を切る姿勢です。",
       "transform_codes": [
         "label"
       ],
@@ -161,7 +161,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "後方進入による左人工骨頭置換術後は、股関節の強い屈曲と内転、内旋が組み合わさる姿勢を避けます。2番のように左脚を外へ開くと、強く前かがみになるより股関節の深い屈曲を避けやすくなります。",
+      "say": "図2の爪切りでは、手術した左脚を外に開きます。股関節を内に寄せず、深い前かがみも避けやすい姿勢です。術後は手術側の関節に無理がかからない方法を練習します。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -169,7 +169,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。図1では体幹を前へ大きく倒して靴下を履き、股関節の深い屈曲を生じやすい。術後の制限に合わせ、長柄の自助具や介助などで危険肢位を避ける。",
+      "say": "1番の靴下を履く図では、上体が大きく前に倒れています。股関節を深く曲げずに済む補助具を使えます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -177,7 +177,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。図3は左の患側を先に上段へ出している。術後の階段昇降では通常、上りは健側から、下りは杖、患側から進め、荷重とバランスを安全に保つ。",
+      "say": "3番の階段では、手術した左脚を先に上げています。上るときは通常、支えやすい右脚を先に上げます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -185,7 +185,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。図4では杖を左の患側に持っている。左股関節の負担を軽減する歩行では、通常は反対側の右手で杖を持ち、患側下肢と杖を合わせて進める。",
+      "say": "4番の杖は手術した側の左手で持っています。左股関節への負担を軽くするには、通常、反対の右手で持ちます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -193,7 +193,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。図5は床の物へ前屈して手を伸ばし、股関節の深い屈曲を生じやすい。長柄のリーチャーなどを使い、術後に制限された肢位を避ける方法を指導する。",
+      "say": "5番は床の物を深くかがんで拾います。長い柄のついた道具なら、股関節を深く曲げずに物を取れます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -201,7 +201,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "術後の許容肢位と荷重は、術式や経過に応じた指示を確認して指導します。",
+      "say": "後方から手術した股関節では、深く曲げて内側に寄せ、内にひねる姿勢が特に危険です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -211,8 +211,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "靴下を履く。",
-      "error_span": "靴下を履く。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -220,31 +220,31 @@
       "verdict": "correct",
       "judgement_span": "足の爪を切る。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "階段を上がる。",
-      "error_span": "階段を上がる。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "杖を使用する。",
-      "error_span": "杖を使用する。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-15"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "床の物を拾う。",
-      "error_span": "床の物を拾う。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-16"
     }
   ],
@@ -269,6 +269,32 @@
       "source": [
         "https://www.niams.nih.gov/health-topics/hip-replacement-surgery"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "左股関節の手術後に見る姿勢",
+      "caption": "後方進入法の設問",
+      "rows": [
+        [
+          "爪切り",
+          "左脚を外へ開く"
+        ],
+        [
+          "階段を上る",
+          "右脚から出す"
+        ],
+        [
+          "杖",
+          "右手で持つ"
+        ],
+        [
+          "床の物",
+          "長柄の道具を使う"
+        ]
+      ],
+      "after_segment": "reason-12"
     }
   ]
 }

@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。動悸です。",
+      "say": "正解は1番。心臓がどきどきする動悸は、低血糖で交感神経が働くと出ます。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "低血糖の症状は2つに分けられます。1つは交感神経の刺激による自律神経症状で、発汗、動悸、振戦、頻脈、不安、顔面蒼白などです。もう1つは脳のブドウ糖不足による中枢神経症状です。",
+      "say": "動悸は自律神経による警報の一つです。血糖が下がると交感神経などが働き、心臓の動きが速くなります。冷や汗や手の震えも起こります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。けいれんは、血糖がさらに低下したときに出る中枢神経症状です。",
+      "say": "2番のけいれんは、脳が使う糖が大きく減って起きる中枢神経症状です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。意識障害は、脳のエネルギー不足による中枢神経症状です。",
+      "say": "3番の意識障害も、脳の細胞が十分なエネルギーを得られないときに起きます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -163,7 +163,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。異常行動は、中枢神経のブドウ糖欠乏による症状です。",
+      "say": "4番の異常行動は、脳の糖不足で判断や行動の調整が難しくなったときに現れます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -171,7 +171,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。集中力減退は、中枢神経症状に分類されます。",
+      "say": "5番の集中力低下も、脳の働きが糖不足の影響を受けた症状です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -179,7 +179,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "選択肢のうち自律神経症状は動悸だけなので、1が正解です。",
+      "say": "低血糖では、体の警報として出る症状と、脳の糖不足で起きる症状を分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -190,14 +190,14 @@
       "verdict": "correct",
       "judgement_span": "動　悸",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "けいれん",
-      "error_span": "けいれん",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-11"
     },
@@ -205,7 +205,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "意識障害",
-      "error_span": "意識障害",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-12"
     },
@@ -213,7 +213,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "異常行動",
-      "error_span": "異常行動",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-13"
     },
@@ -221,9 +221,27 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "集中力減退",
-      "error_span": "集中力減退",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-14"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "低血糖の2系統の症状",
+      "caption": "原因ごとに症状を見分ける",
+      "rows": [
+        [
+          "自律神経の反応",
+          "動悸、冷や汗、震え"
+        ],
+        [
+          "脳の糖不足",
+          "集中力低下、異常行動、けいれん、意識障害"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。介護保険被保険者は介護保険が優先される、という記述です。",
+      "say": "正解は4番。同じ内容のサービスは、原則として介護保険が優先されます。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "障害者総合支援法のサービスは、同種のサービスが介護保険にもある場合、介護保険の被保険者は介護保険が優先されます。これを介護保険優先の原則といいます。介護保険にない就労系サービスや同行援護などは、障害福祉サービスとして利用できます。",
+      "say": "介護保険の被保険者には、利用できる同種のサービスがあれば介護保険が優先されます。必要な支援を実際に受けられるかは、一人ずつ確認します。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。同法の対象には、政令で定める難病等の患者も含まれます。",
+      "say": "1番は難病を対象外とします。制度で指定された難病のある人も対象です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。申請の窓口は、原則として市町村です。都道府県ではありません。",
+      "say": "2番は都道府県に申請するとします。障害福祉サービスの利用を申請する窓口は市町村です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -163,7 +163,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。就労移行支援、就労継続支援、就労定着支援など、就労に関するサービスが含まれます。",
+      "say": "3番は就労サービスがないとします。仕事への移行や就労の継続を支えるサービスもあります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -171,7 +171,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。障害者手帳は必須ではありません。障害支援区分の認定など、市町村の支給決定でサービスを利用できます。手帳を持たない難病患者なども対象です。",
+      "say": "5番は障害者手帳を必須とします。対象の難病などでは、手帳がなくても利用できる場合があります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -179,7 +179,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "そのため、4が正解です。",
+      "say": "介護保険で補いきれない支援や、介護保険にないサービスは障害福祉側でも検討します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -214,7 +214,7 @@
       "verdict": "correct",
       "judgement_span": "介護保険被保険者は介護保険が優先される。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -222,8 +222,30 @@
       "verdict": "incorrect",
       "judgement_span": "サービスを受けるには障害者手帳が必須である。",
       "error_span": "サービスを受けるには障害者手帳が必須である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "介護保険と障害福祉サービス",
+      "caption": "利用する人に実際に必要な支援を確認する",
+      "rows": [
+        [
+          "同種のサービスを介護保険で受けられる",
+          "原則として介護保険が優先"
+        ],
+        [
+          "介護保険にない就労支援など",
+          "障害福祉サービスを検討"
+        ],
+        [
+          "障害福祉サービスの申請",
+          "市町村"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

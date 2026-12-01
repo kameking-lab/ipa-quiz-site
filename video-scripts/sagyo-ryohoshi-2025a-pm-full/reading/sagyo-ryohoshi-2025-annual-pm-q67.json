@@ -137,7 +137,7 @@
         "choices[1]",
         "choices[2]"
       ],
-      "say": "正解は1番と2番です。1番。肝臓は熱産生を行う。2番。体温の受容器は腹腔にある。",
+      "say": "正解は1番と2番。肝臓は熱を作り、腹腔にも温度を感じる場所があります。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
         "choices[1]",
         "choices[2]"
       ],
-      "say": "安静時の熱産生は、肝臓や脳などの内臓が大きな割合を占めます。",
+      "say": "肝臓は、栄養を処理する代謝で熱を作ります。腹腔にも体の内側の温度を感じる受容器があります。皮膚や脳などからも温度の情報が届きます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -161,7 +161,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。体温調節中枢は視床下部、視索前野、前視床下部、にあります。視床ではありません。",
+      "say": "3番は温度調節の中枢を視床に置きます。中心となるのは、その下にある視床下部です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -169,7 +169,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。発汗は自律性、生理的、体温調節反応です。行動性体温調節は衣服の着脱や冷暖房の使用などを指します。",
+      "say": "4番は汗をかくことを行動性の調節とします。涼しい場所へ移るような行動と違い、発汗は体が自動で調節します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -177,7 +177,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。運動や暑熱による温熱性発汗は、エクリン腺から分泌されます。アポクリン腺は腋窩などにあり、体温調節の主役ではありません。",
+      "say": "5番は運動中の汗をアポクリン腺の分泌物とします。体温を下げる汗は主にエクリン腺から出ます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -188,7 +188,7 @@
         "choices[1]",
         "choices[2]"
       ],
-      "say": "体温受容器、温度受容器、は皮膚だけでなく、脊髄、腹腔内臓器、視床下部にもあり、深部体温を感知します。",
+      "say": "体は内臓などで熱を作り、皮膚と体の内側の温度情報を使って熱の出入りを調整します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -199,7 +199,7 @@
       "verdict": "correct",
       "judgement_span": "肝臓は熱産生を行う。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -207,7 +207,7 @@
       "verdict": "correct",
       "judgement_span": "体温の受容器は腹腔にある。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -223,7 +223,7 @@
       "verdict": "incorrect",
       "judgement_span": "発汗は行動性体温調節反応の一つである。",
       "error_span": "発汗は行動性体温調節反応の一つである。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -231,8 +231,34 @@
       "verdict": "incorrect",
       "judgement_span": "運動による発汗はアポクリン腺の分泌物である。",
       "error_span": "運動による発汗はアポクリン腺の分泌物である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "体温を一定に保つ働き",
+      "caption": "熱を作る場所、温度を測る場所、調節する場所",
+      "rows": [
+        [
+          "熱を作る",
+          "肝臓、筋肉など"
+        ],
+        [
+          "温度を感じる",
+          "皮膚、腹腔など"
+        ],
+        [
+          "調節する",
+          "視床下部"
+        ],
+        [
+          "熱を逃がす",
+          "エクリン腺の汗が蒸発"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。臓器に特異的な分類である、という記述です。",
+      "say": "正解は4番。TNMは臓器ごとに判定の基準があっても、共通の枠組みを使います。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ティーエヌエム分類は、原発腫瘍の広がり、ティー、所属リンパ節転移、エヌ、遠隔転移、エム、の3要素でがんの進行度、病期、を表す国際的な分類です。多くの臓器のがんに共通して使える枠組みで、特定の臓器だけに特異的な分類ではありません。臓器ごとにティー因子などの細かな基準は異なります。",
+      "say": "臓器に特異的な分類だという記述が誤りです。臓器によって細かな基準は異なります。腫瘍、所属リンパ節、遠隔転移という3つの見方は共通です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。ティーエヌエム分類はがんの病期、進行度、を分類する方法です。",
+      "say": "1番のがんの病期分類という説明は合っています。がんがどこまで広がったかを病期にまとめます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。ティー因子は原発腫瘍の大きさや浸潤の程度を表し、多くの臓器で大きさが基準に含まれます。",
+      "say": "2番の腫瘍の大きさは、元の腫瘍の広がりを見るTに含みます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -163,7 +163,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。エム因子は遠隔転移の有無を表します。",
+      "say": "3番の遠隔転移の有無はMです。肺や骨など、元の場所から離れたところへの転移を見ます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -171,7 +171,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。エヌ因子は所属リンパ節転移の有無と程度を表します。リンパ節転移はリンパ行性転移にあたります。",
+      "say": "5番のリンパ行性転移については、元の部位に近い所属リンパ節に広がったかをNで示します。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -179,7 +179,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "それでも分類そのものは臓器共通の体系なので、臓器に特異的な分類である、4番が誤りです。",
+      "say": "腫瘍の広がり、周囲のリンパ節、離れた場所への転移をT、N、Mの3つで記録します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -212,9 +212,9 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "臓器に特異的な分類である。",
-      "error_span": "臓器に特異的な分類である。",
-      "reason_mode": "brief",
+      "judgement_span": "臓器に特異的",
+      "error_span": "臓器に特異的",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -222,7 +222,7 @@
       "verdict": "incorrect",
       "judgement_span": "リンパ行性転移の有無を含める。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     }
   ],
@@ -251,6 +251,28 @@
       "literal": "M",
       "meaning": "英字・式・略語の読み",
       "reading": "エム"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "TNM分類の3項目",
+      "caption": "具体的な判定基準は臓器ごとに異なる",
+      "rows": [
+        [
+          "T",
+          "元の腫瘍の大きさや広がり"
+        ],
+        [
+          "N",
+          "所属リンパ節への転移"
+        ],
+        [
+          "M",
+          "離れた臓器などへの遠隔転移"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

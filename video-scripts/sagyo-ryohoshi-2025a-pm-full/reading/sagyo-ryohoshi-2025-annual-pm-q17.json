@@ -131,7 +131,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。不合理さの自覚です。",
+      "say": "正解は2番。確認のし過ぎだと自分で気づくことがあります。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "汚染への不安による繰り返しの手洗い、洗浄強迫、と、大切なものを捨てたのではないか、という確認強迫がみられ、強迫症が考えられる。",
+      "say": "不合理さの自覚がある、という選択肢です。手洗いや確認で不安は一時的に下がります。行動が長過ぎると分かっていても、気がかりが戻ると繰り返してしまいます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。視線恐怖は、他者の視線への恐れであり、社交不安症や対人恐怖で見られる。本症例は、汚染と確認への強迫です。",
+      "say": "1番の視線恐怖は、人に見られることへの怖さです。この女性の心配は汚れや捨てた物に向いています。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -157,7 +157,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。フラッシュバックは、心的外傷後ストレス障害、ピーティーエスディー、で、外傷体験が突然鮮明に再体験される症状です。本症例には外傷体験の記載がない。",
+      "say": "3番のフラッシュバックは、つらい体験が今起きているように思い出される現象です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -165,7 +165,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。孤立無援になることへの恐れは、広場恐怖症などで見られる。この症例に当てはまる所見はない。",
+      "say": "4番の孤立無援への恐れは、助けが得られない状況への不安です。ゴミ箱を調べ続けるきっかけは捨てたかもしれない疑いです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -173,7 +173,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。死んでしまうのではないかという恐れは、パニック発作で見られる。この症例は、繰り返す洗浄、確認という強迫症状です。",
+      "say": "5番の死んでしまうという恐れは、パニック発作などでみられます。ここでは手洗いと確認が繰り返されています。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -181,7 +181,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "強迫症では、自分の考えや行為が不合理、過剰だと分かっていても、やめられず、不安が強まる、不合理さの自覚、病識、のが特徴です。",
+      "say": "強迫症では、繰り返す行動が過剰だと分かっていても、不安でやめられないことがあります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -191,8 +191,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "視線恐怖",
-      "error_span": "視線恐怖",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -200,31 +200,31 @@
       "verdict": "correct",
       "judgement_span": "不合理さの自覚",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "フラッシュバック",
-      "error_span": "フラッシュバック",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "孤立無援になることへの恐れ",
-      "error_span": "孤立無援になることへの恐れ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "死んでしまうのではないかという恐れ",
-      "error_span": "死んでしまうのではないかという恐れ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     }
   ],
@@ -233,6 +233,28 @@
       "literal": "PTSD",
       "meaning": "英字・式・略語の読み",
       "reading": "ピーティーエスディー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "確認を繰り返す流れ",
+      "caption": "やり過ぎと気づいても続くことがある",
+      "rows": [
+        [
+          "きっかけ",
+          "大切な物を捨てたかもしれない"
+        ],
+        [
+          "行動",
+          "ゴミ箱を何度も調べる"
+        ],
+        [
+          "結果",
+          "不安はいったん軽くなるが、また疑いが湧く"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

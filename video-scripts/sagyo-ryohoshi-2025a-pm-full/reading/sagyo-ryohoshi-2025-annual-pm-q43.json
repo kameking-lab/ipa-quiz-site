@@ -131,7 +131,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。新版ケー、式発達検査です。",
+      "say": "正解は2番。新版K式発達検査は、乳児から成人まで使えます。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "新版ケー式発達検査は、生後0か月、乳児、から成人まで適用できる発達検査です。",
+      "say": "新版K式発達検査は、0歳から成人まで使える検査です。姿勢や運動、物の扱いと言葉など、発達の様子を領域別に見ます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。ダブリューアイエスシーハイフンローマ数字の5は児童、5歳0か月から16歳11か月、が対象で、0歳には適用できない。",
+      "say": "1番のWISC-Ⅴは、5歳から16歳台までを対象とする知能検査です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -157,7 +157,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。田中、ビネー知能検査ローマ数字の5は2歳から成人が対象で、0歳には適用しない。",
+      "say": "3番の田中・ビネー知能検査は、版によって成人まで使えますが、0歳からを対象とする組合せではありません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -165,7 +165,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。エーエスキューは乳幼児、生後数か月から5歳台、を対象とする保護者記入式の質問紙で、成人までは適用されない。",
+      "say": "4番のASQは保護者などに幼い子の発達を尋ねる質問票で、成人のための検査ではありません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -173,7 +173,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。改訂日本語版デンバー式発達スクリーニング検査は0歳から6歳程度の乳幼児が対象で、成人には適用されない。",
+      "say": "5番の改訂日本語版デンバー式は乳幼児の発達のつまずきを早めに見つける検査です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -181,7 +181,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "他の選択肢は適用年齢の範囲が異なる。",
+      "say": "発達や知能を調べる検査では、調べる内容と、使える年齢の両方を確かめます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -191,8 +191,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "WISC-Ⅴ",
-      "error_span": "WISC-Ⅴ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -200,14 +200,14 @@
       "verdict": "correct",
       "judgement_span": "新版K 式発達検査",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "田中・ビネー知能検査",
-      "error_span": "田中・ビネー知能検査",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-12"
     },
@@ -215,16 +215,16 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ASQ〈Ages & Stages Questionnaires〉",
-      "error_span": "ASQ〈Ages & Stages Questionnaires〉",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "改訂日本語版デンバー式発達スクリーニング検査",
-      "error_span": "改訂日本語版デンバー式発達スクリーニング検査",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     }
   ],
@@ -273,6 +273,28 @@
       "literal": "&",
       "meaning": "記号の読み",
       "reading": "と"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "検査を使える年齢",
+      "caption": "0歳から成人までを含む検査を探す",
+      "rows": [
+        [
+          "新版K式発達検査",
+          "0歳から成人まで"
+        ],
+        [
+          "WISC-Ⅴ",
+          "5歳から16歳台"
+        ],
+        [
+          "デンバー式",
+          "乳幼児"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

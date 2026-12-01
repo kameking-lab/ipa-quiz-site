@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。振戦です。",
+      "say": "正解は1番。骨転移に典型的でないのは、意思と関係なく体が震える振戦です。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "骨転移では、骨の破壊や腫瘍の増大により、疼痛、病的骨折、脊髄圧迫、脊椎転移による麻痺など、高カルシウム血症が起こります。振戦は、パーキンソン病や本態性振戦など中枢神経系の障害でみられる不随意運動です。",
+      "say": "振戦は手などがリズミカルに震える症状です。骨の転移では、骨が弱くなることや、周りに圧力がかかることによる症状が中心です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。疼痛は骨転移の最も頻度の高い症状です。症候なので、これは該当しません。",
+      "say": "2番の疼痛は痛みのことです。骨やその周りが傷むと、動くときや安静時に痛みが出ます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。脊椎転移で腫瘍が脊柱管内に進展すると脊髄が圧迫され、麻痺や感覚障害を生じます。骨転移の症候なので、これは該当しません。",
+      "say": "3番の脊髄圧迫は、背骨にできた腫瘍が脊髄の通り道を圧迫して起きます。手足や排泄の機能に影響することがあります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -163,7 +163,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。転移で骨が脆弱になると、わずかな外力で骨折します。骨転移の症候なので、これは該当しません。",
+      "say": "4番の病的骨折は、病気で弱った骨が、通常なら折れないような力で折れることです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -171,7 +171,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。骨破壊でカルシウムが血中に放出され、高カルシウム血症になります。骨転移の症候なので、これは該当しません。",
+      "say": "5番の高カルシウム血症は、骨が壊れてカルシウムが血液へ流れ出ることなどで起きます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -179,7 +179,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "骨転移そのものの症候ではありません。",
+      "say": "骨にがんが広がると、痛みや骨折、脊髄への圧迫など、転移した場所に応じた症状が出ます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -190,14 +190,14 @@
       "verdict": "correct",
       "judgement_span": "振　戦",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "疼　痛",
-      "error_span": "疼　痛",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-11"
     },
@@ -205,25 +205,47 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "脊髄圧迫",
-      "error_span": "脊髄圧迫",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "病的骨折",
-      "error_span": "病的骨折",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "高カルシウム血症",
-      "error_span": "高カルシウム血症",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-14"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "がんが骨へ転移したとき",
+      "caption": "骨の傷み方や場所によって症状が変わる",
+      "rows": [
+        [
+          "骨が弱くなる",
+          "痛み、病的骨折"
+        ],
+        [
+          "背骨の内側へ広がる",
+          "脊髄を圧迫することがある"
+        ],
+        [
+          "骨が分解される",
+          "血中カルシウムが高まることがある"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

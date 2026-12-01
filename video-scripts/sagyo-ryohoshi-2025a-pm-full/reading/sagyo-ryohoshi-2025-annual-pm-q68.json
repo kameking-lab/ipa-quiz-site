@@ -139,7 +139,7 @@
         "choices[2]",
         "choices[4]"
       ],
-      "say": "正解として認められるのは2番または4番のどちらかです。2番。射精は交感神経の作用による。4番。射精時は膀胱内括約筋が収縮する。",
+      "say": "正解は2番または4番。どちらか一方で正解です。射精には交感神経が関わり、膀胱の出口が締まります。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
         "choices[2]",
         "choices[4]"
       ],
-      "say": "射精では、交感神経が精液を尿道へ送り、膀胱頸部を閉じる過程に関与します。膀胱内括約筋の収縮は、膀胱への精液の逆流を防ぎます。厚生労働省は、この二肢のいずれか一方を選んだ場合を正解としています。",
+      "say": "2番の交感神経は、精液を尿道へ送り出す段階に働きます。4番のように、このとき膀胱の出口の内括約筋が縮みます。精液が膀胱へ逆流しないためです。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -163,7 +163,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。反射性勃起に関与する副交感神経中枢は仙髄エス2からエス4にある。射精に関係する胸腰髄の交感神経系と、勃起の仙髄中枢を取り違えない。",
+      "say": "1番は勃起中枢が腰髄にあるとします。末梢からの刺激で起こる勃起の中枢は仙髄です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -171,7 +171,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。精巣での精子形成には一般に約2か月以上を要し、精巣上体での成熟、輸送も関係する。機能的な精子形成を50日で完了するとする記述は、本問の公式正答ではない。",
+      "say": "3番は機能的な精子ができるのに50日とします。精巣での形成だけでおよそ70日以上かかり、その後に成熟が進みます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -179,7 +179,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。射精後の精子の生存は環境に左右され、女性生殖路内では条件が整うと数日間生存し得る。腟内での寿命を一律に12時間とする記述は、公式正答として採用されていない。",
+      "say": "5番は腟内での寿命を12時間と決めています。精子の生存時間は部位や環境で変わり、12時間と一律に言えません。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -190,7 +190,7 @@
         "choices[2]",
         "choices[4]"
       ],
-      "say": "交感神経が関与する過程と、体性神経も関わる体外への射出を区別します。",
+      "say": "精液を尿道へ送るとき、膀胱の出口を閉じることで、精液が膀胱へ戻るのを防ぎます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -199,9 +199,9 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "勃起中枢は腰髄にある。",
-      "error_span": "勃起中枢は腰髄にある。",
-      "reason_mode": "detailed",
+      "judgement_span": "腰髄",
+      "error_span": "腰髄",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -209,15 +209,15 @@
       "verdict": "correct",
       "judgement_span": "射精は交感神経の作用による。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "機能的な精子形成は50 日かかる。",
-      "error_span": "機能的な精子形成は50 日かかる。",
-      "reason_mode": "detailed",
+      "judgement_span": "50 日",
+      "error_span": "50 日",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -225,15 +225,15 @@
       "verdict": "correct",
       "judgement_span": "射精時は膀胱内括約筋が収縮する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "精子の射精後腟内での寿命は12 時間である。",
-      "error_span": "精子の射精後腟内での寿命は12 時間である。",
-      "reason_mode": "detailed",
+      "judgement_span": "12 時間",
+      "error_span": "12 時間",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     }
   ],
@@ -252,6 +252,24 @@
       "literal": "~",
       "meaning": "記号の読み",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "射精時の働き",
+      "caption": "公式採点では2番・4番のどちらかで正解",
+      "rows": [
+        [
+          "交感神経",
+          "精液を尿道へ送る段階に働く"
+        ],
+        [
+          "膀胱の内括約筋",
+          "出口を閉じ、逆流を防ぐ"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

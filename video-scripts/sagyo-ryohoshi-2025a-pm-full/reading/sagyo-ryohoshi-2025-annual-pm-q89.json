@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。手の舟状骨です。",
+      "say": "正解は2番。手首にある舟状骨は、折れた一方に血液が届きにくくなることがあります。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "手の舟状骨は、血行が遠位から近位へ向かう逆行性で、近位部の血流が乏しい骨です。",
+      "say": "手の舟状骨が答えです。舟状骨は血管の多くが親指側寄りの遠い側から入ります。中央付近で折れると、前腕に近い骨片に血液が届きにくく、骨がつきにくくなります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。鎖骨遠位部骨折は不安定型で偽関節の報告もあります。しかし、偽関節を生じやすい代表例としては舟状骨が挙げられます。この設問では誤りです。",
+      "say": "1番の鎖骨遠位部でも、骨片のずれが大きい型では偽関節が起こります。舟状骨では血液の届き方も特徴的です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。橈骨遠位端骨折は海綿骨が豊富で血行も良好です。通常は癒合し、偽関節は少なく、変形治癒のほうが問題になります。誤りです。",
+      "say": "3番の橈骨遠位部は手首の近くでよく折れますが、一般には舟状骨ほど偽関節が問題になりません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -163,7 +163,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。中手骨骨幹部は血行が比較的良好で、通常は癒合します。偽関節は少なく、誤りです。",
+      "say": "4番の中手骨骨幹部は、手のひらの骨の細長い部分です。骨がずれて治ることはあっても、偽関節は比較的まれです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -171,7 +171,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。上腕骨骨幹部骨折では偽関節をきたすことがあります。しかし、偽関節を最も生じやすい部位として典型的なのは舟状骨です。この設問では誤りです。",
+      "say": "5番の上腕骨骨幹部でも骨がつきにくくなることはあります。この設問では、血流の特徴のある舟状骨を選びます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -179,7 +179,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "そのため骨折後に癒合しにくく、偽関節や壊死を起こしやすい代表的な部位です。",
+      "say": "折れた骨がいつまでもつながらず、骨折部で動いてしまう状態を偽関節と呼びます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -189,8 +189,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "鎖骨遠位部",
-      "error_span": "鎖骨遠位部",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -198,22 +198,22 @@
       "verdict": "correct",
       "judgement_span": "手の舟状骨",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "橈骨遠位部",
-      "error_span": "橈骨遠位部",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "中手骨骨幹部",
-      "error_span": "中手骨骨幹部",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-13"
     },
@@ -221,9 +221,31 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "上腕骨骨幹部",
-      "error_span": "上腕骨骨幹部",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-14"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "舟状骨の骨折が治りにくい理由",
+      "caption": "血液がどちらから入るかに注目",
+      "rows": [
+        [
+          "骨折前",
+          "血管の多くは遠位から入り、近位へ血液を送る"
+        ],
+        [
+          "中央付近で骨折",
+          "近位の骨片に血液が届きにくくなる"
+        ],
+        [
+          "結果",
+          "骨がつながらず偽関節になることがある"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

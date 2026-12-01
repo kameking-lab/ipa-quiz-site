@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。不随意運動です。",
+      "say": "正解は5番。自分の意思と関係なくゆっくりねじれるような動きが特徴です。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "アテトーゼ型は大脳基底核の障害によるタイプで、緊張が変動し、ゆっくりとした不随意運動が特徴です。",
+      "say": "不随意運動が特徴です。アテトーゼでは手足や顔が、意図と関係なくゆっくりねじれるように動きます。姿勢を取るときなどにも現れます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。視覚障害は脳性麻痺の病型にかかわらず合併することがあり、アテトーゼ型に特徴的とはいえません。誤りです。",
+      "say": "1番の視覚障害は脳性麻痺で伴うことがありますが、アテトーゼ型を見分ける特徴ではありません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。知的障害は痙直型に合併することが多く、アテトーゼ型では知的に保たれる例が比較的多いとされます。誤りです。",
+      "say": "2番の知的障害があるかどうかは個人差が大きく、動きの型はそれだけでは区別できません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -163,7 +163,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。てんかんは痙直型、特に四肢麻痺型、で合併しやすく、アテトーゼ型に特徴的ではありません。誤りです。",
+      "say": "3番のてんかんも脳性麻痺に伴うことがあります。不随意運動の型を見分ける所見とは別です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -171,7 +171,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。歩行障害は、痙直型を含めどの病型にもみられます。アテトーゼ型に特徴的とはいえません。誤りです。",
+      "say": "4番の歩行障害は痙直型でもアテトーゼ型でもみられます。どのように動きが妨げられるかが違います。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -179,7 +179,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "痙直型では筋緊張の亢進、痙縮、が主体で、不随意運動は目立ちません。",
+      "say": "アテトーゼ型では動きが勝手に出ること、痙直型では筋肉が強くこわばることに注目します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -189,32 +189,32 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "視覚障害",
-      "error_span": "視覚障害",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "知的障害",
-      "error_span": "知的障害",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "てんかん",
-      "error_span": "てんかん",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "歩行障害",
-      "error_span": "歩行障害",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     },
     {
@@ -222,8 +222,26 @@
       "verdict": "correct",
       "judgement_span": "不随意運動",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "脳性麻痺で見られる動き",
+      "caption": "型を見分ける中心的な特徴",
+      "rows": [
+        [
+          "痙直型",
+          "筋を伸ばすと強く抵抗し、こわばる"
+        ],
+        [
+          "アテトーゼ型",
+          "ねじれるような不随意運動が出る"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

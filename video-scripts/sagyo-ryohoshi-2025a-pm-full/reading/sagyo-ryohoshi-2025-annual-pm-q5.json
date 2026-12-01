@@ -131,7 +131,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。ピーイーディーアイです。",
+      "say": "正解は3番。食事や着替えに必要な介助を、PEDIで調べます。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "5歳児の食事、着替え、トイレなどの身辺動作と、保育園での活動への参加が問題になっている。ピーイーディーアイは子どものセルフケア、移動、社会的機能に関する能力や実際の遂行、介助や環境調整を捉える評価であり、エーディーエル上の支援を計画する目的に合う。痙縮、手の使用、粗大運動の分類も補助情報になるが、それらだけでは身辺活動全体と必要な介助量を十分に評価できない。",
+      "say": "PEDIは、子どもの生活動作を幅広く見る評価です。セルフケア、移動、社会的機能を扱います。本人ができる動作と、実際に必要な介助や道具を確認できます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。エムエーエスはエムオーディーアイエフアイイーディー、エーエスエイチダブリューオーアールティーエイチ、エスシーエーエルイーとして筋緊張、痙縮を評価する尺度です。痙直型脳性麻痺の身体所見には用いられるが、食事や着替えなどエーディーエル全体を評価する尺度ではない。",
+      "say": "1番のMASは、手足を他の人が動かしたときの筋肉の抵抗から、痙縮の強さをみます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -157,7 +157,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。エムエーシーエスは脳性麻痺児が日常活動で物を扱う際の手の使用能力を分類する。手の機能はエーディーエルに関係するが、身辺活動の遂行や介助を広く評価する目的ではピーイーディーアイが適切です。",
+      "say": "2番のMACSは、脳性麻痺の子が日常で物を扱うときの、手の使い方を分類します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -165,7 +165,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。ジーエムエフシーエスは脳性麻痺の粗大運動能力を分類し、座位や歩行、移動方法などを捉える。移動以外の身辺動作を含むエーディーエルを直接評価する検査ではない。",
+      "say": "4番のGMFCSは、座る、歩く、移動するなど、体全体の動きの水準を分類します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -173,7 +173,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。エスシーエスアイティーは感覚統合機能を検討する検査で、感覚処理や運動の計画などを調べる。日常の身辺活動と介助の必要性を評価するという目的にはピーイーディーアイが合う。",
+      "say": "5番のSCSITは、触れた感覚や体の動きを受け取り、まとめて使う力を調べます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -181,7 +181,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "評価対象が機能、能力の分類か、日常生活での遂行かを区別する。",
+      "say": "子どもの日常生活を評価するには、何ができ、どこで手助けが必要かを見ます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -191,16 +191,16 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "MAS",
-      "error_span": "MAS",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "MACS",
-      "error_span": "MACS",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -208,23 +208,23 @@
       "verdict": "correct",
       "judgement_span": "PEDI",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "GMFCS",
-      "error_span": "GMFCS",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "Southern California Sensory Integration Test〈SCSIT〉",
-      "error_span": "Southern California Sensory Integration Test〈SCSIT〉",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     }
   ],
@@ -306,6 +306,28 @@
       "source": [
         "https://www.pearsonassessments.com/en-us/Store/Professional-Assessments/Developmental-Early-Childhood/Pediatric-Evaluation-of-Disability-Inventory/p/100000505"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "子どもの生活動作と体の機能",
+      "caption": "身辺動作の介助を計画する",
+      "rows": [
+        [
+          "PEDI",
+          "食事、着替え、移動などと介助量"
+        ],
+        [
+          "MACS・GMFCS",
+          "手の使い方と体全体の動きをそれぞれ分類"
+        ],
+        [
+          "MAS",
+          "筋肉を伸ばしたときの抵抗"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

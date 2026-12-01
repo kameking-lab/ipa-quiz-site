@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。昇華です。",
+      "say": "正解は3番。衝動のエネルギーを、スポーツなど受け入れられる活動に向ける昇華です。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "昇華は、社会的に受け入れられない欲求、性欲や攻撃欲求など、を、スポーツ、芸術、学問などの社会的に価値のある活動に向けて解消する防衛機制です。",
+      "say": "昇華は、衝動が持つ力を別の形で生かす仕組みです。この例では性欲をそのまま満たす代わりに、スポーツへ打ち込む力にしています。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。置き換えは、ある対象への感情や欲求を別の対象に向けることです。たとえば、上司への怒りを家族にぶつける場合です。社会的に価値ある活動へ変える昇華とは異なります。",
+      "say": "1番の置き換えは、ある相手に向いた感情を、より向けやすい別の相手に表すことです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。合理化は、失敗や満たされない欲求に対して、もっともらしい理屈をつけて正当化することです、酸っぱいブドウなど。",
+      "say": "2番の合理化は、本当の理由を認めにくいときに、自分が納得できる理由をつけることです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -163,7 +163,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。退行は、ストレスにより、より幼い発達段階の行動に戻ることです、赤ちゃん返りなど。",
+      "say": "4番の退行は、強い負担がかかったときに、年少の頃のような言動に戻ることです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -171,7 +171,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。反動形成は、受け入れがたい欲求と正反対の態度や行動をとることです、憎い相手に過度に親切にするなど。",
+      "say": "5番の反動形成は、認めたくない気持ちと正反対の態度を目立つように示すことです。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -179,7 +179,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "設問は性欲をスポーツで解消するという内容なので、昇華に当たります。",
+      "say": "昇華では、直接は表しにくい気持ちを、社会で受け入れられる活動に変えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -189,16 +189,16 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "置き換え",
-      "error_span": "置き換え",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "合理化",
-      "error_span": "合理化",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -206,14 +206,14 @@
       "verdict": "correct",
       "judgement_span": "昇　華",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "退　行",
-      "error_span": "退　行",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-13"
     },
@@ -221,9 +221,31 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "反動形成",
-      "error_span": "反動形成",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-14"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "気持ちがどう表に出るか",
+      "caption": "似ている防衛機制を区別する",
+      "rows": [
+        [
+          "昇華",
+          "衝動をスポーツなど建設的な活動に向ける"
+        ],
+        [
+          "置き換え",
+          "感情を表す相手を変える"
+        ],
+        [
+          "反動形成",
+          "気持ちと反対の態度を示す"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

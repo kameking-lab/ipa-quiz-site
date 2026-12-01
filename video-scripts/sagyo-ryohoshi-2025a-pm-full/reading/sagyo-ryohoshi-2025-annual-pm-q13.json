@@ -131,7 +131,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。入院生活チェックリストの記入を促すです。",
+      "say": "正解は5番。入院生活のチェックリストで、今の生活を把握します。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "責任感の強い人が、部下の退職を契機に自責的になり、意欲低下、思考制止、返答が遅い、倦怠感が出ている。経過からうつ状態の急性期から回復期の入口にあたる。この時期は、薬物療法で症状が軽減し始めたばかりである。評価は、本人の負担が小さい方法で、入院生活の現状、睡眠、食事、活動、疲労など、を把握することから始めるのがよい。入院生活チェックリストは、面接での口頭応答が難しくても、記入によって生活状況を把握できる。また、無理のない課題を通じて導入の足がかりにもなる。",
+      "say": "入院生活チェックリストの記入を促します。男性は返答に時間がかかり、疲れや意欲の低下も残っています。睡眠や食事など身近な項目を示すと、負担を抑えながら生活の様子を確認できます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。身体機能の低下が主訴ではない。動けない、は抑うつによる意欲、精神運動の低下と考えるのが妥当です。身体機能評価を最優先にする根拠は乏しい。",
+      "say": "1番の身体機能評価だけでは、睡眠や日中の暮らし、考えがまとまりにくい様子までつかめません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -157,7 +157,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。症状は若干軽減しており、作業療法は主治医から処方されている。応答の遅さだけで導入を中止する理由はない。負担を減らした形で導入を進めるのがよい。",
+      "say": "2番の導入の中止は、今できる小さなやり取りや評価の機会も失います。負担の少ないやり方に調整できます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -165,7 +165,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。パラレルな場は、同じ空間で各自が別々の作業をする集団の形態であり、導入時の個別面接の方法ではない。この問題の対応として最適とはいえない。",
+      "say": "3番のパラレルな場は、別々の活動を同じ場で行う形です。この場面では、本人が答えやすい具体的な材料を用意します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -173,7 +173,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。退職したい、は抑うつ状態での自責的、悲観的な考えの表れである。回復期前に重大な決定を促したり、助言したりすべきではない。決定の先延ばしを促すのが一般的な対応です。",
+      "say": "4番の退職の相談を妻とするという助言は、重大な決定を急がせます。まず症状と生活を整えます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -181,7 +181,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "そのため5が最も適切。",
+      "say": "考えて答えるだけでも疲れやすい時期は、短く具体的な問いから始めます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -191,32 +191,32 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "身体機能を評価する。",
-      "error_span": "身体機能を評価する。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "導入をいったん中止する。",
-      "error_span": "導入をいったん中止する。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "面接はパラレルな場で行う。",
-      "error_span": "面接はパラレルな場で行う。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "退職について妻と相談するよう勧める。",
-      "error_span": "退職について妻と相談するよう勧める。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     },
     {
@@ -224,8 +224,9 @@
       "verdict": "correct",
       "judgement_span": "入院生活チェックリストの記入を促す。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     }
-  ]
+  ],
+  "visuals": null
 }

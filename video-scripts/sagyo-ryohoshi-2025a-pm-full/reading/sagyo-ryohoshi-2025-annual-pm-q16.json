@@ -131,7 +131,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。作業活動に集中するように声をかけるです。",
+      "say": "正解は3番。不安を受け止めたうえで、目の前の作業へ注意を戻す声をかけます。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "被注察感、誰かに見られている、は、統合失調症の残存した陽性症状です。作業療法開始間もない時期は、まず現実的な作業に取り組み、妄想から注意を外すことが望ましい。",
+      "say": "作業活動に集中するよう声をかけます。不安に配慮しながら、たとえば次に使う道具や一つの手順に注意を戻します。無理なく続けられるかを反応から確かめます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。申し出は活動の内容への不満ではなく、被注察感によるものである。種目を変えても訴えは解消しない。",
+      "say": "1番の活動種目を変える対応です。種目自体が不安の原因とは示されておらず、まず今の活動を支えます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -157,7 +157,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。症状は軽減しており、無為の状態が続いている。作業療法は、無為の改善と現実的な活動への関心を回復するうえで有用です。参加を中止すれば、活動の機会を失う。",
+      "say": "2番はすぐに参加を中止する案です。負担を調整して関われるか、本人の様子を先に確かめます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -165,7 +165,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。訴えを詳細に聴くと、妄想の内容を強め、とらわれを増す危険がある。必要な情報の共有は、簡潔な観察と報告で足りる。",
+      "say": "4番の訴えを詳しく聴く対応です。主治医との情報共有は大切ですが、その場で不安な考えを細かく聞き出すと注意がそこに集まります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -173,7 +173,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。妄想を頭ごなしに否定、訂正しても、訂正できない。患者との信頼関係を損なう。",
+      "say": "5番は勘違いだと指摘します。正面から否定すると、本人が怖さを相談しづらくなります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -181,7 +181,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "妄想の内容を詳しく聞いたり、否定したりするのではなく、症状は受け止めつつ、いま取り組んでいる作業に集中できるように声をかけるのが適切です。",
+      "say": "見られている不安が出たときは、結論を争わず、今できる具体的な動作を示します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -191,16 +191,16 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "活動種目を変更する。",
-      "error_span": "活動種目を変更する。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "作業療法の参加を中止する。",
-      "error_span": "作業療法の参加を中止する。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -208,24 +208,25 @@
       "verdict": "correct",
       "judgement_span": "作業活動に集中するように声をかける。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "主治医へ報告するために訴えを詳細に聴く。",
-      "error_span": "主治医へ報告するために訴えを詳細に聴く。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "「見られている」のは勘違いであることを指摘する。",
-      "error_span": "「見られている」のは勘違いであることを指摘する。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-14"
     }
-  ]
+  ],
+  "visuals": null
 }

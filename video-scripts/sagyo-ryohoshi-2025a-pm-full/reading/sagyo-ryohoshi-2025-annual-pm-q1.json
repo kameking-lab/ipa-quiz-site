@@ -157,7 +157,7 @@
         "choices[2]",
         "choices[4]"
       ],
-      "say": "正解は2番と4番です。2番。前腕回外。正面から見た姿勢で、太線は上腕に沿い、細線は手掌の面に沿って横に伸びています。4番。股外転。正面から見た姿勢で、太線は骨盤を結ぶ水平の線と直角、細線は外に振った大腿に沿います。",
+      "say": "正解は2番と4番。前腕の回外と股関節の外転は、図の軸で測ります。",
       "transform_codes": [
         "label"
       ],
@@ -173,7 +173,7 @@
         "choices[2]",
         "choices[4]"
       ],
-      "say": "問題は1995年の関節可動域測定法を指定しており、図の太線が基本軸、細線が移動軸です。前腕回外は肘を90度屈曲し、上腕骨を基本軸、手指を伸展した手掌面を移動軸として測定する。股外転は両側上前腸骨棘を結ぶ線への垂線が基本軸、大腿骨が移動軸です。肩外旋の基本軸、母指の運動面、膝の基本軸と移動軸の対応を区別する。運動名だけでなく、測定肢位と両軸を原図で確認する必要がある。",
+      "say": "前腕回外は、手のひらを上に返す動きです。肘を直角に曲げ、上腕骨を基本軸とします。動く側の軸は指を伸ばした手のひらの面です。4番の股外転では、脚を横に開きます。左右の腰骨の前の突起を結び、その線の垂直線を基本軸にします。動く側は太ももの骨です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -181,7 +181,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。1995年基準では肩外旋の基本軸は肘を通る前額面への垂直線、移動軸は尺骨です。図1は基本軸を上腕の長軸方向に置いており、外旋角を測る軸の組合せが基準と一致しない。",
+      "say": "1番の肩外旋では、動く軸は前腕の尺骨です。基本軸は肘を通り、体の前面に垂直な線です。図の太線は上腕の長さ方向に描かれています。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -189,7 +189,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。母指橈側外転は手掌面内で母指を示指から離す運動で、基本軸は示指、移動軸は母指です。図3のように母指を手掌面から持ち上げる方向は掌側外転に相当し、橈側外転の運動面ではない。",
+      "say": "3番は親指の橈側外転です。人差し指から手のひらの面に沿って離す動きです。図は親指を面の外に持ち上げる掌側外転を示します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -197,7 +197,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。膝伸展は大腿骨を基本軸、腓骨を移動軸として測定する。図5では太線が下腿側、細線が大腿側に置かれ、基本軸と移動軸が逆になっている。",
+      "say": "5番の膝伸展では、太ももの骨が基本軸です。すねの外側の腓骨を移動軸にします。図は太線が下腿にあり、細線と位置が逆です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -208,7 +208,7 @@
         "choices[2]",
         "choices[4]"
       ],
-      "say": "太線と細線を、測る関節の基本軸と移動軸にそれぞれ対応させます。",
+      "say": "動きの方向を確かめ、それぞれの関節で基準になる線と動く線を見比べます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -219,7 +219,7 @@
       "verdict": "incorrect",
       "judgement_span": "肩外旋",
       "error_span": "肩外旋",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -227,7 +227,7 @@
       "verdict": "correct",
       "judgement_span": "前腕回外",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
@@ -235,7 +235,7 @@
       "verdict": "incorrect",
       "judgement_span": "母指橈側外転",
       "error_span": "母指橈側外転",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     },
     {
@@ -243,7 +243,7 @@
       "verdict": "correct",
       "judgement_span": "股外転",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
@@ -251,7 +251,7 @@
       "verdict": "incorrect",
       "judgement_span": "膝伸展",
       "error_span": "膝伸展",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-15"
     }
   ],
@@ -269,6 +269,24 @@
       "source": [
         "https://doi.org/10.2490/jjrm1963.32.207"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "1995年基準の測定軸",
+      "caption": "基本軸と移動軸を確認する",
+      "rows": [
+        [
+          "前腕回外",
+          "上腕骨と、指を伸ばした手のひらの面"
+        ],
+        [
+          "股外転",
+          "左右の上前腸骨棘を結ぶ線への垂線と、大腿骨"
+        ]
+      ],
+      "after_segment": "reason-12"
     }
   ]
 }

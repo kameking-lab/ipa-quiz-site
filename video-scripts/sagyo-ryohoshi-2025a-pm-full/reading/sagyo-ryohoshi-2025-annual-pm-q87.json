@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。集中治療室です。",
+      "say": "正解は4番。集中治療室は、外から汚れた空気が入りにくいよう陽圧にします。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "陽圧とは、室内の気圧を周囲より高くして、室外から汚染空気や微生物が入り込むのを防ぐ空調方式です。重症患者が多く感染への抵抗力が低い集中治療室は、外部からの流入を防ぐために陽圧に調整されます。",
+      "say": "集中治療室は、重症の患者を外から入る汚染から守るため、一般に周囲より室内の圧を高くします。扉などのすき間で空気は外へ向かいます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。一般病室は特別な圧調整を必要としません。通常は周囲とほぼ同圧の一般空調です。陽圧にする部屋ではないため誤りです。",
+      "say": "1番の一般病室は、集中治療室のような陽圧を前提とする区域ではありません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。外来待合室は不特定多数が出入りする一般空間で、陽圧にはしません。感染症が疑われる患者が来ることもあるため、むしろ外部への拡散に注意が必要な場所です。誤りです。",
+      "say": "2番の外来待合室は多くの人が通りますが、基本的に陽圧にして守る部屋ではありません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -163,7 +163,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。機能訓練室は一般的な空調の部屋で、陽圧管理の対象ではありません。換気と温湿度の管理が中心です。誤りです。",
+      "say": "3番の機能訓練室も、日常の訓練に使う場所で、陽圧が必要な清潔区域とは扱いが違います。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -171,7 +171,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。感染症隔離室、特に空気感染対応、は、病原体を室外へ漏らさないよう陰圧にします。陽圧では病原体が廊下側へ流出するため誤りです。",
+      "say": "5番の感染症隔離室は、空気感染を防ぐ場合は室内を陰圧にします。室内の空気が廊下へ漏れにくくなります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -179,7 +179,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "一方、感染症隔離室は室内の病原体を外に出さないため陰圧にします。",
+      "say": "陽圧では室内から外へ空気が流れやすくなります。空気感染の隔離室では、逆の流れが必要です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -189,24 +189,24 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "一般病室",
-      "error_span": "一般病室",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "外来待合室",
-      "error_span": "外来待合室",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "機能訓練室",
-      "error_span": "機能訓練室",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -214,16 +214,34 @@
       "verdict": "correct",
       "judgement_span": "集中治療室",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "感染症隔離室",
-      "error_span": "感染症隔離室",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-14"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "空気の流れを圧力で変える",
+      "caption": "空気は圧が高い側から低い側へ流れる",
+      "rows": [
+        [
+          "陽圧の集中治療室",
+          "室内から外へ流し、外の空気の流入を減らす"
+        ],
+        [
+          "陰圧の空気感染隔離室",
+          "周囲から室内へ流し、室内の空気が漏れるのを抑える"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。系統的脱感作法です。",
+      "say": "正解は2番。系統的脱感作法では、不安が弱い場面から強い場面まで順番に並べます。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "系統的脱感作法は行動療法の一つです。不安や恐怖を感じる場面を、弱いものから強いものへ順に並べた不安階層表を作ります。そのうえでリラクセーションを行いながら、弱い場面から段階的に曝露して不安を和らげていきます。",
+      "say": "系統的脱感作法では不安階層表を作ります。苦手な場面を弱い不安から強い不安の順に並べます。体の緊張をゆるめながら、弱い場面から取り組みます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。家族療法は、家族をひとつのシステムとして捉え、家族の関係性やコミュニケーションに働きかける方法です。不安階層表は作りません。",
+      "say": "1番の家族療法では、家族の会話や関係のパターンに働きかけます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。行動活性化技法は、活動の記録や計画を通して、快や達成感を得られる活動を増やす方法です。うつ病に用いられ、不安階層表は使いません。",
+      "say": "3番の行動活性化技法は、うつ状態で減った活動を、無理のない計画で増やします。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -163,7 +163,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。内観療法は、身近な人との関係を過去から順に振り返る方法です。不安階層表は使いません。",
+      "say": "4番の内観療法は、人からしてもらったことなどを振り返り、自分と人との関係を見直します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -171,7 +171,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。森田療法は、症状を排除しようとせず、あるがまま、に受け入れながら、目的に沿った行動を促す方法です。不安階層表は作りません。",
+      "say": "5番の森田療法では、不安がある状態を受け入れながら、生活で必要な行動に取り組みます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -179,7 +179,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "したがって2が正解です。",
+      "say": "いきなり最も怖い場面に取り組むと負担が大きいため、弱い不安から段階的に進めます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -189,8 +189,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "家族療法",
-      "error_span": "家族療法",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -198,22 +198,22 @@
       "verdict": "correct",
       "judgement_span": "系統的脱感作法",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "行動活性化技法",
-      "error_span": "行動活性化技法",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "内観療法",
-      "error_span": "内観療法",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-13"
     },
@@ -221,9 +221,31 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "森田療法",
-      "error_span": "森田療法",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-14"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "不安階層表を使う順番",
+      "caption": "系統的脱感作法",
+      "rows": [
+        [
+          "準備",
+          "場面を不安の弱い順に並べる"
+        ],
+        [
+          "最初",
+          "緊張をゆるめて弱い場面に取り組む"
+        ],
+        [
+          "次へ",
+          "慣れてから強い場面へ進む"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

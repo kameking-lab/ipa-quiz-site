@@ -137,7 +137,7 @@
         "choices[1]",
         "choices[4]"
       ],
-      "say": "正解は1番と4番です。1番。頭上の手を下ろすときの三角筋前部線維。4番。立位から椅子に座るときの大腿四頭筋。",
+      "say": "正解は1番と4番。腕を下ろすときと椅子に座るときに、筋肉が伸ばされながら力を出します。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
         "choices[1]",
         "choices[4]"
       ],
-      "say": "遠心性収縮は、筋が張力を発揮しながら伸張される収縮です。重力に抗して動作をゆっくり制動する場面で生じる。",
+      "say": "1番は腕をゆっくり下ろす場面です。肩の前の三角筋が伸びながら腕の落下を抑えます。4番は腰を椅子へ下ろす場面です。太もも前の大腿四頭筋が伸びながら、膝が曲がる速さを抑えます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -161,7 +161,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。懸垂で体を引き上げるとき、上腕二頭筋は短縮しながら収縮する。求心性収縮です。",
+      "say": "2番の懸垂で体を引き上げる動きでは、上腕二頭筋が短くなりながら肘を曲げます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -169,7 +169,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。腕立て伏せで肘を伸ばして体を押し上げるとき、上腕三頭筋は短縮する。求心性収縮です。",
+      "say": "3番の腕立て伏せで体を押し上げるときは、上腕三頭筋が短くなりながら肘を伸ばします。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -177,7 +177,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。つま先立ちで踵を持ち上げるとき、ヒラメ筋は短縮して底屈する。求心性収縮です。",
+      "say": "5番のつま先立ちでかかとを上げるときは、ヒラメ筋が短くなりながら足首を伸ばします。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -188,7 +188,7 @@
         "choices[1]",
         "choices[4]"
       ],
-      "say": "手を頭上から下ろすときの三角筋前部線維と、立位から椅子に座るときの大腿四頭筋が該当する。",
+      "say": "重力で落ちる方向の動きを筋肉でゆっくりにすると、その筋肉は伸びながら力を出します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -199,14 +199,14 @@
       "verdict": "correct",
       "judgement_span": "頭上の手を下ろすときの三角筋前部線維",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "懸垂で体を上げるときの上腕二頭筋",
-      "error_span": "懸垂で体を上げるときの上腕二頭筋",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-11"
     },
@@ -214,7 +214,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "腕立て伏せで肘を伸ばすときの上腕三頭筋",
-      "error_span": "腕立て伏せで肘を伸ばすときの上腕三頭筋",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-12"
     },
@@ -223,16 +223,34 @@
       "verdict": "correct",
       "judgement_span": "立位から椅子に座るときの大腿四頭筋",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "つま先立ちするときのヒラメ筋",
-      "error_span": "つま先立ちするときのヒラメ筋",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-13"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "筋肉が伸びるときも力を出せる",
+      "caption": "同じ筋でも動きの方向で収縮の種類が変わる",
+      "rows": [
+        [
+          "遠心性収縮",
+          "椅子に座るとき、大腿四頭筋が伸びながら体を支える"
+        ],
+        [
+          "求心性収縮",
+          "椅子から立つとき、大腿四頭筋が短くなり膝を伸ばす"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

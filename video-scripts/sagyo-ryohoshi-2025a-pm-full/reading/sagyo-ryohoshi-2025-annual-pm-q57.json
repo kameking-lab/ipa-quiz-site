@@ -135,7 +135,7 @@
         "choices[1]",
         "choices[4]"
       ],
-      "say": "正解として認められるのは1番または4番のどちらかです。1番。男性の尿道は前立腺を貫く。4番。尿管口は膀胱底部に開口する。",
+      "say": "正解は1番または4番。どちらか一方で正解です。男性の尿道は前立腺を通り、尿管は膀胱の底部につながります。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
         "choices[1]",
         "choices[4]"
       ],
-      "say": "男性尿道の前立腺部は前立腺を通ります。尿管は膀胱底部の尿管口に開きます。厚生労働省は、この二肢のいずれか一方を選んだ場合を正解としています。",
+      "say": "1番のように、男性の尿道は膀胱を出ると前立腺の中を通ります。4番の尿管口は、左右の尿管が膀胱へ尿を流し込む口です。膀胱の底部にあります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -159,7 +159,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。内尿道口は尿が膀胱から尿道へ出る膀胱頸部に位置する。膀胱尖部は前方に向かう部分であり、内尿道口がそこに開くという位置関係は正しくない。",
+      "say": "2番は内尿道口を膀胱尖部に置きます。尿道の入り口は、膀胱下部の膀胱頸部にあります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -167,7 +167,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。内尿道括約筋は平滑筋で、自律神経による調節を受ける。横紋筋からなり随意的な制御に関係するのは外尿道括約筋で、両者を区別する。",
+      "say": "3番は内尿道括約筋を横紋筋とします。内側は自分の意思で直接動かせない平滑筋です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -175,7 +175,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。膀胱粘膜は伸展に対応する尿路上皮、すなわち移行上皮で覆われる。線毛によって内容物を送る上皮ではなく、線毛上皮という記述は誤りである。",
+      "say": "5番は膀胱の粘膜を線毛上皮とします。尿がたまって膀胱が伸びても対応できる移行上皮です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -186,7 +186,7 @@
         "choices[1]",
         "choices[4]"
       ],
-      "say": "尿道の通過部位と尿管の開口部は、別の構造です。",
+      "say": "尿管は腎臓から膀胱へ、尿道は膀胱から体外へ尿を運ぶ管です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -197,23 +197,23 @@
       "verdict": "correct",
       "judgement_span": "男性の尿道は前立腺を貫く。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "内尿道口は膀胱尖部に開く。",
-      "error_span": "内尿道口は膀胱尖部に開く。",
-      "reason_mode": "detailed",
+      "judgement_span": "膀胱尖部",
+      "error_span": "膀胱尖部",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "内尿道括約筋は横紋筋である。",
-      "error_span": "内尿道括約筋は横紋筋である。",
-      "reason_mode": "detailed",
+      "judgement_span": "横紋筋",
+      "error_span": "横紋筋",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -221,16 +221,38 @@
       "verdict": "correct",
       "judgement_span": "尿管口は膀胱底部に開口する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "膀胱の粘膜は線毛上皮である。",
-      "error_span": "膀胱の粘膜は線毛上皮である。",
-      "reason_mode": "detailed",
+      "judgement_span": "線毛上皮",
+      "error_span": "線毛上皮",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "尿が通る順番",
+      "caption": "公式採点では1番・4番のどちらかで正解",
+      "rows": [
+        [
+          "腎臓から膀胱",
+          "尿管が膀胱底部に開く"
+        ],
+        [
+          "膀胱から尿道",
+          "内尿道口を通る"
+        ],
+        [
+          "男性の尿道",
+          "前立腺を貫く"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

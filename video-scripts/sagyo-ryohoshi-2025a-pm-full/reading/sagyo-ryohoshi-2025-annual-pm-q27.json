@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。運動神経と感覚神経の障害である、という記述です。",
+      "say": "正解は4番。末梢の運動神経と感覚神経に障害が起こります。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ギラン、バレー、症候群は、急性に発症する自己免疫性の末梢神経障害です。主に運動神経が障害され、四肢の弛緩性麻痺が出ます。しびれや異常感覚などの感覚障害も伴います。",
+      "say": "運動神経と感覚神経の障害です。ギラン・バレー症候群では、免疫の反応で手足に向かう末梢神経が傷みます。力が抜ける麻痺が目立ち、しびれを伴うこともあります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。顔面神経麻痺や嚥下障害、構音障害などの球麻痺症状が出ることがあります。球麻痺は無い、とは言えません。",
+      "say": "1番は球麻痺がないとします。飲み込みや発声に関わる神経が障害されることもあります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。誘因として多いのは、シーエーエムピーワイエルオービーエーシーティーイーアール、ジェーイージェーユーエヌアイ、による腸炎や上気道感染などの先行感染です。細菌やウイルスによるものが典型で、原虫感染ではありません。",
+      "say": "2番は原虫感染を先行する原因とします。典型例には、細菌のカンピロバクターによる腸炎やウイルス感染があります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -163,7 +163,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。髄液では、細胞数は正常のままタンパク質が増加します。これを蛋白細胞解離といいます。低下はしません。",
+      "say": "3番は脳脊髄液のタンパク質が低下するとします。典型的には、細胞数は大きく増えずタンパク質が上がります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -171,7 +171,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。脱髄型では神経伝導速度が低下し、エフ波の異常も出ます。正常にはなりません。",
+      "say": "5番は神経伝導速度が正常とします。神経を包む髄鞘が傷む型では、信号の伝わる速さが落ちます。型や検査時期で所見は変わります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -179,7 +179,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "そのため、運動神経と感覚神経の障害、とする4が正しいです。",
+      "say": "手足に急に力が入らなくなるほか、しびれや、飲み込みにくさが起きることもあります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -190,7 +190,7 @@
       "verdict": "incorrect",
       "judgement_span": "球麻痺は無い。",
       "error_span": "球麻痺は無い。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -198,7 +198,7 @@
       "verdict": "incorrect",
       "judgement_span": "先行原虫感染が誘因となる。",
       "error_span": "先行原虫感染が誘因となる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "髄液中のタンパク質が低下する。",
       "error_span": "髄液中のタンパク質が低下する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -214,7 +214,7 @@
       "verdict": "correct",
       "judgement_span": "運動神経と感覚神経の障害である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -246,6 +246,28 @@
       "literal": "F",
       "meaning": "英字・式・略語の読み",
       "reading": "エフ"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "末梢神経の障害で起きること",
+      "caption": "ギラン・バレー症候群の所見",
+      "rows": [
+        [
+          "運動神経",
+          "手足に力が入りにくい"
+        ],
+        [
+          "感覚神経",
+          "しびれを伴うことがある"
+        ],
+        [
+          "嚥下・発声",
+          "飲み込む、声を出す動きにも影響し得る"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

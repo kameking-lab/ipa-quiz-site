@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。失血性です。",
+      "say": "正解は1番。失血性ショックでは、血圧を保とうとして末梢の血管が縮みます。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "失血性ショックは循環血液量減少性ショックです。循環血液量が減ると血圧が下がるため、交感神経が亢進して末梢血管が収縮し、末梢血管抵抗が上昇します。これは代償反応で、皮膚は蒼白、冷汗となります。神経原性、敗血症性、アナフィラキシーのショックは血液分布異常性ショックです。",
+      "say": "失血性ショックでは、血液そのものが失われ、心臓に戻る量が減ります。交感神経が働いて細い動脈が収縮し、末梢血管抵抗が上昇します。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。神経原性ショックは、交感神経の緊張が失われて血管が拡張し、末梢血管抵抗が低下します。",
+      "say": "2番の神経原性ショックでは、脊髄の損傷などで血管を縮める信号が弱まり、末梢の血管が広がります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。敗血症性ショック、特に、ダブリューエーアールエム、エスエイチオーシーケー、では、サイトカインなどにより血管が拡張し、末梢血管抵抗が低下します。",
+      "say": "3番の敗血症性ショックでは、感染への全身の反応で血管が広がり、一般に末梢血管抵抗が下がります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -163,7 +163,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。副腎機能低下、副腎不全、では、コルチゾール欠乏により血管の反応性が低下し、血圧が下がります。末梢血管抵抗が上昇するショックの代表ではありません。",
+      "say": "4番の副腎機能低下性ショックでは、副腎のホルモンが足りず、血管の張りや水分を保ちにくくなります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -171,7 +171,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。アナフィラキシーショックは、化学伝達物質により血管が拡張し、血管透過性が亢進して、末梢血管抵抗が低下します。",
+      "say": "5番のアナフィラキシーでは、急なアレルギー反応で血管が広がり、液体も血管外に漏れやすくなります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -179,7 +179,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "これらでは血管が拡張し、末梢血管抵抗が低下します。",
+      "say": "出血で血液量が減ると体は血管を縮めて補います。血管が広がって起きる種類のショックもあります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -190,14 +190,14 @@
       "verdict": "correct",
       "judgement_span": "失血性",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "神経原性",
-      "error_span": "神経原性",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-11"
     },
@@ -205,24 +205,24 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "敗血症性",
-      "error_span": "敗血症性",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "副腎機能低下性",
-      "error_span": "副腎機能低下性",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "アナフィラキシー",
-      "error_span": "アナフィラキシー",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     }
   ],
@@ -236,6 +236,28 @@
       "literal": "shock",
       "meaning": "英字・式・略語の読み",
       "reading": "エスエイチオーシーケー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "末梢の血管抵抗が上がる場合と下がる場合",
+      "caption": "ショックの原因から考える",
+      "rows": [
+        [
+          "失血性",
+          "血液量が減り、補うため血管が縮む"
+        ],
+        [
+          "神経原性",
+          "血管を縮める信号が弱まり、血管が広がる"
+        ],
+        [
+          "敗血症性・アナフィラキシー",
+          "反応によって血管が広がる"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

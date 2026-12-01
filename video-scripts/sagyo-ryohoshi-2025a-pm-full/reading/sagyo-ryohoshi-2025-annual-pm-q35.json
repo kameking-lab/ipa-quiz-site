@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。前腕極短断端です。",
+      "say": "正解は3番。肘の動きが小さい前腕極短断端に、倍動肘ヒンジを使います。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "倍動肘ヒンジ継手は、断端の肘屈曲角度が1に対してソケット、義手、側が約2倍に屈曲する継手です。前腕極短断端では残存する肘の屈曲可動域が小さい。",
+      "say": "前腕極短断端では、肘が残っていても前腕が非常に短く、義手を大きく動かしにくくなります。倍動肘ヒンジは、残った肘を少し曲げると、義手側を約2倍の角度に曲げます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。上腕切断では、肘継手に能動肘ブロック継手などを用いる。倍動肘ヒンジ継手は前腕義手の継手です。",
+      "say": "1番の上腕切断では肘が残らないため、残った肘の屈曲を拡大する方法は使えません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。肘離断では外側にヒンジ継手、肘ブロック継手など、を用いるのが一般的で、倍動肘の適応とは異なる。",
+      "say": "2番の肘離断は、肘の関節で切断されています。曲げを生み出す義手の肘継手を別に選びます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -163,7 +163,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。前腕短断端は、通常は単軸ヒンジ継手などで対応できる。倍動肘ヒンジ継手の適応は極短断端です。",
+      "say": "4番の前腕短断端では肘が残り、極短断端ほど動きを増幅する必要はありません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -171,7 +171,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。前腕長断端は肘の可動域が十分に保たれ、回旋も残るので、倍動肘ヒンジ継手は不要です。",
+      "say": "5番の前腕長断端では残った前腕が長く、肘の曲げを義手に伝えやすくなります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -179,7 +179,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "そのため、継手で屈曲角度を倍に増やして補う目的で用いる。",
+      "say": "動きを増幅する継手で、残った肘の小さな曲げを義手のより大きな曲げに変えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -190,7 +190,7 @@
       "verdict": "incorrect",
       "judgement_span": "上腕切断標準断端",
       "error_span": "上腕切断標準断端",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -198,7 +198,7 @@
       "verdict": "incorrect",
       "judgement_span": "肘離断",
       "error_span": "肘離断",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -206,7 +206,7 @@
       "verdict": "correct",
       "judgement_span": "前腕極短断端",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -214,7 +214,7 @@
       "verdict": "incorrect",
       "judgement_span": "前腕短断端",
       "error_span": "前腕短断端",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -224,6 +224,24 @@
       "error_span": "前腕長断端",
       "reason_mode": "brief",
       "covered_by": "reason-14"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "残った肘の動きを義手に伝える",
+      "caption": "倍動肘ヒンジは曲げ角度をおよそ2倍にする",
+      "rows": [
+        [
+          "前腕極短断端",
+          "肘は残るが前腕がごく短い"
+        ],
+        [
+          "肘離断・上腕切断",
+          "本人の肘関節の屈曲を使えない"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

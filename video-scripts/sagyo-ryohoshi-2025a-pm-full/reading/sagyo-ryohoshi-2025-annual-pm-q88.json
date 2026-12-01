@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。トンプソン、テスト陽性となる、という記述です。",
+      "say": "正解は3番。アキレス腱が切れると、トンプソンテストが陽性になります。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "アキレス腱断裂では、腓腹部を握っても足関節が底屈しません。この所見が、トンプソン、テスト、シモンズ、テスト、陽性です。",
+      "say": "トンプソンテストでは、ふくらはぎを押したときの足の動きを見ます。腱がつながっていれば足先が下がります。断裂するとこの動きが出ないか、弱くなります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。下腿三頭筋の力が踵骨に伝わらないため、完全断裂では片脚でのつま先立ちはできません。誤りです。",
+      "say": "1番はつま先立ちが可能とします。ふくらはぎの力がかかとに伝わらないため、断裂した側だけでかかとを上げるのは難しくなります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。好発は、スポーツ中の30から40歳代の中年層です。学童期に集中して起こるわけではありません。誤りです。",
+      "say": "2番の学童期に集中するという説明です。運動中の成人などに多く、学童だけに集中するけがではありません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -163,7 +163,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。保存療法では、腱の断端を近づけるために足関節を底屈位、尖足位、で固定します。背屈位では断端が離れてしまうため誤りです。",
+      "say": "4番は足先をすね側に背屈させて固定します。初めは足先を下げ、切れた腱の端が近づく姿勢にします。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -171,7 +171,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。陳旧例では腱断端の間に欠損や瘢痕化があり、端々縫合では届かないことが多くなります。そのため腱移行や筋膜を使った再建術などを検討します。誤りです。",
+      "say": "5番は古い断裂でも腱の両端をそのまま縫うとします。時間がたつと隙間ができ、移植や再建が必要な場合があります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -179,7 +179,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "診断に用いる代表的な徒手検査です。",
+      "say": "ふくらはぎの筋肉の力は、アキレス腱でかかとに伝わります。腱が切れると力が伝わりにくくなります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -188,17 +188,17 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "つま先立ちは可能である。",
-      "error_span": "つま先立ちは可能である。",
-      "reason_mode": "detailed",
+      "judgement_span": "つま先立ち",
+      "error_span": "つま先立ち",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "学童期に集中的に発生する。",
-      "error_span": "学童期に集中的に発生する。",
-      "reason_mode": "detailed",
+      "judgement_span": "学童期",
+      "error_span": "学童期",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -206,23 +206,23 @@
       "verdict": "correct",
       "judgement_span": "Thompson テスト陽性となる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "足関節背屈位でギプス固定する。",
-      "error_span": "足関節背屈位でギプス固定する。",
-      "reason_mode": "detailed",
+      "judgement_span": "背屈位",
+      "error_span": "背屈位",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "陳旧例は端々縫合術の適応である。",
-      "error_span": "陳旧例は端々縫合術の適応である。",
-      "reason_mode": "detailed",
+      "judgement_span": "端々縫合術",
+      "error_span": "端々縫合術",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     }
   ],
@@ -241,6 +241,24 @@
       "literal": "~",
       "meaning": "記号の読み",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "ふくらはぎを押したときの足",
+      "caption": "トンプソンテスト",
+      "rows": [
+        [
+          "腱がつながる",
+          "力がかかとに伝わり、足先が下がる"
+        ],
+        [
+          "腱が切れている",
+          "力が伝わりにくく、足が動かないか動きが弱い"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

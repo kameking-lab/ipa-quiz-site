@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。意識障害です。",
+      "say": "正解は4番。意識のはっきりしなさと、その変動が重要です。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "せん妄の本態は意識障害、注意の障害を伴う意識混濁、で、急性に発症して日内変動し、短期間で変動する。認知症は通常、意識は清明なまま認知機能が徐々に低下する。",
+      "say": "意識障害を見ます。せん妄では数時間から数日で注意を保ちにくくなり、受け答えも時間によって変わります。認知症だけなら、多くは認知の低下が徐々に進みます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。幻覚はせん妄でも認知症、特にレビー小体型、でも生じるため、鑑別の決め手にならない。",
+      "say": "1番の幻覚は、せん妄でもレビー小体型認知症などでもみられます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。不安は両者に共通してみられる非特異的な症状です。",
+      "say": "2番の不安は、急に混乱したときにも、認知機能の低下に気づいたときにも起こります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -163,7 +163,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。易怒性もせん妄、認知症のどちらでも出現しうる。",
+      "say": "3番の易怒性は、怒りやすくなることです。どちらでもみられるため、決め手になりません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -171,7 +171,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。見当識障害はせん妄、認知症の双方にみられ、鑑別には適さない。",
+      "say": "5番の見当識障害は、時刻や場所が分からなくなることです。どちらでも起こります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -179,7 +179,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "意識障害の有無が最も有効な鑑別点です。",
+      "say": "せん妄では注意や意識が短時間で変動します。認知症がある人にも、せん妄が加わることがあります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -189,7 +189,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "幻　覚",
-      "error_span": "幻　覚",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-11"
     },
@@ -197,7 +197,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "不　安",
-      "error_span": "不　安",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-12"
     },
@@ -205,7 +205,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "易怒性",
-      "error_span": "易怒性",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-13"
     },
@@ -214,16 +214,34 @@
       "verdict": "correct",
       "judgement_span": "意識障害",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "見当識障害",
-      "error_span": "見当識障害",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-14"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "発症と変動の違い",
+      "caption": "意識や注意を時間を変えて確認する",
+      "rows": [
+        [
+          "せん妄",
+          "急に始まり、注意や意識が短時間で変わる"
+        ],
+        [
+          "認知症",
+          "認知機能の低下が多くは徐々に進む"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

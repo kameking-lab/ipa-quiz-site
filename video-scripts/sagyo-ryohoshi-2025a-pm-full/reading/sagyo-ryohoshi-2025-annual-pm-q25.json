@@ -137,7 +137,7 @@
         "choices[1]",
         "choices[5]"
       ],
-      "say": "正解は1番と5番です。1番。エフエーアイ。5番。老研式活動能力指標。",
+      "say": "正解は1番と5番。FAIと老研式活動能力指標は、家事や外出を含めて評価します。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
         "choices[1]",
         "choices[5]"
       ],
-      "say": "エフエーアイ、フレンチエイ、アクティビティーズ、インデックス、は、家事、買い物、外出、趣味などの生活活動を評価するアイエーディーエルの指標です。老研式活動能力指標は、手段的自立、知的能動性、社会的役割を評価する高齢者向けの指標で、アイエーディーエルを含みます。",
+      "say": "FAIは、家事や外出、趣味などをどのくらい行うかを尋ねます。5番の老研式活動能力指標にも、買い物や食事の用意など、生活を支える活動が入っています。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -161,7 +161,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。ピーユーエルエスイーエスは、身体状態、上肢、下肢機能、感覚、排泄、社会的、精神的状況などの全般的な機能プロフィールを評価する方法です。アイエーディーエルに特化した評価ではありません。",
+      "say": "2番のPULSESは体の状態や手足の働きなどから障害の程度をみます。家事や買い物に絞った尺度ではありません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -169,7 +169,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。ダブリューイーイーエフアイエムは、小児を対象としたエフアイエムに準じたエーディーエル評価法です。",
+      "say": "3番のWeeFIMは子どもの生活動作で、食事や移動、意思疎通などに必要な介助を評価します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -177,7 +177,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。ケーエーティーゼット、アイエヌディーイーエックスは、入浴、更衣、排泄、移動、食事などの基本的エーディーエルの評価法です。",
+      "say": "4番のKatz Indexは、入浴や着替え、排泄など、身の回りの基本動作を評価します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -188,7 +188,7 @@
         "choices[1]",
         "choices[5]"
       ],
-      "say": "そのため、1と5が正解です。",
+      "say": "食べる、着替えるといった基本動作と、買い物や家事などの生活を組み立てる動作を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -199,31 +199,31 @@
       "verdict": "correct",
       "judgement_span": "FAI",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "PULSES",
-      "error_span": "PULSES",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "WeeFIM",
-      "error_span": "WeeFIM",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "Katz Index",
-      "error_span": "Katz Index",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -231,7 +231,7 @@
       "verdict": "correct",
       "judgement_span": "老研式活動能力指標",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     }
   ],
@@ -280,6 +280,28 @@
       "literal": "ADL",
       "meaning": "英字・式・略語の読み",
       "reading": "エーディーエル"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "ADLとIADLで見る活動",
+      "caption": "IADLは暮らしを組み立てる手段的日常生活動作",
+      "rows": [
+        [
+          "基本的ADL",
+          "着替え、入浴、排泄"
+        ],
+        [
+          "IADL",
+          "買い物、調理、交通機関の利用"
+        ],
+        [
+          "本問のIADL評価",
+          "FAI、老研式活動能力指標"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

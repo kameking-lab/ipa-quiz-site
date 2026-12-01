@@ -151,7 +151,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。水中歩行です。",
+      "say": "正解は4番。膝にかかる重さを水の浮力で減らす、水中歩行です。",
       "transform_codes": [
         "label"
       ],
@@ -161,7 +161,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "慢性の膝痛と、立位エックス線でみられる内側関節裂隙の狭小化や骨の変化は変形性膝関節症を示唆する。水中歩行は浮力によって膝への荷重を減らしながら、筋活動や歩行運動を行える。痛みに合わせた活動量の調整は必要だが、長期間の安静は筋力低下を招きやすい。正座は深い膝屈曲を要し、階段昇降やジョギングは膝の負担が大きくなりやすい。",
+      "say": "水中歩行では、水が体を上向きに支えます。陸上より膝に体重がかかりにくく、歩く運動を続けやすくなります。立位の写真では膝の内側の関節の隙間が狭くなっています。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -169,7 +169,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。疼痛が強いときは活動量を調整するが、安静を主な指導として続けると筋力や活動性を低下させやすい。症状に合わせて負担の少ない運動を続けることが重要です。",
+      "say": "1番の安静を続けると、膝を支える筋肉まで弱りやすくなります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -177,7 +177,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。正座は膝を深く屈曲する姿勢で、変形性膝関節症では痛みや動作の困難を生じやすい。生活動作の工夫として椅子の使用などを検討する。",
+      "say": "2番の正座は膝を深く曲げるので、痛みが出やすい姿勢です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -185,7 +185,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。階段昇降は平地歩行より大きな膝への負荷を要し、痛みを誘発しやすい。症例の運動として最も推奨されるのは、荷重を軽減できる水中歩行です。",
+      "say": "3番の階段昇降では、片脚で体を持ち上げたり下ろしたりするため、膝に負担がかかります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -193,7 +193,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。ジョギングは着地を繰り返すため膝への衝撃が大きくなりやすい。慢性の膝痛があり関節の変性を示す本症例に、最初に推奨する運動とはならない。",
+      "say": "5番のジョギングでは、着地のたびに膝に衝撃が加わります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -201,7 +201,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "症状と全身状態を確認し、負担の少ない運動を継続するという視点で選ぶ。",
+      "say": "膝の変形と慢性の痛みがある場合、負担を調整して動く方法を選びます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -211,24 +211,24 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "安　静",
-      "error_span": "安　静",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "正　座",
-      "error_span": "正　座",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "階段昇降",
-      "error_span": "階段昇降",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-15"
     },
     {
@@ -236,15 +236,15 @@
       "verdict": "correct",
       "judgement_span": "水中歩行",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ジョギング",
-      "error_span": "ジョギング",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-16"
     }
   ],
@@ -266,6 +266,28 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "膝への負担が変わる動き",
+      "caption": "痛みを調整しながら運動を続ける",
+      "rows": [
+        [
+          "水中歩行",
+          "浮力が体重を支える"
+        ],
+        [
+          "正座",
+          "膝が深く曲がる"
+        ],
+        [
+          "階段・走行",
+          "体を持ち上げる力や着地の負担が加わる"
+        ]
+      ],
+      "after_segment": "reason-12"
     }
   ]
 }

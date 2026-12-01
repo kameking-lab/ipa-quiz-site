@@ -137,7 +137,7 @@
         "choices[1]",
         "choices[5]"
       ],
-      "say": "正解は1番と5番です。1番。筋量。5番。歩行速度。",
+      "say": "正解は1番と5番。筋肉の量と、実際に歩く速さを評価します。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
         "choices[1]",
         "choices[5]"
       ],
-      "say": "エーダブリュージーエス、2019では、サルコペニアを骨格筋量の低下、筋力、握力、の低下、身体機能、歩行速度、5回椅子立ち上がりテスト、エスピーピービー、の低下で評価します。選択肢のうち、評価項目は筋量1番と歩行速度5番です。身長、体重、骨密度は診断基準の評価項目ではありません。身長や体重は筋量指標を補正する際に使う場合があります。",
+      "say": "1番の筋量は、体にどれだけ骨格筋があるかです。5番の歩行速度は、歩いて移動する力を表します。アジアの2019年基準では、筋力の指標として握力も見ます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -161,7 +161,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。身長は診断基準の評価項目ではありません。骨格筋量指数、エスエムアイ、を身長の2乗で補正する計算に使うだけです。",
+      "say": "2番の身長は、筋量を体格に合わせて比べる際に使います。背が低いこと自体が、この評価の異常ではありません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -169,7 +169,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。体重は診断基準の評価項目ではありません。サルコペニアの評価対象は体重の大小ではなく、筋量、筋力、身体機能です。",
+      "say": "3番の体重が減ると筋が減っていることもありますが、脂肪や水分の減少でも体重は変わります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -177,7 +177,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。骨密度は骨粗鬆症の評価項目で、サルコペニアの診断項目ではありません。",
+      "say": "4番の骨密度は、骨の強さを調べる指標です。サルコペニアでは筋肉と運動の働きを評価します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -188,7 +188,7 @@
         "choices[1]",
         "choices[5]"
       ],
-      "say": "骨密度は骨粗鬆症の評価項目です。",
+      "say": "サルコペニアの評価では、筋肉の量、筋力、体を動かす能力を併せて見ます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -199,30 +199,30 @@
       "verdict": "correct",
       "judgement_span": "筋　量",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "身　長",
-      "error_span": "身　長",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "体　重",
-      "error_span": "体　重",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "骨密度",
-      "error_span": "骨密度",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-13"
     },
@@ -231,7 +231,7 @@
       "verdict": "correct",
       "judgement_span": "歩行速度",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     }
   ],
@@ -285,6 +285,28 @@
       "literal": "/",
       "meaning": "記号の読み",
       "reading": "割る"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "サルコペニアをみる3つの面",
+      "caption": "AWGS 2019の例",
+      "rows": [
+        [
+          "筋量",
+          "骨格筋の量"
+        ],
+        [
+          "筋力",
+          "握力"
+        ],
+        [
+          "身体機能",
+          "歩行速度など"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

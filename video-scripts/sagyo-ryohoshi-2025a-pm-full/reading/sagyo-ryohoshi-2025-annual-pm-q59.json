@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。半規管は頭部の回転運動を感知する、という記述です。",
+      "say": "正解は4番。半規管は、頭を回し始めたり止めたりしたときに反応します。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "半規管は互いにほぼ直交する3本の管で、膨大部稜の有毛細胞が内リンパの流れによるクプラの動きを感知し、頭部の回転、角加速度、を検出する。",
+      "say": "半規管は頭の回転を感知します。頭を回し始めると、管の中の液体はすぐには同じ速さで動きません。そのずれで感覚細胞につながる膜がたわみ、回転の変化を捉えます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。耳石、平衡砂、は前庭の卵形嚢、球形嚢の平衡斑にあり、蝸牛管にはない。",
+      "say": "1番は蝸牛管に耳石があるとします。耳石は内耳の卵形嚢と球形嚢にあります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。コルチ器、ラセン器、は蝸牛管にあり、半規管にはない。半規管には膨大部稜がある。",
+      "say": "2番は半規管にコルチ器があるとします。コルチ器は蝸牛管の中で音の振動を受け取ります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -163,7 +163,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。半規管の感覚は前庭神経が伝える。蝸牛神経は聴覚を伝える。",
+      "say": "3番は半規管を蝸牛神経と結び付けています。平衡感覚を伝えるのは前庭神経です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -171,7 +171,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。内リンパの流れで刺激されるのは半規管、クプラ、です。蝸牛では基底膜の振動により有毛細胞が刺激される。",
+      "say": "5番は蝸牛管の受容器を内リンパの流れで刺激するとします。聴覚では音で基底膜が振動し、有毛細胞の毛が曲がります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -179,7 +179,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "平衡聴覚器の構造は、設問の条件と各記述を照らし合わせて判断します。",
+      "say": "内耳では、回転は半規管、重力や直線の加速は耳石器、音は蝸牛が受け取ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -214,7 +214,7 @@
       "verdict": "correct",
       "judgement_span": "半規管は頭部の回転運動を感知する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -222,8 +222,30 @@
       "verdict": "incorrect",
       "judgement_span": "蝸牛管は内リンパの流れが受容器の刺激となる。",
       "error_span": "蝸牛管は内リンパの流れが受容器の刺激となる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "内耳のどこで何を感じるか",
+      "caption": "動きと音を分ける",
+      "rows": [
+        [
+          "半規管",
+          "回転の変化"
+        ],
+        [
+          "耳石器",
+          "重力・頭の傾き・直線の加速"
+        ],
+        [
+          "蝸牛のコルチ器",
+          "音の振動"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

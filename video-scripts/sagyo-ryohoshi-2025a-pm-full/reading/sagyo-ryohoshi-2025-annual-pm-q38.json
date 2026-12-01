@@ -133,7 +133,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。1人の作業療法士の取扱い患者数は1日50人以内を標準とする、という記述です。",
+      "say": "正解は5番。作業療法士1人が扱う患者は、1日50人以内が標準です。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "出題当時の精神科作業療法では、作業療法士1人の取扱い患者数は1日50人以内を標準とします。",
+      "say": "療法士1人の取扱い患者数は1日50人以内が標準です。この問題は、精神科で行う作業療法の診療報酬上の基準を尋ねています。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -151,7 +151,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。外来患者も対象となるため、外来患者は対象でないという記述は誤りです。",
+      "say": "1番は外来患者を対象外にします。精神科作業療法は、通院している人にも行えます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -159,7 +159,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。届け出た専用施設以外で一切実施できないとする記述は誤りです。",
+      "say": "2番は届け出た専用施設だけに限定します。必要に応じて、病棟など専用施設以外で実施する場合があります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -167,7 +167,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。作業に必要な材料費を患者の個人負担とする記述は誤りです。",
+      "say": "3番は必要な材料費を患者の個人負担とします。作業に通常必要な材料費は、原則として所定の点数に含まれます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -175,7 +175,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。標準実施時間は患者1人当たり1日2時間で、40分ではありません。",
+      "say": "4番の1日40分を標準とする内容です。患者1人あたり1日2時間が標準です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -183,7 +183,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "患者の対象、実施場所、材料費、標準実施時間と、担当患者数の基準を分けて整理します。",
+      "say": "精神科作業療法の制度では、実施する場所や時間、担当する人数にも決まりがあります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -226,7 +226,7 @@
       "verdict": "correct",
       "judgement_span": "1 人の作業療法士の取扱い患者数は1 日50 人以内を標準とする。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     }
   ],
@@ -237,6 +237,28 @@
         "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp260424-08_09.html",
         "https://www.mhlw.go.jp/file/06-Seisakujouhou-12400000-Hokenkyoku/0000196439.pdf"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "精神科作業療法の標準",
+      "caption": "出題時の診療報酬上の基準",
+      "rows": [
+        [
+          "実施時間",
+          "患者1人につき1日2時間"
+        ],
+        [
+          "取扱い患者数",
+          "療法士1人につき1日50人以内"
+        ],
+        [
+          "対象",
+          "入院・外来の患者"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。医療情報へのアクセスは業務上の必要性がある場合に限り許可される、という記述です。",
+      "say": "正解は3番。医療情報にアクセスできるのは、業務上必要なときです。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "医療情報は個人情報の中でも機微性が高く、守秘義務の対象です。そのため、業務上必要な者だけが、必要な範囲でアクセスするという最小限の原則で管理します。",
+      "say": "業務上必要な場合だけアクセスします。例えば担当の患者の治療計画を確認する目的です。他の人の記録を興味だけで見ることは許されません。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。家族であっても第三者にあたります。原則として本人の同意が必要です。同意なく伝えてよいのは、法令に基づく場合など限られた例外のみです。",
+      "say": "1番は同意なしに家族へ何でも伝えてよいとします。家族への説明も、本人の意思や法律上の扱いを確認します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。アイディーとパスワードは個人ごとに管理します。共有すると、誰が操作したかを追跡できず、不正アクセスや情報漏えいの危険が高まります。",
+      "say": "2番は部署でIDとパスワードを共有します。誰が記録を見たり変えたりしたか追えるよう、個人で管理します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -163,7 +163,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。カルテ番号は、他の情報と照合すれば個人を識別できます。個人情報を含む書類は、シュレッダーや溶解処理などで適切に廃棄します。",
+      "say": "4番はカルテ番号が書かれた書類を通常のゴミに出します。番号から個人を特定できることがあり、決められた方法で廃棄します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -171,7 +171,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。患者本人から開示を求められた場合、原則として応じる必要があります。法に定める例外事由がなければ、病院の裁量だけで断ることはできません。",
+      "say": "5番は患者からの開示請求を病院の裁量で断れるとします。原則として開示し、拒める場合も法令などで定められています。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -179,7 +179,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "3が適切です。",
+      "say": "患者の情報は、治療などに必要な人が、必要な範囲で取り扱います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -188,17 +188,17 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "患者情報は患者の同意がなくても家族に伝えてよい。",
-      "error_span": "患者情報は患者の同意がなくても家族に伝えてよい。",
-      "reason_mode": "detailed",
+      "judgement_span": "患者の同意がなくても",
+      "error_span": "患者の同意がなくても",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "電子カルテのID とパスワードは同じ部署内で共有して運用できる。",
-      "error_span": "電子カルテのID とパスワードは同じ部署内で共有して運用できる。",
-      "reason_mode": "detailed",
+      "judgement_span": "共有して運用",
+      "error_span": "共有して運用",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -206,23 +206,23 @@
       "verdict": "correct",
       "judgement_span": "医療情報へのアクセスは業務上の必要性がある場合に限り許可される。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "個人名が含まれないカルテ番号のみの書類は通常のゴミで処理してよい。",
-      "error_span": "個人名が含まれないカルテ番号のみの書類は通常のゴミで処理してよい。",
-      "reason_mode": "detailed",
+      "judgement_span": "通常のゴミ",
+      "error_span": "通常のゴミ",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "診療記録の開示は患者から求められても病院側の裁量で断ることができる。",
-      "error_span": "診療記録の開示は患者から求められても病院側の裁量で断ることができる。",
-      "reason_mode": "detailed",
+      "judgement_span": "病院側の裁量",
+      "error_span": "病院側の裁量",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     }
   ],
@@ -232,5 +232,6 @@
       "meaning": "英字・式・略語の読み",
       "reading": "アイディー"
     }
-  ]
+  ],
+  "visuals": null
 }

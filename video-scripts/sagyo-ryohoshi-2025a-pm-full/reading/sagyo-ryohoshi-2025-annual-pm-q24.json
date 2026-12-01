@@ -137,7 +137,7 @@
         "choices[2]",
         "choices[3]"
       ],
-      "say": "正解は2番と3番です。2番。フェイス、スケール、顔の表情の絵による評価。3番。エヌアールエス、数値的評価。",
+      "say": "正解は2番と3番。痛みを、顔の絵で選ぶ方法と、数字で答える方法です。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
         "choices[2]",
         "choices[3]"
       ],
-      "say": "フェイス、スケールは、顔の表情の絵から痛みの程度を選ぶ評価法です。エヌアールエスは、痛みを0から10などの数字で表す数値的評価スケールです。",
+      "say": "フェイススケールは、痛みの程度に合う顔の絵を選びます。NRSでは、例えば痛みなしをゼロ、最大を10として数字で答えます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -161,7 +161,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。エービービーイーワイ、ピーエーアイエヌ、エスシーエーエルイーは、言語での訴えが難しい認知症高齢者などの痛みを、観察して評価する尺度です。緩和ケアの包括的評価ではありません。",
+      "say": "1番のアビー痛み尺度は、緩和ケア全体を評価する尺度という説明です。認知症などで痛みを言葉にしにくい人の表情や動作を観察します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -169,7 +169,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。エスティーエーエスハイフンジェーは、終末期がん患者などの緩和ケアにおける症状や支援の必要度を、スタッフが評価する尺度です。視覚的評価ではありません。",
+      "say": "4番のSTAS-Jは視覚的評価としています。これは緩和ケアで痛みなどの症状や、家族を含めた支援の課題を総合して見ます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -177,7 +177,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。ブイエーエスは、直線上に痛みの程度を示す視覚的アナログスケールです。認知症患者の観察式評価ではありません。",
+      "say": "5番のVASを認知症の観察式評価とする説明です。本人が線の上で痛みの強さに合う位置を示す方法です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -188,7 +188,7 @@
         "choices[2]",
         "choices[3]"
       ],
-      "say": "この2つの組合せが正しいため、2と3が正解です。",
+      "say": "痛みを本人が答える方法には、顔の絵、数字、線上の位置を使うものがあります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -197,9 +197,9 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "Abbey pain scale ― 緩和ケアの包括的評価",
-      "error_span": "Abbey pain scale ― 緩和ケアの包括的評価",
-      "reason_mode": "detailed",
+      "judgement_span": "緩和ケアの包括的評価",
+      "error_span": "緩和ケアの包括的評価",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -207,7 +207,7 @@
       "verdict": "correct",
       "judgement_span": "Face Scale ― 顔の表情の絵による評価",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -215,23 +215,23 @@
       "verdict": "correct",
       "judgement_span": "NRS ― 数値的評価",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "STAS-J ― 視覚的評価",
-      "error_span": "STAS-J ― 視覚的評価",
-      "reason_mode": "detailed",
+      "judgement_span": "視覚的評価",
+      "error_span": "視覚的評価",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "VAS ― 認知症患者の観察式評価",
-      "error_span": "VAS ― 認知症患者の観察式評価",
-      "reason_mode": "detailed",
+      "judgement_span": "認知症患者の観察式評価",
+      "error_span": "認知症患者の観察式評価",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     }
   ],
@@ -290,6 +290,32 @@
       "literal": "〜",
       "meaning": "記号の読み",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "痛みの強さをどう答えるか",
+      "caption": "本人の表現方法に合わせて選ぶ",
+      "rows": [
+        [
+          "Face Scale",
+          "表情の絵を選ぶ"
+        ],
+        [
+          "NRS",
+          "0〜10などの数値で答える"
+        ],
+        [
+          "VAS",
+          "線上の位置で示す"
+        ],
+        [
+          "Abbey pain scale",
+          "表情や動作を観察する"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

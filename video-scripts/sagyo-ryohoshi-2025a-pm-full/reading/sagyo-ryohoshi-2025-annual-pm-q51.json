@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。温痛覚障害です。",
+      "say": "正解は3番。脊髄を傷めた側と反対側で、痛みと温度を感じにくくなります。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ブラウン、セカール、症候群は脊髄の半側損傷で起こる。温痛覚を伝える脊髄視床路は、後角で入った後に脊髄内で反対側へ交叉してから上行する。そのため、損傷レベル以下の対側に温痛覚障害が出る。",
+      "say": "温痛覚障害が反対側に出ます。皮膚から入った痛みと温度の信号は、脊髄に入ると近くで反対側に渡ります。脊髄の片側が傷つくと、反対側から来た信号が途中で止まります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。筋強剛、固縮、は大脳基底核、錐体外路、障害であるパーキンソン病などの症状です。脊髄半側損傷の特徴ではない。",
+      "say": "1番の筋強剛は筋肉がこわばる症状です。脊髄の片側損傷で反対側に特徴的に現れる所見ではありません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。皮質脊髄路は延髄下部で交叉した後に脊髄を下行する。そのため、運動麻痺は損傷と同側に出る。対側ではない。",
+      "say": "2番の運動麻痺は、脳から下りる運動の信号が止まるため、損傷側の下方で起きます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -163,7 +163,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。深部覚は後索ハイフン内側毛帯系を通り、延髄で交叉する。脊髄内では同側を上行するため、障害は損傷と同側に出る。",
+      "say": "4番の深部覚障害は、関節の位置や振動などが分かりにくくなる症状です。信号は脊髄では同じ側を上ります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -171,7 +171,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。手袋靴下型の感覚障害は多発神経障害、末梢神経障害、の分布です。脊髄半側損傷では出ない。",
+      "say": "5番の手袋靴下型は、手先や足先から感覚が鈍る分布です。多くの末梢神経に障害がある場合などにみられます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -179,7 +179,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "運動麻痺と深部覚障害は、損傷と同側に出る。",
+      "say": "痛みと温度の信号は脊髄で反対側へ渡ってから上るので、傷の反対側に症状が出ます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -189,16 +189,16 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "筋強剛",
-      "error_span": "筋強剛",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "運動麻痺",
-      "error_span": "運動麻痺",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -206,22 +206,22 @@
       "verdict": "correct",
       "judgement_span": "温痛覚障害",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "深部覚障害",
-      "error_span": "深部覚障害",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "手袋靴下型感覚障害",
-      "error_span": "手袋靴下型感覚障害",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-14"
     }
@@ -236,6 +236,24 @@
       "literal": "-",
       "meaning": "記号の読み",
       "reading": "ハイフン"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "脊髄の片側を傷めたとき",
+      "caption": "ブラウン・セカール症候群の損傷部位より下",
+      "rows": [
+        [
+          "損傷と同じ側",
+          "運動、振動、関節の位置の感覚"
+        ],
+        [
+          "損傷と反対側",
+          "痛み、温度の感覚"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

@@ -139,7 +139,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。エス2からエス5です。",
+      "say": "正解は5番。仙骨の下部にあたるS2からS5が、部位として最も安定しています。",
       "transform_codes": [
         "label"
       ],
@@ -149,7 +149,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "転移性脊椎腫瘍の脊椎不安定性は、荷重や可動性が大きい部位ほど高くなります。仙骨下部のエス2からエス5は荷重を直接支える脊柱の主体からは外れており、骨盤輪に支持されます。そのため、挙げられた部位の中では最も安定性が高いと判断します。",
+      "say": "第2から第5仙椎は仙骨の下部です。互いにつながっていて、動く関節が少ないため、脊椎の場所による分類では安定性が高くなります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -157,7 +157,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。シー7からティー2は可動性の大きい頸椎と、胸郭で固定された胸椎との移行部です。力学的ストレスが集中しやすく、不安定になりやすい部位なので誤りです。",
+      "say": "1番の第7頸椎から第2胸椎は首と胸の境目です。動き方が変わり、力が集まりやすくなります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -165,7 +165,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。ティー11からエル1は、胸郭に固定された胸椎と可動性のある腰椎との移行部、胸腰椎移行部、です。力が集中しやすく、不安定になりやすいので誤りです。",
+      "say": "2番の第11胸椎から第1腰椎は、胸椎と腰椎の境目にあたります。動きや荷重が変わるため負担を受けやすい部位です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -173,7 +173,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。エル2、エル3は荷重と可動性が大きい腰椎部です。病的骨折や脊柱不安定性を生じやすいので誤りです。",
+      "say": "3番の第2、第3腰椎は、上半身の重みを支え、曲げ伸ばしも行う部位です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -181,7 +181,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。エル5、エス1は、可動性の大きい腰椎と固定された仙骨との移行部、腰仙椎移行部、です。大きな荷重と剪断力がかかるため不安定になりやすく、誤りです。",
+      "say": "4番の第5腰椎と第1仙椎は、動く腰椎から仙骨に移る境目です。仙骨の下部より負担が集中します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -189,7 +189,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "一方、頸胸椎移行部、胸腰椎移行部、腰椎、腰仙椎移行部はいずれも不安定になりやすい部位です。",
+      "say": "背骨の動き方が変わる境目は負担が集まりやすく、仙骨下部は動きが小さい部位です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -199,32 +199,32 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "C7～T2",
-      "error_span": "C7～T2",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "T11～L1",
-      "error_span": "T11～L1",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "L2・L3",
-      "error_span": "L2・L3",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "L5・S1",
-      "error_span": "L5・S1",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     },
     {
@@ -232,7 +232,7 @@
       "verdict": "correct",
       "judgement_span": "S2～S5",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     }
   ],
@@ -291,6 +291,28 @@
       "literal": "S5",
       "meaning": "英字・式・略語の読み",
       "reading": "エス5"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "腫瘍がある位置と背骨の安定性",
+      "caption": "場所の評価では動きや荷重の境目に注目",
+      "rows": [
+        [
+          "C7〜T2・T11〜L1・L5〜S1",
+          "動き方が切り替わる移行部"
+        ],
+        [
+          "L2・L3",
+          "荷重がかかる可動部"
+        ],
+        [
+          "S2〜S5",
+          "動きの少ない仙骨下部"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

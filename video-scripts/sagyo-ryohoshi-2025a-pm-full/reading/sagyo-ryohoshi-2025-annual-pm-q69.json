@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。蛋白質の呼吸商は脂質より大きいです。",
+      "say": "正解は3番。タンパク質の呼吸商は脂質より大きくなります。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "呼吸商、アールキュー、は二酸化炭素排出量割る酸素消費量で求める。どのエネルギー基質が燃焼しているかを示す指標です。基質別の値は、糖質が約1.0、蛋白質が約0.8、脂質が約0.7です。",
+      "say": "タンパク質の呼吸商は約0.8、脂質は約0.7です。脂質をエネルギーにするとき、使った酸素に対して出る二酸化炭素の割合は、タンパク質より小さくなります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。呼吸商は燃焼している栄養素の種類を反映する代謝の指標です。換気障害の指標ではない。換気障害は肺活量や1秒率などで評価する。",
+      "say": "1番は換気障害の指標とします。呼吸商は栄養を分解するときの気体の量の比で、空気を肺へ出し入れする能力の尺度ではありません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。長時間の運動では糖質より脂質の利用が増えるため、呼吸商は低下する方向に動く。増加するとは言えない。なお、高強度運動の短時間では糖質利用の増加や過換気により上昇する。",
+      "say": "2番は長時間運動すると増えるとします。運動が長引いて脂質の利用割合が増えると、値は下がります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -163,7 +163,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。糖質の呼吸商は約1.0で3基質のうち最大です。糖質の燃焼が増えれば呼吸商は上昇する。",
+      "say": "4番は糖質を多く使うと低下するとします。糖質の呼吸商は約1で、脂質より高い値です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -171,7 +171,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。呼吸商は差ではなく比です。二酸化炭素排出量を酸素消費量で割った値です。",
+      "say": "5番は二酸化炭素排出量から酸素消費量を引きます。呼吸商は引き算ではなく、割り算で求めます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -179,7 +179,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "したがって、蛋白質の呼吸商が脂質より大きい3が正しい。",
+      "say": "呼吸商は、出た二酸化炭素を使った酸素で割った値です。何をエネルギー源にするかで変わります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -190,15 +190,15 @@
       "verdict": "incorrect",
       "judgement_span": "換気障害の指標である。",
       "error_span": "換気障害の指標である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "長時間の運動で増加する。",
-      "error_span": "長時間の運動で増加する。",
-      "reason_mode": "detailed",
+      "judgement_span": "長時間の運動で増加",
+      "error_span": "長時間の運動で増加",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -206,22 +206,22 @@
       "verdict": "correct",
       "judgement_span": "蛋白質の呼吸商は脂質より大きい。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "糖質の燃焼が多くなると低下する。",
-      "error_span": "糖質の燃焼が多くなると低下する。",
+      "judgement_span": "低下",
+      "error_span": "低下",
       "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "二酸化炭素排出量から酸素消費量を引いた値である。",
-      "error_span": "二酸化炭素排出量から酸素消費量を引いた値である。",
+      "judgement_span": "引いた値",
+      "error_span": "引いた値",
       "reason_mode": "brief",
       "covered_by": "reason-14"
     }
@@ -236,6 +236,34 @@
       "literal": "÷",
       "meaning": "記号の読み",
       "reading": "割る"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "呼吸商と栄養の種類",
+      "caption": "二酸化炭素排出量 ÷ 酸素消費量",
+      "rows": [
+        [
+          "糖質",
+          "約1.0"
+        ],
+        [
+          "タンパク質",
+          "約0.8"
+        ],
+        [
+          "脂質",
+          "約0.7"
+        ]
+      ],
+      "pinned_numbers": [
+        "1.0",
+        "0.8",
+        "0.7"
+      ],
+      "progressive": true,
+      "after_segment": "reason-10"
     }
   ]
 }

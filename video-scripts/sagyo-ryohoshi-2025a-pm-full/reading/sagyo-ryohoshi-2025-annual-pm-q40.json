@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。社会認知です。",
+      "say": "正解は2番。表情や場面から相手の気持ちを読み取る、社会認知を扱います。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エスシーアイティー、ソーシャル、コグニション、アンド、インタラクション、トレーニング対社会認知および対人関係のトレーニング、は、主に統合失調症を対象に、感情の認識、他者の意図の推測、状況の解釈の偏りの修正など社会認知の改善を目指す集団プログラムです。",
+      "say": "SCITが焦点を当てるのは社会認知です。たとえば返事が短かった理由を、怒りだけでなく、急いでいた可能性からも考えます。人の表情や意図を場面と合わせて捉えます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。運動機能の改善は理学療法や身体機能訓練の焦点で、エスシーアイティーの標的ではない。",
+      "say": "1番の運動機能は、筋力や手足を動かす能力です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。言語流暢性は神経認知機能の一側面であり、エスシーアイティーが主に標的とするものではない。",
+      "say": "3番の言語流暢性は、決められた条件で言葉を次々に思い出す力です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -163,7 +163,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。機能的キャパシティ、生活技能を実行する能力、は、ユーピーエスエーなどの評価やエスエスティー、生活技能訓練に関わる概念で、エスシーアイティーの焦点ではない。",
+      "say": "4番の機能的キャパシティは、手続きや金銭管理などの実生活の技能を、設定された場面でどれだけ行えるかです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -171,7 +171,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。ワーキングメモリーは認知矯正療法などが標的とする神経認知機能で、エスシーアイティーは社会認知を標的とする。",
+      "say": "5番のワーキングメモリーは、聞いた数字などを短い間覚えながら使う力です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -179,7 +179,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "社会認知の訓練は、設問の条件と各記述を照らし合わせて判断します。",
+      "say": "SCITでは、相手の感情を読み取り、すぐに一つの解釈に決めつけない練習をします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -189,7 +189,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "運動機能",
-      "error_span": "運動機能",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-11"
     },
@@ -198,31 +198,31 @@
       "verdict": "correct",
       "judgement_span": "社会認知",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "言語流暢性",
-      "error_span": "言語流暢性",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "機能的キャパシティ",
-      "error_span": "機能的キャパシティ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ワーキングメモリー",
-      "error_span": "ワーキングメモリー",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     }
   ],
@@ -251,6 +251,28 @@
       "literal": "SST",
       "meaning": "英字・式・略語の読み",
       "reading": "エスエスティー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "人の言動を場面と合わせて考える",
+      "caption": "SCITで扱う社会認知の例",
+      "rows": [
+        [
+          "観察した事実",
+          "相手の返事が短かった"
+        ],
+        [
+          "考えられる理由",
+          "急いでいた、考え事をしていた、気分を害した"
+        ],
+        [
+          "次の行動",
+          "理由を決めつけず情報を確かめる"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

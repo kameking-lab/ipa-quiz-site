@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。早期離床で廃用症候群を予防する、という記述です。",
+      "say": "正解は3番。安全を確かめて早めに体を起こし、動かないことで起きる衰えを防ぎます。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "脳卒中の急性期では、全身状態やリスク管理、血圧、意識レベル、神経症状の増悪など、を確認したうえで、できるだけ早く離床を進めることが基本です。長期臥床は筋力低下、関節拘縮、起立性低血圧、肺炎、褥瘡などの廃用症候群を招きます。早期離床はこれらの予防につながります。",
+      "say": "早期離床は廃用症候群の予防です。廃用とは、体を使わない間に筋力などが落ちることです。病状を確認しながら、体を起こす、座るなどの動きを始めます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。急性期でも、生活歴、職業、家族構成、住環境、趣味などの情報は、予後予測、目標設定、退院後の支援計画に必要です。早期から収集を始めます。",
+      "say": "1番は生活歴は不要とします。入院前の生活や役割を知ると、必要な練習を考えられます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。点滴が入っていても、医師の許可とリスク管理のもとで作業療法は開始できます。点滴の抜去は開始条件ではありません。",
+      "say": "2番は点滴を外すまで待ちます。体調や管の安全を確認できれば、点滴中に始められることもあります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -163,7 +163,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。ベッド上での食事、整容、更衣、寝返りや起き上がりなどのエーディーエル訓練は、状態に応じて急性期から行えます。禁忌ではありません。",
+      "say": "4番はベッド上の日常動作練習を禁じます。起きられない段階でも、姿勢を整えてできる動作があります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -171,7 +171,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。弛緩性麻痺の時期でも、関節拘縮や疼痛の予防、肩関節の保護のために、愛護的な他動的関節可動域訓練やポジショニングが必要です。",
+      "say": "5番は力の入りにくい麻痺で関節を動かす練習は不要とします。同じ姿勢が続くと関節が硬くなるため、保護しながら動かします。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -179,7 +179,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "そのため、3が正解です。",
+      "say": "脳卒中直後は血圧や意識を見ながら、できる日常動作と離床を少しずつ進めます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -190,7 +190,7 @@
       "verdict": "incorrect",
       "judgement_span": "生活歴の情報収集は不要である。",
       "error_span": "生活歴の情報収集は不要である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -198,7 +198,7 @@
       "verdict": "incorrect",
       "judgement_span": "点滴が抜去されてから開始する。",
       "error_span": "点滴が抜去されてから開始する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -206,7 +206,7 @@
       "verdict": "correct",
       "judgement_span": "早期離床で廃用症候群を予防する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -214,7 +214,7 @@
       "verdict": "incorrect",
       "judgement_span": "ベッド上のADL 訓練は禁忌である。",
       "error_span": "ベッド上のADL 訓練は禁忌である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -222,7 +222,7 @@
       "verdict": "incorrect",
       "judgement_span": "弛緩性麻痺では関節可動域訓練は不要である。",
       "error_span": "弛緩性麻痺では関節可動域訓練は不要である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     }
   ],
@@ -231,6 +231,28 @@
       "literal": "ADL",
       "meaning": "英字・式・略語の読み",
       "reading": "エーディーエル"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "脳卒中の急性期から体を動かす",
+      "caption": "病状が安定してできる範囲で進める",
+      "rows": [
+        [
+          "確認",
+          "意識、血圧、症状の変化"
+        ],
+        [
+          "開始",
+          "体を起こす、座る、ベッド上の日常動作"
+        ],
+        [
+          "目的",
+          "筋力低下や関節のこわばりを防ぐ"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

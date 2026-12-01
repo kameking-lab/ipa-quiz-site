@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。副交感神経、直腸平滑筋の収縮です。",
+      "say": "正解は5番。副交感神経が直腸の平滑筋を収縮させ、排便を促します。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "副交感神経、骨盤内臓神経、は下行結腸、エス状結腸、直腸の平滑筋を収縮させ、排便を促します。交感神経は、闘争、逃走、に働き、散瞳、気管支拡張、心拍数増加、立毛筋収縮を起こします。",
+      "say": "副交感神経と直腸平滑筋の収縮が対応します。便が直腸に入ると、骨盤を通る副交感神経の反射で、直腸の収縮が促されます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。交感神経は瞳孔散大筋を収縮させて散瞳を起こします。縮瞳は副交感神経、動眼神経、の作用です。",
+      "say": "1番は交感神経で瞳孔が小さくなるとします。交感神経が働くと瞳孔は大きくなります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。交感神経は気管支平滑筋を弛緩させて気管支を拡張します。気管支の収縮は副交感神経の作用です。",
+      "say": "2番は交感神経で気管支が縮むとします。空気を取り込みやすくする方向に、気管支は広がります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -163,7 +163,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。交感神経は心拍数を増加させます、陽性変時作用。心拍数の減少は副交感神経、迷走神経、の作用です。",
+      "say": "3番は交感神経で心拍数が減るとします。心臓の拍動は速くなります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -171,7 +171,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。立毛筋は交感神経のみの支配で、収縮させるのは交感神経です。副交感神経は支配していません。",
+      "say": "4番の立毛筋の収縮は、鳥肌を立たせる反応です。副交感神経ではなく交感神経が担います。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -179,7 +179,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "副交感神経は縮瞳、気管支収縮、心拍数減少、消化管運動の亢進を起こします。",
+      "say": "排便に向けて腸を動かすのは副交感神経です。心拍数を増やすなど、活動に備える反応は交感神経が担います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -190,7 +190,7 @@
       "verdict": "incorrect",
       "judgement_span": "交感神経 ―――― 縮 瞳",
       "error_span": "交感神経 ―――― 縮 瞳",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -198,7 +198,7 @@
       "verdict": "incorrect",
       "judgement_span": "交感神経 ―――― 気管支の収縮",
       "error_span": "交感神経 ―――― 気管支の収縮",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "交感神経 ―――― 心拍数の減少",
       "error_span": "交感神経 ―――― 心拍数の減少",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -214,7 +214,7 @@
       "verdict": "incorrect",
       "judgement_span": "副交感神経 ―――― 立毛筋の収縮",
       "error_span": "副交感神経 ―――― 立毛筋の収縮",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     },
     {
@@ -222,7 +222,7 @@
       "verdict": "correct",
       "judgement_span": "副交感神経 ―――― 直腸平滑筋の収縮",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     }
   ],
@@ -246,6 +246,24 @@
       "literal": "〜",
       "meaning": "記号の読み",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "自律神経が変える臓器の働き",
+      "caption": "平滑筋や心臓を意識せずに調節する",
+      "rows": [
+        [
+          "交感神経",
+          "瞳孔を広げ、気道を広げ、心拍を速める"
+        ],
+        [
+          "副交感神経",
+          "直腸を収縮させ、排便を促す"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

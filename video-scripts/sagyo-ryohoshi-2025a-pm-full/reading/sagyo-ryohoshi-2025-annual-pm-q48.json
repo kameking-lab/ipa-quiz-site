@@ -137,7 +137,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。大規模の場合は疾患別等診療計画の作成が必要である、という記述です。",
+      "say": "正解は5番。大規模デイケアでは、疾患などに応じた診療計画を作ります。",
       "transform_codes": [
         "label"
       ],
@@ -147,7 +147,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "出題当時の精神科デイケアのうち、大規模なものでは疾患等に応じた診療計画を作成します。",
+      "say": "大規模の場合に疾患別などの診療計画が必要です。参加者の病気や状態に応じて、何を目標にどんな支援を行うか決めます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -155,7 +155,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。1日8時間を精神科デイケアの基準とする記述は誤りです。",
+      "say": "1番の1日8時間という基準です。精神科デイケアの標準は、患者1人につき1日6時間です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -163,7 +163,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。1年を超える利用を一律に禁止する制度ではありません。",
+      "say": "2番は利用を1年未満に限ります。必要性や診療報酬の要件を確認し、1年以上利用する場合もあります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -171,7 +171,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。利用年齢を18から65歳に限定する記述は誤りです。",
+      "say": "3番は18歳から65歳に限ります。この年齢の範囲だけが対象という決まりはありません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -179,7 +179,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。小規模であれば専従者1名だけで実施できるという記述は誤りです。",
+      "say": "4番は小規模なら専従者1人だけで実施できるとします。小規模でも複数職種を含む人員配置の基準があります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -187,7 +187,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "利用期間が1年を超えたら利用できなくなる、という意味ではなく、実施規模と算定要件を区別します。",
+      "say": "精神科デイケアの人員や計画の基準は、規模に応じて決められています。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -196,32 +196,32 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "1 日8 時間を基準とする。",
-      "error_span": "1 日8 時間を基準とする。",
+      "judgement_span": "8 時間",
+      "error_span": "8 時間",
       "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "1 年以上の利用はできない。",
-      "error_span": "1 年以上の利用はできない。",
+      "judgement_span": "1 年以上の利用はできない",
+      "error_span": "1 年以上の利用はできない",
       "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "利用年齢は18～65 歳である。",
-      "error_span": "利用年齢は18～65 歳である。",
+      "judgement_span": "18～65 歳",
+      "error_span": "18～65 歳",
       "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "小規模の場合は専従者1 名で実施できる。",
-      "error_span": "小規模の場合は専従者1 名で実施できる。",
+      "judgement_span": "専従者1 名",
+      "error_span": "専従者1 名",
       "reason_mode": "brief",
       "covered_by": "reason-14"
     },
@@ -230,7 +230,7 @@
       "verdict": "correct",
       "judgement_span": "大規模の場合は疾患別等診療計画の作成が必要である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     }
   ],
@@ -244,6 +244,28 @@
       "literal": "〜",
       "meaning": "記号の読み",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "精神科デイケアの基準",
+      "caption": "出題時の診療報酬上の標準",
+      "rows": [
+        [
+          "時間",
+          "患者1人につき1日6時間"
+        ],
+        [
+          "大規模",
+          "疾患等に応じた診療計画"
+        ],
+        [
+          "小規模",
+          "規模に応じた人員配置が必要"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

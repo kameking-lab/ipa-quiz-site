@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。聴力です。",
+      "say": "正解は2番。糖尿病で一般的に優先する合併症の検査では、聴力の優先度が低くなります。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "糖尿病の三大合併症は、網膜症、腎症、神経障害です。これらに対しては、眼底検査、尿蛋白、尿アルブミン、足部の感覚検査やアキレス腱反射などを行います。",
+      "say": "聴力は、この選択肢では優先度が低い検査です。糖尿病で代表的な合併症は網膜症、腎症、神経障害です。それらを早く見つける検査が優先されます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。眼底検査は、糖尿病網膜症の評価に必須です。優先度は高く、誤りです。",
+      "say": "1番の眼底検査は、目の奥の網膜に出血や血管の変化がないか確認します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。尿蛋白は、糖尿病腎症のスクリーニングとして重要です。優先度は高く、誤りです。",
+      "say": "3番の尿蛋白は、腎臓が血液をこす働きに異常がないかを見ます。尿中アルブミンも早期の確認に使われます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -163,7 +163,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。足部感覚の検査は、糖尿病性末梢神経障害や足病変の評価に重要です。優先度は高く、誤りです。",
+      "say": "4番の足部の感覚は、傷や靴ずれに気づけるかにも関わります。神経障害を確認するために調べます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -171,7 +171,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。アキレス腱反射は、糖尿病性神経障害で低下、消失しやすい所見です。評価項目として重要で、誤りです。",
+      "say": "5番のアキレス腱反射は、足までの末梢神経の働きをみる一つの方法です。神経障害では反射が弱くなることがあります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -179,7 +179,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "聴力は、糖尿病合併症の評価として優先度が低い検査です。",
+      "say": "糖尿病では、目の網膜、腎臓、足などの末梢神経を定期的に確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -189,7 +189,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "眼　底",
-      "error_span": "眼　底",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-11"
     },
@@ -198,14 +198,14 @@
       "verdict": "correct",
       "judgement_span": "聴　力",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "尿蛋白",
-      "error_span": "尿蛋白",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-12"
     },
@@ -213,17 +213,39 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "足部感覚",
-      "error_span": "足部感覚",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "アキレス腱反射",
-      "error_span": "アキレス腱反射",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-14"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "糖尿病の合併症と主な検査",
+      "caption": "目、腎臓、末梢神経を確認する",
+      "rows": [
+        [
+          "網膜症",
+          "眼底検査"
+        ],
+        [
+          "腎症",
+          "尿蛋白、尿中アルブミン"
+        ],
+        [
+          "神経障害",
+          "足の感覚、アキレス腱反射"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

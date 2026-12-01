@@ -131,7 +131,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。適切な行動ができたら賞賛する、という記述です。",
+      "say": "正解は3番。できた行動をその場で具体的に褒めます。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "不注意、忘れ物、多動、離席、衝動性、感情的になり暴れる、があり、注意欠如多動症、エーディーエイチディー、が考えられる。支援では、望ましい行動をその場で具体的に褒めて強化する、行動療法的アプローチ、ことが基本です。",
+      "say": "適切な行動ができたら賞賛します。たとえば順番を待てた直後に、待てたことを短く伝えます。注意を保ちにくい子にも、どの行動がよかったか分かりやすくなります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。エーディーエイチディーの児は、言語のみの指示を保持しにくい。実際の活動、視覚的な手がかり、体験を通した介入のほうが有効です。",
+      "say": "1番の言葉による介入が中心だと、長い説明の途中で注意がそれます。絵や短い指示も組み合わせます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -157,7 +157,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。対人トラブルが多くても、集団活動を排除すべきではない。構造化と支援のもとで、社会的スキルを学ぶ機会を確保する。",
+      "say": "2番の集団活動から外す対応では、支えのある場で順番ややり取りを練習する機会が減ります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -165,7 +165,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。保護者への助言や関わり方の共有は重要であり、家庭と連携して支援を進める。最小限にするのは誤りである。",
+      "say": "4番の保護者の関わりを減らす案です。家庭や学校で一貫して支えるため、保護者とも協力します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -173,7 +173,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。注意の持続やワーキングメモリに困難があるため、手順は一度に説明せず、短く区切って、一つずつ伝える。",
+      "say": "5番の手順を一度に説明する方法は、いくつも同時に覚える負担が大きくなります。一段階ずつ示します。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -181,7 +181,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "環境調整や保護者との連携も重要です。",
+      "say": "望ましい行動と褒める内容をその場で結び付けると、本人は何を続ければよいか分かります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -191,16 +191,16 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "言語的な介入を中心に行う。",
-      "error_span": "言語的な介入を中心に行う。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "集団活動には参加させない。",
-      "error_span": "集団活動には参加させない。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -208,23 +208,23 @@
       "verdict": "correct",
       "judgement_span": "適切な行動ができたら賞賛する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "保護者の関わりを最小限にする。",
-      "error_span": "保護者の関わりを最小限にする。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "作業手順は一度に説明するようにする。",
-      "error_span": "作業手順は一度に説明するようにする。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     }
   ],
@@ -233,6 +233,28 @@
       "literal": "ADHD",
       "meaning": "英字・式・略語の読み",
       "reading": "エーディーエイチディー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "できた行動を増やす工夫",
+      "caption": "席を立ちやすく忘れ物も多い子への対応",
+      "rows": [
+        [
+          "取り組む前",
+          "やることを1つずつ短く示す"
+        ],
+        [
+          "できた直後",
+          "どの行動が良かったか伝える"
+        ],
+        [
+          "家庭・学校",
+          "支え方を共有する"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

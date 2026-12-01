@@ -137,7 +137,7 @@
         "choices[2]",
         "choices[5]"
       ],
-      "say": "正解は2番と5番です。2番。腕橈骨筋を支配する。5番。腕神経叢の後神経束から分枝する。",
+      "say": "正解は2番と5番。橈骨神経は後神経束から出て、腕橈骨筋を動かします。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
         "choices[2]",
         "choices[5]"
       ],
-      "say": "橈骨神経は腕神経叢の後神経束から分枝し、上腕三頭筋、腕橈骨筋、手関節および指の伸筋群を支配する。したがって2と5が正しい。円回内筋と前骨間神経は正中神経に属する。",
+      "say": "2番の腕橈骨筋は、親指を上にした姿勢で肘を曲げるときに働きます。橈骨神経が支配します。5番のように、橈骨神経が分かれる元は、腕神経叢の後神経束です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -161,7 +161,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。円回内筋は正中神経支配です。",
+      "say": "1番の円回内筋は手のひらを下に向ける筋肉で、正中神経が動かします。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -169,7 +169,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。前骨間神経は正中神経の枝です。橈骨神経の枝は後骨間神経です。",
+      "say": "3番の前骨間神経は、前腕の深い場所にある筋を動かします。正中神経から出ます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -177,7 +177,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。手掌の感覚は正中神経と尺骨神経が支配する。橈骨神経は主に手背の橈側と母指、示指、中指の基部背側を支配する。",
+      "say": "4番の手のひらの皮膚の感覚は、主に正中神経と尺骨神経が担当します。橈骨神経は手の甲の親指側などです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -188,7 +188,7 @@
         "choices[2]",
         "choices[5]"
       ],
-      "say": "手掌の感覚は主に正中神経と尺骨神経が担う。",
+      "say": "腕の神経がどこから出るかと、どの筋肉や皮膚につながるかを分けて確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -207,7 +207,7 @@
       "verdict": "correct",
       "judgement_span": "腕橈骨筋を支配する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -223,7 +223,7 @@
       "verdict": "incorrect",
       "judgement_span": "手掌の皮膚感覚を支配する。",
       "error_span": "手掌の皮膚感覚を支配する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -231,8 +231,30 @@
       "verdict": "correct",
       "judgement_span": "腕神経叢の後神経束から分枝する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "前腕と手の神経の支配",
+      "caption": "筋の運動と皮膚感覚を確認",
+      "rows": [
+        [
+          "橈骨神経",
+          "後神経束から出る、腕橈骨筋、手の甲の親指側"
+        ],
+        [
+          "正中神経",
+          "円回内筋、前骨間神経、手のひらの親指側"
+        ],
+        [
+          "尺骨神経",
+          "手のひらの小指側など"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

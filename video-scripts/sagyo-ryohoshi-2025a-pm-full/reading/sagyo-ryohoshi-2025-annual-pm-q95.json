@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。住民ボランティアの支援です。",
+      "say": "正解は4番。地域の住民ボランティアによる支援が互助です。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "地域包括ケアシステムでは、支え合いを自助、互助、共助、公助の4つに整理します。互助は、インフォーマルな相互扶助で、費用負担が制度的に裏付けられていないものです。",
+      "say": "住民ボランティアの支援が互助です。たとえば近所の人が見守ったり、買い物を手伝ったりする活動があります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。生活保護は税による公的制度で、公助にあたります。互助ではないので誤りです。",
+      "say": "1番の生活保護は、税を財源に公的な制度で生活を支える公助です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。介護保険の給付は、社会保険という制度化された相互扶助で、共助にあたります。互助ではないので誤りです。",
+      "say": "2番の介護保険の給付は、保険料などを集め、介護が必要な人に使う共助です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -163,7 +163,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。市場サービスの購入は、自らが費用を負担して利用するもので、自助に分類されます。互助ではないので誤りです。",
+      "say": "3番の市場サービスの購入は、自分でお金を払って必要な支援を使う自助です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -171,7 +171,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。自身による健康への取り組みは、自分で自分を支える自助です。互助ではないので誤りです。",
+      "say": "5番の自ら健康のために取り組む活動も、自分で生活を支える自助です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -179,7 +179,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "住民ボランティアの支援や近隣の助け合いがこれにあたります。",
+      "say": "互助は、保険料や税による制度とは別に、住民同士の自発的な支え合いです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -189,7 +189,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "生活保護の制度",
-      "error_span": "生活保護の制度",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-11"
     },
@@ -197,16 +197,16 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "介護保険による給付",
-      "error_span": "介護保険による給付",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "市場サービスの購入",
-      "error_span": "市場サービスの購入",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -214,16 +214,42 @@
       "verdict": "correct",
       "judgement_span": "住民ボランティアの支援",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "自身による健康への取り組み",
-      "error_span": "自身による健康への取り組み",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-14"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "地域包括ケアの4つの支え",
+      "caption": "誰がどの仕組みで支えるかを区別する",
+      "rows": [
+        [
+          "自助",
+          "運動や自費サービスを自分で選ぶ"
+        ],
+        [
+          "互助",
+          "近所やボランティアの助け合い"
+        ],
+        [
+          "共助",
+          "介護保険など"
+        ],
+        [
+          "公助",
+          "生活保護など"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

@@ -137,7 +137,7 @@
         "choices[3]",
         "choices[4]"
       ],
-      "say": "正解は3番と4番です。3番。顔面神経。4番。三叉神経。",
+      "say": "正解は3番と4番。三叉神経が触れた感覚を伝え、顔面神経がまぶたを閉じます。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
         "choices[3]",
         "choices[4]"
       ],
-      "say": "角膜反射は、角膜への刺激が反射的な閉眼、瞬目、を起こす反射です。求心路は三叉神経、眼神経、で、遠心路は顔面神経です。顔面神経が眼輪筋を収縮させて閉眼します。",
+      "say": "4番の三叉神経の眼神経が、角膜に触れた刺激を脳幹へ伝えます。そこから3番の顔面神経へ信号が渡り、目の周りの筋肉が縮んでまぶたが閉じます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -161,7 +161,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。視神経は対光反射の求心路です。角膜反射には関わりません。",
+      "say": "1番の視神経は光の情報を運びます。角膜に何かが触れたという感覚は三叉神経の役目です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -169,7 +169,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。外転神経は外側直筋を支配し、眼球の外転を担います。角膜反射には関わりません。",
+      "say": "2番の外転神経は、眼球を外側へ向ける筋を動かします。まぶたを閉じる筋にはつながりません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -177,7 +177,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。動眼神経は対光反射の遠心路で、上眼瞼挙筋などを支配します。眼輪筋は支配しないため、角膜反射の閉眼には関わりません。",
+      "say": "5番の動眼神経は、上まぶたを持ち上げる筋などにつながります。閉じる動作は顔面神経が担います。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -188,7 +188,7 @@
         "choices[3]",
         "choices[4]"
       ],
-      "say": "したがって三叉神経4番と顔面神経3番が正解です。",
+      "say": "角膜に触れるとまぶたが閉じる反射では、刺激を受ける神経と、筋肉を動かす神経が異なります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -198,7 +198,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "視神経",
-      "error_span": "視神経",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-11"
     },
@@ -206,7 +206,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "外転神経",
-      "error_span": "外転神経",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-12"
     },
@@ -215,7 +215,7 @@
       "verdict": "correct",
       "judgement_span": "顔面神経",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -223,15 +223,15 @@
       "verdict": "correct",
       "judgement_span": "三叉神経",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "動眼神経",
-      "error_span": "動眼神経",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     }
   ],
@@ -245,6 +245,24 @@
       "literal": "(3)",
       "meaning": "空欄・本文中の参照ラベル",
       "reading": "3番"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "角膜反射の信号の流れ",
+      "caption": "触れると、まぶたを閉じて目を守る",
+      "rows": [
+        [
+          "角膜の刺激",
+          "三叉神経の眼神経で脳幹へ"
+        ],
+        [
+          "まぶたを閉じる",
+          "顔面神経で眼輪筋へ"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

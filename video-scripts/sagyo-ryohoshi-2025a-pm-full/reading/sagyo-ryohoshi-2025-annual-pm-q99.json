@@ -139,7 +139,7 @@
         "choices[3]",
         "choices[4]"
       ],
-      "say": "正解は3番と4番です。3番。チームでのケアマネジメントを行う。4番。短時間であっても頻回に利用者への訪問を行う。",
+      "say": "正解は3番と4番。チームで支援し、必要なときには短い訪問を繰り返します。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
         "choices[3]",
         "choices[4]"
       ],
-      "say": "エーシーティー、包括型地域生活支援プログラム、は、重い精神障害のある人が地域で生活を続けられるよう、多職種チームが利用者の自宅など生活の場へ出向いて支援する仕組みです。チーム全体で利用者を担当してケアマネジメントを行い、必要に応じて短時間でも頻回に訪問します。",
+      "say": "3番のように、多職種が一つのチームで支援の計画と実施を担います。4番のように、本人の状態に応じ、短い時間でも繰り返し訪問します。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -163,7 +163,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。エーシーティーは日中に限らず、24時間365日の対応体制を特徴とします。夜間や休日の危機対応も含みます。",
+      "say": "1番は日中だけを対象とします。急な困りごとに備え、夜間や休日にも対応できる仕組みを持ちます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -171,7 +171,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。対象は、重度の精神障害があり、入退院を繰り返すなど従来の外来支援では地域生活の維持が難しい人です。軽度の人は対象ではありません。",
+      "say": "2番は軽度の患者が対象とします。主に重い精神障害があり、従来の支援だけでは生活を続けにくい人が対象です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -179,7 +179,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。エーシーティーでは、スタッフ1人当たりの利用者数はおおむね10人程度に抑えることが推奨されています。25人程度という数字は大きすぎます。",
+      "say": "5番は職員1人の担当を約25人とします。頻繁に訪問できるよう、標準的なACTでは職員1人あたりおよそ10人以下を目安にします。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -190,7 +190,7 @@
         "choices[3]",
         "choices[4]"
       ],
-      "say": "したがって3と4が正しい選択肢です。",
+      "say": "包括型地域生活支援では、通院を待つだけでなく、支援者が本人の生活の場へ出向きます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -199,17 +199,17 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "日中に限定した支援を行う。",
-      "error_span": "日中に限定した支援を行う。",
-      "reason_mode": "detailed",
+      "judgement_span": "日中に限定",
+      "error_span": "日中に限定",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "精神障害が軽度な患者が対象である。",
-      "error_span": "精神障害が軽度な患者が対象である。",
-      "reason_mode": "detailed",
+      "judgement_span": "軽度",
+      "error_span": "軽度",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -217,7 +217,7 @@
       "verdict": "correct",
       "judgement_span": "チームでのケアマネジメントを行う。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -225,15 +225,15 @@
       "verdict": "correct",
       "judgement_span": "短時間であっても頻回に利用者への訪問を行う。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "スタッフ1 人当たりの受持患者数を25 人程度に抑えることが推奨される。",
-      "error_span": "スタッフ1 人当たりの受持患者数を25 人程度に抑えることが推奨される。",
-      "reason_mode": "detailed",
+      "judgement_span": "25 人程度",
+      "error_span": "25 人程度",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     }
   ],
@@ -242,6 +242,28 @@
       "literal": "ACT",
       "meaning": "英字・式・略語の読み",
       "reading": "エーシーティー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "包括型地域生活支援の特徴",
+      "caption": "支援者が本人の生活の場へ出向く",
+      "rows": [
+        [
+          "担当",
+          "複数の職種がチームで関わる"
+        ],
+        [
+          "訪問",
+          "必要に応じ短時間でも繰り返す"
+        ],
+        [
+          "時間",
+          "夜間や休日にも対応できる体制"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

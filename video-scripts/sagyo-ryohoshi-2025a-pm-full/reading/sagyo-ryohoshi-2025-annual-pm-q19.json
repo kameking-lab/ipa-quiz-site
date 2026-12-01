@@ -131,7 +131,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。立ち上がり時のふらつきに注意する、という記述です。",
+      "say": "正解は3番。立ち上がるときのふらつきに注意します。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "物忘れ、レム睡眠行動障害を思わせる睡眠中の大声や手足の動き、動作緩慢、パーキンソニズム、具体的な幻視、知らない人が家にいる、がそろっている。このためレビー小体型認知症が最も考えやすい。この疾患は自律神経障害による起立性低血圧を伴いやすく、パーキンソニズムによる易転倒性もある。",
+      "say": "立ち上がり時のふらつきに注意するという選択肢です。睡眠中の大きな動き、動作の遅さ、人が見えるという訴えがそろっています。レビー小体型認知症では、姿勢が変わると血圧が下がることがあります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。運動は身体機能の維持や転倒予防、活動性の維持に有用です。控えさせると廃用が進むので、安全に配慮したうえで続ける。",
+      "say": "1番の運動を控えるという一律の対応は、活動が減って体力が落ちます。安全な範囲で動くよう調整します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -157,7 +157,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。新しい活動は混乱や不安を招きやすい。認知症では、慣れた活動や本人の得意な活動を取り入れるのが基本です。",
+      "say": "2番の未経験の趣味は、新しい手順を覚える負担がかかります。親しんだ活動を使うと取り組みやすくなります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -165,7 +165,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。見当識を保つため、時計やカレンダーなどで日付、時刻の手がかりを示すのが適切です。気にさせない対応は不適切です。",
+      "say": "4番の日付や時刻を気にしないという案です。時計やカレンダーは今の状況を確認する手がかりになります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -173,7 +173,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。幻視を否定したり、何度も話し合って議論したりすると、不安や混乱が強まる。本人の不安に寄り添い、照明など環境を調整して対応する。",
+      "say": "5番は見えた人の正体を何度も話し合います。本人の怖さを受け止め、無理に問い詰めず安心できるよう支えます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -181,7 +181,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "そのため、立ち上がり時のふらつきや転倒への注意を、本人と家族に指導することが適切です。",
+      "say": "レビー小体型認知症では、立った直後の血圧低下や動きの遅さから転びやすくなります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -191,16 +191,16 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "運動を控えるように説明する。",
-      "error_span": "運動を控えるように説明する。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "やったことがない趣味に取り組む。",
-      "error_span": "やったことがない趣味に取り組む。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -208,24 +208,42 @@
       "verdict": "correct",
       "judgement_span": "立ち上がり時のふらつきに注意する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "日付や時刻を気にしないようにする。",
-      "error_span": "日付や時刻を気にしないようにする。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "知らない人が誰なのか何度も話し合う。",
-      "error_span": "知らない人が誰なのか何度も話し合う。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-14"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "症状から転倒対策へ",
+      "caption": "物忘れ、睡眠中の動き、動作の遅さ、幻視が手がかり",
+      "rows": [
+        [
+          "血圧の調節",
+          "立ち上がり時に血圧が下がることがある"
+        ],
+        [
+          "生活の注意",
+          "立った直後はふらつきと足元を確認"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

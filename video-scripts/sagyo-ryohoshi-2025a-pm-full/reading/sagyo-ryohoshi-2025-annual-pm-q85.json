@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。視床下部です。",
+      "say": "正解は3番。体温や水分などを調節する中枢は、視床下部です。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "視床下部は間脳にあり、自律神経と内分泌系の最高中枢です。体温調節、摂食、飲水、睡眠、覚醒、水分や電解質のバランス、ホルモン分泌の調節などを担い、ホメオスターシス、恒常性、を維持します。",
+      "say": "恒常性を保つ中枢は視床下部です。体温や血液の濃さなどの情報を受けます。そして自律神経やホルモンを通じて、発汗、飲水などの反応を調節します。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。下垂体は視床下部の調節を受けてホルモンを分泌する内分泌器官です。恒常性維持の中枢は視床下部です。",
+      "say": "1番の下垂体はホルモンを出します。その多くは視床下部からの指令を受けて調節されます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。視床は嗅覚以外の感覚情報を大脳皮質へ中継する中継核です。",
+      "say": "2番の視床は、皮膚からの感覚などが大脳へ向かう途中の中継点です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -163,7 +163,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。松果体はメラトニンを分泌し、概日リズムに関わる器官です。恒常性維持の中枢ではありません。",
+      "say": "4番の松果体はメラトニンを分泌し、昼夜のリズムに関わります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -171,7 +171,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。脳梁は左右の大脳半球を結ぶ交連線維の束です。",
+      "say": "5番の脳梁は左右の大脳をつなぐ神経線維の束で、両側の情報をやり取りします。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -179,7 +179,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "したがって3が正解です。",
+      "say": "気温や飲んだ水の量が変わっても、体の内側の状態を一定に近づける働きが恒常性です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -189,15 +189,15 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "下垂体",
-      "error_span": "下垂体",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "視　床",
-      "error_span": "視　床",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-12"
     },
@@ -206,24 +206,46 @@
       "verdict": "correct",
       "judgement_span": "視床下部",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "松果体",
-      "error_span": "松果体",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "脳　梁",
-      "error_span": "脳　梁",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-14"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "体の状態を一定に保つ仕組み",
+      "caption": "視床下部が状態を見て調節する",
+      "rows": [
+        [
+          "入力",
+          "体温や体液の濃さなどの情報"
+        ],
+        [
+          "中枢",
+          "視床下部"
+        ],
+        [
+          "反応",
+          "発汗、飲水、ホルモン分泌など"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

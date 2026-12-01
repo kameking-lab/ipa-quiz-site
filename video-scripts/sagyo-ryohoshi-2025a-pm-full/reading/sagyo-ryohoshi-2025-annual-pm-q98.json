@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。突然の予定変更があると臨機応変に対応できず、感情が激しく乱れます、という記述です。",
+      "say": "正解は4番。突然の予定変更への対応が難しく、強い混乱が出るという発言です。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "自閉スペクトラム症の中核は、社会的コミュニケーションの困難と、限定された反復的な行動、興味、こだわりです。変化への対応の困難や、予定変更で混乱することは、同一性の保持、こだわり、に関連する特徴です。",
+      "say": "突然の予定変更に対応できず、気持ちが激しく乱れるという発言です。予定がはっきりしていると動きやすく、変更が急だと次に何をすればよいか整理しにくいことがあります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。発作への不安から長距離の移動を避けるのは、パニック症に伴う予期不安と広場恐怖を示唆する発言です。エーエスディーを強く示唆するものではないので誤りです。",
+      "say": "1番は発作が心配で長距離を移動できないという発言です。発作の際に逃げにくい場面への不安を示します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。確認を繰り返さないと気がすまないのは、強迫症の確認強迫を示唆する発言です。エーエスディーを強く示唆するものではないので誤りです。",
+      "say": "2番はガスの元栓を何度も確かめます。不安を打ち消すために確認を繰り返すのは強迫症の特徴です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -163,7 +163,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。現実感がなく映画の中にいるようだと感じるのは、離人感、現実感消失症を示唆する発言です。エーエスディーではないので誤りです。",
+      "say": "3番は映画の中にいるような現実感の乏しさです。身の回りが現実のように感じられない解離症状を示します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -171,7 +171,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。人前での緊張から話すことを避けるのは、社交不安症、社交恐怖、を示唆する発言です。エーエスディーを強く示唆するものではないので誤りです。",
+      "say": "5番は人前で緊張してスピーチを断っています。他人に見られたり評価されたりすることへの不安を示します。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -179,7 +179,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "他の選択肢は、それぞれ別の疾患を示唆する発言です。",
+      "say": "自閉スペクトラム症では、予定や手順が変わると強い負担を感じることがあります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -189,24 +189,24 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "「発作が起こるのが心配で長距離の移動ができません」",
-      "error_span": "「発作が起こるのが心配で長距離の移動ができません」",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "「ガスの元栓を閉めたか、何度も確認しないと気がすみません」",
-      "error_span": "「ガスの元栓を閉めたか、何度も確認しないと気がすみません」",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "「何をしても現実感がなく、まるで映画の中の世界にいるようです」",
-      "error_span": "「何をしても現実感がなく、まるで映画の中の世界にいるようです」",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -214,15 +214,15 @@
       "verdict": "correct",
       "judgement_span": "「突然の予定変更があると臨機応変に対応できず、感情が激しく乱れます」",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "「人前では緊張して思うように話せないので、親友に頼まれた結婚式のスピーチを断りました」",
-      "error_span": "「人前では緊張して思うように話せないので、親友に頼まれた結婚式のスピーチを断りました」",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     }
   ],
@@ -232,5 +232,6 @@
       "meaning": "英字・式・略語の読み",
       "reading": "エーエスディー"
     }
-  ]
+  ],
+  "visuals": null
 }

@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。ワルファリンです。",
+      "say": "正解は5番。納豆に関連するビタミンKが、ワルファリンの作用を弱めます。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "ワルファリンはビタミンケーの働きを阻害し、ビタミンケー依存性凝固因子、アイアイ、ブイアイアイ、アイエックス、エックス、の産生を抑える抗凝固薬です。納豆は納豆菌が腸内でビタミンケーを多く産生させるため、摂取するとワルファリンの作用が減弱し、血栓予防効果が低下します。そのため、ワルファリン内服中は納豆を禁止します。",
+      "say": "ワルファリンはビタミンKの働きを抑え、血を固める因子が作られるのを減らします。納豆にはビタミンKが多く、納豆菌もこれを作ります。そのため薬の効果が弱まります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。エーシーイー阻害薬は降圧薬です。納豆による作用の減弱は知られていません。",
+      "say": "1番のアンジオテンシン変換酵素阻害剤は、血管を縮める物質ができるのを抑え、血圧を下げます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。インスリンは血糖を下げるホルモン製剤です。納豆との相互作用で効果が減弱することはありません。",
+      "say": "2番のインスリンは血液中の糖が細胞に取り込まれるのを助け、血糖を下げます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -163,7 +163,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。カルシウム拮抗薬で問題となる食品相互作用はグレープフルーツです。納豆は関係しません。",
+      "say": "3番のカルシウム拮抗薬は、血管などの細胞にカルシウムが入るのを抑えて働きます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -171,7 +171,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。ループ利尿薬は、納豆によって作用が減弱することはありません。",
+      "say": "4番のループ利尿薬では、腎臓で塩分と水が体に戻るのを減らし、尿を増やします。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -179,7 +179,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "5が正解です。",
+      "say": "血液を固まりにくくするワルファリンと、血液を固める仕組みに必要なビタミンKが関係します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -189,7 +189,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "アンジオテンシン変換酵素阻害剤",
-      "error_span": "アンジオテンシン変換酵素阻害剤",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-11"
     },
@@ -197,15 +197,15 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "インスリン",
-      "error_span": "インスリン",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "カルシウム拮抗薬",
-      "error_span": "カルシウム拮抗薬",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-13"
     },
@@ -213,7 +213,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ループ利尿薬",
-      "error_span": "ループ利尿薬",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-14"
     },
@@ -222,7 +222,7 @@
       "verdict": "correct",
       "judgement_span": "ワルファリン",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     }
   ],
@@ -256,6 +256,28 @@
       "literal": "ACE",
       "meaning": "英字・式・略語の読み",
       "reading": "エーシーイー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "ビタミンKとワルファリン",
+      "caption": "血液を固める因子を作る仕組み",
+      "rows": [
+        [
+          "ビタミンK",
+          "いくつかの凝固因子を作るのに必要"
+        ],
+        [
+          "ワルファリン",
+          "ビタミンKが働く仕組みを抑える"
+        ],
+        [
+          "納豆",
+          "ビタミンKが多く、薬の作用が弱まり得る"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

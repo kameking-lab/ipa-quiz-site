@@ -135,7 +135,7 @@
         "choices[2]",
         "choices[3]"
       ],
-      "say": "正解として認められるのは2番または3番のどちらかです。2番。呼吸促迫。3番。徐脈。",
+      "say": "正解は2番または3番。どちらか一方で正解です。呼吸が速くなり、型によっては脈が遅くなることもあります。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
         "choices[2]",
         "choices[3]"
       ],
-      "say": "ショックでは全身の組織への血流が不足し、呼吸が速くなります。頻脈の例が多い一方で、神経原性ショックなどでは徐脈が現れることがあります。厚生労働省は、この二肢のいずれか一方を選んだ場合を正解としています。",
+      "say": "2番の呼吸促迫は、呼吸が速くなることです。酸素が不足し、酸性に傾いた血液を補う反応です。3番の徐脈は、脊髄損傷などで起こる神経原性ショックでみられます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -159,7 +159,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。公式正答ではない。ショックでは有効な循環、組織灌流が不足し、低血圧が問題となることが多い。初期に血圧が保たれる場合はあるが、血圧上昇を一般的なショック症状として選ぶ肢ではない。",
+      "say": "1番は血圧上昇です。ショックが進むと、組織へ血液を送る圧は低下します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -167,7 +167,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。公式正答ではない。腎への灌流が低下すると通常は尿量が減少し、乏尿が重症度評価の一つとなる。多尿は本問でショックの正答症状として認められていない。",
+      "say": "4番は尿が増えるとします。腎臓への血流も不足すると、通常は尿の量が減ります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -175,7 +175,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。公式正答ではない。循環不全では蒼白や冷感がみられる一方、血管分布異常性ショックでは温かい皮膚や紅潮もあり得る。本問の公式正答は2、3であり、紅潮が全病型で起こらないと断言はしない。",
+      "say": "5番の皮膚の紅潮は、すべてのショックに共通する所見ではありません。出血などでは、皮膚が青白く冷たくなることが多くあります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -186,7 +186,7 @@
         "choices[2]",
         "choices[3]"
       ],
-      "say": "循環と呼吸の所見の組合せは、ショックの種類や時期で変わります。",
+      "say": "ショックでは組織に血液が足りません。呼吸や脈の変化は、血流が不足した原因によって異なります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -196,8 +196,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "血圧上昇",
-      "error_span": "血圧上昇",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -205,7 +205,7 @@
       "verdict": "correct",
       "judgement_span": "呼吸促迫",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -213,24 +213,46 @@
       "verdict": "correct",
       "judgement_span": "徐　脈",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "多　尿",
-      "error_span": "多　尿",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "皮膚紅潮",
-      "error_span": "皮膚紅潮",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-13"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "ショックで見られる呼吸と脈",
+      "caption": "公式採点では2番・3番のどちらかで正解",
+      "rows": [
+        [
+          "呼吸促迫",
+          "組織への酸素不足などで息が速くなる"
+        ],
+        [
+          "徐脈",
+          "神経原性ショックなどでみられる"
+        ],
+        [
+          "尿量",
+          "腎臓への血流が減ると減少する"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

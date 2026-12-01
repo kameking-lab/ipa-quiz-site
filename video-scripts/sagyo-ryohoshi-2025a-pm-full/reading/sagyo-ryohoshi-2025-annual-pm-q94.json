@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。骨壊死です。",
+      "say": "正解は2番。骨壊死は、放射線治療から時間がたって起こる代表的な副作用です。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "放射線療法の有害事象は、急性期、照射中から照射後約3か月以内、と晩期、数か月から数年後、に分けられます。骨壊死は血管障害や線維化を背景に、数か月から数年後に生じる晩期障害の代表例です。",
+      "say": "骨壊死では、放射線を受けた骨への血流や、骨を修復する力が落ちます。治療から数か月以上たって現れることがあります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。結膜炎は粘膜炎の一種で、照射中から照射直後にみられる急性期の反応です。晩期ではないので誤りです。",
+      "say": "1番の結膜炎は、目の表面の粘膜に炎症が起きる副作用です。照射中やその後早期に起こりやすい反応です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。脱毛は照射中から照射後数週間で生じる急性期の反応です。晩期障害ではないので誤りです。",
+      "say": "3番の脱毛は、照射された範囲の毛を作る細胞が傷むためで、比較的早く出ます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -163,7 +163,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。脳浮腫は照射中や照射直後にも起こりうる急性期の反応で、典型的な晩期障害ではありません。晩期の脳障害としては放射線壊死などを考えます。よって誤りです。",
+      "say": "4番の脳浮腫は、頭部を照射したとき比較的早期にもみられます。長い時間を経た組織の障害の代表は骨壊死です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -171,7 +171,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。放射線宿酔は、照射開始直後からみられる全身倦怠感、悪心、食欲不振などの急性症状です。晩期ではないので誤りです。",
+      "say": "5番の放射線宿酔は、治療中や治療直後の吐き気やだるさなどを指します。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -179,7 +179,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "結膜炎、脱毛、放射線宿酔は主に急性期、脳浮腫は急性から早期遅発性に生じる反応です。",
+      "say": "放射線が当たった場所によって、治療中の炎症と、時間がたってからの組織の変化が現れます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -189,8 +189,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "結膜炎",
-      "error_span": "結膜炎",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -198,14 +198,14 @@
       "verdict": "correct",
       "judgement_span": "骨壊死",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "脱　毛",
-      "error_span": "脱　毛",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-12"
     },
@@ -213,17 +213,18 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "脳浮腫",
-      "error_span": "脳浮腫",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "放射線宿酔",
-      "error_span": "放射線宿酔",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     }
-  ]
+  ],
+  "visuals": null
 }

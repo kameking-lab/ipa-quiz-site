@@ -131,7 +131,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。医療保護入院です。",
+      "say": "正解は1番。指定医の判断と家族の同意による医療保護入院です。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "入院が必要な精神障害者で、本人の同意が得られず、自傷他害のおそれもない場合は、精神保健指定医の診察と家族等の同意により医療保護入院となる。本症例は、任意入院から退院希望が強まって非自発的入院へ変更されたもので、精神保健指定医の判断と家族の同意が要件を満たす。",
+      "say": "医療保護入院を選びます。精神保健指定医が入院が必要と判断し、家族が同意しました。本人は退院を希望し、自分や他の人を傷つけるおそれはありません。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。応急入院は、急速を要し家族等の同意が得られない場合に、指定病院で72時間を限度として行う入院です。本症例は家族の同意が得られているので当たらない。",
+      "say": "2番の応急入院は、緊急に入院が必要でも家族などの同意が得られない場合の制度です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -157,7 +157,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。緊急措置入院は、自傷他害のおそれが著しく急速を要する場合の入院です。本症例は自傷他害のおそれがないので当たらない。",
+      "say": "3番の緊急措置入院は、自分や他の人を傷つけるおそれがあり、急いで対応する場合です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -165,7 +165,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。措置入院は、自傷他害のおそれがあると、2名以上の指定医の診察結果が一致した場合に、都道府県知事が命じる入院です。本症例は自傷他害のおそれがないので当たらない。",
+      "say": "4番の措置入院は、自傷他害のおそれを要件とし、原則として指定医2人以上の診察を経て知事が決定します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -173,7 +173,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。任意入院は本人の同意による入院です。本症例は変更前の入院形態であり、変更後の非自発的入院には当たらない。",
+      "say": "5番の任意入院は本人の同意による入院です。この男性も入院当初は同意していました。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -181,7 +181,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "自傷他害のおそれはないので、措置入院や緊急措置入院には当たらない。",
+      "say": "入院が必要で本人の同意が得られない場合、この症例では医療保護入院の要件に当たります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -192,40 +192,66 @@
       "verdict": "correct",
       "judgement_span": "医療保護入院",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "応急入院",
-      "error_span": "応急入院",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "緊急措置入院",
-      "error_span": "緊急措置入院",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "措置入院",
-      "error_span": "措置入院",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "任意入院",
-      "error_span": "任意入院",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-14"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "精神科の主な入院形態",
+      "caption": "事例では本人の退院希望が出た後を考える",
+      "rows": [
+        [
+          "任意入院",
+          "本人が同意"
+        ],
+        [
+          "医療保護入院",
+          "指定医の判断と家族等の同意など"
+        ],
+        [
+          "応急入院",
+          "急を要し家族等の同意を得られない"
+        ],
+        [
+          "措置入院・緊急措置入院",
+          "自傷他害のおそれが要件"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。観念運動失行は検者が行う、敬礼、の模倣ができない、という記述です。",
+      "say": "正解は5番。観念運動失行では、見本を見ても敬礼をまねしにくくなります。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "観念運動失行は、単一の動作や象徴的動作を、口頭指示や模倣で行わせたときに障害される失行です。",
+      "say": "検者の敬礼をまねできないのが、観念運動失行の例です。腕を動かす力があっても、相手の動きを見て、意味のある形に組み立てにくくなります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。遂行機能障害では、目標設定、計画立案、実行、効果的な行動の各段階が障害されます。計画立案は保たれません。",
+      "say": "1番は遂行機能障害でも計画が保たれるとします。目標への計画作りや、やり方の調整が難しくなります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。半側空間無視は、空間への注意の障害です。視野欠損、半盲、とは別の症状で、両者が合併することはあります。",
+      "say": "2番は半側空間無視を視野欠損によるとします。半側空間無視の中心は、空間の片側に注意を向けにくいことです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -163,7 +163,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。視覚失認では、視覚だけでは物品を認識できません。色の濃さにかかわらず呼称できず、触覚や聴覚を使うと認識できます。",
+      "say": "3番は視覚失認なら濃い色の物の名を言えるとします。見た形から物が何か分かりにくく、色の濃さで解決しません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -171,7 +171,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。観念失行では、道具の使用手順や一連の操作が障害されます。単一の動作はできても、一連の操作は困難です。",
+      "say": "4番は観念失行でも道具の一連の操作ができるとします。道具を使う順序や使い方を組み立てにくくなることが特徴です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -179,7 +179,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "敬礼、バイバイ、などの模倣ができなくなります。",
+      "say": "動く力があっても、求められたしぐさを形にできない状態が失行です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -188,33 +188,33 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "遂行機能障害は計画立案が保たれる。",
-      "error_span": "遂行機能障害は計画立案が保たれる。",
-      "reason_mode": "detailed",
+      "judgement_span": "計画立案が保たれる",
+      "error_span": "計画立案が保たれる",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "半側空間無視は視野欠損が原因である。",
-      "error_span": "半側空間無視は視野欠損が原因である。",
-      "reason_mode": "detailed",
+      "judgement_span": "視野欠損",
+      "error_span": "視野欠損",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "視覚失認では濃い色の物品は呼称できる。",
-      "error_span": "視覚失認では濃い色の物品は呼称できる。",
-      "reason_mode": "detailed",
+      "judgement_span": "濃い色",
+      "error_span": "濃い色",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "観念失行は道具の一連の操作は可能である。",
-      "error_span": "観念失行は道具の一連の操作は可能である。",
-      "reason_mode": "detailed",
+      "judgement_span": "一連の操作は可能",
+      "error_span": "一連の操作は可能",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     },
     {
@@ -222,8 +222,26 @@
       "verdict": "correct",
       "judgement_span": "観念運動失行は検者が行う「敬礼」の模倣ができない。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "2種類の失行",
+      "caption": "手足の力とは別に、動作を組み立てる力をみる",
+      "rows": [
+        [
+          "観念運動失行",
+          "敬礼など1つの動きを指示や見本に合わせてできない"
+        ],
+        [
+          "観念失行",
+          "道具の使い方や一連の手順を誤る"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

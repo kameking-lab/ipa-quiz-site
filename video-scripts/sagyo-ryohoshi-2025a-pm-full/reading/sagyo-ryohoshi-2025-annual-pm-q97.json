@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。有機水銀です。",
+      "say": "正解は4番。特にメチル水銀という種類の有機水銀が原因です。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "水俣病はチッソ水俣工場の排水に含まれたメチル水銀、有機水銀、が魚介類に蓄積し、それを摂取した人に起こった公害病です。",
+      "say": "有機水銀が答えです。工場の排水に含まれたメチル水銀が魚介類に蓄積しました。食べた人に、手足のしびれや運動、視野の障害が出ました。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。カドミウムは、イタイイタイ病の原因物質です。水俣病ではないので誤りです。",
+      "say": "1番のカドミウムは、腎臓や骨に影響を及ぼすイタイイタイ病の原因です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。鉛は鉛中毒の原因です。水俣病の原因ではないので誤りです。",
+      "say": "2番の鉛が体に入ると、貧血や神経の障害などを起こします。水俣病の原因物質とは異なります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -163,7 +163,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。マンガンはマンガン中毒、パーキンソン症状、の原因です。水俣病の原因ではないので誤りです。",
+      "say": "3番のマンガンは、過剰なばく露で、パーキンソン病に似た運動の症状などを招きます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -171,7 +171,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。有機リンは農薬や神経剤の成分で、コリンエステラーゼ阻害による中毒を起こします。水俣病とは無関係なので誤りです。",
+      "say": "5番の有機リンには農薬などがあります。中毒では神経の信号を止める酵素の働きが抑えられ、縮瞳などが起きます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -179,7 +179,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "主な症状は、感覚障害、運動失調、求心性視野狭窄などです。",
+      "say": "水中のメチル水銀は魚介類にたまり、それを食べた人の神経に障害を起こしました。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -189,7 +189,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "カドミウム",
-      "error_span": "カドミウム",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-11"
     },
@@ -197,7 +197,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "鉛",
-      "error_span": "鉛",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-12"
     },
@@ -205,8 +205,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "マンガン",
-      "error_span": "マンガン",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -214,16 +214,38 @@
       "verdict": "correct",
       "judgement_span": "有機水銀",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "有機リン",
-      "error_span": "有機リン",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-14"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "メチル水銀が人に届いた経路",
+      "caption": "水俣病の原因を追う",
+      "rows": [
+        [
+          "排水",
+          "メチル水銀が海や川へ流れる"
+        ],
+        [
+          "魚介類",
+          "メチル水銀が蓄積する"
+        ],
+        [
+          "人",
+          "魚介類を食べ、神経に障害が起きる"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

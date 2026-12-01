@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。肥満細胞です。",
+      "say": "正解は4番。肥満細胞がヒスタミンなどを放出し、急激な反応を起こします。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "アナフィラキシーショックはアイ型、即時型、アレルギーです。ビー細胞が産生したアイジーイーが肥満細胞、マスト細胞、表面に結合し、再度抗原が来ると肥満細胞が脱顆粒します。",
+      "say": "肥満細胞が関わります。典型的な反応では、アレルギーの原因物質が細胞表面のIgE抗体に結び付きます。放出されたヒスタミンなどが、血圧低下や気道の狭まりを引き起こします。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。ビー細胞は形質細胞となってアイジーイーを産生する点で関与しますが、ショックを直接起こす実行細胞は肥満細胞であり、直接関与するのは肥満細胞とされます。",
+      "say": "1番のB細胞は抗体を作る細胞につながります。ここでは反応を急に引き起こす物質を放出する肥満細胞が答えです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。好中球は急性炎症で細菌などを貪食する細胞です。アイ型アレルギーの主役ではありません。",
+      "say": "2番の好中球は、主に細菌などを取り込んで処理します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -163,7 +163,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。エヌケー細胞はウイルス感染細胞や腫瘍細胞を傷害する自然免疫細胞で、アナフィラキシーには関与しません。",
+      "say": "3番のNK細胞は、ウイルスに感染した細胞や、一部のがん細胞を攻撃します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -171,7 +171,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。マクロファージは貪食と抗原提示を行う細胞で、アナフィラキシーの直接の実行細胞ではありません。",
+      "say": "5番のマクロファージは、異物や傷んだ細胞を取り込む働きが中心です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -179,7 +179,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "ヒスタミンなどの化学伝達物質が放出され、血管拡張、血管透過性亢進、気管支収縮が起こり、血圧が低下します。",
+      "say": "アナフィラキシーでは、血管が広がり、血管から液体が漏れやすくなるため血圧が下がります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -189,15 +189,15 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "B 細胞",
-      "error_span": "B 細胞",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "好中球",
-      "error_span": "好中球",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-12"
     },
@@ -205,8 +205,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "NK 細胞",
-      "error_span": "NK 細胞",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -214,15 +214,15 @@
       "verdict": "correct",
       "judgement_span": "肥満細胞",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "マクロファージ",
-      "error_span": "マクロファージ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     }
   ],
@@ -246,6 +246,28 @@
       "literal": "IgE",
       "meaning": "英字・式・略語の読み",
       "reading": "アイジーイー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "急なアレルギー反応の流れ",
+      "caption": "典型的なIgEを介する反応",
+      "rows": [
+        [
+          "原因物質",
+          "肥満細胞表面のIgEに結び付く"
+        ],
+        [
+          "肥満細胞",
+          "ヒスタミンなどを放出する"
+        ],
+        [
+          "全身の反応",
+          "血圧低下や気道の狭まり"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

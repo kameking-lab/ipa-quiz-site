@@ -142,7 +142,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。車椅子駆動の際に左側によくぶつかるです。",
+      "say": "正解は3番。車椅子を動かすと、左側にぶつかりやすくなります。",
       "transform_codes": [
         "label"
       ],
@@ -152,7 +152,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "右頭頂葉の脳梗塞と、別冊のビーアイティー通常検査32割る146点から左半側空間無視が示唆される。これは視力だけの障害ではなく、左側の刺激に注意を向け、探索して行動することが難しい状態です。車椅子駆動では左側の障害物を見落として衝突しやすい。食事でも残しやすいのは皿の左側であり、右側ではない。",
+      "say": "車椅子で左側にぶつかるという選択肢です。右頭頂葉を損傷し、別冊の半側空間無視検査も低得点です。左の空間に注意を向けにくく、左の壁や家具に気づきにくくなります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -160,7 +160,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。左半側空間無視で見落としやすいのは皿の左側の食物です。右頭頂葉病変の症例に対し、皿の右側を残すという左右の対応は逆です。",
+      "say": "1番の皿の右側に食べ物を残すという内容です。この症例で見落としやすいのは皿の左側です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -168,7 +168,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。左片麻痺と左半側空間無視があるため、左側の確認や左側を介した起き上がりには困難が生じうる。左側からの起き上がりが容易だと判断できる情報はない。",
+      "say": "2番は左側から起き上がりやすいとします。左側に気づきにくく、左片麻痺もあるため、この所見からそう言えません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -176,7 +176,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。左側からの呼びかけや誘導を見落としやすいのが左半側空間無視です。左側から誘導すれば反応が良いと一律に考えず、気づきやすい位置から注意を促す工夫が必要です。",
+      "say": "4番は左からの誘導に反応しやすいとします。左からの声や身ぶりは見落とされやすくなります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -184,7 +184,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。周囲の刺激が多いと注意が分散しやすいが、その結果として無視側の左へ自然に注意が向きやすくなるわけではない。右側への偏りや左側の見落としが問題となる。",
+      "say": "5番は人が多いと左へ注意がそれるという内容です。競い合う刺激が多い場面でも、注意は右に偏りやすくなります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -192,7 +192,7 @@
       "id": "summary-16",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "麻痺の程度だけで移動の安全性を判断せず、左側への探索、車椅子と周囲との位置関係、移乗時の注意などを確認する。",
+      "say": "右頭頂葉の損傷で左側へ注意を向けにくいと、食事や移動で左側を見落とします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -202,16 +202,16 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "皿の右側の食物を残す。",
-      "error_span": "皿の右側の食物を残す。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "左側からが起き上がりやすい。",
-      "error_span": "左側からが起き上がりやすい。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -219,23 +219,23 @@
       "verdict": "correct",
       "judgement_span": "車椅子駆動の際に左側によくぶつかる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "介助者が左側から誘導すると反応が良い。",
-      "error_span": "介助者が左側から誘導すると反応が良い。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "作業療法室で人が多いと左側へ注意がそれる。",
-      "error_span": "作業療法室で人が多いと左側へ注意がそれる。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-15"
     }
   ],
@@ -265,6 +265,28 @@
       "source": [
         "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-09b_02.pdf"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "左の空間を見落とす",
+      "caption": "脳梗塞の部位と生活の動作をつなぐ",
+      "rows": [
+        [
+          "病変",
+          "右頭頂葉"
+        ],
+        [
+          "検査",
+          "BIT通常検査 32点（満点146点）"
+        ],
+        [
+          "動作",
+          "左の障害物に車椅子をぶつける"
+        ]
+      ],
+      "after_segment": "reason-11"
     }
   ]
 }

@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。針筋電図です。",
+      "say": "正解は3番。針筋電図で、筋肉につながる運動神経の障害を調べます。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "筋萎縮性側索硬化症、エーエルエス、は上位、下位運動ニューロンが障害される疾患です。針筋電図では、脱神経所見、線維自発電位や陽性鋭波、と、慢性の神経原性変化を広範囲の筋で確認できます。",
+      "say": "針筋電図は、筋肉に細い電極を入れ、筋の電気活動を記録します。ALSでは、運動神経が働かなくなった痕跡や、残った神経が補った痕跡が、複数の部位で見つかります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。エスピーイーシーティー、は脳血流などを評価する検査です。エーエルエス、の診断に特異的ではありません。誤りです。",
+      "say": "1番のSPECTは、脳の血流などの分布を画像にする検査です。筋の電気的な変化は記録しません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。頭部シーティーでは、エーエルエス、に特異的な所見は得られません。他疾患の除外には有用ですが、診断に最も有用とはいえず、誤りです。",
+      "say": "2番の頭部CTは、出血や脳の構造の異常を調べる画像検査です。各部位の運動神経の障害を筋から直接測れません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -163,7 +163,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。頸部超音波は血管や甲状腺などの評価に用いる検査で、運動ニューロンの障害は評価できません。誤りです。",
+      "say": "4番の頸部超音波は、首の組織や血管などを調べます。全身の筋で神経の障害を確かめる検査ではありません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -171,7 +171,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。体性感覚誘発電位は感覚経路を評価する検査です。エーエルエス、では感覚系は基本的に保たれるため、診断の決め手になりません。誤りです。",
+      "say": "5番の体性感覚誘発電位は、刺激が感覚の経路を伝わる様子を記録します。ALSで主に障害されるのは運動の経路です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -179,7 +179,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "診断に最も有用な検査です。",
+      "say": "針筋電図を複数の部位で行うと、運動神経の障害が広がっているかを確認できます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -189,16 +189,16 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "SPECT",
-      "error_span": "SPECT",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "頭部CT",
-      "error_span": "頭部CT",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -206,23 +206,23 @@
       "verdict": "correct",
       "judgement_span": "針筋電図",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "頸部超音波",
-      "error_span": "頸部超音波",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "体性感覚誘発電位",
-      "error_span": "体性感覚誘発電位",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     }
   ],
@@ -242,5 +242,6 @@
       "meaning": "英字・式・略語の読み",
       "reading": "エーエルエス"
     }
-  ]
+  ],
+  "visuals": null
 }

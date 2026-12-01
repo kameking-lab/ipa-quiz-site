@@ -141,7 +141,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。2.67です。",
+      "say": "正解は4番。陽性尤度比は、四捨五入して2.67です。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "陽性尤度比は、感度を、1から特異度を引いた値で割って求めます。1から0.7を引くと0.3です。",
+      "say": "感度0.8は病気がある人の陽性率です。特異度0.7は病気がない人の陰性率です。病気がない人の陽性率は、1から0.7を引いて0.3です。0.8を0.3で割り、小数第3位を四捨五入します。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -159,7 +159,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。0.38に近い値は、陰性尤度比、1ひく0.8、割る、0.7、イコール、0.29、などと混同した値です。陽性尤度比ではない。",
+      "say": "1番の0.38は、約0.3を0.8で割った値です。病気がある人の陽性率が分子に来ます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -167,7 +167,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。0.88は、感度と特異度から誤った式で得られる値です。正しい式は感度、割る、1、マイナス、特異度、です。",
+      "say": "2番の0.88は0.7を0.8で割った値です。分母にも分子にも、病気がない人の陽性率が入っていません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -175,7 +175,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。1.14は0.8、割る、0.7、の値です。分母を特異度そのものにした誤りである。",
+      "say": "3番の1.14は0.8を0.7で割った値です。0.7は病気がない人の陰性率です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -183,7 +183,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。3.50は0.7、割る、0.2、のように、感度と特異度を取り違えた計算の値です。",
+      "say": "5番の3.50は0.7を0.2で割った値です。0.2は病気がある人で陰性になる割合です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -191,7 +191,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "0.8を0.3で割ると、約2.7になります。",
+      "say": "陽性尤度比は、病気の人の陽性率を、病気がない人の陽性率で割ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -201,23 +201,23 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "0.38",
-      "error_span": "0.38",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "0.88",
-      "error_span": "0.88",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "1.14",
-      "error_span": "1.14",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-13"
     },
@@ -226,14 +226,14 @@
       "verdict": "correct",
       "judgement_span": "2.67",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "3.50",
-      "error_span": "3.50",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-14"
     }
@@ -258,6 +258,36 @@
       "literal": "−",
       "meaning": "記号の読み",
       "reading": "マイナス"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "陽性尤度比を計算",
+      "caption": "両方とも陽性になる率で比べる",
+      "rows": [
+        [
+          "病気ありで陽性",
+          "感度 0.8"
+        ],
+        [
+          "病気なしで陽性",
+          "1 − 0.7 ＝ 0.3"
+        ],
+        [
+          "陽性尤度比",
+          "0.8 ÷ 0.3 ≒ 2.67"
+        ]
+      ],
+      "pinned_numbers": [
+        "0.8",
+        "0.7",
+        "1",
+        "0.3",
+        "2.67"
+      ],
+      "progressive": true,
+      "after_segment": "reason-10"
     }
   ]
 }

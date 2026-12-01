@@ -131,7 +131,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。活動と休息のバランスを考慮したプログラムを行う、という記述です。",
+      "say": "正解は5番。疲れの程度に合わせ、活動と休息を組み合わせます。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "術後で抗がん剤治療中の患者には倦怠感と筋力低下があり、まず現在の体力に合わせて必要な活動を続けられるよう支援する。パウチ交換などのセルフケアを、姿勢、手順、物品配置、休息の取り方を工夫して練習する。長期的な復職の希望は尊重しつつ、初期には日々の活動と休息を調整し、過負荷を避けて廃用も防ぐ。活動を全面的に止めるのでも、本人の状態を無視して高負荷を与えるのでもない。",
+      "say": "活動と休息のバランスを取るプログラムが適切です。抗がん剤治療中で、疲れやすく脚力も落ちています。人工肛門の袋を交換する練習も、座って行うなど負担を調整できます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。抗がん剤治療中で倦怠感、筋力低下がある初期段階に、高負荷の持久力訓練を一律に行うのは適切でない。症状や全身状態を評価し、本人が続けられる負荷に調整する。",
+      "say": "1番の高負荷の持久力訓練は、疲労が強く歩行も見守りが必要な初期には負担が大き過ぎます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -157,7 +157,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。食事量を理由なく半分に減らすと、低栄養や筋力低下を悪化させるおそれがある。摂取に問題があれば医師、管理栄養士と連携し、必要な栄養を確保する。",
+      "say": "2番の食事量を半分にする助言には根拠がありません。食事の問題は治療や栄養の担当者と確認します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -165,7 +165,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。人工肛門管理は看護師と連携するが、作業療法士もパウチ交換の手順、姿勢、巧緻動作、物品配置などのセルフケア遂行を支援できる。看護師へ全面的に任せる対応は不適切です。",
+      "say": "3番は人工肛門の自己管理を看護師だけに任せる内容です。作業療法でも物品の配置や手順の練習を支えます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -173,7 +173,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。職場の評価は復職準備の過程で重要だが、初期には倦怠感を調整しセルフケアを安定させる支援が優先される。早期復職を前提に現地評価を先行する段階ではない。",
+      "say": "4番の職場の現地評価は復職の計画に役立ちます。初期に優先するのは、病棟の生活に必要な活動です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -181,7 +181,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "栄養やストーマ管理は他職種と協力する。",
+      "say": "復職を見据えながら、まず無理のない活動量で歩行やパウチ交換を練習します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -190,33 +190,33 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "高負荷の持久力訓練を行う。",
-      "error_span": "高負荷の持久力訓練を行う。",
-      "reason_mode": "detailed",
+      "judgement_span": "高負荷",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "食事摂取量を半分に減らすように助言する。",
-      "error_span": "食事摂取量を半分に減らすように助言する。",
-      "reason_mode": "detailed",
+      "judgement_span": "半分に減らす",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "人工肛門の自己管理指導は看護師に任せる。",
-      "error_span": "人工肛門の自己管理指導は看護師に任せる。",
-      "reason_mode": "detailed",
+      "judgement_span": "看護師に任せる",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "早期復職に向けて作業環境の現地評価を行う。",
-      "error_span": "早期復職に向けて作業環境の現地評価を行う。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     },
     {
@@ -224,8 +224,9 @@
       "verdict": "correct",
       "judgement_span": "活動と休息のバランスを考慮したプログラムを行う。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     }
-  ]
+  ],
+  "visuals": null
 }

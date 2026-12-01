@@ -131,7 +131,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ビタミンビー1です。",
+      "say": "正解は2番。糖からエネルギーを取り出すのに必要なビタミンB1です。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ビタミンビー1、チアミン、は、糖代謝に必要な補酵素の成分です。欠乏すると、中枢神経ではウェルニッケ、脳症、眼球運動障害、運動失調、意識障害、が起こり、ケーオーアールエスエーケーオーエフエフ、症候群に進むこともあります。末梢神経では脚気が起こります。",
+      "say": "ビタミンB1の不足では、ウェルニッケ脳症が起こることがあります。糖を使ってエネルギーを作る反応が進みにくくなり、意識、目の動き、歩行の異常が現れます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。欠乏すると夜盲症や角膜乾燥症が起こります。",
+      "say": "1番のビタミンAが不足すると、暗い所で見えにくい夜盲や角膜の異常が起きます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -157,7 +157,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。欠乏すると壊血病が起こります。",
+      "say": "3番のビタミンCの不足では、皮膚や血管などを支えるコラーゲンが作られにくくなり、壊血病が起きます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -165,7 +165,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。欠乏すると、小児ではくる病、成人では骨軟化症が起こります。",
+      "say": "4番のビタミンDの不足では、骨にカルシウムを取り込みにくくなり、くる病や骨軟化症が起きます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -173,7 +173,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。欠乏すると出血傾向が出ます。",
+      "say": "5番のビタミンKの不足では、血を固める働きが弱まり、出血しやすくなります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -181,7 +181,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "したがって2が正解です。",
+      "say": "ビタミンB1が足りないと、特に脳の働きが落ち、意識や目の動きなどに異常が起きます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -191,7 +191,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ビタミンA",
-      "error_span": "ビタミンA",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-11"
     },
@@ -200,14 +200,14 @@
       "verdict": "correct",
       "judgement_span": "ビタミンB1",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ビタミンC",
-      "error_span": "ビタミンC",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-12"
     },
@@ -215,7 +215,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ビタミンD",
-      "error_span": "ビタミンD",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-13"
     },
@@ -223,7 +223,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ビタミンK",
-      "error_span": "ビタミンK",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-14"
     }
@@ -263,6 +263,32 @@
       "literal": "Korsakoff",
       "meaning": "英字・式・略語の読み",
       "reading": "ケーオーアールエスエーケーオーエフエフ"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "ビタミンが足りないとき",
+      "caption": "どの組織の働きが影響を受けるか",
+      "rows": [
+        [
+          "B1",
+          "脳のエネルギー不足、ウェルニッケ脳症"
+        ],
+        [
+          "A",
+          "暗い所で見えにくくなる"
+        ],
+        [
+          "D",
+          "骨が硬くなりにくい"
+        ],
+        [
+          "K",
+          "出血しやすくなる"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }
