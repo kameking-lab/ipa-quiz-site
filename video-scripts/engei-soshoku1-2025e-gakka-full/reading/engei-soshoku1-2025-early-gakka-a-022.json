@@ -1,0 +1,150 @@
+{
+  "question_id": "engei-soshoku1-2025-early-gakka-a-022",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B01-%E5%9C%92%E8%8A%B8%E8%A3%85%E9%A3%BE%EF%BC%88%E5%AE%A4%E5%86%85%E5%9C%92%E8%8A%B8%E8%A3%85%E9%A3%BE%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B01-%E5%9C%92%E8%8A%B8%E8%A3%85%E9%A3%BE%EF%BC%88%E5%AE%A4%E5%86%85%E5%9C%92%E8%8A%B8%E8%A3%85%E9%A3%BE%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "わい化剤を使用したハイビスカスは、節間が詰まるが、花の大きさは変わらない。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "この記述は正しいか、誤りか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。ハイビスカスの草姿。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エー群22番。わい化剤を使用したハイビスカスは、節間が詰まるが、花の大きさは変わらない。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいか、誤りか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる。正しいです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "わい化剤を使うと、節と節の間隔が短くなり、株の姿がコンパクトになります。本問の条件では、花の大きさは変わらないとしています。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "節と節の間隔と花の大きさは、別々の変化として捉えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "わい化剤を使用したハイビスカスは、節間が詰まるが、花の大きさは変わらない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "わい化剤を使用したハイビスカスは、節間が詰まるが、花の大きさは変わらない。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A群 22",
+      "meaning": "公式問題用紙の群と問番号",
+      "reading": "エー群22番"
+    },
+    {
+      "literal": "○",
+      "meaning": "真偽法で正しい記述を選ぶ記号",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "真偽法で誤っている記述を選ぶ記号",
+      "reading": "ばつ"
+    }
+  ]
+}
