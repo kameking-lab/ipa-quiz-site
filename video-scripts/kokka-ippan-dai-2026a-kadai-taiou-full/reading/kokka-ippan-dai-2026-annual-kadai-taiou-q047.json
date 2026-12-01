@@ -269,7 +269,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。オー、アール、エイチの順です。",
+      "say": "正解は3番。オー、アール、エイチです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -280,7 +280,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ひらがなのねは手引エーの3行4列です。手引ビーの下に1マス移った4行4列はオーです。ひらがなのちは手引エーの1行3列です。手引ビーの左に1マス移った1行2列はアールです。ひらがなのこは手引エーの4行3列です。手引ビーの左に1マス移った4行2列はエイチです。",
+      "say": "3番はオー、アール、エイチです。ねは3行4列から下へ進み、ビーの4行4列のオーです。ちは1行3列から左で、1行2列のアールです。こは4行3列から左で、4行2列のエイチです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -292,7 +292,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "線があるときは、手引ビーの対応位置から線の方向に1マス移ります。",
+      "say": "左に動く2文字は、どちらも2列に着きます。異なる行の文字を読みます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -304,7 +304,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "OPH",
-      "error_span": "OPH",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -312,7 +312,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "OPY",
-      "error_span": "OPY",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -328,7 +328,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ORP",
-      "error_span": "ORP",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -336,7 +336,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ORQ",
-      "error_span": "ORQ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -381,6 +381,28 @@
       "literal": "Q",
       "meaning": "英字の記号または略語",
       "reading": "キュー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "ちとこは別の行で左へ",
+      "rows": [
+        [
+          "ね：下",
+          "3行4列 → 4行4列のO"
+        ],
+        [
+          "ち：左",
+          "1行3列 → 1行2列のR"
+        ],
+        [
+          "こ：左",
+          "4行3列 → 4行2列のH"
+        ]
+      ],
+      "caption": "同じ2列でも1行はR、4行はH"
     }
   ]
 }

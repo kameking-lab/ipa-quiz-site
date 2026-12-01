@@ -283,7 +283,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。白抜きの星です。",
+      "say": "正解は1番。6行の6列にあるテは、白抜きの星です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -294,7 +294,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "6行と6列が交わる欄は、カタカナのテです。これは片仮名に当たり、分類表では白抜きの星です。",
+      "say": "1番は白抜きの星です。指定は6行、6列です。列番号の6は左から6つ目、つまり右端にあります。6行の右端は、カタカナのテです。カタカナを示す白抜きの星を選びます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -306,7 +306,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "手引で読み取った文字や数値を分類し、その分類に対応する記号を答えます。",
+      "say": "列番号の並びは不規則ですが、この問の6列は表の右端です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -319,14 +319,14 @@
       "verdict": "correct",
       "judgement_span": "☆",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "■",
-      "error_span": "■",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -334,7 +334,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "＊",
-      "error_span": "＊",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -342,7 +342,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "※",
-      "error_span": "※",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -350,7 +350,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "◎",
-      "error_span": "◎",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -390,6 +390,28 @@
       "literal": "＊",
       "meaning": "奇数の分類記号",
       "reading": "アスタリスク"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "最下段の右端を分類",
+      "rows": [
+        [
+          "6行・6列",
+          "6行目、列番号6は右端"
+        ],
+        [
+          "交点にある文字",
+          "テ"
+        ],
+        [
+          "片仮名の記号",
+          "☆"
+        ]
+      ],
+      "caption": "英字のTではなく片仮名のテ"
     }
   ]
 }

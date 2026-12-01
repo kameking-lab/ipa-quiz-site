@@ -283,7 +283,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。黒いひし形です。",
+      "say": "正解は2番。68を表す記号は黒いひし形です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -294,7 +294,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "5行と2列が交わる欄は、68です。これは偶数に当たり、分類表では黒いひし形です。",
+      "say": "2番は黒いひし形です。指定の5行は上から4段目です。列は数字の順なので、2列は左から2つ目です。そこは68で、8で終わるので偶数です。偶数には黒いひし形を選びます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -306,7 +306,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "手引で読み取った文字や数値を分類し、その分類に対応する記号を答えます。",
+      "say": "5行の位置を確認して、左から2つ目を読んだ後で、偶数かどうか確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -318,7 +318,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "▽",
-      "error_span": "▽",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -327,14 +327,14 @@
       "verdict": "correct",
       "judgement_span": "◆",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "○",
-      "error_span": "○",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -342,7 +342,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "?",
-      "error_span": "?",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -350,7 +350,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "!",
-      "error_span": "!",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -400,6 +400,28 @@
       "literal": "?",
       "meaning": "奇数の分類記号",
       "reading": "疑問符"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "5行・2列の68を読む",
+      "rows": [
+        [
+          "5行の位置",
+          "上から4段目"
+        ],
+        [
+          "2列との交点",
+          "68"
+        ],
+        [
+          "1の位が8で偶数",
+          "◆"
+        ]
+      ],
+      "caption": "5行を上から5番目と読み違えない"
     }
   ]
 }

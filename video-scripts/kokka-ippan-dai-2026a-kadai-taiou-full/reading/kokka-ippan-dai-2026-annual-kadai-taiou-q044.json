@@ -282,7 +282,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。オー、キュー、ユーの順です。",
+      "say": "正解は5番。オー、キュー、ユーです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -293,7 +293,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "ひらがなのこは手引エーの4行3列です。手引ビーの右に1マス移った4行4列はオーです。ひらがなのみは手引エーの2行4列です。手引ビーの上に1マス移った1行4列はキューです。ひらがなのあは手引エーの1行1列です。手引ビーの下に1マス移った2行1列はユーです。",
+      "say": "5番は、オー、キュー、ユーです。こは4行3列から右で、ビーの4行4列のオーです。みは2行4列から上へ移り、1行4列のキューです。あは1行1列から下へ動き、2行1列のユーになります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -305,7 +305,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "線があるときは、手引ビーの対応位置から線の方向に1マス移ります。",
+      "say": "はじめの2文字は同じ4列に着きますが、行が違うので答えの文字も違います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -317,7 +317,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "OQC",
-      "error_span": "OQC",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -325,7 +325,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "OQF",
-      "error_span": "OQF",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -333,7 +333,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "OQN",
-      "error_span": "OQN",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -341,7 +341,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "OQR",
-      "error_span": "OQR",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -404,6 +404,28 @@
       "literal": "OQU",
       "meaning": "英字の記号または略語",
       "reading": "オーキューユー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "4列の上と下で異なる文字を読む",
+      "rows": [
+        [
+          "こ：右",
+          "4行3列 → 4行4列のO"
+        ],
+        [
+          "み：上",
+          "2行4列 → 1行4列のQ"
+        ],
+        [
+          "あ：下",
+          "1行1列 → 2行1列のU"
+        ]
+      ],
+      "caption": "「こ」と「み」は同じ4列でも行が異なる"
     }
   ]
 }

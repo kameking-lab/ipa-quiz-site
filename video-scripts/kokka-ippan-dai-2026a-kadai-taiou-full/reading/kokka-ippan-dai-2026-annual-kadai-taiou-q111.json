@@ -348,7 +348,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。ドル記号です。",
+      "say": "正解は3番。カタカナのホに対応するドル記号です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -359,7 +359,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3行と5列が交わる欄は、カタカナのホです。これは片仮名に当たり、分類表ではドル記号です。",
+      "say": "行の見出しが3の段を見つけ、その段の左から5番目を読みます。カタカナのホなので、分類表のドル記号に対応します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -371,7 +371,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "手引で読み取った文字や数値を分類し、その分類に対応する記号を答えます。",
+      "say": "3行の5列はカタカナのホなので、カタカナの記号を選びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -383,7 +383,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "@",
-      "error_span": "@",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -391,7 +391,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "#",
-      "error_span": "#",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -400,14 +400,14 @@
       "verdict": "correct",
       "judgement_span": "$",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "◇",
-      "error_span": "◇",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -415,7 +415,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "■",
-      "error_span": "■",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -460,6 +460,28 @@
       "literal": "#",
       "meaning": "奇数の分類記号",
       "reading": "シャープ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "3行・5列を引く",
+      "rows": [
+        [
+          "行と列",
+          "3行・5列"
+        ],
+        [
+          "交点",
+          "ホ"
+        ],
+        [
+          "カタカナ",
+          "$"
+        ]
+      ],
+      "caption": "ドル記号"
     }
   ]
 }

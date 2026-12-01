@@ -269,7 +269,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。ユー、ティー、エスの順です。",
+      "say": "正解は5番。ユー、ティー、エスです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -280,7 +280,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "ひらがなのやは手引エーの2行2列です。手引ビーの右に1マス移った2行3列はユーです。ひらがなのちは手引エーの4行2列です。手引ビーの左に1マス移った4行1列はティーです。ひらがなのすは手引エーの3行3列です。手引ビーの下に1マス移った4行3列はエスです。",
+      "say": "やは2行2列の右隣、2行3列でユー。ちは4行2列の左隣、4行1列でティー。すは3行3列の真下、4行3列でエスです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -292,7 +292,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "線があるときは、手引ビーの対応位置から線の方向に1マス移ります。",
+      "say": "右、左、下へそれぞれ1マス動いて、ユー、ティー、エスを取ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -304,7 +304,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "UTB",
-      "error_span": "UTB",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -312,7 +312,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "UTC",
-      "error_span": "UTC",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -320,7 +320,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "UTF",
-      "error_span": "UTF",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -328,7 +328,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "UTM",
-      "error_span": "UTM",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -386,6 +386,28 @@
       "literal": "UTS",
       "meaning": "英字の記号または略語",
       "reading": "ユーティーエス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "や・ち・すの移動先",
+      "rows": [
+        [
+          "や →",
+          "2行2列 → 2行3列 U"
+        ],
+        [
+          "ち ←",
+          "4行2列 → 4行1列 T"
+        ],
+        [
+          "す ↓",
+          "3行3列 → 4行3列 S"
+        ]
+      ],
+      "caption": "U・T・S"
     }
   ]
 }

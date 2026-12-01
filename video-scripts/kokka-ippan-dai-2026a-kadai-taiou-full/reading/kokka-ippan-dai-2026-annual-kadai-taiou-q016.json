@@ -282,7 +282,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。エフ、エックス、ダブリューの順です。",
+      "say": "正解は5番。エフ、エックス、ダブリューです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -293,7 +293,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "ひらがなのふは手引エーの4行3列です。手引ビーの左に1マス移った4行2列はエフです。ひらがなのねは手引エーの1行3列です。手引ビーの右に1マス移った1行4列はエックスです。ひらがなのえは手引エーの3行4列です。手引ビーの上に1マス移った2行4列はダブリューです。",
+      "say": "5番は、エフ、エックス、ダブリューです。ふは4行3列で、左へ移り、ビーの4行2列のエフです。ねは1行3列から右で、1行4列のエックスです。えは3行4列から上なので、2行4列のダブリューになります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -305,7 +305,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "線があるときは、手引ビーの対応位置から線の方向に1マス移ります。",
+      "say": "右か左の線なら行を保ち、上の線なら列を保って読みます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -317,7 +317,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "DNO",
-      "error_span": "DNO",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -325,7 +325,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "DOT",
-      "error_span": "DOT",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -333,7 +333,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "FLO",
-      "error_span": "FLO",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -341,7 +341,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "FNF",
-      "error_span": "FNF",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -399,6 +399,28 @@
       "literal": "FXW",
       "meaning": "英字の記号または略語",
       "reading": "エフエックスダブリュー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "ふ・ね・えの到着マス",
+      "rows": [
+        [
+          "ふ：左",
+          "4行3列 → 4行2列のF"
+        ],
+        [
+          "ね：右",
+          "1行3列 → 1行4列のX"
+        ],
+        [
+          "え：上",
+          "3行4列 → 2行4列のW"
+        ]
+      ],
+      "caption": "「ね」と「え」は同じ4列でも着く行が違う"
     }
   ]
 }

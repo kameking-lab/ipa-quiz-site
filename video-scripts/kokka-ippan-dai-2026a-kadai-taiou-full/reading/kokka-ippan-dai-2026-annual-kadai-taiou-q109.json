@@ -282,7 +282,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エス、ユー、ビーの順です。",
+      "say": "正解は3番。エス、ユー、ビーです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -293,7 +293,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ひらがなのよは手引エーの1行2列です。手引ビーの左に1マス移った1行1列はエスです。ひらがなのなは手引エーの2行3列です。手引ビーの右に1マス移った2行4列はユーです。ひらがなのちは手引エーの4行1列です。手引ビーの上に1マス移った3行1列はビーです。",
+      "say": "よは1行2列から左へ動き、1行1列でエス。なは2行3列から右へ動き、2行4列でユー。ちは4行1列から上へ動き、3行1列でビーです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -305,7 +305,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "線があるときは、手引ビーの対応位置から線の方向に1マス移ります。",
+      "say": "手引ビーの1行1列、2行4列、3行1列を順に読む組です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -317,7 +317,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "SAU",
-      "error_span": "SAU",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -325,7 +325,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "SAZ",
-      "error_span": "SAZ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -341,7 +341,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "SUR",
-      "error_span": "SUR",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -349,7 +349,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "SUQ",
-      "error_span": "SUQ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -389,6 +389,28 @@
       "literal": "Q",
       "meaning": "英字の記号または略語",
       "reading": "キュー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "よ・な・ちの移動先",
+      "rows": [
+        [
+          "よ ←",
+          "1行2列 → 1行1列 S"
+        ],
+        [
+          "な →",
+          "2行3列 → 2行4列 U"
+        ],
+        [
+          "ち ↑",
+          "4行1列 → 3行1列 B"
+        ]
+      ],
+      "caption": "S・U・B"
     }
   ]
 }

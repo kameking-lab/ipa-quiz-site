@@ -282,7 +282,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。ジェー、エー、エイチの順です。",
+      "say": "正解は3番。ジェー、エー、エイチです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -293,7 +293,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ひらがなのくは手引エーの3行2列です。手引ビーの上に1マス移った2行2列はジェーです。ひらがなのなは手引エーの2行3列です。手引ビーの下に1マス移った3行3列はエーです。ひらがなのけは手引エーの1行1列です。手引ビーの右に1マス移った1行2列はエイチです。",
+      "say": "くは3行2列の上、2行2列でジェー。なは2行3列の下、3行3列でエー。けは1行1列の右、1行2列でエイチです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -305,7 +305,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "線があるときは、手引ビーの対応位置から線の方向に1マス移ります。",
+      "say": "くを上、なを下、けを右に1マス動かした先の文字を順に取ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -317,7 +317,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "RAH",
-      "error_span": "RAH",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -325,7 +325,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "RAU",
-      "error_span": "RAU",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -341,7 +341,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "JAU",
-      "error_span": "JAU",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -349,7 +349,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "JAW",
-      "error_span": "JAW",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -394,6 +394,28 @@
       "literal": "W",
       "meaning": "英字の記号または略語",
       "reading": "ダブリュー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "く・な・けの移動先",
+      "rows": [
+        [
+          "く ↑",
+          "3行2列 → 2行2列 J"
+        ],
+        [
+          "な ↓",
+          "2行3列 → 3行3列 A"
+        ],
+        [
+          "け →",
+          "1行1列 → 1行2列 H"
+        ]
+      ],
+      "caption": "J・A・H"
     }
   ]
 }

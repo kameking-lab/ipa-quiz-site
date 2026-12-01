@@ -162,7 +162,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エーは足し算、ビーは割り算です。",
+      "say": "正解は3番。足す記号をエーに、割る記号をビーに入れます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -173,7 +173,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "6割る2は3です。左辺は2足す9で11、右辺は6割る2足す8で11となり、等式が成り立ちます。",
+      "say": "3番は、左のエーが足し算で、右のビーが割り算です。条件は、左で2と9をつなぎ、右で6と2をつないで8を足すことです。左は2足す9で11です。右は6を2で割って3にし、8を足すと同じ11です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -185,7 +185,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "掛け算と割り算を先に、足し算と引き算はその後に計算します。",
+      "say": "割り算と足し算が並んだときは、割り算を先に済ませます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -197,7 +197,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "A：－、B：＋",
-      "error_span": "A：－、B：＋",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -205,7 +205,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "A：－、B：×",
-      "error_span": "A：－、B：×",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -221,7 +221,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "A：－、B：÷",
-      "error_span": "A：－、B：÷",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -229,7 +229,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "A：＋、B：－",
-      "error_span": "A：＋、B：－",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -294,6 +294,33 @@
       "literal": "＝",
       "meaning": "演算記号",
       "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "右側は割り算を先に",
+      "rows": [
+        [
+          "左側の足し算",
+          "2 + 9 = 11"
+        ],
+        [
+          "右側の割り算",
+          "6 / 2 = 3"
+        ],
+        [
+          "右側の足し算",
+          "3 + 8 = 11"
+        ]
+      ],
+      "caption": "Aは＋、Bは割り算",
+      "pinned_numbers": [
+        "左側　2 □ 9",
+        "右側　6 □ 2 + 8"
+      ],
+      "progressive": true
     }
   ]
 }

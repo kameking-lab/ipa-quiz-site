@@ -282,7 +282,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。アール、エイチ、キューの順です。",
+      "say": "正解は2番。アール、エイチ、キューです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -293,7 +293,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ひらがなのりは手引エーの3行1列です。手引ビーの右に1マス移った3行2列はアールです。ひらがなのすは手引エーの1行3列です。手引ビーの左に1マス移った1行2列はエイチです。ひらがなのちは手引エーの4行1列です。手引ビーの右に1マス移った4行2列はキューです。",
+      "say": "りは3行1列から右へ進んで3行2列のアール。すは1行3列から左へ進んで1行2列のエイチ。ちは4行1列から右へ進んで4行2列のキューです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -305,7 +305,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "線があるときは、手引ビーの対応位置から線の方向に1マス移ります。",
+      "say": "3文字とも横に動きます。りとちは右、すは左です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -317,7 +317,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "RHM",
-      "error_span": "RHM",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -333,7 +333,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "RMS",
-      "error_span": "RMS",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -341,7 +341,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "RMQ",
-      "error_span": "RMQ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -349,7 +349,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "RMZ",
-      "error_span": "RMZ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -389,6 +389,28 @@
       "literal": "RHQ",
       "meaning": "英字の記号または略語",
       "reading": "アールエイチキュー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "り・す・ちの移動先",
+      "rows": [
+        [
+          "り →",
+          "3行1列 → 3行2列 R"
+        ],
+        [
+          "す ←",
+          "1行3列 → 1行2列 H"
+        ],
+        [
+          "ち →",
+          "4行1列 → 4行2列 Q"
+        ]
+      ],
+      "caption": "R・H・Q"
     }
   ]
 }

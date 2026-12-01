@@ -256,7 +256,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。キュー、ダブリュー、ビーの順です。",
+      "say": "正解は4番。キュー、ダブリュー、ビーです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -267,7 +267,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ひらがなのちは手引エーの4行1列です。手引ビーの右に1マス移った4行2列はキューです。ひらがなのては手引エーの4行4列です。手引ビーの左に1マス移った4行3列はダブリューです。ひらがなのおは手引エーの2行1列です。手引ビーの下に1マス移った3行1列はビーです。",
+      "say": "ちは4行1列から右へ行き、4行2列でキュー。ては4行4列から左へ行き、4行3列でダブリュー。おは2行1列から下へ行き、3行1列でビーです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -279,7 +279,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "線があるときは、手引ビーの対応位置から線の方向に1マス移ります。",
+      "say": "ちとては、同じ4行で逆向きに動かします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -291,7 +291,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "QEB",
-      "error_span": "QEB",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -299,7 +299,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "QEK",
-      "error_span": "QEK",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -307,7 +307,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "QEU",
-      "error_span": "QEU",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -323,7 +323,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "QWW",
-      "error_span": "QWW",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -358,6 +358,28 @@
       "literal": "QWB",
       "meaning": "英字の記号または略語",
       "reading": "キューダブリュービー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "ち・て・おの移動先",
+      "rows": [
+        [
+          "ち →",
+          "4行1列 → 4行2列 Q"
+        ],
+        [
+          "て ←",
+          "4行4列 → 4行3列 W"
+        ],
+        [
+          "お ↓",
+          "2行1列 → 3行1列 B"
+        ]
+      ],
+      "caption": "Q・W・B"
     }
   ]
 }

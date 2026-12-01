@@ -162,7 +162,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。エーは足し算、ビーは掛け算です。",
+      "say": "正解は4番。エーが足し算、ビーが掛け算なら、左右が15です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -173,7 +173,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "2かける3は6です。左辺は7足す8で15、右辺は2かける3足す9で15となり、等式が成り立ちます。",
+      "say": "4番は、エーを足し算、ビーを掛け算にします。条件は、左で7と8をつなぎ、右で2と3をつないで9を足すことです。左は7足す8で15です。右が15になるには、9を足す前が6ならよいです。2かける3で6を作り、9を足すと15です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -185,7 +185,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "掛け算と割り算を先に、足し算と引き算はその後に計算します。",
+      "say": "右側の最後に9を足すので、その直前で作る数にも着目できます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -197,7 +197,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "A：÷、B：－",
-      "error_span": "A：÷、B：－",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -205,7 +205,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "A：＋、B：÷",
-      "error_span": "A：＋、B：÷",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -213,7 +213,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "A：＋、B：－",
-      "error_span": "A：＋、B：－",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -229,7 +229,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "A：×、B：÷",
-      "error_span": "A：×、B：÷",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -299,6 +299,33 @@
       "literal": "＝",
       "meaning": "演算記号",
       "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "右側は6を作って9を足す",
+      "rows": [
+        [
+          "左側",
+          "7 + 8 = 15"
+        ],
+        [
+          "右側で9を足す前",
+          "2 × 3 = 6"
+        ],
+        [
+          "右側の合計",
+          "6 + 9 = 15"
+        ]
+      ],
+      "caption": "左右とも15",
+      "pinned_numbers": [
+        "左側　7 □ 8",
+        "右側　2 □ 3 + 9"
+      ],
+      "progressive": true
     }
   ]
 }

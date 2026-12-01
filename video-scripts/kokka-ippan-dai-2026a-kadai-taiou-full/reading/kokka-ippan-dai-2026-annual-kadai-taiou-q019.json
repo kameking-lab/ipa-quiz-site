@@ -269,7 +269,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。ダブリュー、ピー、キューの順です。",
+      "say": "正解は3番。ダブリューから始まり、ピー、キューと続きます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -280,7 +280,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ひらがなのりは手引エーの1行4列です。手引ビーの下に1マス移った2行4列はダブリューです。ひらがなのさは手引エーの4行2列です。手引ビーの左に1マス移った4行1列はピーです。ひらがなのゆは手引エーの1行2列です。手引ビーの左に1マス移った1行1列はキューです。",
+      "say": "3番はダブリュー、ピー、キューです。りは1行4列から下なので、ビーの2行4列のダブリューです。さは4行2列から左なので、4行1列のピーです。ゆは1行2列から左へ移ります。行が1で、1列のキューになります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -292,7 +292,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "線があるときは、手引ビーの対応位置から線の方向に1マス移ります。",
+      "say": "左へ進む2文字は、同じ列が出発点でも、元の行は別々です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -304,7 +304,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "WFP",
-      "error_span": "WFP",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -312,7 +312,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "WFQ",
-      "error_span": "WFQ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -328,7 +328,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "WPR",
-      "error_span": "WPR",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -336,7 +336,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "WRQ",
-      "error_span": "WRQ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -381,6 +381,28 @@
       "literal": "R",
       "meaning": "英字の記号または略語",
       "reading": "アール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "左に移る「さ」と「ゆ」の行を保つ",
+      "rows": [
+        [
+          "り：下",
+          "1行4列 → 2行4列のW"
+        ],
+        [
+          "さ：左",
+          "4行2列 → 4行1列のP"
+        ],
+        [
+          "ゆ：左",
+          "1行2列 → 1行1列のQ"
+        ]
+      ],
+      "caption": "同じ1列に着いても、行の違いでPとQに分かれる"
     }
   ]
 }

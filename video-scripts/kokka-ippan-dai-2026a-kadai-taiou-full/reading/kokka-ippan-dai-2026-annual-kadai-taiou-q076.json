@@ -269,7 +269,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。シー、シー、ダブリューの順です。",
+      "say": "正解は5番。シー、シー、ダブリューです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -280,7 +280,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "ひらがなのかは手引エーの3行4列です。手引ビーの左に1マス移った3行3列はシーです。ひらがなのいは手引エーの2行3列です。手引ビーの下に1マス移った3行3列はシーです。ひらがなのわは手引エーの1行2列です。手引ビーの右に1マス移った1行3列はダブリューです。",
+      "say": "かは3行4列から左に、いは2行3列から下に進みます。着く先はどちらも3行3列のシー。わは1行2列から右の1行3列に進んでダブリューです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -292,7 +292,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "線があるときは、手引ビーの対応位置から線の方向に1マス移ります。",
+      "say": "別々の出発点から同じ3行3列に着くので、最初の2文字はどちらもシーです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -304,7 +304,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "CBE",
-      "error_span": "CBE",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -312,7 +312,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "CBJ",
-      "error_span": "CBJ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -320,7 +320,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "CBQ",
-      "error_span": "CBQ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -328,7 +328,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "CCE",
-      "error_span": "CCE",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -371,6 +371,28 @@
       "literal": "CCW",
       "meaning": "英字の記号または略語",
       "reading": "シーシーダブリュー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "か・い・わの移動先",
+      "rows": [
+        [
+          "か ←",
+          "3行4列 → 3行3列 C"
+        ],
+        [
+          "い ↓",
+          "2行3列 → 3行3列 C"
+        ],
+        [
+          "わ →",
+          "1行2列 → 1行3列 W"
+        ]
+      ],
+      "caption": "C・C・W"
     }
   ]
 }

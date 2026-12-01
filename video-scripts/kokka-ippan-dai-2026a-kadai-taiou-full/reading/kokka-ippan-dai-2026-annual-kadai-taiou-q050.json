@@ -269,7 +269,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。エックス、ユー、シーの順です。",
+      "say": "正解は4番。エックス、ユー、シーです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -280,7 +280,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ひらがなのみは手引エーの2行4列です。手引ビーの下に1マス移った3行4列はエックスです。ひらがなのあは手引エーの1行1列です。手引ビーの下に1マス移った2行1列はユーです。ひらがなのへは手引エーの1行2列です。手引ビーの右に1マス移った1行3列はシーです。",
+      "say": "4番はエックス、ユー、シーです。みは2行4列から下へ進み、ビーの3行4列のエックスです。あは1行1列から下で、2行1列のユーです。へは1行2列から右へ進んで、1行3列のシーです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -292,7 +292,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "線があるときは、手引ビーの対応位置から線の方向に1マス移ります。",
+      "say": "下へ進むみとあでは行を1つ増やします。最後のへは右なので、列だけを増やします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -304,7 +304,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "XRC",
-      "error_span": "XRC",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -312,7 +312,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "XRF",
-      "error_span": "XRF",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -320,7 +320,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "XRR",
-      "error_span": "XRR",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -336,7 +336,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "XUR",
-      "error_span": "XUR",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -376,6 +376,28 @@
       "literal": "XUC",
       "meaning": "英字の記号または略語",
       "reading": "エックスユーシー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "下への2回と右への1回を区別",
+      "rows": [
+        [
+          "み：下",
+          "2行4列 → 3行4列のX"
+        ],
+        [
+          "あ：下",
+          "1行1列 → 2行1列のU"
+        ],
+        [
+          "へ：右",
+          "1行2列 → 1行3列のC"
+        ]
+      ],
+      "caption": "移動後の文字を元の順番に並べる"
     }
   ]
 }

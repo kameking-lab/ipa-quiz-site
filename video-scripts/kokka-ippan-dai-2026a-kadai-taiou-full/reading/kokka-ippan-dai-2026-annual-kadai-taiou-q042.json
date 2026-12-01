@@ -282,7 +282,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エイチ、ビー、ピーの順です。",
+      "say": "正解は2番。エイチ、ビー、ピーです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -293,7 +293,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ひらがなののは手引エーの4行1列です。手引ビーの右に1マス移った4行2列はエイチです。ひらがなのりは手引エーの3行2列です。手引ビーの左に1マス移った3行1列はビーです。ひらがなのへは手引エーの1行2列です。手引ビーの下に1マス移った2行2列はピーです。",
+      "say": "2番はエイチ、ビー、ピーです。のは4行1列で、右に進んだビーの4行2列がエイチです。りは3行2列から左へ進むので、3行1列のビーです。へは1行2列から下へ移り、2行2列のピーです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -305,7 +305,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "線があるときは、手引ビーの対応位置から線の方向に1マス移ります。",
+      "say": "右と左では行を保ち、下に動くへでは列を保ちます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -317,7 +317,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "HBN",
-      "error_span": "HBN",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -333,7 +333,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "HBQ",
-      "error_span": "HBQ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -341,7 +341,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "HBR",
-      "error_span": "HBR",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -349,7 +349,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "HBY",
-      "error_span": "HBY",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -399,6 +399,28 @@
       "literal": "Y",
       "meaning": "英字の記号または略語",
       "reading": "ワイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "の・り・へを1マスずつ移す",
+      "rows": [
+        [
+          "の：右",
+          "4行1列 → 4行2列のH"
+        ],
+        [
+          "り：左",
+          "3行2列 → 3行1列のB"
+        ],
+        [
+          "へ：下",
+          "1行2列 → 2行2列のP"
+        ]
+      ],
+      "caption": "3文字目は列を2のままにする"
     }
   ]
 }

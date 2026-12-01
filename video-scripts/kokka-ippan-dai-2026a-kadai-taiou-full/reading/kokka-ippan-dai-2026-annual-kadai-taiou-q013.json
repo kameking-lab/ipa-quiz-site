@@ -269,7 +269,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。ダブリュー、エヌ、ダブリューの順です。",
+      "say": "正解は1番。ダブリュー、エヌ、ダブリューです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -280,7 +280,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ひらがなのえは手引エーの3行4列です。手引ビーの上に1マス移った2行4列はダブリューです。ひらがなのかは手引エーの4行4列です。手引ビーの左に1マス移った4行3列はエヌです。ひらがなのりは手引エーの1行4列です。手引ビーの下に1マス移った2行4列はダブリューです。",
+      "say": "1番は、ダブリュー、エヌ、ダブリューです。えは3行4列で、上へ行くとビーの2行4列のダブリューです。かは4行4列から左なので、4行3列のエヌです。りは1行4列から下なので、えと同じ2行4列に着き、ダブリューです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -292,7 +292,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "線があるときは、手引ビーの対応位置から線の方向に1マス移ります。",
+      "say": "上から下へ移る文字と、下から上へ移る文字が、同じ位置に着く場合もあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -312,7 +312,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "WNX",
-      "error_span": "WNX",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -320,7 +320,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "WNZ",
-      "error_span": "WNZ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -328,7 +328,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "WOT",
-      "error_span": "WOT",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -336,7 +336,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "WOR",
-      "error_span": "WOR",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -381,6 +381,28 @@
       "literal": "O",
       "meaning": "英字の記号または略語",
       "reading": "オー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "えとりが同じマスに着く",
+      "rows": [
+        [
+          "え：上",
+          "3行4列 → 2行4列のW"
+        ],
+        [
+          "か：左",
+          "4行4列 → 4行3列のN"
+        ],
+        [
+          "り：下",
+          "1行4列 → 2行4列のW"
+        ]
+      ],
+      "caption": "1文字目と3文字目はともにW"
     }
   ]
 }

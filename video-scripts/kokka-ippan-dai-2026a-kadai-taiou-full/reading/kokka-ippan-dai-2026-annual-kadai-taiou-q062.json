@@ -162,7 +162,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エーは足し算、ビーは掛け算です。",
+      "say": "正解は2番。左は足し算で30、右は掛け算を先にします。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -173,7 +173,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "4かける9は36です。左辺は27足す3で30、右辺は4かける9ひく6で30となり、等式が成り立ちます。",
+      "say": "左は27に3を足して30です。右は先に4かける9で36。その36から6を引くと30になります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -185,7 +185,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "掛け算と割り算を先に、足し算と引き算はその後に計算します。",
+      "say": "右の掛け算で36を出し、6を引くと、左の30と一致します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -197,7 +197,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "A：＋、B：÷",
-      "error_span": "A：＋、B：÷",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -213,7 +213,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "A：＋、B：－",
-      "error_span": "A：＋、B：－",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -221,7 +221,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "A：－、B：＋",
-      "error_span": "A：－、B：＋",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -229,7 +229,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "A：－、B：－",
-      "error_span": "A：－、B：－",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -299,6 +299,33 @@
       "literal": "＝",
       "meaning": "演算記号",
       "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "掛け算が先",
+      "rows": [
+        [
+          "左",
+          "27＋3＝30"
+        ],
+        [
+          "右の途中",
+          "4×9＝36"
+        ],
+        [
+          "右",
+          "36－6＝30"
+        ]
+      ],
+      "caption": "両辺とも30",
+      "pinned_numbers": [
+        "36",
+        "30"
+      ],
+      "progressive": true
     }
   ]
 }

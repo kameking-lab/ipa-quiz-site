@@ -269,7 +269,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エス、エイチ、エーの順です。",
+      "say": "正解は2番。エス、エイチ、エーです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -280,7 +280,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ひらがなのおは手引エーの2行1列です。手引ビーの上に1マス移った1行1列はエスです。ひらがなのけは手引エーの1行1列です。手引ビーの右に1マス移った1行2列はエイチです。ひらがなのみは手引エーの3行4列です。手引ビーの左に1マス移った3行3列はエーです。",
+      "say": "おは2行1列から上の1行1列に進むので、エス。けは1行1列から右の1行2列に進むので、エイチ。みは3行4列から左の3行3列に進むので、エーです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -292,7 +292,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "線があるときは、手引ビーの対応位置から線の方向に1マス移ります。",
+      "say": "エスとエイチは1行の隣り合うマス。最後は3行3列のエーです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -304,7 +304,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "SHT",
-      "error_span": "SHT",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -320,7 +320,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "SHU",
-      "error_span": "SHU",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -328,7 +328,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "SHW",
-      "error_span": "SHW",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -336,7 +336,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "SHZ",
-      "error_span": "SHZ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -386,6 +386,28 @@
       "literal": "Z",
       "meaning": "英字の記号または略語",
       "reading": "ゼット"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "お・け・みの移動先",
+      "rows": [
+        [
+          "お ↑",
+          "2行1列 → 1行1列 S"
+        ],
+        [
+          "け →",
+          "1行1列 → 1行2列 H"
+        ],
+        [
+          "み ←",
+          "3行4列 → 3行3列 A"
+        ]
+      ],
+      "caption": "S・H・A"
     }
   ]
 }

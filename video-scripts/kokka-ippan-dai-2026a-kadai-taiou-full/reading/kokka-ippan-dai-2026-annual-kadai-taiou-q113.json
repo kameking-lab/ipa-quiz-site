@@ -283,7 +283,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ドル記号です。",
+      "say": "正解は2番。カタカナのトを表すドル記号です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -294,7 +294,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "6行と4列が交わる欄は、カタカナのトです。これは片仮名に当たり、分類表ではドル記号です。",
+      "say": "6行は表の一番下ではなく、上から4番目にあります。その行の4列でカタカナのトを取り、分類表ではドル記号を選びます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -306,7 +306,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "手引で読み取った文字や数値を分類し、その分類に対応する記号を答えます。",
+      "say": "6行の左から4番目にあるトはカタカナです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -318,7 +318,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "@",
-      "error_span": "@",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -327,14 +327,14 @@
       "verdict": "correct",
       "judgement_span": "$",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "■",
-      "error_span": "■",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -342,7 +342,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "%",
-      "error_span": "%",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -350,7 +350,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "◇",
-      "error_span": "◇",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -400,6 +400,28 @@
       "literal": "#",
       "meaning": "奇数の分類記号",
       "reading": "シャープ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "6行・4列を引く",
+      "rows": [
+        [
+          "行見出し6",
+          "上から4番目"
+        ],
+        [
+          "4列の交点",
+          "ト"
+        ],
+        [
+          "カタカナ",
+          "$"
+        ]
+      ],
+      "caption": "ドル記号"
     }
   ]
 }

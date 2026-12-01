@@ -243,7 +243,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。ティー、ジェー、ジェーの順です。",
+      "say": "正解は1番。ティー、ジェー、ジェーです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -254,7 +254,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ひらがなのかは手引エーの4行4列です。手引ビーの上に1マス移った3行4列はティーです。ひらがなのひは手引エーの4行1列です。手引ビーの上に1マス移った3行1列はジェーです。ひらがなのむは手引エーの3行2列です。手引ビーの左に1マス移った3行1列はジェーです。",
+      "say": "1番はティー、ジェー、ジェーです。かは4行4列で、上へ移るとビーの3行4列のティーです。ひは4行1列から上で、3行1列のジェーです。むは3行2列から左なので、ひと同じ3行1列のジェーになります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -266,7 +266,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "線があるときは、手引ビーの対応位置から線の方向に1マス移ります。",
+      "say": "別々の文字でも、動いた先が同じなら同じ文字に置き換えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -286,7 +286,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "TJT",
-      "error_span": "TJT",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -294,7 +294,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "TLO",
-      "error_span": "TLO",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -302,7 +302,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "TLJ",
-      "error_span": "TLJ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -310,7 +310,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "TNO",
-      "error_span": "TNO",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -350,6 +350,28 @@
       "literal": "N",
       "meaning": "英字の記号または略語",
       "reading": "エヌ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "ひとむが3行1列に集まる",
+      "rows": [
+        [
+          "か：上",
+          "4行4列 → 3行4列のT"
+        ],
+        [
+          "ひ：上",
+          "4行1列 → 3行1列のJ"
+        ],
+        [
+          "む：左",
+          "3行2列 → 3行1列のJ"
+        ]
+      ],
+      "caption": "2文字目と3文字目がJになる"
     }
   ]
 }

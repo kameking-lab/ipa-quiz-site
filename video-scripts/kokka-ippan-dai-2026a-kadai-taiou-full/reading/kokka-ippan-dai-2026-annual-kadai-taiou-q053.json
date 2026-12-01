@@ -283,7 +283,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。黒いひし形です。",
+      "say": "正解は2番。16は偶数なので、黒いひし形です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -294,7 +294,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2行と5列が交わる欄は、16です。これは偶数に当たり、分類表では黒いひし形です。",
+      "say": "2番は黒いひし形です。指定は2行5列です。2行の見出しは一番下です。その5列にある16は、1の位が6なので偶数です。この手引の分類では、偶数の記号は黒いひし形です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -306,7 +306,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "手引で読み取った文字や数値を分類し、その分類に対応する記号を答えます。",
+      "say": "数字を見つけたら、1の位を見て2で割り切れるか判断します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -318,7 +318,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "￥",
-      "error_span": "￥",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -327,14 +327,14 @@
       "verdict": "correct",
       "judgement_span": "◆",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "!",
-      "error_span": "!",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -342,7 +342,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "○",
-      "error_span": "○",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -350,7 +350,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "?",
-      "error_span": "?",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -400,6 +400,28 @@
       "literal": "?",
       "meaning": "奇数の分類記号",
       "reading": "疑問符"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "2行・5列の数を偶奇で分類",
+      "rows": [
+        [
+          "2行の位置",
+          "最下段"
+        ],
+        [
+          "5列との交点",
+          "16"
+        ],
+        [
+          "1の位が6で偶数",
+          "◆"
+        ]
+      ],
+      "caption": "奇数を示す疑問符は選ばない"
     }
   ]
 }

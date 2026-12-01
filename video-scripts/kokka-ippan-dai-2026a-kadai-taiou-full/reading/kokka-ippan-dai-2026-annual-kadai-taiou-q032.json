@@ -162,7 +162,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エーは割り算、ビーは割り算です。",
+      "say": "正解は3番。エーもビーも割り算です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -173,7 +173,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "12割る3は4です。4割る2は2です。左辺は12割る3で4、右辺は6ひく4割る2で4となり、等式が成り立ちます。",
+      "say": "3番は両方が割り算です。条件は、左が12と3、右は6から4と2で作った数を引く式です。左は12割る3で4です。右で4割る2を先に計算すると2です。6から2を引いて、右も4です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -185,7 +185,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "掛け算と割り算を先に、足し算と引き算はその後に計算します。",
+      "say": "引き算より割り算を先にします。右の6から引く数は、4を2で割った値です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -197,7 +197,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "A：×、B：－",
-      "error_span": "A：×、B：－",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -205,7 +205,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "A：×、B：＋",
-      "error_span": "A：×、B：＋",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -221,7 +221,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "A：＋、B：÷",
-      "error_span": "A：＋、B：÷",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -229,7 +229,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "A：－、B：×",
-      "error_span": "A：－、B：×",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -294,6 +294,33 @@
       "literal": "＝",
       "meaning": "演算記号",
       "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "6から2を引いて左とそろえる",
+      "rows": [
+        [
+          "左側",
+          "12 / 3 = 4"
+        ],
+        [
+          "右側の割り算",
+          "4 / 2 = 2"
+        ],
+        [
+          "右側の引き算",
+          "6 − 2 = 4"
+        ]
+      ],
+      "caption": "右で6 − 4を先にしない",
+      "pinned_numbers": [
+        "左側　12 □ 3",
+        "右側　6 − 4 □ 2"
+      ],
+      "progressive": true
     }
   ]
 }

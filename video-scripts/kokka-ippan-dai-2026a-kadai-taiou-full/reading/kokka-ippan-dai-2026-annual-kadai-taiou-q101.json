@@ -308,7 +308,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。ゼット、ゼット、エスの順です。",
+      "say": "正解は5番。ゼット、ゼット、エスです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -319,7 +319,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "ひらがなのたは手引エーの2行4列です。手引ビーの左に1マス移った2行3列はゼットです。ひらがなのえは手引エーの3行3列です。手引ビーの上に1マス移った2行3列はゼットです。ひらがなのよは手引エーの1行2列です。手引ビーの左に1マス移った1行1列はエスです。",
+      "say": "たは2行4列から左へ、えは3行3列から上へ。どちらも手引ビーの2行3列でゼットです。よは1行2列から左に進み、1行1列のエスです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -331,7 +331,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "線があるときは、手引ビーの対応位置から線の方向に1マス移ります。",
+      "say": "たから左、えから上に動くと、どちらも2行3列のゼットに着きます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -343,7 +343,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ZZE",
-      "error_span": "ZZE",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -351,7 +351,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ZZH",
-      "error_span": "ZZH",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -359,7 +359,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ZZJ",
-      "error_span": "ZZJ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -367,7 +367,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ZZK",
-      "error_span": "ZZK",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -425,6 +425,28 @@
       "literal": "ZZS",
       "meaning": "英字の記号または略語",
       "reading": "ゼットゼットエス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "た・え・よの移動先",
+      "rows": [
+        [
+          "た ←",
+          "2行4列 → 2行3列 Z"
+        ],
+        [
+          "え ↑",
+          "3行3列 → 2行3列 Z"
+        ],
+        [
+          "よ ←",
+          "1行2列 → 1行1列 S"
+        ]
+      ],
+      "caption": "Z・Z・S"
     }
   ]
 }

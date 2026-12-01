@@ -269,7 +269,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。イー、ユー、ピーの順です。",
+      "say": "正解は1番。イー、ユー、ピーです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -280,7 +280,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ひらがなのもは手引エーの4行3列です。手引ビーの右に1マス移った4行4列はイーです。ひらがなのはは手引エーの1行4列です。手引ビーの下に1マス移った2行4列はユーです。ひらがなのりは手引エーの3行1列です。手引ビーの下に1マス移った4行1列はピーです。",
+      "say": "もは4行3列の右隣、4行4列でイー。はは1行4列の下、2行4列でユー。りは3行1列の下、4行1列でピーです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -292,7 +292,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "線があるときは、手引ビーの対応位置から線の方向に1マス移ります。",
+      "say": "もは右へ動かし、はとりは下へ動かします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -312,7 +312,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "EUQ",
-      "error_span": "EUQ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -320,7 +320,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "EUZ",
-      "error_span": "EUZ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -328,7 +328,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "WUP",
-      "error_span": "WUP",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -336,7 +336,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "WUQ",
-      "error_span": "WUQ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -386,6 +386,28 @@
       "literal": "W",
       "meaning": "英字の記号または略語",
       "reading": "ダブリュー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "も・は・りの移動先",
+      "rows": [
+        [
+          "も →",
+          "4行3列 → 4行4列 E"
+        ],
+        [
+          "は ↓",
+          "1行4列 → 2行4列 U"
+        ],
+        [
+          "り ↓",
+          "3行1列 → 4行1列 P"
+        ]
+      ],
+      "caption": "E・U・P"
     }
   ]
 }

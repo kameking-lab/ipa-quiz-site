@@ -256,7 +256,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。エックス、ビー、エムの順です。",
+      "say": "正解は1番。エックス、ビー、エムです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -267,7 +267,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ひらがなのふは手引エーの4行4列です。手引ビーの上に1マス移った3行4列はエックスです。ひらがなのりは手引エーの3行2列です。手引ビーの左に1マス移った3行1列はビーです。ひらがなのえは手引エーの3行3列です。手引ビーの下に1マス移った4行3列はエムです。",
+      "say": "1番は、エックス、ビー、エムです。ふは4行4列から上に進み、ビーの3行4列のエックスです。りは3行2列から左で、3行1列のビーです。えは3行3列から下に進むので、4行3列のエムです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -279,7 +279,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "線があるときは、手引ビーの対応位置から線の方向に1マス移ります。",
+      "say": "ふとりは、どちらも3行に着きます。着いた場所はその行の端と端です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -299,7 +299,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "XBN",
-      "error_span": "XBN",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -307,7 +307,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "XBO",
-      "error_span": "XBO",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -315,7 +315,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "XNM",
-      "error_span": "XNM",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -323,7 +323,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "XNO",
-      "error_span": "XNO",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -363,6 +363,28 @@
       "literal": "O",
       "meaning": "英字の記号または略語",
       "reading": "オー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "3行の右端と左端を読む",
+      "rows": [
+        [
+          "ふ：上",
+          "4行4列 → 3行4列のX"
+        ],
+        [
+          "り：左",
+          "3行2列 → 3行1列のB"
+        ],
+        [
+          "え：下",
+          "3行3列 → 4行3列のM"
+        ]
+      ],
+      "caption": "「え」だけ4行に着く"
     }
   ]
 }

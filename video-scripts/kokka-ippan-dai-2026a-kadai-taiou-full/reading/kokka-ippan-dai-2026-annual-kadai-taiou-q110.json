@@ -282,7 +282,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。エイチ、エー、ダブリューの順です。",
+      "say": "正解は5番。エイチ、エー、ダブリューです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -293,7 +293,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "ひらがなのむは手引エーの2行2列です。手引ビーの上に1マス移った1行2列はエイチです。ひらがなのくは手引エーの3行2列です。手引ビーの右に1マス移った3行3列はエーです。ひらがなのては手引エーの4行4列です。手引ビーの左に1マス移った4行3列はダブリューです。",
+      "say": "むは2行2列の上、1行2列でエイチ。くは3行2列の右、3行3列でエー。ては4行4列の左、4行3列でダブリューです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -305,7 +305,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "線があるときは、手引ビーの対応位置から線の方向に1マス移ります。",
+      "say": "最後の2文字は3列にあります。くは右へ、ては左へ1マス進めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -317,7 +317,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "HRE",
-      "error_span": "HRE",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -325,7 +325,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "HRR",
-      "error_span": "HRR",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -333,7 +333,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "HRQ",
-      "error_span": "HRQ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -341,7 +341,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "HRT",
-      "error_span": "HRT",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -384,6 +384,28 @@
       "literal": "HAW",
       "meaning": "英字の記号または略語",
       "reading": "エイチエーダブリュー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "む・く・ての移動先",
+      "rows": [
+        [
+          "む ↑",
+          "2行2列 → 1行2列 H"
+        ],
+        [
+          "く →",
+          "3行2列 → 3行3列 A"
+        ],
+        [
+          "て ←",
+          "4行4列 → 4行3列 W"
+        ]
+      ],
+      "caption": "H・A・W"
     }
   ]
 }

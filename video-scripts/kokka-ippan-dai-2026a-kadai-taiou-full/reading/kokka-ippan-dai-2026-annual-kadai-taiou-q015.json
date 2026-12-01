@@ -269,7 +269,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。キュー、エヌ、ケーの順です。",
+      "say": "正解は2番。キュー、エヌ、ケーです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -280,7 +280,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ひらがなののは手引エーの2行1列です。手引ビーの上に1マス移った1行1列はキューです。ひらがなのては手引エーの3行3列です。手引ビーの下に1マス移った4行3列はエヌです。ひらがなのすは手引エーの2行2列です。手引ビーの右に1マス移った2行3列はケーです。",
+      "say": "2番はキュー、エヌ、ケーです。のは2行1列から上で、ビーの1行1列のキューです。ては3行3列から下で、4行3列のエヌです。最後のすは2行2列から右です。行は2のまま、列は3になり、ケーです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -292,7 +292,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "線があるときは、手引ビーの対応位置から線の方向に1マス移ります。",
+      "say": "最初の2文字が同じ選択肢では、3文字目の行と列を確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -304,7 +304,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "QNF",
-      "error_span": "QNF",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -320,7 +320,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "QNL",
-      "error_span": "QNL",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -328,7 +328,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "QNN",
-      "error_span": "QNN",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -336,7 +336,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "QNQ",
-      "error_span": "QNQ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -381,6 +381,28 @@
       "literal": "L",
       "meaning": "英字の記号または略語",
       "reading": "エル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "3文字目の「す」で選択肢を決める",
+      "rows": [
+        [
+          "の：上",
+          "2行1列 → 1行1列のQ"
+        ],
+        [
+          "て：下",
+          "3行3列 → 4行3列のN"
+        ],
+        [
+          "す：右",
+          "2行2列 → 2行3列のK"
+        ]
+      ],
+      "caption": "先頭のQ・Nは共通。最後がKなのは2番"
     }
   ]
 }

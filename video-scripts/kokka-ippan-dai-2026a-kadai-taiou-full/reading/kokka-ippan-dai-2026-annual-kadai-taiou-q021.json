@@ -348,7 +348,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。白抜きの星です。",
+      "say": "正解は4番。カタカナのモは白抜きの星です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -359,7 +359,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4行と1列が交わる欄は、カタカナのモです。これは片仮名に当たり、分類表では白抜きの星です。",
+      "say": "4番は白抜きの星です。指定は4行、1列です。手引では、1列は左から3つ目です。4行目の左から3つ目は、カタカナのモです。分類表でカタカナに対応するのは、白抜きの星です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -371,7 +371,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "手引で読み取った文字や数値を分類し、その分類に対応する記号を答えます。",
+      "say": "見た目で左から1つ目を選ぶのではなく、列見出しに1と書かれた所を探します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -383,7 +383,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "■",
-      "error_span": "■",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -391,7 +391,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "※",
-      "error_span": "※",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -399,7 +399,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "＊",
-      "error_span": "＊",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -408,14 +408,14 @@
       "verdict": "correct",
       "judgement_span": "☆",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "▲",
-      "error_span": "▲",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -455,6 +455,28 @@
       "literal": "＊",
       "meaning": "奇数の分類記号",
       "reading": "アスタリスク"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "4行の「1」列見出しをたどる",
+      "rows": [
+        [
+          "列番号1",
+          "左から3つ目"
+        ],
+        [
+          "4行との交点",
+          "モ"
+        ],
+        [
+          "モの分類",
+          "片仮名 → ☆"
+        ]
+      ],
+      "caption": "列番号1は表の左端ではない"
     }
   ]
 }

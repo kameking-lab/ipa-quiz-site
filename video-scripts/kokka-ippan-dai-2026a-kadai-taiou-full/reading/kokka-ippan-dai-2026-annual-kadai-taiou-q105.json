@@ -282,7 +282,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。エー、ピー、エイチの順です。",
+      "say": "正解は1番。エー、ピー、エイチです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -293,7 +293,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ひらがなのみは手引エーの3行4列です。手引ビーの左に1マス移った3行3列はエーです。ひらがなののは手引エーの4行2列です。手引ビーの左に1マス移った4行1列はピーです。ひらがなのむは手引エーの2行2列です。手引ビーの上に1マス移った1行2列はエイチです。",
+      "say": "みは3行4列の左隣、3行3列でエー。のは4行2列の左隣、4行1列でピー。むは2行2列の上、1行2列でエイチです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -305,7 +305,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "線があるときは、手引ビーの対応位置から線の方向に1マス移ります。",
+      "say": "みとのは行を変えずに左へ、むは列を変えずに上へ進みます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -325,7 +325,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "APS",
-      "error_span": "APS",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -333,7 +333,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "AQA",
-      "error_span": "AQA",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -341,7 +341,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "AQE",
-      "error_span": "AQE",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -349,7 +349,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "AQH",
-      "error_span": "AQH",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -389,6 +389,28 @@
       "literal": "Q",
       "meaning": "英字の記号または略語",
       "reading": "キュー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "み・の・むの移動先",
+      "rows": [
+        [
+          "み ←",
+          "3行4列 → 3行3列 A"
+        ],
+        [
+          "の ←",
+          "4行2列 → 4行1列 P"
+        ],
+        [
+          "む ↑",
+          "2行2列 → 1行2列 H"
+        ]
+      ],
+      "caption": "A・P・H"
     }
   ]
 }

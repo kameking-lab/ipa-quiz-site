@@ -282,7 +282,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エム、エックス、ブイの順です。",
+      "say": "正解は3番。最初にエム、続いてエックス、ブイです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -293,7 +293,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ひらがなのえは手引エーの3行3列です。手引ビーの下に1マス移った4行3列はエムです。ひらがなのふは手引エーの4行4列です。手引ビーの上に1マス移った3行4列はエックスです。ひらがなのきは手引エーの2行1列です。手引ビーの上に1マス移った1行1列はブイです。",
+      "say": "3番はエム、エックス、ブイです。えは3行3列から下なので、ビーの4行3列のエムです。ふは4行4列から上で、3行4列のエックスです。きは2行1列から上なので、1行1列のブイです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -305,7 +305,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "線があるときは、手引ビーの対応位置から線の方向に1マス移ります。",
+      "say": "3文字とも上下に動きます。列の番号は移動の前と後で同じです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -317,7 +317,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "MXF",
-      "error_span": "MXF",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -325,7 +325,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "MXU",
-      "error_span": "MXU",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -341,7 +341,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "MYV",
-      "error_span": "MYV",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -349,7 +349,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "MYQ",
-      "error_span": "MYQ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -399,6 +399,28 @@
       "literal": "Y",
       "meaning": "英字の記号または略語",
       "reading": "ワイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "列は固定して上下だけに移動",
+      "rows": [
+        [
+          "え：下",
+          "3行3列 → 4行3列のM"
+        ],
+        [
+          "ふ：上",
+          "4行4列 → 3行4列のX"
+        ],
+        [
+          "き：上",
+          "2行1列 → 1行1列のV"
+        ]
+      ],
+      "caption": "上に動く「ふ」と「き」は異なる列"
     }
   ]
 }

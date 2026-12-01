@@ -269,7 +269,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エル、ゼット、エヌの順です。",
+      "say": "正解は2番。エル、ゼット、エヌです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -280,7 +280,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ひらがなのつは手引エーの2行3列です。手引ビーの下に1マス移った3行3列はエルです。ひらがなののは手引エーの2行1列です。手引ビーの右に1マス移った2行2列はゼットです。ひらがなのかは手引エーの4行4列です。手引ビーの左に1マス移った4行3列はエヌです。",
+      "say": "2番はエル、ゼット、エヌです。つは2行3列から下へ動くので、ビーの3行3列のエルです。のは2行1列から右で、2行2列のゼットです。かは4行4列から左へ移り、4行3列のエヌになります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -292,7 +292,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "線があるときは、手引ビーの対応位置から線の方向に1マス移ります。",
+      "say": "3文字とも違う方向に動きます。最後のかでは、行を4のままにして左へ移ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -304,7 +304,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "LZK",
-      "error_span": "LZK",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -320,7 +320,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "LZO",
-      "error_span": "LZO",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -328,7 +328,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "LZT",
-      "error_span": "LZT",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -336,7 +336,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "LZW",
-      "error_span": "LZW",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -391,6 +391,28 @@
       "literal": "W",
       "meaning": "英字の記号または略語",
       "reading": "ダブリュー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "最後の「か」を左に1マス動かす",
+      "rows": [
+        [
+          "つ：下",
+          "2行3列 → 3行3列のL"
+        ],
+        [
+          "の：右",
+          "2行1列 → 2行2列のZ"
+        ],
+        [
+          "か：左",
+          "4行4列 → 4行3列のN"
+        ]
+      ],
+      "caption": "先頭のL・Zは全て共通。3文字目で選ぶ"
     }
   ]
 }

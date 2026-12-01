@@ -269,7 +269,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。エル、ピー、ディーの順です。",
+      "say": "正解は1番。エル、ピー、ディーです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -280,7 +280,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ひらがなのはは手引エーの4行1列です。手引ビーの上に1マス移った3行1列はエルです。ひらがなのいは手引エーの2行3列です。手引ビーの右に1マス移った2行4列はピーです。ひらがなのまは手引エーの3行1列です。手引ビーの上に1マス移った2行1列はディーです。",
+      "say": "はは4行1列の上、3行1列でエル。いは2行3列の右、2行4列でピー。まは3行1列の上、2行1列でディーです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -292,7 +292,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "線があるときは、手引ビーの対応位置から線の方向に1マス移ります。",
+      "say": "はとまは同じ1列を上へ進み、いは2行で右に進みます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -312,7 +312,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "LPE",
-      "error_span": "LPE",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -320,7 +320,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "TPD",
-      "error_span": "TPD",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -328,7 +328,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "TPE",
-      "error_span": "TPE",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -336,7 +336,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "TPQ",
-      "error_span": "TPQ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -381,6 +381,28 @@
       "literal": "T",
       "meaning": "英字の記号または略語",
       "reading": "ティー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "は・い・まの移動先",
+      "rows": [
+        [
+          "は ↑",
+          "4行1列 → 3行1列 L"
+        ],
+        [
+          "い →",
+          "2行3列 → 2行4列 P"
+        ],
+        [
+          "ま ↑",
+          "3行1列 → 2行1列 D"
+        ]
+      ],
+      "caption": "L・P・D"
     }
   ]
 }

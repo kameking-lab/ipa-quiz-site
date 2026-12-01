@@ -162,7 +162,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エーは掛け算、ビーは掛け算です。",
+      "say": "正解は2番。エーもビーも掛け算です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -173,7 +173,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2かける10は20です。7かける2は14です。左辺は2かける10ひく6で14、右辺は7かける2で14となり、等式が成り立ちます。",
+      "say": "左は2かける10を先に計算して20です。そこから6を引くと14。右は7かける2だけで14が出ます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -185,7 +185,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "掛け算と割り算を先に、足し算と引き算はその後に計算します。",
+      "say": "左の20から6を引くと、右の7かける2と同じ14です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -197,7 +197,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "A：－、B：＋",
-      "error_span": "A：－、B：＋",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -213,7 +213,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "A：－、B：÷",
-      "error_span": "A：－、B：÷",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -221,7 +221,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "A：＋、B：－",
-      "error_span": "A：＋、B：－",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -229,7 +229,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "A：×、B：÷",
-      "error_span": "A：×、B：÷",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -299,6 +299,33 @@
       "literal": "＝",
       "meaning": "演算記号",
       "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "左は先に2×10",
+      "rows": [
+        [
+          "左の途中",
+          "2×10＝20"
+        ],
+        [
+          "左",
+          "20－6＝14"
+        ],
+        [
+          "右",
+          "7×2＝14"
+        ]
+      ],
+      "caption": "エー、ビーともに掛け算",
+      "pinned_numbers": [
+        "20",
+        "14"
+      ],
+      "progressive": true
     }
   ]
 }

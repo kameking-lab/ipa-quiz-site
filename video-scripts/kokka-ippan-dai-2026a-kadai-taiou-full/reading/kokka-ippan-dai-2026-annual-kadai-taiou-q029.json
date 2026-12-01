@@ -283,7 +283,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。米印です。",
+      "say": "正解は2番。大文字のピーなので米印です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -294,7 +294,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "5行と1列が交わる欄は、大文字のピーです。これは英字の大文字に当たり、分類表では米印です。",
+      "say": "2番の米印を選びます。指定は5行と1列です。1列は左端ではなく、左から3つ目です。5行の左から3つ目を読むと、大文字のピーです。大文字を表す米印に当たります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -306,7 +306,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "手引で読み取った文字や数値を分類し、その分類に対応する記号を答えます。",
+      "say": "行の番号と、列の見出しを両方使います。見つけた英字は、大文字かどうかを確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -318,7 +318,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "☆",
-      "error_span": "☆",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -327,14 +327,14 @@
       "verdict": "correct",
       "judgement_span": "※",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "▲",
-      "error_span": "▲",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -342,7 +342,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "＊",
-      "error_span": "＊",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -350,7 +350,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "◎",
-      "error_span": "◎",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -395,6 +395,28 @@
       "literal": "＊",
       "meaning": "奇数の分類記号",
       "reading": "アスタリスク"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "5行の列番号1で大文字を探す",
+      "rows": [
+        [
+          "1列の位置",
+          "左から3つ目"
+        ],
+        [
+          "5行との交点",
+          "P"
+        ],
+        [
+          "英字の大文字",
+          "※"
+        ]
+      ],
+      "caption": "列番号1へ移ると、5行目の平仮名の「ら」とは違う欄を読む"
     }
   ]
 }
