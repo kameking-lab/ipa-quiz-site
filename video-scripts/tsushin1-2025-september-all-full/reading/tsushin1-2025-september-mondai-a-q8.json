@@ -1,0 +1,289 @@
+{
+  "question_id": "tsushin1-2025-september-mondai-a-q8",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://dobokujira.com/wp-content/uploads/2025/10/R7_1denkitsushin_01_mondaiA.pdf",
+    "answer_url": "https://dobokujira.com/wp-content/uploads/2025/10/R7_1denkitsushin_01_kaitou.pdf"
+  },
+  "original": {
+    "prompt": "2進数の補数表現を用いて10進数の引き算(250)₁₀−(111)₁₀を行うとき，下記の計算過程の（ア），（イ）に当てはまる数値と語句の組合せとして，適当なものは次のうちどれか。・10進数の250を8桁の2進数で表す→11111010…① ・10進数の111を8桁の2進数で表す→（ア）…② ・②の（イ）を求める→10010001…③ ・①に③を加える（繰り上がりは無視する）→10001011 （ア）（イ）",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "11110110  1の補数"
+      },
+      {
+        "label_official": "2",
+        "text": "11110110  2の補数"
+      },
+      {
+        "label_official": "3",
+        "text": "01101111  1の補数"
+      },
+      {
+        "label_official": "4",
+        "text": "01101111  2の補数"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "2進数の引き算について、適当なものの組合せを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q8.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。2進数の引き算。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "2進数の補数表現を用いて10進数の引き算空欄250₁₀、マイナス、空欄111₁₀を行うとき、下記の計算過程の空欄ア、空欄イに当てはまる数値と語句の組合せとして、適当なものは次のうちどれか。・10進数の250を8桁の2進数で表す、から、へ、いち、いち、いち、いち、いち、ゼロ、いち、ゼロ...1 ・10進数の111を8桁の2進数で表す、から、へ、空欄ア...2 ・2の空欄イを求める、から、へ、いち、ゼロ、ゼロ、いち、ゼロ、ゼロ、ゼロ、いち...3 ・1に3を加える、繰り上がりは無視する、から、へ、いち、ゼロ、ゼロ、ゼロ、いち、ゼロ、いち、いち 空欄ア空欄イ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。いち、いち、いち、いち、ゼロ、いち、いち、ゼロ 1の補数。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q8.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。いち、いち、いち、いち、ゼロ、いち、いち、ゼロ 2の補数。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q8.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ゼロ、いち、いち、ゼロ、いち、いち、いち、いち 1の補数。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q8.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ゼロ、いち、いち、ゼロ、いち、いち、いち、いち 2の補数。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q8.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "2進数の引き算について、適当なものの組合せを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.c08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番、ゼロ、いち、いち、ゼロ、いち、いち、いち、いち 2の補数です。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q8.c09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件として使う値を整理します。ひかれる数 250、ひく数 111、8桁の2進数です。",
+      "transform_codes": [
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.c10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の内容は、ゼロ、いち、いち、ゼロ、いち、いち、いち、いち 2の補数。2の補数は、決まった桁数でマイナスを表す方法です。111を8桁の2進数に直すと、ゼロ、いち、いち、ゼロ、いち、いち、いち、いちです。各桁のゼロといちを入れ替え、最後に1を加えます。これが引く数の2の補数です。250の2進数に足して、9桁目への繰り上がりを捨てると、下位8桁が差になります。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q8.c11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の内容は、いち、いち、いち、いち、ゼロ、いち、いち、ゼロ 1の補数。いち、いち、いち、いち、ゼロ、いち、いち、ゼロは111の8ビット表現でなく、その1の補数ゼロ、ゼロ、ゼロ、ゼロ、いち、ゼロ、ゼロ、いちも3のいち、ゼロ、ゼロ、いち、ゼロ、ゼロ、ゼロ、いちと違う。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q8.c12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の内容は、いち、いち、いち、いち、ゼロ、いち、いち、ゼロ 2の補数。いち、いち、いち、いち、ゼロ、いち、いち、ゼロの2の補数はゼロ、ゼロ、ゼロ、ゼロ、いち、ゼロ、いち、ゼロとなり、指定3のいち、ゼロ、ゼロ、いち、ゼロ、ゼロ、ゼロ、いちと一致しません。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q8.c13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の内容は、ゼロ、いち、いち、ゼロ、いち、いち、いち、いち 1の補数。ゼロ、いち、いち、ゼロ、いち、いち、いち、いちは2として正しいが、1の補数ならいち、ゼロ、ゼロ、いち、ゼロ、ゼロ、ゼロ、ゼロで、3のいち、ゼロ、ゼロ、いち、ゼロ、ゼロ、ゼロ、いちより1少ない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q8.c14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "8桁で引き算をするには、引く数の2の補数を加え、9桁目への繰り上がりを捨てます。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "11110110  1の補数",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "11110110  2の補数",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "01101111  1の補数",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "01101111  2の補数",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q8.c10",
+      "kind": "calc",
+      "title": "2進数の引き算",
+      "rows": [
+        [
+          "111を8桁に",
+          "01101111"
+        ],
+        [
+          "全ビットを反転",
+          "10010000"
+        ],
+        [
+          "1を加える",
+          "10010001"
+        ],
+        [
+          "250の2進数に加算",
+          "下位8桁は 10001011"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "ひかれる数 250",
+        "ひく数 111",
+        "8桁の2進数"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "−",
+      "meaning": "演算・表記の記号",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "→",
+      "meaning": "演算・表記の記号",
+      "reading": "から、へ"
+    }
+  ]
+}
