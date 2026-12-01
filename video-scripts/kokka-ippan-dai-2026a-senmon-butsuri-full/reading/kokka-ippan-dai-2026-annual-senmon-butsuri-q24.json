@@ -1,0 +1,409 @@
+{
+  "question_id": "kokka-ippan-dai-2026-annual-senmon-butsuri-q24",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018481.pdf#page=20",
+    "answer_url": "https://www.jinji.go.jp/content/000018481.pdf#page=47"
+  },
+  "original": {
+    "prompt": "図のように、理想気体がサイクルA→B→C→D→Aの変化を準静的に行う熱機関を考える。この熱機関がA→B間で高温熱源から受け取る熱をQ₁、C→D間で低温熱源に与える熱をQ₂、外部に行う仕事をW＝Q₁−Q₂としたとき、熱機関の効率W/Q₁として最も妥当なのはどれか。ただし、状態A、B、C、Dにおけるそれぞれの絶対温度はT_A、T_B、T_C、T_Dであり、A→Bは定圧変化、C→Dは定積変化、B→C及びD→Aは断熱変化である。また、この気体の定圧モル比熱をC_P、定積モル比熱をC_Vとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1−C_V(T_C−T_D)/[C_P(T_B−T_A)]"
+      },
+      {
+        "label_official": "2",
+        "text": "1−C_V(T_C−T_D)/[C_P(T_A−T_B)]"
+      },
+      {
+        "label_official": "3",
+        "text": "1−C_P(T_C−T_D)/[C_V(T_B−T_A)]"
+      },
+      {
+        "label_official": "4",
+        "text": "1−C_P(T_C−T_D)/[C_V(T_A−T_B)]"
+      },
+      {
+        "label_official": "5",
+        "text": "1"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "熱機関の効率として最も妥当なのはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。熱機関の効率。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-1",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "理想気体がサイクルエーからビーからシーからディーからエーの変化を準静的に行う熱機関を考える。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "oral_reference",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "この熱機関がエーからビー間で高温熱源から受け取る熱をキュー添字1、シーからディー間で低温熱源に与える熱をキュー添字2、外部に行う仕事をダブリューイコールキュー添字1ひくキュー添字2としたとき、熱機関の効率ダブリュー割るキュー添字1として最も妥当なのはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "oral_reference",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ただし、状態エー、ビー、シー、ディーにおけるそれぞれの絶対温度はティー添字エー、ティー添字ビー、ティー添字シー、ティー添字ディーであり、エーからビーは定圧変化、シーからディーは定積変化、ビーからシー及びディーからエーは断熱変化である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "oral_reference",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-4",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "また、この気体の定圧モル比熱をシー添字ピー、定積モル比熱をシー添字ブイとする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "oral_reference",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-1",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "縦軸が圧力、横軸が体積の図です。エーからビーでは一定の圧力で体積が増え、ビーからシーでは断熱的に膨張します。シーからディーは体積一定で圧力が下がり、ディーからエーは断熱的に圧縮します。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。1から、シー添字ブイかける、ティー添字シーからティー添字ディーを引いた差を分子とし、シー添字ピーかける、ティー添字ビーからティー添字エーを引いた差を分母とする分数を引く。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。1から、シー添字ブイかける、ティー添字シーからティー添字ディーを引いた差を分子とし、シー添字ピーかける、ティー添字エーからティー添字ビーを引いた差を分母とする分数を引く。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。1から、シー添字ピーかける、ティー添字シーからティー添字ディーを引いた差を分子とし、シー添字ブイかける、ティー添字ビーからティー添字エーを引いた差を分母とする分数を引く。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。1から、シー添字ピーかける、ティー添字シーからティー添字ディーを引いた差を分子とし、シー添字ブイかける、ティー添字エーからティー添字ビーを引いた差を分母とする分数を引く。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。1。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "熱機関の効率として最も妥当なのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。1から、シー添字ブイかける、ティー添字シーからティー添字ディーを引いた差を分子とし、シー添字ピーかける、ティー添字ビーからティー添字エーを引いた差を分母とする分数を引くです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "エヌモルの気体は定圧のエーからビーでキュー添字1イコールエヌシー添字ピー、ティー添字ビーひくティー添字エー、を受け取り、定積のシーからディーでキュー添字2イコールエヌシー添字ブイ、ティー添字シーひくティー添字ディー、を放出する。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "効率1ひくキュー添字2割るキュー添字1を計算するとエヌが約分される。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "1−C_V(T_C−T_D)/[C_P(T_B−T_A)]",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "1−C_V(T_C−T_D)/[C_P(T_A−T_B)]",
+      "error_span": "1−C_V(T_C−T_D)/[C_P(T_A−T_B)]",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "1−C_P(T_C−T_D)/[C_V(T_B−T_A)]",
+      "error_span": "1−C_P(T_C−T_D)/[C_V(T_B−T_A)]",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "1−C_P(T_C−T_D)/[C_V(T_A−T_B)]",
+      "error_span": "1−C_P(T_C−T_D)/[C_V(T_A−T_B)]",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "1",
+      "error_span": "1",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "₁",
+      "meaning": "添字",
+      "reading": "添字1"
+    },
+    {
+      "literal": "₂",
+      "meaning": "添字",
+      "reading": "添字2"
+    },
+    {
+      "literal": "_A",
+      "meaning": "添字",
+      "reading": "添字エー"
+    },
+    {
+      "literal": "_B",
+      "meaning": "添字",
+      "reading": "添字ビー"
+    },
+    {
+      "literal": "_C",
+      "meaning": "添字",
+      "reading": "添字シー"
+    },
+    {
+      "literal": "_D",
+      "meaning": "添字",
+      "reading": "添字ディー"
+    },
+    {
+      "literal": "_P",
+      "meaning": "添字",
+      "reading": "添字ピー"
+    },
+    {
+      "literal": "_V",
+      "meaning": "添字",
+      "reading": "添字ブイ"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字の記号または略語",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字の記号または略語",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字の記号または略語",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "英字の記号または略語",
+      "reading": "ディー"
+    },
+    {
+      "literal": "Q",
+      "meaning": "英字の記号または略語",
+      "reading": "キュー"
+    },
+    {
+      "literal": "W",
+      "meaning": "英字の記号または略語",
+      "reading": "ダブリュー"
+    },
+    {
+      "literal": "T",
+      "meaning": "英字の記号または略語",
+      "reading": "ティー"
+    },
+    {
+      "literal": "−",
+      "meaning": "減算または負号",
+      "reading": "ひく"
+    },
+    {
+      "literal": "=",
+      "meaning": "等式",
+      "reading": "イコール"
+    },
+    {
+      "literal": "→",
+      "meaning": "方向または順序",
+      "reading": "から"
+    },
+    {
+      "literal": "/",
+      "meaning": "文脈に応じた除算や区切り",
+      "reading": "割る"
+    },
+    {
+      "literal": "mol",
+      "meaning": "単位",
+      "reading": "モル"
+    },
+    {
+      "literal": "n",
+      "meaning": "英字の記号または略語",
+      "reading": "エヌ"
+    },
+    {
+      "literal": "nC",
+      "meaning": "英字の記号または略語",
+      "reading": "エヌシー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": null
+    }
+  ]
+}
