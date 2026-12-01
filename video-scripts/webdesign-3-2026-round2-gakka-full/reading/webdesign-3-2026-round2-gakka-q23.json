@@ -125,7 +125,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。指定されたページ、ファイル、が存在しない。",
+      "say": "正解は1番。指定のページやファイルが存在しない、という選択肢です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -136,7 +136,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "404は、指定された資源が見つからないことを表すエイチティーティーピーのステータスです。",
+      "say": "1番は、リンク先に目的のファイルが見つからないという内容です。404はサーバが返す応答番号で、指定先を見つけられない場合などに使います。たとえばページが削除されたり、アドレスが違ったりすると表示されます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -148,7 +148,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "リンク先の削除やユーアールエルの誤りなどを確認します。",
+      "say": "404が返ったら、まずリンクの指定先と、公開中のページの場所を確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -168,7 +168,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "サーバの性能が非常に高い。",
-      "error_span": "サーバの性能が非常に高い。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -176,7 +176,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "サーバの性能が非常に低い。",
-      "error_span": "サーバの性能が非常に低い。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -184,7 +184,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "インターネットに接続されていない。",
-      "error_span": "インターネットに接続されていない。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     }
@@ -229,6 +229,34 @@
       "literal": "L",
       "meaning": "英字の名称",
       "reading": "エル"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "404 Not Found の意味",
+      "source": "https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "steps",
+      "title": "404 が返る例",
+      "rows": [
+        [
+          "ブラウザ",
+          "リンク先のページを要求"
+        ],
+        [
+          "サーバ",
+          "指定先を見つけられない"
+        ],
+        [
+          "応答",
+          "404 Not Found"
+        ]
+      ],
+      "caption": "サーバから返った応答番号"
     }
   ]
 }

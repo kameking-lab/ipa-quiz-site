@@ -125,7 +125,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ティーディー。",
+      "say": "正解は2番。ティーディーです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -136,7 +136,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ティーディーは表のデータセルを表します。行はティーアール、見出しのセルはティーエイチと区別して使います。",
+      "say": "2番のティーディーは、表に入れるデータの区画を表す要素です。たとえば時間割で、科目のデータを入れるマスがデータセルです。1行はティーアールで囲み、見出しのマスはティーエイチ、データのマスはティーディーで表します。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -148,7 +148,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "ティーアールの中にティーディーを並べることで、その行のデータをセルごとに記述できます。",
+      "say": "表の要素は、行全体、見出しのマス、データのマスの役割で使い分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -160,7 +160,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "dc",
-      "error_span": "dc",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -176,7 +176,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "tdc",
-      "error_span": "tdc",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -184,7 +184,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "datacell",
-      "error_span": "datacell",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     }
@@ -228,8 +228,30 @@
   ],
   "evidence": [
     {
-      "claim": "tdは表のデータセルを表します。行はtr、見出しのセルはthと区別して使います。trの中にtdを並べることで、その行のデータをセルごとに記述できます。",
-      "source": "https://html.spec.whatwg.org/multipage/"
+      "claim": "tr、th、td の用途",
+      "source": "https://html.spec.whatwg.org/multipage/tables.html#the-td-element"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "term_list",
+      "title": "表を作るHTMLの要素",
+      "rows": [
+        [
+          "tr",
+          "表の行"
+        ],
+        [
+          "th",
+          "見出しのマス"
+        ],
+        [
+          "td",
+          "データを入れるマス"
+        ]
+      ],
+      "caption": "行の中にマスを並べる"
     }
   ]
 }

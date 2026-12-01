@@ -125,7 +125,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。基準以上の高さにする。",
+      "say": "正解は2番。文字と背景のコントラスト比を基準以上にします。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -136,7 +136,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "文字と背景のコントラストは、適用される達成基準を満たす高さにします。",
+      "say": "2番は、文字と背景の明るさの差を表す比を、基準以上にするという内容です。差が小さいと、薄い灰色の文字が白い背景に埋もれて読みづらくなります。1番のように比を下げると、見分けづらい方向に進みます。3番の白と黒や、4番の白と濃い灰色に固定する必要はありません。基準を満たせば、ほかの配色でも構いません。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -148,7 +148,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "白と黒などの特定の組合せだけが唯一の方法ではありません。",
+      "say": "色の名前を固定するのではなく、文字と背景の組み合わせで基準を満たすか確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -159,8 +159,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "基準以下の低さにする。",
-      "error_span": "基準以下の低さにする。",
+      "judgement_span": "基準以下",
+      "error_span": "基準以下",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -175,16 +175,16 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "常に背景色を白(#ffffff)、文字色を黒(#000000)にする。",
-      "error_span": "常に背景色を白(#ffffff)、文字色を黒(#000000)にする。",
+      "judgement_span": "常に",
+      "error_span": "常に",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "常に背景色を白(#ffffff)、文字色を濃いグレー(#333333)にする。",
-      "error_span": "常に背景色を白(#ffffff)、文字色を濃いグレー(#333333)にする。",
+      "judgement_span": "常に",
+      "error_span": "常に",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     }
@@ -208,8 +208,30 @@
   ],
   "evidence": [
     {
-      "claim": "文字と背景のコントラストは、適用される達成基準を満たす高さにします。白と黒などの特定の組合せだけが唯一の方法ではありません。",
-      "source": "https://www.w3.org/Translations/WCAG20-ja/"
+      "claim": "文字と背景の最低コントラスト比についての達成基準",
+      "source": "https://www.w3.org/Translations/WCAG20-ja/#visual-audio-contrast-contrast"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "compare",
+      "title": "文字と背景のコントラスト",
+      "rows": [
+        [
+          "必要な条件",
+          "明るさの比が基準以上"
+        ],
+        [
+          "調整するもの",
+          "文字色と背景色の組み合わせ"
+        ],
+        [
+          "配色の例",
+          "白地に黒など。配色は固定しない"
+        ]
+      ],
+      "caption": "使う色の名前より、組み合わせで判断"
     }
   ]
 }

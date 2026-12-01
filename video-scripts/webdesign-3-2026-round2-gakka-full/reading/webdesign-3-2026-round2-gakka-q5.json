@@ -91,7 +91,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。正しい。",
+      "say": "正解は1番。シャープ、ゼロ、ゼロ、エフ、エフ、ゼロ、ゼロは緑系です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -102,7 +102,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "16進アールジービーでは赤、緑、青の順に成分を指定します。",
+      "say": "設問は、真ん中の2桁だけがエフ、エフの色を緑と判定しています。6桁のカラーコードは、赤、緑、青に2桁ずつ使います。ゼロが2つなら成分なし、エフが2つなら成分の強さは最大です。緑だけが最大なので、鮮やかな緑になります。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -114,7 +114,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "シャープ、ゼロ、ゼロ、エフ、エフ、ゼロ、ゼロは緑だけが最大で、赤と青が0なので緑色です。",
+      "say": "6桁のカラーコードは、左から赤、緑、青の順に区切ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -134,7 +134,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "間違っている",
-      "error_span": "間違っている",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     }
@@ -163,8 +163,30 @@
   ],
   "evidence": [
     {
-      "claim": "16進RGBでは赤・緑・青の順に成分を指定します。#00ff00は緑だけが最大で、赤と青が0なので緑色です。",
-      "source": "https://www.w3.org/TR/CSS/"
+      "claim": "6桁の16進表記は赤、緑、青の強さを2桁ずつ表す",
+      "source": "https://www.w3.org/TR/css-color-4/#hex-notation"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "色コード #00ff00 の内訳",
+      "rows": [
+        [
+          "赤",
+          "00：なし"
+        ],
+        [
+          "緑",
+          "ff：最大"
+        ],
+        [
+          "青",
+          "00：なし"
+        ]
+      ],
+      "caption": "2桁ずつ赤・緑・青に分ける"
     }
   ]
 }

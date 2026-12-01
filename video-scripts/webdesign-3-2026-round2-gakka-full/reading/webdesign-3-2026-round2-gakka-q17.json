@@ -125,7 +125,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。30ピクセル。",
+      "say": "正解は2番。間の余白は30ピクセルです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -136,7 +136,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "通常のブロック配置で隣接する上下のマージンは相殺されます。",
+      "say": "2番は、2つの段落の間が30ピクセルという答えです。条件は、上の段落の下の余白が30ピクセル、下の段落の上の余白も30ピクセルです。ほかに配置を変える指定はありません。この場合、上下の余白は重なります。大きいほうだけが間隔になるので、同じ30ピクセルなら30ピクセルになります。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -148,7 +148,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "ともに30ピクセルなので、合計60ピクセルではなく大きい側と同じ30ピクセルになります。",
+      "say": "この条件の縦の余白は、足し算ではなく、大きいほうを取ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -160,7 +160,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "0px",
-      "error_span": "0px",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -178,13 +178,13 @@
       "judgement_span": "60px",
       "error_span": "60px",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason"
+      "covered_by": "summary"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "75px",
-      "error_span": "75px",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     }
@@ -213,8 +213,35 @@
   ],
   "evidence": [
     {
-      "claim": "通常のブロック配置で隣接する上下のマージンは相殺されます。ともに30pxなので、合計60pxではなく大きい側と同じ30pxになります。",
-      "source": "https://www.w3.org/TR/CSS/"
+      "claim": "隣接する正の上下マージンの相殺では最大のマージン幅を取る",
+      "source": "https://www.w3.org/TR/CSS2/box.html#collapsing-margins"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "calc",
+      "title": "段落どうしの上下の余白",
+      "rows": [
+        [
+          "条件",
+          "上の下余白 30 px・下の上余白 30 px"
+        ],
+        [
+          "重ねる",
+          "大きい方を残す"
+        ],
+        [
+          "段落間",
+          "max(30, 30) = 30 px"
+        ]
+      ],
+      "caption": "上下の余白を足さない",
+      "progressive": true,
+      "pinned_numbers": [
+        "上の段落の下余白 30 px",
+        "下の段落の上余白 30 px"
+      ]
     }
   ]
 }

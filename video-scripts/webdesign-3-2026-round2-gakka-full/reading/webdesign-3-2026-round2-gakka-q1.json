@@ -91,7 +91,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。間違っている。",
+      "say": "正解は2番。アドレスがエイチティーティーピーで始まる、という記述は間違いです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -102,7 +102,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ティーエルエスで保護されたエイチティーティーピー通信のユーアールエルは通常エイチティーティーピーエス、コロン、スラッシュ二つで始まります。",
+      "say": "設問は、暗号化したページも末尾にエスがない、としています。暗号化とは、通信の中身を第三者が読めない形にすることです。ティーエルエスで保護するウェブ通信では、エイチティーティーピーの後にエスが付きます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -114,7 +114,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "エイチティーティーピー、コロン、スラッシュ二つという記述は誤りです。",
+      "say": "コロンの手前にエスが付くかどうかで、ウェブ通信の方式を見分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -126,7 +126,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "正しい",
-      "error_span": "正しい",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -189,6 +189,30 @@
       "literal": "P",
       "meaning": "英字の名称",
       "reading": "ピー"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "TLS で保護するウェブ通信には https スキームを使用する",
+      "source": "https://www.rfc-editor.org/rfc/rfc9110.html#section-4.2.2"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "compare",
+      "title": "ウェブのアドレスの先頭",
+      "rows": [
+        [
+          "https://",
+          "TLSで通信を保護"
+        ],
+        [
+          "http://",
+          "TLSによる保護なし"
+        ]
+      ],
+      "caption": "コロンの前に s が付く"
     }
   ]
 }

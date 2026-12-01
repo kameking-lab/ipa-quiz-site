@@ -91,7 +91,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。間違っている。",
+      "say": "正解は2番。補足説明を入れるための属性だ、という記述は間違いです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -102,7 +102,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "オルトは、画像の代わりとして使うテキストを指定します。",
+      "say": "設問は、オルトに入れるのは画像の代わりの文ではない、としています。オルトは、画像を利用できない人にも同じ役割を伝えるための文です。たとえば虫めがねが検索ボタンなら、検索と伝えると、画像を見なくても操作できます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -114,7 +114,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "画像を補足するだけの説明とする設問は、役割を取り違えています。",
+      "say": "代わりの文には、見た目よりも、画像が果たす役割を表します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -126,7 +126,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "正しい",
-      "error_span": "正しい",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -153,8 +153,30 @@
   ],
   "evidence": [
     {
-      "claim": "altは、画像の代わりとして使うテキストを指定します。画像を補足するだけの説明とする設問は、役割を取り違えています。",
-      "source": "https://www.w3.org/Translations/WCAG20-ja/"
+      "claim": "画像だけの操作ボタンでは alt に機能を伝えるテキストを入れる",
+      "source": "https://www.w3.org/WAI/tutorials/images/functional/"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "compare",
+      "title": "画像を使えないとき",
+      "rows": [
+        [
+          "画像の役割",
+          "虫めがねの検索ボタン"
+        ],
+        [
+          "代わりの文",
+          "検索"
+        ],
+        [
+          "見た目の補足",
+          "虫めがねの絵"
+        ]
+      ],
+      "caption": "画像を使えない人に操作の意味を伝える"
     }
   ]
 }

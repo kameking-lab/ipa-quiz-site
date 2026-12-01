@@ -91,7 +91,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。間違っている。",
+      "say": "正解は2番。全サービスで同じパスワードを使うと安全になる、という記述は間違いです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -102,7 +102,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "同じパスワードを使い回すと、一つの漏えいから複数のサービスへ被害が広がるおそれがあります。",
+      "say": "設問は、パスワードを使い回すほうが安全だとしています。どれかのサービスからパスワードが漏れると、同じものを使う別のアカウントまで危険にさらされます。サービスごとに別のパスワードにすれば、漏れたものが別のサービスでも通る事態を防げます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -114,7 +114,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "セキュリティを高める方法ではありません。",
+      "say": "パスワードを分ける目的は、あるサービスの被害をほかに広げないことです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -126,7 +126,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "正しい",
-      "error_span": "正しい",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -137,6 +137,24 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "compare",
+      "title": "パスワードが漏れた場合",
+      "rows": [
+        [
+          "同じものを使い回す",
+          "別サービスにも被害が及ぶおそれ"
+        ],
+        [
+          "サービスごとに異なる",
+          "漏れたものは別サービスで使えない"
+        ]
+      ],
+      "caption": "サービス単位でパスワードを分ける"
     }
   ]
 }

@@ -91,7 +91,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。正しい。",
+      "say": "正解は1番。ページ固有の情報を持たない装飾画像をシーエスエスで表示する、という記述は正しいです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -102,7 +102,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "意味を持たない装飾はシーエスエスの背景などで表現する考え方に沿う記述です。",
+      "say": "設問は、見た目を飾るだけの画像をイメージ要素で置くかどうかを聞いています。たとえば繰り返し模様は、なくても記事の意味は変わりません。シーエスエスで背景に使えば、模様を本文の情報として読み上げる必要がありません。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -114,7 +114,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "内容を伝える画像と装飾を区別すると、読み上げに不要な情報を減らせます。",
+      "say": "画像がなくなったときに情報まで失われるかを考えると、装飾か判断できます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -134,7 +134,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "間違っている",
-      "error_span": "間違っている",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     }
@@ -153,8 +153,26 @@
   ],
   "evidence": [
     {
-      "claim": "意味を持たない装飾はCSSの背景などで表現する考え方に沿う記述です。内容を伝える画像と装飾を区別すると、読み上げに不要な情報を減らせます。",
-      "source": "https://www.w3.org/Translations/WCAG20-ja/"
+      "claim": "純粋な装飾を CSS の背景画像として指定する方法",
+      "source": "https://www.w3.org/WAI/WCAG22/Techniques/css/C9"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "compare",
+      "title": "装飾画像と情報を持つ画像",
+      "rows": [
+        [
+          "繰り返しの地模様",
+          "装飾なので CSS の背景で表示"
+        ],
+        [
+          "記事で説明する写真",
+          "内容を伝える画像として扱う"
+        ]
+      ],
+      "caption": "画像を除くと内容が変わるかを考える"
     }
   ]
 }

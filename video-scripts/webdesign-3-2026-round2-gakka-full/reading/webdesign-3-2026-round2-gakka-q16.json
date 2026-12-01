@@ -125,7 +125,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。情報を伝える。",
+      "say": "正解は2番。情報を伝える、です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -136,7 +136,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "色だけで情報を伝えると、その違いを知覚できない人には意味が伝わりません。",
+      "say": "2番を空欄に入れると、色だけで情報を伝えないという意味になります。例えば、エラーの欄を赤くするだけだと、その色を見分けにくい人には、どの欄を直すのか分かりません。入力を確認してください、という文字も添えれば、色に頼らず同じ情報が伝わります。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -148,7 +148,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "文字や形などを併用し、色を唯一の視覚的手段にしないことが要点です。",
+      "say": "大切な意味は、色と一緒に、文字や形など別の手掛かりでも伝えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -160,7 +160,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "感情を伝える",
-      "error_span": "感情を伝える",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -176,7 +176,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "意思を伝える",
-      "error_span": "意思を伝える",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -184,15 +184,33 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "重要度を表す",
-      "error_span": "重要度を表す",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     }
   ],
   "evidence": [
     {
-      "claim": "色だけで情報を伝えると、その違いを知覚できない人には意味が伝わりません。文字や形などを併用し、色を唯一の視覚的手段にしないことが要点です。",
-      "source": "https://www.w3.org/Translations/WCAG20-ja/"
+      "claim": "達成基準1.4.1は色を情報伝達などの唯一の視覚的手段にしないことを求める",
+      "source": "https://www.w3.org/Translations/WCAG20-ja/#visual-audio-contrast-without-color"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "compare",
+      "title": "色だけで情報を伝えない",
+      "rows": [
+        [
+          "色だけ",
+          "入力欄の枠を赤くする"
+        ],
+        [
+          "色と文字",
+          "赤い枠に「入力を確認」と添える"
+        ]
+      ],
+      "caption": "色が区別しにくい人にも意味が届く"
     }
   ]
 }

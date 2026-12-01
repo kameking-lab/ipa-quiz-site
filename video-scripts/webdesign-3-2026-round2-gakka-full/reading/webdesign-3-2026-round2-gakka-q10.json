@@ -91,7 +91,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。正しい。",
+      "say": "正解は1番。著作権に複製権が含まれる、という記述は正しいです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -102,7 +102,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "著作権には複製権が含まれます。著作物を印刷、録音、録画などによって複製する行為に関係する権利です。",
+      "say": "設問の複製権は、作品のコピーを作ることに関わる権利です。作品を作った人には、著作権として利用の種類ごとに権利が認められています。文章を印刷したり、音を録音したりしてコピーを作る行為には、複製権が関係します。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -114,7 +114,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "公衆送信権などとは、対象となる利用行為が異なります。",
+      "say": "作品の利用方法のうち、コピーを作る行為に対応するのが複製権です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -134,15 +134,33 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "間違っている",
-      "error_span": "間違っている",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     }
   ],
   "evidence": [
     {
-      "claim": "著作権には複製権が含まれます。著作物を印刷、録音、録画などによって複製する行為に関係する権利です。公衆送信権などとは、対象となる利用行為が異なります。",
-      "source": "https://www.bunka.go.jp/seisaku/chosakuken/seidokaisetsu/"
+      "claim": "著作権法第21条は複製権を定める",
+      "source": "https://laws.e-gov.go.jp/law/345AC0000000048"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "著作権に含まれる複製権",
+      "rows": [
+        [
+          "保護する利用行為",
+          "著作物のコピーを作ること"
+        ],
+        [
+          "例",
+          "印刷・録音・録画"
+        ]
+      ],
+      "caption": "名前の「複製」はコピーすること"
     }
   ]
 }
