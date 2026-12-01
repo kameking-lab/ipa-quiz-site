@@ -132,7 +132,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は1番と4番と5番。レ、ファ、ラ。ソ、シフラット、レ。ラ、ド、ミです。",
+      "say": "正解は1番、4番、5番。レ、ファ、ラと、ソ、シのフラット、レと、ラ、ド、ミです。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "短三和音では、根音から第三音までが半音三つ、根音から第五音までが半音七つです。レ、ファ、ラ。ソ、シのフラット、レ。ラ、ド、ミは、いずれもこの関係になっています。",
+      "say": "1番はレ、ファ、ラ。4番はソ、シのフラット、レ。5番はラ、ド、ミです。3つの音を重ねた和音を三和音と呼びます。半音は、ピアノで黒鍵も含めた隣の鍵との間隔です。それぞれ基準の音から数えると、真ん中は半音3つ、最後は7つ上です。",
       "transform_codes": [],
       "choice_label": [
         "1",
@@ -158,7 +158,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ミからソ、ソからシフラットはいずれも短3度。根音から第5音までが減5度なので、減三和音になる。",
+      "say": "2番のミ、ソ、シのフラットでは、ミからソまでが半音3つです。ただし、ミからシのフラットまでは半音6つです。この形は減三和音です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -169,7 +169,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ファからラが長3度、ラからドが短3度。根音がファの長三和音、エフ、になる。",
+      "say": "3番のファ、ラ、ドでは、ファからドまでは半音7つです。一方、ファからラまでは半音4つです。この形は長三和音です。",
       "transform_codes": [
         "label",
         "format"
@@ -180,7 +180,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "第三音までと第五音までの両方の間隔で、短三和音を見分けます。",
+      "say": "短三和音は、基準の音から半音3つと7つの位置に音を重ねます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -200,7 +200,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ミ・ソ・シ♭",
-      "error_span": "ミ・ソ・シ♭",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -208,7 +208,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ファ・ラ・ド",
-      "error_span": "ファ・ラ・ド",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -240,5 +240,33 @@
       "meaning": "英字の読み",
       "reading": "エフ"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "基準の音からの間隔",
+      "rows": [
+        [
+          "短三和音",
+          "半音3つ・7つ"
+        ],
+        [
+          "減三和音",
+          "半音3つ・6つ"
+        ],
+        [
+          "長三和音",
+          "半音4つ・7つ"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/hoikushi/2026-early/hoiku-jisshu-riron-q03.webp"
   ]
 }
