@@ -1,0 +1,223 @@
+{
+  "question_id": "judo-seifukushi-2021-annual-pm-q50",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zaijusei.com/doc/2022_30_gogo.pdf#page=18",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2022/siken16/dl/seitou.pdf#page=2"
+  },
+  "original": {
+    "prompt": "輸血する際の指標で誤っているのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "血圧"
+      },
+      {
+        "label_official": "2",
+        "text": "呼吸数"
+      },
+      {
+        "label_official": "3",
+        "text": "尿量"
+      },
+      {
+        "label_official": "4",
+        "text": "中心静脈圧"
+      }
+    ],
+    "answer_official_label": "2",
+    "question_label_official": "午後 問50"
+  },
+  "ask": {
+    "text": "輸血する際の指標で誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "pmq50.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問50。輸血する際の指標。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "pmq50.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "輸血する際の指標で誤っているのはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "pmq50.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。血圧。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pmq50.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。呼吸数。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pmq50.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。尿量。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pmq50.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。中心静脈圧。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pmq50.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "輸血する際の指標で誤っているものを1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "pmq50.c08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番です。2番、呼吸数。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pmq50.c09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「呼吸数」という内容でした。公式正答は2です。本問は出血に伴う循環動態を測る指標を問うています。輸血中は副反応のための呼吸状態の観察も行います。公式正答は2です。呼吸数は本問の循環血液量の評価と区別しますが、輸血中の副反応を見つけるために呼吸状態も観察します。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "pmq50.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「血圧」という内容でした。血圧は出血による循環不全の把握に使われます。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "pmq50.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「尿量」という内容でした。尿量の変化は、腎臓への血流や循環動態を評価する手掛かりの一つです。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "pmq50.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「中心静脈圧」という内容でした。中心静脈圧は循環動態の評価に使われる場合があります。輸血の必要性を単独で決める値ではありません。",
+      "transform_codes": [],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "血圧",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "pmq50.c10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "呼吸数",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "pmq50.c09"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "尿量",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "pmq50.c11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "中心静脈圧",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "pmq50.c12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "pmq50.c09",
+        "pmq50.c10",
+        "pmq50.c11",
+        "pmq50.c12"
+      ],
+      "kind": "compare",
+      "title": "輸血する際の指標",
+      "rows": [
+        [
+          "1番",
+          "血圧"
+        ],
+        [
+          "2番",
+          "呼吸数"
+        ],
+        [
+          "3番",
+          "尿量"
+        ],
+        [
+          "4番",
+          "中心静脈圧"
+        ]
+      ],
+      "active": {
+        "pmq50.c09": 1,
+        "pmq50.c10": 0,
+        "pmq50.c11": 2,
+        "pmq50.c12": 3
+      }
+    }
+  ]
+}

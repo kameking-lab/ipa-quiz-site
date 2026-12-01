@@ -1,0 +1,310 @@
+{
+  "question_id": "judo-seifukushi-2021-annual-am-q102",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.zaijusei.com/doc/2022_30_gozen.pdf#page=31",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2022/siken16/dl/seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "図の血管A、Bで正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Aには動脈血が流れる。"
+      },
+      {
+        "label_official": "2",
+        "text": "Bには動脈血が流れる。"
+      },
+      {
+        "label_official": "3",
+        "text": "消化管で吸収された栄養素はAに流れる。"
+      },
+      {
+        "label_official": "4",
+        "text": "肝臓で合成されたアルブミンはAに流れる。"
+      }
+    ],
+    "answer_official_label": "3",
+    "question_label_official": "午前 問102"
+  },
+  "ask": {
+    "text": "図の血管エー、ビーで正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "amq102.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問102。肝小葉の血流。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq102.c02",
+      "role": "figure_notice",
+      "source_ref": "prompt",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq102.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図の血管エー、ビーで正しいのはどれか。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "amq102.c04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "肝小葉の模式図です。エーは図の左側、肝動脈と小葉間胆管の近くにあります。ビーは右側で、肝細胞の間を通る複数の細い血管が集まる位置にあります。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "amq102.c05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーには動脈血が流れる。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "amq102.c06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ビーには動脈血が流れる。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq102.c07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。消化管で吸収された栄養素はエーに流れる。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq102.c08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。肝臓で合成されたアルブミンはエーに流れる。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "amq102.c09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "図の血管エー、ビーで正しいものを1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq102.c10",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番です。3番、消化管で吸収された栄養素はエーに流れる。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq102.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「消化管で吸収された栄養素はエーに流れる」という内容でした。消化管で吸収された糖やアミノ酸などは門脈血に入り、エーを経て肝臓に運ばれる。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq102.c12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「エーには動脈血が流れる」という内容でした。エーは小葉間門脈で、消化管などから戻った静脈血が流入します。肝動脈は別に描かれている。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "amq102.c13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「ビーには動脈血が流れる」という内容でした。ビーは中心静脈で、類洞を通ってきた血液を集める。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq102.c14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「肝臓で合成されたアルブミンはエーに流れる」という内容でした。肝細胞が合成して血液中に放出したアルブミンは、類洞からビーの中心静脈側に流れる。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "Aには動脈血が流れる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq102.c12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "Bには動脈血が流れる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq102.c13"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "消化管で吸収された栄養素はAに流れる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "amq102.c11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "肝臓で合成されたアルブミンはAに流れる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq102.c14"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "A",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "B",
+      "reading": "ビー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "amq102.c11",
+        "amq102.c12",
+        "amq102.c13",
+        "amq102.c14"
+      ],
+      "kind": "compare",
+      "title": "肝小葉の血流",
+      "rows": [
+        [
+          "1番",
+          "Aには動脈血が流れる"
+        ],
+        [
+          "2番",
+          "Bには動脈血が流れる"
+        ],
+        [
+          "3番",
+          "消化管で吸収された栄養素はAに流れる"
+        ],
+        [
+          "4番",
+          "肝臓で合成されたアルブミンはAに流れる"
+        ]
+      ],
+      "active": {
+        "amq102.c11": 2,
+        "amq102.c12": 0,
+        "amq102.c13": 1,
+        "amq102.c14": 3
+      }
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "imageUrl": "https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/9a33db917c7882a4f00fe419ed9aa5ec5a32563c/public/questions/judo-seifukushi/2022-round30/round30-am-q102.png",
+      "figure_regions": [
+        [
+          0,
+          0,
+          1,
+          1
+        ]
+      ],
+      "gist_note": "選択肢の判断に必要な位置、動き、画像所見、または数値を音声で説明する。"
+    }
+  ],
+  "imageUrls": [
+    "https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/9a33db917c7882a4f00fe419ed9aa5ec5a32563c/public/questions/judo-seifukushi/2022-round30/round30-am-q102.png"
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "imageUrl": "https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/9a33db917c7882a4f00fe419ed9aa5ec5a32563c/public/questions/judo-seifukushi/2022-round30/round30-am-q102.png"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "設問に記載された図表または計算条件",
+      "source": "https://www.zaijusei.com/doc/2022_30_gozen.pdf#page=31"
+    }
+  ]
+}

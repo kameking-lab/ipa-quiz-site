@@ -1,0 +1,236 @@
+{
+  "question_id": "judo-seifukushi-2021-annual-am-q90",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.zaijusei.com/doc/2022_30_gozen.pdf#page=28",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2022/siken16/dl/seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "性分化の組合せで誤っているのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "生殖隆起 ― 卵巣"
+      },
+      {
+        "label_official": "2",
+        "text": "ウォルフ管 ― 子宮"
+      },
+      {
+        "label_official": "3",
+        "text": "生殖結節 ― 陰核"
+      },
+      {
+        "label_official": "4",
+        "text": "尿道ヒダ ― 小陰唇"
+      }
+    ],
+    "answer_official_label": "2",
+    "question_label_official": "午前 問90"
+  },
+  "ask": {
+    "text": "性分化の組合せで誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "amq90.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問90。性分化。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq90.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "性分化の組合せで誤っているのはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq90.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。生殖隆起、卵巣。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "amq90.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ウォルフ管、子宮。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq90.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。生殖結節、陰核。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq90.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。尿道ヒダ、小陰唇。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "amq90.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "性分化の組合せで誤っているものを1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq90.c08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番です。2番、ウォルフ管、子宮。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq90.c09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「ウォルフ管、子宮」という内容でした。子宮の原基はミュラー管です。ウォルフ管は男性では精管などに分化する。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq90.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「生殖隆起、卵巣」という内容でした。生殖隆起は未分化の性腺の原基で、女性では卵巣へ分化する。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "amq90.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「生殖結節、陰核」という内容でした。生殖結節は女性では陰核に分化する。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq90.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「尿道ヒダ、小陰唇」という内容でした。尿道ヒダは女性では癒合せず、小陰唇になる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "生殖隆起 ― 卵巣",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq90.c10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "ウォルフ管 ― 子宮",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "amq90.c09"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "生殖結節 ― 陰核",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq90.c11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "尿道ヒダ ― 小陰唇",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq90.c12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "amq90.c09",
+        "amq90.c10",
+        "amq90.c11",
+        "amq90.c12"
+      ],
+      "kind": "compare",
+      "title": "性分化",
+      "rows": [
+        [
+          "1番",
+          "生殖隆起 ― 卵巣"
+        ],
+        [
+          "2番",
+          "ウォルフ管 ― 子宮"
+        ],
+        [
+          "3番",
+          "生殖結節 ― 陰核"
+        ],
+        [
+          "4番",
+          "尿道ヒダ ― 小陰唇"
+        ]
+      ],
+      "active": {
+        "amq90.c09": 1,
+        "amq90.c10": 0,
+        "amq90.c11": 2,
+        "amq90.c12": 3
+      }
+    }
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "question_id": "judo-seifukushi-2021-annual-am-q60",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.zaijusei.com/doc/2022_30_gozen.pdf#page=20",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2022/siken16/dl/seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "胸管と連絡しないのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "左浅頸リンパ節"
+      },
+      {
+        "label_official": "2",
+        "text": "右腋窩リンパ節"
+      },
+      {
+        "label_official": "3",
+        "text": "左膝窩リンパ節"
+      },
+      {
+        "label_official": "4",
+        "text": "右深鼡径リンパ節"
+      }
+    ],
+    "answer_official_label": "2",
+    "question_label_official": "午前 問60"
+  },
+  "ask": {
+    "text": "胸管と連絡しないものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "amq60.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問60。胸管と連絡。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq60.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "胸管と連絡しないのはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq60.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。左浅頸リンパ節。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "amq60.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。右腋窩リンパ節。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq60.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。左膝窩リンパ節。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq60.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。右深鼡径リンパ節。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "amq60.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "胸管と連絡しないものを1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq60.c08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番です。2番、右腋窩リンパ節。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq60.c09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「右腋窩リンパ節」という内容でした。右上肢から右腋窩を経るリンパは右鎖骨下リンパ本幹に集まり、胸管には入らない。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq60.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「左浅頸リンパ節」という内容でした。左頭頸部のリンパは左頸リンパ本幹などを介して胸管と連絡する。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "amq60.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「左膝窩リンパ節」という内容でした。左下肢のリンパは体幹下部で合流し、腰リンパ本幹などを経て胸管に向かう。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq60.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「右深鼡径リンパ節」という内容でした。右下肢からのリンパも骨盤内を経て腰リンパ本幹へ向かい、胸管に入る。",
+      "transform_codes": [],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "左浅頸リンパ節",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq60.c10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "右腋窩リンパ節",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "amq60.c09"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "左膝窩リンパ節",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq60.c11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "右深鼡径リンパ節",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq60.c12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "amq60.c09",
+        "amq60.c10",
+        "amq60.c11",
+        "amq60.c12"
+      ],
+      "kind": "compare",
+      "title": "胸管と連絡",
+      "rows": [
+        [
+          "1番",
+          "左浅頸リンパ節"
+        ],
+        [
+          "2番",
+          "右腋窩リンパ節"
+        ],
+        [
+          "3番",
+          "左膝窩リンパ節"
+        ],
+        [
+          "4番",
+          "右深鼡径リンパ節"
+        ]
+      ],
+      "active": {
+        "amq60.c09": 1,
+        "amq60.c10": 0,
+        "amq60.c11": 2,
+        "amq60.c12": 3
+      }
+    }
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "question_id": "judo-seifukushi-2021-annual-am-q95",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.zaijusei.com/doc/2022_30_gozen.pdf#page=29",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2022/siken16/dl/seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "心拍出量を増やすのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "心拍数の低下"
+      },
+      {
+        "label_official": "2",
+        "text": "心室収縮力の低下"
+      },
+      {
+        "label_official": "3",
+        "text": "全身末梢血管抵抗の低下"
+      },
+      {
+        "label_official": "4",
+        "text": "心室拡張末期容量の低下"
+      }
+    ],
+    "answer_official_label": "3",
+    "question_label_official": "午前 問95"
+  },
+  "ask": {
+    "text": "心拍出量を増やすを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "amq95.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問95。心拍出量の調節。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq95.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "心拍出量を増やすのはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq95.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。心拍数の低下。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "amq95.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。心室収縮力の低下。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq95.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。全身末梢血管抵抗の低下。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq95.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。心室拡張末期容量の低下。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "amq95.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "心拍出量を増やすを1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq95.c08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番です。3番、全身末梢血管抵抗の低下。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq95.c09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「全身末梢血管抵抗の低下」という内容でした。末梢血管抵抗が下がると、心室が血液を駆出するときの後負荷が減り、拍出しやすくなる。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq95.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「心拍数の低下」という内容でした。1回拍出量が一定の場合、心拍数が下がると1分間の拍出量は減る。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "amq95.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「心室収縮力の低下」という内容でした。収縮力が下がると心室に血液が残りやすくなり、1回拍出量が低下する。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq95.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「心室拡張末期容量の低下」という内容でした。拡張末期容量の低下は前負荷を減らし、通常は1回拍出量も減少させる。",
+      "transform_codes": [],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "心拍数の低下",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq95.c10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "心室収縮力の低下",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq95.c11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "全身末梢血管抵抗の低下",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "amq95.c09"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "心室拡張末期容量の低下",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq95.c12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "amq95.c09",
+        "amq95.c10",
+        "amq95.c11",
+        "amq95.c12"
+      ],
+      "kind": "compare",
+      "title": "心拍出量の調節",
+      "rows": [
+        [
+          "1番",
+          "心拍数の低下"
+        ],
+        [
+          "2番",
+          "心室収縮力の低下"
+        ],
+        [
+          "3番",
+          "全身末梢血管抵抗の低下"
+        ],
+        [
+          "4番",
+          "心室拡張末期容量の低下"
+        ]
+      ],
+      "active": {
+        "amq95.c09": 2,
+        "amq95.c10": 0,
+        "amq95.c11": 1,
+        "amq95.c12": 3
+      }
+    }
+  ]
+}

@@ -1,0 +1,235 @@
+{
+  "question_id": "judo-seifukushi-2021-annual-pm-q20",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zaijusei.com/doc/2022_30_gogo.pdf#page=10",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2022/siken16/dl/seitou.pdf#page=2"
+  },
+  "original": {
+    "prompt": "脳卒中で右上下肢とも中等度麻痺を呈している。通常使わない補装具はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "T 字杖"
+      },
+      {
+        "label_official": "2",
+        "text": "前輪歩行器"
+      },
+      {
+        "label_official": "3",
+        "text": "短下肢装具"
+      },
+      {
+        "label_official": "4",
+        "text": "普通型車いす"
+      }
+    ],
+    "answer_official_label": "2",
+    "question_label_official": "午後 問20"
+  },
+  "ask": {
+    "text": "通常使わない補装具を1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "pmq20.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。通常使わない補装具。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "pmq20.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "脳卒中で右上下肢とも中等度麻痺を呈している。通常使わない補装具はどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "pmq20.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ティー字杖。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pmq20.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。前輪歩行器。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pmq20.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。短下肢装具。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pmq20.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。普通型車いす。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pmq20.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "通常使わない補装具を1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "pmq20.c08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番です。2番、前輪歩行器。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pmq20.c09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「前輪歩行器」という内容でした。片側の上肢と下肢に麻痺がある場合、両上肢で操作する通常の前輪歩行器は使いにくい選択肢です。通常の前輪歩行器を安定して操作するには両手での支持が必要です。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "pmq20.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「ティー字杖」という内容でした。健側の手でティー字杖を扱うことができます。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pmq20.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「短下肢装具」という内容でした。短下肢装具は足関節の安定やつま先の引っかかりの軽減に使われます。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "pmq20.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「普通型車いす」という内容でした。歩行が不十分な時期の移動に普通型車いすが用いられます。",
+      "transform_codes": [],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "T 字杖",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "pmq20.c10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "前輪歩行器",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "pmq20.c09"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "短下肢装具",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "pmq20.c11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "普通型車いす",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "pmq20.c12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "T",
+      "meaning": "T",
+      "reading": "ティー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "pmq20.c09",
+        "pmq20.c10",
+        "pmq20.c11",
+        "pmq20.c12"
+      ],
+      "kind": "compare",
+      "title": "通常使わない補装具",
+      "rows": [
+        [
+          "1番",
+          "T 字杖"
+        ],
+        [
+          "2番",
+          "前輪歩行器"
+        ],
+        [
+          "3番",
+          "短下肢装具"
+        ],
+        [
+          "4番",
+          "普通型車いす"
+        ]
+      ],
+      "active": {
+        "pmq20.c09": 1,
+        "pmq20.c10": 0,
+        "pmq20.c11": 2,
+        "pmq20.c12": 3
+      }
+    }
+  ]
+}

@@ -1,0 +1,232 @@
+{
+  "question_id": "judo-seifukushi-2021-annual-am-q101",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.zaijusei.com/doc/2022_30_gozen.pdf#page=31",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2022/siken16/dl/seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "食前と比べて食後60分に血液中の値が低下するのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "血糖"
+      },
+      {
+        "label_official": "2",
+        "text": "尿素窒素"
+      },
+      {
+        "label_official": "3",
+        "text": "インスリン"
+      },
+      {
+        "label_official": "4",
+        "text": "グルカゴン"
+      }
+    ],
+    "answer_official_label": "4",
+    "question_label_official": "午前 問101"
+  },
+  "ask": {
+    "text": "食前と比べて食後60分に血液中の値が低下するを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "amq101.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問101。食後の血液の変化。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq101.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "食前と比べて食後60分に血液中の値が低下するのはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq101.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。血糖。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "amq101.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。尿素窒素。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq101.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。インスリン。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq101.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。グルカゴン。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "amq101.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "食前と比べて食後60分に血液中の値が低下するを1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq101.c08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番です。4番、グルカゴン。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "amq101.c09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「グルカゴン」という内容でした。糖質を含む食事後は、血糖を上げるグルカゴンの分泌が抑えられる。食事の組成によって反応は異なる。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "amq101.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「血糖」という内容でした。食事由来の糖が吸収され、通常は食前より血糖が上がる。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "amq101.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「尿素窒素」という内容でした。尿素窒素は蛋白質代謝や腎排泄の影響を受ける値で、食後に一般的に低下する指標ではない。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq101.c12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「インスリン」という内容でした。糖の吸収に応じて膵ベータ細胞からのインスリン分泌が増加する。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "血糖",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq101.c10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "尿素窒素",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq101.c11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "インスリン",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq101.c12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "グルカゴン",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "amq101.c09"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "β",
+      "meaning": "ベータ",
+      "reading": "ベータ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "amq101.c09",
+        "amq101.c10",
+        "amq101.c11",
+        "amq101.c12"
+      ],
+      "kind": "compare",
+      "title": "食後の血液の変化",
+      "rows": [
+        [
+          "1番",
+          "血糖"
+        ],
+        [
+          "2番",
+          "尿素窒素"
+        ],
+        [
+          "3番",
+          "インスリン"
+        ],
+        [
+          "4番",
+          "グルカゴン"
+        ]
+      ],
+      "active": {
+        "amq101.c09": 3,
+        "amq101.c10": 0,
+        "amq101.c11": 1,
+        "amq101.c12": 2
+      }
+    }
+  ]
+}

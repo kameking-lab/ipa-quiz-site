@@ -1,0 +1,229 @@
+{
+  "question_id": "judo-seifukushi-2021-annual-am-q87",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.zaijusei.com/doc/2022_30_gozen.pdf#page=27",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2022/siken16/dl/seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "右視索が障害されたとき両眼で欠損するのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "右側視野"
+      },
+      {
+        "label_official": "2",
+        "text": "左側視野"
+      },
+      {
+        "label_official": "3",
+        "text": "鼻側（内側）視野"
+      },
+      {
+        "label_official": "4",
+        "text": "耳側（外側）視野"
+      }
+    ],
+    "answer_official_label": "2",
+    "question_label_official": "午前 問87"
+  },
+  "ask": {
+    "text": "右視索が障害されたとき両眼で欠損するを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "amq87.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問87。右視索の障害と視野。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq87.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "右視索が障害されたとき両眼で欠損するのはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq87.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。右側視野。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "amq87.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。左側視野。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq87.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。鼻側、内側、視野。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq87.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。耳側、外側、視野。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "amq87.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "右視索が障害されたとき両眼で欠損するを1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq87.c08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番です。2番、左側視野。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq87.c09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「左側視野」という内容でした。右視索は両眼の左視野の情報を運ぶため、障害されると左同名半盲になる。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq87.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「右側視野」という内容でした。右側視野の情報は左視索を通るので、右視索の障害では欠けない。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "amq87.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「鼻側、内側、視野」という内容でした。鼻側視野だけを両眼で失う型は、右視索単独の障害とは異なる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq87.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「耳側、外側、視野」という内容でした。両側の耳側視野の欠損は、視交叉の交差線維の障害が典型的である。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "右側視野",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq87.c10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "左側視野",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "amq87.c09"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "鼻側（内側）視野",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq87.c11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "耳側（外側）視野",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq87.c12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "amq87.c09",
+        "amq87.c10",
+        "amq87.c11",
+        "amq87.c12"
+      ],
+      "kind": "compare",
+      "title": "右視索の障害と視野",
+      "rows": [
+        [
+          "1番",
+          "右側視野"
+        ],
+        [
+          "2番",
+          "左側視野"
+        ],
+        [
+          "3番",
+          "鼻側（内側）視野"
+        ],
+        [
+          "4番",
+          "耳側（外側）視野"
+        ]
+      ],
+      "active": {
+        "amq87.c09": 1,
+        "amq87.c10": 0,
+        "amq87.c11": 2,
+        "amq87.c12": 3
+      }
+    }
+  ]
+}
