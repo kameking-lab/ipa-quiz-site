@@ -21,7 +21,7 @@
 - 問4 PASS
 - 問5 PASS
 - 問6 PASS
-- 問7 PASS
+- 問7 PASS。行をまたぐ空欄の指示を「文中の空欄」と発話するよう修正した。
 - 問8 PASS
 - 問9 PASS
 - 問10 PASS
@@ -71,7 +71,7 @@
 - 問54 PASS
 - 問55 PASS
 - 問56 PASS
-- 問57 PASS
+- 問57 PASS。題名の略語をカナ読みで明記した。
 - 問58 PASS
 - 問59 PASS
 - 問60 PASS
