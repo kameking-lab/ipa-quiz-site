@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。左上斜筋です。",
+      "say": "正解は4番。左下斜筋の直接拮抗筋は、同じ左眼の上斜筋です。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "直接拮抗筋、はりあい筋、は、同じ眼で作用が反対方向の筋です。左下斜筋の作用は、第一眼位で外旋、主作用、上転、外転です。左眼の上斜筋は内旋、主作用、下転、外転で、主作用の旋回方向と垂直作用が反対です。そのため、左下斜筋の直接拮抗筋は左上斜筋です。したがって答えは4です。",
+      "say": "左上斜筋という選択肢でした。左下斜筋は、眼の上側を耳の方向に回したり、眼を上に向けたりします。左上斜筋は、眼の上側を鼻へ回したり、眼を下に向けたりするので、向きが反対です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。右下斜筋は反対眼の同名筋で、左眼の下斜筋とは共同筋、ヨークト筋、ではなく、同じ眼の拮抗筋でもありません。",
+      "say": "1番の右下斜筋は反対の眼に付くので、左眼の直接拮抗筋には当たりません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。右下直筋は反対眼の筋で、直接拮抗筋は同じ眼の筋でなければなりません。右下直筋は、左下斜筋の共同筋、ヨークト筋、にもなりません。",
+      "say": "2番の右下直筋は右眼を下に動かします。問われたのは左眼の動きです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -163,7 +163,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。右上直筋は左下斜筋の共同筋、ヨークト筋、です。拮抗筋ではなく、同じ方向への眼球運動で協調して働く筋です。",
+      "say": "3番の右上直筋も右眼に付く筋です。同じ左眼の筋を探します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -171,7 +171,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。左上直筋は同じ眼の筋ですが、上転と内旋に働くため、左下斜筋の上転作用とは同方向で、直接拮抗筋ではありません。",
+      "say": "5番の左上直筋は左眼を上に向けます。下斜筋も眼を上に向ける働きがあり、この作用は同じ向きです。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -179,7 +179,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "なお、右眼の筋は同時に働く共同筋や相手眼の筋の関係であり、同じ眼のはりあい筋ではありません。",
+      "say": "直接拮抗筋は、同じ眼に付いていて反対の方向へ動かす筋です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -190,7 +190,7 @@
       "verdict": "incorrect",
       "judgement_span": "右下斜筋",
       "error_span": "右下斜筋",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -198,7 +198,7 @@
       "verdict": "incorrect",
       "judgement_span": "右下直筋",
       "error_span": "右下直筋",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "右上直筋",
       "error_span": "右上直筋",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -214,7 +214,7 @@
       "verdict": "correct",
       "judgement_span": "左上斜筋",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -222,8 +222,26 @@
       "verdict": "incorrect",
       "judgement_span": "左上直筋",
       "error_span": "左上直筋",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "左眼の上斜筋と下斜筋",
+      "caption": "同じ眼で反対の方向へ動く組合せ",
+      "rows": [
+        [
+          "下斜筋",
+          "外旋し、上へ向ける"
+        ],
+        [
+          "上斜筋",
+          "内旋し、下へ向ける"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

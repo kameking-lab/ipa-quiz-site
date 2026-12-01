@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。水疱性角膜症です。",
+      "say": "正解は3番。角膜内皮の異常が中心にあるのは、水疱性角膜症です。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "水疱性角膜症は、角膜内皮細胞が障害されて数と機能が低下し、角膜の脱水、水分排出、が保てなくなります。その結果、角膜実質や上皮に浮腫と水疱を生じます。原因には白内障術後、エフユーシーエイチエス角膜内皮ジストロフィなどがあります。したがって3が正解です。",
+      "say": "水疱性角膜症という選択肢でした。角膜の裏側の内皮は、水を角膜の外へ運び、透明さを保ちます。内皮が減って働きが弱くなると、角膜がむくみ、表面に水ぶくれができます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。顆粒状角膜ジストロフィは、角膜実質に顆粒状の沈着物がたまる遺伝性疾患です。内皮細胞の異常が主体ではないため誤りです。",
+      "say": "1番の顆粒状角膜ジストロフィでは、内皮より外の実質に小さな沈着物がたまります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。蚕食性角膜潰瘍、エムオーオーアールイーエヌ潰瘍、は、周辺部角膜が自己免疫的に侵食される潰瘍です。内皮細胞の異常が主体ではないため誤りです。",
+      "say": "2番の蚕食性角膜潰瘍では、角膜の周辺が炎症で削られていきます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -163,7 +163,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。帯状角膜変性は、ボーマン層を中心にカルシウムが沈着する変性です。内皮細胞の異常が主体ではないため誤りです。",
+      "say": "4番の帯状角膜変性では、角膜の前の薄い層などにカルシウムがたまります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -171,7 +171,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。フリクテン性角膜炎は、結核菌やブドウ球菌の抗原に対するアレルギー反応で起こる角膜、結膜の炎症です。内皮細胞の異常が主体ではないため誤りです。",
+      "say": "5番のフリクテン性角膜炎では、免疫の反応で角膜や結膜に炎症が生じます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -179,7 +179,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "公式正答表の3とも一致します。",
+      "say": "角膜内皮の水を外へ出す働きが弱ると、角膜は水をためて濁ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -190,7 +190,7 @@
       "verdict": "incorrect",
       "judgement_span": "顆粒状角膜ジストロフィ",
       "error_span": "顆粒状角膜ジストロフィ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -198,7 +198,7 @@
       "verdict": "incorrect",
       "judgement_span": "蚕食性角膜潰瘍",
       "error_span": "蚕食性角膜潰瘍",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -206,7 +206,7 @@
       "verdict": "correct",
       "judgement_span": "水疱性角膜症",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -214,7 +214,7 @@
       "verdict": "incorrect",
       "judgement_span": "帯状角膜変性",
       "error_span": "帯状角膜変性",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -222,7 +222,7 @@
       "verdict": "incorrect",
       "judgement_span": "フリクテン性角膜炎",
       "error_span": "フリクテン性角膜炎",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     }
   ],
@@ -241,6 +241,24 @@
       "literal": "Bowman",
       "meaning": "人名の読み",
       "reading": "ボーマン"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "水疱性角膜症が起きる流れ",
+      "caption": "角膜内皮は水分を外へ運ぶ",
+      "rows": [
+        [
+          "内皮細胞の障害",
+          "水分を出す力が低下"
+        ],
+        [
+          "角膜に水がたまる",
+          "むくみや水疱ができる"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

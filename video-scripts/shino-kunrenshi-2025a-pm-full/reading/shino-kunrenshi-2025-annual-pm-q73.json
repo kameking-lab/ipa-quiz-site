@@ -131,7 +131,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。右眼に基底外方、左眼に基底内方です。",
+      "say": "正解は4番。左右のプリズムの厚い側を、どちらも本人の右へそろえます。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "眼振が左方視で止まるため、静止位は左方です。プリズムを使うと、正面を向いた頭位のまま、眼がその静止位へ向くようにできます。両眼に対して基底を右向き、頂点を左向きにすると、見かけの像は左へ移り、眼は左へ向きます。右眼の右側は耳側、左眼の右側は鼻側です。",
+      "say": "右眼は基底外方、左眼は基底内方です。基底とは、プリズムの厚い側です。厚い側を右に置くと、物は薄い側の左にずれて見えます。左右の眼で像が左に動くため、正面の物を眼振が小さくなる左向きの視線で見られます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。左眼のみのプリズムでは、両眼を同じ方向へ向ける効果が不十分です。両眼に同方向の偏位を与える必要がある。",
+      "say": "1番は左眼だけのプリズムです。両眼で像を同じ方向にずらすには、右眼にも同じ方向のプリズムが必要です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -157,7 +157,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。基底上方は垂直方向の偏位を与える。本例は水平方向の静止位を使う問題です。",
+      "say": "2番は両眼とも基底上方です。像が下へずれるので、左へ向く条件に合いません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -165,7 +165,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。両眼とも基底内方にすると輻湊を要求する処方になり、両眼を左へ向ける効果が出ない。",
+      "say": "3番は両眼とも基底内方です。右眼と左眼で鼻側は反対方向なので、像は同じ方向に動きません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -173,7 +173,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。右眼に基底上方、左眼に基底下方は垂直方向の偏位を与える。水平性の眼振の静止位には対応しない。",
+      "say": "5番は一方が基底上方、他方が基底下方です。両眼の像が上下の反対方向に動きます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -181,7 +181,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "両眼とも基底を右に向けるので、右眼は基底外方、左眼は基底内方です。",
+      "say": "眼振が小さくなる左へ像をずらすには、左右のプリズムの厚い側を右へ向けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -192,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "左眼のみに基底内方",
       "error_span": "左眼のみに基底内方",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -216,7 +216,7 @@
       "verdict": "correct",
       "judgement_span": "右眼に基底外方、左眼に基底内方",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -224,8 +224,30 @@
       "verdict": "incorrect",
       "judgement_span": "右眼に基底上方、左眼に基底下方",
       "error_span": "右眼に基底上方、左眼に基底下方",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "像を左へ移すプリズム",
+      "caption": "両眼の基底を本人の右にそろえる",
+      "rows": [
+        [
+          "右眼の右側",
+          "耳側なので基底外方"
+        ],
+        [
+          "左眼の右側",
+          "鼻側なので基底内方"
+        ],
+        [
+          "両眼の像",
+          "薄い側の左にずれる"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

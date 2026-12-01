@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。同側性複視です。",
+      "say": "正解は4番。内斜視では、右眼の像が右、左眼の像が左に見えます。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "網膜正常対応の人に内斜視が急に生じると、偏位眼では対象の像が中心窩の鼻側網膜に落ちます。鼻側網膜への像は、実際の位置より耳側、同じ側、に定位されます。そのため、像が偏位眼と同じ側に見える同側性、非交差性、複視が生じます。",
+      "say": "同側性複視です。両眼の網膜が通常どおり対応しているとき、例えば右眼だけが鼻側へ向くと、正面の物はその右眼の視線より右にあります。そのため右眼で見た像を右に感じます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。回旋複視は、上斜筋や下斜筋の麻痺など、眼球の回旋偏位を伴うときに生じます。水平方向の内斜視が主体の急性内斜視では典型的ではありません。",
+      "say": "1番の回旋複視では、2つの像の傾きが異なります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。上下複視は垂直偏位があるときに生じます。急性内斜視は水平偏位が主体なので、典型的な複視ではありません。",
+      "say": "2番の上下複視は、片方の像がもう片方より高く見える状態です。内斜視の主なずれは左右方向です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -163,7 +163,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。単眼複視は片眼で見ても二重に見える状態で、角膜、水晶体などの屈折系の異常で起こります。眼位ずれによる複視は両眼で見たときにだけ生じます。",
+      "say": "3番の単眼性複視は、反対側の眼を隠しても二重に見える状態です。設問では2つの眼の向きにずれがあります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -171,7 +171,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。不調和性複視は異常網膜対応で、中心窩と周辺部が対応するなど、感覚面の不調和から生じる複視を指します。網膜正常対応の人が急性に発症した場合の所見ではありません。",
+      "say": "5番では異常網膜対応を想定しています。発症したばかりで正常な網膜対応という条件に合いません。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -179,7 +179,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "成人では抑制や異常対応がまだ成立していないため、複視が自覚されやすくなります。",
+      "say": "正常な網膜対応のまま眼が内を向くと、両眼の像は左右が入れ替わらずに二重に見えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -190,7 +190,7 @@
       "verdict": "incorrect",
       "judgement_span": "回旋複視",
       "error_span": "回旋複視",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -198,7 +198,7 @@
       "verdict": "incorrect",
       "judgement_span": "上下複視",
       "error_span": "上下複視",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "単眼複視",
       "error_span": "単眼複視",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -214,7 +214,7 @@
       "verdict": "correct",
       "judgement_span": "同側性複視",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -222,8 +222,30 @@
       "verdict": "incorrect",
       "judgement_span": "不調和性複視",
       "error_span": "不調和性複視",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "内斜視の像の位置",
+      "caption": "急性で正常網膜対応の場合",
+      "rows": [
+        [
+          "右眼の像",
+          "右側に見える"
+        ],
+        [
+          "左眼の像",
+          "左側に見える"
+        ],
+        [
+          "複視の呼び方",
+          "同側性複視"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

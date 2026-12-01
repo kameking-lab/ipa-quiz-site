@@ -151,7 +151,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。右眼上斜視です。",
+      "say": "正解は1番。右眼を下に引く筋が小さく、右眼が上にずれます。",
       "transform_codes": [
         "label"
       ],
@@ -161,7 +161,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "エムアールアイの左右表示と眼窩の上下を確認すると、左眼の下直筋に対応する位置で右眼の下直筋が明瞭に描出されず、右下直筋の欠損、低形成が示唆されます。下直筋の主作用は眼球の下転なので、その作用が弱い右眼では上斜視が考えられます。",
+      "say": "右眼上斜視です。MRIで右眼の下直筋が左眼に比べて小さく見えます。下直筋は眼を下へ引く筋です。その力が弱い側では、眼が相対的に上へずれます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -169,7 +169,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。下直筋は下転に加えて外方回旋にも作用します。その作用低下から右眼の外方回旋斜視を導くことはできません。",
+      "say": "2番の右眼外方回旋は、右眼の上側が耳側へ傾く動きです。下直筋も外向きの回旋を助けるため、その筋が弱いことから外方回旋は予想しません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -177,7 +177,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。画像で問題となるのは右下直筋の欠損、低形成で、左眼の外方回旋を生じる所見は示されていません。",
+      "say": "3番の左眼外方回旋は、画像で変化の目立つ眼と反対です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -185,7 +185,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。下直筋が描出されにくいのは右眼側であり、下転作用の低下による上斜視も右眼で考えます。",
+      "say": "4番の左眼上斜視になるには、左眼が右より上にずれる必要があります。下直筋が小さいのは右眼です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -193,7 +193,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。右下直筋の主作用の低下で説明できるのは上下方向の偏位です。この画像所見から内斜視を選ぶ根拠はありません。",
+      "say": "5番の内斜視は、眼が鼻側へ向く左右のずれです。この画像で目立つのは上下の動きに関わる筋です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -201,7 +201,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "したがって右眼上斜視を選びます。",
+      "say": "片眼を下げる下直筋が弱いと、その眼は反対の眼より上を向きやすくなります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -212,7 +212,7 @@
       "verdict": "correct",
       "judgement_span": "右眼上斜視",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
@@ -220,7 +220,7 @@
       "verdict": "incorrect",
       "judgement_span": "右眼外方回旋斜視",
       "error_span": "右眼外方回旋斜視",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -228,7 +228,7 @@
       "verdict": "incorrect",
       "judgement_span": "左眼外方回旋斜視",
       "error_span": "左眼外方回旋斜視",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     },
     {
@@ -244,7 +244,7 @@
       "verdict": "incorrect",
       "judgement_span": "内斜視",
       "error_span": "内斜視",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-16"
     }
   ],
@@ -266,6 +266,28 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "右の下直筋と眼の位置",
+      "caption": "MRIで左右の下直筋を比べる",
+      "rows": [
+        [
+          "右の下直筋",
+          "左より小さい"
+        ],
+        [
+          "下に引く力",
+          "右眼で弱くなる"
+        ],
+        [
+          "予想される眼位",
+          "右眼が相対的に上を向く"
+        ]
+      ],
+      "after_segment": "reason-12"
     }
   ]
 }

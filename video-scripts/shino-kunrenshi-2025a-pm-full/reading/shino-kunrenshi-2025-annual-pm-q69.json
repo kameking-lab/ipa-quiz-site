@@ -171,7 +171,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。図の3。右の視放線が分かれたところで、その上方の一部を横切る位置です。",
+      "say": "正解は3番。両眼の左下が見えないので、右側の視放線の上側に注目します。",
       "transform_codes": [
         "label"
       ],
@@ -181,7 +181,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "両眼とも左下を中心に欠けるため、右側の視覚伝導路を考えます。下方視野の情報は、右の視放線の上方を通ります。3はこの経路の一部を横切っています。",
+      "say": "図の3番、右の視放線の上側です。視放線は、視覚の情報を大脳の後ろへ送る神経の束です。両眼の左の視野は脳の右側へ伝わります。その中で下の視野を伝える線は上側を通ります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -189,7 +189,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。記述1は視交叉付近の中央です。両眼の耳側視野が欠ける交叉部病変の型であり、図エーの左同名性下方優位の欠損とは異なります。",
+      "say": "1番の視交叉では、左右それぞれの眼から脳の反対側に渡る線が交わります。中央の障害では両眼の外側が欠けます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -197,7 +197,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。記述2は右視索です。ここも左同名性の欠損を起こし得ますが、図エーで下方が主体となる四分盲と図ビーで示す上方視放線の部分的な障害を、記述3ほど直接には表しません。視野だけで完全に排除できるわけではありません。",
+      "say": "2番は右の視索です。図の位置で束全体が障害されると、両眼とも左半分が欠けます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -205,7 +205,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。記述4は右側で外側へ迂回する視放線を横切る位置です。側頭葉側を迂回する線維の障害なら対側の上方視野欠損が主体となり、図エーの下方優位とは合いません。",
+      "say": "4番は右の視放線の下側です。ここは左の視野の上側の情報を伝えます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -213,7 +213,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。記述5は後方で集まる経路を横断する模式的な位置であり、記述3のように下方視野に対応する経路の部分的障害として描かれていない。図エーの下方優位の欠損には記述3の方が対応する。限局した後頭葉病変でも四分盲が生じることと、この図の記述5で表された障害範囲とは区別する。",
+      "say": "5番では、図で左下の視野を運ぶ部分を特定できません。両眼とも左下だけが欠ける位置を選びます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -221,7 +221,7 @@
       "id": "summary-18",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "視野欠損が同じ側であることと、欠けるのが下方であることの両方を使って位置を絞ります。",
+      "say": "両眼とも左下の視野が欠ける場合は、左の視野を伝える右側の経路のうち、下の視野を伝える線をたどります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -232,7 +232,7 @@
       "verdict": "incorrect",
       "judgement_span": "①",
       "error_span": "①",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     },
     {
@@ -240,7 +240,7 @@
       "verdict": "incorrect",
       "judgement_span": "②",
       "error_span": "②",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-15"
     },
     {
@@ -248,7 +248,7 @@
       "verdict": "correct",
       "judgement_span": "③",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-13"
     },
     {
@@ -256,7 +256,7 @@
       "verdict": "incorrect",
       "judgement_span": "④",
       "error_span": "④",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-16"
     },
     {
@@ -264,7 +264,7 @@
       "verdict": "incorrect",
       "judgement_span": "⑤",
       "error_span": "⑤",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-17"
     }
   ],
@@ -325,6 +325,28 @@
       "source": [
         "https://eyerounds.org/tutorials/VF-testing/"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "両眼の左下の視野を伝える経路",
+      "caption": "欠けた場所から神経の位置をたどる",
+      "rows": [
+        [
+          "どちらの眼でも左側が欠ける",
+          "右側の視覚経路"
+        ],
+        [
+          "下の視野が欠ける",
+          "右の視放線の上側"
+        ],
+        [
+          "図の位置",
+          "3番"
+        ]
+      ],
+      "after_segment": "reason-13"
     }
   ]
 }

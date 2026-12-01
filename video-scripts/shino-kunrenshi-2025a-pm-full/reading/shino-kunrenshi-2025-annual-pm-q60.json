@@ -137,7 +137,7 @@
         "choices[1]",
         "choices[4]"
       ],
-      "say": "正解は1番と4番です。1番。右外直筋後転、左内直筋後転。4番。右内直筋短縮、左外直筋短縮。",
+      "say": "正解は1番と4番。両眼を右へ向ける筋を弱めるか、左へ向ける筋を強めます。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
         "choices[1]",
         "choices[4]"
       ],
-      "say": "眼振の静止位、ヌル、ポイント、が右方にあるときは、静止位を正面に移すケステンバウム法、エーエヌディーイーアールエスオーエヌ法を含む、を行います。静止位の方向、右方視、に眼を動かす筋、つまり右外直筋と左内直筋を後転、弱化、します。反対方向に眼を動かす拮抗筋、つまり右内直筋と左外直筋を短縮、強化、します。両眼を同方向に動かす筋を組み合わせることが要点です。",
+      "say": "右外直筋と左内直筋の後転、または右内直筋と左外直筋の短縮です。静止位は眼振が小さくなる視線の向きです。両眼を右へ向ける筋を弱めるか、左へ向ける筋を強めると、この位置を正面に近づけられます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -161,7 +161,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。右外直筋と右内直筋は同一眼の拮抗筋の組で、両眼の共同運動を考えた組み合わせではありません。右眼の水平方向の位置が変わるだけで、静止位は正面に移りません。",
+      "say": "2番は右眼の2つの筋だけを変えます。設問では両眼の右方にある静止位を正面に近づけます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -169,7 +169,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。右内直筋と左内直筋は両眼の内転筋で、輻湊方向の手術になります。静止位の移動にはならず、眼位を内斜視方向へ偏らせます。",
+      "say": "3番の両内直筋の短縮は、両眼を鼻側へ寄せる方向です。左右の眼を同じ横方向へ動かす組合せではありません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -177,7 +177,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。右外直筋と左外直筋は両外転筋で、外斜視方向の手術になります。共同運動の組み合わせではなく、静止位の移動になりません。",
+      "say": "5番の両外直筋の短縮は、両眼を互いに反対の耳側へ引く働きを強めます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -188,7 +188,7 @@
         "choices[1]",
         "choices[4]"
       ],
-      "say": "選択肢1は後転側の組、選択肢4は短縮側の組で、どちらも適切です。",
+      "say": "眼振が小さくなる方向を正面に近づけるため、左右の眼の筋を対にして考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -199,7 +199,7 @@
       "verdict": "correct",
       "judgement_span": "右外直筋後転、左内直筋後転",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -207,7 +207,7 @@
       "verdict": "incorrect",
       "judgement_span": "右外直筋後転、右内直筋短縮",
       "error_span": "右外直筋後転、右内直筋短縮",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -215,7 +215,7 @@
       "verdict": "incorrect",
       "judgement_span": "右内直筋短縮、左内直筋短縮",
       "error_span": "右内直筋短縮、左内直筋短縮",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -223,7 +223,7 @@
       "verdict": "correct",
       "judgement_span": "右内直筋短縮、左外直筋短縮",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -231,7 +231,7 @@
       "verdict": "incorrect",
       "judgement_span": "右外直筋短縮、左外直筋短縮",
       "error_span": "右外直筋短縮、左外直筋短縮",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     }
   ],
@@ -245,6 +245,24 @@
       "literal": "Anderson",
       "meaning": "英字・式・略語の読み",
       "reading": "エーエヌディーイーアールエスオーエヌ"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "両眼を横へ動かす筋の組合せ",
+      "caption": "眼振が小さくなる視線は右方",
+      "rows": [
+        [
+          "右向きの筋を弱める",
+          "右外直筋・左内直筋の後転"
+        ],
+        [
+          "左向きの筋を強める",
+          "右内直筋・左外直筋の短縮"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

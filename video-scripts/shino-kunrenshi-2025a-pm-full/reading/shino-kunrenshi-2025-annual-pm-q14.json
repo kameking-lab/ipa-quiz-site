@@ -139,7 +139,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。17.0です。",
+      "say": "正解は4番。模型で考えた標準的な眼では、節点から網膜までは約17ミリメートルです。",
       "transform_codes": [
         "label"
       ],
@@ -149,7 +149,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "標準的な模型眼、グルストランド、模型眼など、では、眼球の節点から網膜までの距離は約17ミリメートル、です。これは後側焦点距離に相当し、正視眼では遠方の物体が網膜上に結像します。眼軸長、約24ミリメートル、とは別の値です。",
+      "say": "17ミリメートルという選択肢でした。節点は、光が眼の中をどう進むかを簡単な模型で説明するための基準点です。標準的な正視眼の模型では、そこから網膜まで約17ミリメートルです。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -157,7 +157,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。1.5ミリメートル、は節点から網膜までの距離として小さすぎます。",
+      "say": "1番の1.5ミリメートルは、節点から網膜全体に向かう距離として短過ぎます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -165,7 +165,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。3.6ミリメートル、は前房深度、角膜後面から水晶体前面まで、に近い値で、節点から網膜までの距離ではありません。",
+      "say": "2番の3.6ミリメートルも、眼の中ほどから網膜までを表す値には足りません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -173,7 +173,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。13.0ミリメートル、は標準的な節点、網膜間距離ではありません。角膜から節点までの約7ミリメートル、などとも一致しません。",
+      "say": "3番の13.0ミリメートルは標準の約17ミリメートルより短い値です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -181,7 +181,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。24ミリメートル、は眼軸長、角膜前面から網膜まで、の標準値です。節点から網膜までの距離ではありません。",
+      "say": "5番の24ミリメートルは、角膜の前から網膜までを測る眼軸長の目安です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -189,7 +189,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "したがって4が正解です。",
+      "say": "節点から網膜までの距離と、角膜の前から網膜までの眼軸長は、出発点が異なります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -208,7 +208,7 @@
       "verdict": "incorrect",
       "judgement_span": "3.6",
       "error_span": "3.6",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -216,7 +216,7 @@
       "verdict": "incorrect",
       "judgement_span": "13.0",
       "error_span": "13.0",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -224,7 +224,7 @@
       "verdict": "correct",
       "judgement_span": "17.0",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -232,7 +232,7 @@
       "verdict": "incorrect",
       "judgement_span": "24.0",
       "error_span": "24.0",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     }
   ],
@@ -251,6 +251,24 @@
       "literal": "mm",
       "meaning": "単位",
       "reading": "ミリメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "標準的な眼の2つの距離",
+      "caption": "測る始点を確かめる",
+      "rows": [
+        [
+          "節点から網膜",
+          "約17 mm"
+        ],
+        [
+          "眼軸長",
+          "約24 mm"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

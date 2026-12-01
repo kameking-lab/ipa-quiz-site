@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。滑車神経麻痺、上斜視です。",
+      "say": "正解は3番。滑車神経麻痺により、患眼が上にずれる上斜視が起こります。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "滑車神経は上斜筋を支配します。この神経が麻痺すると、上斜筋の下転、内旋作用が弱まり、患眼が上転位となって上斜視を生じます。",
+      "say": "滑車神経麻痺と上斜視の組合せでした。滑車神経は上斜筋に信号を送ります。この筋には眼を下に向ける働きがあります。まひでこの力が弱まると、患眼が反対の眼より上を向きやすくなります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。甲状腺眼症では眼瞼後退、上眼瞼が上がる、や眼球突出がみられます。眼瞼下垂は典型的な症状ではありません。",
+      "say": "1番の甲状腺眼症では、まぶたが下がるより、上まぶたが引き上げられたり眼が出て見えたりします。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。外転神経麻痺は外直筋の麻痺で、内斜視を生じます。外斜視ではありません。",
+      "say": "2番は外転神経麻痺で外斜視とします。眼を外に動かす筋が弱るので、内側へずれます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -163,7 +163,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。動眼神経麻痺では外直筋と上斜筋が残るため、外斜視、外下方偏位、になります。内斜視ではありません。",
+      "say": "4番は動眼神経麻痺で内斜視とします。外へ動かす筋が働き続けるので、眼は外下方へずれやすくなります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -171,7 +171,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。ビーアールオーダブリューエヌ、症候群の症状は、内転位での上転制限です。眼球突出はありません。",
+      "say": "5番のブラウン症候群では、鼻側を見たときに眼を上げにくくなります。眼球突出を指すものではありません。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -179,7 +179,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "そのため3が正解です。",
+      "say": "眼を下に向ける働きが弱ると、反対に引く筋との釣り合いが崩れ、眼が上にずれます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -190,7 +190,7 @@
       "verdict": "incorrect",
       "judgement_span": "甲状腺眼症 ―― 眼瞼下垂",
       "error_span": "甲状腺眼症 ―― 眼瞼下垂",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -206,7 +206,7 @@
       "verdict": "correct",
       "judgement_span": "滑車神経麻痺 ―― 上斜視",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -214,7 +214,7 @@
       "verdict": "incorrect",
       "judgement_span": "動眼神経麻痺 ―― 内斜視",
       "error_span": "動眼神経麻痺 ―― 内斜視",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -222,7 +222,7 @@
       "verdict": "incorrect",
       "judgement_span": "Brown 症候群 ―― 眼球突出",
       "error_span": "Brown 症候群 ―― 眼球突出",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     }
   ],
@@ -236,6 +236,24 @@
       "literal": "Brown",
       "meaning": "英字・式・略語の読み",
       "reading": "ビーアールオーダブリューエヌ"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "神経がまひしたときの眼の向き",
+      "caption": "どちらへ向ける筋が弱るかを考える",
+      "rows": [
+        [
+          "滑車神経麻痺",
+          "患眼を下へ向ける力が弱まり上へずれやすい"
+        ],
+        [
+          "外転神経麻痺",
+          "患眼を外へ向ける力が弱まり内へずれやすい"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

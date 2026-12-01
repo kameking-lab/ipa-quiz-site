@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。照準線です。",
+      "say": "正解は3番。見る点と瞳孔の中心を結ぶのは照準線です。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "眼の基準線は次のように区別します。照準線は注視点と瞳孔の中心を結ぶ線です。視軸は注視点と中心窩を、節点を通って結ぶ線です。注視線は注視点と眼球の回旋点を結ぶ線です。光軸は角膜頂点と水晶体などの光学系の中心を通る軸です。",
+      "say": "照準線という選択肢でした。注視点は目で見つめている点です。そこから瞳孔の中心を通る線を照準線と呼びます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。光軸は眼の光学系、角膜、水晶体、の各面の中心を通る軸です。注視点と瞳孔中心を結ぶ線ではありません。",
+      "say": "1番の光軸は、角膜や水晶体など眼のレンズの中心を通る軸です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。視軸は注視点と中心窩を、節点を通って、結ぶ線で、瞳孔中心を通る線ではありません。",
+      "say": "2番の視軸は、注視点から、網膜で細かい物を見る中心窩につながる線です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -163,7 +163,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。注視線は注視点と眼球回旋点を結ぶ線です。",
+      "say": "4番の注視線は、注視点と、眼が回転するときの中心を結びます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -171,7 +171,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。瞳孔中心線、は、注視点と瞳孔中心を結ぶ線を表す標準の用語ではありません。",
+      "say": "5番の瞳孔中心線は、瞳孔の中心を通り、角膜に垂直に入る線です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -179,7 +179,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "したがって、瞳孔の中心と注視点を結ぶ線は照準線で、3が正解です。",
+      "say": "眼の基準になる線は、注視点から瞳孔の中心、中心窩、回旋点のどれへ結ぶかで区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -190,7 +190,7 @@
       "verdict": "incorrect",
       "judgement_span": "光　軸",
       "error_span": "光　軸",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -206,7 +206,7 @@
       "verdict": "correct",
       "judgement_span": "照準線",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -224,6 +224,28 @@
       "error_span": "瞳孔中心線",
       "reason_mode": "brief",
       "covered_by": "reason-14"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "眼の基準になる線",
+      "caption": "注視点をどこへ結ぶかを確認",
+      "rows": [
+        [
+          "照準線",
+          "注視点と瞳孔の中心"
+        ],
+        [
+          "視軸",
+          "注視点と中心窩"
+        ],
+        [
+          "注視線",
+          "注視点と眼球の回旋点"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

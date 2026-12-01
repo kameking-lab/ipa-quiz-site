@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。ピロカルピン塩酸塩です。",
+      "say": "正解は3番。瞳孔を小さくするのは、ピロカルピン塩酸塩です。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ピロカルピンはムスカリン受容体を刺激する副交感神経作動薬、コリン作動薬、です。瞳孔括約筋を収縮させて縮瞳を起こします。他の4剤は散瞳薬です。",
+      "say": "ピロカルピンを選ぶ問題でした。縮瞳は瞳孔が小さくなることです。ピロカルピンは副交感神経に似た信号を与え、瞳孔の周りの括約筋を締める方向に働きます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。トロピカミドは抗コリン性の散瞳、調節麻痺薬で、作用時間が短く、検査用の散瞳に使われます。縮瞳作用はないため誤りです。",
+      "say": "1番のトロピカミドは、瞳孔を締める副交感神経の働きを妨げるので、瞳孔を広げます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。アトロピンは抗コリン薬で、散瞳と強い調節麻痺を起こし、作用が長く続きます。縮瞳作用はないため誤りです。",
+      "say": "2番のアトロピンも、締める筋への副交感神経の信号を妨げます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -163,7 +163,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。フェニレフリンは、アルファ1、刺激薬で、瞳孔散大筋を収縮させて散瞳します。縮瞳作用はないため誤りです。",
+      "say": "4番のフェニレフリンは、瞳孔を開く散大筋を刺激して広げます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -171,7 +171,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。シクロペントラートは抗コリン薬で、散瞳と調節麻痺を起こします。縮瞳作用はないため誤りです。",
+      "say": "5番のシクロペントラートも縮瞳を妨げ、瞳孔を広げます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -179,7 +179,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "トロピカミド、アトロピン、シクロペントラートは抗コリン薬で、フェニレフリンは交感神経刺激薬です。",
+      "say": "ピロカルピンは瞳孔を締める筋を収縮させるので、瞳孔が小さくなります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -190,7 +190,7 @@
       "verdict": "incorrect",
       "judgement_span": "トロピカミド",
       "error_span": "トロピカミド",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -198,7 +198,7 @@
       "verdict": "incorrect",
       "judgement_span": "アトロピン硫酸塩",
       "error_span": "アトロピン硫酸塩",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -206,7 +206,7 @@
       "verdict": "correct",
       "judgement_span": "ピロカルピン塩酸塩",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -214,7 +214,7 @@
       "verdict": "incorrect",
       "judgement_span": "フェニレフリン塩酸塩",
       "error_span": "フェニレフリン塩酸塩",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -222,7 +222,7 @@
       "verdict": "incorrect",
       "judgement_span": "シクロペントラート塩酸塩",
       "error_span": "シクロペントラート塩酸塩",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     }
   ],
@@ -231,6 +231,28 @@
       "literal": "α",
       "meaning": "記号の読み",
       "reading": "アルファ"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "瞳孔の大きさに作用する薬",
+      "caption": "締める筋と広げる筋を区別",
+      "rows": [
+        [
+          "ピロカルピン",
+          "括約筋を収縮させて縮瞳"
+        ],
+        [
+          "トロピカミド・アトロピンなど",
+          "括約筋への信号を抑え散瞳"
+        ],
+        [
+          "フェニレフリン",
+          "散大筋を刺激して散瞳"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

@@ -141,7 +141,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。6.3です。",
+      "say": "正解は3番。角膜からの5.0センチに、角膜から眼球回旋点までの1.3センチを足します。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "公式正答は3、6.3センチメートル。輻湊近点の距離は眼球回旋点を基準に考える。第55回午後40でも、眼球回旋点を基準にする、が正答に含まれる。本問は角膜頂点から視標まで5.0センチメートルなので、角膜頂点より約1.3センチメートル後方に置く回旋点の基準線から正中の視標までの理論上の前後方向の距離は5.0プラス1.3イコール6.3センチメートル。",
+      "say": "6.3センチです。輻湊近点は、両眼を寄せて1つの像として見られる最も近い位置です。回旋点は、眼球が回る中心で、角膜頂点より1.3センチ奥に置きます。視標から角膜頂点までの5.0センチに、奥の1.3センチを足すと、6.3センチになります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -159,7 +159,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。4.3センチメートルは5.0センチメートルより短い。回旋点は角膜頂点より後方なので、基準点を移すと距離は長くなる。",
+      "say": "1番の4.3センチは角膜からの距離より短くなります。測る起点を角膜より奥に移すので、距離は長くなります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -167,7 +167,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。5.3センチメートルは0.3センチメートルを加えた値。約1.3センチメートルの回旋点補正ではない。",
+      "say": "2番の5.3センチは5.0センチに0.3センチを加えた値です。足す距離は1.3センチです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -175,7 +175,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。7.3センチメートルは2.3センチメートルを加えた値で、約1.3センチメートルの回旋点補正を超える。",
+      "say": "4番の7.3センチにするには2.3センチ足す必要があります。角膜から回旋点までは1.3センチです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -183,7 +183,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。8.3センチメートルは3.3センチメートルを加えた値で、約1.3センチメートルの回旋点補正を超える。",
+      "say": "5番の8.3センチは3.3センチを足した値です。視標から角膜までの5.0センチに加えるのは、角膜から回旋点までの1.3センチです。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -191,7 +191,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "各眼の回旋点と視標を結ぶ斜距離や輻湊角は瞳孔間距離にも依存し、ここでは求めない。",
+      "say": "輻湊近点を眼球回旋点から測るときは、角膜頂点からの距離に1.3センチを足します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -202,7 +202,7 @@
       "verdict": "incorrect",
       "judgement_span": "4.3",
       "error_span": "4.3",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -210,7 +210,7 @@
       "verdict": "incorrect",
       "judgement_span": "5.3",
       "error_span": "5.3",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -218,7 +218,7 @@
       "verdict": "correct",
       "judgement_span": "6.3",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -226,7 +226,7 @@
       "verdict": "incorrect",
       "judgement_span": "7.3",
       "error_span": "7.3",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -234,7 +234,7 @@
       "verdict": "incorrect",
       "judgement_span": "8.3",
       "error_span": "8.3",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     }
   ],
@@ -258,6 +258,34 @@
       "literal": "+",
       "meaning": "記号の読み",
       "reading": "プラス"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "眼球回旋点からの輻湊近点",
+      "caption": "角膜頂点を挟む2つの距離を足す",
+      "rows": [
+        [
+          "視標から角膜頂点まで",
+          "5.0 cm"
+        ],
+        [
+          "角膜頂点から回旋点まで",
+          "1.3 cm"
+        ],
+        [
+          "視標から回旋点まで",
+          "5.0 + 1.3 = 6.3 cm"
+        ]
+      ],
+      "pinned_numbers": [
+        "5.0 cm",
+        "1.3 cm",
+        "6.3 cm"
+      ],
+      "progressive": true,
+      "after_segment": "reason-10"
     }
   ]
 }

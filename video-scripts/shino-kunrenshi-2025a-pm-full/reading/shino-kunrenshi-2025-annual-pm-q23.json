@@ -141,7 +141,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。10000です。",
+      "say": "正解は5番。ゼロデシベルは、1万アポスチルブです。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "ハンフリー視野計では視標の最大輝度10000、アポスチルブを0デシベルと定義し、輝度を落とすほどディービー値が大きくなります。ディービーは減衰量を表し、感度が高いほど大きい値になります。",
+      "say": "1万アポスチルブという選択肢でした。ハンフリー視野計のデシベルは、装置が出せる最大の明るさを基準にします。ゼロデシベルは暗くしていないので、最大の1万アポスチルブです。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -159,7 +159,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。0、アポスチルブは視標が出ない状態で、0デシベルの輝度ではありません。",
+      "say": "1番のゼロアポスチルブは、光がない明るさです。ゼロデシベルは装置の最大の明るさです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -167,7 +167,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。10、アポスチルブは10000、アポスチルブを30デシベル減衰させた輝度に当たります。",
+      "say": "2番の10アポスチルブは、最大から大きく暗くした光です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -175,7 +175,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。100、アポスチルブは10000、アポスチルブを20デシベル減衰させた輝度に当たります。",
+      "say": "3番の100アポスチルブは、最大1万に対して100分の1の明るさです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -183,7 +183,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。1000、アポスチルブは10000、アポスチルブを10デシベル減衰させた輝度に当たります。",
+      "say": "4番の1000アポスチルブでも、装置の最大から10分の1に暗くした値です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -191,7 +191,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "10デシベル減衰するごとに輝度は1割る10になります。",
+      "say": "ハンフリー視野計では、最大の明るさからどれほど暗くしたかをデシベルで表します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -218,7 +218,7 @@
       "verdict": "incorrect",
       "judgement_span": "100",
       "error_span": "100",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -226,7 +226,7 @@
       "verdict": "incorrect",
       "judgement_span": "1,000",
       "error_span": "1,000",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     },
     {
@@ -234,7 +234,7 @@
       "verdict": "correct",
       "judgement_span": "10,000",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     }
   ],
@@ -258,6 +258,24 @@
       "literal": "/",
       "meaning": "分数又は比の読み",
       "reading": "割る"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "視野計の明るさの読み方",
+      "caption": "最大輝度からの減衰を示す",
+      "rows": [
+        [
+          "0 dB",
+          "減衰なし。最大の10,000 asb"
+        ],
+        [
+          "dBが大きい",
+          "装置がより暗い光を出す"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

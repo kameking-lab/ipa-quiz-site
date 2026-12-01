@@ -131,7 +131,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。産生量は毎分2、から3マイクロリットル、である、という記述です。",
+      "say": "正解は3番。房水は毎分およそ2から3マイクロリットル作られます。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "房水は毛様体で毎分およそ2から3マイクロリットル産生され、後房から瞳孔を経て前房へ流れる。",
+      "say": "毎分2から3マイクロリットルという選択肢でした。房水は眼の前のほうにある透明な液体です。毛様体で作られ、虹彩の後ろへ出て、瞳孔を抜けて前房に入り、主な経路で眼の外側の静脈へ流れます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。房水産生には日内変動があり、夜間は一般に低下する。",
+      "say": "1番は夜に房水の産生が増えるとします。通常は夜間に産生が低下します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -157,7 +157,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。産生部位は硝子体ではなく毛様体です。",
+      "say": "2番は眼の中を満たす硝子体が房水を作るとしています。作るのは水晶体の周りにある毛様体です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -165,7 +165,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。後房から瞳孔を経て前房へ流れ、虹彩と硝子体の間を循環するとの説明は不正確です。",
+      "say": "4番は虹彩と硝子体の間を循環するとしました。虹彩の後ろから瞳孔を通って、その前へ流れます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -173,7 +173,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。主経路は線維柱帯、エスシーエイチエルイーエムエム管を経て上強膜静脈へ向かい、脈絡膜へ直接排出されない。",
+      "say": "5番はシュレム管を出て脈絡膜へ流れるとします。通常の主な流出先は、眼の表面に近い静脈です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -181,7 +181,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "房水の産生と流れは、設問の条件と各記述を照らし合わせて判断します。",
+      "say": "房水は毛様体で作られて、瞳孔を通って前へ流れ、主に眼の静脈側に排出されます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -208,7 +208,7 @@
       "verdict": "correct",
       "judgement_span": "産生量は毎分2 ～3 μL である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -224,7 +224,7 @@
       "verdict": "incorrect",
       "judgement_span": "主にSchlemm 管から脈絡膜へと排出される。",
       "error_span": "主にSchlemm 管から脈絡膜へと排出される。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     }
   ],
@@ -258,6 +258,28 @@
       "literal": "/",
       "meaning": "記号の読み",
       "reading": "割る"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "房水が流れる主な経路",
+      "caption": "産生量は約2〜3 µL/分",
+      "rows": [
+        [
+          "産生",
+          "毛様体"
+        ],
+        [
+          "移動",
+          "後房から瞳孔を通って前房へ"
+        ],
+        [
+          "排出",
+          "シュレム管を経て周囲の静脈へ"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

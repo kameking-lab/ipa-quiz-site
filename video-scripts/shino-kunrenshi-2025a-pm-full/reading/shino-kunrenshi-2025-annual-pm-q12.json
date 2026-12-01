@@ -141,7 +141,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。1.0です。",
+      "say": "正解は5番。小数視力0.1は、ログマール値で1.0です。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "ログマール値は、小数視力の逆数を取り、その底10の対数を求めた値です。0.1の逆数は10です。",
+      "say": "1.0という選択肢でした。条件は小数視力0.1です。ログマールではまず、何分の1かをひっくり返した逆数を取り、1を0.1で割って10を得ます。次に10を何乗すればこの値になるかを考えます。10の1乗は10なので、答えは1.0です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -159,7 +159,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。0.01は小数視力0.1の値そのものではなく、ログマール値の計算にもあたらない。エルオージー10、1割る0.1、は1.0であり、0.01にはならない。",
+      "say": "1番の0.01は0.1を2回掛けた値です。ログマール値を求めるときは逆数から始めます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -167,7 +167,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。0.1は小数視力の値そのものである。ログマールは逆数の対数なので、0.1にはならない。なお、ログマール、0.1は小数視力約0.8にあたる。",
+      "say": "2番の0.1はもとの小数視力です。逆数と対数の計算が必要です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -175,7 +175,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。ログマール、0.3は小数視力約0.5にあたる。エルオージー102番ほぼ等しい0.3から求まる値で、0.1とは異なる。",
+      "say": "3番の0.3は、およそ小数視力0.5に対応します。0.1の逆数は10で、対数は1です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -183,7 +183,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。ログマール、0.5は小数視力約0.32にあたる。0.1とは異なる。",
+      "say": "4番の0.5の対数から戻ると10の0.5乗で、およそ3.16です。0.1の逆数である10にはなりません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -191,7 +191,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "10の常用対数は1.0なので、これが求める値です。",
+      "say": "小数視力をひっくり返した値が10なら、10の1乗なのでログマール値は1です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -202,7 +202,7 @@
       "verdict": "incorrect",
       "judgement_span": "0.01",
       "error_span": "0.01",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -210,7 +210,7 @@
       "verdict": "incorrect",
       "judgement_span": "0.1",
       "error_span": "0.1",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -218,7 +218,7 @@
       "verdict": "incorrect",
       "judgement_span": "0.3",
       "error_span": "0.3",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -234,7 +234,7 @@
       "verdict": "correct",
       "judgement_span": "1.0",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     }
   ],
@@ -278,6 +278,29 @@
       "literal": "=",
       "meaning": "記号の読み",
       "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "小数視力0.1をlogMARに換算",
+      "caption": "底10の対数を取る",
+      "rows": [
+        [
+          "最小視角を求める",
+          "1 ÷ 0.1 ＝ 10"
+        ],
+        [
+          "logMAR",
+          "log₁₀(10) ＝ 1.0"
+        ]
+      ],
+      "pinned_numbers": [
+        "0.1（小数視力）",
+        "10（対数の底）"
+      ],
+      "progressive": true,
+      "after_segment": "reason-10"
     }
   ]
 }

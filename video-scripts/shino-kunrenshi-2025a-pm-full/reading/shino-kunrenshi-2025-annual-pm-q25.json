@@ -137,7 +137,7 @@
         "choices[1]",
         "choices[4]"
       ],
-      "say": "正解は1番と4番です。1番。眼底自発蛍光。4番。フルオレセイン蛍光眼底造影検査。",
+      "say": "正解は1番と4番。青色光を使う眼底自発蛍光と、フルオレセイン蛍光眼底造影検査です。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
         "choices[1]",
         "choices[4]"
       ],
-      "say": "青色光、約480から500ナノメートル、を用いる検査は、眼底自発蛍光、青色励起、とフルオレセイン蛍光眼底造影です。眼底自発蛍光ではリポフスチンを反映し、網膜色素上皮の代謝、障害を評価します。フルオレセイン蛍光眼底造影では、色素上皮の障害を窓状欠損や蛍光漏出として見ることができます。",
+      "say": "眼底自発蛍光と、フルオレセイン蛍光眼底造影の2つでした。眼底自発蛍光は、網膜色素上皮にたまる物質が青色光を受けて光るのを見ます。造影検査は入れた色素を青色光で光らせ、色素上皮が失われて光が見えやすくなった場所などを確認します。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -161,7 +161,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。光干渉断層計は近赤外の低コヒーレンス光、波長約800から1000ナノメートル台、を用い、青色光ではありません。",
+      "say": "2番の光干渉断層計は、主に近赤外の光の反射で網膜の断面を作ります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -169,7 +169,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。光干渉断層血管撮影もオーシーティーと同じ近赤外光を用い、血流の変化を検出します。",
+      "say": "3番の光干渉断層血管撮影も近赤外の光を使います。繰り返した測定の変化から、血の流れを見つけます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -177,7 +177,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。インドシアニングリーンは近赤外光で励起し、蛍光も近赤外です。脈絡膜循環の評価に適します。",
+      "say": "5番のインドシアニングリーンは近赤外の光で光り、主に網膜の奥の脈絡膜の血流を見ます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -188,7 +188,7 @@
         "choices[1]",
         "choices[4]"
       ],
-      "say": "オーシーティーとオーシーティーエーは近赤外光を使い、インドシアニングリーンも近赤外の励起、蛍光です。",
+      "say": "青色で励起する2つの検査は、光る物質が眼に元からあるか、造影剤として入るかが違います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -199,7 +199,7 @@
       "verdict": "correct",
       "judgement_span": "眼底自発蛍光",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -207,7 +207,7 @@
       "verdict": "incorrect",
       "judgement_span": "光干渉断層計",
       "error_span": "光干渉断層計",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -223,7 +223,7 @@
       "verdict": "correct",
       "judgement_span": "フルオレセイン蛍光眼底造影検査",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -231,7 +231,7 @@
       "verdict": "incorrect",
       "judgement_span": "インドシアニングリーン蛍光眼底造影検査",
       "error_span": "インドシアニングリーン蛍光眼底造影検査",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     }
   ],
@@ -255,6 +255,24 @@
       "literal": "〜",
       "meaning": "記号の読み",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "青色光を使う2つの眼底検査",
+      "caption": "何が光を出しているかで区別",
+      "rows": [
+        [
+          "眼底自発蛍光",
+          "眼に元からある物質の蛍光"
+        ],
+        [
+          "フルオレセイン蛍光眼底造影",
+          "体に入れた色素の蛍光"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

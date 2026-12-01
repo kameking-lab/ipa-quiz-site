@@ -131,7 +131,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。外斜視です。",
+      "say": "正解は3番。右眼の赤い像が左にある交差性複視なので、外斜視です。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "赤ガラスは右眼の前に置かれているので、赤い光は右眼が見ている像で、白い光は左眼が見ている像です。赤い光、右眼の像、が左側、白い光、左眼の像、が右側に見えるため、像の位置が眼の左右と逆になる交差性複視です。網膜正常対応では、交差性複視は外斜視で生じます。外斜視では右眼の視線が外にずれ、ペンライトの像は右眼の鼻側網膜に結ばれます。鼻側網膜の像は耳側、外側、にあるものとして投影されるので、右眼の像は左側に見えます。したがって答えは3です。",
+      "say": "赤が左、白が右で外斜視という選択肢でした。赤いガラスは右眼にあるので、赤は右眼の像です。右眼が外を向くと、正面の光は右眼が向く方向より左にあります。そのため右眼の赤い像は左に見えます。眼の左右と像の左右が逆になるので、交差性複視と呼びます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。右眼下斜視は垂直方向のずれで、主に上下に像がずれる垂直複視を生じます。本問では像が左右にずれているので合いません。",
+      "say": "1番の右眼下斜視なら、眼の向きが上下にずれ、像も主に上下に分かれます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -157,7 +157,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。右眼上斜視も垂直複視を生じる状態です。左右に分かれて見える本問の所見とは異なります。",
+      "say": "2番の右眼上斜視も、大きく見えるずれは上下の方向です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -165,7 +165,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。内斜視では右眼の像が右側に見える同側性、非交差性、複視になります。本問は交差性なので逆です。",
+      "say": "4番の内斜視では、右眼の赤い像が右に見える並びになります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -173,7 +173,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。正位であれば融像や像の一致が得られ、通常は複視になりません。本問のように像が左右に分離して見える所見とは合いません。",
+      "say": "5番の正位では両眼の向きがそろい、同じ光を1つに合わせて見られます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -181,7 +181,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "上下のずれはなく、水平方向のずれだけが問題になっています。",
+      "say": "左右の眼が見た像の順が入れ替わる交差性複視は、網膜正常対応では外斜視で生じます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -192,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "右眼下斜視",
       "error_span": "右眼下斜視",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -208,7 +208,7 @@
       "verdict": "correct",
       "judgement_span": "外斜視",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -216,7 +216,7 @@
       "verdict": "incorrect",
       "judgement_span": "内斜視",
       "error_span": "内斜視",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -224,7 +224,7 @@
       "verdict": "incorrect",
       "judgement_span": "正　位",
       "error_span": "正　位",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     }
   ],
@@ -233,6 +233,28 @@
       "literal": "cm",
       "meaning": "単位",
       "reading": "センチメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "赤ガラス検査での像の対応",
+      "caption": "右眼に赤ガラスを置いた場合",
+      "rows": [
+        [
+          "左に見える赤",
+          "右眼の像"
+        ],
+        [
+          "右に見える白",
+          "左眼の像"
+        ],
+        [
+          "判定",
+          "左右が交差。外斜視"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

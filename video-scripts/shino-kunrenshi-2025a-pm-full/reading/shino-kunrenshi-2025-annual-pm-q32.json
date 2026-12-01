@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。声をかけるです。",
+      "say": "正解は2番。誘導の前に、まず声をかけます。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "視覚障害者を誘導するときは、まず声をかけて、自分が誰であるかを伝え、手助けが必要かどうかを確かめます。相手の意向や必要な介助を聞いてから、肘や肩などに触れてもらう形で誘導を始めます。",
+      "say": "最初に声をかけるという選択肢でした。見えにくい人に突然触れると、誰が何をするか分からず困ることがあります。まず名乗って、手伝いが必要か、どのような方法がよいかを聞きます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。見守るだけでは、相手が援助を必要としていても気づけず、誘導を始められません。最初の行動として不適切です。",
+      "say": "1番は見守るだけです。誘導を始めるには、支援が必要か本人に確認します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。いきなり手をつなぐと、相手を驚かせます。誘導の際は、相手に肘などをつかんでもらうのが基本です。",
+      "say": "3番はいきなり手をつなぎます。先に声で知らせて同意を得ます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -163,7 +163,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。荷物を持つのは、相手の同意を得たあとです。最初に行うことではありません。",
+      "say": "4番の荷物も、持ってよいか本人に聞いてから受け取ります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -171,7 +171,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。車椅子が必要かどうかは、本人に確認してから判断します。視覚障害があるだけで、車椅子を使うとは限りません。",
+      "say": "5番の車椅子は、本人が必要としているかを確認して使います。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -179,7 +179,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "本人の同意なしに触れると驚かせ、危険にもなるため、最初の行動は声かけです。",
+      "say": "声をかけて相手の希望を確認し、同意を得てから必要な誘導を始めます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -190,7 +190,7 @@
       "verdict": "incorrect",
       "judgement_span": "見守る。",
       "error_span": "見守る。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -198,7 +198,7 @@
       "verdict": "correct",
       "judgement_span": "声をかける。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "手をつなぐ。",
       "error_span": "手をつなぐ。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -222,8 +222,30 @@
       "verdict": "incorrect",
       "judgement_span": "車椅子を使う。",
       "error_span": "車椅子を使う。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "視覚障害のある人を誘導する前に",
+      "caption": "本人が必要とする方法を聞く",
+      "rows": [
+        [
+          "1. 声をかける",
+          "名乗る"
+        ],
+        [
+          "2. 本人に確認",
+          "支援が必要か、どんな方法がよいか"
+        ],
+        [
+          "3. 誘導",
+          "同意を得て始める"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

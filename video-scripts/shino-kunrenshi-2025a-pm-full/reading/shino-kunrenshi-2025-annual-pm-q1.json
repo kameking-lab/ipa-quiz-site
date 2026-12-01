@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。視覚の時間分解能を測定する、という記述です。",
+      "say": "正解は4番。点滅を見分ける時間分解能を測ります。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "中心フリッカ検査は点滅光が連続光として感じられる限界を測り、視覚の時間分解能を評価する。",
+      "say": "時間分解能を測るという選択肢でした。光をゆっくり点滅させると、明るい時と暗い時が別々に分かります。点滅を速くすると、やがて連続した光に見えます。この境目の速さを測ります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。屈折値はレフラクトメータなどで測る。",
+      "say": "1番の屈折値は、光が眼のどこに焦点を結ぶかに関係する値です。レンズなどを使って測ります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。網膜感度を直接測る代表的検査は視野検査です。",
+      "say": "2番の網膜感度は、どれほど弱い光を感じられるかです。点滅を分けて感じる速さとは別の量です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -163,7 +163,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。空間分解能は視力や空間周波数に関係する。",
+      "say": "3番の空間分解能は、近くに並ぶ物を別々に見分ける力です。視力検査に関係します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -171,7 +171,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。眼位異常のスクリーニング検査ではない。",
+      "say": "5番の眼位異常は、左右の眼が向く方向のずれです。光を当てたときの反射の位置などで調べます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -179,7 +179,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "中心フリッカ検査は、設問の条件と各記述を照らし合わせて判断します。",
+      "say": "点滅を別々に感じられる速さから、視覚の時間分解能が分かります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -214,7 +214,7 @@
       "verdict": "correct",
       "judgement_span": "視覚の時間分解能を測定する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -224,6 +224,24 @@
       "error_span": "眼位異常のスクリーニングに用いる。",
       "reason_mode": "brief",
       "covered_by": "reason-14"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "2種類の視覚の分解能",
+      "caption": "中心フリッカ検査では点滅を使う",
+      "rows": [
+        [
+          "時間分解能",
+          "速く点滅する光を別々に感じる力"
+        ],
+        [
+          "空間分解能",
+          "近くに並んだものを区別する力"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

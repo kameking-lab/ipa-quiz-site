@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。患者の理解度を確認しながら説明する、という記述です。",
+      "say": "正解は2番。患者がどう理解したかを確かめながら、検査を説明します。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "患者が検査の説明を求めているときは、質問に答える形で情報を伝えます。そのうえで、相手が理解できているかを確かめながら進めます。理解度に合わせて言葉や量を調整すれば、不安を減らし、検査への協力も得やすくなります。",
+      "say": "理解度を確認しながら説明する選択肢でした。患者は何をするのか、なぜ検査が必要なのかなどを知りたい場合があります。分かる言葉で話して、疑問が解けたかを確かめると、説明の不足を補えます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。共感は大切ですが、心配ですね、と言うだけでは、求められた検査の説明をしたことになりません。患者の疑問に答えないままになるため、単独の対応としては不適切です。",
+      "say": "1番の共感は役に立ちますが、検査を説明してほしいという質問にも答える必要があります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。専門用語を多用すると、患者は内容を理解しにくくなります。正確さを保ちつつ、わかりやすい言葉に置き換えて説明する必要があります。",
+      "say": "3番は専門用語を多く使います。用語が分からなければ、内容が正確でも伝わりません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -163,7 +163,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。説明書を渡して読ませるだけでは、患者が理解したかどうか確認できません。質問への口頭での応答もできていません。説明書は補助として使うものです。",
+      "say": "4番の説明書は、後で読み返すために使えます。その場でも内容を伝え、質問を受けます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -171,7 +171,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。同じ質問でも、前回の説明が十分に伝わっていない可能性があります。すでに説明した、と突き放すと、患者の不安や不信につながります。言い方を変えて丁寧に説明し直すのが適切です。",
+      "say": "5番は質問が同じなら説明済みと伝えます。理解しにくかった所がないかを確認し、言い方を変えて説明します。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -179,7 +179,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "そのため2が適切です。",
+      "say": "検査の説明は平易に伝え、患者が理解した内容を確認して足りない部分を補います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -190,7 +190,7 @@
       "verdict": "incorrect",
       "judgement_span": "「心配ですね」と共感的態度で接する。",
       "error_span": "「心配ですね」と共感的態度で接する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -198,7 +198,7 @@
       "verdict": "correct",
       "judgement_span": "患者の理解度を確認しながら説明する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "正確に説明するため専門用語を多用する。",
       "error_span": "正確に説明するため専門用語を多用する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -214,7 +214,7 @@
       "verdict": "incorrect",
       "judgement_span": "詳細な説明書を渡し読んで理解してもらう。",
       "error_span": "詳細な説明書を渡し読んで理解してもらう。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -222,7 +222,7 @@
       "verdict": "incorrect",
       "judgement_span": "同じ質問の場合はすでに説明したことを伝える。",
       "error_span": "同じ質問の場合はすでに説明したことを伝える。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     }
   ]

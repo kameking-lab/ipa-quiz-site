@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。緑内障です。",
+      "say": "正解は5番。視神経と視野の特徴的な変化がある緑内障です。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "視神経乳頭と視野に特徴的な変化が生じ、眼圧下降により進行を抑えられる点が緑内障の定義の要点です。",
+      "say": "緑内障という選択肢でした。眼から脳へ情報を運ぶ視神経が傷むと、見える範囲の一部が欠けます。緑内障では、その傷み方と視野の欠け方に特徴があります。眼圧を十分に下げることで、障害の進み方を抑えられます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。黄斑低形成は黄斑部の発達異常です。眼圧下降で視神経障害が改善、抑制される疾患ではありません。",
+      "say": "1番の黄斑低形成は、細かいものを見る網膜の中心が十分に発達しない状態です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。高眼圧症は眼圧が高くても、視神経障害や視野異常が認められない状態です。定義の、視神経と視野に特徴的変化を有し、に当たりません。",
+      "say": "2番の高眼圧症は、眼圧は高くても緑内障に特有の視神経や視野の変化が確認されない状態です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -163,7 +163,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。高血圧網膜症は高血圧による網膜血管の変化と出血、白斑などで、治療は血圧管理が中心です。",
+      "say": "3番の高血圧網膜症では、高い血圧による網膜の血管などの変化が目立ちます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -171,7 +171,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。白内障は水晶体の混濁で、視神経と視野の特徴的変化を定義とせず、眼圧下降も治療になりません。",
+      "say": "4番の白内障は、眼のレンズである水晶体が濁る病気です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -179,7 +179,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "眼圧そのものを治療の対象にできることも、この疾患の特徴です。",
+      "say": "緑内障では視神経と視野の変化を確認し、眼圧を下げることで進行を抑えられます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -190,7 +190,7 @@
       "verdict": "incorrect",
       "judgement_span": "黄斑低形成",
       "error_span": "黄斑低形成",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -198,7 +198,7 @@
       "verdict": "incorrect",
       "judgement_span": "高眼圧症",
       "error_span": "高眼圧症",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -214,7 +214,7 @@
       "verdict": "incorrect",
       "judgement_span": "白内障",
       "error_span": "白内障",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     },
     {
@@ -222,8 +222,26 @@
       "verdict": "correct",
       "judgement_span": "緑内障",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "緑内障と高眼圧症の違い",
+      "caption": "眼圧の値と視野・視神経を合わせて見る",
+      "rows": [
+        [
+          "緑内障",
+          "視神経と視野に特徴的な変化"
+        ],
+        [
+          "高眼圧症",
+          "眼圧が高く、緑内障の特徴的な変化はない"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

@@ -151,7 +151,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。網膜内層が肥厚しているです。",
+      "say": "正解は4番。網膜の内側がむくみ、厚くなります。",
       "transform_codes": [
         "label"
       ],
@@ -161,7 +161,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "突然の片眼視力低下で視力は手動弁。眼底写真では網膜が全体に白濁し、中心窩だけが赤く見える、チェリー、レッド、スポット。これらから網膜中心動脈閉塞症と考える。",
+      "say": "網膜内層が厚くなるという記述です。急に視力が大きく低下し、眼底では白っぽい場所の中央が赤く見えます。網膜中心動脈が詰まると内側まで酸素が届かず、細胞がむくむために厚くなります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -169,7 +169,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。網膜中心動脈閉塞症は視力予後が極めて不良です。発症後早期に治療しても回復は限られ、手動弁などに留まることが多い。",
+      "say": "1番の視力予後が良好という記述は、この病気の一般的な経過に合いません。急な血流不足で網膜が障害され、視力が戻りにくいことがあります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -177,7 +177,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。網膜内層が虚血になるため、イーアールジーではビー波が減弱する、陰性型。正常にはならない。",
+      "say": "2番は網膜電図が正常だとします。網膜内層が障害されるので、内側の働きを表す波が小さくなります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -185,7 +185,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。出血が目立つのは静脈閉塞や糖尿病網膜症などである。動脈閉塞では網膜白濁と、チェリー、レッド、スポット、が主体で、黄斑部の出血ではない。",
+      "say": "3番は赤く見える部分を出血とします。周りの網膜が白くなり、むくみにくい中心部の奥の血管の色が目立ちます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -193,7 +193,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。一般的な塞栓性、血栓性の網膜中心動脈閉塞症に、副腎皮質ステロイド薬は標準的な有効治療とはされません。緊急の評価と全身の血管リスクの検索が必要です。巨細胞性動脈炎に伴う動脈閉塞ではステロイド治療が必要となるため、区別します。",
+      "say": "5番はステロイドが有効だとします。動脈の詰まりに対し一律に効果が期待できる治療ではありません。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -201,7 +201,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "動脈閉塞で網膜内層、神経線維層、神経節細胞層など、が虚血になり、浮腫で混濁、肥厚する。",
+      "say": "血液を運ぶ動脈が詰まると網膜の内側がむくみ、眼底の写真で白っぽく見えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -212,7 +212,7 @@
       "verdict": "incorrect",
       "judgement_span": "視力予後は良い。",
       "error_span": "視力予後は良い。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -220,7 +220,7 @@
       "verdict": "incorrect",
       "judgement_span": "ERGは正常である。",
       "error_span": "ERGは正常である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     },
     {
@@ -228,7 +228,7 @@
       "verdict": "incorrect",
       "judgement_span": "黄斑部に出血がある。",
       "error_span": "黄斑部に出血がある。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-15"
     },
     {
@@ -236,7 +236,7 @@
       "verdict": "correct",
       "judgement_span": "網膜内層が肥厚している。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
@@ -244,7 +244,7 @@
       "verdict": "incorrect",
       "judgement_span": "副腎皮質ステロイド薬が有効である。",
       "error_span": "副腎皮質ステロイド薬が有効である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-16"
     }
   ],
@@ -281,6 +281,24 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "網膜中心動脈が詰まるときの眼底",
+      "caption": "白い範囲と中心の赤を見比べる",
+      "rows": [
+        [
+          "網膜内層の血流が不足する",
+          "内層がむくみ、厚くなって白く見える"
+        ],
+        [
+          "中心部",
+          "周囲が白くなると奥の組織の赤が目立つ"
+        ]
+      ],
+      "after_segment": "reason-12"
     }
   ]
 }

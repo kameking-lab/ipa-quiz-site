@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。左上斜筋です。",
+      "say": "正解は3番。右を見たときの左眼の内上転は、左上斜筋の麻痺で説明できます。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "右方視では左眼が内転します。内転位では下斜筋と上斜筋が主に上下方向に作用します。左上斜筋が麻痺すると、内転位での下転が弱くなり、拮抗筋である左下斜筋が優位になって左眼が上転します。その結果、右方視で左眼が内上転します。",
+      "say": "左上斜筋を選ぶ問題でした。右を見ると、左の眼は鼻側を向きます。鼻側を向いた眼を下へ動かすのに上斜筋が強く働きます。この筋がまひすると、眼を上に向ける下斜筋の力が優位になり、左眼は内側で上へずれます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。右外直筋は右眼の外転筋です。麻痺すると右眼の外転制限が出ますが、左眼の内上転は説明できません。",
+      "say": "1番の右外直筋が弱いと、右眼を外へ動かしにくくなります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。右下直筋の麻痺は右眼の下転障害を生じます、特に外転位。左眼の内上転とは対応しません。",
+      "say": "2番の右下直筋が弱いと、右眼を下へ動かしにくくなります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -163,7 +163,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。左上直筋は主に外転位での上転筋です。麻痺すれば左眼の上転は減りますが、内上転は生じません。",
+      "say": "4番の左上直筋がまひすると、主に上への動きが弱まります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -171,7 +171,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。左内直筋が麻痺すれば右方視での左眼の内転が障害されます。内上転という動きにはなりません。",
+      "say": "5番の左内直筋がまひすると、右を見たとき左眼が鼻側へ向きにくくなります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -179,7 +179,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "つまり、内転位での上転過動、は上斜筋麻痺の所見です。",
+      "say": "鼻側を向く眼を下げる力が弱ると、その眼は上にずれます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -190,7 +190,7 @@
       "verdict": "incorrect",
       "judgement_span": "右外直筋",
       "error_span": "右外直筋",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -206,7 +206,7 @@
       "verdict": "correct",
       "judgement_span": "左上斜筋",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -214,7 +214,7 @@
       "verdict": "incorrect",
       "judgement_span": "左上直筋",
       "error_span": "左上直筋",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -222,8 +222,30 @@
       "verdict": "incorrect",
       "judgement_span": "左内直筋",
       "error_span": "左内直筋",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "右方視で左眼が上にずれる理由",
+      "caption": "左眼が鼻側を向くときの上下運動",
+      "rows": [
+        [
+          "右を向く",
+          "左眼が内転する"
+        ],
+        [
+          "左上斜筋が麻痺",
+          "内転位で下へ動かす力が弱まる"
+        ],
+        [
+          "結果",
+          "左眼が内上転する"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

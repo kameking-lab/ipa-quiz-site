@@ -141,7 +141,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。0.3です。",
+      "say": "正解は2番。距離を補正した視力は0.3です。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "5メートル、用視標は、5メートル、の距離で見たときに視力値どおりの大きさ、視角、になるよう作られている。2.5メートル、に近づけると、同じ視標が5メートル、で見るときの2倍の視角で見える。",
+      "say": "視力0.3という選択肢でした。条件は5メートル用の表を2.5メートルで使い、0.6の印まで読めたことです。同じ印を半分の距離で見ると、見かけが大きくなります。視力表の0.6に、実際の距離2.5を基準の5で割った0.5を掛けるので、0.3です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -159,7 +159,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。0.2、は換算値、0.3、と合わない。0.6、かける、2.5割る5、イコール、0.3、であり、0.2、にはならない。",
+      "say": "1番の0.2は補正した値より小さく、0.6に掛けるのは半分の0.5です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -167,7 +167,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。0.4、は換算値と合わない。距離比、1割る2、を掛けると0.3、になる。",
+      "say": "3番の0.4にはなりません。距離が5から2.5なので、係数は0.5です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -175,7 +175,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。0.5、は距離換算を誤った値。0.6、かける、1割る2、は0.3、です。",
+      "say": "4番の0.5は距離の比の値です。これを視標の0.6に掛けます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -183,7 +183,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。0.6、は距離換算をしていない値。2.5メートル、では規定距離5メートル、の半分なので、視力も半分の0.3、になる。",
+      "say": "5番の0.6は視標に付いた値です。半分の距離から読んだので、補正します。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -191,7 +191,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "そのため、2.5メートル、で0.6、視標を判読できた場合の視力は、0.6、かける、2.5割る5、イコール、0.3、になる。",
+      "say": "視力表を決められた距離より近くで使ったときは、距離の比を掛けて換算します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -202,7 +202,7 @@
       "verdict": "incorrect",
       "judgement_span": "0.2",
       "error_span": "0.2",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -210,7 +210,7 @@
       "verdict": "correct",
       "judgement_span": "0.3",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -234,7 +234,7 @@
       "verdict": "incorrect",
       "judgement_span": "0.6",
       "error_span": "0.6",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     }
   ],
@@ -268,6 +268,30 @@
       "literal": "÷",
       "meaning": "記号の読み",
       "reading": "割る"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "視標を近くで見たときの視力換算",
+      "caption": "視標に付いた値に検査距離の比を掛ける",
+      "rows": [
+        [
+          "距離の比",
+          "2.5 ÷ 5 ＝ 0.5"
+        ],
+        [
+          "視力",
+          "0.6 × 0.5 ＝ 0.3"
+        ]
+      ],
+      "pinned_numbers": [
+        "5 m（視標の基準距離）",
+        "2.5 m（検査距離）",
+        "0.6（答えられた視標）"
+      ],
+      "progressive": true,
+      "after_segment": "reason-10"
     }
   ]
 }

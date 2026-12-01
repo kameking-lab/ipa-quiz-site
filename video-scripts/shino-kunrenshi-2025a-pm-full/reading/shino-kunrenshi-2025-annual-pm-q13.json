@@ -151,7 +151,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。側方抑制です。",
+      "say": "正解は1番。周囲からの光の入力が反応を抑える、側方抑制です。",
       "transform_codes": [
         "label"
       ],
@@ -161,7 +161,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "中心とその周辺では、光への応答が互いに反対です。周りからの入力が神経の応答を抑える働きが側方抑制です。",
+      "say": "側方抑制という選択肢でした。受容野は、1個の細胞が光の影響を受ける範囲です。この例では中心に光が当たると神経の信号が増え、周りに当たると信号が減ります。周りからの入力が反応を抑えることで、明るい所と暗い所の境目が分かりやすくなります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -169,7 +169,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。中心窩抑制、は、この図から読み取れる現象ではありません。図は受容野内の中心と周辺の拮抗を示すもので、中心窩の機能を示すものではありません。",
+      "say": "2番の中心窩は網膜全体で細かい物を見る中心です。ここでの中心は、1個の細胞が受け持つ範囲の中心を指します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -177,7 +177,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。プルキンエ、移動は、明所視から暗所視に移るときに、感度の最大波長が短波長側へずれる現象です。図は光の波長の違いを扱っていません。",
+      "say": "3番のプルキンエ移動は、暗くなると目が感じやすい光の波長が変わる現象です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -185,7 +185,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。ナップ、の法則は、軸性屈折異常では矯正レンズを眼の前側焦点に置くと網膜像の大きさが正視眼とほぼ同じになる、という法則です。図の応答とは無関係です。",
+      "say": "4番のナップの法則は、眼軸の長さが違う場合に、レンズの位置と網膜像の大きさがどう関わるかを扱います。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -193,7 +193,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。スタイルズ、クロフォード、効果は、瞳孔のどこを通る光かによって視感度が変わる現象です。図は受容野内の位置による応答の違いを示しており、この効果とは異なります。",
+      "say": "5番のスタイルズ、クロフォード効果は、光が瞳孔のどこを通るかで明るさの感じ方が変わる現象です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -201,7 +201,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "受容野の中心と周辺は、光に対して拮抗する応答を示します。",
+      "say": "中心で強まり、周囲で弱まる反応は、物の境目を目立たせるのに役立ちます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -212,7 +212,7 @@
       "verdict": "correct",
       "judgement_span": "側方抑制",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
@@ -220,7 +220,7 @@
       "verdict": "incorrect",
       "judgement_span": "中心窩抑制",
       "error_span": "中心窩抑制",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -228,7 +228,7 @@
       "verdict": "incorrect",
       "judgement_span": "Purkinje 移動",
       "error_span": "Purkinje 移動",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     },
     {
@@ -236,7 +236,7 @@
       "verdict": "incorrect",
       "judgement_span": "Knapp の法則",
       "error_span": "Knapp の法則",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-15"
     },
     {
@@ -244,7 +244,7 @@
       "verdict": "incorrect",
       "judgement_span": "Stiles-Crawford 効果",
       "error_span": "Stiles-Crawford 効果",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-16"
     }
   ],
@@ -276,6 +276,24 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "網膜神経節細胞の中心と周囲",
+      "caption": "1個の細胞が光に反応する範囲で比較",
+      "rows": [
+        [
+          "中心へ光",
+          "信号が増える"
+        ],
+        [
+          "周囲へ光",
+          "信号が減る"
+        ]
+      ],
+      "after_segment": "reason-12"
     }
   ]
 }

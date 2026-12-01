@@ -131,7 +131,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。開散過多型間欠性外斜視です。",
+      "say": "正解は4番。遠くを見るときに外へのずれが大きくなる型です。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "間欠性外斜視の分類では、開散過多型は遠見の外斜視角が近見より大きいタイプです。近見では調節性輻湊が強く働いて眼位が整うため、エーシー対エー比が高いと考えられます。一方、輻湊不全型は近見の外斜視角が大きく、エーシー対エー比は低めです。",
+      "say": "開散過多型の間欠性外斜視でした。エーシー・エー比は、ピントを合わせる働きに対し、眼が内へ寄る働きがどれだけ強いかを表します。この比が大きいと、近くを見るとき強く眼が寄ります。遠くを見るときの方が外へのずれは大きくなります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。感覚性外斜視は視力不良など感覚障害による二次的な外斜視で、エーシー対エー比が高いことが特徴ではありません。",
+      "say": "1番の感覚性外斜視は、片眼の視力が低いなどの理由で、両眼で像を合わせにくくなって起こります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -157,7 +157,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。内斜視術後の外斜視は術後の過矯正などによるもので、エーシー対エー比が高いことが特徴ではありません。",
+      "say": "2番は内斜視の手術後に眼が外へずれる状態です。手術の前後を示す呼び方です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -165,7 +165,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。基礎型は遠見と近見の斜視角がほぼ等しく、エーシー対エー比は正常範囲とされます。",
+      "say": "3番の基礎型では、近くと遠くで外へのずれの大きさがほぼ同じです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -173,7 +173,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。輻湊不全型は近見の外斜視角が大きく、エーシー対エー比は低いタイプです。",
+      "say": "5番の輻湊不全型は、近くで眼が十分に寄らず、近くの方が外へのずれが大きくなります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -181,7 +181,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "基礎型は遠見と近見の斜視角がほぼ等しく、エーシー対エー比は正常程度です。",
+      "say": "遠くと近くのずれを比べます。近くで眼がよく内へ寄ると、遠くの方が外へのずれが大きくなります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -192,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "感覚性外斜視",
       "error_span": "感覚性外斜視",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -200,7 +200,7 @@
       "verdict": "incorrect",
       "judgement_span": "内斜視術後外斜視",
       "error_span": "内斜視術後外斜視",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -216,7 +216,7 @@
       "verdict": "correct",
       "judgement_span": "開散過多型間欠性外斜視",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -226,6 +226,28 @@
       "error_span": "輻湊不全型間欠性外斜視",
       "reason_mode": "brief",
       "covered_by": "reason-14"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "間欠性外斜視の遠見と近見",
+      "caption": "眼が外へずれる量を距離で比べる",
+      "rows": [
+        [
+          "開散過多型",
+          "遠見の方が大きい"
+        ],
+        [
+          "基礎型",
+          "ほぼ同じ"
+        ],
+        [
+          "輻湊不全型",
+          "近見の方が大きい"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

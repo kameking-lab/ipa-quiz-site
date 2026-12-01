@@ -141,7 +141,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。6です。",
+      "say": "正解は5番。調節に対する輻湊の比は、6です。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "外方偏位を負、内方偏位を正とすると、マイナス2からプラス10への変化は12プリズムディオプトリーです。マイナス2.00ディオプトリーのレンズで、調節刺激は2ディオプトリー増えます。",
+      "say": "比が6という選択肢でした。条件は外方に2プリズムディオプトリー、マイナス2ディオプトリーのレンズを加えると内方に10です。外方をマイナス、内方をプラスで表すと、マイナス2からプラス10への差は12です。マイナスのレンズで焦点を合わせる調節は2増えます。眼が内側に寄る変化12を2で割ります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -159,7 +159,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。2、は、外方偏位2プリズムディオプトリーの値そのものを使ったか、変化量の計算を誤った値。変化量は12プリズムディオプトリーです。",
+      "say": "1番の2はレンズを加える前の外方偏位と同じ数字です。比には前後の変化が必要です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -167,7 +167,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。3、は、変化量を6プリズムディオプトリーとした場合の値。外方2プリズムディオプトリーから、次に内方10プリズムディオプトリーなので、符号を考慮した変化量は12プリズムディオプトリーです。",
+      "say": "2番の3は眼位の変化を6として2で割った値です。外方から内方への変化は12です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -175,7 +175,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。4、は、変化量を8プリズムディオプトリー、10ひく2、と取った場合の値で、外方と内方の符号を考慮していない。",
+      "say": "3番の4は10から2を引いた8を使った場合です。向きが反対なので、10からマイナス2を引きます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -183,7 +183,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。5、は、変化量を10プリズムディオプトリーとして2ディオプトリー、で割った値で、最初の2プリズムディオプトリー外方偏位を無視している。",
+      "say": "4番の5は内方の10だけを2で割った値です。初めの外方のずれも数えます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -191,7 +191,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "斜視角の変化12を調節刺激の変化2で割ると、エーシー対エー比は6です。",
+      "say": "外方から内方へ越える変化量を出してから、増えた調節の量で割ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -202,7 +202,7 @@
       "verdict": "incorrect",
       "judgement_span": "2",
       "error_span": "2",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -210,7 +210,7 @@
       "verdict": "incorrect",
       "judgement_span": "3",
       "error_span": "3",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -218,7 +218,7 @@
       "verdict": "incorrect",
       "judgement_span": "4",
       "error_span": "4",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -226,7 +226,7 @@
       "verdict": "incorrect",
       "judgement_span": "5",
       "error_span": "5",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     },
     {
@@ -234,7 +234,7 @@
       "verdict": "correct",
       "judgement_span": "6",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     }
   ],
@@ -278,6 +278,34 @@
       "literal": "/",
       "meaning": "記号の読み",
       "reading": "割る"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "AC/A比を求める",
+      "caption": "内方をプラス、外方をマイナスで表す",
+      "rows": [
+        [
+          "眼位の変化",
+          "10 − (−2) ＝ 12 Δ"
+        ],
+        [
+          "調節刺激の増加",
+          "2 D"
+        ],
+        [
+          "AC/A比",
+          "12 ÷ 2 ＝ 6 Δ/D"
+        ]
+      ],
+      "pinned_numbers": [
+        "外方2 Δ（レンズの追加前）",
+        "内方10 Δ（追加後）",
+        "−2.00 D（追加したレンズ）"
+      ],
+      "progressive": true,
+      "after_segment": "reason-10"
     }
   ]
 }

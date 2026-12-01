@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。完全屈折矯正です。",
+      "say": "正解は3番。屈折を完全に矯正し、網膜にはっきりした像を結ばせます。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "屈折異常弱視は、両眼またはその一眼の高度な屈折異常のために網膜像がぼけ、視力発達が妨げられて生じる弱視です。治療の第一歩は、調節麻痺下で測定した屈折値に基づく完全屈折矯正です。鮮明な像を得ることが視力改善の基本になります。",
+      "say": "完全屈折矯正という選択肢でした。幼い時期に遠視などで網膜にぼやけた像が入り続けると、細かく見る力が育ちにくくなります。眼鏡などで光の焦点が網膜に合うように調整することが基本です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。交代遮閉は主に斜視や斜位の検査、治療に用います。屈折異常弱視の視力改善を目的とした基本訓練ではありません。",
+      "say": "1番の交代遮閉は、左右の眼を交互に覆う方法です。それだけでぼやけた焦点が合うわけではありません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。融像訓練は両眼視機能を高める訓練です。弱視の視力向上が先に必要であり、屈折異常弱視に対する基本的な視能訓練ではありません。",
+      "say": "2番の融像訓練は、両眼からの像を1つにまとめる働きを使う訓練です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -163,7 +163,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。交代固視訓練は固視の交代を目的とする訓練で、斜視弱視などで用います。屈折異常弱視の基本ではありません。",
+      "say": "4番の交代固視訓練は、どちらの眼でも見つめる力を使う訓練です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -171,7 +171,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。生理的複視認知訓練は、斜視で抑制を除去するための両眼視訓練です。屈折異常弱視の基本ではありません。",
+      "say": "5番の生理的複視認知訓練は、別の奥行きの物が2つに見えることを認識する訓練です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -179,7 +179,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "そのため3が正解です。",
+      "say": "屈折異常弱視では、まずぼやけた像の原因を矯正して、視力の発達を支えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -190,7 +190,7 @@
       "verdict": "incorrect",
       "judgement_span": "交代遮閉",
       "error_span": "交代遮閉",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -198,7 +198,7 @@
       "verdict": "incorrect",
       "judgement_span": "融像訓練",
       "error_span": "融像訓練",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -206,7 +206,7 @@
       "verdict": "correct",
       "judgement_span": "完全屈折矯正",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -214,7 +214,7 @@
       "verdict": "incorrect",
       "judgement_span": "交代固視訓練",
       "error_span": "交代固視訓練",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -222,8 +222,26 @@
       "verdict": "incorrect",
       "judgement_span": "生理的複視認知訓練",
       "error_span": "生理的複視認知訓練",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "屈折異常弱視の基本と両眼視訓練",
+      "caption": "ぼやける像と両眼の使い方を区別",
+      "rows": [
+        [
+          "屈折矯正",
+          "網膜にはっきりした像を結ばせる"
+        ],
+        [
+          "融像訓練",
+          "左右の眼で見た像を1つにまとめる"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

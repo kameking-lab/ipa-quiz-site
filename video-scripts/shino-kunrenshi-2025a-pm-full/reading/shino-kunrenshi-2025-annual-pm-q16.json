@@ -141,7 +141,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。0.5です。",
+      "say": "正解は4番。分数視力は、検査距離の20を基準距離の40で割るので、小数視力は0.5です。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "分数視力を小数にするときは、分子の検査距離を、分母の基準距離で割ります。20を40で割ります。",
+      "say": "0.5という選択肢でした。条件は、検査した距離が20で、読めた視標の基準距離が40です。20を40で割ると、半分の0.5です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -159,7 +159,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。2.0、は20割る10、に相当します。",
+      "say": "1番の2.0は、40を20で割った値です。分子の20から計算します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -167,7 +167,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。1.0、は20割る20、に相当します。",
+      "say": "2番の1.0は、分子と分母が同じときの値です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -175,7 +175,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。0.8、は20割る25、に相当します。",
+      "say": "3番の0.8は、20が40の8割という値です。20は40の半分です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -183,7 +183,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。0.2、は20割る100、に相当します。",
+      "say": "5番の0.2は、分子が分母の5分の1のときに対応します。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -191,7 +191,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "小数視力は0.5です。",
+      "say": "分数視力の小数への換算では、検査距離を、その視標の基準距離で割ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -226,7 +226,7 @@
       "verdict": "correct",
       "judgement_span": "0.5",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -253,6 +253,25 @@
       "literal": "÷",
       "meaning": "記号の読み",
       "reading": "割る"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "分数視力を小数に換算",
+      "caption": "検査距離を基準距離で割る",
+      "rows": [
+        [
+          "換算",
+          "20 ÷ 40 ＝ 0.5"
+        ]
+      ],
+      "pinned_numbers": [
+        "20（検査距離）",
+        "40（その視標の基準距離）"
+      ],
+      "progressive": true,
+      "after_segment": "reason-10"
     }
   ]
 }

@@ -157,7 +157,7 @@
         "choices[2]",
         "choices[4]"
       ],
-      "say": "正解は2番と4番です。2番。遮光眼鏡。4番。盲人安全つえ、白杖。",
+      "say": "正解は2番と4番。まぶしさを抑える眼鏡と、足元の安全を確認する白杖が合っています。",
       "transform_codes": [
         "label"
       ],
@@ -173,7 +173,7 @@
         "choices[2]",
         "choices[4]"
       ],
-      "say": "40歳ころからの夜盲、階段でのつまずき、羞明がある。視野は左右眼とも中心部のごく狭い範囲しか残っておらず、高度の求心性視野狭窄です。視力は矯正1.0と保たれている。以上から網膜色素変性症を考える。",
+      "say": "遮光眼鏡と白杖です。この人は、視力が両眼とも1.0でも、視野が狭く、足元を見落としやすくなっています。遮光眼鏡は光のまぶしさを抑えます。白杖は段差や障害物を足元で確認するのに役立ちます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -181,7 +181,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。単眼鏡は遠方を拡大して見る補助具で、視力低下が主体の患者向けである。本例は視力が良好で、問題は視野狭窄なので解決しない。また、狭い視野を単眼鏡でさらに狭めてしまう。",
+      "say": "1番の単眼鏡は、遠くの看板などを大きく見るときに使います。見える範囲が狭いときに足元を広く確認する道具ではありません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -189,7 +189,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。プリズム眼鏡は斜視による複視や、半盲での視野拡大に使う。本例は眼位異常がなく、複視もない。",
+      "say": "3番のプリズム眼鏡は光の向きを変えます。設問では階段での安全と屋外のまぶしさを改善する道具を選びます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -197,7 +197,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。ハイパワープラスレンズ眼鏡は強い近用加入を使う拡大の補助具で、視力低下や近見の拡大が目的です。本例は矯正視力が良好で、目的に合わない。",
+      "say": "5番の拡大読書器は文字や画像を拡大する道具です。進む先の段差を見つけるのには向きません。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -208,7 +208,7 @@
         "choices[2]",
         "choices[4]"
       ],
-      "say": "羞明には遮光眼鏡2番、視野狭窄による歩行時の障害物や段差の危険には白杖4番が必要です。",
+      "say": "視力がよくても、見える範囲が狭いと階段や障害物を見落とします。困りごとに合う道具を選びます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -219,7 +219,7 @@
       "verdict": "incorrect",
       "judgement_span": "単眼鏡",
       "error_span": "単眼鏡",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -227,7 +227,7 @@
       "verdict": "correct",
       "judgement_span": "遮光眼鏡",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
@@ -235,7 +235,7 @@
       "verdict": "incorrect",
       "judgement_span": "プリズム眼鏡",
       "error_span": "プリズム眼鏡",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     },
     {
@@ -243,7 +243,7 @@
       "verdict": "correct",
       "judgement_span": "盲人安全つえ〈白杖〉",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
@@ -251,7 +251,7 @@
       "verdict": "incorrect",
       "judgement_span": "ハイパワープラスレンズ眼鏡",
       "error_span": "ハイパワープラスレンズ眼鏡",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-15"
     }
   ],
@@ -273,6 +273,24 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "困りごとと補助具",
+      "caption": "視力は1.0でも視野は狭い",
+      "rows": [
+        [
+          "屋外のまぶしさ",
+          "遮光眼鏡"
+        ],
+        [
+          "階段や障害物の確認",
+          "白杖"
+        ]
+      ],
+      "after_segment": "reason-12"
     }
   ]
 }

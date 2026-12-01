@@ -137,7 +137,7 @@
         "choices[2]",
         "choices[5]"
       ],
-      "say": "正解は2番と5番です。2番。アーガイル、ロバートソン、瞳孔。5番。有機リン中毒。",
+      "say": "正解は2番と5番。瞳孔が小さくなるのは、アーガイル、ロバートソン瞳孔と有機リン中毒です。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
         "choices[2]",
         "choices[5]"
       ],
-      "say": "アーガイル、ロバートソン、瞳孔は、神経梅毒でみられる小さい不整な縮瞳です。対光反射は消失しますが、近見反応は保たれます、対光近見反応解離。有機リン中毒は、コリンエステラーゼ阻害によってアセチルコリンが増え、副交感神経が過剰に働くため縮瞳します。したがって2と5が正解です。",
+      "say": "アーガイル、ロバートソン瞳孔と有機リン中毒の2つでした。前者は瞳孔が小さく、光への反応が弱い一方、近くを見るときの反応が保たれます。有機リン中毒では副交感神経の働きが強くなり、瞳孔を締める筋が収縮します。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -161,7 +161,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。エーディーアイイー、症候群は、毛様体神経節の障害による緊張性瞳孔です。患眼は散瞳気味で、対光反射は減弱または消失します。縮瞳ではないため誤りです。",
+      "say": "1番のエイディー症候群は、患眼の瞳孔が広がり気味で、光への反応が弱い状態です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -169,7 +169,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。エフアイエスエイチイーアール、症候群は、外眼筋麻痺、運動失調、腱反射消失を主徴とします。内眼筋麻痺を伴うと散瞳することがあり、縮瞳ではないため誤りです。",
+      "say": "3番のフィッシャー症候群では眼を動かしにくく、体の動きの調整が難しくなるなどの症状が目立ちます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -177,7 +177,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。動眼神経麻痺では、副交感線維が障害されると散瞳し、対光反射も障害されます。縮瞳ではないため誤りです。",
+      "say": "4番の動眼神経麻痺では、瞳孔を締める信号が障害されると瞳孔は広がります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -188,7 +188,7 @@
         "choices[2]",
         "choices[5]"
       ],
-      "say": "公式正答表の25とも一致します。",
+      "say": "縮瞳がみられるときは、光への反応と近くを見た反応の違いも確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -199,7 +199,7 @@
       "verdict": "incorrect",
       "judgement_span": "Adie 症候群",
       "error_span": "Adie 症候群",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -207,7 +207,7 @@
       "verdict": "correct",
       "judgement_span": "Argyll Robertson 瞳孔",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -215,7 +215,7 @@
       "verdict": "incorrect",
       "judgement_span": "Fisher 症候群",
       "error_span": "Fisher 症候群",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -223,7 +223,7 @@
       "verdict": "incorrect",
       "judgement_span": "動眼神経麻痺",
       "error_span": "動眼神経麻痺",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -231,7 +231,7 @@
       "verdict": "correct",
       "judgement_span": "有機リン中毒",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     }
   ],
@@ -250,6 +250,24 @@
       "literal": "Fisher",
       "meaning": "英字・式・略語の読み",
       "reading": "エフアイエスエイチイーアール"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "瞳孔が小さくなる状態",
+      "caption": "縮瞳に伴う反応を区別",
+      "rows": [
+        [
+          "アーガイル・ロバートソン瞳孔",
+          "光への反応は弱く、近見反応は保たれる"
+        ],
+        [
+          "有機リン中毒",
+          "副交感神経の働きが強くなり縮瞳"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

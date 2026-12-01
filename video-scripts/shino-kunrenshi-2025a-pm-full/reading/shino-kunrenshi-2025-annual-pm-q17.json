@@ -141,7 +141,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。4.0です。",
+      "say": "正解は5番。必要な調節力は、約4ディオプトリーです。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "近点33センチメートルを0.33メートルとし、逆数を取ると約3ディオプトリーです。裸眼の遠視では遠方に合焦するだけでも1ディオプトリーの調節を要します。",
+      "say": "調節力4ディオプトリーという選択肢でした。条件は遠視がプラス1ディオプトリーで、裸眼で一番近く見える距離が33センチメートルです。近点を0.33メートルに直して、1を0.33で割ると約3です。裸眼で遠くを見る時点で、遠視を補う1が必要です。3と1を足して、約4になります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -159,7 +159,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。2.0ディオプトリー、になる計算はありません。",
+      "say": "1番の2は、近さに必要な3から遠視の1を引いた値です。裸眼では、この1を足します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -167,7 +167,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。2.5ディオプトリー、は近点の屈折度、約3.0ディオプトリー、に遠視の補正を正しく加えていません。",
+      "say": "2番の2.5では、33センチメートルに合わせるために必要な約3にも届きません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -175,7 +175,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。3.0ディオプトリー、は近点の逆数だけで、遠視1.0ディオプトリー、分の調節を加え忘れた値です。",
+      "say": "3番の3は、遠くにすでに合焦できている眼で、そこから33センチメートルに近づくための分です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -183,7 +183,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。3.5ディオプトリー、になる計算はありません。",
+      "say": "4番の3.5では、近くを見る分と裸眼の遠視を補う分の合計に足りません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -191,7 +191,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "必要な調節力は、約3に1を足した約4ディオプトリーです。",
+      "say": "裸眼の遠視では、遠くに焦点を合わせる分と、さらに近くを見る分の調節を足します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -210,7 +210,7 @@
       "verdict": "incorrect",
       "judgement_span": "2.5",
       "error_span": "2.5",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -218,7 +218,7 @@
       "verdict": "incorrect",
       "judgement_span": "3.0",
       "error_span": "3.0",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -234,7 +234,7 @@
       "verdict": "correct",
       "judgement_span": "4.0",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     }
   ],
@@ -263,6 +263,33 @@
       "literal": "=",
       "meaning": "記号の読み",
       "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "裸眼の遠視で必要な調節力",
+      "caption": "距離はメートルに直してから逆数を取る",
+      "rows": [
+        [
+          "近点に合わせる分",
+          "1 ÷ 0.33 ≒ 3 D"
+        ],
+        [
+          "遠視を補う分",
+          "1 D"
+        ],
+        [
+          "必要な調節力",
+          "3 ＋ 1 ≒ 4 D"
+        ]
+      ],
+      "pinned_numbers": [
+        "＋1.00 D（遠視）",
+        "33 cm＝0.33 m（裸眼の近点）"
+      ],
+      "progressive": true,
+      "after_segment": "reason-10"
     }
   ]
 }

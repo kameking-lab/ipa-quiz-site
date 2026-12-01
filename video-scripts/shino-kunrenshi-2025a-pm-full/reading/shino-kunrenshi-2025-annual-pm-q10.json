@@ -161,7 +161,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。2.0です。",
+      "say": "正解は3番。アーデン比は、およそ2.0です。",
       "transform_codes": [
         "label"
       ],
@@ -171,7 +171,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "アーデン比は、明順応で最大になった振幅を、暗順応で最小になった振幅で割った値です。最大は約800マイクロボルト、最小は約400マイクロボルトです。",
+      "say": "2.0という選択肢でした。振幅は、眼球電図で測った信号の振れの大きさです。条件は、暗いときの最低が約400マイクロボルト、明るいときの最高が約800マイクロボルトです。明るいときの800を分子にし、暗いときの400で割ると2.0です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -179,7 +179,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。1.6では、暗順応の最小値を400マイクロボルトとすると明順応の最大値が約640マイクロボルトになる。グラフのピークは約800マイクロボルトなので合わない。",
+      "say": "1番の1.6を暗いときの400に掛けると640になります。明るいときのピーク800より低い値です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -187,7 +187,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。1.8では、暗順応の最小値を400マイクロボルトとすると明順応の最大値が約720マイクロボルトになる。グラフのピークは800マイクロボルト付近なので合わない。",
+      "say": "2番の1.8なら、400に掛けると720です。実際のピークは800付近です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -195,7 +195,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。2.2では、暗順応の最小値を400マイクロボルトとすると明順応の最大値が約880マイクロボルトになる。グラフのピークは800マイクロボルト付近で、880マイクロボルトには届いていないので合わない。",
+      "say": "4番の2.2なら、400に掛けた振幅は880です。実際の振幅より大きくなります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -203,7 +203,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。2.4では、暗順応の最小値を400マイクロボルトとすると明順応の最大値が約960マイクロボルトになる。グラフにそのような高いピークはないので合わない。",
+      "say": "5番の2.4では400の2.4倍、960になります。ピーク800とは合いません。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -211,7 +211,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "800を400で割ると、アーデン比は2.0です。",
+      "say": "暗いときの最小の振幅を基準に、明るいときの最大の振幅が何倍かを求めます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -222,7 +222,7 @@
       "verdict": "incorrect",
       "judgement_span": "1.6",
       "error_span": "1.6",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -230,7 +230,7 @@
       "verdict": "incorrect",
       "judgement_span": "1.8",
       "error_span": "1.8",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     },
     {
@@ -238,7 +238,7 @@
       "verdict": "correct",
       "judgement_span": "2.0",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
@@ -246,7 +246,7 @@
       "verdict": "incorrect",
       "judgement_span": "2.2",
       "error_span": "2.2",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-15"
     },
     {
@@ -254,7 +254,7 @@
       "verdict": "incorrect",
       "judgement_span": "2.4",
       "error_span": "2.4",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-16"
     }
   ],
@@ -296,6 +296,33 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "アーデン比を求める",
+      "caption": "明るいときのピークを暗いときの最低値で割る",
+      "rows": [
+        [
+          "L・明順応の最大",
+          "約800 µV"
+        ],
+        [
+          "D・暗順応の最小",
+          "約400 µV"
+        ],
+        [
+          "L/D",
+          "800 ÷ 400 ＝ 2.0"
+        ]
+      ],
+      "pinned_numbers": [
+        "約800 µV（明順応の最大振幅）",
+        "約400 µV（暗順応の最小振幅）"
+      ],
+      "progressive": true,
+      "after_segment": "reason-12"
     }
   ]
 }

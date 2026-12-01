@@ -137,7 +137,7 @@
         "choices[1]",
         "choices[4]"
       ],
-      "say": "正解は1番と4番です。1番。緑内障。4番。糖尿病網膜症。",
+      "say": "正解は1番と4番。失明の原因となり得る緑内障と糖尿病網膜症です。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
         "choices[1]",
         "choices[4]"
       ],
-      "say": "日本の中途失明、視覚障害、の主要原因疾患は、緑内障、網膜色素変性、糖尿病網膜症などである。選択肢の中では、緑内障と糖尿病網膜症が失明原因になる。黄斑上膜や中心性漿液性脈絡網膜症は、視力低下や変視をきたしても通常は失明に至らない。",
+      "say": "緑内障と糖尿病網膜症を選ぶ問題でした。緑内障では視神経が傷み、見える範囲が狭くなることがあります。糖尿病網膜症では網膜の細い血管が傷み、出血などで視力が大きく低下することがあります。進行すれば失明につながる場合があります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -161,7 +161,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。黄斑上膜は黄斑部の前面に膜が張り、変視や視力低下を起こす疾患。一般に失明原因にはならず、硝子体手術で改善が期待できる。",
+      "say": "2番の黄斑上膜は、網膜の中心に膜ができて、物がゆがんで見える病気です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -169,7 +169,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。アイフレイルは、加齢により目の機能が低下し、健康と生活の質に影響する状態を表す概念です。失明原因となる個別の疾患ではない。",
+      "say": "3番のアイフレイルは、加齢で眼の働きが衰え生活に影響する状態を指します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -177,7 +177,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。中心性漿液性脈絡網膜症は、黄斑部の漿液性網膜剥離を起こすが、多くは自然軽快し、失明原因にはなりにくい。",
+      "say": "5番の中心性漿液性脈絡網膜症は、網膜の下に液がたまり中心が見えづらくなり、軽快する例も多い病気です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -188,7 +188,7 @@
         "choices[1]",
         "choices[4]"
       ],
-      "say": "アイフレイルは疾患名ではなく、加齢に伴う目の虚弱状態の概念です。",
+      "say": "緑内障は視神経、糖尿病網膜症は網膜の血管などの障害から、重い視覚障害を起こすことがあります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -199,7 +199,7 @@
       "verdict": "correct",
       "judgement_span": "緑内障",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -207,7 +207,7 @@
       "verdict": "incorrect",
       "judgement_span": "黄斑上膜",
       "error_span": "黄斑上膜",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -215,7 +215,7 @@
       "verdict": "incorrect",
       "judgement_span": "アイフレイル",
       "error_span": "アイフレイル",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -223,7 +223,7 @@
       "verdict": "correct",
       "judgement_span": "糖尿病網膜症",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -231,8 +231,26 @@
       "verdict": "incorrect",
       "judgement_span": "中心性漿液性脈絡網膜症",
       "error_span": "中心性漿液性脈絡網膜症",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "失明の原因となる眼の病気",
+      "caption": "どこが傷むかを区別",
+      "rows": [
+        [
+          "緑内障",
+          "視神経が傷み視野が欠ける"
+        ],
+        [
+          "糖尿病網膜症",
+          "網膜の血管が傷み視力が落ちる"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

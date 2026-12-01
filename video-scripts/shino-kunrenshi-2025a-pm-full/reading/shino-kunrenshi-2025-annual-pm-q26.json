@@ -151,7 +151,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。杆体応答です。",
+      "say": "正解は1番。暗い所で働く杆体の応答です。",
       "transform_codes": [
         "label"
       ],
@@ -161,7 +161,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "波形は立ち上がりと頂点までの時間が長く、なだらかな一つの山に見えます。暗順応下の弱い光で測る杆体の応答に合います。",
+      "say": "杆体応答という選択肢でした。杆体は暗い光を感じ取る視細胞です。暗さに慣れた眼に弱い光を当てると、反応がゆっくり立ち上がり、大きな山を1つ作ります。設問の波形がこれに当たります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -169,7 +169,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。最大応答は暗順応後に強い白色閃光を当てて記録し、エー波とビー波が明瞭に出ます。図はなだらかな単峰性です。",
+      "say": "2番の最大応答は暗い所に慣らした後で強い光を当てます。はじめの下向きの波なども目立ちます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -177,7 +177,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。錐体応答は明順応下で記録し、潜時が短く、エー波、ビー波が明瞭に出ます。",
+      "say": "3番の錐体応答は主に明るさに慣らしてから測り、杆体の応答よりも速く現れます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -185,7 +185,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。フリッカ応答は30ヘルツ程度の連続刺激による繰り返し波形で、単発のなだらかな波形ではありません。",
+      "say": "4番のフリッカ応答は、繰り返し点滅する光に合わせて波が連続します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -193,7 +193,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。律動様小波はビー波の上昇脚に重なる小さな高周波の波で、フィルタ設定を変えて抽出します。図のような大きな単峰性の波ではありません。",
+      "say": "5番の律動様小波は、大きな波ののぼる途中に重なる、小さく速い波です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -201,7 +201,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "暗順応と明順応で、網膜電図が主に反映する視細胞は異なります。",
+      "say": "暗順応して弱い光に反応する杆体では、ゆっくりとした大きな山が現れます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -212,7 +212,7 @@
       "verdict": "correct",
       "judgement_span": "杆体応答",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
@@ -220,7 +220,7 @@
       "verdict": "incorrect",
       "judgement_span": "最大応答",
       "error_span": "最大応答",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -236,7 +236,7 @@
       "verdict": "incorrect",
       "judgement_span": "フリッカ応答",
       "error_span": "フリッカ応答",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-15"
     },
     {
@@ -244,7 +244,7 @@
       "verdict": "incorrect",
       "judgement_span": "律動様小波",
       "error_span": "律動様小波",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-16"
     }
   ],
@@ -281,6 +281,28 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "網膜電図の波形の手がかり",
+      "caption": "光の強さや点滅と波の形を合わせて考える",
+      "rows": [
+        [
+          "杆体応答",
+          "暗順応下の弱い光。ゆっくりした大きな山"
+        ],
+        [
+          "フリッカ応答",
+          "点滅に対応して波が繰り返す"
+        ],
+        [
+          "律動様小波",
+          "大きな波に重なる小さく速い波"
+        ]
+      ],
+      "after_segment": "reason-12"
     }
   ]
 }

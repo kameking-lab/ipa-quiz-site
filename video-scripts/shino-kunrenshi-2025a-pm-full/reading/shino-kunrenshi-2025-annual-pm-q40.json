@@ -137,7 +137,7 @@
         "choices[4]",
         "choices[5]"
       ],
-      "say": "正解は4番と5番です。4番。シェーグレン、症候群。5番。スティーブンス、ジョンソン、症候群。",
+      "say": "正解は4番と5番。ドライアイを起こすのは、シェーグレン症候群とスティーブンス、ジョンソン症候群です。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
         "choices[4]",
         "choices[5]"
       ],
-      "say": "シェーグレン、症候群は、涙腺の自己免疫性炎症により涙液分泌が低下する疾患です。スティーブンス、ジョンソン、症候群は、急性期の重い結膜炎の後に杯細胞が障害され、瘢痕化も起こります。その結果、涙液層が不安定になって重症のドライアイになります。したがって4と5が正解です。",
+      "say": "シェーグレン症候群とスティーブンス、ジョンソン症候群の2つでした。シェーグレンでは体の免疫によって涙腺が傷み、涙の量が減ります。スティーブンス、ジョンソン症候群では、重い炎症のあと、眼の表面に傷あとが残ったり、涙をなじませる成分を作る細胞が減ったりします。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -161,7 +161,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。エイチオーアールエヌイーアール、症候群は交感神経障害で、縮瞳、軽度の眼瞼下垂、発汗低下がみられます。ドライアイを生じる疾患ではないため誤りです。",
+      "say": "1番のホルネル症候群は交感神経の障害で、瞳孔が小さくなり、まぶたが少し下がります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -169,7 +169,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。ティーイーアールエスオーエヌ、症候群は、くも膜下出血などに伴って硝子体出血や網膜前出血を生じる病態です。ドライアイとは関係がないため誤りです。",
+      "say": "2番のテルソン症候群では、くも膜下出血などに伴って眼の中にも出血します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -177,7 +177,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。エムエーアールエフエーエヌ、症候群では水晶体偏位、上方への偏位が多い、や高度近視、網膜剥離がみられます。ドライアイを生じる疾患ではないため誤りです。",
+      "say": "3番のマルファン症候群では、水晶体が本来の位置からずれるなどの所見が手がかりです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -188,7 +188,7 @@
         "choices[4]",
         "choices[5]"
       ],
-      "say": "公式正答表の45とも一致します。",
+      "say": "涙の量が減る場合と、眼の表面に涙が広がってとどまりにくくなる場合があります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -199,7 +199,7 @@
       "verdict": "incorrect",
       "judgement_span": "Horner 症候群",
       "error_span": "Horner 症候群",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -207,7 +207,7 @@
       "verdict": "incorrect",
       "judgement_span": "Terson 症候群",
       "error_span": "Terson 症候群",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -215,7 +215,7 @@
       "verdict": "incorrect",
       "judgement_span": "Marfan 症候群",
       "error_span": "Marfan 症候群",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -223,7 +223,7 @@
       "verdict": "correct",
       "judgement_span": "Sjögren 症候群",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -231,7 +231,7 @@
       "verdict": "correct",
       "judgement_span": "Stevens-Johnson 症候群",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     }
   ],
@@ -260,6 +260,24 @@
       "literal": "Stevens-Johnson",
       "meaning": "人名の読み",
       "reading": "スティーブンス ジョンソン"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "ドライアイを起こす2つの病気",
+      "caption": "涙を作る量と眼の表面の状態を確認",
+      "rows": [
+        [
+          "シェーグレン症候群",
+          "涙腺が傷み涙の量が減る"
+        ],
+        [
+          "スティーブンス・ジョンソン症候群",
+          "眼の表面が傷み涙が安定しにくい"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }
