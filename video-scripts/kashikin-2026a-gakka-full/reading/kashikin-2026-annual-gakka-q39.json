@@ -116,21 +116,10 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。弁済をする者と弁済を受領する者との間に弁済の充当の順序に関する合意がない場合において、弁済として提供した給付が全ての債務を消滅させるのに足りないときは、まず、弁済を受領する者が、その受領の時に、その弁済を充当すべき債務を指定することができるです。",
+      "say": "正解は2番。どの借金に返済をあてるかは、合意がなければ、まず返す人が指定できます。",
       "transform_codes": [
         "label",
         "oral_syntax"
-      ],
-      "choice_label": "2"
-    },
-    {
-      "id": "09-reason",
-      "role": "reason",
-      "source_ref": "choices[2]",
-      "say": "弁済の充当の合意がなければ、まず弁済者が給付の時に充当先を指定できる。受領者が先に指定できるわけではない。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
       ],
       "choice_label": "2"
     },
@@ -138,7 +127,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、別の合意等がない場合、特定物は債権発生時の所在場所で引き渡し、その他の弁済は債権者の現在の住所で行う。",
+      "say": "1番は、返す場所について別に決めていない場合です。その特定の物を渡すなら、権利が生じたときに物があった場所です。その他の支払いなどは、受け取る人の今の住所で行います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,10 +135,21 @@
       "choice_label": "1"
     },
     {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、全部を返すには足りないとき、受け取る側が先に指定するとしています。合意がないなら、返す人が支払うときに先に指定できます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、現実の提供が原則だが、受領拒絶や履行への債権者の協力が必要なときには口頭の提供で足りる。",
+      "say": "3番は、受け取る人があらかじめ拒んだり、その人の協力が必要だったりする場合です。実際に渡すのが難しいため、準備を知らせ、受取りを求めれば足ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、一部代位では、代位者が債権者の同意を得て弁済割合に応じ、債権者とともに権利を行使できる。",
+      "say": "4番は、借り手に代わって、別の人が一部を返済した場合です。受け取る側が同意すれば、立て替えた人は金額に応じて、元の債権者と一緒に権利を使えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "受領者が先に指定できるわけではない。",
+      "say": "足りない返済は、まず合意を確認し、合意がなければ返す人の指定を見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -182,33 +182,33 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "弁済をすべき場所について別段の意思表示がないときは、特定物の引渡しは債権発生の時にその物が存在した場所において、その他の弁済は債権者の現在の住所において、それぞれしなければならない。",
+      "judgement_span": "債権発生の時にその物が存在した場所",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "弁済をする者と弁済を受領する者との間に弁済の充当の順序に関する合意がない場合において、弁済として提供した給付が全ての債務を消滅させるのに足りないときは、まず、弁済を受領する者が、その受領の時に、その弁済を充当すべき債務を指定することができる。",
-      "error_span": "弁済をする者と弁済を受領する者との間に弁済の充当の順序に関する合意がない場合において、弁済として提供した給付が全ての債務を消滅させるのに足りないときは、まず、弁済を受領する者が、その受領の時に、その弁済を充当すべき債務を指定することができる。",
+      "judgement_span": "まず、弁済を受領する者",
+      "error_span": "まず、弁済を受領する者",
       "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "弁済の提供は、債務の本旨に従って現実にしなければならないが、債権者があらかじめその受領を拒み、又は債務の履行について債権者の行為を要するときは、弁済の準備をしたことを通知してその受領の催告をすれば足りる。",
+      "judgement_span": "弁済の準備をしたことを通知",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "債権の一部について代位弁済があったときは、代位者は、債権者の同意を得て、その弁済をした価額に応じて、債権者とともにその権利を行使することができる。",
+      "judgement_span": "債権者の同意を得て",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     }
   ],
@@ -221,5 +221,6 @@
       "claim": "弁済の充当の合意がなければ、まず弁済者が給付の時に充当先を指定できる。受領者が先に指定できるわけではない。",
       "source": "https://laws.e-gov.go.jp/law/129AC0000000089?occasion_date=20260401"
     }
-  ]
+  ],
+  "visuals": []
 }

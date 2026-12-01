@@ -117,7 +117,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。記述ビー、記述ディーです。",
+      "say": "正解は4番。役員の範囲を述べた記述ビーと、広告で使う連絡先を述べた記述ディーが適切です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,10 +125,40 @@
       "choice_label": "4"
     },
     {
+      "id": "rev13-reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "say": "1番は、記述エーの自動契約機などを営業所から外しています。自動の設備でも、そこで貸付けの業務を継続すれば営業所に含まれます。"
+    },
+    {
+      "id": "rev13-reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "say": "2番は、記述エーとディーです。広告に使う登録先には、電話番号、ウェブサイト、メールがあります。ディーは合っていますが、自動の設備をすべて除くエーは誤りです。"
+    },
+    {
+      "id": "rev13-reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3",
+      "say": "3番は、記述ビーとシーです。法人を実質的に支配する人も役員に含むビーは合っています。支店の責任者を代行できる人も含める条件を、20人以上としたシーは誤りです。"
+    },
+    {
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "適切なのはビー・ディー。エーについては、自動契約受付機や現金自動設備等も継続して貸付業務を営む施設であれば含まれる。ビーについては、名称にかかわらず所定の実質的支配力を有する者は「役員」に含まれる。シーについては、代行者が含まれる従たる営業所等の人数要件は20人以上ではありません。ディーについては、電話番号・ウェブサイト・メールの登録があり、電話番号は場所を特定する番号等に限られる。",
+      "say": "4番は、役員の範囲と連絡先の両方です。肩書に関係なく役員と同じ強さで支配できる人は登録します。電話は、場所が分かる番号や、その番号に結び付くサービスなどに限ります。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -139,7 +169,7 @@
       "id": "10-summary",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "登録申請書の営業所や役員は、名称だけでなく実際の業務や支配力から判断します。",
+      "say": "申請書では肩書や人がいるかだけで決めず、実際の権限と業務の形を確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -152,24 +182,24 @@
       "verdict": "incorrect",
       "judgement_span": "ａｃ",
       "error_span": "ａｃ",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "09-reason"
+      "reason_mode": "detailed",
+      "covered_by": "rev13-reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ａｄ",
       "error_span": "ａｄ",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "09-reason"
+      "reason_mode": "detailed",
+      "covered_by": "rev13-reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ｂｃ",
       "error_span": "ｂｃ",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "09-reason"
+      "reason_mode": "detailed",
+      "covered_by": "rev13-reason-3"
     },
     {
       "choice_label": "4",
@@ -199,6 +229,28 @@
     {
       "claim": "適切なのはビー・ディー。エーについては、自動契約受付機や現金自動設備等も継続して貸付業務を営む施設であれば含まれる。ビーについては、名称にかかわらず所定の実質的支配力を有する者は「役員」に含まれる。シーについては、代行者が含まれる従たる営業所等の人数要件は20人以上ではありません。ディーについては、電話番号・ウェブサイト・メールの登録があり、電話番号は場所を特定する番号等に限られる。",
       "source": "https://laws.e-gov.go.jp/law/358AC1000000032?occasion_date=20260401"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "10-summary",
+      "kind": "table",
+      "title": "登録申請書に載せる情報",
+      "rows": [
+        [
+          "営業所",
+          "自動設備も継続して業務を行えば含む"
+        ],
+        [
+          "役員",
+          "実質的な支配力でも判断"
+        ],
+        [
+          "連絡先",
+          "電話番号、ウェブサイト、メール"
+        ]
+      ],
+      "caption": "判断が合う記述はbとd"
     }
   ]
 }

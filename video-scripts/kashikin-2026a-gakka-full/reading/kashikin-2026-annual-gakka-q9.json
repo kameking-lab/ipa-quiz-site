@@ -117,7 +117,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。記述シー、記述ディーです。",
+      "say": "正解は4番。保証人に渡す二種類の書面と、電子で出すときの事前の承諾が適切です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,10 +125,40 @@
       "choice_label": "4"
     },
     {
+      "id": "rev13-reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "say": "1番は、記述エーとビーです。エーは、枠の中での個別の借入れの前に書面を渡すとしています。この事前の書面の対象になるのは、枠を作る基本契約です。"
+    },
+    {
+      "id": "rev13-reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "say": "2番は、個別貸付けの事前書面と、保証人への二種類の書面です。保証の概要と詳しい内容を一緒に渡すシーは適切です。枠内の個別貸付けにも適用するとしたエーが誤りです。"
+    },
+    {
+      "id": "rev13-reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3",
+      "say": "3番は、枠の金額が未定の場合と、電子で渡す場合です。ビーのように未確定なら上限額を書く決まりではありません。未確定であることを示します。"
+    },
+    {
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "適切なのはシー・ディー。エーについては、契約締結前の書面の対象から極度方式の個別貸付けは除かれる。ビーについては、極度額が未確定の場合はその旨を示すのであり、未確定なら上限額を記すという規定ではありません。シーについては、保証契約締結前には契約の概要と詳細を説明する二種類の書面を同時に交付する。ディーについては、電磁的方法を使うときはその種類と内容をあらかじめ示し、書面または電磁的方法による承諾を得る。",
+      "say": "4番は、保証人への書面と、電子提供の承諾です。保証人には、概要と詳細の二種類を契約前に同時に渡します。電子で出すなら方法を先に示し、書面か電子で承諾を得ます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -139,7 +169,7 @@
       "id": "10-summary",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "貸付契約と保証契約について、締結前の書面が必要な時点をそれぞれ確認します。",
+      "say": "借りる本人と保証人が、契約前にどんな条件か確かめられるようにします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -152,24 +182,24 @@
       "verdict": "incorrect",
       "judgement_span": "ａｂ",
       "error_span": "ａｂ",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "09-reason"
+      "reason_mode": "detailed",
+      "covered_by": "rev13-reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ａｃ",
       "error_span": "ａｃ",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "09-reason"
+      "reason_mode": "detailed",
+      "covered_by": "rev13-reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ｂｄ",
       "error_span": "ｂｄ",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "09-reason"
+      "reason_mode": "detailed",
+      "covered_by": "rev13-reason-3"
     },
     {
       "choice_label": "4",
@@ -199,6 +229,28 @@
     {
       "claim": "適切なのはシー・ディー。エーについては、契約締結前の書面の対象から極度方式の個別貸付けは除かれる。ビーについては、極度額が未確定の場合はその旨を示すのであり、未確定なら上限額を記すという規定ではありません。シーについては、保証契約締結前には契約の概要と詳細を説明する二種類の書面を同時に交付する。ディーについては、電磁的方法を使うときはその種類と内容をあらかじめ示し、書面または電磁的方法による承諾を得る。",
       "source": "https://laws.e-gov.go.jp/law/358AC1000000032?occasion_date=20260401"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "10-summary",
+      "kind": "compare",
+      "title": "契約前に内容を渡す方法",
+      "rows": [
+        [
+          "保証人",
+          "概要と詳細の2種類を同時に交付"
+        ],
+        [
+          "電子で渡す場合",
+          "方法を示し、事前に承諾を得る"
+        ],
+        [
+          "枠の金額が未確定",
+          "未確定であることを表示"
+        ]
+      ],
+      "caption": "受け取る人と渡し方を区別"
     }
   ]
 }

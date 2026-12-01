@@ -119,21 +119,10 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。貸金業者は、内閣府令で定めるところにより、営業所等ごとに、顧客の見やすい場所に、貸付条件等を掲示しなければならないが、営業所等が貸付けの契約に基づく債権の回収のみを行う施設である場合には、貸付条件等の掲示を要しないという選択肢です。",
+      "say": "正解は2番。回収だけをする施設が、すべて貸付条件等の掲示を免除されるわけではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
-      ],
-      "choice_label": "2"
-    },
-    {
-      "id": "09-reason",
-      "role": "reason",
-      "source_ref": "choices[2]",
-      "say": "例外は継続的な貸付契約に基づく交付・回収のみを行う一定の現金自動設備などに限られ、回収専用の施設すべてが掲示不要となるわけではない。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
       ],
       "choice_label": "2"
     },
@@ -141,7 +130,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、営業所の見やすい場所に掲示する金銭貸付けの条件には、返済の方式、返済期間および返済回数が含まれる。",
+      "say": "1番は、貸付条件として顧客に見せる内容です。どう返すか、返す期間、何回に分けるかを掲示し、借りる条件を確かめられるようにします。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -149,10 +138,21 @@
       "choice_label": "1"
     },
     {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、返済を受けるだけの施設なら掲示不要としています。免除されるのは、既にある継続的な契約で交付や回収だけをする一定の自動設備などです。回収専用というだけでは要件を満たしません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ネットで公衆の閲覧に供する事項からは、貸金業務取扱主任者個人の氏名は除かれる。",
+      "say": "3番は、インターネットで広く公開する貸付条件から、主任者の名前を除く話です。ウェブサイトに貸付条件を公開する場合も、個人である主任者の名前までは公開対象になりません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -163,7 +163,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、標識は貸付条件の掲示と別のもので、営業所等ごとに、公衆が見やすい場所に業者名、登録番号、有効期間等を掲示する。",
+      "say": "4番は、事務所の入口などに掲げる標識です。どの業者か、登録がいつまで有効かを確認できるように、名称や番号、有効期間などを表示します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -174,7 +174,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "例外は継続的な貸付契約に基づく交付・回収のみを行う一定の現金自動設備などに限られ、回収専用の施設すべてが掲示不要となるわけではない。",
+      "say": "店の中の貸付条件、ウェブ掲載、外に掲げる標識は、それぞれ必要な項目が違います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -185,33 +185,33 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "貸金業者が、内閣府令で定めるところにより、営業所又は事務所（以下、本問において「営業所等」という。）ごとに、顧客の見やすい場所に掲示しなければならない貸金業法第 14 条第 １ 項各号に掲げる事項（以下、本問において「貸付条件等」という。）には、返済期間及び返済回数が含まれる。",
+      "judgement_span": "貸金業法第 14 条第 １ 項",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "貸金業者は、内閣府令で定めるところにより、営業所等ごとに、顧客の見やすい場所に、貸付条件等を掲示しなければならないが、営業所等が貸付けの契約に基づく債権の回収のみを行う施設である場合には、貸付条件等の掲示を要しない。",
-      "error_span": "貸金業者は、内閣府令で定めるところにより、営業所等ごとに、顧客の見やすい場所に、貸付条件等を掲示しなければならないが、営業所等が貸付けの契約に基づく債権の回収のみを行う施設である場合には、貸付条件等の掲示を要しない。",
+      "judgement_span": "債権の回収のみを行う施設",
+      "error_span": "債権の回収のみを行う施設",
       "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "貸金業者が、内閣府令で定めるところにより、貸付条件等を当該貸金業者のウェブサイトに掲載する方法により公衆の閲覧に供しなければならない場合であっても、貸付条件等のうち貸金業務取扱主任者の氏名は、公衆の閲覧に供しなければならない事項から除かれている。",
+      "judgement_span": "貸金業務取扱主任者の氏名",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "貸金業者は、営業所等ごとに、公衆の見やすい場所に、内閣府令で定める様式の標識を掲示しなければならず、当該標識には当該貸金業者の商号もしくは名称又は氏名、登録番号、登録有効期間等を記載しなければならない。",
+      "judgement_span": "登録番号、登録有効期間",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     }
   ],
@@ -228,5 +228,6 @@
       "claim": "例外は継続的な貸付契約に基づく交付・回収のみを行う一定の現金自動設備などに限られ、回収専用の施設すべてが掲示不要となるわけではない。",
       "source": "https://laws.e-gov.go.jp/law/358AC1000000032?occasion_date=20260401"
     }
-  ]
+  ],
+  "visuals": []
 }

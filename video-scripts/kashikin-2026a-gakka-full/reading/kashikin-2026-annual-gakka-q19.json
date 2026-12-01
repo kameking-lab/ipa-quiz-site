@@ -121,7 +121,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。年間の年金及び恩給の金額は、個人過剰貸付契約に該当するか否かの基準となる年間の給与及びこれに類する定期的な収入の金額として内閣府令で定めるものには含まれないです。",
+      "say": "正解は4番。定期的に受け取る年金や恩給も、借入れの基準額を計算するときの収入です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,21 +129,10 @@
       "choice_label": "4"
     },
     {
-      "id": "09-reason",
-      "role": "reason",
-      "source_ref": "choices[4]",
-      "say": "年金・恩給の年間額も、基準額の計算上、給与に類する定期的な収入に含まれる。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
-      ],
-      "choice_label": "4"
-    },
-    {
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、借換え型の例外契約は顧客に一方的に有利となることなどを求め、月々の負担が既存債務より増す契約は当たらない。",
+      "say": "1番は、新しい契約の毎月の支払いが、今より増える借換えです。利用者に有利な借換えが例外になる制度です。月々の負担が重くなるものは対象外です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -154,7 +143,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、例外契約の残高は個人顧客合算額に算入する。残高自体を算定から外す除外契約との違いである。",
+      "say": "2番は、例外契約で借りた残りを、個人の借入額の合計に入れる話です。例外の契約は結べますが、その残りは合算します。最初から合計の外に置く除外契約と違います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -165,7 +154,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、基準額は給与等と内閣府令で定める定期収入を合計し、それに3分の1を掛けた額となる。",
+      "say": "3番は、給与と同じような定期収入を一年分合計し、その3分の1を求める説明です。これが個人の借入れの基準額です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -173,10 +162,21 @@
       "choice_label": "3"
     },
     {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、毎年受け取る年金や恩給は、金額を計算するときに含めないとしています。規則は、これらを給与と同じような定期的な収入として扱います。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "年金・恩給の年間額も、基準額の計算上、給与に類する定期的な収入に含まれる。",
+      "say": "年収に何が入るかを見て、その3分の1を求めます。例外で借りた残高も合算します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -187,7 +187,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "債務を既に負担している個人顧客が当該債務を弁済するために必要な資金の貸付けに係る契約であって、当該貸付けに係る契約の １ か月の負担が当該債務に係る １ か月の負担を上回るものは、例外契約に該当しない。",
+      "judgement_span": "１ か月の負担を上回る",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "10-reason"
@@ -195,7 +195,7 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "例外契約に係る貸付けの残高は、貸金業法第 13 条（返済能力の調査）第 ３ 項第 ２号の規定に基づき算出される個人顧客合算額に算入される。",
+      "judgement_span": "個人顧客合算額に算入",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "11-reason"
@@ -203,16 +203,16 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "貸金業者が個人顧客との間で貸付けに係る契約を締結しようとする場合における当該個人顧客に係る基準額は、年間の給与及びこれに類する定期的な収入の金額として内閣府令で定めるものを合算した額に ３ 分の １ を乗じて算出される。",
+      "judgement_span": "３ 分の １ を乗じて",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "年間の年金及び恩給の金額は、個人過剰貸付契約に該当するか否かの基準となる年間の給与及びこれに類する定期的な収入の金額として内閣府令で定めるものには含まれない。",
-      "error_span": "年間の年金及び恩給の金額は、個人過剰貸付契約に該当するか否かの基準となる年間の給与及びこれに類する定期的な収入の金額として内閣府令で定めるものには含まれない。",
+      "judgement_span": "年間の年金及び恩給",
+      "error_span": "年間の年金及び恩給",
       "reason_mode": "detailed",
       "covered_by": "09-reason"
     }
@@ -229,6 +229,38 @@
     {
       "claim": "年金・恩給の年間額も、基準額の計算上、給与に類する定期的な収入に含まれる。",
       "source": "https://laws.e-gov.go.jp/law/358AC1000000032?occasion_date=20260401"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "12-reason",
+        "09-reason"
+      ],
+      "kind": "calc",
+      "title": "個人の借入れの基準額",
+      "rows": [
+        [
+          "年間収入",
+          "給与＋所定の定期収入"
+        ],
+        [
+          "基準額",
+          "年間収入×1/3"
+        ]
+      ],
+      "caption": "定期収入には年金や恩給も含む",
+      "pinned_numbers": [
+        [
+          "収入の集計期間",
+          "1年"
+        ],
+        [
+          "基準額にする割合",
+          "1/3"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

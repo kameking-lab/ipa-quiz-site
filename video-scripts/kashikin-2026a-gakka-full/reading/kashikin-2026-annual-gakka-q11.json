@@ -117,7 +117,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。記述ビー、記述ディーです。",
+      "say": "正解は4番。契約後の交渉を記録することと、関係する部分だけを見せることが適切です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,10 +125,40 @@
       "choice_label": "4"
     },
     {
+      "id": "rev13-reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "say": "1番は、本店だけに帳簿を備え、読める人も借り手と代理人に限るという組合せです。帳簿は、営業所や事務所ごとに備えます。"
+    },
+    {
+      "id": "rev13-reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "say": "2番は、帳簿は本店だけ、閲覧できるのは関係する箇所だけという組合せです。閲覧範囲のディーは合っていますが、帳簿を置く場所を本店だけとするエーが誤りです。"
+    },
+    {
+      "id": "rev13-reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3",
+      "say": "3番は、交渉の記録と、閲覧を請求できる人です。シーは借り手などと代理人だけとしています。規則が定めるほかの利害関係者も請求できます。"
+    },
+    {
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "適切なのはビー・ディー。エーについては、帳簿は主たる営業所に一括するのではなく営業所または事務所ごとに備える。ビーについては、監督指針は契約締結後の債権回収や条件変更などについて交渉の経過を記録することを求める。シーについては、閲覧・謄写を請求できる者は債務者等と代理人に限られず、施行規則で定める利害関係者も含まれる。ディーについては、閲覧等が認められるのは、請求者の利害関係がある帳簿部分に限られる。",
+      "say": "4番は、契約後の回収や条件変更について交渉を記録し、閲覧は関係する部分に限る、という答えです。請求者は、自分の利害と関わる箇所を確認したり写したりできます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -139,7 +169,7 @@
       "id": "10-summary",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "帳簿の備付け、保存、閲覧はそれぞれ別の要件です。",
+      "say": "貸金業者が記録する範囲と、請求した人が見られる範囲は別に判断します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -152,24 +182,24 @@
       "verdict": "incorrect",
       "judgement_span": "ａｃ",
       "error_span": "ａｃ",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "09-reason"
+      "reason_mode": "detailed",
+      "covered_by": "rev13-reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ａｄ",
       "error_span": "ａｄ",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "09-reason"
+      "reason_mode": "detailed",
+      "covered_by": "rev13-reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ｂｃ",
       "error_span": "ｂｃ",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "09-reason"
+      "reason_mode": "detailed",
+      "covered_by": "rev13-reason-3"
     },
     {
       "choice_label": "4",
@@ -199,6 +229,28 @@
     {
       "claim": "適切なのはビー・ディー。エーについては、帳簿は主たる営業所に一括するのではなく営業所または事務所ごとに備える。ビーについては、監督指針は契約締結後の債権回収や条件変更などについて交渉の経過を記録することを求める。シーについては、閲覧・謄写を請求できる者は債務者等と代理人に限られず、施行規則で定める利害関係者も含まれる。ディーについては、閲覧等が認められるのは、請求者の利害関係がある帳簿部分に限られる。",
       "source": "https://laws.e-gov.go.jp/law/358AC1000000032?occasion_date=20260401"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "10-summary",
+      "kind": "table",
+      "title": "帳簿を備え、請求に応じる",
+      "rows": [
+        [
+          "帳簿の所在",
+          "営業所・事務所ごと"
+        ],
+        [
+          "交渉の経過",
+          "回収や変更などを記録"
+        ],
+        [
+          "閲覧できる範囲",
+          "請求者に利害関係のある部分"
+        ]
+      ],
+      "caption": "適切な記述はbとd"
     }
   ]
 }

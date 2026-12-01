@@ -117,21 +117,10 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。未払費用及び未収収益は、これを当期の損益計算から除去し、前払費用及び前受収益は、当期の損益計算に計上しなければならないです。",
+      "say": "正解は2番。現金が動いた日だけでなく、費用や収益が実際に発生した期間に計上します。",
       "transform_codes": [
         "label",
         "oral_syntax"
-      ],
-      "choice_label": "2"
-    },
-    {
-      "id": "09-reason",
-      "role": "reason",
-      "source_ref": "choices[2]",
-      "say": "当期分の未払費用と未収収益は当期損益に計上し、翌期以降の前払費用と前受収益は当期損益から除く。問題文の処理は逆です。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
       ],
       "choice_label": "2"
     },
@@ -139,7 +128,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、収支を基礎としつつ、費用・収益を発生した期間に配分する。",
+      "say": "1番は、費用と収益を、実際に発生した期間に割り当てることです。例えば当期に受けたサービスの費用は、その期に表します。実現していない収益は、原則として当期に入れません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -147,10 +136,21 @@
       "choice_label": "1"
     },
     {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、まだ払っていない費用や、まだ受け取っていない収益を、今期から除くとしています。当期に発生した分は、まだお金が動かなくても当期に入れます。先に払った分などで翌期に属するものは当期から除きます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、総額表示の原則により、費用と収益を直接相殺して損益計算書から消す処理は原則として行わない。",
+      "say": "3番は、収益と費用を差し引いた額だけで表さず、それぞれの総額を示すことです。これでどれだけの収益や費用があったかを読み取れます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -161,7 +161,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、費用・収益は発生源泉に従って分類し、対応する収益項目と費用項目を損益計算書で対応させる。",
+      "say": "4番は、売上などの収益と、それを得るための費用を対応して表示します。どんな活動でどれだけ利益が出たかを確認できます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "当期分の未払費用と未収収益は当期損益に計上し、翌期以降の前払費用と前受収益は当期損益から除く。",
+      "say": "当期に発生したものは当期、次の期に発生するものは次の期に割り当てます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,34 +183,52 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "すべての費用及び収益は、その支出及び収入に基づいて計上し、その発生した期間に正しく割り当てられるように処理しなければならない。ただし、未実現収益は、原則として、当期の損益計算に計上してはならない。",
+      "judgement_span": "その発生した期間に正しく割り当て",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "未払費用及び未収収益は、これを当期の損益計算から除去し、前払費用及び前受収益は、当期の損益計算に計上しなければならない。",
-      "error_span": "未払費用及び未収収益は、これを当期の損益計算から除去し、前払費用及び前受収益は、当期の損益計算に計上しなければならない。",
+      "judgement_span": "未払費用及び未収収益",
+      "error_span": "未払費用及び未収収益",
       "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "費用及び収益は、総額によって記載することを原則とし、費用の項目と収益の項目とを直接に相殺することによってその全部又は一部を損益計算書から除去してはならない。",
+      "judgement_span": "総額によって記載",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "費用及び収益は、その発生源泉に従って明瞭に分類し、各収益項目とそれに関連する費用項目とを損益計算書に対応表示しなければならない。",
+      "judgement_span": "各収益項目とそれに関連する費用項目",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "13-summary",
+      "kind": "table",
+      "title": "当期の損益に入るか",
+      "rows": [
+        [
+          "未払費用・未収収益",
+          "当期分を当期に計上"
+        ],
+        [
+          "前払費用・前受収益",
+          "翌期以降に属する分は当期から除く"
+        ]
+      ],
+      "caption": "現金の支払い時点より発生した期間で判断"
     }
   ]
 }

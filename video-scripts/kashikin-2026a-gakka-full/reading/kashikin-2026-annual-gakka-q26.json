@@ -122,21 +122,10 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。登録行政庁は、その登録を受けた貸金業者が正当な理由がないのに、当該登録を受けた日から 3 か月以内に貸金業を開始しないとき、又は引き続き 3 か月以上貸金業を休止した場合には、その登録を取り消すことができるです。",
+      "say": "正解は2番。正当な理由なく営業を始めない場合や、休み続けた場合の基準は6か月です。",
       "transform_codes": [
         "label",
         "oral_syntax"
-      ],
-      "choice_label": "2"
-    },
-    {
-      "id": "09-reason",
-      "role": "reason",
-      "source_ref": "choices[2]",
-      "say": "正当な理由なく開始しない場合と引き続いて休止した場合の期間は、ともに3か月ではなく6か月です。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
       ],
       "choice_label": "2"
     },
@@ -144,7 +133,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、他人に自己の名義で貸金業を営ませたときは名義貸し禁止に違反し、登録行政庁による取消しが必要となる。",
+      "say": "1番は、他の人に自分の名前で貸金業をさせる場合です。登録した者と実際に営業する者が違うと、監督できなくなります。違反した業者の登録は取り消さなければなりません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -152,10 +141,21 @@
       "choice_label": "1"
     },
     {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、開業しなかったり休み続けたりする期間を、3か月としています。正当な理由がない場合の取消しの基準は、いずれも6か月です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、資金需要者等の利益保護に必要な場合は、当局は必要な範囲で業務方法の変更等の改善を命じられる。",
+      "say": "3番は、借り手などを守るため、行政が仕事の方法を直すように命じる話です。必要な範囲で、方法の変更やほかの改善を命じられます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -166,7 +166,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、不祥事件の届出時は、ヒアリングや必要に応じた報告徴収によって事実関係や原因・改善策を把握する。",
+      "say": "4番は、不正などの重大な出来事の届出を受けた場合です。行政は事情を聴き、必要なら報告を求め、何が起きたかや改善策を確認します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -177,7 +177,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "正当な理由なく開始しない場合と引き続いて休止した場合の期間は、ともに3か月ではなく6か月です。",
+      "say": "登録を取り消す義務、取り消せる条件、営業を改善させる命令を区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -188,33 +188,33 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "内閣総理大臣又は都道府県知事（以下、本問において「登録行政庁」という。）は、その登録を受けた貸金業者が貸金業法第 12 条（名義貸しの禁止）の規定に違反した場合においては、その登録を取り消さなければならない。",
+      "judgement_span": "名義貸しの禁止",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "登録行政庁は、その登録を受けた貸金業者が正当な理由がないのに、当該登録を受けた日から ３ か月以内に貸金業を開始しないとき、又は引き続き ３ か月以上貸金業を休止した場合には、その登録を取り消すことができる。",
-      "error_span": "登録行政庁は、その登録を受けた貸金業者が正当な理由がないのに、当該登録を受けた日から ３ か月以内に貸金業を開始しないとき、又は引き続き ３ か月以上貸金業を休止した場合には、その登録を取り消すことができる。",
+      "judgement_span": "登録を受けた日から ３ か月",
+      "error_span": "登録を受けた日から ３ か月",
       "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "登録行政庁は、その登録を受けた貸金業者の業務の運営に関し、資金需要者等の利益の保護を図るため必要があると認めるときは、当該貸金業者に対して、その必要の限度において、業務の方法の変更その他業務の運営の改善に必要な措置を命ずることができる。",
+      "judgement_span": "業務の運営の改善に必要な措置",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "貸金業者向けの総合的な監督指針によれば、不祥事件(注)の届出があった場合には、事実関係（当該行為が発生した営業所等、当該行為者の氏名・職名・職歴（貸金業務取扱主任者である場合にはその旨）、当該行為の概要、発覚年月日、発生期間、発覚の端緒）、発生原因分析、改善・対応策等について深度あるヒアリングを実施し、必要に応じて貸金業法第 24 条の ６ の 10（報告徴収及び立入検査）に基づき報告書を徴収することにより、貸金業者の自主的な業務改善状況を把握することとされている。",
+      "judgement_span": "不祥事件(注)の届出",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     }
   ],
@@ -230,6 +230,28 @@
     {
       "claim": "正当な理由なく開始しない場合と引き続いて休止した場合の期間は、ともに3か月ではなく6か月です。",
       "source": "https://laws.e-gov.go.jp/law/358AC1000000032?occasion_date=20260401"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "13-summary",
+      "kind": "table",
+      "title": "貸金業者に対する監督",
+      "rows": [
+        [
+          "名義貸し",
+          "登録を取り消さなければならない"
+        ],
+        [
+          "理由のない未開業・休止",
+          "6か月の基準で取り消し得る"
+        ],
+        [
+          "借り手を守るため必要",
+          "業務改善を命じ得る"
+        ]
+      ],
+      "caption": "開始しない期間・休止期間の基準は6か月"
     }
   ]
 }

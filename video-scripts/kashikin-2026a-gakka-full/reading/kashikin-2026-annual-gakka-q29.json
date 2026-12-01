@@ -116,7 +116,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。無効な行為は、追認によっても、その効力を生じないが、当事者がその行為の無効であることを知って追認をしたときは、新たな行為をしたものとみなされるです。",
+      "say": "正解は1番。無効と知って認め直したときは、新しい行為をしたものと扱います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -127,7 +127,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "無効の行為は追認で元にさかのぼって有効にはならない。無効を知って追認した場合は新たな行為とみなす。",
+      "say": "1番は、無効な行為を後から認め直す追認です。無効だった元の行為は有効になりません。無効だと知って追認すれば、その時点で新たな行為をしたと扱います。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -138,7 +138,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、制限行為能力者本人は取消権者であり、自己の法律行為を取り消すのに法定代理人等の同意は必要ない。",
+      "say": "2番は、行為能力を制限された本人も、取り消すのに他の人の同意が要るとしています。本人にも取消権があり、同意なしで取り消せます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、原因となった状況が消滅する前の成年被後見人本人の追認に、成年後見人の同意で効力を与えることはできない。",
+      "say": "3番は、判断を助ける後見人の同意があれば、原因がなくなる前に本人が追認できるとしています。この場合、同意を得ただけでは本人の追認に効力はありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、権利譲渡による法定追認は追認できる時以後に限られる。それ以前の譲渡だけで取消権を失うことはない。",
+      "say": "4番は、まだ追認できないときの権利の譲渡です。追認したものと扱うのは、追認できる時点以後に譲った場合です。それより前の譲渡だけでは取消権はなくなりません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "無効を知って追認した場合は新たな行為とみなす。",
+      "say": "無効な行為と取り消せる行為を分け、後から認めたといえる時点を確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -182,7 +182,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "無効な行為は、追認によっても、その効力を生じないが、当事者がその行為の無効であることを知って追認をしたときは、新たな行為をしたものとみなされる。",
+      "judgement_span": "新たな行為をしたもの",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -190,24 +190,24 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "制限行為能力者は、法定代理人、保佐人又は補助人の同意がなければ、自己の法律行為を取り消すことができない。",
-      "error_span": "制限行為能力者は、法定代理人、保佐人又は補助人の同意がなければ、自己の法律行為を取り消すことができない。",
-      "reason_mode": "brief",
+      "judgement_span": "同意がなければ、自己の法律行為を取り消す",
+      "error_span": "同意がなければ、自己の法律行為を取り消す",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "成年被後見人は、取消しの原因となっていた状況が消滅する前であっても、成年後見人の同意を得て、取り消すことができる行為の追認をすることができる。",
-      "error_span": "成年被後見人は、取消しの原因となっていた状況が消滅する前であっても、成年後見人の同意を得て、取り消すことができる行為の追認をすることができる。",
+      "judgement_span": "成年後見人の同意を得て",
+      "error_span": "成年後見人の同意を得て",
       "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "追認をすることができる時より前に、取り消すことができる行為によって取得した権利の譲渡があったときは、以後、取消権者は、当該行為を取り消すことができない。",
-      "error_span": "追認をすることができる時より前に、取り消すことができる行為によって取得した権利の譲渡があったときは、以後、取消権者は、当該行為を取り消すことができない。",
+      "judgement_span": "追認をすることができる時より前",
+      "error_span": "追認をすることができる時より前",
       "reason_mode": "detailed",
       "covered_by": "12-reason"
     }
@@ -221,5 +221,6 @@
       "claim": "無効の行為は追認で元にさかのぼって有効にはならない。無効を知って追認した場合は新たな行為とみなす。",
       "source": "https://laws.e-gov.go.jp/law/129AC0000000089?occasion_date=20260401"
     }
-  ]
+  ],
+  "visuals": []
 }

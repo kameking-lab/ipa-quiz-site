@@ -116,7 +116,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。債権者が自己の有する債権について訴えを提起した場合において、訴えを取り下げたときは、当該債権について時効の完成猶予の効力は生じないです。",
+      "say": "正解は3番。訴えを取り下げても、手続が終わってから6か月を過ぎるまでは時効が完成しません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,21 +124,10 @@
       "choice_label": "3"
     },
     {
-      "id": "09-reason",
-      "role": "reason",
-      "source_ref": "choices[3]",
-      "say": "訴えが取り下げられ権利が確定しなかった場合も、手続終了時から6か月を経過するまでは時効の完成が猶予される。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
-      ],
-      "choice_label": "3"
-    },
-    {
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、時効は利益を受ける当事者等が援用しなければ、裁判所が判決の根拠にすることができない。",
+      "say": "1番は、時効を使うと当事者が主張することです。これが援用です。利益を受ける人が主張しなければ、裁判所は時効を根拠に判断できません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -149,7 +138,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、裁判上の和解により権利が確定すると、そこで時効が更新され、新たな時効期間が進行する。",
+      "say": "2番は、裁判中の話し合いで権利が確定した場合です。時効はそこで更新され、初めから新しい期間が進み始めます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -157,10 +146,21 @@
       "choice_label": "2"
     },
     {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、訴えをやめたら、時効の完成は延ばされないとしています。権利が確定しなくても、手続の終わりから6か月を過ぎるまでは、完成が猶予されます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、仮差押え・仮処分は完成猶予の事由であり、時効を初めから進行させる更新の事由ではありません。",
+      "say": "4番は、財産を一時的に動かせなくするなど、判決前に権利を守る手続です。時効の完成をしばらく待つ効果はあります。新しい期間を初めから数える更新にはなりません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "訴えが取り下げられ権利が確定しなかった場合も、手続終了時から6か月を経過するまでは時効の完成が猶予される。",
+      "say": "時効が完成するのを待つ猶予と、期間を初めから数え直す更新を区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -182,33 +182,33 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "時効は、当事者が援用しなければ、裁判所がこれによって裁判をすることができない。",
+      "judgement_span": "当事者が援用しなければ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "裁判上の和解によって権利が確定したときは、時効はその時から新たに進行を始める。",
+      "judgement_span": "裁判上の和解によって権利が確定",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "債権者が自己の有する債権について訴えを提起した場合において、訴えを取り下げたときは、当該債権について時効の完成猶予の効力は生じない。",
-      "error_span": "債権者が自己の有する債権について訴えを提起した場合において、訴えを取り下げたときは、当該債権について時効の完成猶予の効力は生じない。",
+      "judgement_span": "訴えを取り下げたとき",
+      "error_span": "訴えを取り下げたとき",
       "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "仮差押え及び仮処分には、時効の更新の効力は認められていない。",
+      "judgement_span": "仮差押え及び仮処分",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     }
   ],
@@ -220,6 +220,28 @@
     {
       "claim": "訴えが取り下げられ権利が確定しなかった場合も、手続終了時から6か月を経過するまでは時効の完成が猶予される。",
       "source": "https://laws.e-gov.go.jp/law/129AC0000000089?occasion_date=20260401"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "13-summary",
+      "kind": "compare",
+      "title": "時効を猶予するか更新するか",
+      "rows": [
+        [
+          "裁判上の和解で権利が確定",
+          "時効を更新"
+        ],
+        [
+          "裁判が取り下げで終わる",
+          "終了から6か月まで完成猶予"
+        ],
+        [
+          "仮差押え・仮処分",
+          "完成猶予"
+        ]
+      ],
+      "caption": "手続の結果で変わる"
     }
   ]
 }

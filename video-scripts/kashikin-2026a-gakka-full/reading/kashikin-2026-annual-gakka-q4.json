@@ -120,7 +120,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。貸金業者である法人が合併により消滅した場合において、廃業等の届出をしなければならない者は、その消滅した法人を代表する役員であった者であるという選択肢です。",
+      "say": "正解は3番。合併で消滅した会社の届出は、その会社を代表していた役員が行います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -128,21 +128,10 @@
       "choice_label": "3"
     },
     {
-      "id": "09-reason",
-      "role": "reason",
-      "source_ref": "choices[3]",
-      "say": "合併で法人が消滅した場合、その消滅法人の代表役員だった者が届出を行う。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
-      ],
-      "choice_label": "3"
-    },
-    {
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、第10条の廃業等の届出事由には破産手続開始決定があるが、民事再生手続開始決定はそれに当たらない。",
+      "say": "1番は、民事再生が始まったときです。民事再生は事業を続けながら立て直す手続です。この条文の届出事由には、破産手続の開始決定が入ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -153,7 +142,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、廃業等の届出は該当する事由が生じた日から30日以内に行う。",
+      "say": "2番は、廃業などを2週間以内に届けるとしています。この届出の期限は、原則として事由が起きてから30日以内です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -161,10 +150,21 @@
       "choice_label": "2"
     },
     {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、合併で消えた会社を代表していた人です。会社自体はもう存在しません。そこで消滅前の代表役員が届けます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、死亡した貸金業者の相続人による事業継続は死亡後60日間であり、30日間ではありません。",
+      "say": "4番は、亡くなった業者に代わって相続人が続けられる期間です。相続人が引き継いで営業できるのは、死亡後60日間です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "合併で法人が消滅した場合、その消滅法人の代表役員だった者が届出を行う。",
+      "say": "廃業の届出は原則30日以内で、死亡後に相続人が営業を続けられる期間は60日です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -186,23 +186,23 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "貸金業者が民事再生手続開始の決定を受けた場合においては、当該貸金業者は、その旨をその登録をした内閣総理大臣又は都道府県知事に届け出なければならない。",
-      "error_span": "貸金業者が民事再生手続開始の決定を受けた場合においては、当該貸金業者は、その旨をその登録をした内閣総理大臣又は都道府県知事に届け出なければならない。",
-      "reason_mode": "brief",
+      "judgement_span": "民事再生手続開始の決定",
+      "error_span": "民事再生手続開始の決定",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "廃業等の届出は、その事由が生じた日から ２ 週間以内に行わなければならない。",
-      "error_span": "廃業等の届出は、その事由が生じた日から ２ 週間以内に行わなければならない。",
-      "reason_mode": "brief",
+      "judgement_span": "事由が生じた日から ２ 週間以内",
+      "error_span": "事由が生じた日から ２ 週間以内",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "貸金業者である法人が合併により消滅した場合において、廃業等の届出をしなければならない者は、その消滅した法人を代表する役員であった者である。",
+      "judgement_span": "消滅した法人を代表する役員であった者",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -210,9 +210,9 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "貸金業者が死亡した場合においては、その相続人（相続人が ２ 人以上ある場合において、その全員の同意により事業を承継すべき相続人を選定したときは、その者）は、被相続人の死亡後 30 日間は、引き続き貸金業を営むことができる。",
-      "error_span": "貸金業者が死亡した場合においては、その相続人（相続人が ２ 人以上ある場合において、その全員の同意により事業を承継すべき相続人を選定したときは、その者）は、被相続人の死亡後 30 日間は、引き続き貸金業を営むことができる。",
-      "reason_mode": "brief",
+      "judgement_span": "死亡後 30 日間",
+      "error_span": "死亡後 30 日間",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     }
   ],
@@ -228,6 +228,28 @@
     {
       "claim": "合併で法人が消滅した場合、その消滅法人の代表役員だった者が届出を行う。",
       "source": "https://laws.e-gov.go.jp/law/358AC1000000032?occasion_date=20260401"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "13-summary",
+      "kind": "table",
+      "title": "廃業などがあったとき",
+      "rows": [
+        [
+          "合併で消滅",
+          "消滅した会社の元代表役員が届出"
+        ],
+        [
+          "廃業等の届出",
+          "原則30日以内"
+        ],
+        [
+          "死亡後の事業継続",
+          "相続人が60日間できる"
+        ]
+      ],
+      "caption": "届ける人と日数を分ける"
     }
   ]
 }

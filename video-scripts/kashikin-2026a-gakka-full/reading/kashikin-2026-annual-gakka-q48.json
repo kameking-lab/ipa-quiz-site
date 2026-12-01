@@ -117,21 +117,10 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。工具、器具及び備品であって、耐用年数が 1 年以上のものは、有形固定資産に属するものとされているです。",
+      "say": "正解は2番。1年以上使う工具や備品は、形のある固定資産に分類します。",
       "transform_codes": [
         "label",
         "oral_syntax"
-      ],
-      "choice_label": "2"
-    },
-    {
-      "id": "09-reason",
-      "role": "reason",
-      "source_ref": "choices[2]",
-      "say": "工具、器具及び備品で耐用年数が1年以上のものは、会社計算規則上、有形固定資産に属する。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
       ],
       "choice_label": "2"
     },
@@ -139,7 +128,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、長期の貸付金は一般に固定資産のうち投資その他の資産に区分され、流動資産には当たらない。",
+      "say": "1番は、長い期間をかけて返してもらう貸付金です。すぐには現金に戻らないため、通常は固定資産のうち、投資その他の資産に入ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -147,10 +136,21 @@
       "choice_label": "1"
     },
     {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、1年以上使える工具や器具、備品です。会社が長く使う形のある物なので、会社計算規則では有形固定資産に分類します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、社債は原則として固定負債であり、1年以内に償還するものなど流動に区分すべき部分のみが流動負債となる。",
+      "say": "3番は、会社が返すと約束して広く借りたお金です。原則として固定負債ですが、1年以内に返す部分などは流動負債に入ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -161,7 +161,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、未払費用は当期の費用でまだ支払っていないものを示し、会社計算規則では流動負債に区分する。",
+      "say": "4番は、既に費用が生じているのに、まだ支払っていないものです。現時点で支払うべきこの項目は、規則で流動負債に分類します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "工具、器具及び備品で耐用年数が1年以上のものは、会社計算規則上、有形固定資産に属する。",
+      "say": "長く持つ資産と近く払う負債を区別し、返済時期が近い部分の分類も確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,15 +183,15 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "長期貸付金は、流動資産に属するものとされている。",
-      "error_span": "長期貸付金は、流動資産に属するものとされている。",
-      "reason_mode": "brief",
+      "judgement_span": "長期貸付金は、流動資産",
+      "error_span": "長期貸付金は、流動資産",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "工具、器具及び備品であって、耐用年数が １ 年以上のものは、有形固定資産に属するものとされている。",
+      "judgement_span": "耐用年数が １ 年以上",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -199,17 +199,17 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "社債は、流動負債に属するものとされている。",
-      "error_span": "社債は、流動負債に属するものとされている。",
-      "reason_mode": "brief",
+      "judgement_span": "社債は、流動負債",
+      "error_span": "社債は、流動負債",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "未払費用は、固定負債に属するものとされている。",
-      "error_span": "未払費用は、固定負債に属するものとされている。",
-      "reason_mode": "brief",
+      "judgement_span": "未払費用は、固定負債",
+      "error_span": "未払費用は、固定負債",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     }
   ],
@@ -221,6 +221,32 @@
     {
       "claim": "工具、器具及び備品で耐用年数が1年以上のものは、会社計算規則上、有形固定資産に属する。",
       "source": "https://laws.e-gov.go.jp/law/418M60000010013?occasion_date=20260401"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "13-summary",
+      "kind": "table",
+      "title": "貸借対照表の区分",
+      "rows": [
+        [
+          "長期貸付金",
+          "固定資産"
+        ],
+        [
+          "1年以上使う工具・備品",
+          "有形固定資産"
+        ],
+        [
+          "社債",
+          "原則は固定負債、1年以内に返す分などは流動"
+        ],
+        [
+          "未払費用",
+          "流動負債"
+        ]
+      ],
+      "caption": "資産・負債の種類によって分類"
     }
   ]
 }

@@ -121,7 +121,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。2個です。",
+      "say": "正解は2番。適切なのは、保証だけをする場合と、物の取引に付いてくる貸付けです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,10 +129,20 @@
       "choice_label": "2"
     },
     {
+      "id": "rev13-reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "say": "1番は、適切な記述が一つとしています。記述エーの保証とは、返せない人に代わって払う約束です。保証だけを商売にしても、自分で貸したり貸借を仲介したりする貸金業には当たりません。"
+    },
+    {
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "適切なのはエー・ビー。エーについては、保証だけを業として行う者は貸付けや貸借の媒介をしていない。ビーについては、物品取引に付随して物品取引の業者が行う貸付けは除外される。シーについては、貸付けを業とする会社の親子会社従業者への貸付けは、自社の従業者への貸付けの除外に当たらない。ディーについては、金銭の貸借の媒介も業として行えば貸金業に含まれる。",
+      "say": "2番は、適切な記述が二つという答えです。記述ビーの例は、商品の取引から生じた貸付けです。物の取引に付随する貸付けは、法律が対象から外しています。記述エーと合わせて二つです。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -140,10 +150,30 @@
       "choice_label": "2"
     },
     {
+      "id": "rev13-reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3",
+      "say": "3番は、適切な記述を三つと数えています。記述シーの親会社や子会社の従業員は、この会社自身の従業員ではありません。自社の従業員への貸付けの除外を、そのまま使えません。"
+    },
+    {
+      "id": "rev13-reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4",
+      "say": "4番は、記述ディーの貸借の仲介も対象外としています。金銭の貸し借りを仲介するだけでも、仕事として繰り返すなら貸金業に入ります。"
+    },
+    {
       "id": "10-summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "貸付けや貸借の媒介に当たるかを確認し、次に除外される取引を確認します。",
+      "say": "自分で貸すか、貸し借りを仲介するかを見てから、法律の例外を確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -156,8 +186,8 @@
       "verdict": "incorrect",
       "judgement_span": "１個",
       "error_span": "１個",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "09-reason"
+      "reason_mode": "detailed",
+      "covered_by": "rev13-reason-1"
     },
     {
       "choice_label": "2",
@@ -172,16 +202,16 @@
       "verdict": "incorrect",
       "judgement_span": "３個",
       "error_span": "３個",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "09-reason"
+      "reason_mode": "detailed",
+      "covered_by": "rev13-reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "４個",
       "error_span": "４個",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "09-reason"
+      "reason_mode": "detailed",
+      "covered_by": "rev13-reason-4"
     }
   ],
   "symbols": [
@@ -203,6 +233,32 @@
     {
       "claim": "適切なのはエー・ビー。エーについては、保証だけを業として行う者は貸付けや貸借の媒介をしていない。ビーについては、物品取引に付随して物品取引の業者が行う貸付けは除外される。シーについては、貸付けを業とする会社の親子会社従業者への貸付けは、自社の従業者への貸付けの除外に当たらない。ディーについては、金銭の貸借の媒介も業として行えば貸金業に含まれる。",
       "source": "https://laws.e-gov.go.jp/law/358AC1000000032?occasion_date=20260401"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "10-summary",
+      "kind": "table",
+      "title": "貸金業に入るか",
+      "rows": [
+        [
+          "a 保証だけ",
+          "入らない"
+        ],
+        [
+          "b 物品の取引に付随",
+          "入らない"
+        ],
+        [
+          "c 親子会社の従業員への貸付け",
+          "示された条件では入る"
+        ],
+        [
+          "d 貸し借りの仲介",
+          "業として行えば入る"
+        ]
+      ],
+      "caption": "適切な記述はaとb"
     }
   ]
 }

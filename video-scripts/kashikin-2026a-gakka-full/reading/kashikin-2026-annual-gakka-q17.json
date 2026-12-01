@@ -118,21 +118,10 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エーは、個人であるビーとの間で貸金業者を債権者とする金銭の貸借の媒介の契約を締結しようとする場合においては、ビーの返済能力の調査を行うことを要しないという選択肢です。",
+      "say": "正解は2番。貸金業者から借りる取引を仲介する契約にも、返せるかを調べる義務があります。",
       "transform_codes": [
         "label",
         "oral_syntax"
-      ],
-      "choice_label": "2"
-    },
-    {
-      "id": "09-reason",
-      "role": "reason",
-      "source_ref": "choices[2]",
-      "say": "貸金業者を債権者とする貸借の媒介も、法にいう貸付けに係る契約として返済能力調査の対象となる。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
       ],
       "choice_label": "2"
     },
@@ -140,7 +129,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、返済能力を調査する義務は法人に対する貸付けにも及び、収益や信用、借入状況なども調べる。",
+      "say": "1番は、会社が借りるときの収入や事業の利益などの確認です。個人だけでなく、法人に貸す場合も返済できるかを調べます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,10 +137,21 @@
       "choice_label": "1"
     },
     {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、貸金業者が貸す取引を仲介するときは、返済の調査がいらないとしています。仲介もここでいう貸付けに係る契約に含まれ、調査が必要です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、事業を営む個人であることだけで例外に当たるわけではない。個人との極度方式基本契約には指定信用情報機関の情報を用いる。",
+      "say": "3番は、商売をする個人に、繰り返し借りられる枠を決める話です。事業を営む個人も対象です。指定された信用情報機関が持つ情報を使います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -162,7 +162,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、極度方式の個別貸付けは、指定信用情報機関の情報を使用すべき契約から除かれる。",
+      "say": "4番は、既に設けた枠の中で個別に貸す契約です。基本契約とは違い、個別の貸付けは指定信用情報機関の情報を使う義務の対象外です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -173,7 +173,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "貸金業者を債権者とする貸借の媒介も、法にいう貸付けに係る契約として返済能力調査の対象となる。",
+      "say": "調査自体の必要性と、その調査で信用情報を使う義務を分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -184,23 +184,23 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "Ａは、法人であるＢとの間で貸付けに係る契約を締結しようとする場合には、Ｂの収入又は収益その他の資力、信用、借入れの状況、返済計画その他の返済能力に関する事項の調査（以下、本問において「返済能力の調査」という。）を行わなければならない。",
+      "judgement_span": "法人であるＢとの間",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "Ａは、個人であるＢとの間で貸金業者を債権者とする金銭の貸借の媒介の契約を締結しようとする場合においては、Ｂの返済能力の調査を行うことを要しない。",
-      "error_span": "Ａは、個人であるＢとの間で貸金業者を債権者とする金銭の貸借の媒介の契約を締結しようとする場合においては、Ｂの返済能力の調査を行うことを要しない。",
+      "judgement_span": "貸金業者を債権者とする金銭の貸借の媒介",
+      "error_span": "貸金業者を債権者とする金銭の貸借の媒介",
       "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "Ａは、事業を営む個人であるＢとの間で極度方式基本契約を締結しようとする場合には、Ｂの返済能力の調査を行うに際し、指定信用情報機関が保有する信用情報を使用しなければならない。",
+      "judgement_span": "事業を営む個人であるＢ",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "11-reason"
@@ -208,9 +208,9 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "Ａは、個人であるＢとの間で極度方式貸付けに係る契約を締結しようとする場合においては、Ｂの返済能力の調査を行うに際し、指定信用情報機関が保有する信用情報を使用することを要しない。",
+      "judgement_span": "個人であるＢとの間で極度方式貸付け",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     }
   ],
@@ -226,6 +226,32 @@
     {
       "claim": "貸金業者を債権者とする貸借の媒介も、法にいう貸付けに係る契約として返済能力調査の対象となる。",
       "source": "https://laws.e-gov.go.jp/law/358AC1000000032?occasion_date=20260401"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "13-summary",
+      "kind": "compare",
+      "title": "返済能力の調査と信用情報",
+      "rows": [
+        [
+          "法人への貸付け",
+          "返済能力を調査"
+        ],
+        [
+          "貸金業者が貸す取引の仲介",
+          "返済能力を調査"
+        ],
+        [
+          "個人の基本契約",
+          "指定機関の信用情報を使用"
+        ],
+        [
+          "枠内の個別契約",
+          "指定機関の情報の使用は不要"
+        ]
+      ],
+      "caption": "調べる義務と情報の使い方を分ける"
     }
   ]
 }

@@ -116,7 +116,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。金銭債務の不履行による損害賠償については、債務者は、不可抗力をもって抗弁とすることができないです。",
+      "say": "正解は4番。金銭の支払いが遅れたときは、避けられない事情を理由に賠償を免れることはできません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,21 +124,10 @@
       "choice_label": "4"
     },
     {
-      "id": "09-reason",
-      "role": "reason",
-      "source_ref": "choices[4]",
-      "say": "民法419条3項は、金銭債務の不履行について、債務者が不可抗力を理由に損害賠償責任を免れることを認めていない。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
-      ],
-      "choice_label": "4"
-    },
-    {
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、確定期限のある債務では、請求がなくても期限の到来時から遅滞の責任を負う。",
+      "say": "1番は、期限が明確な借金は支払いを求められてから遅滞になるとしています。期限が決まっていれば、請求を待たず、期限になった時から遅滞の責任を負います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -149,7 +138,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、特別の事情による損害でも、当事者がその事情を予見すべきであったときは賠償を請求できる。",
+      "say": "2番は、特別な事情による損害は、予想できても賠償できないとしています。当事者がその事情を予見すべきだったときは、その損害も請求できます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -160,7 +149,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、金銭債務の遅延損害金は民法419条で定められ、債権者は実損の証明を要しない。",
+      "say": "3番は、お金を払わなかったことで受けた損害を証明する話です。金銭債務の遅れの賠償は法律が計算方法を定めます。実際に生じた損害額を証明する必要はありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -168,10 +157,21 @@
       "choice_label": "3"
     },
     {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、避けられない事情でも、金銭を払わなかった賠償は免れないという説明です。金銭債務にはこの特別なルールがあります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "民法419条3項は、金銭債務の不履行について、債務者が不可抗力を理由に損害賠償責任を免れることを認めていない。",
+      "say": "金銭の遅れには、実際の損害の証明や、不可抗力で免れる主張を必要としない特則があります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -182,31 +182,31 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "債務の履行について確定期限があるときは、債務者は、その期限が到来した後、債権者から履行の請求を受けた時から履行遅滞の責任を負う。",
-      "error_span": "債務の履行について確定期限があるときは、債務者は、その期限が到来した後、債権者から履行の請求を受けた時から履行遅滞の責任を負う。",
-      "reason_mode": "brief",
+      "judgement_span": "期限が到来した後、債権者から履行の請求",
+      "error_span": "期限が到来した後、債権者から履行の請求",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "債務の不履行に際し、特別の事情によって生じた損害については、債権者は、当事者がその事情を予見することができたとしても、その賠償を請求することができない。",
-      "error_span": "債務の不履行に際し、特別の事情によって生じた損害については、債権者は、当事者がその事情を予見することができたとしても、その賠償を請求することができない。",
-      "reason_mode": "brief",
+      "judgement_span": "特別の事情によって生じた損害",
+      "error_span": "特別の事情によって生じた損害",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "金銭債務の不履行について損害賠償額の予定をしなかった場合には、その債務不履行による損害賠償について、債権者は、自己の被った損害を証明しなければ、その賠償を請求することができない。",
-      "error_span": "金銭債務の不履行について損害賠償額の予定をしなかった場合には、その債務不履行による損害賠償について、債権者は、自己の被った損害を証明しなければ、その賠償を請求することができない。",
-      "reason_mode": "brief",
+      "judgement_span": "自己の被った損害を証明",
+      "error_span": "自己の被った損害を証明",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "金銭債務の不履行による損害賠償については、債務者は、不可抗力をもって抗弁とすることができない。",
+      "judgement_span": "不可抗力をもって抗弁",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -221,5 +221,6 @@
       "claim": "民法419条3項は、金銭債務の不履行について、債務者が不可抗力を理由に損害賠償責任を免れることを認めていない。",
       "source": "https://laws.e-gov.go.jp/law/129AC0000000089?occasion_date=20260401"
     }
-  ]
+  ],
+  "visuals": []
 }
