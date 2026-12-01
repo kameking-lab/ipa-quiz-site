@@ -114,7 +114,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。直積演算と射影演算と差演算です。",
+      "say": "正解はイ。直積、射影、差の三つを組み合わせます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "関係演算における商演算は、特定の条件を「全て満たす」タプルを抽出する複雑な演算です。これは、直積演算、 かける 、射影演算、パイ、および差演算、ハイフン、を組み合わせて表現することができます。",
+      "say": "イは、条件をすべて満たす候補を選ぶ商演算の作り方です。例えば必修科目をすべて終えた生徒を探すとします。射影で生徒の列を取り出し、直積で全員と全科目の組を作ります。そこから実際に終えた組を引くと不足した組が残り、その生徒を候補から外せます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -136,7 +136,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、選択は条件に合う行を取り出す操作で、不要になった属性を除くことはできません。商演算では除数の属性を除いた候補を作るため、射影のないこの組合せでは不足します。",
+      "say": "アの選択は、条件に合う行を取る操作です。生徒の列だけ取る射影が必要です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -147,7 +147,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは、商は、除数のすべての行に対応できない候補を除く必要があります。直積、射影、和だけでは不足する組合せを差し引く操作ができず、全称条件を表すための差演算が欠けています。",
+      "say": "ウの和は、二つの集合にある行をまとめる操作です。足りない組を見つけるためには差を使います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -158,7 +158,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは、射影がないので除数の属性を除いた候補を作れず、差もないので条件を満たさない候補を除けません。直積、選択、和だけでは本問の商演算と同じ結果を構成できません。",
+      "say": "エには、候補の列を取る射影も、満たさない候補を除く差もありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -169,7 +169,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "これは、直積演算、 かける 、射影演算、パイ、および差演算、ハイフン、を組み合わせて表現することができます。",
+      "say": "全部を満たす候補は、一つでも足りない組を持つ候補を取り除いて見つけます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,8 +180,8 @@
     {
       "choice_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "直積演算と差演算と選択演算",
-      "error_span": "直積演算と差演算と選択演算",
+      "judgement_span": "差演算と選択演算",
+      "error_span": "差演算と選択演算",
       "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
@@ -196,17 +196,17 @@
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "直積演算と射影演算と和演算",
-      "error_span": "直積演算と射影演算と和演算",
+      "judgement_span": "射影演算と和演算",
+      "error_span": "射影演算と和演算",
       "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
-      "judgement_span": "直積演算と選択演算と和演算",
-      "error_span": "直積演算と選択演算と和演算",
-      "reason_mode": "detailed",
+      "judgement_span": "選択演算と和演算",
+      "error_span": "選択演算と和演算",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     }
   ],
@@ -220,6 +220,28 @@
       "literal": "π",
       "meaning": "ギリシャ文字または単位記号",
       "reading": "パイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "steps",
+      "title": "商演算を3種類の演算で表す",
+      "rows": [
+        [
+          "射影",
+          "生徒の列を取り出す"
+        ],
+        [
+          "直積",
+          "全候補と全科目の組を作る"
+        ],
+        [
+          "差",
+          "未修了の組を探して該当する生徒を除く"
+        ]
+      ],
+      "caption": "全必修科目を終えた生徒の例"
     }
   ]
 }

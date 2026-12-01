@@ -115,7 +115,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。ビーとシーの和集合がエーに関数従属すれば、ビーとシーはそれぞれがエーに関数従属するという選択肢です。",
+      "say": "正解はエ。エーがビーとシーの両方を決められるなら、それぞれを一つずつも決められます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -126,7 +126,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "「ビーとシーの和集合がエーに関数従属すれば、ビーとシーはそれぞれがエーに関数従属する」という記述は、関数従属の分解規則、Decomposition Rule、に相当します。エーがビーとシーの両方を決定できるなら、エーは個別にビーもシーも決定できるという論理です。",
+      "say": "エは、まとめて決まる情報を、一項目ずつに分ける説明です。関数従属は、ある情報の値が同じなら、対応する別の値も同じになる関係です。社員番号で氏名と部署が決まるなら、氏名だけも部署だけも決まります。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -137,7 +137,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、エーからビーとシーが決まっても、ビーとシーが互いを決定するとは限りません。同じエーの配下にある属性同士に一意の対応がある保証はないため、ビー 、次に、 シーを導くことはできません。",
+      "say": "アでは、エーが両方を決められることから、ビーでもシーを決められるとしました。名前の同じ社員が別の部署にいる場合を考えると、名前だけでは部署は決まりません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、エーより小さい部分集合ビーだけでは、シーを決めるための情報が不足する場合があります。エー 、次に、 シーから決定項を自由に縮小することはできず、部分集合というだけでビー 、次に、 シーは成立しません。",
+      "say": "イは、エーの一部であるビーだけでもシーを決められるとしました。エーの残りの項目が、シーを特定するのに必要な場合もあります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは、ビーがエーの部分集合なら、常に成立するのはエー 、次に、 ビーという自明な従属です。少ない属性ビーから多い属性集合エーを決められるとは限らず、関数従属の向きが逆です。",
+      "say": "ウは、一部の情報が分かれば、全体も決まるとしました。全体が分かれば一部も分かりますが、逆は常に成り立つわけではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "エーがビーとシーの両方を決定できるなら、エーは個別にビーもシーも決定できるという論理です。",
+      "say": "何から何が一つに決まるか、その向きを追います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -181,31 +181,31 @@
     {
       "choice_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "BがAに関数従属し、CがAに関数従属すれば、CはBに関数従属する。",
-      "error_span": "BがAに関数従属し、CがAに関数従属すれば、CはBに関数従属する。",
+      "judgement_span": "CはBに関数従属する",
+      "error_span": "CはBに関数従属する",
       "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "BがAの部分集合であり、CがAに関数従属すれば、CはBに関数従属する。",
-      "error_span": "BがAの部分集合であり、CがAに関数従属すれば、CはBに関数従属する。",
+      "judgement_span": "BがAの部分集合",
+      "error_span": "BがAの部分集合",
       "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "BがAの部分集合であれば、AはBに関数従属する。",
-      "error_span": "BがAの部分集合であれば、AはBに関数従属する。",
+      "judgement_span": "AはBに関数従属する",
+      "error_span": "AはBに関数従属する",
       "reason_mode": "detailed",
       "covered_by": "12-reason"
     },
     {
       "choice_label": "エ",
       "verdict": "correct",
-      "judgement_span": "BとCの和集合がAに関数従属すれば、BとCはそれぞれがAに関数従属する。",
+      "judgement_span": "BとCの和集合がAに関数従属",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -216,6 +216,32 @@
       "literal": "→",
       "meaning": "順序または遷移",
       "reading": "、次に、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "09-reason",
+        "10-reason",
+        "12-reason"
+      ],
+      "kind": "compare",
+      "title": "関数従属を項目ごとに分ける",
+      "rows": [
+        [
+          "社員番号",
+          "氏名と部署の両方が決まる"
+        ],
+        [
+          "分けた関係",
+          "氏名だけも部署だけも決まる"
+        ],
+        [
+          "逆向き",
+          "氏名だけで部署が決まるとは限らない"
+        ]
+      ],
+      "caption": "社員番号が決まる例"
     }
   ]
 }

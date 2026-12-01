@@ -115,7 +115,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。実際に「間違い」であるデータに対し、誤って「正しい」と予測したデータの割合です。",
+      "say": "正解はイ。実際は間違いのものだけを集め、その中で正しいと予測された割合です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -126,7 +126,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "ROC曲線で用いられる偽陽性率、False Positive Rate、 FPR、は、実際に陰性、ここでは「間違い」、であるデータの中で、誤って陽性、ここでは「正しい」、と予測してしまったデータの割合を示す評価指標です。これは混同行列においてFP スラッシュ 、FP たす TN、で計算され、システムが陰性データをどれだけ誤って陽性と判断したかを表します。したがって、選択肢イの「実際に「間違い」であるデータに対し、誤って「正しい」と予測したデータの割合」が最も適切な説明です。",
+      "say": "イは、本当は間違いなのに、正しいと判定した場合です。正しい方を陽性と呼びます。偽陽性率では、偽陽性、つまり誤って陽性とした件数を、実際に陰性だった全件数で割ります。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -137,7 +137,7 @@
       "id": "10-summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "これは混同行列においてFP スラッシュ 、FP たす TN、で計算され、システムが陰性データをどれだけ誤って陽性と判断したかを表します。",
+      "say": "偽陽性率の分母は、すべてのデータではなく、本当は陰性だったものの件数です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -156,7 +156,7 @@
     {
       "choice_label": "イ",
       "verdict": "correct",
-      "judgement_span": "実際に“間違い”であるデータに対し、誤って“正しい”と予測したデータの割合",
+      "judgement_span": "実際に“間違い”であるデータ",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -188,6 +188,24 @@
       "literal": "+",
       "meaning": "加算",
       "reading": "たす"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "compare",
+      "title": "偽陽性率の分子と分母",
+      "rows": [
+        [
+          "分母",
+          "実際に間違いの全件数"
+        ],
+        [
+          "分子",
+          "その中で誤って正しいと予測した件数"
+        ]
+      ],
+      "caption": "まず本当は陰性だったものを集める"
     }
   ]
 }

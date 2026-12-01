@@ -126,7 +126,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。1ひくアール、かけるエックス。これに、アールかけるワイを足すです。",
+      "say": "正解はイ。キャッシュにある場合と、主記憶を読む場合の時間を、それぞれの確率で重み付けします。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -137,7 +137,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "命令がキャッシュにない確率はアールです。この場合は主記憶にアクセスし、時間はワイです。キャッシュにある確率は1ひくアールで、時間はエックスです。各時間に、その場合の確率を掛けて足します。",
+      "say": "イは、読み取り時間を二つの場合に分けた式です。条件は、キャッシュにあるとエックスナノ秒、ないと主記憶を読みワイナノ秒です。ない確率はアールで、ある確率は1からアールを引いた値です。各場合の時間に、その場合が起きる確率を掛けて足します。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -148,7 +148,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、ヒット率1 ひくアールとミス率アールが既に発生確率を表します。さらに容量比エースラッシュ、エーたすビー、などを掛ける根拠はなく、アクセス時間の期待値に容量の比率を重ねるのは誤りです。",
+      "say": "アは、確率にさらに記憶装置の容量の割合を掛けました。起きる確率は問題で与えられています。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは、キャッシュ側の時間エックスにミス率アールを掛け、主記憶側にヒット率1 ひくアールを掛けており、確率が逆です。さらに容量比による重み付けも、与えられたヒット・ミス確率とは無関係です。",
+      "say": "ウは、キャッシュ側の時間に、キャッシュにない確率を掛けています。時間と確率の組が逆です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは、アールはキャッシュに存在しない確率なので、時間ワイの主記憶側に掛けます。この式はアールをキャッシュ時間エックスへ掛けており、ヒット率とミス率の対応を逆にしています。",
+      "say": "エは、容量の割合を掛けていませんが、キャッシュの時間にミスの確率を掛けているので、組が逆です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -181,7 +181,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "ヒットとミスの時間を、それぞれが起きる確率で重み付けします。",
+      "say": "平均を求めるときは、ある時間がかかる場合と、その時間がかかる確率をそろえます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,8 +192,8 @@
     {
       "choice_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "(1-r)・a / (a + b)・x + r・b / (a + b)・y",
-      "error_span": "(1-r)・a / (a + b)・x + r・b / (a + b)・y",
+      "judgement_span": "a / (a + b)",
+      "error_span": "a / (a + b)",
       "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
@@ -208,17 +208,17 @@
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "r・a / (a + b)・x + (1-r)・b / (a + b)・y",
-      "error_span": "r・a / (a + b)・x + (1-r)・b / (a + b)・y",
+      "judgement_span": "r・a",
+      "error_span": "r・a",
       "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
-      "judgement_span": "r・x+(1 - r)・y",
-      "error_span": "r・x+(1 - r)・y",
-      "reason_mode": "detailed",
+      "judgement_span": "r・x",
+      "error_span": "r・x",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     }
   ],
@@ -237,6 +237,43 @@
       "literal": "−",
       "meaning": "減算",
       "reading": "ひく"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "calc",
+      "title": "命令の平均読み取り時間",
+      "rows": [
+        [
+          "キャッシュにある",
+          "(1 − r) × x"
+        ],
+        [
+          "キャッシュにない",
+          "r × y"
+        ],
+        [
+          "平均",
+          "(1 − r) × x ＋ r × y"
+        ]
+      ],
+      "caption": "時間を実際に起きる確率で重み付け",
+      "pinned_numbers": [
+        [
+          "キャッシュの時間",
+          "x ns"
+        ],
+        [
+          "主記憶の時間",
+          "y ns"
+        ],
+        [
+          "キャッシュにない確率",
+          "r"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

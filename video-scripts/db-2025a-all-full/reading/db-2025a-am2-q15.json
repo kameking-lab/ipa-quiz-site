@@ -116,7 +116,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。REPEATABLE READです。",
+      "say": "正解はウ。同じ行を再び読んでも値が変わらない、リピータブルリードです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -127,7 +127,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "提示された異状「T1が読み込むデータが変わってしまう」は反復不能読み取り、Nonハイフンrepeatable Read、と呼ばれます。この異状を防ぐ最も低い隔離性水準は、ダーティリードも防ぐREPEATABLE READです。",
+      "say": "ウは、一連の処理の中で同じ行を再び読むとき、ほかの処理が確定した変更で値が変わらない水準です。同じ読み取りの結果が変わることを、反復不能読み取りといいます。この現象を防げる最低の水準がウです。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -138,7 +138,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、READ COMMITTEDは他の処理の未確定データを読むことは防ぎます。しかし他の処理が更新を確定した後の再読では、新しい値が返り得るため、本問の現象を防げません。",
+      "say": "アは、ほかの処理がまだ確定していない値を読まない水準です。確定した後に同じ行を読むと値が変わることがあります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、READ UNCOMMITTEDは未確定データの読取りも許す水準です。コミット後の更新で同じ行の値が変わる非再現読取りを防ぐ保証がなく、本問の条件を満たしません。",
+      "say": "イは、ほかの処理による未確定の値を読める水準です。今回の読み取りの変化も防げません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは、SERIALIZABLEでも非再現読取りを防げますが、条件に合う最も低い水準ではありません。REPEATABLE READで同じ行の再読の変化を防げるため、より強い水準を選ぶ必要はありません。",
+      "say": "エでも防げますが、同時に動かしても順番に動かした場合と同じ結果にする、さらに強い水準です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "この異状を防ぐ最も低い隔離性水準は、ダーティリードも防ぐREPEATABLE READです。",
+      "say": "同じ行を読むたびに値が変わる現象を防ぐために必要な、最も低い水準を選びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -208,7 +208,7 @@
       "verdict": "incorrect",
       "judgement_span": "SERIALIZABLE",
       "error_span": "SERIALIZABLE",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     }
   ],
@@ -217,6 +217,37 @@
       "literal": "-",
       "meaning": "識別子内のつなぎ",
       "reading": "ハイフン"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "09-reason",
+        "10-reason",
+        "11-reason",
+        "12-reason"
+      ],
+      "kind": "table",
+      "title": "トランザクションの隔離性水準",
+      "rows": [
+        [
+          "READ UNCOMMITTED",
+          "未確定の値を読める"
+        ],
+        [
+          "READ COMMITTED",
+          "確定した値だけを読む"
+        ],
+        [
+          "REPEATABLE READ",
+          "同じ行を再読しても値が変わらない"
+        ],
+        [
+          "SERIALIZABLE",
+          "順番に実行した場合と同じ結果"
+        ]
+      ],
+      "caption": "同じ行の値が変わるかを確認"
     }
   ]
 }

@@ -115,7 +115,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。直列化可能です。",
+      "say": "正解はエ。同時に進めても、どちらかを先に終わらせた結果と等しい、直列化可能です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -126,7 +126,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "複数のトランザクションを並行して実行した結果が、それらのトランザクションを何らかの直列的な順序で実行した場合と同じになる性質を直列化可能性と呼びます。これはDBMSの同時実行制御の主要な目標の一つです。",
+      "say": "エは、二つのまとまった処理を途中で入れ替えながら実行しても、結果を後から順番に説明できる性質です。先に一を全部実行してから二をする場合か、その逆と同じ結果なら、この性質があります。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -137,7 +137,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、一貫性は、データベースの制約などを満たす状態を保つ性質です。本問は実行順序の異なるスケジュールの結果を比較しており、並行実行が直列実行と等価になる直列化可能性を問います。",
+      "say": "アは、記録が決められた制約を満たす状態を保つ性質です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、原子性は、トランザクション全体を反映するか、全体を取り消すかのどちらかにする性質です。本問の並行実行結果と直列実行結果の一致は、処理単位の成功・失敗ではなく順序の性質です。",
+      "say": "イは、一まとまりの処理を全部反映するか、全部取り消すかをそろえる性質です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは、耐久性は、コミットした更新結果が障害後も失われない性質です。二つの処理の実行順序を入れ替えた結果との同一性を述べるものではなく、永続化に関する性質です。",
+      "say": "ウは、いったん確定した更新を、障害が起きても保つ性質です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "これはDBMSの同時実行制御の主要な目標の一つです。",
+      "say": "直列化できるかは、同時実行の結果が、順番に実行したどれかと一致するかで判定します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "verdict": "incorrect",
       "judgement_span": "一貫性",
       "error_span": "一貫性",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "10-reason"
     },
     {
@@ -191,7 +191,7 @@
       "verdict": "incorrect",
       "judgement_span": "原子性",
       "error_span": "原子性",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
@@ -199,7 +199,7 @@
       "verdict": "incorrect",
       "judgement_span": "耐久性",
       "error_span": "耐久性",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     },
     {
@@ -209,6 +209,28 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "compare",
+      "title": "2つの処理を直列化できるか",
+      "rows": [
+        [
+          "実行順の候補1",
+          "T1が完了してからT2"
+        ],
+        [
+          "実行順の候補2",
+          "T2が完了してからT1"
+        ],
+        [
+          "判定",
+          "どちらかと結果が等しければ直列化可能"
+        ]
+      ],
+      "caption": "同時に進めた結果を比べる"
     }
   ]
 }

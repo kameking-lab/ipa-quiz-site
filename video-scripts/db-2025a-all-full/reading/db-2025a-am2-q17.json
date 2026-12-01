@@ -115,7 +115,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。待ちグラフです。",
+      "say": "正解はエ。誰が誰の終了を待つかを結んだ、待ちグラフを使います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -126,7 +126,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "デッドロックが発生しているかを検出するために、DBMSはトランザクション間のリソースの待ち関係をグラフで表現する待ちグラフ、Waitハイフンfor Graph、を使用します。このグラフにサイクルが検出された場合、デッドロックが発生していると判断できます。",
+      "say": "エは、同時に進む処理の待ち関係を図で表します。一が二の解放を待ち、二も一を待つと、矢印が輪になります。どちらかの待ちを解かない限り進まない状態をデッドロックといいます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -137,7 +137,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、資源割当表は、どの処理がどの資源を保持しているかの管理に使えます。しかしデッドロックの直接的な検出では、処理間の待ち関係を辺で表し循環を調べる待ちグラフを用います。",
+      "say": "アは、最初に必要なロックを取得し、後で解放する方式です。待ちが一周しているかを調べる図ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、時刻印順の管理は、トランザクションの順序に基づく同時実行制御に関するものです。互いのロック解放を待って進めなくなっているかを、循環として検出する構造ではありません。",
+      "say": "イは、時刻を目印にして処理の順番を管理するための方法です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは、優先順位は実行順序や待機時の扱いを決めるための情報です。優先度を並べただけでは誰が誰の解放を待つかという循環関係を表せず、デッドロック検出には足りません。",
+      "say": "ウは、障害から復旧しやすいように、回復の基準となる位置を記録します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "このグラフにサイクルが検出された場合、デッドロックが発生していると判断できます。",
+      "say": "待ちグラフで矢印をたどって元に戻るなら、処理どうしの待ちが輪になっています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -191,7 +191,7 @@
       "verdict": "incorrect",
       "judgement_span": "時刻印アルゴリズム",
       "error_span": "時刻印アルゴリズム",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
@@ -199,7 +199,7 @@
       "verdict": "incorrect",
       "judgement_span": "チェックポイント",
       "error_span": "チェックポイント",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     },
     {
@@ -216,6 +216,28 @@
       "literal": "-",
       "meaning": "識別子内のつなぎ",
       "reading": "ハイフン"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "steps",
+      "title": "待ちグラフで循環を見つける",
+      "rows": [
+        [
+          "T1",
+          " T2が解放するのを待つ"
+        ],
+        [
+          "T2",
+          "T1が解放するのを待つ"
+        ],
+        [
+          "結果",
+          "待ちの矢印が一周する"
+        ]
+      ],
+      "caption": "矢印は待つ側から待たれる側"
     }
   ]
 }

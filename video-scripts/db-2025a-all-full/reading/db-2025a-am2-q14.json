@@ -116,7 +116,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。REDO を繰り返し実行しても、正常終了するときには1回実行したときと同じデータの状態になることという選択肢です。",
+      "say": "正解はイ。リドゥを何度行っても、正常に終わったときの状態は一度実行したときと同じになります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -127,7 +127,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "べき等性とは、ある操作を複数回実行しても、1回実行した場合と同じ結果が得られる性質です。REDO処理は途中で停止し再開される可能性があるため、同じログレコードを繰り返し適用しても最終的なデータベースの状態が常に一貫していることが不可欠です。",
+      "say": "イは、障害でやり直しが途中で止まった場合に、同じ更新を適用し直しても結果が変わらないという性質です。例えば値を20に設定する操作は、何度行っても20です。これをべき等といいます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -138,7 +138,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、適宜データを記録媒体へ反映し回復時間を短くするのは、チェックポイントに関する説明です。べき等性が表すのは処理を繰り返した結果の性質であり、書出しの頻度ではありません。",
+      "say": "アは、適宜データを保存して回復を短くする、チェックポイントに関する説明です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは、バックアップを復元してからログの更新を再適用するのは、媒体障害からの回復手順です。同じ操作を何度実行しても結果が変わらないという、べき等性の定義ではありません。",
+      "say": "ウは、保存しておいたコピーを戻してから、更新の記録を反映する回復手順です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは、更新や確定より先に復旧用ログを永続化するのは、WALに関する説明です。ログとデータの書出し順序の条件であり、REDOを反復したときの結果の同一性とは異なります。",
+      "say": "エは、更新に先立ち、復旧用の記録を書いておく話です。回復処理を繰り返した結果の性質とは別です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "REDO処理は途中で停止し再開される可能性があるため、同じログレコードを繰り返し適用しても最終的なデータベースの状態が常に一貫していることが不可欠です。",
+      "say": "べき等性は、同じ操作を繰り返した場合に、終わった時点の結果が変わらないことです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -182,15 +182,15 @@
     {
       "choice_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "REDO による障害回復の時間を短縮するために、あるルールに従って整合性のとれたデータを記憶媒体に適宜反映すること。",
-      "error_span": "REDO による障害回復の時間を短縮するために、あるルールに従って整合性のとれたデータを記憶媒体に適宜反映すること。",
-      "reason_mode": "detailed",
+      "judgement_span": "整合性のとれたデータを記憶媒体に",
+      "error_span": "整合性のとれたデータを記憶媒体に",
+      "reason_mode": "brief",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "イ",
       "verdict": "correct",
-      "judgement_span": "REDO を繰り返し実行しても、正常終了するときには1回実行したときと同じデータの状態になること。",
+      "judgement_span": "1回実行したときと同じデータの状態",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -198,18 +198,36 @@
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "事前に取得していたバックアップデータを記憶媒体に復旧し、そのデータに対してREDOを実行すること。",
-      "error_span": "事前に取得していたバックアップデータを記憶媒体に復旧し、そのデータに対してREDOを実行すること。",
-      "reason_mode": "detailed",
+      "judgement_span": "バックアップデータを記憶媒体に復旧",
+      "error_span": "バックアップデータを記憶媒体に復旧",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
-      "judgement_span": "トランザクションをコミットする前に REDO に必要な情報を書き出し、データの更新はそのあとで行うこと。",
-      "error_span": "トランザクションをコミットする前に REDO に必要な情報を書き出し、データの更新はそのあとで行うこと。",
+      "judgement_span": "REDO に必要な情報を書き出し",
+      "error_span": "REDO に必要な情報を書き出し",
       "reason_mode": "detailed",
       "covered_by": "12-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "compare",
+      "title": "べき等な操作の例",
+      "rows": [
+        [
+          "20を設定する",
+          "何度行っても20"
+        ],
+        [
+          "20を足す",
+          "繰り返すたびに増える"
+        ]
+      ],
+      "caption": "何度行っても同じ値に落ち着くか"
     }
   ]
 }

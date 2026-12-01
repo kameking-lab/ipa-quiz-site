@@ -116,7 +116,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。グラフはノード、 リレーションシップ、プロパティで示すことができるです。",
+      "say": "正解はア。点と点のつながり、それぞれに付ける情報で表せます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -127,7 +127,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "プロパティグラフの主要な構成要素は、ノード、頂点、リレーションシップ、辺、そしてそれら両方が持つプロパティです。これら全てがデータモデルを表現するために使用されます。",
+      "say": "アは、点、点どうしの線、それらの属性でグラフを作るという説明です。例えば人を点、知り合いの関係を線にします。人の名前を点に、知り合った日を線に付けられます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -138,7 +138,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、プロパティグラフでは、ノードだけでなくリレーションシップにも属性を持たせられます。たとえば関係の発生日などを保持できるので、関係にはプロパティを持てないという限定が誤りです。",
+      "say": "イは、点にしか情報を付けられないとしました。関係を表す線にも、日付などの情報を付けられます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは、主語・述語・目的語の三つ組はRDFのデータモデルに関する説明です。プロパティグラフのプロパティは、ノードやリレーションシップに付ける属性の名前と値として扱います。",
+      "say": "ウは、主語、述語、目的語の三つ組で表す話です。この三つ組は、アールディーエフという別のデータ表現で使います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは、通常のリレーションシップは開始ノード一つと終了ノード一つを結びます。一つの関係が複数の開始・終了ノードへ直接つながるという説明は、プロパティグラフの基本構造とは異なります。",
+      "say": "エは、一つの線が複数の始点や終点につながるとしました。基本のリレーションシップは、始点一つと終点一つを結びます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "これら全てがデータモデルを表現するために使用されます。",
+      "say": "プロパティグラフでは、点にも、その点を結ぶ関係にも追加の情報を持たせられます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -182,7 +182,7 @@
     {
       "choice_label": "ア",
       "verdict": "correct",
-      "judgement_span": "グラフはノード, リレーションシップ、プロパティで示すことができる。",
+      "judgement_span": "ノード, リレーションシップ、プロパティ",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -190,26 +190,51 @@
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "ノードはプロパティをもつことができるが、リレーションシップはプロパティをもつことができない。",
-      "error_span": "ノードはプロパティをもつことができるが、リレーションシップはプロパティをもつことができない。",
+      "judgement_span": "リレーションシップはプロパティをもつことができない",
+      "error_span": "リレーションシップはプロパティをもつことができない",
       "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "プロパティは、主語,述語,目的語のトリプルと呼ばれるデータ構造で表す。",
-      "error_span": "プロパティは、主語,述語,目的語のトリプルと呼ばれるデータ構造で表す。",
+      "judgement_span": "主語,述語,目的語のトリプル",
+      "error_span": "主語,述語,目的語のトリプル",
       "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
-      "judgement_span": "リレーションシップは開始ノード、終了ノードともに複数のノードに接続することができる。",
-      "error_span": "リレーションシップは開始ノード、終了ノードともに複数のノードに接続することができる。",
+      "judgement_span": "開始ノード、終了ノードともに複数のノード",
+      "error_span": "開始ノード、終了ノードともに複数のノード",
       "reason_mode": "detailed",
       "covered_by": "12-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "09-reason",
+        "10-reason"
+      ],
+      "kind": "term_list",
+      "title": "プロパティグラフの3つの要素",
+      "rows": [
+        [
+          "ノード",
+          "人"
+        ],
+        [
+          "リレーションシップ",
+          "知り合いの関係"
+        ],
+        [
+          "プロパティ",
+          "人の名前・知り合った日など"
+        ]
+      ],
+      "caption": "知り合いの関係を例に"
     }
   ]
 }

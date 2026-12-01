@@ -148,7 +148,7 @@
       "id": "10-reveal",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。空欄エー、 UNION、 空欄ビー、 EXCEPT、 空欄シー、 INTERSECTです。",
+      "say": "正解はエ。ユニオンで全体を集め、インターセクトで得る共通部分を差し引きます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "ユニオンで、少なくとも片方の表にある行を集めます。インターセクトで、両方にある行を求めます。前者から後者をエクセプトで引くと片方にしかない行だけが残るので、その件数がゼロなら両方の行集合が等しいと分かります。",
+      "say": "エは、片方だけにある行を取り出す方法です。最初にユニオンで、どちらかにある行を集めます。インターセクトで、両方にある行を集めます。最初の全体から共通部分をエクセプトで引き、残りがゼロ件なら、二つの表の行が同じです。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -170,7 +170,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、片方向の差集合に共通部分を足すと、両表が完全に等しい場合にも共通行が残ります。COUNTが0になるかで一致を判定したいので、共通部分を足す構成は不適切です。",
+      "say": "アは、最初に片側から引き、あとで共通部分を足します。同じ表でも、足した共通の行が残ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -181,7 +181,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、UNIONで重複を除いても、一致する行をINTERSECTから加えてしまう問題は残ります。等しい二つの名簿でも結果が空にならず、等しいという判定を得られません。",
+      "say": "イは重複を除くユニオンですが、共通部分を足してしまう点は同じです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -192,7 +192,7 @@
       "id": "14-reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは、UNION ALLとUNIONの結果をINTERSECTすると、共通して存在する行が残ります。違いがある行だけを取り出す演算ではないため、空かどうかで一致を確認する目的に合いません。",
+      "say": "ウはインターセクトで共通する行を取り出します。一致を判断するために必要なのは、共通でない行です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -203,7 +203,7 @@
       "id": "15-summary",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "和集合から共通集合を引き、片方にしかない行があるか確認します。",
+      "say": "少なくとも片方にある行から両方にある行を引くと、片方だけにある行が分かります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -214,24 +214,24 @@
     {
       "choice_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "a: EXCEPT, b: UNION ALL, c: INTERSECT",
-      "error_span": "a: EXCEPT, b: UNION ALL, c: INTERSECT",
+      "judgement_span": "UNION ALL",
+      "error_span": "UNION ALL",
       "reason_mode": "detailed",
       "covered_by": "12-reason"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "a: EXCEPT, b: UNION, c: INTERSECT",
-      "error_span": "a: EXCEPT, b: UNION, c: INTERSECT",
-      "reason_mode": "detailed",
+      "judgement_span": "a: EXCEPT, b: UNION",
+      "error_span": "a: EXCEPT, b: UNION",
+      "reason_mode": "brief",
       "covered_by": "13-reason"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "a: UNION ALL, b: INTERSECT, c: UNION",
-      "error_span": "a: UNION ALL, b: INTERSECT, c: UNION",
+      "judgement_span": "a: UNION ALL, b: INTERSECT",
+      "error_span": "a: UNION ALL, b: INTERSECT",
       "reason_mode": "detailed",
       "covered_by": "14-reason"
     },
@@ -242,6 +242,32 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "11-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "11-reason",
+      "kind": "steps",
+      "title": "2つの名簿が同じか確かめる",
+      "rows": [
+        [
+          "UNION",
+          "どちらかにある行"
+        ],
+        [
+          "INTERSECT",
+          "両方にある行"
+        ],
+        [
+          "EXCEPT",
+          "全体から共通部分を引く"
+        ],
+        [
+          "判定",
+          "残りが0件なら一致"
+        ]
+      ],
+      "caption": "片側にしかない行を数える"
     }
   ]
 }

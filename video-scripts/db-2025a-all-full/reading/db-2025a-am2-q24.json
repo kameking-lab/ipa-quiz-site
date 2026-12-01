@@ -114,7 +114,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。インスタンスを生成することという選択肢です。",
+      "say": "正解はア。抽象クラスから直接、具体的な実体を作ることはできません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "抽象クラスは、一部または全てのメソッドが抽象的、実装を持たない、であるため、不完全なクラスとみなされます。このため、抽象クラス単独でインスタンスを生成することはできません。",
+      "say": "アは、設計のひな型から、そのまま具体的な物を作る話です。抽象クラスは、共通の性質や決まりをまとめるためのひな型です。そこから直接作るのでなく、必要な実装を備えた具体的なクラスを使います。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -136,7 +136,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、解答としては不正解です。抽象クラスからサブクラスを作ることは可能で、共通部分を継承させるのが主な使い方です。できないことを選ぶ本問では、サブクラスを持つことは正答になりません。",
+      "say": "イのサブクラスは、もとのクラスの性質を引き継ぐ子です。抽象クラスからも作れます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -147,7 +147,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは、解答としては不正解です。抽象クラスも別のクラスを継承してスーパークラスを持つことができます。抽象であることは直接のインスタンス生成を制限するのであって、継承元を持てないという意味ではありません。",
+      "say": "ウのスーパークラスは、性質を引き継いでくる親です。抽象クラスも親を持てます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -158,7 +158,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは、解答としては不正解です。抽象クラスにも、サブクラスで共有する属性を定義できます。未実装の操作だけを置くものではないため、属性を持てないという制約はなく、本問の正答には該当しません。",
+      "say": "エの属性は、名前など、物に持たせる情報の項目です。子が利用する共通の属性を定義できます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -169,7 +169,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "必ず具象サブクラスがその抽象メソッドを実装してからインスタンス化する必要があります。",
+      "say": "抽象クラスは共通の設計を渡すために使い、実際に作るときは具体的なクラスを使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,7 +180,7 @@
     {
       "choice_label": "ア",
       "verdict": "correct",
-      "judgement_span": "インスタンスを生成すること",
+      "judgement_span": "インスタンスを生成",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -188,26 +188,49 @@
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "サブクラスをもつこと",
-      "error_span": "サブクラスをもつこと",
+      "judgement_span": "サブクラスをもつ",
+      "error_span": "サブクラスをもつ",
       "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "スーパークラスをもつこと",
-      "error_span": "スーパークラスをもつこと",
+      "judgement_span": "スーパークラスをもつ",
+      "error_span": "スーパークラスをもつ",
       "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
-      "judgement_span": "属性をもつこと",
-      "error_span": "属性をもつこと",
+      "judgement_span": "属性をもつ",
+      "error_span": "属性をもつ",
       "reason_mode": "detailed",
       "covered_by": "12-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "09-reason",
+        "10-reason",
+        "11-reason",
+        "12-reason"
+      ],
+      "kind": "compare",
+      "title": "抽象クラスの役割",
+      "rows": [
+        [
+          "可能",
+          "クラスの継承・共通の属性を定義"
+        ],
+        [
+          "不可",
+          "抽象クラスから直接インスタンスを作る"
+        ]
+      ],
+      "caption": "設計を引き継ぐことと実体を作ること"
     }
   ]
 }

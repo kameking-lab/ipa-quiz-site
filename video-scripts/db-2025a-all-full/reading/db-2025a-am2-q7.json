@@ -120,7 +120,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。空欄エー、 不定、 空欄ビー、 偽です。",
+      "say": "正解はウ。真と不定の論理積は不定で、偽と不定の論理積は偽です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -131,7 +131,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "SQLの3値論理において、AND演算は片方の条件が偽であれば全体が偽となり、片方の条件が真で他方が不定の場合は全体が不定となります。したがって、「真AND 不定」は不定、「偽AND 不定」は偽となります。",
+      "say": "ウは、片方が分からない場合に、両方の条件が成立するかを問います。論理積では、両方とも真の場合だけ真です。片方が真で、もう片方が分からなければ、答えも不定です。片方が偽なら、もう一方がどちらでも明らかに両方は成り立ちません。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -142,7 +142,7 @@
       "id": "10-summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "したがって、「真AND 不定」は不定、「偽AND 不定」は偽となります。",
+      "say": "論理積では、偽が一つあれば偽になり、真と不定の組では不定が残ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -181,6 +181,24 @@
       "error_span": "a: 不定, b: 不定",
       "reason_mode": "omitted_trivial",
       "covered_by": "09-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "table",
+      "title": "SQLの3値論理での論理積",
+      "rows": [
+        [
+          "真 AND 不定",
+          "不定"
+        ],
+        [
+          "偽 AND 不定",
+          "偽"
+        ]
+      ],
+      "caption": "両方の条件が成立するか"
     }
   ]
 }

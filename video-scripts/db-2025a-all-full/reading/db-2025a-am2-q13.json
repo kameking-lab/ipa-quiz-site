@@ -114,7 +114,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。レコードは、クラスタ化インデックスの対象列の値の順に並べられ、可能な限り物理的に連続してブロックに格納されるです。",
+      "say": "正解はエ。選んだ列の値の順で、記録をできるだけ近くに格納します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "クラスタ化インデックスは、テーブルの物理的なデータ格納順序を決定するインデックスです。データはインデックスキーの順に物理的に整列されるため、1つのテーブルに1つしか作成できません。",
+      "say": "エは、索引だけでなく、表の記録の置き方も値の順にそろえる話です。索引は本の目次のような案内です。近い値の記録が近い場所にあると、連続する範囲をまとめて読みやすくなります。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -136,7 +136,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、外部キーかどうかは別表との参照関係を示す属性です。クラスタ化かどうかはレコードを格納する順序や配置の方式なので、外部キーに付けた索引が必ずクラスタ化されるわけではありません。",
+      "say": "アは、ほかの表を参照する外部キーの索引を、必ずクラスタ化するとしました。別表との参照関係と、記録の並べ方は別の話です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -147,7 +147,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、クラスタ化インデックスは、表のレコードの物理的な並び方に関わります。同じ表を同時に異なる順序へ並べることはできないため、一つの表に複数のクラスタ化インデックスは作れません。",
+      "say": "イは、同じ表を何通りにも並べる話でした。表の記録の並べ方は一つです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -158,7 +158,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは、一つの表の格納順序は一つでも、それとは別に非クラスタ化インデックスを作ることができます。クラスタ化と非クラスタ化を同じ表で併用できないという説明が誤りです。",
+      "say": "ウは、クラスタ化するとほかの索引が作れないとしました。記録の置き方と別に、場所を探す索引を作れます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -169,7 +169,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "データはインデックスキーの順に物理的に整列されるため、1つのテーブルに1つしか作成できません。",
+      "say": "クラスタ化インデックスは、索引のキーの順をデータの格納にも反映します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,34 +180,56 @@
     {
       "choice_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "外部キーのインデックスはクラスタ化インデックスである。",
-      "error_span": "外部キーのインデックスはクラスタ化インデックスである。",
+      "judgement_span": "外部キーのインデックス",
+      "error_span": "外部キーのインデックス",
       "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "クラスタ化インデックスは、一つのテーブルに複数作成できる。",
-      "error_span": "クラスタ化インデックスは、一つのテーブルに複数作成できる。",
+      "judgement_span": "一つのテーブルに複数作成",
+      "error_span": "一つのテーブルに複数作成",
       "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "一つのテーブルには、クラスタ化インデックスか非クラスタ化インデックスのいずれか一方だけが作成できる。",
-      "error_span": "一つのテーブルには、クラスタ化インデックスか非クラスタ化インデックスのいずれか一方だけが作成できる。",
+      "judgement_span": "いずれか一方だけが作成",
+      "error_span": "いずれか一方だけが作成",
       "reason_mode": "detailed",
       "covered_by": "12-reason"
     },
     {
       "choice_label": "エ",
       "verdict": "correct",
-      "judgement_span": "レコードは、クラスタ化インデックスの対象列の値の順に並べられ、可能な限り物理的に連続してブロックに格納される。",
+      "judgement_span": "可能な限り物理的に連続",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "09-reason",
+        "11-reason",
+        "12-reason"
+      ],
+      "kind": "compare",
+      "title": "クラスタ化索引とそれ以外の索引",
+      "rows": [
+        [
+          "クラスタ化",
+          "キーの順でデータを近くに置く"
+        ],
+        [
+          "非クラスタ化",
+          "格納位置を別の索引から探す"
+        ]
+      ],
+      "caption": "データをどこに置くかが違う"
     }
   ]
 }

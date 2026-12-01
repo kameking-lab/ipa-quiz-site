@@ -115,7 +115,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。標的とする組織のPCでOSの脆弱性を悪用し、攻撃ツールを実行させるです。",
+      "say": "正解はイ。エクスプロイトは、システムの弱点が悪用される段階です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -126,7 +126,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "サイバーキルチェーンにおける「エクスプロイト、Exploitation、」は、攻撃者が標的システムの脆弱性を悪用し、不正なコードや攻撃ツールを実行して、システムへの侵入や制御を確立する段階を指します。選択肢イの「標的とする組織のPCでOSの脆弱性を悪用し、攻撃ツールを実行させる」は、この脆弱性悪用によるシステムへの足がかりを得る行為に該当します。",
+      "say": "イで注目する言葉は、基本ソフトにある脆弱性の悪用です。脆弱性は、本来許されない処理などにつながり得る弱点です。サイバーキルチェーンでは、弱点が悪用される段階にこの名前を付けています。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -137,7 +137,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、公開情報の閲覧や、顧客を装った問合せで標的組織を調べる行為は、サイバーキルチェーンの最初の段階である「偵察」にあたります。この段階では、まだ脆弱性の悪用は行われていません。",
+      "say": "アは、対象の情報を集める段階です。モデルでは偵察に当たります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは、サーバから秘密情報を窃取し、攻撃者のサーバへ送る行為は、最終段階の「目的の実行」にあたります。エクスプロイト、インストール、シーアンドシー、遠隔操作、の後に行われる、攻撃目的そのものの達成です。",
+      "say": "ウは、秘密情報が盗まれた場合です。モデルでは攻撃の目的が実行された段階に当たります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは、マルウェアを添付したメールを従業員に送りつける行為は、攻撃コードを標的に届ける「配送」の段階です。添付ファイルが開かれ、脆弱性が悪用されて初めて、次のエクスプロイト段階に進みます。",
+      "say": "エは、不正なプログラムが付いたメールが届く段階です。モデルでは配送に当たります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "サイバーキルチェーンにおける「エクスプロイト、Exploitation、」は、攻撃者が標的システムの脆弱性を悪用し、不正なコードや攻撃ツールを実行して、システムへの侵入や制御を確立する段階を指します。",
+      "say": "調査、配送、弱点の悪用、目的の実行は、それぞれモデル上の違う出来事です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -181,15 +181,15 @@
     {
       "choice_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "公開情報の閲覧,顧客を装った電子メールでの問合せなどを行い、標的とする組織を調査する。",
-      "error_span": "公開情報の閲覧,顧客を装った電子メールでの問合せなどを行い、標的とする組織を調査する。",
+      "judgement_span": "標的とする組織を調査",
+      "error_span": "標的とする組織を調査",
       "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "イ",
       "verdict": "correct",
-      "judgement_span": "標的とする組織のPCでOSの脆弱性を悪用し、攻撃ツールを実行させる。",
+      "judgement_span": "OSの脆弱性を悪用",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -197,18 +197,49 @@
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "標的とする組織のサーバから秘密情報を窃取し、攻撃者が用意したサーバに送信する。",
-      "error_span": "標的とする組織のサーバから秘密情報を窃取し、攻撃者が用意したサーバに送信する。",
+      "judgement_span": "秘密情報を窃取",
+      "error_span": "秘密情報を窃取",
       "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
-      "judgement_span": "標的とする組織の従業員にマルウェアを添付した電子メールを送りつける。",
-      "error_span": "標的とする組織の従業員にマルウェアを添付した電子メールを送りつける。",
+      "judgement_span": "マルウェアを添付した電子メール",
+      "error_span": "マルウェアを添付した電子メール",
       "reason_mode": "detailed",
       "covered_by": "12-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "09-reason",
+        "10-reason",
+        "11-reason",
+        "12-reason"
+      ],
+      "kind": "term_list",
+      "title": "サイバー攻撃を分析する用語",
+      "rows": [
+        [
+          "偵察",
+          "情報を集める"
+        ],
+        [
+          "配送",
+          "不正な内容が届く"
+        ],
+        [
+          "エクスプロイト",
+          "脆弱性が悪用される"
+        ],
+        [
+          "目的の実行",
+          "秘密情報の窃取など"
+        ]
+      ],
+      "caption": "観測した出来事で区分"
     }
   ]
 }
