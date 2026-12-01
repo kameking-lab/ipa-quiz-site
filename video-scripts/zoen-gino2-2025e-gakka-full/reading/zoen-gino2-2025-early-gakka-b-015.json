@@ -111,7 +111,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解は、ハ。1日の積み上げ高の上限は、2メートルとする。",
+      "say": "正解はハ。1日の積み上げ高の上限を2メートルとする記述が不適切です。",
       "transform_codes": [
         "format",
         "label",
@@ -123,7 +123,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "一度に高く積むと未硬化の目地に負担がかかります。1日2メートルを一般的な上限とする記述は適切ではありません。",
+      "say": "ハは、1日に2メートルまで積めるとしています。目地はブロックの間を埋めるモルタルです。下の目地がまだ固まらないうちに上へ積むと、重さでずれやすくなります。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -134,7 +134,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "選択肢、イ。空洞部を持つコンクリートブロックは塀などに使われます。",
+      "say": "イの空洞コンクリートブロックは、中に穴のあるブロックで、塀などに使います。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "選択肢、ロ。縦遣方で高さや通りなどの基準を定めます。",
+      "say": "ロの縦遣方は、積み始める前に、高さや直線の位置を決めるための基準です。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "選択肢、ニ。凝結が始まったモルタルは施工に使用しません。",
+      "say": "ニの凝結を始めたモルタルは、もう固まり始めているため、ブロック積みには使いません。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": null,
-      "say": "ブロックを積む高さは、硬化していない目地にかかる負担を見込んで管理します。",
+      "say": "ブロックを一度に高く積むと、固まっていない目地に重さが集中します。",
       "transform_codes": [
         "format"
       ],
@@ -174,34 +174,34 @@
   "explanations": [
     {
       "choice_label": "イ",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "空洞コンクリートブロックは、通常、ブロック塀などに使われる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "ロ",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "ブロック積みの前に、縦遣方をつくる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "ハ",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "1日の積み上げ高の上限は、2mとする。",
-      "error_span": "1日の積み上げ高の上限は、2mとする。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
       "choice_label": "ニ",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "凝結を始めたモルタルは、使用しない。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     }
   ],
@@ -230,6 +230,34 @@
       "literal": "ニ",
       "meaning": "公式の択一肢ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09",
+        "reason-10",
+        "reason-11",
+        "reason-12",
+        "summary-13"
+      ],
+      "kind": "steps",
+      "title": "ブロック積みの確認事項",
+      "rows": [
+        [
+          "積む前",
+          "縦遣方で高さと通りを決める"
+        ],
+        [
+          "積む材料",
+          "固まり始めたモルタルは使わない"
+        ],
+        [
+          "積み上げ",
+          "1日の高さを抑える"
+        ]
+      ],
+      "caption": "目地の硬化前に積みすぎない"
     }
   ]
 }

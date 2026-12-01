@@ -111,7 +111,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解は、ロ。排水管をなるべく太くして急勾配にするという記述です。",
+      "say": "正解はロ。排水管をむやみに太く急勾配にする判断が不適切です。",
       "transform_codes": [
         "format",
         "label"
@@ -122,7 +122,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "管径と勾配は排水量や流れを考えて決めます。太く急にすればよいというものではありません。",
+      "say": "ロは、太い管を急に傾ければ速く流れてよいとしています。勾配とは管の傾きです。流す水の量に見合う太さと傾きを組み合わせる必要があります。",
       "transform_codes": [
         "format"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "選択肢、イ。本問では排水に必要な勾配を設ける記述として適切です。",
+      "say": "イの1から2パーセント程度は、この問題が示す排水管の勾配の目安です。傾きを付けると水が低い方へ流れます。",
       "transform_codes": [
         "format"
       ],
@@ -142,7 +142,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "選択肢、ハ。流れを妨げにくく、点検や清掃もしやすい経路にします。",
+      "say": "ハの直線で溜めますに向かう配管は、流れを妨げにくく、後から掃除もしやすくなります。",
       "transform_codes": [
         "format"
       ],
@@ -152,7 +152,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "選択肢、ニ。排水管には用途に応じてこれらの材質が用いられます。",
+      "say": "ニにある陶管、コンクリート管、塩化ビニル管はいずれも排水に使う管の材質です。",
       "transform_codes": [
         "format"
       ],
@@ -162,7 +162,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": null,
-      "say": "排水管の太さと勾配は、想定する排水量と流れに応じて決めます。",
+      "say": "排水管の太さと傾きは、流す水の量や経路に合わせて決めます。",
       "transform_codes": [
         "format"
       ],
@@ -172,7 +172,7 @@
   "explanations": [
     {
       "choice_label": "イ",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "排水管の敷設の勾配は、1〜2%程度とするとよい。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -180,26 +180,26 @@
     },
     {
       "choice_label": "ロ",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "排水管は、なるべく太くして急勾配にした方が、速く流れてよい。",
-      "error_span": "排水管は、なるべく太くして急勾配にした方が、速く流れてよい。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
       "choice_label": "ハ",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "配管は、なるべく直線にして、溜め枡に到達するように施工する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "ニ",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "排水管には、陶管、コンクリート管、塩化ビニル管などがある。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     }
   ],
@@ -223,6 +223,34 @@
       "literal": "ニ",
       "meaning": "公式の択一肢ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09",
+        "reason-10",
+        "reason-11",
+        "reason-12",
+        "summary-13"
+      ],
+      "kind": "table",
+      "title": "排水管の勾配と経路",
+      "rows": [
+        [
+          "本問の勾配目安",
+          "1〜2 % 程度"
+        ],
+        [
+          "配管経路",
+          "できるだけ直線で溜め枡へ"
+        ],
+        [
+          "材質の例",
+          "陶管、コンクリート管、塩化ビニル管"
+        ]
+      ],
+      "caption": "太さと傾きは排水の条件に合わせる"
     }
   ]
 }

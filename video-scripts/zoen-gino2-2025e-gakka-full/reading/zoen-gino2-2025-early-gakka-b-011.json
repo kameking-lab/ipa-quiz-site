@@ -110,7 +110,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解は、ハ。幹吹きは、剪定せずにそのままとする。",
+      "say": "正解はハ。幹吹きをそのまま残す扱いが適切でありません。",
       "transform_codes": [
         "format",
         "label"
@@ -121,7 +121,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "幹から出る不要な芽や枝も整理対象です。そのまま残すという記述は適切ではありません。",
+      "say": "ハは、幹吹きを切らずに残すという内容です。幹吹きは、幹から直接出た芽や枝です。木の形を乱す不要なものは、剪定で整理します。",
       "transform_codes": [
         "format"
       ],
@@ -131,7 +131,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "選択肢、イ。枝の重なりを整理し、樹形と通風、採光を整えます。",
+      "say": "イの同じ方向に重なる枝を整理する方法は、日当たりと風通しを整えます。",
       "transform_codes": [
         "format"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "選択肢、ロ。株元から出る不要なひこばえは整理します。",
+      "say": "ロのひこばえは、木の根元から伸びる芽や枝です。樹形を整えるために不要なものを切ります。",
       "transform_codes": [
         "format"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "選択肢、ニ。樹形を乱す逆さ枝は整理します。",
+      "say": "ニの逆さ枝は、自然な枝の流れと逆へ向かう枝です。木の姿を乱す場合は整理します。",
       "transform_codes": [
         "format"
       ],
@@ -161,7 +161,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": null,
-      "say": "樹形や光の入り方を見ながら、幹から出た不要な芽や重なった枝を整理します。",
+      "say": "剪定では、枝が出た位置と、残したときの樹形を確かめます。",
       "transform_codes": [
         "format"
       ],
@@ -171,15 +171,15 @@
   "explanations": [
     {
       "choice_label": "イ",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "同一方向に枝が重ならないように剪定する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "ロ",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "ひこばえは、剪定する。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -187,15 +187,15 @@
     },
     {
       "choice_label": "ハ",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "幹吹きは、剪定せずにそのままとする。",
-      "error_span": "幹吹きは、剪定せずにそのままとする。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
       "choice_label": "ニ",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "逆さ枝にならないように剪定する。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -222,6 +222,34 @@
       "literal": "ニ",
       "meaning": "公式の択一肢ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09",
+        "reason-10",
+        "reason-11",
+        "reason-12",
+        "summary-13"
+      ],
+      "kind": "term_list",
+      "title": "剪定で整理する枝",
+      "rows": [
+        [
+          "幹吹き",
+          "幹から伸びる芽や枝"
+        ],
+        [
+          "ひこばえ",
+          "根元から伸びる芽や枝"
+        ],
+        [
+          "逆さ枝",
+          "自然な枝の流れと逆へ伸びる枝"
+        ]
+      ],
+      "caption": "芽や枝がどこから出たかを確認"
     }
   ]
 }

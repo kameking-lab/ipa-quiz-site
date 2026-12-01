@@ -110,7 +110,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解は、ニ。打設後に乾燥を防ぐため適時に散水した記述です。",
+      "say": "正解はニ。打設後のコンクリートを乾かさないよう、散水して養生します。",
       "transform_codes": [
         "format",
         "label"
@@ -121,7 +121,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "打設後は水分を保ち、適切に養生します。",
+      "say": "ニは、打ち込んだ後に乾かないよう水をまくという内容です。打設とは、型などへコンクリートを入れる作業です。打設後は、セメントと水の反応で固まるまで、水分を保って養生します。",
       "transform_codes": [
         "format"
       ],
@@ -131,7 +131,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "選択肢、イ。激しい雨の中では配合や表面の品質を損なうため、施工を避けるなどの対策が必要です。",
+      "say": "イの激しい雨の中での打設は、雨水で表面の状態や水の割合が変わるおそれがあります。",
       "transform_codes": [
         "format"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "選択肢、ロ。固まり始めたコンクリートへの加水は品質を損ないます。",
+      "say": "ロの固まり始めてから水を足す処置では、決められた材料の割合が変わり、品質を保てません。",
       "transform_codes": [
         "format"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "選択肢、ハ。現場で砂や水を足すと所定の配合が変わり、品質を確保できません。",
+      "say": "ハの不足分に砂と水を足す対応も、決めた配合を変えてしまいます。",
       "transform_codes": [
         "format"
       ],
@@ -161,7 +161,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": null,
-      "say": "打設後は、決められた配合を保ったコンクリートが乾燥しないよう養生します。",
+      "say": "コンクリートは、練るときの水の割合を守り、打設後は乾燥を防ぎます。",
       "transform_codes": [
         "format"
       ],
@@ -174,7 +174,7 @@
       "verdict": "incorrect",
       "judgement_span": "激しく雨が降っていたが、フレッシュコンクリート（生コン）を打設した。",
       "error_span": "激しく雨が降っていたが、フレッシュコンクリート（生コン）を打設した。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -182,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "打設時にコンクリートが固まり始めたので、水を加えた。",
       "error_span": "打設時にコンクリートが固まり始めたので、水を加えた。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -190,7 +190,7 @@
       "verdict": "incorrect",
       "judgement_span": "コンクリートが少し足りなくなったので、砂と水を加えた。",
       "error_span": "コンクリートが少し足りなくなったので、砂と水を加えた。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -222,6 +222,34 @@
       "literal": "ニ",
       "meaning": "公式の択一肢ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09",
+        "reason-10",
+        "reason-11",
+        "reason-12",
+        "summary-13"
+      ],
+      "kind": "steps",
+      "title": "コンクリート打設前後の水",
+      "rows": [
+        [
+          "打設時",
+          "決められた材料の割合を守る"
+        ],
+        [
+          "打設後",
+          "表面が乾かないよう適時散水"
+        ],
+        [
+          "養生",
+          "硬化に必要な水分を保つ"
+        ]
+      ],
+      "caption": "後から水を練り足すことと、養生の散水を区別"
     }
   ]
 }

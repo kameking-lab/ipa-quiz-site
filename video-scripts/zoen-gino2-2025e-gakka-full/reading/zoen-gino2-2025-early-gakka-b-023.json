@@ -110,7 +110,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解は、ハ。植栽とつき山の組合せです。",
+      "say": "正解はハ。修景施設の組み合わせは、植栽とつき山です。",
       "transform_codes": [
         "format",
         "label"
@@ -121,7 +121,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "都市公園法施行令第5条では、植栽とつき山をいずれも修景施設に区分しています。",
+      "say": "ハは、植栽とつき山の組み合わせです。修景は、見える景色を整えることです。都市公園法施行令第5条では、植物を植えた植栽と、人工の小山であるつき山を修景施設に区分します。",
       "transform_codes": [
         "format"
       ],
@@ -131,7 +131,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "選択肢、イ。陸上競技場は運動施設です。修景施設だけの組合せではありません。",
+      "say": "イの彫像は修景施設ですが、陸上競技場は運動施設です。",
       "transform_codes": [
         "format"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "選択肢、ロ。ベンチは休養施設です。修景施設だけの組合せではありません。",
+      "say": "ロの花壇は修景施設ですが、ベンチは休養施設です。",
       "transform_codes": [
         "format"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "選択肢、ニ。門は管理施設に分類されます。噴水は修景施設ですが、両方が修景施設という組合せではありません。",
+      "say": "ニの噴水は修景施設ですが、門は管理施設に区分されます。",
       "transform_codes": [
         "format"
       ],
@@ -161,7 +161,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": null,
-      "say": "公園の施設は、景観、休養、運動、管理などの目的で区分します。",
+      "say": "都市公園の修景施設かどうかは、法令の施設区分で判断します。",
       "transform_codes": [
         "format"
       ],
@@ -174,7 +174,7 @@
       "verdict": "incorrect",
       "judgement_span": "陸上競技場、彫像",
       "error_span": "陸上競技場、彫像",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -182,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "花壇、ベンチ",
       "error_span": "花壇、ベンチ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -198,7 +198,7 @@
       "verdict": "incorrect",
       "judgement_span": "門、噴水",
       "error_span": "門、噴水",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     }
   ],
@@ -228,6 +228,38 @@
     {
       "claim": "第5条・修景、休養、運動、管理施設。公式APIのXML本文も取得確認",
       "source": "https://laws.e-gov.go.jp/law/331CO0000000290"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09",
+        "reason-10",
+        "reason-11",
+        "reason-12",
+        "summary-13"
+      ],
+      "kind": "table",
+      "title": "都市公園の施設区分",
+      "rows": [
+        [
+          "修景施設",
+          "植栽、つき山、彫像、花壇、噴水"
+        ],
+        [
+          "運動施設",
+          "陸上競技場"
+        ],
+        [
+          "休養施設",
+          "ベンチ"
+        ],
+        [
+          "管理施設",
+          "門"
+        ]
+      ],
+      "caption": "植栽とつき山は両方とも修景施設"
     }
   ]
 }

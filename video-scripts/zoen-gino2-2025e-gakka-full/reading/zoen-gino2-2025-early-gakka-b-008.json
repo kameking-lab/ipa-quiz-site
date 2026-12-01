@@ -110,7 +110,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解は、ロ。八つ掛け支柱には1本の支柱を使うという記述です。",
+      "say": "正解はロ。八つ掛け支柱を1本だけとする説明が不適切です。",
       "transform_codes": [
         "format",
         "label"
@@ -121,7 +121,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "八つ掛け支柱は複数の支柱を組む形式です。1本だけとする説明は誤りです。",
+      "say": "ロは、八つ掛け支柱を1本だけ打つ方法としています。八つ掛けは、複数の支柱を組み合わせて木を支える形式です。",
       "transform_codes": [
         "format"
       ],
@@ -131,7 +131,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "選択肢、イ。鳥居状の構造で樹木を支え、街路樹にも用います。",
+      "say": "イの鳥居型支柱は、鳥居に似た形に横材と縦材を組みます。街路樹を支えるために使われます。",
       "transform_codes": [
         "format"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "選択肢、ハ。根鉢を地下で固定するため、地上の景観への影響を抑えられます。",
+      "say": "ハの地下支柱は、根と周りの土のかたまりである根鉢を地中で固定します。地上には柱を立てません。",
       "transform_codes": [
         "format"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "選択肢、ニ。傾斜した幹や大枝を下から支える用途があります。",
+      "say": "ニの方杖支柱は、傾いた幹や垂れた太い枝を下から支えます。",
       "transform_codes": [
         "format"
       ],
@@ -161,7 +161,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": null,
-      "say": "支柱は、幹を支えるのか、根鉢を固定するのかに応じて形式を選びます。",
+      "say": "支柱は、幹を何本で支えるか、根鉢を固定するかなどの仕組みで区別します。",
       "transform_codes": [
         "format"
       ],
@@ -171,7 +171,7 @@
   "explanations": [
     {
       "choice_label": "イ",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "鳥居型支柱は、街路樹に多く使用される。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -179,15 +179,15 @@
     },
     {
       "choice_label": "ロ",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "八つ掛け支柱は、1本の支柱を打ち込んで使用する。",
-      "error_span": "八つ掛け支柱は、1本の支柱を打ち込んで使用する。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
       "choice_label": "ハ",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "地下支柱は、地中で根鉢を固定するために使用する。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -195,10 +195,10 @@
     },
     {
       "choice_label": "ニ",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "方杖支柱は、老大木の傾斜した幹や、横に伸びたり、下垂した大枝等を支えるために使用する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     }
   ],
@@ -222,6 +222,38 @@
       "literal": "ニ",
       "meaning": "公式の択一肢ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09",
+        "reason-10",
+        "reason-11",
+        "reason-12",
+        "summary-13"
+      ],
+      "kind": "compare",
+      "title": "樹木を支える4つの形式",
+      "rows": [
+        [
+          "鳥居型",
+          "街路樹などを鳥居形の枠で支える"
+        ],
+        [
+          "八つ掛け",
+          "複数の支柱を組む"
+        ],
+        [
+          "地下支柱",
+          "地中で根鉢を固定する"
+        ],
+        [
+          "方杖支柱",
+          "傾く幹や大枝を支える"
+        ]
+      ],
+      "caption": "何をどの位置で支えるかを確認"
     }
   ]
 }

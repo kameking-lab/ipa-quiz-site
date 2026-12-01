@@ -110,7 +110,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解は、イ。1トン以上の移動式クレーンで、熟練者なら資格なしで玉掛けできるという記述です。",
+      "say": "正解はイ。つり上げ荷重が1トン以上の移動式クレーンの玉掛けは、経験だけで従事できません。",
       "transform_codes": [
         "format",
         "label"
@@ -121,7 +121,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "つり上げ荷重1トン以上の移動式クレーンの玉掛けには、技能講習修了など所定の資格が必要です。熟練しているだけでは従事できません。",
+      "say": "イは、つり上げ荷重が1トン以上でも、熟練者なら無資格で玉掛けできるとしています。玉掛けは、荷物をクレーンのフックに掛けたり外したりする作業です。この区分では技能講習の修了など、定められた資格が必要です。",
       "transform_codes": [
         "format"
       ],
@@ -131,7 +131,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "選択肢、ロ。損傷の有無と荷重に対する適合性を使用前に確認します。",
+      "say": "ロのロープの使用前点検では、傷みがないかと、荷重に対応する強さがあるかを確認します。",
       "transform_codes": [
         "format"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "選択肢、ハ。合図を統一し、関係者に周知して誤操作を防ぎます。",
+      "say": "ハの合図を統一し、誰が指示するかを周知する措置は、行き違いによる操作を防ぎます。",
       "transform_codes": [
         "format"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "選択肢、ニ。重量を確認し、クレーンや用具の能力内で作業します。",
+      "say": "ニの運ぶ重さやつる重さの事前確認は、機械や用具の能力を超えないために必要です。",
       "transform_codes": [
         "format"
       ],
@@ -161,7 +161,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": null,
-      "say": "玉掛けの資格は作業の熟練度だけで決まらず、クレーンのつり上げ荷重で区分します。",
+      "say": "玉掛けの資格の区分は、実際の荷物の重さではなくクレーンのつり上げ荷重で判断します。",
       "transform_codes": [
         "format"
       ],
@@ -171,15 +171,15 @@
   "explanations": [
     {
       "choice_label": "イ",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "つり上げ荷重が1トン以上の移動式クレーンの玉掛けの業務は、熟練者であれば、資格等がなくても行うことができる。",
-      "error_span": "つり上げ荷重が1トン以上の移動式クレーンの玉掛けの業務は、熟練者であれば、資格等がなくても行うことができる。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
       "choice_label": "ロ",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "玉掛け用ワイヤロープ等は、使用前に点検し、荷重に適したものを使用する。",
       "error_span": null,
       "reason_mode": "brief",
@@ -187,7 +187,7 @@
     },
     {
       "choice_label": "ハ",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "操作に関し、合図の方法と合図指示者を定め、関係者に周知させる。",
       "error_span": null,
       "reason_mode": "brief",
@@ -195,7 +195,7 @@
     },
     {
       "choice_label": "ニ",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "運搬重量やつり重量は、あらかじめ確認する。",
       "error_span": null,
       "reason_mode": "brief",
@@ -228,6 +228,30 @@
     {
       "claim": "玉掛け技能講習対象のつり上げ荷重1トン以上",
       "source": "https://jsite.mhlw.go.jp/aichi-roudoukyoku/hourei_seido_tetsuzuki/anzen_eisei/hourei_seido/ginou.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09",
+        "reason-10",
+        "reason-11",
+        "reason-12",
+        "summary-13"
+      ],
+      "kind": "table",
+      "title": "玉掛け作業の要件",
+      "rows": [
+        [
+          "資格区分の基準",
+          "つり上げ荷重 1 t 以上"
+        ],
+        [
+          "作業前",
+          "ロープの点検、合図の共有、重量の確認"
+        ]
+      ],
+      "caption": "熟練していても所定の資格が要る"
     }
   ]
 }
