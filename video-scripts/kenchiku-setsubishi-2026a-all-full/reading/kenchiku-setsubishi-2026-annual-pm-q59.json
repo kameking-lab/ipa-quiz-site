@@ -1,0 +1,223 @@
+{
+  "question_id": "kenchiku-setsubishi-2026-annual-pm-q59",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/bmee-2026-1st-mondai2.pdf#page=23",
+    "answer_url": "https://www.jaeic.or.jp/.assets/bmee-2026-1st-kijyun.pdf",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "建築設備の維持管理等に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "定期点検は、日常点検では把握しえない部分を補い、耐久性と機能の維持を確保する目的で行うもので、法定点検が含まれる。"
+      },
+      {
+        "label_official": "2",
+        "text": "保全方法からみた保全形態には、大きく分類して予防保全と事後保全とがあり、一般に、予防保全のほうが長期的な観点から保全費用や設備システムの寿命に有利である。"
+      },
+      {
+        "label_official": "3",
+        "text": "改良保全は、故障による停止又は有害な性能低下をきたしている設備に対し、正常・良好な状態に回復させる活動のことである。"
+      },
+      {
+        "label_official": "4",
+        "text": "建築設備のシステム・機器の故障解析には、一般に、指数分布やワイブル分布が用いられる。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "建築設備の維持管理について、最も不適当なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問59。建築設備の維持管理。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築設備の維持管理等に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。定期点検は、日常点検では把握しえない部分を補い、耐久性と機能の維持を確保する目的で行うもので、法定点検が含まれる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。保全方法からみた保全形態には、大きく分類して予防保全と事後保全とがあり、一般に、予防保全のほうが長期的な観点から保全費用や設備システムの寿命に有利である。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。改良保全は、故障による停止又は有害な性能低下をきたしている設備に対し、正常、良好な状態に回復させる活動のことである。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。建築設備のシステム、機器の故障解析には、一般に、指数分布やワイブル分布が用いられる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築設備の維持管理について、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。改良保全は、故障による停止又は有害な性能低下をきたしている設備に対し、正常、良好な状態に回復させる活動のことである、という選択肢です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "最も不適当なのはウ。故障や性能低下した設備を元へ戻すのは修繕、事後保全です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、定期点検は日常点検で把握できない劣化を確認し、法令で義務付けられた点検も含む。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、予防保全は故障前に措置し、長期の停止損失や設備寿命を抑える効果がある。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、故障までの時間を確率的に表す指数分布、ワイブル分布は信頼性解析に用いる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "改良保全は従来以上の信頼性、保全性を得るよう設計や設備を改善する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "定期点検は、日常点検では把握しえない部分を補い、耐久性と機能の維持を確保する目的で行うもので、法定点検が含まれる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "保全方法からみた保全形態には、大きく分類して予防保全と事後保全とがあり、一般に、予防保全のほうが長期的な観点から保全費用や設備システムの寿命に有利である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "改良保全は、故障による停止又は有害な性能低下をきたしている設備に対し、正常・良好な状態に回復させる活動のことである。",
+      "error_span": "改良保全は、故障による停止又は有害な性能低下をきたしている設備に対し、正常・良好な状態に回復させる活動のことである。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "建築設備のシステム・機器の故障解析には、一般に、指数分布やワイブル分布が用いられる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "記述の区切りまたは記号",
+      "reading": "、"
+    }
+  ]
+}
