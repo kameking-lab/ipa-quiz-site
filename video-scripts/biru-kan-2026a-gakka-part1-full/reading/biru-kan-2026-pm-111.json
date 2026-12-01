@@ -1,0 +1,253 @@
+{
+  "question_id": "biru-kan-2026-pm-111",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jahmec.or.jp/kokka/shiken_pdf/2026/2026shiken_pm.pdf",
+    "answer_url": "https://www.jahmec.or.jp/kokka/shiken_pdf/2026/2026kizyun_seitou.pdf"
+  },
+  "original": {
+    "prompt": "受水槽の構造に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "流入管は、受水槽内部で水没させず吐水口空間を確保する。"
+      },
+      {
+        "label_official": "2",
+        "text": "水抜き管は、オーバフロー管に接続させずに単独の配管とする。"
+      },
+      {
+        "label_official": "3",
+        "text": "水抜き管の管末には、防虫網を設けない。"
+      },
+      {
+        "label_official": "4",
+        "text": "オーバフロー管に設置する防虫網の有効開口面積は、オーバフロー管の断面積以上とする。"
+      },
+      {
+        "label_official": "5",
+        "text": "オーバフロー管の管末は、排水時の跳ね上がりを考慮して、ホッパー内で排水口開放させる。"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "受水槽の構造に関する次の記述のうち、最も不適当なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問111。受水槽の構造。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "受水槽の構造に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番。流入管は、受水槽内部で水没させず吐水口空間を確保する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番。水抜き管は、オーバフロー管に接続させずに単独の配管とする。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番。水抜き管の管末には、防虫網を設けない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番。オーバフロー管に設置する防虫網の有効開口面積は、オーバフロー管の断面積以上とする。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "五番。オーバフロー管の管末は、排水時の跳ね上がりを考慮して、ホッパー内で排水口開放させる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "受水槽の構造に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は五番。オーバフロー管の先は、排水を受けるホッパーの中に入れません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "オーバフロー管は、槽に水が入りすぎたときに余分な水を出す管です。先を排水の受け口に入れると、跳ね返りや逆流で汚れが戻るおそれがあります。受け口の上に間隔を空けます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "choices[5]",
+      "say": "管の先と排水の受け口に空間を設け、排水が給水設備へ戻るのを防ぎます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "流入管は、受水槽内部で水没させず吐水口空間を確保する。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "水抜き管は、オーバフロー管に接続させずに単独の配管とする。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "水抜き管の管末には、防虫網を設けない。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "オーバフロー管に設置する防虫網の有効開口面積は、オーバフロー管の断面積以上とする。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "ホッパー内で排水口開放させる",
+      "error_span": "ホッパー内で",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "一番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "二番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "三番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "四番"
+    },
+    {
+      "literal": "5",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "五番"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "設問の判定に用いた参照資料",
+      "source": "https://www.mhlw.go.jp/web/t_doc?dataId=00tb3778&dataType=1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "受水槽のオーバフロー管",
+      "caption": "排水側からの汚染を防ぐ",
+      "rows": [
+        [
+          "オーバフロー管",
+          "槽の余分な水を流す"
+        ],
+        [
+          "排水口空間",
+          "管末と排水受けの間を離す"
+        ]
+      ]
+    }
+  ]
+}

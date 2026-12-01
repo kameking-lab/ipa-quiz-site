@@ -1,0 +1,251 @@
+{
+  "question_id": "jidosha-2026-first-2-motorcycle-q07",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_2n.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_kai.pdf",
+    "attribution": "出典：日本自動車整備振興会連合会 令和8年度第1回自動車整備技能登録試験 二級２輪自動車 No.7"
+  },
+  "original": {
+    "prompt": "エンジンの振動に関する記述として、不適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "クランクシャフトのバランス・ウェイトをピストンの慣性力の50％にすると、クランク角が0°と180°のときの上下方向のアンバランスは、ピストンの慣性力と同じ値になる。"
+      },
+      {
+        "label_official": "2",
+        "text": "ピストンやコンロッドが往復するときに発生する往復運動部分の慣性力は、エンジンの振動源になる。"
+      },
+      {
+        "label_official": "3",
+        "text": "バランサ・シャフトは、クランクシャフトと並列に配置され、クランクシャフトからの動力をギヤ又はチェーンを介して駆動している。"
+      },
+      {
+        "label_official": "4",
+        "text": "クランクシャフトのバランス・ウェイトをピストンの慣性力の50％にすると、クランク角が90°と270°のときの水平方向のアンバランスは、バランス・ウェイトの慣性力と同じ値になる。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "エンジンの振動に関する記述として、不適切なものを一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問7。エンジンの振動。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エンジンの振動に関する記述として、不適切なものは次のうちどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。クランクシャフトのバランスウェイトをピストンの慣性力の50パーセントにすると、クランク角が0度と180度のときの上下方向のアンバランスは、ピストンの慣性力と同じ値になる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ピストンやコンロッドが往復するときに発生する往復運動部分の慣性力は、エンジンの振動源になる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。バランサシャフトは、クランクシャフトと並列に配置され、クランクシャフトからの動力をギヤ又はチェーンを介して駆動している。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。クランクシャフトのバランスウェイトをピストンの慣性力の50パーセントにすると、クランク角が90度と270度のときの水平方向のアンバランスは、バランスウェイトの慣性力と同じ値になる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エンジンの振動に関する記述として、不適切なものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は一番。上下の振動を生む力は、ピストンの慣性力の半分残ります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "一番は、重りで五十パーセント打ち消しても、上下方向に元の力がそのまま残るという説明です。クランク角がゼロ度か百八十度のとき、重りはピストンと逆向きに引きます。百パーセントから五十パーセントを引くと、残りは五十パーセントです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "二番は、往復部分の慣性力が振動を生むという説明です。ピストンは行き止まりごとに向きを変えるので、加速や減速をさせる力がエンジンに伝わります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "三番は、歯車やチェーンでバランサを回すという説明です。クランクと決まったタイミングで回し、打ち消す向きの力を作ります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "四番は、九十度と二百七十度で横向きの力が残るという説明です。この角度では回転する重りが真横に来ます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "重りの力は回転とともに向きが変わり、上下方向を打ち消せる角度が決まります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "クランクシャフトのバランス・ウェイトをピストンの慣性力の50％にすると、クランク角が0°と180°のときの上下方向のアンバランスは、ピストンの慣性力と同じ値になる。",
+      "error_span": "クランクシャフトのバランス・ウェイトをピストンの慣性力の50％にすると、クランク角が0°と180°のときの上下方向のアンバランスは、ピストンの慣性力と同じ値になる。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ピストンやコンロッドが往復するときに発生する往復運動部分の慣性力は、エンジンの振動源になる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "バランサ・シャフトは、クランクシャフトと並列に配置され、クランクシャフトからの動力をギヤ又はチェーンを介して駆動している。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "クランクシャフトのバランス・ウェイトをピストンの慣性力の50％にすると、クランク角が90°と270°のときの水平方向のアンバランスは、バランス・ウェイトの慣性力と同じ値になる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "％",
+      "meaning": "単位・略号・用語の読み",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "°",
+      "meaning": "単位・略号・用語の読み",
+      "reading": "度"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-9",
+        "reason-12"
+      ],
+      "kind": "calc",
+      "title": "残る上下方向の力",
+      "rows": [
+        [
+          "差し引き",
+          "100% − 50% = 50%"
+        ],
+        [
+          "横向き",
+          "90°と270°"
+        ]
+      ],
+      "caption": "反対向きの力を引く",
+      "pinned_numbers": [
+        "クランク角 0°・180°",
+        "バランス率 50%"
+      ],
+      "progressive": true
+    }
+  ]
+}

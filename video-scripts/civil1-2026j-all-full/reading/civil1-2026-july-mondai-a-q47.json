@@ -1,0 +1,208 @@
+{
+  "question_id": "civil1-2026-july-mondai-a-q47",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/07/20260706d_mondaia.pdf#page=22",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/07/20260706d_seitou.pdf"
+  },
+  "original": {
+    "prompt": "鉄道の軌道における維持管理に関する記述のうち，適当でないものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "スラブ軌道は，列車通過による軌道変位が生じやすいため，日常的な保守が必要であるが，地盤沈下等が生じても軌道整備で補修できるメリットがある。"
+      },
+      {
+        "label_official": "2",
+        "text": "軌道変位の増大は，脱線事故につながる可能性があるため，定期的な検測等により，軌道変位の状態を常に把握し，不良箇所に対し速やかに適切な補修を行う。"
+      },
+      {
+        "label_official": "3",
+        "text": "レールの損傷原因は，レールの製造不良，軌道の保守不良，長期間使用による疲労，腐食等があげられ，一般的には，二つ以上の原因が競合し発生する。"
+      },
+      {
+        "label_official": "4",
+        "text": "レールの摩耗は，直線区間ではレール頭部に，また，曲線区間では曲線の外側レールに顕著に生じる。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "鉄道の軌道における維持管理に関する記述のうち、適当でないものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問47。軌道の維持管理。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "鉄道の軌道における維持管理に関する記述のうち、適当でないものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。スラブ軌道は、列車通過による軌道変位が生じやすいため、日常的な保守が必要であるが、地盤沈下等が生じても軌道整備で補修できるメリットがある。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。軌道変位の増大は、脱線事故につながる可能性があるため、定期的な検測等により、軌道変位の状態を常に把握し、不良箇所に対し速やかに適切な補修を行う。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。レールの損傷原因は、レールの製造不良、軌道の保守不良、長期間使用による疲労、腐食等があげられ、一般的には、二つ以上の原因が競合し発生する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。レールの摩耗は、直線区間ではレール頭部に、また、曲線区間では曲線の外側レールに顕著に生じる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "鉄道の軌道における維持管理に関する記述のうち、適当でないものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。スラブ軌道は、列車通過による軌道変位が生じやすいため、日常的な保守が必要であるが、地盤沈下等が生じても軌道整備で補修できるメリットがある、という選択肢です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "スラブ軌道は軌道変位が生じにくく、保守量を減らせる省力化軌道です。一方で、地盤沈下などが起きると軌道整備だけでは補修が難しい。記述はこの長所と短所を逆にしているため、適当でない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。正しい記述です。軌道変位が大きくなると列車の走行安全性が損なわれ、脱線につながるおそれがある。定期的な検測で状態を把握し、不良箇所は速やかに補修する必要がある。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。正しい記述です。レール損傷の原因には、製造不良、保守不良、長期使用による疲労、腐食などがある。実際には、単一の原因よりも複数の要因が重なって発生することが多い。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。正しい記述です。直線区間ではレール頭部が上から摩耗する。曲線区間では遠心力により車輪のフランジが外側レールに強く当たるため、外側レールの摩耗が顕著になる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "記述はこの長所と短所を逆にしているため、適当でない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "スラブ軌道は，列車通過による軌道変位が生じやすいため，日常的な保守が必要であるが，地盤沈下等が生じても軌道整備で補修できるメリットがある。",
+      "error_span": "スラブ軌道は，列車通過による軌道変位が生じやすいため，日常的な保守が必要であるが，地盤沈下等が生じても軌道整備で補修できるメリットがある。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "軌道変位の増大は，脱線事故につながる可能性があるため，定期的な検測等により，軌道変位の状態を常に把握し，不良箇所に対し速やかに適切な補修を行う。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "レールの損傷原因は，レールの製造不良，軌道の保守不良，長期間使用による疲労，腐食等があげられ，一般的には，二つ以上の原因が競合し発生する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "レールの摩耗は，直線区間ではレール頭部に，また，曲線区間では曲線の外側レールに顕著に生じる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    }
+  ]
+}

@@ -1,0 +1,303 @@
+{
+  "question_id": "gijutsushi1-information-2025-annual-senmon-q2",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.engineer.or.jp/c_topics/011/attached/attach_11458_7.pdf",
+    "answer_url": "https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf#page=18"
+  },
+  "original": {
+    "prompt": "以下に示すアロー・ダイアグラム（PERT図）で表されるプロジェクトを考える。このプロジェクトを最早で完了するために，作業時間を延長できない作業の系列（クリティカルパス）として，最も適切なものはどれか。ただし，図中のd1及びd2は所要時間が0のダミー作業である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "①",
+        "text": "A→C（→d2）→F→G"
+      },
+      {
+        "label_official": "②",
+        "text": "A→C→E→G"
+      },
+      {
+        "label_official": "③",
+        "text": "B→D→F→G"
+      },
+      {
+        "label_official": "④",
+        "text": "B（→d1）→C→E→G"
+      },
+      {
+        "label_official": "⑤",
+        "text": "B（→d1）→C（→d2）→F→G"
+      }
+    ],
+    "answer_official_label": "②"
+  },
+  "ask": {
+    "text": "最早で完了するために延長できない、最も適切な作業の系列はどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問2。作業工程のアロー図。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-1",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-1",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "工程のアロー図です。結合点と作業時間を読みます。一から三へエーで六、一から二へビーで五、二から三へダミーのディー一でゼロ、三から四へシーで四です。二から五へディーで三、四から五へダミーのディー二でゼロ、四から六へイーで二、五から六へエフで一、六から七へジーで七です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アロー、ダイアグラム、パート図で表されるプロジェクトを考える。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "このプロジェクトを最早で完了するために、作業時間を延長できない作業の系列、クリティカルパスとして、最も適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ただし、ディー一及びディー二は所要時間が0のダミー作業である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[①]",
+      "say": "1番。エー、シー、ダミーのディー二、エフ、ジー。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "①"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[②]",
+      "say": "2番。エー、シー、イー、ジー。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "②"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[③]",
+      "say": "3番。ビー、ディー、エフ、ジー。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[④]",
+      "say": "4番。ビー、ダミーのディー一、シー、イー、ジー。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "④"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[⑤]",
+      "say": "5番。ビー、ダミーのディー一、シー、ダミーのディー二、エフ、ジー。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "⑤"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "最早で完了するために延長できない、最も適切な作業の系列はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[②]",
+      "say": "正解は二番。エー、シー、イー、ジーの順に通る経路です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "②"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[②]",
+      "say": "二番は、エー、シー、イー、ジーをたどる経路でした。クリティカルパスは、そこにある作業が遅れると、完成も遅れる経路です。作業エーの六、シーの四、イーの二、ジーの七を足して確認します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "②"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[②]",
+      "say": "結合点三はエーに六、ビーからの経路に五かかるので、遅い六を取ります。そこからシーで十になります。結合点六にはイーを通って十二、エフを通って十一で着くので、遅い十二を取ります。最後にジーの七を足すと十九です。途中で待ちを決めたのはエー、シー、イーなので、この経路は遅らせられません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "②"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "choices[②]",
+      "say": "同じ地点に前の作業がいくつも入るときは、最後に着く作業を待ってから次に進みます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "②"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "①",
+      "verdict": "incorrect",
+      "judgement_span": "F",
+      "error_span": "F",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "②",
+      "verdict": "correct",
+      "judgement_span": "A→C→E→G",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "③",
+      "verdict": "incorrect",
+      "judgement_span": "B→D→F→G",
+      "error_span": "B→D→F→G",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "④",
+      "verdict": "incorrect",
+      "judgement_span": "B（→d1）→C→E→G",
+      "error_span": "B（→d1）→C→E→G",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "⑤",
+      "verdict": "incorrect",
+      "judgement_span": "B（→d1）→C（→d2）→F→G",
+      "error_span": "B（→d1）→C（→d2）→F→G",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "calc",
+      "title": "最も早く終わる時刻を求める",
+      "caption": "合流点では遅いほうの到着を待つ",
+      "pinned_numbers": [
+        "作業時間 A 6・C 4・E 2・G 7",
+        "ダミーは0"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "結合点3",
+          "max(6, 5) ＝ 6"
+        ],
+        [
+          "結合点4",
+          "6 ＋ 4 ＝ 10"
+        ],
+        [
+          "結合点6",
+          "max(12, 11) ＝ 12"
+        ],
+        [
+          "完了",
+          "12 ＋ 7 ＝ 19、経路A → C → E → G"
+        ]
+      ]
+    }
+  ]
+}

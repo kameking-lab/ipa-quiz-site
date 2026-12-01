@@ -1,0 +1,410 @@
+{
+  "question_id": "radio21-riku-tech1-2026-07-engineering-a-q17",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kakomon-ai.jp/exam-library/nichimu/riku-tech1/2026-07/riku-gi-1-kogaku-a.pdf",
+    "answer_url": "https://www.kakomon-ai.jp/exam-library/nichimu/riku-tech1/2026-07/riku-gi-1-kogaku-a-kaito.pdf"
+  },
+  "original": {
+    "prompt": "次の記述は、図に示す原理的構成例のフラクショナル N 型 PLL 周波数シンセサイザの動作原理について述べたものである。\n空欄に入れるべき字句の正しい組合せを下の番号から選べ。ただし、□ は正の整数とし、□□ は □ 分周する期間を、□□□□は(□ + 1)分周する期間とする。なお、同じ記号の空欄には、同じ字句が入るものとする。\n(1)       この PLL 周波数シンセサイザは、基準周波数(位相比較周波数)fref〔Hz〕よりも細かい周波数分解能(周波数ステップ)を得ることができる。また、周期的に二つの整数値の分周比を切り替えることで、非整数による分周比を実現しており、平均のVCO の周波数 fO〔Hz〕は、fO = ( □ + 空欄A        ) fref〔Hz〕で表される。ここで空欄A         は、フラクションと呼ぶ。\n(2) 例えば、fref =10〔MHz〕、□ =5 及びフラクションの設定値を 4/10 としたとき、連続したクロック 10 サイクル中における分周器の動作は、分周比 1/5 が合計空欄B      サイクル分、分周比 1/6 が合計空欄C         サイクル分となるように制御され、見かけ上、非整数による分周比となる。また、このときの fO は、54〔MHz〕であり、分数表示のフラクションの分子を1ステップずつ変化させると、fO は 1〔MHz〕ステップずつ変化する。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "A=T_N/(T_N+T_{N+1})、B=4、C=6"
+      },
+      {
+        "label_official": "2",
+        "text": "A=T_N/(T_N+T_{N+1})、B=6、C=4"
+      },
+      {
+        "label_official": "3",
+        "text": "A=T_{N+1}/(T_N+T_{N+1})、B=4、C=6"
+      },
+      {
+        "label_official": "4",
+        "text": "A=T_{N+1}/(T_N+T_{N+1})、B=5、C=5"
+      },
+      {
+        "label_official": "5",
+        "text": "A=T_{N+1}/(T_N+T_{N+1})、B=6、C=4"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "分数分周周波数シンセサイザについて、正しいものを一つ選べ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。分数分周周波数シンセサイザ。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "フラクショナルエヌ型位相同期ループ周波数シンセサイザについて、空欄に入る正しい組合せを選べ。ただしエヌは正の整数とし、ティー添字エヌはエヌ分周の期間、ティー添字エヌ足す一はエヌ足す一分周の期間とする。同じ空欄には同じ字句が入る。一、この回路では基準周波数エフ添字レフより細かな周波数ステップを得られます。分周比を二つの整数の間で周期的に切り替え、平均で非整数の分周比を実現します。平均の電圧制御発振器の周波数は、エヌと空欄エーの和に基準周波数を掛けた値です。空欄エーをフラクションと呼びます。二、基準周波数が十メガヘルツ、エヌが五、設定フラクションが十分の四のとき、十サイクル中に五分の一の分周比は空欄ビーサイクル、六分の一の分周比は空欄シーサイクルになります。このとき出力は五十四メガヘルツで、フラクションの分子を一ずつ変えると、出力は一メガヘルツずつ変化します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "基準発振器の出力は位相比較器、低域フィルタ、電圧制御発振器の順に進みます。出力は分周器を経て位相比較器に戻り、アキュムレータで分周比をエヌとエヌ足す一に切り替えます。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。空欄エー、ティー添字エヌ割る、かっこ開く、ティー添字エヌプラスティー添字、エヌプラス1、かっこ閉じる。空欄ビー、4。空欄シー、6。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。空欄エー、ティー添字エヌ割る、かっこ開く、ティー添字エヌプラスティー添字、エヌプラス1、かっこ閉じる。空欄ビー、6。空欄シー、4。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。空欄エー、ティー添字、エヌプラス1、割る、かっこ開く、ティー添字エヌプラスティー添字、エヌプラス1、かっこ閉じる。空欄ビー、4。空欄シー、6。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。空欄エー、ティー添字、エヌプラス1、割る、かっこ開く、ティー添字エヌプラスティー添字、エヌプラス1、かっこ閉じる。空欄ビー、5。空欄シー、5。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。空欄エー、ティー添字、エヌプラス1、割る、かっこ開く、ティー添字エヌプラスティー添字、エヌプラス1、かっこ閉じる。空欄ビー、6。空欄シー、4。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "分数分周周波数シンセサイザについて、正しいものを一つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-11",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。6分周にする割合が4割なので、5分周を6回、6分周を4回行います。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "エヌ足す1の期間の割合、6回、4回です。基準は10メガヘルツ、エヌは5です。フラクションは、5より1大きい分周の設定を使う時間の割合です。10回のうち4回を6分周にし、残り6回を5分周にします。平均は5.4で、基準の10メガヘルツを掛けると54メガヘルツです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "エヌの期間の割合で4回と6回です。割合は大きい側の分周に使い、5分周は6回です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "エヌの期間の割合で6回と4回です。回数は合いますが、フラクションはエヌ足す1のほうを使う割合です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "エヌ足す1の割合で4回と6回です。式は合いますが、大きい側が4回なので回数が逆です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "エヌ足す1の割合で5回ずつです。半分ずつだと平均5.5で、出力は55メガヘルツです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-17",
+      "role": "summary",
+      "source_ref": "choices[5]",
+      "say": "2つの整数の設定を切り替えます。大きい分周比を使う割合を変えると、平均が整数の間の値になります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "A=T_N/(T_N+T_{N+1})、B=4、C=6",
+      "error_span": "A=T_N/(T_N+T_{N+1})、B=4、C=6",
+      "reason_mode": "brief",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "A=T_N/(T_N+T_{N+1})、B=6、C=4",
+      "error_span": "A=T_N/(T_N+T_{N+1})、B=6、C=4",
+      "reason_mode": "brief",
+      "covered_by": "reason-14"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "A=T_{N+1}/(T_N+T_{N+1})、B=4、C=6",
+      "error_span": "A=T_{N+1}/(T_N+T_{N+1})、B=4、C=6",
+      "reason_mode": "brief",
+      "covered_by": "reason-15"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "A=T_{N+1}/(T_N+T_{N+1})、B=5、C=5",
+      "error_span": "A=T_{N+1}/(T_N+T_{N+1})、B=5、C=5",
+      "reason_mode": "brief",
+      "covered_by": "reason-16"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "A=T_{N+1}/(T_N+T_{N+1})、B=6、C=4",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "改行",
+      "meaning": "本文と記述の区切り",
+      "reading": "。"
+    },
+    {
+      "literal": "_N",
+      "meaning": "添字",
+      "reading": "添字N"
+    },
+    {
+      "literal": "T",
+      "meaning": "英字の記号または略号",
+      "reading": "ティー"
+    },
+    {
+      "literal": "N",
+      "meaning": "英字の記号または略号",
+      "reading": "エヌ"
+    },
+    {
+      "literal": "/",
+      "meaning": "除算",
+      "reading": "割る"
+    },
+    {
+      "literal": "(ティー添字エヌ+ティー_{エヌ+1})",
+      "meaning": "式の括弧の範囲",
+      "reading": "、かっこ開く、ティー添字エヌ+ティー_{エヌ+1}、かっこ閉じる、"
+    },
+    {
+      "literal": "+",
+      "meaning": "演算・比較または範囲",
+      "reading": "プラス"
+    },
+    {
+      "literal": "_",
+      "meaning": "記述の区切りまたは記号",
+      "reading": "添字"
+    },
+    {
+      "literal": "{",
+      "meaning": "書式または区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "}",
+      "meaning": "書式または区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "MHz",
+      "meaning": "この問での記号または書面参照",
+      "reading": "メガヘルツ"
+    },
+    {
+      "literal": ".",
+      "meaning": "小数点",
+      "reading": "点"
+    },
+    {
+      "literal": "(エヌ+1)",
+      "meaning": "式の括弧の範囲",
+      "reading": "、かっこ開く、エヌ+1、かっこ閉じる、"
+    },
+    {
+      "literal": "=",
+      "meaning": "演算・比較または範囲",
+      "reading": "イコール"
+    },
+    {
+      "literal": "×",
+      "meaning": "演算・比較または範囲",
+      "reading": "かける"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字の記号または略号",
+      "reading": "エー"
+    },
+    {
+      "literal": "・",
+      "meaning": "記述の区切りまたは記号",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "分数分周で54 MHz を得る",
+      "rows": [
+        [
+          "分周の配分",
+          "5分周を6回、6分周を4回"
+        ],
+        [
+          "平均分周比",
+          "(5 × 6 + 6 × 4)/10 = 5.4"
+        ],
+        [
+          "出力周波数",
+          "10 × 5.4 = 54 MHz"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "基準周波数",
+          "10 MHz"
+        ],
+        [
+          "分周の整数部 N",
+          "5"
+        ],
+        [
+          "フラクション",
+          "4/10"
+        ]
+      ]
+    }
+  ]
+}

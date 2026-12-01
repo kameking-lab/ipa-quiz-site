@@ -1,0 +1,239 @@
+{
+  "question_id": "kenchiku-setsubishi-2026-annual-am2-q5",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/bmee-2026-1st-mondai1.pdf#page=14",
+    "answer_url": "https://www.jaeic.or.jp/.assets/bmee-2026-1st-kijyun.pdf",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "建築物の防火に関する次の記述のうち、建築基準法上、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "主要構造部を準耐火構造とした3階建て、延べ面積250 m２の一戸建ての住宅においては、原則として、昇降機の昇降路の部分とその他の部分とを防火区画しなければならない。"
+      },
+      {
+        "label_official": "2",
+        "text": "準耐火建築物である5階建て、延べ面積2,000 m２の飲食店は、防火上有効な構造の防火壁又は防火床によって区画しなくてもよい。"
+      },
+      {
+        "label_official": "3",
+        "text": "患者の収容施設を有する診療所の用途に供する建築物の当該用途に供する部分で、防火上主要な間仕切壁を貫通する給水管、配電管その他の管は、原則として、防火上主要な間仕切壁との隙間を不燃材料で埋めなければならない。"
+      },
+      {
+        "label_official": "4",
+        "text": "内装の制限を受ける調理室等は、原則として、その壁及び天井の室内に面する部分の仕上げを不燃材料としなければならない。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "建築基準法上、建築物の防火規定について、誤っているものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。建築物の防火規定。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築物の防火に関する次の記述のうち、建築基準法上、誤っているものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。主要構造部を準耐火構造とした3階建て、延べ面積250平方メートルの一戸建ての住宅においては、原則として、昇降機の昇降路の部分とその他の部分とを防火区画しなければならない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。準耐火建築物である5階建て、延べ面積2000平方メートルの飲食店は、防火上有効な構造の防火壁又は防火床によって区画しなくてもよい。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。患者の収容施設を有する診療所の用途に供する建築物の当該用途に供する部分で、防火上主要な間仕切壁を貫通する給水管、配電管その他の管は、原則として、防火上主要な間仕切壁との隙間を不燃材料で埋めなければならない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。内装の制限を受ける調理室等は、原則として、その壁及び天井の室内に面する部分の仕上げを不燃材料としなければならない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築基準法上、建築物の防火規定について、誤っているものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。内装の制限を受ける調理室等は、原則として、その壁及び天井の室内に面する部分の仕上げを不燃材料としなければならない、という選択肢です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "火気使用室で内装制限を受ける壁、天井の室内側仕上げは施行令129条6項の準不燃材料が原則。常に不燃材料を要求する肢は材料区分を厳しく取り違える。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、準耐火構造の3階建て住宅では昇降機の昇降路が上下階へ煙を広げる竪穴となります。延べ250平方メートルは小規模除外に入らず、原則として竪穴区画を要する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、建築基準法26条の大規模建築物の防火壁、防火床規定は耐火建築物、準耐火建築物等に適用しない。準耐火建築物である本件飲食店はこの区画が不要。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、診療所の防火上主要な間仕切壁を管が貫通する箇所は、管と壁の隙間を不燃材料で埋めて区画の連続性を保つ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "常に不燃材料を要求する肢は材料区分を厳しく取り違える。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "主要構造部を準耐火構造とした3階建て、延べ面積250 m２の一戸建ての住宅においては、原則として、昇降機の昇降路の部分とその他の部分とを防火区画しなければならない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "準耐火建築物である5階建て、延べ面積2,000 m２の飲食店は、防火上有効な構造の防火壁又は防火床によって区画しなくてもよい。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "患者の収容施設を有する診療所の用途に供する建築物の当該用途に供する部分で、防火上主要な間仕切壁を貫通する給水管、配電管その他の管は、原則として、防火上主要な間仕切壁との隙間を不燃材料で埋めなければならない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "内装の制限を受ける調理室等は、原則として、その壁及び天井の室内に面する部分の仕上げを不燃材料としなければならない。",
+      "error_span": "内装の制限を受ける調理室等は、原則として、その壁及び天井の室内に面する部分の仕上げを不燃材料としなければならない。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m２",
+      "meaning": "この問での記号または書面参照",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": "・",
+      "meaning": "記述の区切りまたは記号",
+      "reading": "、"
+    },
+    {
+      "literal": "m²",
+      "meaning": "数値の単位",
+      "reading": "平方メートル"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "常に不燃材料を要求する肢は材料区分を厳しく取り違える。",
+      "source": "https://laws.e-gov.go.jp/law/325AC0000000201?occasion_date=20260101"
+    }
+  ]
+}

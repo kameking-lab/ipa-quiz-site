@@ -1,0 +1,231 @@
+{
+  "question_id": "kenki2-2026-annual-第3種-q12",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://jcmanet-shiken.jp/gijutsu-kentei-shiken/wp-content/uploads/2026/06/5_2kyu_1ji_3sju_shikenmondai.pdf#page=4",
+    "answer_url": "https://jcmanet-shiken.jp/gijutsu-kentei-shiken/wp-content/uploads/2026/06/19_2kyu_1ji_seikai.pdf"
+  },
+  "original": {
+    "prompt": "モータグレーダによる除雪に関する記述として次のうち、適切でないものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "積雪深さが大きい場合は、スノープラウを装着して作業することがある。"
+      },
+      {
+        "label_official": "2",
+        "text": "除雪トラックと組み合わせて新雪除雪を行う場合は、先行車両が中央線寄りを作業する。"
+      },
+      {
+        "label_official": "3",
+        "text": "圧雪を完全に除雪するには、気温が0℃以上になってから開始すると、切削作業が容易になる。"
+      },
+      {
+        "label_official": "4",
+        "text": "新雪の場合は、一般に積雪が50cm程度まではブレードによる除雪が可能である。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "除雪について、適切でないものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。モータグレーダの除雪。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "モータグレーダによる除雪に関する記述として次のうち、適切でないものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番。積雪深さが大きい場合は、スノープラウを装着して作業することがある。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番。除雪トラックと組み合わせて新雪除雪を行う場合は、先行車両が中央線寄りを作業する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番。圧雪を完全に除雪するには、気温がゼロ度以上になってから開始すると、切削作業が容易になる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番。新雪の場合は、一般に積雪が五十センチメートル程度まではブレードによる除雪が可能である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "除雪について、適切でないものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は四番。新雪なら通常の刃で五十センチメートル程度まで除雪できる、という説明が不適切です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "四番は、新雪が五十センチ積もっても普通の刃で処理できるという文です。深いと、刃で一度に押す雪の量が増えます。この深さまで普通の刃で処理できるとはいえません。一番のスノープラウは、深い雪を押しのけるために装着する除雪用の刃です。三番は、押し固められた雪では気温が零度以上になってから切削しやすくなるという説明です。雪の固まりが緩むと刃が入りやすくなります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "雪が深いときは除雪用の装置を検討し、押し固められた雪は気温による硬さの変化を考えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "スノープラウを装着",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "除雪トラックと組み合わせて新雪除雪を行う場合は、先行車両が中央線寄りを作業する。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "気温が0℃以上",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "50cm程度まではブレードによる除雪が可能",
+      "error_span": "50cm程度まではブレードによる除雪が可能",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "℃",
+      "meaning": "単位・略号・変数の読み",
+      "reading": "度"
+    },
+    {
+      "literal": "cm",
+      "meaning": "単位・略号・変数の読み",
+      "reading": "センチメートル"
+    },
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "一番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "二番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "三番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "四番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "積雪の深さと硬さへの対応",
+      "caption": "50 cm程度を通常の刃の目安にしない",
+      "rows": [
+        [
+          "深い新雪",
+          "スノープラウを使う場合がある"
+        ],
+        [
+          "固まった雪",
+          "気温が0 °C以上になると削りやすい"
+        ]
+      ]
+    }
+  ]
+}

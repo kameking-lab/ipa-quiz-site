@@ -1,0 +1,211 @@
+{
+  "question_id": "jidosha-2026-first-2-motorcycle-q04",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_2n.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_kai.pdf",
+    "attribution": "出典：日本自動車整備振興会連合会 令和8年度第1回自動車整備技能登録試験 二級２輪自動車 No.4"
+  },
+  "original": {
+    "prompt": "エンジンの諸損失のうち、ポンプ損失に関する記述として、適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "摩擦損失と補機駆動の損失からなっており、冷却水の温度、潤滑油の粘度のほかに回転速度の影響が大きい。"
+      },
+      {
+        "label_official": "2",
+        "text": "冷却損失、排気損失、ふく射損失からなっている損失をいう。"
+      },
+      {
+        "label_official": "3",
+        "text": "燃焼ガスの排出及び混合気を吸入するための動力損失をいう。"
+      },
+      {
+        "label_official": "4",
+        "text": "燃焼ガスの熱量が冷却水や冷却空気などによって失われる損失をいう。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "エンジンの諸損失のうち、ポンプ損失に関する記述として、適切なものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。ポンプ損失。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エンジンの諸損失のうち、ポンプ損失に関する記述として、適切なものは次のうちどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。摩擦損失と補機駆動の損失からなっており、冷却水の温度、潤滑油の粘度のほかに回転速度の影響が大きい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。冷却損失、排気損失、ふく射損失からなっている損失をいう。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。燃焼ガスの排出及び混合気を吸入するための動力損失をいう。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。燃焼ガスの熱量が冷却水や冷却空気などによって失われる損失をいう。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エンジンの諸損失のうち、ポンプ損失に関する記述として、適切なものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は三番。混合気を吸い、燃焼後のガスを押し出すために使う動力です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "三番は、吸入と排気に動力を使うという説明です。ピストンは、吸気側の抵抗に逆らって混合気を吸い、排気側の抵抗に逆らってガスを押し出します。このために消費する仕事がポンプ損失です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "一番は、部品の摩擦や補機を回すのに使う仕事です。これは機械損失に入ります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "二番は、冷却や排気、放射で熱が逃げる説明です。熱の行き先に注目した損失です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "四番は、冷却系に渡る熱です。部品を冷やすときに外へ逃がすので、冷却損失と呼びます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ポンプ損失は、吸気と排気でガスを動かすために必要な仕事です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "摩擦損失と補機駆動の損失からなっており、冷却水の温度、潤滑油の粘度のほかに回転速度の影響が大きい。",
+      "error_span": "摩擦損失と補機駆動の損失からなっており、冷却水の温度、潤滑油の粘度のほかに回転速度の影響が大きい。",
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "冷却損失、排気損失、ふく射損失からなっている損失をいう。",
+      "error_span": "冷却損失、排気損失、ふく射損失からなっている損失をいう。",
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "燃焼ガスの排出及び混合気を吸入するための動力損失をいう。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "燃焼ガスの熱量が冷却水や冷却空気などによって失われる損失をいう。",
+      "error_span": "燃焼ガスの熱量が冷却水や冷却空気などによって失われる損失をいう。",
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    }
+  ]
+}

@@ -1,0 +1,270 @@
+{
+  "question_id": "jidosha-2026-first-body-q38",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_bo.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_kai.pdf",
+    "attribution": "出典：日本自動車整備振興会連合会 令和8年度第1回自動車整備技能登録試験 自動車車体 No.38"
+  },
+  "original": {
+    "prompt": "「道路運送車両法」の目的を定めた「道路運送車両法第1条」について、（イ）から（ハ）に当てはまるものとして、下の組み合わせのうち、適切なものはどれか。",
+    "conditions": [
+      "この法律は、道路運送車両に関し、所有権についての（イ）等を行い、並びに安全性の確保及び（ロ）の防止その他の環境の保全並びに整備についての技術の向上を図り、併せて自動車の整備事業の健全な発達に資することにより、公共の（ハ）を増進することを目的とする。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "（イ）公証／（ロ）事故／（ハ）利益"
+      },
+      {
+        "label_official": "2",
+        "text": "（イ）公証／（ロ）公害／（ハ）福祉"
+      },
+      {
+        "label_official": "3",
+        "text": "（イ）証明／（ロ）事故／（ハ）福祉"
+      },
+      {
+        "label_official": "4",
+        "text": "（イ）証明／（ロ）公害／（ハ）利益"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "道路運送車両法第1条の目的に関し、空欄の適切な組み合わせはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問38。道路運送車両法の目的。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "道路運送車両法、の目的を定めた、道路運送車両法第1条、について、空欄いから空欄はに当てはまるものとして、適切なものはどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "この法律は、道路運送車両に関し、所有権についての空欄い等を行い、並びに安全性の確保及び空欄ろの防止その他の環境の保全並びに整備についての技術の向上を図り、併せて自動車の整備事業の健全な発達に資することにより、公共の空欄はを増進することを目的とする。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。空欄い公証、空欄ろ事故、空欄は利益。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。空欄い公証、空欄ろ公害、空欄は福祉。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。空欄い証明、空欄ろ事故、空欄は福祉。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。空欄い証明、空欄ろ公害、空欄は利益。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "道路運送車両法第1条の目的に関し、空欄の適切な組み合わせはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は二番。イは公証、ロは公害、ハは福祉です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "二番は「公証、公害、福祉」でした。公証は、車の所有権を公の手続で明らかにすることです。法律には、安全の確保と、公害を防ぐことも含まれます。それらを通じて、社会全体の利益や生活に当たる公共の福祉を高めるとしています。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "一番は「公証、事故、利益」でした。所有権の公証は合いますが、残り二つは公害の防止、公共の福祉です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "三番は「証明、事故、福祉」でした。公共の福祉は合いますが、所有権は公証で、防止するものは公害です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "四番は「証明、公害、利益」でした。公害は合います。残る二つは公証と福祉です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "この法律の第一条では、所有権の公証、公害の防止、公共の福祉を対応させます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "（イ）公証／（ロ）事故／（ハ）利益",
+      "error_span": "（イ）公証／（ロ）事故／（ハ）利益",
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "（イ）公証／（ロ）公害／（ハ）福祉",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "（イ）証明／（ロ）事故／（ハ）福祉",
+      "error_span": "（イ）証明／（ロ）事故／（ハ）福祉",
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "（イ）証明／（ロ）公害／（ハ）利益",
+      "error_span": "（イ）証明／（ロ）公害／（ハ）利益",
+      "reason_mode": "brief",
+      "covered_by": "reason-13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "（イ）",
+      "meaning": "空欄または記述のラベル",
+      "reading": "空欄い"
+    },
+    {
+      "literal": "（ハ）",
+      "meaning": "空欄または記述のラベル",
+      "reading": "空欄は"
+    },
+    {
+      "literal": "（ロ）",
+      "meaning": "空欄または記述のラベル",
+      "reading": "空欄ろ"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "第1条の語句は、所有権についての公証、公害の防止、公共の福祉、です。",
+      "source": "https://laws.e-gov.go.jp/law/326AC0000000185"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "table",
+      "title": "道路運送車両法第1条の用語",
+      "rows": [
+        [
+          "所有権",
+          "公証"
+        ],
+        [
+          "環境",
+          "公害の防止"
+        ],
+        [
+          "目的",
+          "公共の福祉を増進"
+        ]
+      ],
+      "caption": "空欄は条文の語句で判断"
+    }
+  ]
+}

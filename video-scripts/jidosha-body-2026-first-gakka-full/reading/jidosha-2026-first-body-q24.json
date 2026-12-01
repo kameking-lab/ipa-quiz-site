@@ -1,0 +1,242 @@
+{
+  "question_id": "jidosha-2026-first-body-q24",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_bo.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_kai.pdf",
+    "attribution": "出典：日本自動車整備振興会連合会 令和8年度第1回自動車整備技能登録試験 自動車車体 No.24"
+  },
+  "original": {
+    "prompt": "ガス溶接に関する記述として、適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "アセチレン・ガスの出し過ぎにより不完全燃焼を起こし、黒い煙を出して燃える炎の状態を炭化炎という。"
+      },
+      {
+        "label_official": "2",
+        "text": "標準炎の状態からさらに酸素を加えると炎の長さは縮まり、中心の白点は丸くくっきりと輝く。この状態を過酸化炎という。"
+      },
+      {
+        "label_official": "3",
+        "text": "燃焼させたときの温度が一番高いのは、アセチレン・ガスと酸素を1対1の混合比で供給したときで、炎のダーク・ブルー（溶接帯）の部分の温度は約2,800℃に達する。"
+      },
+      {
+        "label_official": "4",
+        "text": "炭化炎の状態から、さらに酸素の供給を増やしていくと、内側の白点がより短く、鋭くなり、炎の色は暗い紫色となる。この状態を標準炎という。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "ガス溶接に関する記述として、適切なものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。ガス溶接の炎。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ガス溶接に関する記述として、適切なものは次のうちどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。アセチレンガスの出し過ぎにより不完全燃焼を起こし、黒い煙を出して燃える炎の状態を炭化炎という。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。標準炎の状態からさらに酸素を加えると炎の長さは縮まり、中心の白点は丸くくっきりと輝く。この状態を過酸化炎という。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。燃焼させたときの温度が一番高いのは、アセチレンガスと酸素を1対1の混合比で供給したときで、炎のダークブルー、溶接帯、の部分の温度は約2800度に達する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。炭化炎の状態から、さらに酸素の供給を増やしていくと、内側の白点がより短く、鋭くなり、炎の色は暗い紫色となる。この状態を標準炎という。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ガス溶接に関する記述として、適切なものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は一番。アセチレンが多過ぎて黒い煙を出す炎は、炭化炎です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "一番は「アセチレンが多過ぎると不完全燃焼し、黒い煙が出る炭化炎になる」でした。燃料に対して酸素が足りないと、燃え切らず、炭素の細かい粒が出ます。そのため黒っぽい煙が見えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "二番は「酸素が多い過酸化炎の白い部分は丸くなる」でした。過酸化炎では、白い炎心は短く鋭くなります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "三番は「一対一の標準炎の溶接帯は約二千八百度」でした。混合比の説明は合いますが、設問の溶接帯の温度は約三千二百度です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "四番は「短く鋭い炎心は標準炎」でした。酸素を増やし過ぎた過酸化炎の特徴です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "燃料が多過ぎると炭化炎になり、酸素が多過ぎると短く鋭い過酸化炎になります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "黒い煙を出して燃える炎の状態を炭化炎",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "標準炎の状態からさらに酸素を加えると炎の長さは縮まり、中心の白点は丸くくっきりと輝く。この状態を過酸化炎という。",
+      "error_span": "標準炎の状態からさらに酸素を加えると炎の長さは縮まり、中心の白点は丸くくっきりと輝く。この状態を過酸化炎という。",
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "燃焼させたときの温度が一番高いのは、アセチレン・ガスと酸素を1対1の混合比で供給したときで、炎のダーク・ブルー（溶接帯）の部分の温度は約2,800℃に達する。",
+      "error_span": "燃焼させたときの温度が一番高いのは、アセチレン・ガスと酸素を1対1の混合比で供給したときで、炎のダーク・ブルー（溶接帯）の部分の温度は約2,800℃に達する。",
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "炭化炎の状態から、さらに酸素の供給を増やしていくと、内側の白点がより短く、鋭くなり、炎の色は暗い紫色となる。この状態を標準炎という。",
+      "error_span": "炭化炎の状態から、さらに酸素の供給を増やしていくと、内側の白点がより短く、鋭くなり、炎の色は暗い紫色となる。この状態を標準炎という。",
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "℃",
+      "meaning": "単位・略号・用語の読み",
+      "reading": "度"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-9",
+        "reason-10",
+        "reason-11",
+        "reason-12"
+      ],
+      "kind": "compare",
+      "title": "ガス溶接の炎を見分ける",
+      "rows": [
+        [
+          "炭化炎",
+          "燃料が多く、黒い煙が出る"
+        ],
+        [
+          "過酸化炎",
+          "酸素が多く、炎心が短く鋭い"
+        ]
+      ],
+      "caption": "ガスの比率で燃え方が変わる"
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "question_id": "futsu-senban3-2025-late-gakka-a-026",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-2-D02-%E6%A9%9F%E6%A2%B0%E5%8A%A0%E5%B7%A5%EF%BC%88%E6%99%AE%E9%80%9A%E6%97%8B%E7%9B%A4%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=4",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-2-D02-%E6%A9%9F%E6%A2%B0%E5%8A%A0%E5%B7%A5%EF%BC%88%E6%99%AE%E9%80%9A%E6%97%8B%E7%9B%A4%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "日本産業規格(JIS)によれば、リーマは、あらかじめあけられた穴を正確に仕上げ、同時に滑らかな仕上げ面を得ようとする場合に用いる工具である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "この記述は正しいか、誤りか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問26。リーマの加工。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "日本産業規格、ジス、によれば、リーマは、あらかじめあけられた穴を正確に仕上げ、同時に滑らかな仕上げ面を得ようとする場合に用いる工具である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいか、誤りか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる。リーマは、すでに開けた穴の大きさと内側の滑らかさを整える工具です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[○]",
+      "say": "「リーマは先に開けた穴を正確で滑らかにする」という文は正しいです。下穴を開けた後、リーマの刃で内側を少しだけ削ります。少しずつ削ることで、穴の直径をそろえ、内壁に残った粗さも減らせます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "choices[○]",
+      "say": "穴加工は、最初に穴を開ける工具と、できた穴を正確に仕上げる工具を使い分けます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "あらかじめあけられた穴を正確に仕上げ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "あらかじめあけられた穴を正確に仕上げ",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "JIS",
+      "meaning": "原文の記号または技術表記",
+      "reading": "ジス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "リーマで穴を仕上げる順番",
+      "caption": "すでに開いている穴に使う工具",
+      "rows": [
+        [
+          "先に",
+          "ドリルなどで下穴を開ける"
+        ],
+        [
+          "後から",
+          "リーマで内壁を少量削る"
+        ],
+        [
+          "仕上がり",
+          "穴の寸法と滑らかさを整える"
+        ]
+      ]
+    }
+  ]
+}

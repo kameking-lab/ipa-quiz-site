@@ -1,0 +1,308 @@
+{
+  "question_id": "jokaso-setsubishi-2026-annual-gakka-q27",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jeces.or.jp/files/libs/4387/202607140947083453.pdf",
+    "answer_url": "https://www.jeces.or.jp/files/libs/4388/202607140947168145.pdf"
+  },
+  "original": {
+    "prompt": "下図のネットワーク工程表において、作業Ａの所要日数が2日、作業Ｂの所要日数が2日、作業Ｃの所要日数が1日それぞれ遅れた場合の、全体の所要工期の遅れ日数（日）として、正しいものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1"
+      },
+      {
+        "label_official": "2",
+        "text": "2"
+      },
+      {
+        "label_official": "3",
+        "text": "3"
+      },
+      {
+        "label_official": "4",
+        "text": "4"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "全体の工期の遅れとして、正しい日数はどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問27。工程の所要日数。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "作業エーからアイまでのネットワーク工程表において、作業エーの所要日数が2日、作業ビーの所要日数が2日、作業シーの所要日数が1日それぞれ遅れた場合の、全体の所要工期の遅れ日数、日、として、正しいものは次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "工程表の開始は節点一、終了は節点八です。一から四はエーで八日、四から八はエフで十日。一から三はビーで三日、三から五はディーで六日、五から六はジーで四日、六から八はエイチで四日。一から二はシーで七日、二から七はイーで六日、七から八はアイで六日。ダミー作業は二から三、四から五、六から七です。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。1日。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。2日。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。3日。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。4日。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "全体の工期の遅れとして、正しい日数はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-10",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。工事全体の遅れは1日です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "遅れは1日です。エーとビーは各2日、シーは1日増えます。工期は、開始から終了まで一番長くかかる経路で決まります。変更前の最長経路は、シー7日、ディー6日、ジー4日、アイ6日で23日です。変更後も同じ経路が最長で、シーの1日を足して24日です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2日です。エーとビーはそれぞれ2日増えますが、その経路で全体の終了時刻が決まるかを確かめます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3日です。複数の枝を通る遅れをまとめて足すと、同時に進む期間を二重に数えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4日です。エーとビーの増加を足しても、並行する経路の所要日数にはなりません。終了節点で比較すると23日から24日です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "並行して進む作業の遅れは、まとめて足しません。変更前と変更後で、最後の節点に着く時刻を比べます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "1",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "2",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "3",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "4",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-14"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "下図のネットワーク工程表において",
+      "meaning": "この問での記号または書面参照",
+      "reading": "作業エーからアイまでのネットワーク工程表において"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字の記号または略号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字の記号または略号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字の記号または略号",
+      "reading": "シー"
+    },
+    {
+      "literal": "（",
+      "meaning": "書式または区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "）",
+      "meaning": "書式または区切り",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "calc",
+      "title": "ネットワーク工程の全体の遅れ",
+      "rows": [
+        [
+          "変更前の最長",
+          "7 + 6 + 4 + 6 = 23日"
+        ],
+        [
+          "変更後の最長",
+          "8 + 6 + 4 + 6 = 24日"
+        ],
+        [
+          "工期の遅れ",
+          "24 − 23 = 1日"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "A の増加",
+          "2日"
+        ],
+        [
+          "B の増加",
+          "2日"
+        ],
+        [
+          "C の増加",
+          "1日"
+        ]
+      ]
+    }
+  ]
+}

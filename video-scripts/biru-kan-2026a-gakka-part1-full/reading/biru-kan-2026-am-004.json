@@ -1,0 +1,236 @@
+{
+  "question_id": "biru-kan-2026-am-004",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jahmec.or.jp/kokka/shiken_pdf/2026/2026shiken_am.pdf",
+    "answer_url": "https://www.jahmec.or.jp/kokka/shiken_pdf/2026/2026kizyun_seitou.pdf"
+  },
+  "original": {
+    "prompt": "建築物衛生法に基づく特定建築物の用途に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "学校は、学校教育法に規定する学校に限らない。"
+      },
+      {
+        "label_official": "2",
+        "text": "興行場は、興行場法に規定する興行場に限る。"
+      },
+      {
+        "label_official": "3",
+        "text": "図書館は、図書館法に規定する図書館に限らない。"
+      },
+      {
+        "label_official": "4",
+        "text": "博物館は、博物館法に規定する博物館に限る。"
+      },
+      {
+        "label_official": "5",
+        "text": "旅館は、旅館業法により許可を受けた施設に限る。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "建築物衛生法に基づく特定建築物の用途に関する次の記述のうち、最も不適当なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。特定建築物の用途。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築物衛生法に基づく特定建築物の用途に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番。学校は、学校教育法に規定する学校に限らない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番。興行場は、興行場法に規定する興行場に限る。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番。図書館は、図書館法に規定する図書館に限らない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番。博物館は、博物館法に規定する博物館に限る。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "五番。旅館は、旅館業法により許可を受けた施設に限る。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築物衛生法に基づく特定建築物の用途に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は四番。博物館法に定める施設だけに限る、という説明が誤りです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "四番は、博物館法に規定する博物館だけを数えるという説明です。建築物衛生法では、博物館法の登録だけで対象を決めません。博物館に当たる用途で使う施設が対象になります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "博物館かどうかは、施設がどんな用途に使われるかで判定します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "学校は、学校教育法に規定する学校に限らない。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "興行場は、興行場法に規定する興行場に限る。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "図書館は、図書館法に規定する図書館に限らない。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "博物館法に規定する博物館に限る",
+      "error_span": "に限る",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "旅館は、旅館業法により許可を受けた施設に限る。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "一番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "二番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "三番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "四番"
+    },
+    {
+      "literal": "5",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "五番"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "設問の判定に用いた参照資料",
+      "source": "https://www.mhlw.go.jp/web/t_doc?dataId=00ta5315&dataType=1"
+    }
+  ],
+  "visuals": []
+}

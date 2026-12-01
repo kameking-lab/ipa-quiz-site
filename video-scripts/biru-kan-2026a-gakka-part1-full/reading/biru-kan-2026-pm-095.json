@@ -1,0 +1,264 @@
+{
+  "question_id": "biru-kan-2026-pm-095",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jahmec.or.jp/kokka/shiken_pdf/2026/2026shiken_pm.pdf",
+    "answer_url": "https://www.jahmec.or.jp/kokka/shiken_pdf/2026/2026kizyun_seitou.pdf"
+  },
+  "original": {
+    "prompt": "建築材料とその性質に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "強化ガラスの強度は、通常の板ガラスの3~5倍である。"
+      },
+      {
+        "label_official": "2",
+        "text": "大理石は、雨水に曝されると風化する。"
+      },
+      {
+        "label_official": "3",
+        "text": "多孔質系断熱材の熱伝導率は、一般に繊維質系断熱材よりも小さい。"
+      },
+      {
+        "label_official": "4",
+        "text": "コンクリートの引張強度は、圧縮強度の10%程度である。"
+      },
+      {
+        "label_official": "5",
+        "text": "鋼材の降伏強さは、一般に応力ーひずみ曲線の最大強さとして求められる。"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "建築材料とその性質に関する次の記述のうち、最も不適当なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問95。建築材料の性質。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築材料とその性質に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番。強化ガラスの強度は、通常の板ガラスの三から五倍である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番。大理石は、雨水に曝されると風化する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番。多孔質系断熱材の熱伝導率は、一般に繊維質系断熱材よりも小さい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番。コンクリートの引張強度は、圧縮強度の十パーセント程度である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "五番。鋼材の降伏強さは、一般に応力ーひずみ曲線の最大強さとして求められる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築材料とその性質に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は五番。応力とひずみの曲線で一番高い値は、降伏強さではなく引張強さです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "鋼材を引っ張って、力を抜いても伸びが残る変形が進み始めるところが降伏です。そこから引っ張り続けた試験で、応力が最も大きくなった値を引張強さと呼びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "choices[5]",
+      "say": "変形がもとに戻らなくなる始まりと、引っ張る試験で記録した最大の強さを区別します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "強化ガラスの強度は、通常の板ガラスの3~5倍である。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "大理石は、雨水に曝されると風化する。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "多孔質系断熱材の熱伝導率は、一般に繊維質系断熱材よりも小さい。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "コンクリートの引張強度は、圧縮強度の10%程度である。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "応力ーひずみ曲線の最大",
+      "error_span": "最大",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "3~5",
+      "meaning": "数値の範囲",
+      "reading": "三から五"
+    },
+    {
+      "literal": "%",
+      "meaning": "演算・範囲・単位を示す記号",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "応力-ひずみ",
+      "meaning": "式または規格の読み",
+      "reading": "応力ひずみ"
+    },
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "一番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "二番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "三番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "四番"
+    },
+    {
+      "literal": "5",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "五番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "鋼材の降伏強さと引張強さ",
+      "caption": "曲線のどの場所を指すかを見る",
+      "rows": [
+        [
+          "降伏強さ",
+          "元に戻らない変形が進み始めるときの応力"
+        ],
+        [
+          "引張強さ",
+          "試験中の応力の最大値"
+        ]
+      ]
+    }
+  ]
+}

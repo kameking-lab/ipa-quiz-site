@@ -1,0 +1,331 @@
+{
+  "question_id": "gijutsushi1-information-2025-annual-senmon-q29",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.engineer.or.jp/c_topics/011/attached/attach_11458_7.pdf",
+    "answer_url": "https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf#page=18"
+  },
+  "original": {
+    "prompt": "ある会社ではクラスBのネットワークアドレスが割り当てられている。この会社には500の組織があり，各組織は100台の端末を接続する必要がある。割り当てられたネットワークアドレスを分割して，各組織に1つずつサブネットワークアドレスを割り当てるとき，サブネットマスクとして，最も適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "①",
+        "text": "255.255.0.0"
+      },
+      {
+        "label_official": "②",
+        "text": "255.255.192.0"
+      },
+      {
+        "label_official": "③",
+        "text": "255.255.255.0"
+      },
+      {
+        "label_official": "④",
+        "text": "255.255.255.128"
+      },
+      {
+        "label_official": "⑤",
+        "text": "255.255.255.192"
+      }
+    ],
+    "answer_official_label": "④"
+  },
+  "ask": {
+    "text": "500の組織に各100台を収容するサブネットマスクとして、最も適切なものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問29。サブネットの設計。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある会社ではクラスビーのネットワークアドレスが割り当てられている。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "この会社には500の組織があり、各組織は100台の端末を接続する必要がある。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "割り当てられたネットワークアドレスを分割して、各組織に1つずつサブネットワークアドレスを割り当てるとき、サブネットマスクとして、最も適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[①]",
+      "say": "1番。255ドット255ドット0ドット0。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "①"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[②]",
+      "say": "2番。255ドット255ドット192ドット0。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "②"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[③]",
+      "say": "3番。255ドット255ドット255ドット0。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[④]",
+      "say": "4番。255ドット255ドット255ドット128。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "④"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[⑤]",
+      "say": "5番。255ドット255ドット255ドット192。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "⑤"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "500の組織に各100台を収容するサブネットマスクとして、最も適切なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[④]",
+      "say": "正解は四番。マスクは、二五五、二五五、二五五、一二八です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "④"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[④]",
+      "say": "四番のマスクを求めます。条件は、三十二ビットのアドレスで、クラスビーの最初の十六ビットが固定です。組織が五百あり、各組織には百台の機器があります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "④"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[④]",
+      "say": "まず機器用の桁を考えます。六ビットでは二の六乗の六十四通りなので足りません。七ビットなら百二十八通りあります。ネットワーク自体を示す番号と、一斉送信用の番号を除き、百二十六台に割り当てられます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "④"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[④]",
+      "say": "残る十六ビットのうち、七を機器に使うので、組織を分ける桁は九ビットです。二の九乗は五百十二で、五百組織に足ります。固定の十六と九を足して二十五ビット。最初の三組は全て一で二五五、最後は先頭だけが一で一二八です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "④"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "choices[④]",
+      "say": "サブネットを分けるには、一組織の端末数と、割り当てる組織数の両方を満たす桁数を選びます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "④"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "①",
+      "verdict": "incorrect",
+      "judgement_span": "255.255.0.0",
+      "error_span": "255.255.0.0",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "②",
+      "verdict": "incorrect",
+      "judgement_span": "255.255.192.0",
+      "error_span": "255.255.192.0",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "③",
+      "verdict": "incorrect",
+      "judgement_span": "255.255.255.0",
+      "error_span": "255.255.255.0",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "④",
+      "verdict": "correct",
+      "judgement_span": "255.255.255.128",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "⑤",
+      "verdict": "incorrect",
+      "judgement_span": "255.255.255.192",
+      "error_span": "255.255.255.192",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "B",
+      "meaning": "原文の記号または技術表記",
+      "reading": "ビー"
+    },
+    {
+      "literal": "255.255.0.0",
+      "meaning": "原文の記号または技術表記",
+      "reading": "255ドット255ドット0ドット0"
+    },
+    {
+      "literal": "255.255.192.0",
+      "meaning": "原文の記号または技術表記",
+      "reading": "255ドット255ドット192ドット0"
+    },
+    {
+      "literal": "255.255.255.0",
+      "meaning": "原文の記号または技術表記",
+      "reading": "255ドット255ドット255ドット0"
+    },
+    {
+      "literal": "255.255.255.128",
+      "meaning": "原文の記号または技術表記",
+      "reading": "255ドット255ドット255ドット128"
+    },
+    {
+      "literal": "255.255.255.192",
+      "meaning": "原文の記号または技術表記",
+      "reading": "255ドット255ドット255ドット192"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "calc",
+      "title": "500組織・各100台を割り当てる",
+      "caption": "組織用と端末用の桁を両方確認",
+      "pinned_numbers": [
+        "IPv4 32ビット",
+        "クラスBの固定部分 16ビット",
+        "500組織",
+        "各100台"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "端末に必要",
+          "7ビットで2⁷ − 2 ＝ 126台"
+        ],
+        [
+          "組織の番号",
+          "16 − 7 ＝ 9ビット、2⁹ ＝ 512組織"
+        ],
+        [
+          "固定部分と組織用",
+          "16 ＋ 9 ＝ 25ビット"
+        ],
+        [
+          "マスク",
+          "255.255.255.128"
+        ]
+      ]
+    }
+  ]
+}

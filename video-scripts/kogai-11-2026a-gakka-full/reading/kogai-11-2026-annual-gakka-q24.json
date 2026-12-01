@@ -1,0 +1,271 @@
+{
+  "question_id": "kogai-11-2026-annual-gakka-q24",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R08_11.pdf",
+    "answer_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "周波数16 Hz の鉛直方向の正弦振動があり，変位振幅が280 μm であるとき， 振動レベルは約何dB か。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "91"
+      },
+      {
+        "label_official": "2",
+        "text": "94"
+      },
+      {
+        "label_official": "3",
+        "text": "97"
+      },
+      {
+        "label_official": "4",
+        "text": "100"
+      },
+      {
+        "label_official": "5",
+        "text": "103"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "十六ヘルツ、変位振幅二百八十マイクロメートルの鉛直正弦振動は約何デシベルか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問二十四。正弦振動の振動レベル。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "周波数十六ヘルツの鉛直方向の正弦振動があり、変位振幅が二百八十マイクロメートルであるとき、振動レベルは約何デシベルか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番。九十一。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番。九十四。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番。九十七。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番。百。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "五番。百三。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "十六ヘルツ、変位振幅二百八十マイクロメートルの鉛直正弦振動は約何デシベルか。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は四番。振動レベルは約百デシベルです。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "四番は「百デシベル」でした。条件は上下に一秒十六回揺れ、中心からの変位が二百八十マイクロメートルです。変位をメートルに直し、二パイに十六を掛けます。その結果を二乗して、メートルで表した変位に掛けます。すると加速度の最大値は、毎秒毎秒約二点八三メートルです。ルート二で割って、実効値を約二点ゼロと求めます。実効値とは、揺れの強さを表す平均的な値です。基準加速度との比をレベルにすると約百六デシベルです。十六ヘルツの上下方向の補正で約六を引くと、約百デシベルです。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "揺れ幅から加速度を求めて実効値に直し、レベルにしてから周波数補正を加えます。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "91",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "94",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "97",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "100",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "103",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Hz",
+      "meaning": "単位",
+      "reading": "ヘルツ"
+    },
+    {
+      "literal": "μm",
+      "meaning": "記号、略語または単位の読み",
+      "reading": "マイクロメートル"
+    },
+    {
+      "literal": "dB",
+      "meaning": "記号、略語または単位の読み",
+      "reading": "デシベル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "上下方向の正弦振動のレベル",
+      "rows": [
+        [
+          "加速度振幅",
+          "(2π × 16)² × 0.000280 ≈ 2.83 m/s²"
+        ],
+        [
+          "実効値",
+          "2.83 ÷ √2 ≈ 2.00 m/s²"
+        ],
+        [
+          "加速度レベル",
+          "20 log₁₀(2.00 ÷ 10⁻⁵) ≈ 106 dB"
+        ],
+        [
+          "振動レベル",
+          "106 − 約6 → 約100 dB"
+        ]
+      ],
+      "caption": "加速度の実効値を使い、上下方向で補正",
+      "pinned_numbers": [
+        "周波数 16 Hz",
+        "変位振幅 280 μm",
+        "基準加速度 10⁻⁵ m/s²"
+      ],
+      "progressive": true
+    }
+  ]
+}

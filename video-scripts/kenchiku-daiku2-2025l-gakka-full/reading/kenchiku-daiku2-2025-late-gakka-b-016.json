@@ -1,0 +1,254 @@
+{
+  "question_id": "kenchiku-daiku2-2025-late-gakka-b-016",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://kentei.javada.or.jp/pdf/R07%2D2%2DB42%2D%E5%BB%BA%E7%AF%89%E5%A4%A7%E5%B7%A5%EF%BC%88%E5%A4%A7%E5%B7%A5%E5%B7%A5%E4%BA%8B%E4%BD%9C%E6%A5%AD%EF%BC%89%2D2%E7%B4%9A%2D%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C%2Epdf#page=8",
+    "answer_url": "https://kentei.javada.or.jp/pdf/R07%2D2%2DB42%2D%E5%BB%BA%E7%AF%89%E5%A4%A7%E5%B7%A5%EF%BC%88%E5%A4%A7%E5%B7%A5%E5%B7%A5%E4%BA%8B%E4%BD%9C%E6%A5%AD%EF%BC%89%2D2%E7%B4%9A%2D%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8%2Epdf"
+  },
+  "original": {
+    "prompt": "木造2階建ての建方の順序として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "土台 → 1階軸組 → 2階軸組 → 小屋組 → 仮筋かい"
+      },
+      {
+        "label_official": "ロ",
+        "text": "土台 → 1階軸組 → 仮筋かい → 2階軸組 → 小屋組"
+      },
+      {
+        "label_official": "ハ",
+        "text": "土台 → 1階軸組 → 小屋組 → 2階軸組 → 仮筋かい"
+      },
+      {
+        "label_official": "ニ",
+        "text": "土台 → 1階軸組 → 小屋組 → 仮筋かい → 2階軸組"
+      }
+    ],
+    "answer_official_label": "ロ"
+  },
+  "ask": {
+    "text": "木造2階建ての建方の順序として、適切なものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問41。木造二階建ての建方。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "木造2階建ての建方の順序として、適切なものはどれか。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、土台、次に、1階軸組、次に、2階軸組、次に、小屋組、次に、仮筋かい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ、土台、次に、1階軸組、次に、仮筋かい、次に、2階軸組、次に、小屋組。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ、土台、次に、1階軸組、次に、小屋組、次に、2階軸組、次に、仮筋かい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ、土台、次に、1階軸組、次に、小屋組、次に、仮筋かい、次に、2階軸組。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "ask-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "木造2階建ての建方の順序として、適切なものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-08",
+      "role": "reveal",
+      "source_ref": "choices[ロ]",
+      "say": "正解は、記号ロ。土台、1階軸組、仮筋かい、2階軸組、小屋組の順です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロは、1階の骨組みを立てた後すぐに、仮筋かいを入れる順です。仮筋かいは、工事の途中の柱が横に傾かないようにする斜めの材です。下の階を固めてから上の階を建て、最後に屋根を支える小屋組を取り付けます。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは屋根の小屋組まで組んだ後で、仮筋かいを付けています。1階が固定されないまま上を組むため、補強の順が遅いです。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニは小屋組を2階より先に置いています。下から順に支えを作るので、小屋組は2階軸組の後です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "summary-12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "仮筋かいは上の階を載せる前に取り付け、建てる途中の骨組みを支えます。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "土台 → 1階軸組 → 2階軸組 → 小屋組 → 仮筋かい",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "correct",
+      "judgement_span": "土台 → 1階軸組 → 仮筋かい → 2階軸組 → 小屋組",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-09"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "土台 → 1階軸組 → 小屋組 → 2階軸組 → 仮筋かい",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-09"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "土台 → 1階軸組 → 小屋組 → 仮筋かい → 2階軸組",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "→",
+      "meaning": "順序または方向",
+      "reading": "、次に、"
+    },
+    {
+      "literal": "空白",
+      "meaning": "書式上の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "イ",
+      "meaning": "選択肢の公式ラベル",
+      "reading": "イ"
+    },
+    {
+      "literal": "ロ",
+      "meaning": "選択肢の公式ラベル",
+      "reading": "ロ"
+    },
+    {
+      "literal": "ハ",
+      "meaning": "選択肢の公式ラベル",
+      "reading": "ハ"
+    },
+    {
+      "literal": "ニ",
+      "meaning": "選択肢の公式ラベル",
+      "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "steps",
+      "title": "木造2階建ての建方",
+      "rows": [
+        [
+          "下の基準",
+          "土台"
+        ],
+        [
+          "1階",
+          "軸組を建て、仮筋かいで固める"
+        ],
+        [
+          "上の構造",
+          "2階軸組、次に小屋組"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}

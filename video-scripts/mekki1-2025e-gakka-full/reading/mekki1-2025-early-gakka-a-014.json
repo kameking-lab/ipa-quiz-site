@@ -1,0 +1,156 @@
+{
+  "question_id": "mekki1-2025-early-gakka-a-014",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B28-%E3%82%81%E3%81%A3%E3%81%8D%EF%BC%88%E9%9B%BB%E6%B0%97%E3%82%81%E3%81%A3%E3%81%8D%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B28-%E3%82%81%E3%81%A3%E3%81%8D%EF%BC%88%E9%9B%BB%E6%B0%97%E3%82%81%E3%81%A3%E3%81%8D%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "銅－亜鉛合金めっき(黄銅めっき)にシアン浴が使用されるのは、銅と亜鉛の析出電位の差を大きくするためである。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "黄銅めっきの析出電位について、記述は正しいですか。まるか、ばつか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。黄銅めっきの析出電位。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "銅、亜鉛合金めっき、黄銅めっき、にシアン浴が使用されるのは、銅と亜鉛の析出電位の差を大きくするためである。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる、正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ、誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask-05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "黄銅めっきの析出電位について、記述は正しいですか。まるか、ばつか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-06",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。銅と亜鉛の析出電位の差を大きくするという説明が誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "reason-07",
+      "role": "reason",
+      "source_ref": "choices[×]",
+      "say": "問題は、黄銅めっきで、銅と亜鉛の析出に必要な電位の差を広げるとしています。黄銅は両方が一緒に付いた合金です。溶液中で金属イオンがほかの粒子と結び付くと、析出しやすさを調整できます。この浴では、電位の差を小さくして両方を付けやすくします。",
+      "transform_codes": [],
+      "choice_label": "×"
+    },
+    {
+      "id": "summary-08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "一緒にめっきするには、片方だけが先に付くような電位の差を小さくします。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "銅と亜鉛の析出電位の差を大きくする",
+      "error_span": "銅と亜鉛の析出電位の差を大きくする",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-07"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "銅と亜鉛の析出電位の差を大きくする",
+      "error_span": "銅と亜鉛の析出電位の差を大きくする",
+      "reason_mode": "detailed",
+      "covered_by": "reason-07"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "-",
+      "meaning": "記号の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "（…）",
+      "meaning": "補足、または式のまとまり",
+      "reading": "、黄銅めっき、"
+    },
+    {
+      "literal": "（○）",
+      "meaning": "真偽の記号",
+      "reading": "、まる"
+    },
+    {
+      "literal": "○",
+      "meaning": "選択肢の公式ラベル",
+      "reading": "まる"
+    },
+    {
+      "literal": "（×）",
+      "meaning": "真偽の記号",
+      "reading": "、ばつ"
+    },
+    {
+      "literal": "×",
+      "meaning": "選択肢の公式ラベル",
+      "reading": "ばつ"
+    }
+  ]
+}

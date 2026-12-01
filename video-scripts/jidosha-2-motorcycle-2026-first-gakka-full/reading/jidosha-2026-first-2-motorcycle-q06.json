@@ -1,0 +1,240 @@
+{
+  "question_id": "jidosha-2026-first-2-motorcycle-q06",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_2n.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_kai.pdf",
+    "attribution": "出典：日本自動車整備振興会連合会 令和8年度第1回自動車整備技能登録試験 二級２輪自動車 No.6"
+  },
+  "original": {
+    "prompt": "水冷式冷却装置に関する記述として、適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "サーモスタットは、水路の切り替えや、冷却水の流量を制御することなく、エンジン内部の冷却水の温度を調整する。"
+      },
+      {
+        "label_official": "2",
+        "text": "エンジンに適温とされる冷却水の温度は、一般に約120℃とされている。"
+      },
+      {
+        "label_official": "3",
+        "text": "電動ファン用のサーモスイッチは、一般に冷却水温が低いときはスイッチ内の接点が開き、水温が上がると、ワックス又はバイメタルが熱を受けて接点が閉じるようになっている。"
+      },
+      {
+        "label_official": "4",
+        "text": "エンジンがオーバヒートする原因として、サーモスタットの不良は考えられない。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "水冷式冷却装置に関する記述として、適切なものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。水冷式冷却装置。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "水冷式冷却装置に関する記述として、適切なものは次のうちどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。サーモスタットは、水路の切り替えや、冷却水の流量を制御することなく、エンジン内部の冷却水の温度を調整する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エンジンに適温とされる冷却水の温度は、一般に約120度とされている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。電動ファン用のサーモスイッチは、一般に冷却水温が低いときはスイッチ内の接点が開き、水温が上がると、ワックス又はバイメタルが熱を受けて接点が閉じるようになっている。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エンジンがオーバヒートする原因として、サーモスタットの不良は考えられない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "水冷式冷却装置に関する記述として、適切なものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は三番。冷却水が熱くなると、サーモスイッチの接点が閉じて電動ファンが回ります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "三番は、冷たいときには接点が開き、温度が上がると閉じるという説明です。熱でワックスが膨らむか、異なる金属を貼り合わせたバイメタルが反ると、スイッチが入りファンが送風します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "一番は、サーモスタットが冷却水の流れを調整するという説明です。水温によってラジエータに向かう通路を開け閉めします。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "二番は、通常の適正水温を約百二十度とする説明です。一般的な正常運転時の冷却水温としては高すぎます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "四番は、サーモスタットの固着で過熱する場合です。閉じたままになると、ラジエータに熱を運べません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "サーモスタットは水路を、サーモスイッチは電動ファンの回路を切り替えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "サーモスタットは、水路の切り替えや、冷却水の流量を制御することなく、エンジン内部の冷却水の温度を調整する。",
+      "error_span": "サーモスタットは、水路の切り替えや、冷却水の流量を制御することなく、エンジン内部の冷却水の温度を調整する。",
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "エンジンに適温とされる冷却水の温度は、一般に約120℃とされている。",
+      "error_span": "エンジンに適温とされる冷却水の温度は、一般に約120℃とされている。",
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "電動ファン用のサーモスイッチは、一般に冷却水温が低いときはスイッチ内の接点が開き、水温が上がると、ワックス又はバイメタルが熱を受けて接点が閉じるようになっている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "エンジンがオーバヒートする原因として、サーモスタットの不良は考えられない。",
+      "error_span": "エンジンがオーバヒートする原因として、サーモスタットの不良は考えられない。",
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "℃",
+      "meaning": "単位・略号・用語の読み",
+      "reading": "度"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-9",
+        "reason-10"
+      ],
+      "kind": "compare",
+      "title": "水温で動く部品",
+      "rows": [
+        [
+          "サーモスタット",
+          "冷却水の通路を調整"
+        ],
+        [
+          "サーモスイッチ",
+          "電動ファンを起動"
+        ]
+      ],
+      "caption": "冷却の役割"
+    }
+  ]
+}

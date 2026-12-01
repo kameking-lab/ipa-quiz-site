@@ -1,0 +1,279 @@
+{
+  "question_id": "radio21-general3-2026-09-kogaku-q10",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kakomon-ai.jp/exam-library/nichimu/general3/2026-09/sogo-tu-3-kogaku.pdf",
+    "answer_url": "https://www.kakomon-ai.jp/exam-library/nichimu/general3/2026-09/sogo-tu-3-kogaku-kaito.pdf"
+  },
+  "original": {
+    "prompt": "図は、デジタル通信方式の変調及び復調の原理的な構成例を示したものである。 空欄に入れるべき字句の正しい組合せを下の番号から選べ。\nアナログ空欄A                                                  低域ﾌｨﾙﾀ       アナログ量子化空欄B         伝送路復号入力信号                                                                  (LPF)        出力信号",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "周波数変換 ／ 符号化"
+      },
+      {
+        "label_official": "2",
+        "text": "周波数変換 ／ 平衡変調"
+      },
+      {
+        "label_official": "3",
+        "text": "標本化 ／ 符号化"
+      },
+      {
+        "label_official": "4",
+        "text": "標本化 ／ 平衡変調"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "デジタル通信の変調と復調の空欄に入る正しい組合せを選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。デジタル通信の変調と復調。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "デジタル通信方式の変調と復調の構成について、空欄に入る正しい組合せを選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "アナログ入力信号は、空欄エー、量子化、空欄ビー、伝送路、復号、低域フィルタを順に通り、アナログ出力信号になります。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。空欄エー、周波数変換。空欄ビー、符号化。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。空欄エー、周波数変換。空欄ビー、平衡変調。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。空欄エー、標本化。空欄ビー、符号化。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。空欄エー、標本化。空欄ビー、平衡変調。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "デジタル通信の変調と復調の空欄に入る正しい組合せを選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-10",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。最初は標本化で時刻ごとに値を取り、量子化の後は符号化でビットにします。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "標本化と符号化です。標本化では、連続する信号から、決まった時刻ごとに値を取ります。量子化では、その値を決められた近い段階に丸めます。符号化では、その段階を0と1の並びに直して、通信路へ送ります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "周波数変換と符号化です。後半は合います。量子化の前には、時間ごとに値を取り出す標本化が必要です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "周波数変換と平衡変調です。周波数を変えても、時刻ごとの値になりません。丸めた値は符号化します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "標本化と平衡変調です。前半は合います。丸めた値を0と1で表すのは符号化です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "時間を区切り、値を丸め、その値を数字の符号にします。この順番でアナログ信号をデジタルに変えます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "周波数変換 ／ 符号化",
+      "error_span": "周波数変換 ／ 符号化",
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "周波数変換 ／ 平衡変調",
+      "error_span": "周波数変換 ／ 平衡変調",
+      "reason_mode": "brief",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "標本化 ／ 符号化",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "標本化 ／ 平衡変調",
+      "error_span": "標本化 ／ 平衡変調",
+      "reason_mode": "brief",
+      "covered_by": "reason-14"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "英字の記号または略号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字の記号または略号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "→",
+      "meaning": "演算・比較または範囲",
+      "reading": "、次いで、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "steps",
+      "title": "信号をデジタルにする3段階",
+      "rows": [
+        [
+          "標本化",
+          "一定間隔で値を取る"
+        ],
+        [
+          "量子化",
+          "値を決められた段階に丸める"
+        ],
+        [
+          "符号化",
+          "ビットの並びにする"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}

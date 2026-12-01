@@ -1,0 +1,403 @@
+{
+  "question_id": "gijutsushi1-electrical-2025-senmon-q06",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.engineer.or.jp/c_topics/011/attached/attach_11457_6.pdf",
+    "answer_url": "https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf#page=6"
+  },
+  "original": {
+    "prompt": "図のテブナン等価回路において、テブナン等価直流電圧源の電圧E_tとテブナン等価抵抗R_tを示す式の組合せとして、最も適切なものはどれか。ただしRは抵抗、Gはコンダクタンス、Eは直流電圧源電圧、Iは直流電流源電流である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "①",
+        "text": "電圧：(E+R*I)*(1+R*G)/(R*G)、抵抗：(1+R*G)/G"
+      },
+      {
+        "label_official": "②",
+        "text": "電圧：(E+R*I)/(1+R*G)、抵抗：R/(1+R*G)"
+      },
+      {
+        "label_official": "③",
+        "text": "電圧：R*(G*E+I)/(1+R*G)、抵抗：R/(1+R*G)"
+      },
+      {
+        "label_official": "④",
+        "text": "電圧：R*(G*E+I)/(1+R*G)、抵抗：(1+R*G)/G"
+      },
+      {
+        "label_official": "⑤",
+        "text": "電圧：(E+R*I)*G/(R*(1+R*G))、抵抗：G/(1+R*G)"
+      }
+    ],
+    "answer_official_label": "②"
+  },
+  "ask": {
+    "text": "等価電圧源の電圧と等価抵抗の式として、最も適切な組合せはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問6。テブナン等価回路。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-1",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-1",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "端子エーとビーの間に三つの並列枝があり、抵抗アールと電圧源イーの直列、コンダクタンスジー、ビーからエーへ向く電流源アイが接続されます。等価回路は抵抗アール添字ティーと電圧源イー添字ティーの直列です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図のテブナン等価回路において、テブナン等価直流電圧源の電圧イー添字ティーとテブナン等価抵抗アール添字ティーを示す式の組合せとして、最も適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "formula",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ただしアールは抵抗、ジーはコンダクタンス、イーは直流電圧源電圧、アイは直流電流源電流である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[①]",
+      "say": "1番。電圧は分母がアール掛けるジー、分子が括弧、イー足すアール掛けるアイ、括弧閉じ掛ける括弧、1足すアール掛けるジー、括弧閉じの分数、抵抗は分母がジー、分子が1足すアール掛けるジーの分数。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula",
+        "label"
+      ],
+      "choice_label": "①"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[②]",
+      "say": "2番。電圧は分母が1足すアール掛けるジー、分子がイー足すアール掛けるアイの分数、抵抗は分母が1足すアール掛けるジー、分子がアールの分数。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula",
+        "label"
+      ],
+      "choice_label": "②"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[③]",
+      "say": "3番。電圧は分母が1足すアール掛けるジー、分子がアール掛ける括弧、ジー掛けるイー足すアイ、括弧閉じの分数、抵抗は分母が1足すアール掛けるジー、分子がアールの分数。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula",
+        "label"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[④]",
+      "say": "4番。電圧は分母が1足すアール掛けるジー、分子がアール掛ける括弧、ジー掛けるイー足すアイ、括弧閉じの分数、抵抗は分母がジー、分子が1足すアール掛けるジーの分数。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula",
+        "label"
+      ],
+      "choice_label": "④"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[⑤]",
+      "say": "5番。電圧は分母がアール掛ける括弧、1足すアール掛けるジー、括弧閉じ、分子が括弧、イー足すアール掛けるアイ、括弧閉じ掛けるジーの分数、抵抗は分母が1足すアール掛けるジー、分子がジーの分数。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula",
+        "label"
+      ],
+      "choice_label": "⑤"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "等価電圧源の電圧と等価抵抗の式として、最も適切な組合せはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[②]",
+      "say": "正解は二番。電圧はイーとアールアイの和を、抵抗はアールを、どちらも一足すアールジーで割った式です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "②"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[②]",
+      "say": "二番は、開放時の電圧と等価抵抗を組にした答えです。テブナン等価回路では、複雑な回路を電圧源一つと直列抵抗一つに置き換えます。端子を何にもつながないときの電圧をブイとします。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "②"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[②]",
+      "say": "枝の電流は、電圧源がある枝ではブイからイーを引いてアールで割った値です。コンダクタンスは電気の通りやすさなので、別の枝はジーとブイの積です。この二つを足すと電流源のアイになります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "②"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[②]",
+      "say": "両辺にアールを掛け、イーを右へ移すと、ブイに掛かるのは一足すアールジーです。イー足すアールアイをこの係数で割った値が、二番の開放電圧です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "②"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[④]",
+      "say": "四番は、抵抗を一足すアールジーをジーで割る式としました。これはアールとジーの逆数を足す直列の式です。電圧源を導線に置き換え、電流源の枝を外すと、残る二つは同じ端子間に並列でつながります。通りやすさの和の逆数が抵抗です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "④"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "choices[②]",
+      "say": "等価回路の電圧は端子を開いた状態で求め、等価抵抗は電源を無効にした状態で別に求めます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "②"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "①",
+      "verdict": "incorrect",
+      "judgement_span": "電圧：(E+R*I)*(1+R*G)/(R*G)、抵抗：(1+R*G)/G",
+      "error_span": "電圧：(E+R*I)*(1+R*G)/(R*G)、抵抗：(1+R*G)/G",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "②",
+      "verdict": "correct",
+      "judgement_span": "電圧：(E+R*I)/(1+R*G)、抵抗：R/(1+R*G)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "③",
+      "verdict": "incorrect",
+      "judgement_span": "電圧：R*(G*E+I)/(1+R*G)、抵抗：R/(1+R*G)",
+      "error_span": "電圧：R*(G*E+I)/(1+R*G)、抵抗：R/(1+R*G)",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "④",
+      "verdict": "incorrect",
+      "judgement_span": "抵抗：(1+R*G)/G",
+      "error_span": "(1+R*G)/G",
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    },
+    {
+      "choice_label": "⑤",
+      "verdict": "incorrect",
+      "judgement_span": "電圧：(E+R*I)*G/(R*(1+R*G))、抵抗：G/(1+R*G)",
+      "error_span": "電圧：(E+R*I)*G/(R*(1+R*G))、抵抗：G/(1+R*G)",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "E_t",
+      "meaning": "原文の式・変数・略号",
+      "reading": "イー添字ティー"
+    },
+    {
+      "literal": "R_t",
+      "meaning": "原文の式・変数・略号",
+      "reading": "アール添字ティー"
+    },
+    {
+      "literal": "R",
+      "meaning": "原文の式・変数・略号",
+      "reading": "アール"
+    },
+    {
+      "literal": "G",
+      "meaning": "原文の式・変数・略号",
+      "reading": "ジー"
+    },
+    {
+      "literal": "E",
+      "meaning": "原文の記号または技術表記",
+      "reading": "イー"
+    },
+    {
+      "literal": "I",
+      "meaning": "原文の式・変数・略号",
+      "reading": "アイ"
+    },
+    {
+      "literal": "(E+R*I)*(1+R*G)/(R*G)",
+      "meaning": "原文の式・変数・略号",
+      "reading": "分母がアール掛けるジー、分子が括弧、イー足すアール掛けるアイ、括弧閉じ掛ける括弧、1足すアール掛けるジー、括弧閉じの分数"
+    },
+    {
+      "literal": "(1+R*G)/G",
+      "meaning": "原文の式・変数・略号",
+      "reading": "分母がジー、分子が1足すアール掛けるジーの分数"
+    },
+    {
+      "literal": "(E+R*I)/(1+R*G)",
+      "meaning": "原文の式・変数・略号",
+      "reading": "分母が1足すアール掛けるジー、分子がイー足すアール掛けるアイの分数"
+    },
+    {
+      "literal": "R/(1+R*G)",
+      "meaning": "原文の式・変数・略号",
+      "reading": "分母が1足すアール掛けるジー、分子がアールの分数"
+    },
+    {
+      "literal": "R*(G*E+I)/(1+R*G)",
+      "meaning": "原文の式・変数・略号",
+      "reading": "分母が1足すアール掛けるジー、分子がアール掛ける括弧、ジー掛けるイー足すアイ、括弧閉じの分数"
+    },
+    {
+      "literal": "(E+R*I)*G/(R*(1+R*G))",
+      "meaning": "原文の式・変数・略号",
+      "reading": "分母がアール掛ける括弧、1足すアール掛けるジー、括弧閉じ、分子が括弧、イー足すアール掛けるアイ、括弧閉じ掛けるジーの分数"
+    },
+    {
+      "literal": "G/(1+R*G)",
+      "meaning": "原文の式・変数・略号",
+      "reading": "分母が1足すアール掛けるジー、分子がジーの分数"
+    },
+    {
+      "literal": "Et",
+      "meaning": "原文の記号または技術表記",
+      "reading": "イーティー"
+    },
+    {
+      "literal": "Rt",
+      "meaning": "原文の記号または技術表記",
+      "reading": "アールティー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "calc",
+      "title": "テブナン等価電圧と等価抵抗",
+      "caption": "電圧は開放、抵抗は電源を無効にして求める",
+      "pinned_numbers": [
+        "枝の抵抗 R Ω",
+        "コンダクタンス G S",
+        "電圧源 E V",
+        "電流源 I A"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "開放時の電流",
+          "(V − E)/R ＋ GV ＝ I"
+        ],
+        [
+          "等価電圧",
+          "Eₜ ＝ (E ＋ RI)/(1 ＋ RG)"
+        ],
+        [
+          "等価抵抗",
+          "Rₜ ＝ 1/(1/R ＋ G) ＝ R/(1 ＋ RG)"
+        ]
+      ]
+    }
+  ]
+}

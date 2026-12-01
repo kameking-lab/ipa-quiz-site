@@ -1,0 +1,410 @@
+{
+  "question_id": "khk-kagaku-2026-annual-dz-q1",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8DZ.pdf",
+    "answer_url": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+  },
+  "original": {
+    "prompt": "単位などに関する次の記述のうち、正しいものはどれか。\n\nイ.1 ニュートン(N)の力で物体を 1 メートル(m)動かす仕事が、1 ジュール(J)である。\n\nロ.絶対圧力 p とゲージ圧力 pg の関係は、大気圧を pa とすると pg = p - pa である。\n\nハ.100000 Pa は、SI 接頭語を使って 100 kPa と表すことができる。\n\nニ.セルシウス温度 23.00 °Cを熱力学温度で表すと、300.15 K となる。",
+    "conditions": [
+      "問題中において、「標準大気圧」とは、圧力0.1013 MPa（絶対圧力）を表し、「標準状態」とは、温度0 ℃、圧力0.1013 MPa（絶対圧力）の状態を表しています。特に記述のない場合、圧力は絶対圧力で表しています。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ロ"
+      },
+      {
+        "label_official": "2",
+        "text": "イ、ロ"
+      },
+      {
+        "label_official": "3",
+        "text": "イ、ニ"
+      },
+      {
+        "label_official": "4",
+        "text": "ハ、ニ"
+      },
+      {
+        "label_official": "5",
+        "text": "イ、ロ、ハ"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "単位などに関する次の記述のうち、正しいものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。単位と圧力。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "問題中において、標準大気圧とは、圧力ゼロ点一ゼロ一三メガパスカル、絶対圧力、を表し、標準状態とは、温度ゼロ度、圧力ゼロ点一ゼロ一三メガパスカル、絶対圧力、の状態を表しています。特に記述のない場合、圧力は絶対圧力で表しています。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "単位などに関する次の記述のうち、正しいものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "記述のイ、一ニュートンの力で物体を一メートル動かす仕事が、一ジュールである。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "記述のロ、絶対圧力ピーとゲージ圧力ピーに下付きのジーの関係は、大気圧をピーに下付きのエーとするとピーに下付きのジーは、ピーから、ピーに下付きのエーを引いた値である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-4",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "記述のハ、十万パスカルは、エスアイ接頭語を使って百キロパスカルと表すことができる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-5",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "記述のニ、セルシウス温度二十三点ゼロゼロ度を熱力学温度で表すと、三百点一五ケルビンとなる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番。記述のロ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番。記述のイ、ロ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番。記述のイ、ニ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番。記述のハ、ニ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "五番。記述のイ、ロ、ハ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "単位などに関する次の記述のうち、正しいものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は五番。仕事の単位のイ、圧力のロ、キロのハです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "五番は、イ、ロ、ハの組合せでした。イは、一ニュートンで一メートル動かすと一ジュール。力の向きに動いた距離と力を掛けるので合います。ロは、絶対圧力から大気圧を引く式でした。絶対圧力は真空をゼロとし、ゲージ圧力は周りの空気の圧力をゼロとします。ハは、十万パスカルが百キロパスカル。キロは千倍なので、十万を千で割った表示です。ニは、二十三点ゼロゼロ度が三百点一五ケルビンという文でした。実際は二百七十三点一五を足して、二百九十六点一五ケルビンです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "choices[5]",
+      "say": "単位の換算では、何を基準にした値かと、元の単位が何倍になるかを確かめましょう。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ロ",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "イ、ロ",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "イ、ニ",
+      "error_span": "ニ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ハ、ニ",
+      "error_span": "ニ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "イ、ロ、ハ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "MPa",
+      "meaning": "単位・略号・変数の読み",
+      "reading": "メガパスカル"
+    },
+    {
+      "literal": "℃",
+      "meaning": "単位・略号・変数の読み",
+      "reading": "度"
+    },
+    {
+      "literal": "イ",
+      "meaning": "問題文にある記述のラベル",
+      "reading": "記述のイ、"
+    },
+    {
+      "literal": "pg = p - pa",
+      "meaning": "式または規格の読み",
+      "reading": "ピーに下付きのジーは、ピーから、ピーに下付きのエーを引いた値"
+    },
+    {
+      "literal": "ロ",
+      "meaning": "問題文にある記述のラベル",
+      "reading": "記述のロ、"
+    },
+    {
+      "literal": "pg",
+      "meaning": "単位・略号・変数の読み",
+      "reading": "ピーに下付きのジー"
+    },
+    {
+      "literal": "pa",
+      "meaning": "単位・略号・変数の読み",
+      "reading": "ピーに下付きのエー"
+    },
+    {
+      "literal": "p",
+      "meaning": "単位・略号・変数の読み",
+      "reading": "ピー"
+    },
+    {
+      "literal": "ハ",
+      "meaning": "問題文にある記述のラベル",
+      "reading": "記述のハ、"
+    },
+    {
+      "literal": "kPa",
+      "meaning": "単位・略号・変数の読み",
+      "reading": "キロパスカル"
+    },
+    {
+      "literal": "Pa",
+      "meaning": "単位・略号・変数の読み",
+      "reading": "パスカル"
+    },
+    {
+      "literal": "SI",
+      "meaning": "単位・略号・変数の読み",
+      "reading": "エスアイ"
+    },
+    {
+      "literal": "ニ",
+      "meaning": "問題文にある記述のラベル",
+      "reading": "記述のニ、"
+    },
+    {
+      "literal": "°C",
+      "meaning": "単位・略号・変数の読み",
+      "reading": "度"
+    },
+    {
+      "literal": "K",
+      "meaning": "単位・略号・変数の読み",
+      "reading": "ケルビン"
+    },
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "一番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "二番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "三番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "四番"
+    },
+    {
+      "literal": "5",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "五番"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "設問の判定と計算の前提",
+      "source": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8DZ.pdf"
+    },
+    {
+      "claim": "公式正答ラベル",
+      "source": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "仕事・圧力・温度の単位",
+      "caption": "ゲージ圧力の0は大気圧",
+      "pinned_numbers": [
+        "1 N",
+        "1 m",
+        "100,000 Pa",
+        "23.00 °C",
+        "温度の換算差 273.15"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "イ 仕事",
+          "1 N × 1 m ＝ 1 J"
+        ],
+        [
+          "ロ ゲージ圧力",
+          "絶対圧力 − 大気圧"
+        ],
+        [
+          "ハ 接頭語",
+          "100,000 Pa ＝ 100 kPa"
+        ],
+        [
+          "ニ 温度",
+          "23.00 ＋ 273.15 ＝ 296.15 K"
+        ]
+      ]
+    }
+  ]
+}

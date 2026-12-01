@@ -1,0 +1,381 @@
+{
+  "question_id": "khk-kikai-otsu-2026-annual-gakushiki-q6",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8FZ.pdf",
+    "answer_url": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf",
+    "attribution": "出典：高圧ガス保安協会 令和8年度 乙種機械 学識 問6（問題・公式正答）。解説は独自作成。"
+  },
+  "original": {
+    "prompt": "内径 100 mm の円管内を、密度 1000 kg/m³、粘度 1.0×10⁻³ Pa・s の液体が、平均流速 0.1 m/s で流れている。このときのレイノルズ数はいくらか。",
+    "conditions": [
+      "問題中において特に記述のない場合、圧力は絶対圧力で表しています。「標準状態」とは、温度0 ℃、圧力0.1013 MPa（絶対圧力）の状態を表しています。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1.0×10²"
+      },
+      {
+        "label_official": "2",
+        "text": "1.0×10³"
+      },
+      {
+        "label_official": "3",
+        "text": "1.0×10⁴"
+      },
+      {
+        "label_official": "4",
+        "text": "1.0×10⁵"
+      },
+      {
+        "label_official": "5",
+        "text": "1.0×10⁷"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "示した流速と管径でのレイノルズ数はいくらか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。円管流れのレイノルズ数。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "内径100ミリメートルの円管内を、密度1000キログラム毎立方メートル、粘度1.0かける10のマイナス3乗パスカル秒の液体が、平均流速0.1メートル毎秒で流れている。このときのレイノルズ数はいくらか。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "問題中において特に記述のない場合、圧力は絶対圧力で表しています。標準状態、とは、温度0度、圧力0.1013メガパスカル、絶対圧力、の状態を表しています。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。1.0かける10の2乗。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。1.0かける10の3乗。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。1.0かける10の4乗。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。1.0かける10の5乗。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。1.0かける10の7乗。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-9",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "示した流速と管径でのレイノルズ数はいくらか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-10",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は三番。レイノルズ数は、一点零掛ける十の四乗、つまり一万です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "三番は一万です。条件は内径百ミリメートル、密度は一立方メートル当たり千キログラム、平均流速は毎秒零点一メートルです。粘度は零点零零一パスカル秒です。レイノルズ数は、流れを続ける働きと、粘りが流れを抑える働きの比です。内径を零点一メートルに直します。密度千に流速零点一と内径零点一を掛け、粘度零点零零一で割ると一万です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "一番は十の二乗で、百です。密度と流速、内径を掛けただけでも答えにはならず、粘度で割る必要があります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "二番は十の三乗で、千です。計算では分子が十、分母が千分の一なので、結果は千の十倍です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "四番は十の五乗で、十万です。これはメートルに直した内径と流速から求めた値より十倍大きくなっています。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "五番は十の七乗です。内径百ミリメートルの数値をメートルに直さず、百のまま使うと千倍になります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "密度、流速、内径を掛けて粘度で割り、内径をメートルに直すのを忘れないようにします。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1.0×10²",
+      "error_span": "1.0×10²",
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "1.0×10³",
+      "error_span": "1.0×10³",
+      "reason_mode": "brief",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "1.0×10⁴",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "1.0×10⁵",
+      "error_span": "1.0×10⁵",
+      "reason_mode": "brief",
+      "covered_by": "reason-14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "1.0×10⁷",
+      "error_span": "1.0×10⁷",
+      "reason_mode": "brief",
+      "covered_by": "reason-15"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mm",
+      "meaning": "単位・略号・用語の読み",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "kg/m³",
+      "meaning": "単位・略号・用語の読み",
+      "reading": "キログラム毎立方メートル"
+    },
+    {
+      "literal": "Pa・s",
+      "meaning": "単位・略号・用語の読み",
+      "reading": "パスカル秒"
+    },
+    {
+      "literal": "m/s",
+      "meaning": "単位・略号・用語の読み",
+      "reading": "メートル毎秒"
+    },
+    {
+      "literal": "⁻³",
+      "meaning": "指数",
+      "reading": "のマイナス3乗"
+    },
+    {
+      "literal": "×",
+      "meaning": "演算・範囲・行の区切り",
+      "reading": "かける"
+    },
+    {
+      "literal": "℃",
+      "meaning": "単位・略号・用語の読み",
+      "reading": "度"
+    },
+    {
+      "literal": "MPa",
+      "meaning": "単位・略号・用語の読み",
+      "reading": "メガパスカル"
+    },
+    {
+      "literal": "²",
+      "meaning": "指数",
+      "reading": "の2乗"
+    },
+    {
+      "literal": "³",
+      "meaning": "指数",
+      "reading": "の3乗"
+    },
+    {
+      "literal": "⁴",
+      "meaning": "指数",
+      "reading": "の4乗"
+    },
+    {
+      "literal": "⁵",
+      "meaning": "指数",
+      "reading": "の5乗"
+    },
+    {
+      "literal": "⁷",
+      "meaning": "指数",
+      "reading": "の7乗"
+    },
+    {
+      "literal": "m",
+      "meaning": "数値に付く単位",
+      "reading": "メートル"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "レイノルズ数は、密度に平均流速と管の内径を掛け、粘度で割って求めます。内径100ミリメートルを0.100メートルに直します。1000かける0.1かける0.100を、1.0かける10のマイナス3乗で割ると、1.0かける10の4乗です。",
+      "source": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8FZ.pdf"
+    },
+    {
+      "claim": "レイノルズ数は、密度に平均流速と管の内径を掛け、粘度で割って求めます。内径100ミリメートルを0.100メートルに直します。1000かける0.1かける0.100を、1.0かける10のマイナス3乗で割ると、1.0かける10の4乗です。",
+      "source": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "calc",
+      "title": "円管のレイノルズ数",
+      "rows": [
+        [
+          "内径の換算",
+          "100 mm = 0.100 m"
+        ],
+        [
+          "分子",
+          "1,000 × 0.1 × 0.100 = 10"
+        ],
+        [
+          "除算",
+          "10 ÷ 0.001 = 10,000"
+        ]
+      ],
+      "caption": "長さと流速の単位をそろえる",
+      "pinned_numbers": [
+        "内径 100 mm",
+        "密度 1,000 kg/m³",
+        "流速 0.1 m/s",
+        "粘度 1.0 × 10⁻³ Pa·s"
+      ],
+      "progressive": true
+    }
+  ]
+}

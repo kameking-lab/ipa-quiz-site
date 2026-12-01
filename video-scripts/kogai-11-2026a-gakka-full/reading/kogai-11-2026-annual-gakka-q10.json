@@ -1,0 +1,258 @@
+{
+  "question_id": "kogai-11-2026-annual-gakka-q10",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R08_11.pdf",
+    "answer_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "80 phon の1 kHz 純音は，60 phon の4 kHz 純音の何倍の大きさに聞こえるか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1/2"
+      },
+      {
+        "label_official": "2",
+        "text": "1"
+      },
+      {
+        "label_official": "3",
+        "text": "2"
+      },
+      {
+        "label_official": "4",
+        "text": "4"
+      },
+      {
+        "label_official": "5",
+        "text": "8"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "八十ホンの純音は、六十ホンの純音の何倍の大きさに聞こえるか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問十。純音の大きさ。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "八十ホンの一キロヘルツ純音は、六十ホンの四キロヘルツ純音の何倍の大きさに聞こえるか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番。二分の一。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番。一。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番。二。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番。四。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "五番。八。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "八十ホンの純音は、六十ホンの純音の何倍の大きさに聞こえるか。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は四番。四倍の大きさに聞こえます。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "四番は「四倍」でした。ホンは、耳に同じ大きさに聞こえる音に同じ値を付けた単位です。条件は、千ヘルツの音が八十ホン、四千ヘルツの音が六十ホンです。聞こえる大きさのレベルは既にホンで示されているので、その差を二十ホンと求めます。この範囲では十ホン上がるごとに大きさは約二倍です。二倍を二回掛けて、約四倍です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ホンの差を十ずつ数え、その回数だけ聞こえる大きさを二倍して比べます。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1/2",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "1",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "2",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "4",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "8",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "phon",
+      "meaning": "記号、略語または単位の読み",
+      "reading": "ホン"
+    },
+    {
+      "literal": "kHz",
+      "meaning": "記号、略語または単位の読み",
+      "reading": "キロヘルツ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "純音が聞こえる大きさの比",
+      "rows": [
+        [
+          "ホンの差",
+          "80 − 60 → 20 phon"
+        ],
+        [
+          "倍率",
+          "2 × 2 → 約4倍"
+        ]
+      ],
+      "caption": "周波数が違っても、ホンで大きさを比較",
+      "pinned_numbers": [
+        "1 kHzの音 80 phon",
+        "4 kHzの音 60 phon",
+        "10 phon差で約2倍"
+      ],
+      "progressive": true
+    }
+  ]
+}

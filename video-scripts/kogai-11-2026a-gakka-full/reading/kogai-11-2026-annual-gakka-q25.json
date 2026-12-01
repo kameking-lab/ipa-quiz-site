@@ -1,0 +1,272 @@
+{
+  "question_id": "kogai-11-2026-annual-gakka-q25",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R08_11.pdf",
+    "answer_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "減衰要素のないばねの上におもりを静かに載せると，ばねはx/4（m）縮んだ。このおもりとこのばねで構成される振動系の自由振動の固有振動数を表す式として，正しいものはどれか。ただし，g（m/s²）は重力加速度とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "(2/π)√(g/x)"
+      },
+      {
+        "label_official": "2",
+        "text": "(1/π)√(g/x)"
+      },
+      {
+        "label_official": "3",
+        "text": "π√(x/g)"
+      },
+      {
+        "label_official": "4",
+        "text": "2π√(x/g)"
+      },
+      {
+        "label_official": "5",
+        "text": "2π√(g/x)"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "減衰のないばねとおもりの自由振動の固有振動数を表す式で、正しいものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問二十五。ばね振動の固有振動数。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "減衰要素のないばねの上におもりを静かに載せると、ばねはエックスを四で割った値だけ、メートル単位で縮んだ。このおもりとばねで構成される振動系の自由振動の固有振動数を表す式として、正しいものはどれか。ただし、ジーは重力加速度、単位はメートル毎秒毎秒とする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "選択肢に示された五つの式を、係数と平方根の中の分子、分母が分かるように順に読みます。",
+      "transform_codes": [
+        "figure",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番。二をパイで割った値に、ジーをエックスで割った値の平方根を掛ける。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番。一をパイで割った値に、ジーをエックスで割った値の平方根を掛ける。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番。パイに、エックスをジーで割った値の平方根を掛ける。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番。二パイに、エックスをジーで割った値の平方根を掛ける。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "五番。二パイに、ジーをエックスで割った値の平方根を掛ける。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "減衰のないばねとおもりの自由振動の固有振動数を表す式で、正しいものはどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は二番。ジー割るエックスの平方根を、パイで割った式です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "二番は「ジー割るエックスの平方根を、パイで割る」でした。ばねはエックスの四分の一メートル縮みます。静かに載せた状態では、おもりを下へ引く力と、ばねが押し返す力が等しくなります。押し返す力は、ばねの硬さに縮みを掛けた値です。このつり合いから、ばねの硬さを質量で割ると、四ジーをエックスで割った値になります。その平方根を、二パイで割ると、一秒当たりの振動の回数です。平方根から出る二と、分母の二が打ち消し合い、二番の式になります。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "静かに載せたときの縮みからばねの硬さと質量の比を求め、振動数の式に代入します。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "(2/π)√(g/x)",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "(1/π)√(g/x)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "π√(x/g)",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "2π√(x/g)",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "2π√(g/x)",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "formula",
+      "audio_mode": "full",
+      "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "ばねとおもりの固有振動数",
+      "rows": [
+        [
+          "力のつり合い",
+          "mg と k(x/4) が等しい"
+        ],
+        [
+          "硬さと質量の比",
+          "k/m → 4g/x"
+        ],
+        [
+          "振動数",
+          "√(4g/x) ÷ (2π) → √(g/x) ÷ π"
+        ]
+      ],
+      "caption": "縮みと重力のつり合いから求める",
+      "pinned_numbers": [
+        "静止時の縮み x/4 m",
+        "重力加速度 g m/s²",
+        "ばね定数 k・質量 m"
+      ],
+      "progressive": true
+    }
+  ]
+}

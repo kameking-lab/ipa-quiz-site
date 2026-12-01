@@ -1,0 +1,223 @@
+{
+  "question_id": "kenki2-2026-annual-第3種-q5",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://jcmanet-shiken.jp/gijutsu-kentei-shiken/wp-content/uploads/2026/06/5_2kyu_1ji_3sju_shikenmondai.pdf#page=3",
+    "answer_url": "https://jcmanet-shiken.jp/gijutsu-kentei-shiken/wp-content/uploads/2026/06/19_2kyu_1ji_seikai.pdf"
+  },
+  "original": {
+    "prompt": "モータグレーダのブレード装置に関する記述として次のうち、適切でないものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ドローバは、サークルを介してブレードをけん引する。"
+      },
+      {
+        "label_official": "2",
+        "text": "ブレード横送りシリンダは、その伸縮によりブレードのレール部をガイドに沿ってスライドさせる。"
+      },
+      {
+        "label_official": "3",
+        "text": "ブレードチルト角の変更は、サークルリバースギヤを油圧モータで回転させて行う。"
+      },
+      {
+        "label_official": "4",
+        "text": "ブレード装置のシャーピンは、ブレードに過大な力が加わったときにせん断されて機械を保護する。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "ブレード装置について、適切でないものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。ブレード装置の構造。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "モータグレーダのブレード装置に関する記述として次のうち、適切でないものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番。ドローバは、サークルを介してブレードをけん引する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番。ブレード横送りシリンダは、その伸縮によりブレードのレール部をガイドに沿ってスライドさせる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番。ブレードチルト角の変更は、サークルリバースギヤを油圧モータで回転させて行う。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番。ブレード装置のシャーピンは、ブレードに過大な力が加わったときにせん断されて機械を保護する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ブレード装置について、適切でないものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は三番。サークルを回せば刃のチルト角が変わる、という説明が不適切です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "三番は、油圧モータでサークルを回してチルト角を変えるという内容でした。サークルは刃を水平に回す輪です。横から見た刃の端の高さは、輪を水平に回すだけでは変わりません。車体の前後方向に対する刃の向き、つまり推進角が変わります。四番のシャーピンは、強い力を受けると先に折れるための部品です。衝撃が刃の装置全体に広がるのを抑えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "刃を水平に回して変えるのは推進角で、刃の一端を上下させて変えるのがチルト角です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ドローバは、サークルを介してブレードをけん引する。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ブレード横送りシリンダは、その伸縮によりブレードのレール部をガイドに沿ってスライドさせる。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "ブレードチルト角",
+      "error_span": "ブレードチルト角",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "過大な力が加わったときにせん断",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "一番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "二番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "三番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "四番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "刃を動かす向きと役割",
+      "caption": "回転と昇降を区別",
+      "rows": [
+        [
+          "水平に回す",
+          "推進角を変える"
+        ],
+        [
+          "刃の左右を上下させる",
+          "チルト角を変える"
+        ],
+        [
+          "シャーピン",
+          "過大な力で先に切れて本体を保護"
+        ]
+      ]
+    }
+  ]
+}

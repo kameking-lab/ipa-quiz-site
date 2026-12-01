@@ -1,0 +1,283 @@
+{
+  "question_id": "jidosha-2026-first-body-q13",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_bo.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_kai.pdf",
+    "attribution": "出典：日本自動車整備振興会連合会 令和8年度第1回自動車整備技能登録試験 自動車車体 No.13"
+  },
+  "original": {
+    "prompt": "鋼板をプレス加工して曲げたときの加工度と機械的性質の関係について、曲線の（イ）から（ハ）の意味の組み合わせとして、適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "（イ）硬さ／（ロ）引っ張り強さ／（ハ）伸び"
+      },
+      {
+        "label_official": "2",
+        "text": "（イ）引っ張り強さ／（ロ）伸び／（ハ）強さ"
+      },
+      {
+        "label_official": "3",
+        "text": "（イ）ねじり強さ／（ロ）伸び／（ハ）引っ張り強さ"
+      },
+      {
+        "label_official": "4",
+        "text": "（イ）伸び／（ロ）硬さ／（ハ）ねじり強さ"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "鋼板の加工度と機械的性質のグラフで、曲線の意味の適切な組み合わせはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。鋼板の加工度と機械的性質。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "鋼板をプレス加工して曲げたときの加工度と機械的性質の関係について、曲線の項目いから項目はの意味の組み合わせとして、適切なものは次のうちどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-4",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "横軸が加工度、縦軸が機械的性質のグラフです。曲線いは上側で増加して次第に緩やかになります。曲線ろは低いところから増加し、曲線はは減少して途中で曲線ろと交わります。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。項目い硬さ、項目ろ引っ張り強さ、項目は伸び。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。項目い引っ張り強さ、項目ろ伸び、項目は強さ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。項目いねじり強さ、項目ろ伸び、項目は引っ張り強さ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。項目い伸び、項目ろ硬さ、項目はねじり強さ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-9",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "鋼板の加工度と機械的性質のグラフで、曲線の意味の適切な組み合わせはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-10",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は一番。イが硬さ、ロが引張強さ、ハが伸びです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "一番は「硬さ、引張強さ、伸び」でした。冷たい状態で鋼板を曲げるほど、変形しにくくなることを加工硬化といいます。加工度が上がると硬さと引張強さが増します。一方、破断までにどれだけ伸びるかは小さくなります。ハは下がる曲線です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "二番は「ロが伸び」でした。ロは加工を進めると増えます。伸びは反対に減るため、ロには入りません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "三番は「ロが伸び、ハが引張強さ」でした。下がるハが伸びで、上がるロが引張強さです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "四番は「イが伸び」でした。イは上がる曲線なので、加工が進むと減る伸びには対応しません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "鋼板の加工硬化では硬さと引張強さが増し、さらに伸びる余裕は小さくなります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "（イ）硬さ／（ロ）引っ張り強さ／（ハ）伸び",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "（イ）引っ張り強さ／（ロ）伸び／（ハ）強さ",
+      "error_span": "（イ）引っ張り強さ／（ロ）伸び／（ハ）強さ",
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "（イ）ねじり強さ／（ロ）伸び／（ハ）引っ張り強さ",
+      "error_span": "（イ）ねじり強さ／（ロ）伸び／（ハ）引っ張り強さ",
+      "reason_mode": "brief",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "（イ）伸び／（ロ）硬さ／（ハ）ねじり強さ",
+      "error_span": "（イ）伸び／（ロ）硬さ／（ハ）ねじり強さ",
+      "reason_mode": "brief",
+      "covered_by": "reason-14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "（イ）",
+      "meaning": "空欄または記述のラベル",
+      "reading": "項目い"
+    },
+    {
+      "literal": "（ハ）",
+      "meaning": "空欄または記述のラベル",
+      "reading": "項目は"
+    },
+    {
+      "literal": "（ロ）",
+      "meaning": "空欄または記述のラベル",
+      "reading": "項目ろ"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "横軸が加工度、縦軸が機械的性質のグラフです。曲線いは上側で増加して次第に緩やかになります。曲線ろは低いところから増加し、曲線はは減少して途中で曲線ろと交わります。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-11",
+        "reason-12"
+      ],
+      "kind": "compare",
+      "title": "冷間加工を進めると変わる性質",
+      "rows": [
+        [
+          "イ 硬さ",
+          "増加"
+        ],
+        [
+          "ロ 引張強さ",
+          "増加"
+        ],
+        [
+          "ハ 伸び",
+          "減少"
+        ]
+      ],
+      "caption": "加工度に対する曲線の向きを読む"
+    }
+  ]
+}

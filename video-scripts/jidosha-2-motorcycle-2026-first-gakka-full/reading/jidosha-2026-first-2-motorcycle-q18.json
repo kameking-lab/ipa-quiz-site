@@ -1,0 +1,233 @@
+{
+  "question_id": "jidosha-2026-first-2-motorcycle-q18",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_2n.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_kai.pdf",
+    "attribution": "出典：日本自動車整備振興会連合会 令和8年度第1回自動車整備技能登録試験 二級２輪自動車 No.18"
+  },
+  "original": {
+    "prompt": "サスペンションに関する記述として、 適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "単動型のショック・アブソーバの減衰力は、伸び側及び圧縮側の両方で発生する。"
+      },
+      {
+        "label_official": "2",
+        "text": "エア・スプリング、金属スプリング、合成スプリングの3種類のスプリングのうち、ストロークに対するスプリングの反力は、エア・スプリングが最も大きい。"
+      },
+      {
+        "label_official": "3",
+        "text": "ガス封入式ショック・アブソーバは、空気室に圧縮窒素ガスを封入してオイルに圧力を掛ける方式のもので、激しいしゅう動によりオイル中に空気の泡を作ることなく、安定して減衰力が得られる。"
+      },
+      {
+        "label_official": "4",
+        "text": "フロント・フォークのばね特性には、ストローク量が大きくなるに連れて、ばね定数が小さくなる特性が要求される。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "サスペンションに関する記述として、適切なものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。サスペンション。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "サスペンションに関する記述として、適切なものは次のうちどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。単動型のショックアブソーバの減衰力は、伸び側及び圧縮側の両方で発生する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エアスプリング、金属スプリング、合成スプリングの3種類のスプリングのうち、ストロークに対するスプリングの反力は、エアスプリングが最も大きい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ガス封入式ショックアブソーバは、空気室に圧縮窒素ガスを封入してオイルに圧力を掛ける方式のもので、激しいしゅう動によりオイル中に空気の泡を作ることなく、安定して減衰力が得られる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。フロントフォークのばね特性には、ストローク量が大きくなるに連れて、ばね定数が小さくなる特性が要求される。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "サスペンションに関する記述として、適切なものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は三番。圧縮した窒素でオイルに圧力をかけると、気泡を抑えて揺れを安定して弱められます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "三番は、ショックアブソーバに窒素を封入してオイルを加圧する方式です。激しく動くとオイルに泡ができやすく、泡はつぶれやすいので効き方がばらつきます。加圧すると泡が出にくくなり、減衰力が安定します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "一番は、単動型が伸び側と縮み側の両方で減衰力を出すという説明です。単動型で主に揺れを抑えるのは、伸びるか縮むかの一方です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "二番は、エアスプリングが金属ばねより常に大きな反力を出すという説明です。反力は圧力や設計、押し込んだ量によって変わります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "四番は、フロントフォークのばねの硬さと沈み込みの関係です。大きく沈み込むほどばねを硬くすれば、底付きしにくくなります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ばねが衝撃を受け止め、ショックアブソーバが繰り返す揺れを抑えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "単動型のショック・アブソーバの減衰力は、伸び側及び圧縮側の両方で発生する。",
+      "error_span": "単動型のショック・アブソーバの減衰力は、伸び側及び圧縮側の両方で発生する。",
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "エア・スプリング、金属スプリング、合成スプリングの3種類のスプリングのうち、ストロークに対するスプリングの反力は、エア・スプリングが最も大きい。",
+      "error_span": "エア・スプリング、金属スプリング、合成スプリングの3種類のスプリングのうち、ストロークに対するスプリングの反力は、エア・スプリングが最も大きい。",
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "ガス封入式ショック・アブソーバは、空気室に圧縮窒素ガスを封入してオイルに圧力を掛ける方式のもので、激しいしゅう動によりオイル中に空気の泡を作ることなく、安定して減衰力が得られる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "フロント・フォークのばね特性には、ストローク量が大きくなるに連れて、ばね定数が小さくなる特性が要求される。",
+      "error_span": "フロント・フォークのばね特性には、ストローク量が大きくなるに連れて、ばね定数が小さくなる特性が要求される。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-9",
+        "reason-10"
+      ],
+      "kind": "compare",
+      "title": "揺れを弱める仕組み",
+      "rows": [
+        [
+          "窒素で加圧",
+          "油の泡を抑え減衰を安定"
+        ],
+        [
+          "単動型",
+          "主に片方向で減衰"
+        ]
+      ],
+      "caption": "ショックアブソーバ"
+    }
+  ]
+}

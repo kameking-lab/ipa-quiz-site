@@ -1,0 +1,305 @@
+{
+  "question_id": "gijutsushi1-information-2025-annual-senmon-q15",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.engineer.or.jp/c_topics/011/attached/attach_11458_7.pdf",
+    "answer_url": "https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf#page=18"
+  },
+  "original": {
+    "prompt": "Allan J. Albrechtによって提唱されたファンクションポイント法（FP法）において，下表のFP値はどれか。ただし，調整用係数は1.20とし，小数点第1位を切り捨てる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "①",
+        "text": "40"
+      },
+      {
+        "label_official": "②",
+        "text": "42"
+      },
+      {
+        "label_official": "③",
+        "text": "44"
+      },
+      {
+        "label_official": "④",
+        "text": "48"
+      },
+      {
+        "label_official": "⑤",
+        "text": "50"
+      }
+    ],
+    "answer_official_label": "④"
+  },
+  "ask": {
+    "text": "調整用係数1.20で小数点第一位を切り捨てたエフピー値はどれか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問15。ソフトウェア規模の見積り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-1",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "表一は機能の個数です。各行について、単純、普通、複雑の順に読みます。外部入力は三、ゼロ、一。外部出力はゼロ、ゼロ、一。外部照会はゼロ、ゼロ、二。内部論理ファイルは二、一、ゼロ。外部インタフェースファイルはゼロ、ゼロ、一です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-2",
+      "role": "figure_overview",
+      "source_ref": "figure-2",
+      "say": "表二は重み付け係数です。同じく単純、普通、複雑の順です。外部入力は一、三、五。外部出力は二、三、八。外部照会は一、二、三。内部論理ファイルは二、四、六。外部インタフェースファイルは二、五、十です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アランジェイアルブレヒトによって提唱されたファンクションポイント法、エフピー法において、機能の個数と重み付け係数を用いたエフピー値はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ただし、調整用係数は1.20とし、小数点第1位を切り捨てる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[①]",
+      "say": "1番。40。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "①"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[②]",
+      "say": "2番。42。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "②"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[③]",
+      "say": "3番。44。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[④]",
+      "say": "4番。48。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "④"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[⑤]",
+      "say": "5番。50。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "⑤"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "調整用係数1.20で小数点第一位を切り捨てたエフピー値はどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[④]",
+      "say": "正解は四番。調整を加えたファンクションポイントは四十八です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "④"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[④]",
+      "say": "四番の四十八を求めます。ファンクションポイントは、利用できる機能からソフトウェアの大きさを見積もる値です。機能ごとに、個数に複雑さに応じた重みを掛けます。例えば外部入力は、単純が三件で重み一、複雑が一件で重み五です。三と五を足して八になります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "④"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[④]",
+      "say": "同じように、外部出力も八、外部照会は六、内部論理ファイルは八、外部インタフェースファイルは十です。五種類を足すと四十です。設問の調整係数、一点二〇を掛けると四十八です。端数がないので、そのまま四十八です。一番の四十は、調整する前の値です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "④"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "choices[④]",
+      "say": "機能の数だけで大きさを決めず、種類ごとの重みを掛けて合計してから、全体を調整します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "④"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "①",
+      "verdict": "incorrect",
+      "judgement_span": "40",
+      "error_span": "40",
+      "reason_mode": "brief",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "②",
+      "verdict": "incorrect",
+      "judgement_span": "42",
+      "error_span": "42",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "③",
+      "verdict": "incorrect",
+      "judgement_span": "44",
+      "error_span": "44",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "④",
+      "verdict": "correct",
+      "judgement_span": "48",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "⑤",
+      "verdict": "incorrect",
+      "judgement_span": "50",
+      "error_span": "50",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": ""
+    },
+    {
+      "id": "figure-2",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "calc",
+      "title": "機能の重みからFP値を求める",
+      "caption": "調整係数は各機能を合計してから掛ける",
+      "pinned_numbers": [
+        "外部入力は単純3件・複雑1件",
+        "重みは1と5",
+        "調整係数 1.20"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "外部入力",
+          "3 × 1 ＋ 1 × 5 ＝ 8"
+        ],
+        [
+          "ほかの4種類",
+          "外部出力8、外部照会6、内部ファイル8、外部ファイル10"
+        ],
+        [
+          "合計",
+          "8 ＋ 8 ＋ 6 ＋ 8 ＋ 10 ＝ 40"
+        ],
+        [
+          "調整後",
+          "40 × 1.20 ＝ 48"
+        ]
+      ]
+    }
+  ]
+}

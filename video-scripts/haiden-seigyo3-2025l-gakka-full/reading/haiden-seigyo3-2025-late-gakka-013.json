@@ -1,0 +1,176 @@
+{
+  "question_id": "haiden-seigyo3-2025-late-gakka-013",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-2-D05-%E9%9B%BB%E6%B0%97%E6%A9%9F%E5%99%A8%E7%B5%84%E7%AB%8B%E3%81%A6%EF%BC%88%E9%85%8D%E9%9B%BB%E7%9B%A4%E3%83%BB%E5%88%B6%E5%BE%A1%E7%9B%A4%E7%B5%84%E7%AB%8B%E3%81%A6%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-2-D05-%E9%9B%BB%E6%B0%97%E6%A9%9F%E5%99%A8%E7%B5%84%E7%AB%8B%E3%81%A6%EF%BC%88%E9%85%8D%E9%9B%BB%E7%9B%A4%E3%83%BB%E5%88%B6%E5%BE%A1%E7%9B%A4%E7%B5%84%E7%AB%8B%E3%81%A6%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "消防法によれば、盤塗装の塗料の希釈液として使用されるトルエンを主成分とするシンナーは、危険物第4類の第一石油類に該当する。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "消防法によれば、この記述は正しいか、誤りか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問13。塗料の希釈液と危険物の区分。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "消防法によれば、盤塗装の塗料の希釈液として使用されるトルエンを主成分とするシンナーは、危険物第4類の第一石油類に該当する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "消防法によれば、この記述は正しいか、誤りか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる。このトルエン系シンナーは、第四類の第一石油類です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[○]",
+      "say": "「トルエンを主成分とするシンナーは第四類」という部分は正しいです。消防法の第四類は、蒸気に火が付きやすい引火性液体の区分です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[○]",
+      "say": "同じ文の「第一石油類」という区分も合っています。塗料を薄めるトルエンには、低い温度でも蒸気に火が付く性質があります。ほかの液体と分類を比べるときは、この引火点を調べます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "choices[○]",
+      "say": "第四類の中でどの種類に当たるかは、液体から出る蒸気に火が付く温度などで判断します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "○"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "危険物第4類の第一石油類",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "危険物第4類の第一石油類",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "消防法別表第一の第4類と第一石油類の区分。",
+      "source": "https://laws.e-gov.go.jp/law/323AC1000000186"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "steps",
+      "title": "トルエン系シンナーの区分",
+      "caption": "蒸気が引火する性質から判断",
+      "rows": [
+        [
+          "消防法上の類",
+          "第4類・引火性液体"
+        ],
+        [
+          "その中の区分",
+          "第1石油類"
+        ]
+      ]
+    }
+  ]
+}

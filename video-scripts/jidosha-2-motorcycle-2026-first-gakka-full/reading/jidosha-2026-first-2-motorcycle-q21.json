@@ -1,0 +1,232 @@
+{
+  "question_id": "jidosha-2026-first-2-motorcycle-q21",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_2n.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_kai.pdf",
+    "attribution": "出典：日本自動車整備振興会連合会 令和8年度第1回自動車整備技能登録試験 二級２輪自動車 No.21"
+  },
+  "original": {
+    "prompt": "キャスタ及びトレ ー ル等に関する記述として、 適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ハンドル回転軸の延長線が地面と交わる点から車輪の接地面の中心までの距離をキャスタという。"
+      },
+      {
+        "label_official": "2",
+        "text": "オンロード車はオフロード車と比較して、キャスタ及びトレールともに、やや大きい値を設定する傾向がある。"
+      },
+      {
+        "label_official": "3",
+        "text": "キャスタ角を変えないで、トレールだけを大きくすると、安定性は増す傾向にあるが、ハンドル操舵が重くなる。"
+      },
+      {
+        "label_official": "4",
+        "text": "一般的に、キャスタを小さくするとトレールが大きくなり、走行時の安定性が向上する。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "キャスタ及びトレール等に関する記述として、適切なものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。キャスタとトレール。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "キャスタ及びトレール等に関する記述として、適切なものは次のうちどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ハンドル回転軸の延長線が地面と交わる点から車輪の接地面の中心までの距離をキャスタという。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。オンロード車はオフロード車と比較して、キャスタ及びトレールともに、やや大きい値を設定する傾向がある。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。キャスタ角を変えないで、トレールだけを大きくすると、安定性は増す傾向にあるが、ハンドル操舵が重くなる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。一般的に、キャスタを小さくするとトレールが大きくなり、走行時の安定性が向上する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "キャスタ及びトレール等に関する記述として、適切なものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は三番。キャスタ角が同じとき、トレールを長くすると直進しやすくなり、ハンドルは重くなります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "三番は、トレールだけを増やしたときの説明です。ハンドルの回転軸を地面まで延ばした交点から、タイヤの接地点までの距離がトレールです。この距離が長いほど、ずれた前輪を進行方向へ戻す働きが強くなります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "一番は、この地面上の距離をキャスタと呼んでいました。距離がトレールで、キャスタ角はハンドル回転軸の傾きです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "二番は、オンロード車の角度と距離がオフロード車より大きいという説明です。設問で扱う一般的な傾向では、舗装路用の二つの値はやや小さく設定します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "四番は、キャスタ角を小さくするとトレールが大きくなるという説明です。ほかの条件が同じなら、角度を小さくすると地面の交点が接地点に近づき、トレールも小さくなる方向です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "キャスタは軸の傾き、トレールは地面上の距離で、距離が長いほど前輪をまっすぐに戻す働きが強くなります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ハンドル回転軸の延長線が地面と交わる点から車輪の接地面の中心までの距離をキャスタという。",
+      "error_span": "ハンドル回転軸の延長線が地面と交わる点から車輪の接地面の中心までの距離をキャスタという。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "オンロード車はオフロード車と比較して、キャスタ及びトレールともに、やや大きい値を設定する傾向がある。",
+      "error_span": "オンロード車はオフロード車と比較して、キャスタ及びトレールともに、やや大きい値を設定する傾向がある。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "キャスタ角を変えないで、トレールだけを大きくすると、安定性は増す傾向にあるが、ハンドル操舵が重くなる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "一般的に、キャスタを小さくするとトレールが大きくなり、走行時の安定性が向上する。",
+      "error_span": "一般的に、キャスタを小さくするとトレールが大きくなり、走行時の安定性が向上する。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-9",
+        "reason-10"
+      ],
+      "kind": "compare",
+      "title": "前輪の向きと車体の形",
+      "rows": [
+        [
+          "キャスタ",
+          "操舵軸の傾き"
+        ],
+        [
+          "トレール",
+          "地面との交点から接地点まで"
+        ]
+      ],
+      "caption": "角度と距離"
+    }
+  ]
+}

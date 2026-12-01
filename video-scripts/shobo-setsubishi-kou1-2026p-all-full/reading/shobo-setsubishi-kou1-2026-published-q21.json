@@ -1,0 +1,243 @@
+{
+  "question_id": "shobo-setsubishi-kou1-2026-published-q21",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.shoubo-shiken.or.jp/pdf_files/shoubou_kou.pdf#page=9",
+    "answer_url": "https://www.shoubo-shiken.or.jp/pdf_files/shoubou_kou.pdf#page=25"
+  },
+  "original": {
+    "prompt": "スプリンクラー設備（放水型ヘッド等を用いるもの及び特定施設水道連結型スプリンクラー設備を除く。）について、消防法令上、正しいものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ラック式倉庫に設けるスプリンクラー設備の自動警報装置の発信部は、配管の系統ごとに設けなければならない。"
+      },
+      {
+        "label_official": "2",
+        "text": "流水検知装置の二次側には、圧力計を設けなければならない。"
+      },
+      {
+        "label_official": "3",
+        "text": "小区画型ヘッドを用いるスプリンクラー設備の流水検知装置は、乾式のものとしなければならない。"
+      },
+      {
+        "label_official": "4",
+        "text": "自動火災報知設備により警報が発せられる場合、スプリンクラー設備には、自動警報装置を設けなくてもよい。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "消防法令上、設問のスプリンクラー設備について正しいものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。スプリンクラー設備の基準。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "スプリンクラー設備、放水型ヘッド等を用いるもの及び特定施設水道連結型スプリンクラー設備を除く。について、消防法令上、正しいものは次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番。ラック式倉庫に設けるスプリンクラー設備の自動警報装置の発信部は、配管の系統ごとに設けなければならない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番。流水検知装置の二次側には、圧力計を設けなければならない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番。小区画型ヘッドを用いるスプリンクラー設備の流水検知装置は、乾式のものとしなければならない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番。自動火災報知設備により警報が発せられる場合、スプリンクラー設備には、自動警報装置を設けなくてもよい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "消防法令上、設問のスプリンクラー設備について正しいものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は一番。ラック式倉庫では、スプリンクラーの警報を発信する部分を配管の系統ごとに設けます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "一番は、ラック式倉庫の発信部を配管の系統ごとに設けるという文でした。ラック式倉庫では棚を使って物を保管します。発信部は、配管に水が流れたり圧力が変わったりするのを検知して知らせます。倉庫では、その部分を配管のまとまりごとに設けます。二番は圧力計を流水検知装置の二次側に置くという文でした。規則は、水が入ってくる一次側に置くとしています。四番は、別に火災報知設備があれば自動警報装置全体を省けるという文でした。この例外で省けるのは、音を出す装置です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "三番は、小さな区画用のヘッドに乾式の流水検知装置を使うという文でした。規則にあるのは湿式です。湿式は、ふだんからヘッド側の配管に水が入っている方式です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "スプリンクラーの警報では、どこで放水を検知するかと、どう音で知らせるかを分けて考えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "ラック式倉庫に設けるスプリンクラー設備の自動警報装置の発信部は、配管の系統ごとに設けなければならない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "二次側",
+      "error_span": "二次側",
+      "reason_mode": "brief",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "乾式",
+      "error_span": "乾式",
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "自動警報装置を設けなくてもよい",
+      "error_span": "自動警報装置",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "一番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "二番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "三番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "四番"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "当該設備または手続の基準",
+      "source": "https://laws.e-gov.go.jp/law/336M50000008006/"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "table",
+      "title": "スプリンクラーの警報と配管",
+      "caption": "発信部と音を出す装置を区別",
+      "rows": [
+        [
+          "ラック式倉庫の発信部",
+          "配管の系統ごと"
+        ],
+        [
+          "圧力計",
+          "流水検知装置の1次側"
+        ],
+        [
+          "小区画型ヘッド",
+          "湿式の流水検知装置"
+        ]
+      ]
+    }
+  ]
+}

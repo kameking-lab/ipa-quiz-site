@@ -1,0 +1,290 @@
+{
+  "question_id": "gijutsushi1-electrical-2025-senmon-q35",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.engineer.or.jp/c_topics/011/attached/attach_11457_6.pdf",
+    "answer_url": "https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf#page=6"
+  },
+  "original": {
+    "prompt": "電気設備の接地に関する次の記述の、□に入る語句の組合せとして、最も適切なものはどれか。地絡事故が生じたときの保護継電器の確実な動作の確保や［ア］の低下を図ると共に、［イ］を抑制するため、電路の［ウ］に接地を施す場合がある。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "①",
+        "text": "ア：対地電圧、イ：異常電圧、ウ：中性点"
+      },
+      {
+        "label_official": "②",
+        "text": "ア：一線地絡電流、イ：異常電圧、ウ：中性点"
+      },
+      {
+        "label_official": "③",
+        "text": "ア：異常高温、イ：過電流、ウ：線路導体"
+      },
+      {
+        "label_official": "④",
+        "text": "ア：回転数、イ：過電流、ウ：線路導体"
+      },
+      {
+        "label_official": "⑤",
+        "text": "ア：通信雑音、イ：過電流、ウ：末端"
+      }
+    ],
+    "answer_official_label": "①"
+  },
+  "ask": {
+    "text": "接地に関する空欄に入る語句の、最も適切な組合せはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問35。電気設備の接地。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "電気設備の接地に関する次の記述の、空欄に入る語句の組合せとして、最も適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "地絡事故が生じたときの保護継電器の確実な動作の確保や空欄アの低下を図ると共に、空欄イを抑制するため、電路の空欄ウに接地を施す場合がある。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[①]",
+      "say": "1番。空欄アは対地電圧、空欄イは異常電圧、空欄ウは中性点。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "①"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[②]",
+      "say": "2番。空欄アは一線地絡電流、空欄イは異常電圧、空欄ウは中性点。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "②"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[③]",
+      "say": "3番。空欄アは異常高温、空欄イは過電流、空欄ウは線路導体。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[④]",
+      "say": "4番。空欄アは回転数、空欄イは過電流、空欄ウは線路導体。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "④"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[⑤]",
+      "say": "5番。空欄アは通信雑音、空欄イは過電流、空欄ウは末端。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "⑤"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "接地に関する空欄に入る語句の、最も適切な組合せはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[①]",
+      "say": "正解は一番。接地する箇所は中性点で、対地電圧を下げ、異常電圧を抑えます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "①"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[①]",
+      "say": "一番は、対地電圧、異常電圧、中性点の組合せです。中性点は、三相を星形につないだときの共通の点です。接地すると、地面との電圧の基準が安定します。電線が地面とつながる地絡が起きても、ほかの相の対地電圧が上がるのを抑え、故障を見つける装置を働かせます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "①"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[②]",
+      "say": "二番は、低下させるものを、一線地絡電流としました。一線地絡電流は、一本の電線が地面へつながったときの電流です。接地の仕方で流れやすさが変わり、電流が増える方式もあります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "②"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[⑤]",
+      "say": "五番は、通信雑音を低下させるため末端を接地するとしました。この問は雑音対策ではなく、電力の回路に起こる地絡を検出し、電圧を抑えるための接地です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "⑤"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "choices[①]",
+      "say": "中性点を接地する目的は、故障を検出しやすくし、地面を基準にした電圧が上がりすぎるのを抑えることです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "①"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "①",
+      "verdict": "correct",
+      "judgement_span": "ア：対地電圧、イ：異常電圧、ウ：中性点",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "②",
+      "verdict": "incorrect",
+      "judgement_span": "一線地絡電流",
+      "error_span": "一線地絡電流",
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "③",
+      "verdict": "incorrect",
+      "judgement_span": "ア：異常高温、イ：過電流、ウ：線路導体",
+      "error_span": "ア：異常高温、イ：過電流、ウ：線路導体",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "④",
+      "verdict": "incorrect",
+      "judgement_span": "ア：回転数、イ：過電流、ウ：線路導体",
+      "error_span": "ア：回転数、イ：過電流、ウ：線路導体",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "⑤",
+      "verdict": "incorrect",
+      "judgement_span": "通信雑音",
+      "error_span": "通信雑音",
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "□",
+      "meaning": "原文の記号または技術表記",
+      "reading": "空欄"
+    },
+    {
+      "literal": "［ア］",
+      "meaning": "原文の記号または技術表記",
+      "reading": "空欄ア"
+    },
+    {
+      "literal": "［イ］",
+      "meaning": "原文の記号または技術表記",
+      "reading": "空欄イ"
+    },
+    {
+      "literal": "［ウ］",
+      "meaning": "原文の記号または技術表記",
+      "reading": "空欄ウ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "table",
+      "title": "中性点接地の目的",
+      "caption": "地絡電流が常に小さくなるわけではない",
+      "rows": [
+        [
+          "接地する場所",
+          "中性点"
+        ],
+        [
+          "地絡時の役割",
+          "保護継電器に故障を検出させる"
+        ],
+        [
+          "電圧への効果",
+          "対地電圧上昇と異常電圧を抑制"
+        ]
+      ]
+    }
+  ]
+}

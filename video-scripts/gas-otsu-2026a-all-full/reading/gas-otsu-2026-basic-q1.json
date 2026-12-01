@@ -1,0 +1,345 @@
+{
+  "question_id": "gas-otsu-2026-basic-q1",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jia-page.or.jp/files/user/doc/exam/q_otsu_R8.pdf",
+    "answer_url": "https://www.jia-page.or.jp/files/user/doc/exam/a_otsu_R8.pdf"
+  },
+  "original": {
+    "prompt": "質量基準でメタン80 %と水素20 %の混合ガスの全圧が100 kPaであるときのメタンの分圧(kPa)として、最も近い値はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "20"
+      },
+      {
+        "label_official": "2",
+        "text": "33"
+      },
+      {
+        "label_official": "3",
+        "text": "50"
+      },
+      {
+        "label_official": "4",
+        "text": "67"
+      },
+      {
+        "label_official": "5",
+        "text": "80"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "混合ガスの分圧について、最も近いものはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。混合ガスの分圧。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "質量基準でメタン80パーセントと水素20パーセントの混合ガスの全圧が100キロパスカルであるときのメタンの分圧、ケーピーエー、として、最も近い値はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。20キロパスカル。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。33キロパスカル。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。50キロパスカル。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。67キロパスカル。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。80キロパスカル。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "混合ガスの分圧について、最も近いものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。メタンの分圧に最も近いのは33キロパスカルです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "33キロパスカルです。全圧は100キロパスカルで、質量比はメタン80パーセント、水素20パーセントです。混合物を100グラムとすると、メタンは80割る16で5モル、水素は20割る2で10モルです。圧力の割合は質量でなく分子の数で決まります。100に15分の5を掛けて、約33です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "20は水素の質量の割合を圧力に当てた値です。メタンの分子数の割合を使います。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "50になるのは両方の分子の数が同じ場合です。ここではメタンが5モル、水素が10モルです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "67に近いのは水素の分圧です。水素が全体の3分の2を占めます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "80はメタンの質量の割合を全圧に掛けた値です。メタン1分子は水素1分子より重いので、分子数の割合は低くなります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "グラムからモルに変え、分子の数の割合を求めてから、全圧を分けます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "20",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "33",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "50",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "67",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "80",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "数値の単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "kPa",
+      "meaning": "英字の記号または略号",
+      "reading": "ケーピーエー"
+    },
+    {
+      "literal": "(",
+      "meaning": "書式または区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "書式または区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "g",
+      "meaning": "数値の単位",
+      "reading": "グラム"
+    },
+    {
+      "literal": "mol",
+      "meaning": "数値の単位",
+      "reading": "モル"
+    },
+    {
+      "literal": ".",
+      "meaning": "小数点",
+      "reading": "点"
+    },
+    {
+      "literal": "/",
+      "meaning": "除算",
+      "reading": "割る"
+    },
+    {
+      "literal": "(5+10)",
+      "meaning": "式の括弧の範囲",
+      "reading": "、かっこ開く、5+10、かっこ閉じる、"
+    },
+    {
+      "literal": "=",
+      "meaning": "演算・比較または範囲",
+      "reading": "イコール"
+    },
+    {
+      "literal": "+",
+      "meaning": "演算・比較または範囲",
+      "reading": "プラス"
+    },
+    {
+      "literal": "×",
+      "meaning": "演算・比較または範囲",
+      "reading": "かける"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "calc",
+      "title": "質量比からメタンの分圧を求める",
+      "rows": [
+        [
+          "メタンの物質量",
+          "80 ÷ 16 = 5 mol"
+        ],
+        [
+          "水素の物質量",
+          "20 ÷ 2 = 10 mol"
+        ],
+        [
+          "メタンの分圧",
+          "100 × 5/(5 + 10) ≈ 33 kPa"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "混合ガスの全圧",
+          "100 kPa"
+        ],
+        [
+          "メタン・水素の質量比",
+          "80%・20%"
+        ],
+        [
+          "モル質量",
+          "16・2 g/mol"
+        ]
+      ]
+    }
+  ]
+}

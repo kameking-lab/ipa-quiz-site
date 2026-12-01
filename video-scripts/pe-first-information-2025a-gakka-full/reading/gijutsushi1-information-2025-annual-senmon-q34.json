@@ -1,0 +1,267 @@
+{
+  "question_id": "gijutsushi1-information-2025-annual-senmon-q34",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.engineer.or.jp/c_topics/011/attached/attach_11458_7.pdf",
+    "answer_url": "https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf#page=18"
+  },
+  "original": {
+    "prompt": "OSI参照モデルにおいて，ネットワーク層でのデータの到達性を保証しないネットワークアーキテクチャについて「正しくデータを届ける処理」を任されている層として，最も適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "①",
+        "text": "アプリケーション層"
+      },
+      {
+        "label_official": "②",
+        "text": "プレゼンテーション層"
+      },
+      {
+        "label_official": "③",
+        "text": "セッション層"
+      },
+      {
+        "label_official": "④",
+        "text": "トランスポート層"
+      },
+      {
+        "label_official": "⑤",
+        "text": "データリンク層"
+      }
+    ],
+    "answer_official_label": "④"
+  },
+  "ask": {
+    "text": "通信の参照モデルに関して、最も適切なものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問34。通信の参照モデル。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "オーエスアイ参照モデルにおいて、ネットワーク層でのデータの到達性を保証しないネットワークアーキテクチャについて、正しくデータを届ける処理、を任されている層として、最も適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[①]",
+      "say": "1番。アプリケーション層。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "①"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[②]",
+      "say": "2番。プレゼンテーション層。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "②"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[③]",
+      "say": "3番。セッション層。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[④]",
+      "say": "4番。トランスポート層。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "④"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[⑤]",
+      "say": "5番。データリンク層。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "⑤"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "通信の参照モデルに関して、最も適切なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[④]",
+      "say": "正解は四番。端点から端点までデータを正しく届ける処理を担うのは、トランスポート層です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "④"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[④]",
+      "say": "四番のトランスポート層は、通信の両端をつなぎます。下のネットワーク層がデータを宛先へ送っても、途中で落ちたり順番が変わったりする場合があります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "④"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[④]",
+      "say": "例えばティーシーピーでは、届いたことを知らせる確認応答を受け取ります。届かなければ再送し、受け取ったデータを順番にそろえます。このように、正しく届ける機能を担う場合があります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "④"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[③]",
+      "say": "三番のセッション層が扱うのは、二つの機器がいつ会話を始めて、いつ終えるかなどです。失くしたデータをもう一度送る処理とは役割が異なります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "choices[④]",
+      "say": "ネットワーク層が届くことまで保証しない場合は、トランスポート層で確認や再送を行う方式を使います。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "④"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "①",
+      "verdict": "incorrect",
+      "judgement_span": "アプリケーション層",
+      "error_span": "アプリケーション層",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "②",
+      "verdict": "incorrect",
+      "judgement_span": "プレゼンテーション層",
+      "error_span": "プレゼンテーション層",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "③",
+      "verdict": "incorrect",
+      "judgement_span": "セッション層",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "④",
+      "verdict": "correct",
+      "judgement_span": "トランスポート層",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "⑤",
+      "verdict": "incorrect",
+      "judgement_span": "データリンク層",
+      "error_span": "データリンク層",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "OSI",
+      "meaning": "原文の記号または技術表記",
+      "reading": "オーエスアイ"
+    },
+    {
+      "literal": "TCP",
+      "meaning": "原文の記号または技術表記",
+      "reading": "ティーシーピー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "compare",
+      "title": "通信の層ごとの役割",
+      "caption": "信頼性を提供する例はTCP",
+      "rows": [
+        [
+          "ネットワーク層",
+          "宛先へ転送"
+        ],
+        [
+          "トランスポート層",
+          "両端の通信、確認応答や再送"
+        ],
+        [
+          "セッション層",
+          "通信のやりとりを管理"
+        ]
+      ]
+    }
+  ]
+}

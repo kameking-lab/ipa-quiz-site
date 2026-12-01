@@ -1,0 +1,165 @@
+{
+  "question_id": "katawaku1-2024-late-gakka-a-019",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B47-%E5%9E%8B%E6%9E%A0%E6%96%BD%E5%B7%A5%EF%BC%88%E5%9E%8B%E6%9E%A0%E5%B7%A5%E4%BA%8B%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B47-%E5%9E%8B%E6%9E%A0%E6%96%BD%E5%B7%A5%EF%BC%88%E5%9E%8B%E6%9E%A0%E5%B7%A5%E4%BA%8B%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "ALCパネルとは、PC鋼材などによってプレストレスが与えられているコンクリートパネルをいう。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "この記述は正しいか、誤りか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問19。コンクリートパネルの種類。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーエルシーパネルとは、ピーシー鋼材などによってプレストレスが与えられているコンクリートパネルをいう。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいか、誤りか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。エーエルシーは軽量気泡コンクリートです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[×]",
+      "say": "ピーシー鋼材であらかじめ力を加える説明は、プレストレストコンクリートです。エーエルシーは材料の中に細かい気泡を持たせて軽くしています。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "choices[×]",
+      "say": "空気の泡で軽くした材料と、圧縮力を先に加えた材料を区別します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "プレストレスが与えられている",
+      "error_span": "プレストレスが与えられている",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "プレストレスが与えられている",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ALC",
+      "meaning": "原文の記号または技術表記",
+      "reading": "エーエルシー"
+    },
+    {
+      "literal": "PC",
+      "meaning": "原文の記号または技術表記",
+      "reading": "ピーシー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "コンクリートパネルの区別",
+      "caption": "名前と特徴を対応させる",
+      "rows": [
+        [
+          "ALC",
+          "気泡で軽量化"
+        ],
+        [
+          "プレストレスト",
+          "鋼材で圧縮力を導入"
+        ]
+      ]
+    }
+  ]
+}

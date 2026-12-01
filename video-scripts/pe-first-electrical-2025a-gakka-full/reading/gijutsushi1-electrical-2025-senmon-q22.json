@@ -1,0 +1,401 @@
+{
+  "question_id": "gijutsushi1-electrical-2025-senmon-q22",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.engineer.or.jp/c_topics/011/attached/attach_11457_6.pdf",
+    "answer_url": "https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf#page=6"
+  },
+  "original": {
+    "prompt": "図に、抵抗RとnチャネルMOSトランジスタ、nMOSを用いた論理回路を示す。論理変数A、B及びそれらの否定!A、!Bが図のように入力されている場合、出力fの論理式として最も適切なものはどれか。ただし、V_DDは電源電圧であり、nMOSの基板は接地されているものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "①",
+        "text": "A&B"
+      },
+      {
+        "label_official": "②",
+        "text": "A+B"
+      },
+      {
+        "label_official": "③",
+        "text": "!A+!B+!A&!B"
+      },
+      {
+        "label_official": "④",
+        "text": "A&B+!A&!B"
+      },
+      {
+        "label_official": "⑤",
+        "text": "A&!B+!A&B"
+      }
+    ],
+    "answer_official_label": "⑤"
+  },
+  "ask": {
+    "text": "回路の出力を表す式として最も適切なものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問22。トランジスタの論理回路。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-1",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-1",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "出力は電源から抵抗で引き上げられ、接地まで二本の並列枝を持ちます。一方の枝はエーとビーで制御する二個のトランジスタの直列、もう一方はエーの否定とビーの否定で制御する二個の直列です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図に、抵抗アールとエヌチャネルモストランジスタ、エヌモスを用いた論理回路を示す。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "論理変数エー、ビー及びそれらの否定エーの否定、ビーの否定が図のように入力されている場合、出力エフの論理式として最も適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "formula",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ただし、ブイ添字ディーディーは電源電圧であり、エヌモスの基板は接地されているものとする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[①]",
+      "say": "1番。エーとビーの論理積。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "formula",
+        "label"
+      ],
+      "choice_label": "①"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[②]",
+      "say": "2番。エーとビーの論理和。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "formula",
+        "label"
+      ],
+      "choice_label": "②"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[③]",
+      "say": "3番。エーの否定とビーの否定の論理和とエーの否定とビーの否定の論理積の論理和。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "formula",
+        "label"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[④]",
+      "say": "4番。エーとビーの論理積とエーの否定とビーの否定の論理積の論理和。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "formula",
+        "label"
+      ],
+      "choice_label": "④"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[⑤]",
+      "say": "5番。エーとビーの否定の論理積とエーの否定とビーの論理積の論理和。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "formula",
+        "label"
+      ],
+      "choice_label": "⑤"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "回路の出力を表す式として最も適切なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[⑤]",
+      "say": "正解は五番。二つの入力が異なるときだけ、出力が一です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "⑤"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[⑤]",
+      "say": "五番は、エーだけが一、またはビーだけが一のときに出力する式でした。エヌモスは、入力が一のときに電流を通すスイッチとして働きます。二つのスイッチが直列なら、両方が通って初めて枝がつながります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "⑤"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[⑤]",
+      "say": "上の組の入力が両方一なら、その枝が接地へつながります。元の入力が両方ゼロなら、否定された二つの値が一になって別の枝がつながります。接地につながると出力はゼロです。入力が異なる場合はどちらもつながらず、出力は抵抗を通して一になります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "⑤"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[②]",
+      "say": "二番は、少なくとも一方が一なら一を出す論理和でした。両方一でも出力一になりますが、この回路は両方一で接地へつながるので、出力はゼロです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "②"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "choices[⑤]",
+      "say": "抵抗で出力を高く保つ回路では、接地へ通じる枝がつながれば出力は低くなります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "⑤"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "①",
+      "verdict": "incorrect",
+      "judgement_span": "A&B",
+      "error_span": "A&B",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "②",
+      "verdict": "incorrect",
+      "judgement_span": "A+B",
+      "error_span": "A+B",
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "③",
+      "verdict": "incorrect",
+      "judgement_span": "!A+!B+!A&!B",
+      "error_span": "!A+!B+!A&!B",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "④",
+      "verdict": "incorrect",
+      "judgement_span": "A&B+!A&!B",
+      "error_span": "A&B+!A&!B",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "⑤",
+      "verdict": "correct",
+      "judgement_span": "A&!B+!A&B",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "R",
+      "meaning": "原文の式・変数・略号",
+      "reading": "アール"
+    },
+    {
+      "literal": "n",
+      "meaning": "原文の式・変数・略号",
+      "reading": "エヌ"
+    },
+    {
+      "literal": "MOS",
+      "meaning": "原文の式・変数・略号",
+      "reading": "モス"
+    },
+    {
+      "literal": "nMOS",
+      "meaning": "原文の式・変数・略号",
+      "reading": "エヌモス"
+    },
+    {
+      "literal": "A",
+      "meaning": "原文の式・変数・略号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "原文の式・変数・略号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "!A",
+      "meaning": "原文の式・変数・略号",
+      "reading": "エーの否定"
+    },
+    {
+      "literal": "!B",
+      "meaning": "原文の式・変数・略号",
+      "reading": "ビーの否定"
+    },
+    {
+      "literal": "f",
+      "meaning": "原文の式・変数・略号",
+      "reading": "エフ"
+    },
+    {
+      "literal": "V_DD",
+      "meaning": "原文の式・変数・略号",
+      "reading": "ブイ添字ディーディー"
+    },
+    {
+      "literal": "A&B",
+      "meaning": "原文の式・変数・略号",
+      "reading": "エーとビーの論理積"
+    },
+    {
+      "literal": "A+B",
+      "meaning": "原文の式・変数・略号",
+      "reading": "エーとビーの論理和"
+    },
+    {
+      "literal": "!A+!B+!A&!B",
+      "meaning": "原文の式・変数・略号",
+      "reading": "エーの否定とビーの否定の論理和とエーの否定とビーの否定の論理積の論理和"
+    },
+    {
+      "literal": "A&B+!A&!B",
+      "meaning": "原文の式・変数・略号",
+      "reading": "エーとビーの論理積とエーの否定とビーの否定の論理積の論理和"
+    },
+    {
+      "literal": "A&!B+!A&B",
+      "meaning": "原文の式・変数・略号",
+      "reading": "エーとビーの否定の論理積とエーの否定とビーの論理積の論理和"
+    },
+    {
+      "literal": "OR",
+      "meaning": "原文の記号または技術表記",
+      "reading": "オーアール"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "table",
+      "title": "入力の組と出力",
+      "caption": "異なるときだけ出力1",
+      "rows": [
+        [
+          "A、Bが0、0",
+          "否定側がつながり0"
+        ],
+        [
+          "A、Bが0、1",
+          "両方の枝が切れ1"
+        ],
+        [
+          "A、Bが1、0",
+          "両方の枝が切れ1"
+        ],
+        [
+          "A、Bが1、1",
+          "そのままの側がつながり0"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,227 @@
+{
+  "question_id": "mekki2-2025-early-gakka-b-010",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B28-%E3%82%81%E3%81%A3%E3%81%8D%EF%BC%88%E9%9B%BB%E6%B0%97%E3%82%81%E3%81%A3%E3%81%8D%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=5",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B28-%E3%82%81%E3%81%A3%E3%81%8D%EF%BC%88%E9%9B%BB%E6%B0%97%E3%82%81%E3%81%A3%E3%81%8D%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "次のうち、鉄素地上に犠牲防食作用があるものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "ニッケルめっき"
+      },
+      {
+        "label_official": "ロ",
+        "text": "亜鉛めっき"
+      },
+      {
+        "label_official": "ハ",
+        "text": "すずめっき"
+      },
+      {
+        "label_official": "ニ",
+        "text": "すず－ニッケル合金めっき"
+      }
+    ],
+    "answer_official_label": "ロ"
+  },
+  "ask": {
+    "text": "鉄素地上に犠牲防食作用があるものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問35。鉄素地の保護。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のうち、鉄素地上に犠牲防食作用があるものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、ニッケルめっき。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ、亜鉛めっき。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ、すずめっき。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ、すず、ニッケル合金めっき。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "ask-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "鉄素地上に犠牲防食作用があるものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-08",
+      "role": "reveal",
+      "source_ref": "choices[ロ]",
+      "say": "正解は、記号ロ。鉄に対して先に腐食する亜鉛めっきです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロは亜鉛めっきでした。犠牲防食は、守りたい鉄より先に別の金属を腐食させる方法です。亜鉛は鉄より先に腐食するので、めっきに傷ができても露出した鉄を守る方向に働きます。",
+      "transform_codes": [],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハはすずめっきです。表面を覆う働きはありますが、鉄の代わりに先に溶けるという関係になりません。",
+      "transform_codes": [],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニはすずとニッケルの合金めっきです。亜鉛のように先に腐食して鉄を守るめっきとしては選びません。",
+      "transform_codes": [],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "summary-12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "犠牲防食の金属は、守られる鉄より自分が先に腐食します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "ニッケルめっき",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-09"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "correct",
+      "judgement_span": "亜鉛めっき",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-09"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "すずめっき",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "すず－ニッケル合金めっき",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "イ",
+      "meaning": "選択肢の公式ラベル",
+      "reading": "イ"
+    },
+    {
+      "literal": "ロ",
+      "meaning": "選択肢の公式ラベル",
+      "reading": "ロ"
+    },
+    {
+      "literal": "ハ",
+      "meaning": "選択肢の公式ラベル",
+      "reading": "ハ"
+    },
+    {
+      "literal": "-",
+      "meaning": "記号の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "ニ",
+      "meaning": "選択肢の公式ラベル",
+      "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "compare",
+      "title": "めっきで鉄を守るしくみ",
+      "rows": [
+        [
+          "犠牲防食",
+          "亜鉛が鉄より先に腐食する"
+        ],
+        [
+          "表面を覆う保護",
+          "膜が水や空気を遮る"
+        ]
+      ]
+    }
+  ]
+}

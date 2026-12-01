@@ -1,0 +1,247 @@
+{
+  "question_id": "kikenbutsu-otsu2-published-202606-q34",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.shoubo-shiken.or.jp/content/kikenbutsu_otsu.pdf#page=24",
+    "answer_url": "https://www.shoubo-shiken.or.jp/content/kikenbutsu_otsu.pdf#page=45"
+  },
+  "original": {
+    "prompt": "アルミニウム粉の性状について、次のうち誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "酸と反応して、酸素を発生する。"
+      },
+      {
+        "label_official": "2",
+        "text": "軽く軟らかい金属で、銀白色の光沢がある。"
+      },
+      {
+        "label_official": "3",
+        "text": "湿気により、自然発火することがある。"
+      },
+      {
+        "label_official": "4",
+        "text": "酸化剤と混合したものは、加熱、衝撃、摩擦により発火しやすい。"
+      },
+      {
+        "label_official": "5",
+        "text": "ハロゲンと接触すると、反応して高温となり、発火することがある。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "アルミニウム粉の性状について、誤っているものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問34。アルミニウム粉の性状。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アルミニウム粉の性状について、次のうち誤っているものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番。酸と反応して、酸素を発生する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番。軽く軟らかい金属で、銀白色の光沢がある。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番。湿気により、自然発火することがある。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番。酸化剤と混合したものは、加熱、衝撃、摩擦により発火しやすい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "五番。ハロゲンと接触すると、反応して高温となり、発火することがある。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "アルミニウム粉の性状について、誤っているものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は一番。酸と反応して酸素を出すという説明が誤りです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "一番は、アルミニウム粉と酸の反応で酸素が出るという文でした。この反応で出る気体は水素です。水素は燃える気体なので、酸素のようにほかの物の燃焼を助ける気体とは性質が違います。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "金属粉と薬品の接触による危険を判断するときは、出てくる気体の種類を確認します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "酸素を発生する",
+      "error_span": "酸素",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "軽く軟らかい金属で、銀白色の光沢がある。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "湿気により、自然発火することがある。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "酸化剤と混合したものは、加熱、衝撃、摩擦により発火しやすい。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "ハロゲンと接触すると、反応して高温となり、発火することがある。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "一番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "二番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "三番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "四番"
+    },
+    {
+      "literal": "5",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "五番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "反応で発生する気体の違い",
+      "caption": "酸素と水素は性質が違う",
+      "rows": [
+        [
+          "酸素",
+          "ほかの物質の燃焼を助ける"
+        ],
+        [
+          "水素",
+          "自ら燃える気体"
+        ]
+      ]
+    }
+  ]
+}

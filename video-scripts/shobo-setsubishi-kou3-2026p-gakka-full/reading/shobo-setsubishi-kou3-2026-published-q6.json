@@ -1,0 +1,229 @@
+{
+  "question_id": "shobo-setsubishi-kou3-2026-published-q6",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.shoubo-shiken.or.jp/pdf_files/shoubou_kou.pdf#page=3",
+    "answer_url": "https://www.shoubo-shiken.or.jp/pdf_files/shoubou_kou.pdf#page=25"
+  },
+  "original": {
+    "prompt": "消防計画の中に消防用設備等又は特殊消防用設備等の点検及び整備に関する事項を記載することとされているが、この消防計画を作成する者として、消防法令に定められているものは、次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "消防設備士"
+      },
+      {
+        "label_official": "2",
+        "text": "防火管理者"
+      },
+      {
+        "label_official": "3",
+        "text": "防火対象物点検資格者"
+      },
+      {
+        "label_official": "4",
+        "text": "防火対象物の管理について権原を有する者"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "点検及び整備の事項を含む消防計画の作成者は、消防法令上、誰か。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。消防計画の作成者。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "消防計画の中に消防用設備等又は特殊消防用設備等の点検及び整備に関する事項を記載することとされているが、この消防計画を作成する者として、消防法令に定められているものは、次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番。消防設備士。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番。防火管理者。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番。防火対象物点検資格者。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番。防火対象物の管理について権原を有する者。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "点検及び整備の事項を含む消防計画の作成者は、消防法令上、誰か。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は二番。設備の点検や整備も含めた消防計画を作るのは、防火管理者です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "二番は防火管理者です。消防計画とは、火事を防ぐために誰が何をするかをまとめた計画です。設備を点検し、使える状態に保つ決まりも、防火管理者がそこに記します。四番は、建物の管理について権原を持つ人でした。権原とは、管理について決められる立場です。その人は、防火管理者を選んで仕事を任せます。一番の消防設備士は、資格に応じて設備の工事や整備などを行う役割です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "防火管理者を選ぶのは建物の管理権原者で、選ばれて消防計画を作るのは防火管理者です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "消防設備士",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "防火管理者",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "防火対象物点検資格者",
+      "error_span": "防火対象物点検資格者",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "管理について権原を有する者",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "一番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "二番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "三番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "四番"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "当該設備または手続の基準",
+      "source": "https://laws.e-gov.go.jp/law/336M50000008006/"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "消防計画を作る人と選ぶ人",
+      "caption": "計画の作成と設備の整備は別の役割",
+      "rows": [
+        [
+          "防火管理者",
+          "消防計画を作る"
+        ],
+        [
+          "管理権原者",
+          "防火管理者を選ぶ"
+        ],
+        [
+          "消防設備士",
+          "資格に応じた設備の工事・整備など"
+        ]
+      ]
+    }
+  ]
+}

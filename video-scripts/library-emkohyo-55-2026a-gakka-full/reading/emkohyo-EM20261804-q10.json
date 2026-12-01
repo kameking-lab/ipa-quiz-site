@@ -1,0 +1,273 @@
+{
+  "question_id": "emkohyo-EM20261804-q10",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.exam.or.jp/wp-content/uploads/2026/08/EM20261804.pdf#page=7",
+    "answer_url": "https://www.exam.or.jp/wp-content/uploads/2026/08/EM20261804.pdf#page=7"
+  },
+  "original": {
+    "prompt": "検知管に関する次の記述のうち、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "検知管は、通常20℃で校正されており、使用温度と検知管の種類によっては温度補正が必要なことがある。"
+      },
+      {
+        "label_official": "2",
+        "text": "検知剤の変色層の長さは、担体粒子径の影響を受ける。"
+      },
+      {
+        "label_official": "3",
+        "text": "検知剤は、対象ガス以外の物質とは反応しない。"
+      },
+      {
+        "label_official": "4",
+        "text": "変色層が斜めに現れたときは、変色した部分の最先端と斜めに変色が生じ始めた点との中央値を読み取る。"
+      },
+      {
+        "label_official": "5",
+        "text": "検知管は冷凍保存してはならない。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "検知管に関する記述のうち、誤っているものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。検知管の測定。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "検知管に関する次の記述のうち、誤っているものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番。検知管は、通常二十度で校正されており、使用温度と検知管の種類によっては温度補正が必要なことがある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番。検知剤の変色層の長さは、担体粒子径の影響を受ける。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番。検知剤は、対象ガス以外の物質とは反応しない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番。変色層が斜めに現れたときは、変色した部分の最先端と斜めに変色が生じ始めた点との中央値を読み取る。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "五番。検知管は冷凍保存してはならない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "検知管に関する記述のうち、誤っているものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は三番。検知剤が対象ガス以外とは反応しない、という説明が誤りです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "三番は、決められたガス以外に検知剤が反応しないという文でした。検知管では、中の薬剤が気体と反応して色を変えます。別の気体が同じように色を変えたり、本来の変色を弱めたりする場合があります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "四番は、変色の境目が斜めになる場合でした。一番遠くまで色が変わった点だけでは、読みが大きくなります。斜めになり始めた位置と先端の中間を読みます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "検知管の色が変わっても、測りたい気体だけが原因とは限らないので、共存気体の影響を確かめます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "検知管は、通常20℃で校正されており、使用温度と検知管の種類によっては温度補正が必要なことがある。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "検知剤の変色層の長さは、担体粒子径の影響を受ける。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "対象ガス以外の物質とは反応しない",
+      "error_span": "反応しない",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "中央値を読み取る",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "検知管は冷凍保存してはならない。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "℃",
+      "meaning": "単位・略号・変数の読み",
+      "reading": "度"
+    },
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "一番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "二番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "三番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "四番"
+    },
+    {
+      "literal": "5",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "五番"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "解説の判定に用いた資料",
+      "source": "https://www.mhlw.go.jp/web/t_doc?dataId=74087000"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "table",
+      "title": "検知管の読み取り",
+      "caption": "共存する気体と変色の境目を確認",
+      "rows": [
+        [
+          "対象外の気体",
+          "変色に影響する場合がある"
+        ],
+        [
+          "斜めの境界",
+          "始点と最先端の中間を読む"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "question_id": "kinzoku-netsushori2-2025-early-gakka-a-018",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B05-%E9%87%91%E5%B1%9E%E7%86%B1%E5%87%A6%E7%90%86%EF%BC%88%E4%B8%80%E8%88%AC%E7%86%B1%E5%87%A6%E7%90%86%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B05-%E9%87%91%E5%B1%9E%E7%86%B1%E5%87%A6%E7%90%86%EF%BC%88%E4%B8%80%E8%88%AC%E7%86%B1%E5%87%A6%E7%90%86%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf",
+    "attribution": "出典：中央職業能力開発協会 令和7年度前期 2級金属熱処理（一般熱処理作業）学科試験 A群18。解説は過去問AIの独自作成。",
+    "law_reference_date": "2025-08-24"
+  },
+  "original": {
+    "prompt": "大気汚染防止法関係法令によれば、ばい煙には、燃料その他の物の燃焼に伴って発生するいおう酸化物は含まれていない。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "この記述は正しいですか。まるかばつで答えてください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。法令上のばい煙。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "大気汚染防止法関係法令によれば、ばい煙には、燃料その他の物の燃焼に伴って発生するいおう酸化物は含まれていない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask-5",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいですか。まるかばつで答えてください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-6",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。燃焼で発生する硫黄酸化物は、大気汚染防止法のばい煙に含まれます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "reason-7",
+      "role": "reason",
+      "source_ref": "choices[×]",
+      "say": "記述は、燃料などを燃やしたときの硫黄酸化物をばい煙に含めないという説明でした。ばい煙は、目に見えるすすなどの粒だけを指す言葉ではありません。法令では、燃焼で生じる硫黄酸化物も対象です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "summary-8",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "法令のばい煙には、燃焼で生じる粒子のほか、硫黄酸化物などのガスも含まれます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "大気汚染防止法関係法令によれば、ばい煙には、燃料その他の物の燃焼に伴って発生するいおう酸化物は含まれていない。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-7"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "いおう酸化物は含まれていない",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-7"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "燃焼に伴って発生するいおう酸化物は、ばい煙に含まれます。含まれていない、とする部分が誤りで、環境省の規制対象の整理でも確認できます。",
+      "source": "https://www.env.go.jp/air/osen/law/t-kisei1.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-7",
+      "kind": "compare",
+      "title": "法令上のばい煙",
+      "rows": [
+        [
+          "硫黄酸化物",
+          "燃料などの燃焼で発生"
+        ],
+        [
+          "ばいじん",
+          "燃焼などで生じる粒子"
+        ]
+      ],
+      "caption": "見える煙以外にも対象がある"
+    }
+  ]
+}

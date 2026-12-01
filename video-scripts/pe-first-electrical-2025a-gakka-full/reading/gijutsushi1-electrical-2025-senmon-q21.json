@@ -1,0 +1,360 @@
+{
+  "question_id": "gijutsushi1-electrical-2025-senmon-q21",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.engineer.or.jp/c_topics/011/attached/attach_11457_6.pdf",
+    "answer_url": "https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf#page=6"
+  },
+  "original": {
+    "prompt": "理想オペアンプと抵抗R_1、R_2を図のように接続した回路を考える。入力電圧v_iを与えた場合、出力電圧v_oを表す式として、最も適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "①",
+        "text": "-R_1/R_2*v_i"
+      },
+      {
+        "label_official": "②",
+        "text": "-(R_1+R_2)/R_2*v_i"
+      },
+      {
+        "label_official": "③",
+        "text": "-R_2/R_1*v_i"
+      },
+      {
+        "label_official": "④",
+        "text": "-(R_1+R_2)/R_1*v_i"
+      },
+      {
+        "label_official": "⑤",
+        "text": "-R_1/(R_1+R_2)*v_i"
+      }
+    ],
+    "answer_official_label": "③"
+  },
+  "ask": {
+    "text": "出力電圧を表す式として、最も適切なものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問21。オペアンプと二つの抵抗。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-1",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-1",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "非反転入力は接地されます。入力から抵抗アール一が反転入力につながり、出力から抵抗アール二が同じ反転入力に戻ります。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "理想オペアンプと抵抗アール添字1、アール添字2を図のように接続した回路を考える。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "入力電圧ブイ添字アイを与えた場合、出力電圧ブイ添字オーを表す式として、最も適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[①]",
+      "say": "1番。分母がアール添字2、分子がマイナスアール添字1の分数掛けるブイ添字アイ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula",
+        "label"
+      ],
+      "choice_label": "①"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[②]",
+      "say": "2番。分母がアール添字2、分子がマイナス括弧、アール添字1足すアール添字2、括弧閉じの分数掛けるブイ添字アイ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula",
+        "label"
+      ],
+      "choice_label": "②"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[③]",
+      "say": "3番。分母がアール添字1、分子がマイナスアール添字2の分数掛けるブイ添字アイ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula",
+        "label"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[④]",
+      "say": "4番。分母がアール添字1、分子がマイナス括弧、アール添字1足すアール添字2、括弧閉じの分数掛けるブイ添字アイ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula",
+        "label"
+      ],
+      "choice_label": "④"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[⑤]",
+      "say": "5番。分母がアール添字1足すアール添字2、分子がマイナスアール添字1の分数掛けるブイ添字アイ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula",
+        "label"
+      ],
+      "choice_label": "⑤"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "出力電圧を表す式として、最も適切なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[③]",
+      "say": "正解は三番。出力は入力の符号を反対にして、アール二をアール一で割った倍率を掛けた値です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[③]",
+      "say": "三番は、入力にアール二割るアール一を掛け、符号を反対にする式でした。非反転入力が接地され、負帰還で二つの入力の差がほぼゼロになります。そのため反転入力もゼロボルトとして扱えます。理想オペアンプの入力には電流が入らないので、アール一を通った電流はアール二を通ります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[⑤]",
+      "say": "五番は、アール一を二つの抵抗の和で割る式です。単純な分圧と考えています。ここでは、入力電圧をアール一で割った電流が、そのままアール二を通ります。反転入力から出力へ電流が流れるので、出力はアール二と電流の積にマイナスを付けた値です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "⑤"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "choices[③]",
+      "say": "反転増幅回路では、入力から流れる電流が帰還抵抗を通るので、倍率は帰還抵抗を入力抵抗で割った値になります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "③"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "①",
+      "verdict": "incorrect",
+      "judgement_span": "-R_1/R_2*v_i",
+      "error_span": "-R_1/R_2*v_i",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "②",
+      "verdict": "incorrect",
+      "judgement_span": "-(R_1+R_2)/R_2*v_i",
+      "error_span": "-(R_1+R_2)/R_2*v_i",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "③",
+      "verdict": "correct",
+      "judgement_span": "-R_2/R_1*v_i",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "④",
+      "verdict": "incorrect",
+      "judgement_span": "-(R_1+R_2)/R_1*v_i",
+      "error_span": "-(R_1+R_2)/R_1*v_i",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "⑤",
+      "verdict": "incorrect",
+      "judgement_span": "R_1/(R_1+R_2)",
+      "error_span": "R_1/(R_1+R_2)",
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "R_1",
+      "meaning": "原文の式・変数・略号",
+      "reading": "アール添字1"
+    },
+    {
+      "literal": "R_2",
+      "meaning": "原文の式・変数・略号",
+      "reading": "アール添字2"
+    },
+    {
+      "literal": "v_i",
+      "meaning": "原文の式・変数・略号",
+      "reading": "ブイ添字アイ"
+    },
+    {
+      "literal": "v_o",
+      "meaning": "原文の式・変数・略号",
+      "reading": "ブイ添字オー"
+    },
+    {
+      "literal": "-R_1/R_2*v_i",
+      "meaning": "原文の式・変数・略号",
+      "reading": "分母がアール添字2、分子がマイナスアール添字1の分数掛けるブイ添字アイ"
+    },
+    {
+      "literal": "-(R_1+R_2)/R_2*v_i",
+      "meaning": "原文の式・変数・略号",
+      "reading": "分母がアール添字2、分子がマイナス括弧、アール添字1足すアール添字2、括弧閉じの分数掛けるブイ添字アイ"
+    },
+    {
+      "literal": "-R_2/R_1*v_i",
+      "meaning": "原文の式・変数・略号",
+      "reading": "分母がアール添字1、分子がマイナスアール添字2の分数掛けるブイ添字アイ"
+    },
+    {
+      "literal": "-(R_1+R_2)/R_1*v_i",
+      "meaning": "原文の式・変数・略号",
+      "reading": "分母がアール添字1、分子がマイナス括弧、アール添字1足すアール添字2、括弧閉じの分数掛けるブイ添字アイ"
+    },
+    {
+      "literal": "-R_1/(R_1+R_2)*v_i",
+      "meaning": "原文の式・変数・略号",
+      "reading": "分母がアール添字1足すアール添字2、分子がマイナスアール添字1の分数掛けるブイ添字アイ"
+    },
+    {
+      "literal": "R1",
+      "meaning": "原文の記号または技術表記",
+      "reading": "アール1"
+    },
+    {
+      "literal": "R2",
+      "meaning": "原文の記号または技術表記",
+      "reading": "アール2"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "calc",
+      "title": "反転増幅回路の出力",
+      "caption": "反転入力は仮想的に0 V",
+      "pinned_numbers": [
+        "入力 vᵢ V",
+        "入力抵抗 R₁ Ω",
+        "帰還抵抗 R₂ Ω"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "R₁の電流",
+          "vᵢ/R₁"
+        ],
+        [
+          "R₂の電流",
+          "(0 − vₒ)/R₂"
+        ],
+        [
+          "出力",
+          "vₒ ＝ −(R₂/R₁)vᵢ"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,296 @@
+{
+  "question_id": "radio21-general3-2026-09-kiso-q11",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kakomon-ai.jp/exam-library/nichimu/general3/2026-09/sogo-tu-3-kiso.pdf",
+    "answer_url": "https://www.kakomon-ai.jp/exam-library/nichimu/general3/2026-09/sogo-tu-3-kiso-kaito.pdf"
+  },
+  "original": {
+    "prompt": "次の記述は、図に示す電界効果トランジスタ(FET)を用いたソース接地増幅回路について述べたものである。 空欄に入れるべき字句の正しい組合せを下の番号から選べ。\nD:ドレイン\n(1) C3 は、 A コンデンサである。                            S:ソースR1      R3             C2\n(2) この増幅回路は、 B   結合増幅回路である。                      G:ゲート                              FET C1                 D G                                 V空欄A  空欄B                                                                               S",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "バイパス ／ RC"
+      },
+      {
+        "label_official": "2",
+        "text": "バイパス ／ 直接"
+      },
+      {
+        "label_official": "3",
+        "text": "カップリング ／ 直接"
+      },
+      {
+        "label_official": "4",
+        "text": "カップリング ／ RC"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "ソース接地増幅回路の空欄に入る正しい組合せを選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。ソース接地増幅回路。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "電界効果トランジスタを用いたソース接地増幅回路について、空欄の正しい組合せを選べ。一、シー三は空欄エーコンデンサである。二、この増幅回路は空欄ビー結合増幅回路である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "信号はコンデンサシー一を通ってゲートに入り、ドレインからコンデンサシー二を通って出力へ向かいます。ゲートはアール一とアール二の分圧点につながり、ソースと共通線の間にはアール四とシー三が並列、ドレインと電源の間にはアール三があります。出力の負荷抵抗はアールエルです。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。空欄エー、バイパス。空欄ビー、アールシー。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。空欄エー、バイパス。空欄ビー、直接。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。空欄エー、カップリング。空欄ビー、直接。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。空欄エー、カップリング。空欄ビー、アールシー。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ソース接地増幅回路の空欄に入る正しい組合せを選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-10",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。シー3はバイパス用で、回路はアールシー結合です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "バイパス、アールシーです。シー3はソースの抵抗と並列です。変化する成分を抵抗の横から通す道なので、バイパスと呼びます。入力側と出力側の信号は別のコンデンサを通ります。抵抗とコンデンサで信号をつなぐので、アールシー結合です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "バイパス、直接です。シー3の役割は合いますが、前後の信号にはシー1、シー2が入り、直接つないでいません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "カップリング、直接です。シー3は信号の直列経路でなく、抵抗の横の迂回路です。回路もアールシー結合です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "カップリング、アールシーです。結合方式は合いますが、シー3は信号を次の回路へ渡す部品ではありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "抵抗と並列のコンデンサは交流の迂回路になります。信号経路に直列のコンデンサは、次の回路に信号を渡します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "バイパス ／ RC",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "バイパス ／ 直接",
+      "error_span": "バイパス ／ 直接",
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "カップリング ／ 直接",
+      "error_span": "カップリング ／ 直接",
+      "reason_mode": "brief",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "カップリング ／ RC",
+      "error_span": "カップリング ／ RC",
+      "reason_mode": "brief",
+      "covered_by": "reason-14"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "改行",
+      "meaning": "本文と記述の区切り",
+      "reading": "。"
+    },
+    {
+      "literal": "RC",
+      "meaning": "英字の記号または略号",
+      "reading": "アールシー"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字の記号または略号",
+      "reading": "シー"
+    },
+    {
+      "literal": "R",
+      "meaning": "英字の記号または略号",
+      "reading": "アール"
+    },
+    {
+      "literal": "・",
+      "meaning": "記述の区切りまたは記号",
+      "reading": "、"
+    },
+    {
+      "literal": ",",
+      "meaning": "書式または区切り",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "compare",
+      "title": "FET 増幅回路のコンデンサ",
+      "rows": [
+        [
+          "ソース抵抗と並列の C3",
+          "交流信号を迂回させるバイパス"
+        ],
+        [
+          "入出力に直列の C1・C2",
+          "信号を結合"
+        ]
+      ]
+    }
+  ]
+}

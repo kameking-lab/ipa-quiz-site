@@ -1,0 +1,260 @@
+{
+  "question_id": "gas-otsu-2026-technology-q22",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jia-page.or.jp/files/user/doc/exam/q_otsu_R8.pdf",
+    "answer_url": "https://www.jia-page.or.jp/files/user/doc/exam/a_otsu_R8.pdf"
+  },
+  "original": {
+    "prompt": "家庭用ガス機器に関する次の記述のうち、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "こんろの「鍋なし検知機能」は、着衣着火の防止を目的とした機能であり、鍋の有無を検知し、鍋が無い時には点火しない。"
+      },
+      {
+        "label_official": "2",
+        "text": "こんろに省エネ法に基づくトップランナー基準が導入されて以降、炎の広がりを大きくする、バーナーと鍋底との距離を近づけるなどの改良が行われ、従来品より熱効率が向上した。"
+      },
+      {
+        "label_official": "3",
+        "text": "ガス消費量が70 kW以下の給湯暖房用熱源機（液化石油ガス用のものを除く。）は、ガス用品に該当する。"
+      },
+      {
+        "label_official": "4",
+        "text": "赤外線ストーブの放射体には、セラミックバーナーとメタリックバーナーの2種類がある。"
+      },
+      {
+        "label_official": "5",
+        "text": "回転ドラム式衣類乾燥機では、温風吹き出し温度、衣類温度、排気温度を測定し、設定値を超えた場合はインプット制御を行う。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "家庭用ガス機器について、誤っているものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。家庭用ガス機器。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "家庭用ガス機器に関する次の記述のうち、誤っているものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。こんろの「鍋なし検知機能」は、着衣着火の防止を目的とした機能であり、鍋の有無を検知し、鍋が無い時には点火しない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。こんろに省エネ法に基づくトップランナー基準が導入されて以降、炎の広がりを大きくする、バーナーと鍋底との距離を近づけるなどの改良が行われ、従来品より熱効率が向上した。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ガス消費量が70キロワット以下の給湯暖房用熱源機、液化石油ガス用のものを除く。は、ガス用品に該当する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。赤外線ストーブの放射体には、セラミックバーナーとメタリックバーナーの2種類がある。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。回転ドラム式衣類乾燥機では、温風吹き出し温度、衣類温度、排気温度を測定し、設定値を超えた場合はインプット制御を行う。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "家庭用ガス機器について、誤っているものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。こんろは、炎が鍋底から外へ広がらないよう改良して、熱効率を上げています。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "炎の広がりを大きくして加熱効率を上げた、という記述です。鍋の横へ流れた炎の熱は、鍋を温めるのに使われにくくなります。改良では、火を鍋底に集中させ、バーナーと鍋底を近づけるなどして、熱をよく伝えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "鍋がないと点火しない機能は、衣服へ炎が移るのを防ぐためです。鍋が置かれたかを検知します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "ガス消費量70キロワット以下の給湯暖房用の熱源機は、液化石油ガス用を除き、ガス用品に当たります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "赤外線ストーブにはセラミック製と金属製の放射体があります。加熱した放射体が赤外線を出します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "回転ドラム式の乾燥機では、送風、衣類、排気の温度を測ります。温度が設定を超えると、燃焼に入れるガスなどを制御します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "火の勢いだけでなく、熱が鍋へ届くか、横へ逃げるかで効率が決まります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "こんろの「鍋なし検知機能」は、着衣着火の防止を目的とした機能であり、鍋の有無を検知し、鍋が無い時には点火しない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "こんろに省エネ法に基づくトップランナー基準が導入されて以降、炎の広がりを大きくする、バーナーと鍋底との距離を近づけるなどの改良が行われ、従来品より熱効率が向上した。",
+      "error_span": "炎の広がりを大きくする",
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ガス消費量が70 kW以下の給湯暖房用熱源機（液化石油ガス用のものを除く。）は、ガス用品に該当する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "赤外線ストーブの放射体には、セラミックバーナーとメタリックバーナーの2種類がある。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "回転ドラム式衣類乾燥機では、温風吹き出し温度、衣類温度、排気温度を測定し、設定値を超えた場合はインプット制御を行う。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "kW",
+      "meaning": "数値の単位",
+      "reading": "キロワット"
+    },
+    {
+      "literal": "（",
+      "meaning": "書式または区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "）",
+      "meaning": "書式または区切り",
+      "reading": "、"
+    }
+  ]
+}

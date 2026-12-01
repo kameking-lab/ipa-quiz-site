@@ -1,0 +1,247 @@
+{
+  "question_id": "plant-haikan-seizu2-2024-late-gakka-b-024",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B61-%E6%A9%9F%E6%A2%B0%E3%83%BB%E3%83%97%E3%83%A9%E3%83%B3%E3%83%88%E8%A3%BD%E5%9B%B3%EF%BC%88%E3%83%97%E3%83%A9%E3%83%B3%E3%83%88%E9%85%8D%E7%AE%A1%E8%A3%BD%E5%9B%B3%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=9",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B61-%E6%A9%9F%E6%A2%B0%E3%83%BB%E3%83%97%E3%83%A9%E3%83%B3%E3%83%88%E8%A3%BD%E5%9B%B3%EF%BC%88%E3%83%97%E3%83%A9%E3%83%B3%E3%83%88%E9%85%8D%E7%AE%A1%E8%A3%BD%E5%9B%B3%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "文中の（　）内に当てはまる数値として、正しいものはどれか。",
+    "conditions": [
+      "高圧ガス保安法に基づく一般高圧ガス保安規則の適用を受ける配管系のうち、内圧を受ける配管の耐圧試験圧力は、液体を使用する場合は、常用の圧力の（　）倍以上の圧力とする。"
+    ],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "1.0"
+      },
+      {
+        "label_official": "ロ",
+        "text": "1.1"
+      },
+      {
+        "label_official": "ハ",
+        "text": "1.25"
+      },
+      {
+        "label_official": "ニ",
+        "text": "1.5"
+      }
+    ],
+    "answer_official_label": "ニ"
+  },
+  "ask": {
+    "text": "高圧ガス保安法と一般高圧ガス保安規則による液体での耐圧試験圧力の倍率を一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問49。配管の耐圧試験。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "文中の空欄に当てはまる数値として、正しいものはどれか。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "高圧ガス保安法に基づく一般高圧ガス保安規則の適用を受ける配管系のうち、内圧を受ける配管の耐圧試験圧力は、液体を使用する場合は、常用の圧力の空欄倍以上の圧力とする。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、1.0。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ、1.1。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ、1.25。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "choice-07",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ、1.5。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "ask-08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "高圧ガス保安法と一般高圧ガス保安規則による液体での耐圧試験圧力の倍率を一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-09",
+      "role": "reveal",
+      "source_ref": "choices[ニ]",
+      "say": "正解は、記号ニ。液体で行う耐圧試験は、常用の圧力の1.5倍以上です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニは1.5倍です。常用の圧力とは、普段使うときの圧力です。耐圧試験では、設備にその条件より高い圧力をかけて耐えられることを調べます。本問の規則と液体を使う条件では、常用の圧力を1.5倍した値が最低です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは1.0倍で、普段使う圧力と同じです。この設問で液体を使う場合は、求められる試験圧力には達しません。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハは1.25倍です。液体で試験するという今回の条件では、1.5倍以上が必要です。",
+      "transform_codes": [],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "耐圧試験の倍率を選ぶときは、適用する規則と、試験に使うものを確認します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "1.0",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "1.1",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "1.25",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "correct",
+      "judgement_span": "1.5",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "（　）",
+      "meaning": "空欄",
+      "reading": "空欄"
+    },
+    {
+      "literal": "イ",
+      "meaning": "選択肢の公式ラベル",
+      "reading": "イ"
+    },
+    {
+      "literal": "ロ",
+      "meaning": "選択肢の公式ラベル",
+      "reading": "ロ"
+    },
+    {
+      "literal": "ハ",
+      "meaning": "選択肢の公式ラベル",
+      "reading": "ハ"
+    },
+    {
+      "literal": "ニ",
+      "meaning": "選択肢の公式ラベル",
+      "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "table",
+      "title": "液体で行う配管の耐圧試験",
+      "rows": [
+        [
+          "基準の値",
+          "常用の圧力"
+        ],
+        [
+          "設問の試験圧力",
+          "常用の圧力の1.5倍以上"
+        ]
+      ]
+    }
+  ]
+}

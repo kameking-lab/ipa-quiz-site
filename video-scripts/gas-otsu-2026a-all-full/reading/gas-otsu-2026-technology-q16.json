@@ -1,0 +1,280 @@
+{
+  "question_id": "gas-otsu-2026-technology-q16",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jia-page.or.jp/files/user/doc/exam/q_otsu_R8.pdf",
+    "answer_url": "https://www.jia-page.or.jp/files/user/doc/exam/a_otsu_R8.pdf"
+  },
+  "original": {
+    "prompt": "溶接と非破壊検査に関する次の記述のうち、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "被覆アーク溶接とは、溶接棒と母材との間にアークを発生させ、その熱によって溶接棒及び母材を溶かすことにより溶接を行うものである。"
+      },
+      {
+        "label_official": "2",
+        "text": "溶接における熱影響部とは、金属組織や機械的性質が変化を受けたが溶融していない母材の部分をいう。"
+      },
+      {
+        "label_official": "3",
+        "text": "浸透探傷試験は、表面に開口したきずであれば金属や非金属の幅広い材料の表面きずを調べることができる。"
+      },
+      {
+        "label_official": "4",
+        "text": "超音波探傷試験は、内部のきず又は不均一層からの超音波の反射によりそれらの存在や位置・大きさを検知できる。"
+      },
+      {
+        "label_official": "5",
+        "text": "磁粉探傷試験は、表面付近のきずの発見法として非常に簡便であり、表面から数mm程度までのきずの高さの測定ができる。"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "溶接と非破壊検査について、誤っているものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。溶接と非破壊検査。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "溶接と非破壊検査に関する次の記述のうち、誤っているものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。被覆アーク溶接とは、溶接棒と母材との間にアークを発生させ、その熱によって溶接棒及び母材を溶かすことにより溶接を行うものである。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。溶接における熱影響部とは、金属組織や機械的性質が変化を受けたが溶融していない母材の部分をいう。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。浸透探傷試験は、表面に開口したきずであれば金属や非金属の幅広い材料の表面きずを調べることができる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。超音波探傷試験は、内部のきず又は不均一層からの超音波の反射によりそれらの存在や位置、大きさを検知できる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。磁粉探傷試験は、表面付近のきずの発見法として非常に簡便であり、表面から数エムエム程度までのきずの高さの測定ができる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "溶接と非破壊検査について、誤っているものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-09",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。磁粉探傷は、表面付近の傷を見つけますが、その傷の高さを測る方法ではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "磁粉探傷で、表面から数ミリメートルまでの傷の高さを測れる、という記述です。磁石に付く材料を磁化すると、傷の近くで磁力が外へ漏れます。そこに磁粉が集まるため、傷の位置を確認できます。その模様から傷の高さまで測る試験ではありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "被覆アーク溶接では、溶接棒と母材の間に電気の放電を起こします。その熱でどちらも溶かしてつなぎます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "熱影響部は、溶けずに熱で性質が変わった部分です。溶けて固まった部分と、その外側を区別します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "浸透探傷は表面に開いた傷を調べます。液を傷のすき間に染み込ませるため、金属でも適した非金属でもできます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "超音波探傷は、内部の傷で跳ね返る音をとらえます。その戻り方から傷の位置や大きさを推定できます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[5]",
+      "say": "浸透は表面に開いた傷、磁粉は磁化できる材料の表面付近、超音波は内部の傷の検出に向きます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "被覆アーク溶接とは、溶接棒と母材との間にアークを発生させ、その熱によって溶接棒及び母材を溶かすことにより溶接を行うものである。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "溶接における熱影響部とは、金属組織や機械的性質が変化を受けたが溶融していない母材の部分をいう。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "浸透探傷試験は、表面に開口したきずであれば金属や非金属の幅広い材料の表面きずを調べることができる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "超音波探傷試験は、内部のきず又は不均一層からの超音波の反射によりそれらの存在や位置・大きさを検知できる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "磁粉探傷試験は、表面付近のきずの発見法として非常に簡便であり、表面から数mm程度までのきずの高さの測定ができる。",
+      "error_span": "きずの高さの測定ができる",
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "記述の区切りまたは記号",
+      "reading": "、"
+    },
+    {
+      "literal": "mm",
+      "meaning": "英字の記号または略号",
+      "reading": "エムエム"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "table",
+      "title": "材料を壊さずに傷を調べる方法",
+      "rows": [
+        [
+          "浸透探傷",
+          "液で表面の開いた傷を見つける"
+        ],
+        [
+          "磁粉探傷",
+          "磁粉で表面付近の傷を見つける"
+        ],
+        [
+          "超音波探傷",
+          "反射から内部の傷を推定"
+        ]
+      ]
+    }
+  ]
+}

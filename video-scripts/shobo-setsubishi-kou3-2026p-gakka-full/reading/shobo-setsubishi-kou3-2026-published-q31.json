@@ -1,0 +1,231 @@
+{
+  "question_id": "shobo-setsubishi-kou3-2026-published-q31",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.shoubo-shiken.or.jp/pdf_files/shoubou_kou.pdf#page=13",
+    "answer_url": "https://www.shoubo-shiken.or.jp/pdf_files/shoubou_kou.pdf#page=25"
+  },
+  "original": {
+    "prompt": "加圧式の粉末消火設備に設ける定圧作動装置について、消防法令及び消防庁告示に定められていないものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "定圧作動装置は、設定圧力の窒素ガス圧力又は空気圧力を5分間加えた場合に、漏れを生じないものであること。"
+      },
+      {
+        "label_official": "2",
+        "text": "定圧作動装置の本体は、最高使用圧力の1.5倍の水圧力を2分間加えた場合に、漏れ又は変形を生じないものであること。"
+      },
+      {
+        "label_official": "3",
+        "text": "定圧作動装置は、貯蔵容器等ごとに設け、起動装置の作動後貯蔵容器等の圧力が設定圧力になったとき放出弁を開放させるものであること。"
+      },
+      {
+        "label_official": "4",
+        "text": "定圧作動装置は、窒素ガス圧力又は空気圧力を定圧作動装置の一次側に加えた場合に、設定圧力値で確実に作動するものであること。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "定圧作動装置について、消防法令及び消防庁告示に定められていないものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問31。定圧作動装置の試験。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "加圧式の粉末消火設備に設ける定圧作動装置について、消防法令及び消防庁告示に定められていないものは次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番。定圧作動装置は、設定圧力の窒素ガス圧力又は空気圧力を五分間加えた場合に、漏れを生じないものであること。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番。定圧作動装置の本体は、最高使用圧力の一点五倍の水圧力を二分間加えた場合に、漏れ又は変形を生じないものであること。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番。定圧作動装置は、貯蔵容器等ごとに設け、起動装置の作動後貯蔵容器等の圧力が設定圧力になったとき放出弁を開放させるものであること。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番。定圧作動装置は、窒素ガス圧力又は空気圧力を定圧作動装置の一次側に加えた場合に、設定圧力値で確実に作動するものであること。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "定圧作動装置について、消防法令及び消防庁告示に定められていないものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は一番。五分間の漏れ試験で設定圧力を使うという内容は、定められていません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "一番は、設定圧力の気体を五分間加えて漏れを調べるという文でした。五分間の漏れ試験で使うのは、最高使用圧力です。これは、装置が使われるときに想定する最も高い圧力です。四番は、設定圧力で装置が作動することを確かめる試験です。設定圧力は、弁を開く目標の圧力です。二番の水圧による試験では、本体が漏れたり変形したりしない強さを確認します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "定圧作動装置が漏れないかを調べる圧力と、設定どおりに弁が開くかを調べる圧力は別です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "設定圧力",
+      "error_span": "設定圧力",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "最高使用圧力の1.5倍の水圧力",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "定圧作動装置は、貯蔵容器等ごとに設け、起動装置の作動後貯蔵容器等の圧力が設定圧力になったとき放出弁を開放させるものであること。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "設定圧力値で確実に作動",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "一番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "二番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "三番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "四番"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "当該設備または手続の基準",
+      "source": "https://www.fdma.go.jp/laws/kokuji/post50/"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "定圧作動装置の圧力試験",
+      "caption": "漏れの確認と作動の確認で圧力が違う",
+      "rows": [
+        [
+          "気体の漏れ試験",
+          "最高使用圧力で5分"
+        ],
+        [
+          "作動試験",
+          "設定圧力で作動を確認"
+        ],
+        [
+          "本体の水圧試験",
+          "最高使用圧力の1.5倍で2分"
+        ]
+      ]
+    }
+  ]
+}

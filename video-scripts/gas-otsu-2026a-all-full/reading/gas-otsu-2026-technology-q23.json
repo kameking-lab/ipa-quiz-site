@@ -1,0 +1,275 @@
+{
+  "question_id": "gas-otsu-2026-technology-q23",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jia-page.or.jp/files/user/doc/exam/q_otsu_R8.pdf",
+    "answer_url": "https://www.jia-page.or.jp/files/user/doc/exam/a_otsu_R8.pdf"
+  },
+  "original": {
+    "prompt": "業務用ガス機器、ガス冷暖房及びコージェネレーションシステム（CGS）に関する次の記述のうち、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "業務用ガスこんろは、立ち消え安全装置の搭載が義務化されていない。"
+      },
+      {
+        "label_official": "2",
+        "text": "厨房用低ふく射熱機器は、機器の表面温度を下げるために、燃焼排ガスを分散させて排出する構造となっている。"
+      },
+      {
+        "label_official": "3",
+        "text": "吸収冷温水機、吸収冷凍機の特長には、ノンフロン空調であること、大容量の受電設備が不要であること、「ボイラー技士」の資格者が不要であること等がある。"
+      },
+      {
+        "label_official": "4",
+        "text": "ガスエンジンヒートポンプ（GHP）では、投入するガスの熱量を上回る冷暖房能力を得ることができる。"
+      },
+      {
+        "label_official": "5",
+        "text": "CGSは、燃料の安定供給の確保等一定の条件を満たせば、非常用発電設備との兼用が認められている。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "業務用ガス機器について、誤っているものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問23。業務用ガス機器。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "業務用ガス機器、ガス冷暖房及びコージェネレーションシステム、シージーエス、に関する次の記述のうち、誤っているものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。業務用ガスこんろは、立ち消え安全装置の搭載が義務化されていない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。厨房用低ふく射熱機器は、機器の表面温度を下げるために、燃焼排ガスを分散させて排出する構造となっている。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。吸収冷温水機、吸収冷凍機の特長には、ノンフロン空調であること、大容量の受電設備が不要であること、「ボイラー技士」の資格者が不要であること等がある。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ガスエンジンヒートポンプ、ジーエイチピー、では、投入するガスの熱量を上回る冷暖房能力を得ることができる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。シージーエスは、燃料の安定供給の確保等一定の条件を満たせば、非常用発電設備との兼用が認められている。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "業務用ガス機器について、誤っているものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。低ふく射熱の厨房機器は、本体の断熱や遮熱で表面から出る熱を抑えます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "低ふく射熱の機器は排気を分散して表面温度を下げる、という記述です。ふく射熱は、熱い面から離れた所へ伝わる熱です。この機器では、断熱材などで熱が本体の外側に伝わりにくくし、表面から周囲に出る熱を抑えます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "業務用こんろには、家庭用と同じ立ち消え安全装置の搭載義務はありません。この装置は、炎が消えたときにガスを止めます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "吸収式の冷温水機や冷凍機は、フロンを使わず、大きな受電設備を要しません。設問が挙げる特徴には、ボイラー技士が不要なことも含まれます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "ガスエンジンヒートポンプは、使うガスの熱を超える冷暖房能力を得られます。エンジンを使って周囲との間で熱を移すためです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "コージェネレーションは、ガスの安定供給などの条件を満たせば非常用発電と兼用できます。電気と利用できる熱を同時に作る設備です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "低ふく射熱機器では、排ガスの出口だけでなく、機器の表面までどう熱が伝わるかを考えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "業務用ガスこんろは、立ち消え安全装置の搭載が義務化されていない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "厨房用低ふく射熱機器は、機器の表面温度を下げるために、燃焼排ガスを分散させて排出する構造となっている。",
+      "error_span": "燃焼排ガスを分散させて排出する",
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "吸収冷温水機、吸収冷凍機の特長には、ノンフロン空調であること、大容量の受電設備が不要であること、「ボイラー技士」の資格者が不要であること等がある。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ガスエンジンヒートポンプ（GHP）では、投入するガスの熱量を上回る冷暖房能力を得ることができる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "CGSは、燃料の安定供給の確保等一定の条件を満たせば、非常用発電設備との兼用が認められている。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "CGS",
+      "meaning": "この問での記号または書面参照",
+      "reading": "シージーエス"
+    },
+    {
+      "literal": "（",
+      "meaning": "書式または区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "）",
+      "meaning": "書式または区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "GHP",
+      "meaning": "英字の記号または略号",
+      "reading": "ジーエイチピー"
+    },
+    {
+      "literal": "・",
+      "meaning": "記述の区切りまたは記号",
+      "reading": "、"
+    }
+  ]
+}

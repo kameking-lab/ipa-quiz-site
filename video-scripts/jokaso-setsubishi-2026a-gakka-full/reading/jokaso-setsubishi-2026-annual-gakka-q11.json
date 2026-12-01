@@ -1,0 +1,261 @@
+{
+  "question_id": "jokaso-setsubishi-2026-annual-gakka-q11",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jeces.or.jp/files/libs/4387/202607140947083453.pdf",
+    "answer_url": "https://www.jeces.or.jp/files/libs/4388/202607140947168145.pdf"
+  },
+  "original": {
+    "prompt": "水質に関する記述として、最も適当なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "SSは、水中に懸濁している2mm以上の固形物のことである。"
+      },
+      {
+        "label_official": "2",
+        "text": "塩化物イオンは、浄化槽の放流水の消毒効果を推定する指標である。"
+      },
+      {
+        "label_official": "3",
+        "text": "CODは、主に有機物質が酸化剤によって酸化される際に消費された酸化剤の量から求める。"
+      },
+      {
+        "label_official": "4",
+        "text": "TOCは、水中に存在する物質に含まれる炭素の総量を表す。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "水質について、最も適当なものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。水質を表す指標。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "水質に関する記述として、最も適当なものは次のうちどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エスエスは、水中に懸濁している2ミリメートル以上の固形物のことである。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。塩化物イオンは、浄化槽の放流水の消毒効果を推定する指標である。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。シーオーディーは、主に有機物質が酸化剤によって酸化される際に消費された酸化剤の量から求める。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ティーオーシーは、水中に存在する物質に含まれる炭素の総量を表す。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "水質について、最も適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。シーオーディーは、有機物などを酸化するために使った酸化剤の量をもとに求めます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "シーオーディーは、有機物などが酸化されるときに消費する酸化剤から求める値です。酸化剤は、汚れに化学反応を起こす薬品です。その消費量を酸素の量に換算すると、化学的酸素要求量、つまりシーオーディーになります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "エスエスは2ミリメートル以上の固形物だ、という説明です。エスエスは水に浮かぶ粒子で、決められたろ過で捕まる細かな粒も含みます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "塩化物イオンで消毒効果を推定する、という説明です。消毒の確認には残留塩素などを使います。塩化物イオンはそれとは別の量です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "ティーオーシーは水にあるすべての炭素だ、という説明です。測るのは、有機物に含まれる炭素の総量です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "シーオーディーでは酸化剤の消費量を酸素量に換算します。炭素を測るティーオーシーとは、測っている量が違います。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "SSは、水中に懸濁している2mm以上の固形物のことである。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "塩化物イオンは、浄化槽の放流水の消毒効果を推定する指標である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "CODは、主に有機物質が酸化剤によって酸化される際に消費された酸化剤の量から求める。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "TOCは、水中に存在する物質に含まれる炭素の総量を表す。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mm",
+      "meaning": "数値の単位",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "SS",
+      "meaning": "英字の記号または略号",
+      "reading": "エスエス"
+    },
+    {
+      "literal": "COD",
+      "meaning": "英字の記号または略号",
+      "reading": "シーオーディー"
+    },
+    {
+      "literal": "TOC",
+      "meaning": "英字の記号または略号",
+      "reading": "ティーオーシー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "term_list",
+      "title": "水質を表す3つの量",
+      "rows": [
+        [
+          "SS",
+          "水に浮かぶ固形物"
+        ],
+        [
+          "COD",
+          "酸化剤の消費を酸素量に換算"
+        ],
+        [
+          "TOC",
+          "有機物の炭素の総量"
+        ]
+      ]
+    }
+  ]
+}

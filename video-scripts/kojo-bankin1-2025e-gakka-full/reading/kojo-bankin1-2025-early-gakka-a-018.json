@@ -1,0 +1,156 @@
+{
+  "question_id": "kojo-bankin1-2025-early-gakka-a-018",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B26-%E5%B7%A5%E5%A0%B4%E6%9D%BF%E9%87%91%EF%BC%88%E6%9B%B2%E3%81%92%E6%9D%BF%E9%87%91%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B26-%E5%B7%A5%E5%A0%B4%E6%9D%BF%E9%87%91%EF%BC%88%E6%9B%B2%E3%81%92%E6%9D%BF%E9%87%91%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "定盤や駒の爪の上で、板金材の内側部分をハンマでたたきふくらませる作業を、かり出しという。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "ハンマを用いる板金加工について、記述は正しいですか。まるか、ばつか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。ハンマを用いる板金加工。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "定盤や駒の爪の上で、板金材の内側部分をハンマでたたきふくらませる作業を、かり出しという。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる、正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ、誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask-05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ハンマを用いる板金加工について、記述は正しいですか。まるか、ばつか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-06",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。内側をたたいて板をふくらませる作業は、はらみ出しです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "reason-07",
+      "role": "reason",
+      "source_ref": "choices[×]",
+      "say": "問題は、板の内側をたたいてふくらませる作業を、かり出しと呼んでいます。板を定盤や駒で支え、内側へ打撃を加えると、材料が伸びて丸みが出ます。この作業をはらみ出しと呼びます。",
+      "transform_codes": [],
+      "choice_label": "×"
+    },
+    {
+      "id": "summary-08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ふくらみを作る加工の名称は、はらみ出しです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "かり出しという",
+      "error_span": "かり出しという",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-07"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "かり出しという",
+      "error_span": "かり出しという",
+      "reason_mode": "detailed",
+      "covered_by": "reason-07"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "（○）",
+      "meaning": "真偽の記号",
+      "reading": "、まる"
+    },
+    {
+      "literal": "○",
+      "meaning": "選択肢の公式ラベル",
+      "reading": "まる"
+    },
+    {
+      "literal": "（×）",
+      "meaning": "真偽の記号",
+      "reading": "、ばつ"
+    },
+    {
+      "literal": "×",
+      "meaning": "選択肢の公式ラベル",
+      "reading": "ばつ"
+    },
+    {
+      "literal": "「",
+      "meaning": "書式上の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "」",
+      "meaning": "書式上の区切り",
+      "reading": "、"
+    }
+  ]
+}

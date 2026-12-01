@@ -1,0 +1,415 @@
+{
+  "question_id": "radio21-riku-tech1-2026-07-engineering-a-q16",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kakomon-ai.jp/exam-library/nichimu/riku-tech1/2026-07/riku-gi-1-kogaku-a.pdf",
+    "answer_url": "https://www.kakomon-ai.jp/exam-library/nichimu/riku-tech1/2026-07/riku-gi-1-kogaku-a-kaito.pdf"
+  },
+  "original": {
+    "prompt": "図に示す信号点配置の 16QAM 信号のシンボル誤り率 □□□□□□□□ が、搬送周波数帯における信号対雑音電力比 □□□ 及び誤差補関数 erfc を用いた式として、□□□□□□□□ = (3⁄2) erfc □□□□□⁄10 □ で表せるとき、1 ビット当たりの信号電力と 1〔Hz〕当たりの雑音電力の比 Eb /N0 を用いたビット誤り率□□□□□□□□ を表す近似式として、正しいものを下の番号から選べ。ただし、ビットの割り当て(マッピング)をグレイコード配置とし、検波方式は、同期検波とする。\n□            □                      □          □□                     □            □               □          □□                 □          □□",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "BER=(3/32)erfc√(Eb/(10N₀))"
+      },
+      {
+        "label_official": "2",
+        "text": "BER=(3/32)erfc√(8Eb/(5N₀))"
+      },
+      {
+        "label_official": "3",
+        "text": "BER=(3/8)erfc√(Eb/(10N₀))"
+      },
+      {
+        "label_official": "4",
+        "text": "BER=(3/8)erfc√(2Eb/(5N₀))"
+      },
+      {
+        "label_official": "5",
+        "text": "BER=(3/8)erfc√(8Eb/(5N₀))"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "直交振幅変調の誤り率について、正しいものを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。直交振幅変調の誤り率。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "十六値直交振幅変調の信号について、搬送周波数帯での信号対雑音電力比をシーエヌアールとします。シンボル誤り率は、二分の三かける、シーエヌアールを十で割った値の平方根を引数とする誤差補関数で表せます。一ビット当たりの信号電力と一ヘルツ当たりの雑音電力の比、イー添字ビーをエヌ添字ゼロで割った値を用いて、ビット誤り率を表す正しい近似式を選べ。ただし、ビット割当てはグレイコード配置、検波方式は同期検波とする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "十六値直交振幅変調の信号点を表す座標図です。同相軸と直交軸があり、四点ずつ四列、合計十六点が等間隔に並びます。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ビーイーアールイコール、かっこ開く、3割る32、かっこ閉じる、イーアールエフシールート、イービー割る、10ニュートン添字零。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ビーイーアールイコール、かっこ開く、3割る32、かっこ閉じる、イーアールエフシールート、8イービー割る、5ニュートン添字零。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ビーイーアールイコール、かっこ開く、3割る8、かっこ閉じる、イーアールエフシールート、イービー割る、10ニュートン添字零。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ビーイーアールイコール、かっこ開く、3割る8、かっこ閉じる、イーアールエフシールート、2イービー割る、5ニュートン添字零。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ビーイーアールイコール、かっこ開く、3割る8、かっこ閉じる、イーアールエフシールート、8イービー割る、5ニュートン添字零。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "直交振幅変調の誤り率について、正しいものを一つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-11",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。係数は8分の3で、根号内は2イービーを5エヌゼロで割った値です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "8分の3掛ける誤差補関数で、根号内が2イービー割る5エヌゼロの式です。16通りの信号1つは4ビットを表します。シンボルのエネルギーは、1ビットの値の4倍です。このため、根号内の搬送波対雑音比を4イービー割るエヌゼロで置き換えます。グレイ配置では隣の点を取り違えると、多くの場合で1ビットだけ間違います。ビットの誤り率は、シンボルの誤り率を4で割って近似します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "32分の3で、根号内をイービー割る10エヌゼロとする式です。係数は4で割るだけで、根号内の信号エネルギーは4倍にします。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "32分の3で、根号内が8イービー割る5エヌゼロです。係数も根号内も4の扱いが余分です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "8分の3で、根号内がイービー割る10エヌゼロです。係数は合いますが、エネルギーは4倍です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-16",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "8分の3で、根号内が8イービー割る5エヌゼロです。係数は合います。根号内は4倍にする1回だけで、もう一度4倍する必要はありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-17",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "根号の中では1シンボルの値を4ビット分に直します。根号の外では、誤ったビットの割合を4分の1にします。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "BER=(3/32)erfc√(Eb/(10N₀))",
+      "error_span": "BER=(3/32)erfc√(Eb/(10N₀))",
+      "reason_mode": "brief",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "BER=(3/32)erfc√(8Eb/(5N₀))",
+      "error_span": "BER=(3/32)erfc√(8Eb/(5N₀))",
+      "reason_mode": "brief",
+      "covered_by": "reason-14"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "BER=(3/8)erfc√(Eb/(10N₀))",
+      "error_span": "BER=(3/8)erfc√(Eb/(10N₀))",
+      "reason_mode": "brief",
+      "covered_by": "reason-15"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "BER=(3/8)erfc√(2Eb/(5N₀))",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "BER=(3/8)erfc√(8Eb/(5N₀))",
+      "error_span": "BER=(3/8)erfc√(8Eb/(5N₀))",
+      "reason_mode": "brief",
+      "covered_by": "reason-16"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "N",
+      "meaning": "数値の単位",
+      "reading": "ニュートン"
+    },
+    {
+      "literal": "₀",
+      "meaning": "添字",
+      "reading": "添字零"
+    },
+    {
+      "literal": "BER",
+      "meaning": "英字の記号または略号",
+      "reading": "ビーイーアール"
+    },
+    {
+      "literal": "erfc",
+      "meaning": "英字の記号または略号",
+      "reading": "イーアールエフシー"
+    },
+    {
+      "literal": "Eb",
+      "meaning": "英字の記号または略号",
+      "reading": "イービー"
+    },
+    {
+      "literal": "/",
+      "meaning": "除算",
+      "reading": "割る"
+    },
+    {
+      "literal": "(3 割る 32)",
+      "meaning": "式の括弧の範囲",
+      "reading": "、かっこ開く、3 割る 32、かっこ閉じる、"
+    },
+    {
+      "literal": "=",
+      "meaning": "演算・比較または範囲",
+      "reading": "イコール"
+    },
+    {
+      "literal": "√",
+      "meaning": "演算・比較または範囲",
+      "reading": "ルート"
+    },
+    {
+      "literal": "(",
+      "meaning": "書式または区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "書式または区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "(3 割る 8)",
+      "meaning": "式の括弧の範囲",
+      "reading": "、かっこ開く、3 割る 8、かっこ閉じる、"
+    },
+    {
+      "literal": "QAM",
+      "meaning": "英字の記号または略号",
+      "reading": "キューエーエム"
+    },
+    {
+      "literal": "bit",
+      "meaning": "英字の記号または略号",
+      "reading": "ビーアイティー"
+    },
+    {
+      "literal": "CNR",
+      "meaning": "英字の記号または略号",
+      "reading": "シーエヌアール"
+    },
+    {
+      "literal": "Es",
+      "meaning": "英字の記号または略号",
+      "reading": "イーエス"
+    },
+    {
+      "literal": "SER",
+      "meaning": "英字の記号または略号",
+      "reading": "エスイーアール"
+    },
+    {
+      "literal": "≈",
+      "meaning": "演算・比較または範囲",
+      "reading": "ほぼイコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "16QAM のシンボル誤りをビット誤りへ換算",
+      "rows": [
+        [
+          "1シンボルのエネルギー",
+          "Eₛ = 4Eᵦ"
+        ],
+        [
+          "根号内",
+          "CNR/10 = 2Eᵦ/(5N₀)"
+        ],
+        [
+          "グレイ配置の近似",
+          "BER ≈ SER/4"
+        ],
+        [
+          "根号の外の係数",
+          "(3/2) ÷ 4 = 3/8"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "16QAM",
+          "4 bit/シンボル"
+        ],
+        [
+          "符号の割当て",
+          "グレイ配置"
+        ]
+      ]
+    }
+  ]
+}

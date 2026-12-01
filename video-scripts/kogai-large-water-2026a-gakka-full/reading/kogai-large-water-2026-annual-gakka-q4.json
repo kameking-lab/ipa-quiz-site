@@ -1,0 +1,276 @@
+{
+  "question_id": "kogai-large-water-2026-annual-gakka-q4",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R08_10.pdf",
+    "answer_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "海洋生態系モデルにより、ある海域の環境基準点でのCOD濃度が4.0 mg/Lと計算された。この基準点で下記のア～エの事象がそれぞれ起こった後のCOD値が小さい順に並べたとき、正しいものはどれか。\n\n植物プランクトン体炭素をCP（mg/m³）、動物プランクトン体炭素をCZ（mg/m³）としたとき、COD（mg/L）への換算は COD/CP＝1.5×10⁻³、COD/CZ＝1.6×10⁻³ で行う。それぞれ記載した以外に有機物状態変数の変化はなく、流動などその他の要因によるCODの変化もない。\n\nア：光合成により植物プランクトン体炭素量が1000 mg/m³増加した。\nイ：大気－海洋間の気体交換によって無機体炭素量が2000 mg/m³増加した。\nウ：動物プランクトンによる捕食により植物プランクトン体炭素量が1200 mg/m³減少し、動物プランクトン体炭素量が1000 mg/m³増加した。\nエ：溶存有機物が分解無機化され、CODが0.5 mg/L減少した。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ア＜イ＜ウ＜エ"
+      },
+      {
+        "label_official": "2",
+        "text": "ウ＜ア＜エ＜イ"
+      },
+      {
+        "label_official": "3",
+        "text": "ウ＜エ＜イ＜ア"
+      },
+      {
+        "label_official": "4",
+        "text": "エ＜ウ＜ア＜イ"
+      },
+      {
+        "label_official": "5",
+        "text": "エ＜ウ＜イ＜ア"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "海洋生態系モデルで、アからエの事象後のシーオーディー値が小さい順として正しいものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問四。海域の化学的酸素要求量。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "海洋生態系モデルにより、ある海域の環境基準点でのシーオーディー濃度が四点〇ミリグラム毎リットルと計算された。この基準点でアからエの事象がそれぞれ起こった後のシーオーディー値が小さい順に並べたとき、正しいものはどれか。ただし、植物プランクトン体炭素をシーピー、動物プランクトン体炭素をシーゼットとし、単位はともにミリグラム毎立方メートルとする。シーオーディーの単位はミリグラム毎リットルで、換算には式一と式二を用いる。また、それぞれ記載した以外に有機物状態変数の変化はなく、流動による変化など、その他の要因によるシーオーディーの変化もなかったものとする。ア、光合成により植物プランクトン体炭素量が千ミリグラム毎立方メートル増加した。イ、大気と海洋の間の気体交換によって無機体炭素量が二千ミリグラム毎立方メートル増加した。ウ、動物プランクトンによる捕食により植物プランクトン体炭素量が千二百ミリグラム毎立方メートル減少し、動物プランクトン体炭素量が千ミリグラム毎立方メートル増加した。エ、溶存有機物が分解無機化され、シーオーディーがゼロ点五ミリグラム毎リットル減少した。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "式一、シーオーディーをシーピーで割った値は、一点五掛ける十のマイナス三乗。式二、シーオーディーをシーゼットで割った値は、一点六掛ける十のマイナス三乗。",
+      "transform_codes": [
+        "figure",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番。小さいものから、ア、イ、ウ、エ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番。小さいものから、ウ、ア、エ、イ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番。小さいものから、ウ、エ、イ、ア。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番。小さいものから、エ、ウ、ア、イ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "五番。小さいものから、エ、ウ、イ、ア。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "海洋生態系モデルで、アからエの事象後のシーオーディー値が小さい順として正しいものはどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は五番。エ、ウ、イ、アの順です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "五番は「エ、ウ、イ、アの順」でした。シーオーディーは、水中の物質を化学的に酸化するのに必要な酸素量です。初めの値は四点ゼロミリグラム毎リットルです。体炭素の変化量には、植物なら一点五、動物なら一点六を掛け、さらに千で割ります。アは植物の体炭素が千ミリグラム毎立方メートル増えます。だから一点五増えて五点五です。イは無機炭素だけが二千ミリグラム毎立方メートル増えるので、四点ゼロのままです。ウは植物が千二百減り、動物が千増えます。一点八を引き、一点六を足して三点八です。エは最初からシーオーディーがゼロ点五減る条件なので三点五です。小さい順に並べると、エ、ウ、イ、アになります。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "体炭素は種類ごとの係数で換算し、増えた分は足し、減った分は引きます。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ア＜イ＜ウ＜エ",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ウ＜ア＜エ＜イ",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ウ＜エ＜イ＜ア",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "エ＜ウ＜ア＜イ",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "エ＜ウ＜イ＜ア",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "formula",
+      "audio_mode": "full",
+      "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "事象ごとのCOD濃度",
+      "rows": [
+        [
+          "ア",
+          "4.0 ＋ 1.5 → 5.5"
+        ],
+        [
+          "イ",
+          "4.0 のまま"
+        ],
+        [
+          "ウ",
+          "4.0 − 1.8 ＋ 1.6 → 3.8"
+        ],
+        [
+          "エ",
+          "4.0 − 0.5 → 3.5"
+        ]
+      ],
+      "caption": "濃度が低い順にエ、ウ、イ、ア",
+      "pinned_numbers": [
+        "初期値 4.0 mg/L",
+        "植物換算係数 1.5 × 10⁻³",
+        "動物換算係数 1.6 × 10⁻³"
+      ],
+      "progressive": true
+    }
+  ]
+}

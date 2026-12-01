@@ -1,0 +1,305 @@
+{
+  "question_id": "kenki1-2026-annual-第一次検定-q30",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://jcmanet-shiken.jp/gijutsu-kentei-shiken/wp-content/uploads/2026/06/1_1kyu_1ji_shikenmondai_260721.pdf#page=12",
+    "answer_url": "https://jcmanet-shiken.jp/gijutsu-kentei-shiken/wp-content/uploads/2026/06/17_1kyu_1ji_seikai.pdf",
+    "attribution": "一般社団法人日本建設機械施工協会 令和8年度 1級建設機械施工管理技術検定 第一次検定"
+  },
+  "original": {
+    "prompt": "下記の条件で、ホイールローダ1台で山砂の掘削積込みを行う場合の運転1時間当たりの掘削積込み作業量として次のうち、適切なものはどれか。",
+    "conditions": [
+      "バケット容量（山積）：2.0m³",
+      "1サイクル当たりの所要時間：30秒作業効率：0.6土量換算係数：1.0バケット係数：0.75"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "108m³/h"
+      },
+      {
+        "label_official": "2",
+        "text": "144m³/h"
+      },
+      {
+        "label_official": "3",
+        "text": "180m³/h"
+      },
+      {
+        "label_official": "4",
+        "text": "192m³/h"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "ホイールローダの掘削積込み量の記述として、適切なものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問30。ホイールローダの掘削積込み量。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "読み上げる条件で、ホイールローダ1台で山砂の掘削積込みを行う場合の運転1時間当たりの掘削積込み作業量として次のうち、適切なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "バケット容量、山積、2.0立方メートル。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "1サイクル当たりの所要時間、30秒作業効率、0.6土量換算係数、1.0バケット係数、0.75。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。108立方メートル毎時。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。144立方メートル毎時。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。180立方メートル毎時。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。192立方メートル毎時。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-9",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ホイールローダの掘削積込み量の記述として、適切なものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-10",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は一番。ホイールローダ一台の掘削積込み量は、一時間当たり百八立方メートルです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "一番は毎時百八立方メートルです。条件は、山積容量二立方メートル、一回三十秒、バケット係数零点七五、土量換算係数一点零、効率零点六です。三千六百秒を三十で割り、一時間に百二十回とします。一回は容量二に零点七五を掛けた一点五立方メートルです。百二十回に一点五、換算係数一点零、効率零点六を掛けて百八です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "二番は毎時百四十四立方メートルです。容量を毎回満杯にした値に効率だけを掛けるとこの値ですが、実際の積み方を示すバケット係数が必要です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "三番は毎時百八十立方メートルです。一回一点五を百二十回掛けた途中の値で、作業効率がまだ入っていません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "四番は毎時百九十二立方メートルです。一回の実量と効率を反映すると、毎時百八に下がります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "一回に運ぶ実量と一時間の回数を求め、最後に換算係数と作業効率を掛けます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "108m³/h",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "144m³/h",
+      "error_span": "144m³/h",
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "180m³/h",
+      "error_span": "180m³/h",
+      "reason_mode": "brief",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "192m³/h",
+      "error_span": "192m³/h",
+      "reason_mode": "brief",
+      "covered_by": "reason-14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m³",
+      "meaning": "単位・略号・用語の読み",
+      "reading": "立方メートル"
+    },
+    {
+      "literal": "m³/h",
+      "meaning": "単位・略号・用語の読み",
+      "reading": "立方メートル毎時"
+    },
+    {
+      "literal": "3600/30",
+      "meaning": "分数",
+      "reading": "30分の3600"
+    },
+    {
+      "literal": "×",
+      "meaning": "演算・範囲・行の区切り",
+      "reading": "かける"
+    },
+    {
+      "literal": "=",
+      "meaning": "演算・範囲・行の区切り",
+      "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-11",
+        "reason-12",
+        "reason-13"
+      ],
+      "kind": "calc",
+      "title": "ローダ1台の1時間の作業量",
+      "rows": [
+        [
+          "回数",
+          "3,600 ÷ 30 = 120 回/h"
+        ],
+        [
+          "1回の実量",
+          "2.0 × 0.75 = 1.5 m³"
+        ],
+        [
+          "時間量",
+          "120 × 1.5 × 1.0 × 0.6 = 108 m³/h"
+        ]
+      ],
+      "caption": "容量を係数で実量へ直す",
+      "pinned_numbers": [
+        "山積容量 2.0 m³",
+        "サイクル 30秒",
+        "バケット係数 0.75",
+        "土量換算係数 1.0",
+        "作業効率 0.6"
+      ],
+      "progressive": true
+    }
+  ]
+}

@@ -1,0 +1,218 @@
+{
+  "question_id": "civil1-2026-july-mondai-a-q15",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/07/20260706d_mondaia.pdf#page=10",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/07/20260706d_seitou.pdf"
+  },
+  "original": {
+    "prompt": "コンクリートの養生に関する記述のうち，適当でないものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "混合セメントＢ種を用いたコンクリートの養生では，普通ポルトランドセメントを用いたコンクリートより湿潤養生期間を長くする必要がある。"
+      },
+      {
+        "label_official": "2",
+        "text": "膨張材を用いた収縮補償用コンクリートは，乾燥収縮ひび割れが発生しにくいので，一般的に早強ポルトランドセメントを用いたものより湿潤養生期間を短縮することができる。"
+      },
+      {
+        "label_official": "3",
+        "text": "コンクリートの強度がある程度発現し，かつ温度が降下するまではせき板を存置し，その後，せき板を取り外して湿潤養生を実施する。"
+      },
+      {
+        "label_official": "4",
+        "text": "マスコンクリートでは，施工面積が広いため，仕上げ後の乾燥によるプラスティック収縮ひび割れの発生に注意する。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "コンクリートの養生に関する記述のうち、適当でないものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。コンクリート養生。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "コンクリートの養生に関する記述のうち、適当でないものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。混合セメントビー種を用いたコンクリートの養生では、普通ポルトランドセメントを用いたコンクリートより湿潤養生期間を長くする必要がある。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。膨張材を用いた収縮補償用コンクリートは、乾燥収縮ひび割れが発生しにくいので、一般的に早強ポルトランドセメントを用いたものより湿潤養生期間を短縮することができる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。コンクリートの強度がある程度発現し、かつ温度が降下するまではせき板を存置し、その後、せき板を取り外して湿潤養生を実施する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。マスコンクリートでは、施工面積が広いため、仕上げ後の乾燥によるプラスティック収縮ひび割れの発生に注意する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "コンクリートの養生に関する記述のうち、適当でないものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。膨張材を用いた収縮補償用コンクリートは、乾燥収縮ひび割れが発生しにくいので、一般的に早強ポルトランドセメントを用いたものより湿潤養生期間を短縮することができる、という選択肢です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "膨張材による収縮補償の効果を得るには、膨張が進む初期に十分な水分供給が必要であり、湿潤養生期間を短縮することはできません。短縮できるとする記述が適当でないものです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、混合セメントビー種は初期の強度発現が遅い。このため、普通ポルトランドセメントを用いた場合より湿潤養生期間を長くとる必要がある。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、強度が不十分なまま、あるいは内部温度が高いうちにせき板を外すと、急な乾燥や温度差でひび割れが生じやすい。存置後に取り外し、引き続き湿潤養生を行います。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、マスコンクリートは打込み面積が広い。仕上げ後に表面が急速に乾燥するとプラスティック収縮ひび割れが生じやすいため、散水や覆いで乾燥を防ぐ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "短縮できるとする記述が適当でないものです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "混合セメントＢ種を用いたコンクリートの養生では，普通ポルトランドセメントを用いたコンクリートより湿潤養生期間を長くする必要がある。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "膨張材を用いた収縮補償用コンクリートは，乾燥収縮ひび割れが発生しにくいので，一般的に早強ポルトランドセメントを用いたものより湿潤養生期間を短縮することができる。",
+      "error_span": "膨張材を用いた収縮補償用コンクリートは，乾燥収縮ひび割れが発生しにくいので，一般的に早強ポルトランドセメントを用いたものより湿潤養生期間を短縮することができる。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "コンクリートの強度がある程度発現し，かつ温度が降下するまではせき板を存置し，その後，せき板を取り外して湿潤養生を実施する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "マスコンクリートでは，施工面積が広いため，仕上げ後の乾燥によるプラスティック収縮ひび割れの発生に注意する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "B",
+      "meaning": "英字の記号または略号",
+      "reading": "ビー"
+    }
+  ]
+}

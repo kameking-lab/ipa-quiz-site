@@ -1,0 +1,376 @@
+{
+  "question_id": "gas-otsu-2026-basic-q7",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jia-page.or.jp/files/user/doc/exam/q_otsu_R8.pdf",
+    "answer_url": "https://www.jia-page.or.jp/files/user/doc/exam/a_otsu_R8.pdf"
+  },
+  "original": {
+    "prompt": "メタンを空気比1.4で完全燃焼させた。このとき発生する湿り燃焼ガス中の酸素濃度(vol%)として、最も近い値はどれか。ただし、空気中の窒素と酸素の体積比は4：1とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "5.3"
+      },
+      {
+        "label_official": "2",
+        "text": "6.2"
+      },
+      {
+        "label_official": "3",
+        "text": "7.1"
+      },
+      {
+        "label_official": "4",
+        "text": "14"
+      },
+      {
+        "label_official": "5",
+        "text": "21"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "湿り燃焼ガス中の酸素濃度として、最も近い値はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問7。湿り燃焼ガスの酸素濃度。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "メタンを空気比1点4で完全燃焼させた。このとき発生する湿り燃焼ガス中の酸素濃度、体積パーセント、として、最も近い値はどれか。ただし、空気中の窒素と酸素の体積比は四対一とする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。5点3体積パーセント。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。6点2体積パーセント。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。7点1体積パーセント。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。14体積パーセント。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。21体積パーセント。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "湿り燃焼ガス中の酸素濃度として、最も近い値はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-09",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。水蒸気を含めた燃焼ガス中の酸素は約5.3体積パーセントです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "5.3体積パーセントです。メタン1モルに必要な酸素は2モルで、空気比は1.4です。酸素は2.8モル入り、0.8モル残ります。窒素は酸素の4倍の11.2モルです。二酸化炭素1と水蒸気2も足して、全体が15モルです。残った酸素0.8を15で割ります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "6.2体積パーセントは水を除くと近い値です。設問では生成した水蒸気を含めます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "7.1体積パーセントになる分母は小さすぎます。二酸化炭素、水蒸気、残った酸素、窒素をすべて足します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "14体積パーセントは燃焼後の値として大きすぎます。酸素の多くが燃焼に使われます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "21体積パーセントは供給する空気の酸素の割合に近い値です。求めるのは燃焼後に残った酸素です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "湿りガスの分母には水蒸気も入れます。酸素は供給した量から、燃焼に使った量を引きます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "5.3",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "6.2",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "7.1",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "14",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "21",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "vol%",
+      "meaning": "この問での記号または書面参照",
+      "reading": "体積パーセント"
+    },
+    {
+      "literal": "4：1",
+      "meaning": "この問での記号または書面参照",
+      "reading": "四対一"
+    },
+    {
+      "literal": ".",
+      "meaning": "小数点",
+      "reading": "点"
+    },
+    {
+      "literal": "(",
+      "meaning": "書式または区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "書式または区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "CO₂",
+      "meaning": "この問での記号または書面参照",
+      "reading": "二酸化炭素"
+    },
+    {
+      "literal": "H₂O",
+      "meaning": "この問での記号または書面参照",
+      "reading": "水"
+    },
+    {
+      "literal": "CH₄",
+      "meaning": "この問での記号または書面参照",
+      "reading": "メタン"
+    },
+    {
+      "literal": "O₂",
+      "meaning": "この問での記号または書面参照",
+      "reading": "酸素"
+    },
+    {
+      "literal": "N₂",
+      "meaning": "この問での記号または書面参照",
+      "reading": "窒素"
+    },
+    {
+      "literal": "mol",
+      "meaning": "数値の単位",
+      "reading": "モル"
+    },
+    {
+      "literal": "=",
+      "meaning": "演算・比較または範囲",
+      "reading": "イコール"
+    },
+    {
+      "literal": "+",
+      "meaning": "演算・比較または範囲",
+      "reading": "プラス"
+    },
+    {
+      "literal": "→",
+      "meaning": "演算・比較または範囲",
+      "reading": "、次いで、"
+    },
+    {
+      "literal": "×",
+      "meaning": "演算・比較または範囲",
+      "reading": "かける"
+    },
+    {
+      "literal": "/",
+      "meaning": "除算",
+      "reading": "割る"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "calc",
+      "title": "湿り燃焼ガスの残存酸素",
+      "rows": [
+        [
+          "供給酸素",
+          "2 × 1.4 = 2.8 mol"
+        ],
+        [
+          "残る酸素と窒素",
+          "O₂ 0.8 mol、N₂ 11.2 mol"
+        ],
+        [
+          "湿りガスの合計",
+          "1 + 2 + 0.8 + 11.2 = 15 mol"
+        ],
+        [
+          "残存酸素率",
+          "0.8 ÷ 15 × 100 ≈ 5.3%"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "基準のメタン",
+          "1 mol"
+        ],
+        [
+          "空気比",
+          "1.4"
+        ],
+        [
+          "窒素と酸素の比",
+          "4 対 1"
+        ]
+      ]
+    }
+  ]
+}

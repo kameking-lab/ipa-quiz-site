@@ -1,0 +1,144 @@
+{
+  "question_id": "plant-haikan-seizu2-2024-late-gakka-a-002",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B61-%E6%A9%9F%E6%A2%B0%E3%83%BB%E3%83%97%E3%83%A9%E3%83%B3%E3%83%88%E8%A3%BD%E5%9B%B3%EF%BC%88%E3%83%97%E3%83%A9%E3%83%B3%E3%83%88%E9%85%8D%E7%AE%A1%E8%A3%BD%E5%9B%B3%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B61-%E6%A9%9F%E6%A2%B0%E3%83%BB%E3%83%97%E3%83%A9%E3%83%B3%E3%83%88%E8%A3%BD%E5%9B%B3%EF%BC%88%E3%83%97%E3%83%A9%E3%83%B3%E3%83%88%E9%85%8D%E7%AE%A1%E8%A3%BD%E5%9B%B3%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "機械製図において、断面の切り口を示す目的で、細い実線を規則的に並べたものをハッチングという。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "断面の製図について、記述は正しいですか。まるか、ばつか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。断面の製図。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "機械製図において、断面の切り口を示す目的で、細い実線を規則的に並べたものをハッチングという。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる、正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ、誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask-05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "断面の製図について、記述は正しいですか。まるか、ばつか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-06",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる。切り口の細い並行線をハッチングと呼びます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "reason-07",
+      "role": "reason",
+      "source_ref": "choices[○]",
+      "say": "設問は、断面の切り口に細い実線を規則的に並べる説明でした。部品を仮に切ると、材料そのものを切った面が現れます。そこに細い線を並べ、穴や空間の部分と見分けやすくします。",
+      "transform_codes": [],
+      "choice_label": "○"
+    },
+    {
+      "id": "summary-08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ハッチングは、図面で材料を切った面を見分けるための線です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "細い実線を規則的に並べたものをハッチングという",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-07"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "細い実線を規則的に並べたものをハッチングという",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-07"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "（○）",
+      "meaning": "真偽の記号",
+      "reading": "、まる"
+    },
+    {
+      "literal": "○",
+      "meaning": "選択肢の公式ラベル",
+      "reading": "まる"
+    },
+    {
+      "literal": "（×）",
+      "meaning": "真偽の記号",
+      "reading": "、ばつ"
+    },
+    {
+      "literal": "×",
+      "meaning": "選択肢の公式ラベル",
+      "reading": "ばつ"
+    }
+  ]
+}

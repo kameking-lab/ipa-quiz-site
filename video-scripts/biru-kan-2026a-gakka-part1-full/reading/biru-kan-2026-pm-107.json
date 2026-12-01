@@ -1,0 +1,284 @@
+{
+  "question_id": "biru-kan-2026-pm-107",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jahmec.or.jp/kokka/shiken_pdf/2026/2026shiken_pm.pdf",
+    "answer_url": "https://www.jahmec.or.jp/kokka/shiken_pdf/2026/2026kizyun_seitou.pdf"
+  },
+  "original": {
+    "prompt": "給水及び排水に関する用語とその説明との組合せとして、最も不適当なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "差込みろう接合 — 継手の受口に管を差し込んで、その部分を加熱し、受口と管の隙間にろう材を流し込んで接合する方法"
+      },
+      {
+        "label_official": "2",
+        "text": "DPD法 — 水道水の残留塩素を発色試薬を用いて簡易に測定する方法"
+      },
+      {
+        "label_official": "3",
+        "text": "誘導サイホン作用 — 排水が器具排水管内を満流で流れるときに、サイホンの原理によってトラップ内の封水が引かれ、残留封水が少なくなる現象"
+      },
+      {
+        "label_official": "4",
+        "text": "毛細管現象 — トラップのウェアに引っ掛かった糸くずや毛髪により、漸次封水が減少する現象"
+      },
+      {
+        "label_official": "5",
+        "text": "着色障害 — 主として給水配管材料の腐食による生成物が水に溶解することにより起こる現象"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "給水及び排水に関する用語とその説明との組合せとして、最も不適当なものは次のうちどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問107。給排水の用語と定義。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "給水及び排水に関する用語とその説明との組合せとして、最も不適当なものは次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番。用語、対象は、差込みろう接合、説明、対応項目は、継手の受口に管を差し込んで、その部分を加熱し、受口と管の隙間にろう材を流し込んで接合する方法。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番。用語、対象は、ディーピーディー法、説明、対応項目は、水道水の残留塩素を発色試薬を用いて簡易に測定する方法。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番。用語、対象は、誘導サイホン作用、説明、対応項目は、排水が器具排水管内を満流で流れるときに、サイホンの原理によってトラップ内の封水が引かれ、残留封水が少なくなる現象。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番。用語、対象は、毛細管現象、説明、対応項目は、トラップのウェアに引っ掛かった糸くずや毛髪により、漸次封水が減少する現象。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "五番。用語、対象は、着色障害、説明、対応項目は、主として給水配管材料の腐食による生成物が水に溶解することにより起こる現象。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "給水及び排水に関する用語とその説明との組合せとして、最も不適当なものは次のうちどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は三番。自分の器具の排水が封水を引くのは、自己サイホン作用です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "封水は、排水管から臭いが戻らないようにたまっている水です。器具自身の排水で引かれるのは自己サイホンです。別の器具の排水で管内の圧力が下がる場合は誘導サイホンです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "四番の毛髪や糸くずは、水を細いすき間に吸い上げます。その水が外へ移動する毛細管作用でも、封水は減ります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "同じ器具の流れが引くのか、別の器具の流れが引くのかで名前が変わります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "差込みろう接合 — 継手の受口に管を差し込んで、その部分を加熱し、受口と管の隙間にろう材を流し込んで接合する方法",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "DPD法 — 水道水の残留塩素を発色試薬を用いて簡易に測定する方法",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "誘導サイホン作用",
+      "error_span": "誘導サイホン作用",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "毛細管現象 — トラップのウェアに引っ掛かった糸くずや毛髪により、漸次封水が減少する現象",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "着色障害 — 主として給水配管材料の腐食による生成物が水に溶解することにより起こる現象",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "DPD",
+      "meaning": "英字表記の字読み",
+      "reading": "ディーピーディー"
+    },
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "一番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "二番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "三番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "四番"
+    },
+    {
+      "literal": "5",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "五番"
+    }
+  ],
+  "figures": [
+    {
+      "id": "table-1",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "設問の判定に用いた参照資料",
+      "source": "https://www.mhlw.go.jp/web/t_doc?dataId=00tb3778&dataType=1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "compare",
+      "title": "排水トラップの封水が減る原因",
+      "caption": "水を引く流れがどこから来るかを見る",
+      "rows": [
+        [
+          "自己サイホン",
+          "その器具自身の排水"
+        ],
+        [
+          "誘導サイホン",
+          "他の器具の排水"
+        ],
+        [
+          "毛細管作用",
+          "毛髪などのすき間を水が移動"
+        ]
+      ]
+    }
+  ]
+}

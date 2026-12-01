@@ -1,0 +1,231 @@
+{
+  "question_id": "kenki2-2026-annual-第3種-q14",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://jcmanet-shiken.jp/gijutsu-kentei-shiken/wp-content/uploads/2026/06/5_2kyu_1ji_3sju_shikenmondai.pdf#page=5",
+    "answer_url": "https://jcmanet-shiken.jp/gijutsu-kentei-shiken/wp-content/uploads/2026/06/19_2kyu_1ji_seikai.pdf"
+  },
+  "original": {
+    "prompt": "モータグレーダによる路盤材料の敷ならし作業に関する記述として次のうち、適切でないものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "敷ならしで生じるウインドローは、後進時に踏まないように走行する。"
+      },
+      {
+        "label_official": "2",
+        "text": "材料は、一般に、ダンプトラック1台分を4〜5箇所に均等に分けて置く。"
+      },
+      {
+        "label_official": "3",
+        "text": "山状の材料の高い部分は、できるだけ前輪で踏まないようにする。"
+      },
+      {
+        "label_official": "4",
+        "text": "ブレードの推進角は、45〜60度を目安に作業する。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "路盤材料の敷ならし作業について、適切でないものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。路盤材料の敷ならし。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "モータグレーダによる路盤材料の敷ならし作業に関する記述として次のうち、適切でないものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番。敷ならしで生じるウインドローは、後進時に踏まないように走行する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番。材料は、一般に、ダンプトラック一台分を四から五箇所に均等に分けて置く。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番。山状の材料の高い部分は、できるだけ前輪で踏まないようにする。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番。ブレードの推進角は、四十五から六十度を目安に作業する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "路盤材料の敷ならし作業について、適切でないものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は一番。敷きならしでできた土の列を、後進時に踏まないようにするという説明が不適切です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "一番は、土の列を踏まないようにするのは後進時という文でした。ウインドローは、刃で横へ寄せられた細長い土の山です。前進してならしている最中に後輪がその山に乗ると、車体と刃が上がり、仕上がりの高さがずれます。三番は、置いた材料の山の高い所を前輪で踏まないという内容です。前輪が上下しても車体が傾くので、同じように刃が安定しません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "前進しながらならすときは、後輪が土の列に乗り上げて刃の高さを変えないようにします。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "後進時",
+      "error_span": "後進時",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "材料は、一般に、ダンプトラック1台分を4〜5箇所に均等に分けて置く。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "高い部分は、できるだけ前輪で踏まない",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ブレードの推進角は、45〜60度を目安に作業する。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "4〜5",
+      "meaning": "数値の範囲",
+      "reading": "四から五"
+    },
+    {
+      "literal": "45〜60",
+      "meaning": "数値の範囲",
+      "reading": "四十五から六十"
+    },
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "一番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "二番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "三番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "四番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "敷きならし中の刃の高さ",
+      "caption": "車輪が山に乗ると刃も上下する",
+      "rows": [
+        [
+          "作業中の後輪",
+          "ウインドローに乗り上げない"
+        ],
+        [
+          "材料の山を通る前輪",
+          "山の高い所を踏まない"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,225 @@
+{
+  "question_id": "shobo-setsubishi-kou3-2026-published-q1",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.shoubo-shiken.or.jp/pdf_files/shoubou_kou.pdf#page=1",
+    "answer_url": "https://www.shoubo-shiken.or.jp/pdf_files/shoubou_kou.pdf#page=25"
+  },
+  "original": {
+    "prompt": "消防設備士の義務について、消防法令上、誤っているものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "消防設備士は、都道府県知事（総務大臣が指定する市町村長その他の機関を含む。）が行う工事整備対象設備等の工事又は整備に関する講習を受けなければならない。"
+      },
+      {
+        "label_official": "2",
+        "text": "消防設備士は、その業務を誠実に行い、工事整備対象設備等の質の向上に努めなければならない。"
+      },
+      {
+        "label_official": "3",
+        "text": "指定講習機関が行う工事整備対象設備等の工事又は整備に関する講習を受けようとする者は、政令で定める額の手数料を当該指定講習機関に納めなければならない。"
+      },
+      {
+        "label_official": "4",
+        "text": "消防設備士は、その業務に従事するときは、消防設備士免状を携帯していなければならない。ただし、整備のみを行う場合は、この限りでない。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "消防設備士の義務について、消防法令上、誤っているものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。消防設備士の業務上の義務。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "消防設備士の義務について、消防法令上、誤っているものは次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番。消防設備士は、都道府県知事、総務大臣が指定する市町村長その他の機関を含む。が行う工事整備対象設備等の工事又は整備に関する講習を受けなければならない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番。消防設備士は、その業務を誠実に行い、工事整備対象設備等の質の向上に努めなければならない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番。指定講習機関が行う工事整備対象設備等の工事又は整備に関する講習を受けようとする者は、政令で定める額の手数料を当該指定講習機関に納めなければならない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番。消防設備士は、その業務に従事するときは、消防設備士免状を携帯していなければならない。ただし、整備のみを行う場合は、この限りでない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "消防設備士の義務について、消防法令上、誤っているものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は四番。整備しか行わない場合は免状を携帯しなくてよい、という部分が誤りです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "四番は、整備だけなら免状を持っていなくてもよいという文でした。免状は、扱う設備の資格を持つことを証明するものです。消防法では、仕事に従事するときに携帯します。設備を直したり調整したりする整備も、その仕事に入ります。一番の工事や整備の講習は、仕事に必要な知識や技術を保つために受けます。講習を受ける義務と、仕事中に免状を携帯する義務の両方があります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "消防設備士が仕事に従事するときは、工事か整備かにかかわらず免状を携帯します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "講習を受けなければならない",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "消防設備士は、その業務を誠実に行い、工事整備対象設備等の質の向上に努めなければならない。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "指定講習機関が行う工事整備対象設備等の工事又は整備に関する講習を受けようとする者は、政令で定める額の手数料を当該指定講習機関に納めなければならない。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "整備のみを行う場合は、この限りでない",
+      "error_span": "整備のみを行う場合は、この限りでない",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "一番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "二番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "三番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "四番"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "当該設備または手続の基準",
+      "source": "https://laws.e-gov.go.jp/law/323AC1000000186"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "仕事に従事するときの免状",
+      "caption": "整備だけでも免状を携帯",
+      "rows": [
+        [
+          "工事を行う",
+          "携帯が必要"
+        ],
+        [
+          "整備を行う",
+          "携帯が必要"
+        ]
+      ]
+    }
+  ]
+}

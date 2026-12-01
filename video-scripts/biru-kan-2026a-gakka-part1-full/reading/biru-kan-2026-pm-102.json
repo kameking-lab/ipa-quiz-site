@@ -1,0 +1,250 @@
+{
+  "question_id": "biru-kan-2026-pm-102",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jahmec.or.jp/kokka/shiken_pdf/2026/2026shiken_pm.pdf",
+    "answer_url": "https://www.jahmec.or.jp/kokka/shiken_pdf/2026/2026kizyun_seitou.pdf"
+  },
+  "original": {
+    "prompt": "火災時の避難計画に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "特定一階段等防火対象物とは、2階以上の階に特定防火対象物の用途が存する防火対象物で、階段が1つしかないものである。"
+      },
+      {
+        "label_official": "2",
+        "text": "避難計画の原則として、廊下の端部に階段を配置する等、2つ以上の避難経路を確保する二方向避難とし、行き止まりのある平面計画は行わない。"
+      },
+      {
+        "label_official": "3",
+        "text": "扉は、一般的に避難経路幅に比べて扉幅が狭いため、火災発生時には、廊下や非常口に避難者が殺到し滞留が生じやすい。"
+      },
+      {
+        "label_official": "4",
+        "text": "超高層ビルなど避難に長時間を要することが予想される建築物の場合、避難経路上に火災危険から守られた安全区画を段階的に設定する。"
+      },
+      {
+        "label_official": "5",
+        "text": "避難器具は、廊下、階段、非常口等の避難施設が火災や煙等で使用できない場合に、逃げ遅れた人を避難させるための器具である。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "火災時の避難計画に関する次の記述のうち、最も不適当なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問102。火災時の避難計画。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "火災時の避難計画に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番。特定一階段等防火対象物とは、二階以上の階に特定防火対象物の用途が存する防火対象物で、階段が一つしかないものである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番。避難計画の原則として、廊下の端部に階段を配置する等、二つ以上の避難経路を確保する二方向避難とし、行き止まりのある平面計画は行わない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番。扉は、一般的に避難経路幅に比べて扉幅が狭いため、火災発生時には、廊下や非常口に避難者が殺到し滞留が生じやすい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番。超高層ビルなど避難に長時間を要することが予想される建築物の場合、避難経路上に火災危険から守られた安全区画を段階的に設定する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "五番。避難器具は、廊下、階段、非常口等の避難施設が火災や煙等で使用できない場合に、逃げ遅れた人を避難させるための器具である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "火災時の避難計画に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は一番。特定用途が二階以上にあることを条件にしている点が誤りです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "この区分は、店舗や飲食店などがある階から避難しにくい建物に関わります。原則の対象階は地階または三階以上です。そこから避難階などに通じる階段がどう設けられるかも条件です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "用途が地階や三階以上にあるかと、避難に使える階段の条件を合わせて見ます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "2階以上の階に特定防火対象物の用途が存する",
+      "error_span": "2階以上",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "避難計画の原則として、廊下の端部に階段を配置する等、2つ以上の避難経路を確保する二方向避難とし、行き止まりのある平面計画は行わない。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "扉は、一般的に避難経路幅に比べて扉幅が狭いため、火災発生時には、廊下や非常口に避難者が殺到し滞留が生じやすい。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "超高層ビルなど避難に長時間を要することが予想される建築物の場合、避難経路上に火災危険から守られた安全区画を段階的に設定する。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "避難器具は、廊下、階段、非常口等の避難施設が火災や煙等で使用できない場合に、逃げ遅れた人を避難させるための器具である。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "一番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "二番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "三番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "四番"
+    },
+    {
+      "literal": "5",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "五番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "特定一階段等防火対象物",
+      "caption": "階の位置と避難経路を合わせて判定する",
+      "rows": [
+        [
+          "特定用途の階",
+          "地階または3階以上など"
+        ],
+        [
+          "階段",
+          "避難階や地上へ通じる経路の条件を確認"
+        ]
+      ]
+    }
+  ]
+}

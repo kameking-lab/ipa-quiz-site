@@ -1,0 +1,351 @@
+{
+  "question_id": "radio21-aviation-comm-2026-08-kogaku-q01",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kakomon-ai.jp/exam-library/nichimu/aviation-comm/2026-08/koku-tu-kogaku.pdf",
+    "answer_url": "https://www.kakomon-ai.jp/exam-library/nichimu/aviation-comm/2026-08/koku-tu-kogaku-kaito.pdf"
+  },
+  "original": {
+    "prompt": "図に示す交流回路の有効電力(消費電力)P〔W〕を表す式として、正しいものを下の番号から選べ。ただし、交流電圧 V̇ の大きさを V〔V〕及び負荷に流れる電流 I ̇ の大きさを I 〔A〕とし、V̇ と I ̇ の位相差を θ〔rad〕とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "P =VI sin2θ"
+      },
+      {
+        "label_official": "2",
+        "text": "P =VI cos2θ"
+      },
+      {
+        "label_official": "3",
+        "text": "P =VI sinθ"
+      },
+      {
+        "label_official": "4",
+        "text": "P =VI cosθ"
+      },
+      {
+        "label_official": "5",
+        "text": "P =VI"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "交流回路の有効電力を表す正しい式を一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。交流回路の有効電力。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "交流回路の有効電力、消費電力ピーをワットで表す式として、正しいものを選べ。ただし、交流電圧ブイドットの大きさをブイ、単位はボルトとし、負荷を流れる電流アイドットの大きさをアイ、単位はアンペアとする。ブイドットとアイドットの位相差をシータ、単位はラジアンとする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "交流電源に負荷をつないだ回路です。電圧ブイドットと電流アイドットの位相の開きをシータで表します。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ピーは、ブイかけるアイかける、シータのサインの二乗。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ピーは、ブイかけるアイかける、シータのコサインの二乗。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ピーは、ブイかけるアイかける、シータのサイン。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ピーは、ブイかけるアイかける、シータのコサイン。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ピーは、ブイかけるアイ。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "交流回路の有効電力を表す正しい式を一つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-11",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。有効電力は、ブイかけるアイに位相差のコサインを掛けた値です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の式では、電圧ブイと電流アイの実効値に、位相差シータのコサインを掛けています。位相差は、波がずれる角度です。電圧と同じタイミングで変わる電流の成分が、平均して仕事に使われます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番はサインの二乗です。電圧と同じ向きの成分を求めるので、用いるのはコサインです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番はコサインの二乗です。同じ向きの成分を一度取り出せばよいので、二乗は不要です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番はサインです。サインは電圧と直角側の成分を取り出す比です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-16",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番のブイかけるアイは、位相差の影響を反映していません。位相差がゼロなら結果は一致します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-17",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "交流の平均消費電力には、電圧と電流の波のずれに応じた力率を掛けます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "P =VI sin2θ",
+      "error_span": "P =VI sin2θ",
+      "reason_mode": "brief",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "P =VI cos2θ",
+      "error_span": "P =VI cos2θ",
+      "reason_mode": "brief",
+      "covered_by": "reason-14"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "P =VI sinθ",
+      "error_span": "P =VI sinθ",
+      "reason_mode": "brief",
+      "covered_by": "reason-15"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "P =VI cosθ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "P =VI",
+      "error_span": "P =VI",
+      "reason_mode": "brief",
+      "covered_by": "reason-16"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "cos",
+      "meaning": "この問での記号または書面参照",
+      "reading": "コサイン"
+    },
+    {
+      "literal": "θ",
+      "meaning": "単位またはギリシャ文字",
+      "reading": "シータ"
+    },
+    {
+      "literal": "V",
+      "meaning": "英字の記号または略号",
+      "reading": "ブイ"
+    },
+    {
+      "literal": "I",
+      "meaning": "英字の記号または略号",
+      "reading": "アイ"
+    },
+    {
+      "literal": "VI",
+      "meaning": "英字の記号または略号",
+      "reading": "ブイアイ"
+    },
+    {
+      "literal": "sin",
+      "meaning": "この問での記号または書面参照",
+      "reading": "サイン"
+    },
+    {
+      "literal": "²",
+      "meaning": "指数",
+      "reading": "の二乗"
+    },
+    {
+      "literal": "=",
+      "meaning": "演算・比較または範囲",
+      "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "交流回路の有効電力",
+      "rows": [
+        [
+          "電圧と同じ向きの成分",
+          "I cos θ"
+        ],
+        [
+          "電圧を掛ける",
+          "P = V I cos θ"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "電圧の実効値",
+          "V（V）"
+        ],
+        [
+          "電流の実効値",
+          "I（A）"
+        ],
+        [
+          "位相差",
+          "θ（rad）"
+        ]
+      ]
+    }
+  ]
+}

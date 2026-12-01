@@ -1,0 +1,315 @@
+{
+  "question_id": "kogai-11-2026-annual-gakka-q18",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R08_11.pdf",
+    "answer_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "2023（令和5 ）年度の振動に係る苦情件数に関する記述として，誤っているものはどれか。（環境省：令和5 年度振動規制法等施行状況調査報告書）",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "工場・事業場，建設作業，道路交通及び鉄道の中で，建設作業に対する苦情件数が最も多かった。"
+      },
+      {
+        "label_official": "2",
+        "text": "工場・事業場からの振動について，指定地域内における特定工場等に対する苦情件数は，特定工場等以外と比べて少なかった。"
+      },
+      {
+        "label_official": "3",
+        "text": "建設作業の振動について，指定地域内における特定建設作業に対する苦情件数は，特定建設作業以外と比べて多かった。"
+      },
+      {
+        "label_official": "4",
+        "text": "道路交通振動について，高速道路に対する苦情件数は，高速道路以外と比べて少なかった。"
+      },
+      {
+        "label_official": "5",
+        "text": "苦情件数の総数は，4000 件を超えていた。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "二千二十三、令和五、年度の振動に係る苦情件数に関する記述として、誤っているものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問十八。振動の苦情件数。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "二千二十三、令和五、年度の振動に係る苦情件数に関する記述として、誤っているものはどれか。環境省、令和五年度振動規制法等施行状況調査報告書。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番。工場、事業場、建設作業、道路交通及び鉄道の中で、建設作業に対する苦情件数が最も多かった。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番。工場、事業場からの振動について、指定地域内における特定工場等に対する苦情件数は、特定工場等以外と比べて少なかった。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番。建設作業の振動について、指定地域内における特定建設作業に対する苦情件数は、特定建設作業以外と比べて多かった。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番。道路交通振動について、高速道路に対する苦情件数は、高速道路以外と比べて少なかった。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "五番。苦情件数の総数は、四千件を超えていた。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "二千二十三、令和五、年度の振動に係る苦情件数に関する記述として、誤っているものはどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は三番。指定地域内の特定建設作業への苦情のほうが、それ以外より多かった、という記述が誤りです。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "三番は「規制対象の特定建設作業への振動の苦情が、それ以外より多い」でした。建設作業全体では二千九百四十件です。そのうち指定地域の特定建設作業は五百九十四件でした。引き算すると、それ以外は二千三百四十六件です。多いのは、それ以外への苦情です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "一番は「工場、建設、道路、鉄道の中で建設作業が最多」でした。発生源全体を種類別に見た比較では、建設作業が最も多い年でした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "二番は「指定地域内の特定工場等への苦情は、それ以外より少ない」でした。工場についても、対象を絞った件数は、それ以外の件数を下回ります。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "四番は「高速道路への苦情は、その他の道路より少ない」でした。これは建設や工場の振動ではなく、道路交通振動の内訳です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "五番は「振動の苦情は全部で四千件を超えた」でした。建設だけの件数ではなく、全ての発生源を合わせた総数です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "発生源ごとの順位と、その中で規制対象に該当する件数の大小は、集計の範囲が違います。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "建設作業に対する苦情件数が最も多かった",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "特定工場等以外と比べて少なかった",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "特定建設作業以外と比べて多かった",
+      "error_span": "特定建設作業以外と比べて多かった",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "高速道路以外と比べて少なかった",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-4"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "4000 件を超えていた",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-5"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "=",
+      "meaning": "記号、略語または単位の読み",
+      "reading": "イコール"
+    },
+    {
+      "literal": "−",
+      "meaning": "原文中の範囲・区切り・演算",
+      "reading": "マイナス"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "振動の苦情件数の判定根拠",
+      "source": "https://www.env.go.jp/content/000295621.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "建設作業の振動苦情を内訳で比較",
+      "rows": [
+        [
+          "それ以外",
+          "2,940 − 594 → 2,346件"
+        ],
+        [
+          "比較",
+          "594件 ＜ 2,346件"
+        ]
+      ],
+      "caption": "それ以外が規制対象を上回る",
+      "pinned_numbers": [
+        "2023年度の建設作業 計2,940件",
+        "指定地域内の特定建設作業 594件"
+      ],
+      "progressive": true
+    }
+  ]
+}

@@ -1,0 +1,298 @@
+{
+  "question_id": "emkohyo-EM20261809-q1",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.exam.or.jp/wp-content/uploads/2026/08/EM20261809.pdf#page=2",
+    "answer_url": "https://www.exam.or.jp/wp-content/uploads/2026/08/EM20261809.pdf#page=2"
+  },
+  "original": {
+    "prompt": "次の記述のうち、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Ｘ線やβ線による皮膚の等価線量の算定には70µm 線量当量を用いる。"
+      },
+      {
+        "label_official": "2",
+        "text": "男性及び妊娠する可能性がないと診断された女性に対する放射線業務従事者の実効線量限度は、５年間で100mSv、かつ、１年間につき50mSvである。"
+      },
+      {
+        "label_official": "3",
+        "text": "眼の水晶体に対する等価線量限度は、５年間で100mSv、かつ、１年間につき50mSvである。"
+      },
+      {
+        "label_official": "4",
+        "text": "空気カーマは、一定質量中の空気に入射したＸ線やγ線が空気との相互作用の結果として発生したα線、β線の初期運動エネルギーの総和である。"
+      },
+      {
+        "label_official": "5",
+        "text": "実効線量は、人体の組織・臓器ごとの吸収線量に放射線加重係数を乗じて得られる等価線量に、対応する組織加重係数を乗じた値の総和である。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "放射線の線量や空気カーマについて、誤っているものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。放射線の線量と空気カーマ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述のうち、誤っているものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番。エックス線やベータ線による皮膚の等価線量の算定には七十マイクロメートル線量当量を用いる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番。男性及び妊娠する可能性がないと診断された女性に対する放射線業務従事者の実効線量限度は、五年間で百ミリシーベルト、かつ、一年間につき五十ミリシーベルトである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番。眼の水晶体に対する等価線量限度は、五年間で百ミリシーベルト、かつ、一年間につき五十ミリシーベルトである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番。空気カーマは、一定質量中の空気に入射したエックス線やガンマ線が空気との相互作用の結果として発生したアルファ線、ベータ線の初期運動エネルギーの総和である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "五番。実効線量は、人体の組織、臓器ごとの吸収線量に放射線加重係数を乗じて得られる等価線量に、対応する組織加重係数を乗じた値の総和である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "放射線の線量や空気カーマについて、誤っているものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は四番。アルファ線とベータ線の初期運動エネルギーの総和を、空気カーマとする定義が誤りです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "四番は、空気カーマをアルファ線とベータ線のエネルギーの合計とする文でした。エックス線やガンマ線が空気に当たると、そのエネルギーが主に電子に渡ります。カーマは、こうして生じた粒子の初めの運動エネルギーを足し、空気の質量で割った値です。合計を空気の質量で割るところまでが定義です。五番の実効線量は別の指標です。放射線の種類と臓器ごとの影響の両方を考えて、全身への影響の目安にします。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "空気カーマは、放射線から電気を帯びた粒子へ渡ったエネルギーを、空気の質量で割った量です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "Ｘ線やβ線による皮膚の等価線量の算定には70µm 線量当量を用いる。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "男性及び妊娠する可能性がないと診断された女性に対する放射線業務従事者の実効線量限度は、５年間で100mSv、かつ、１年間につき50mSvである。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "眼の水晶体に対する等価線量限度は、５年間で100mSv、かつ、１年間につき50mSvである。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "α線、β線の初期運動エネルギーの総和",
+      "error_span": "α線、β線の初期運動エネルギーの総和",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "組織加重係数を乗じた値の総和",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "X線",
+      "meaning": "式または規格の読み",
+      "reading": "エックス線"
+    },
+    {
+      "literal": "µm",
+      "meaning": "単位・略号・変数の読み",
+      "reading": "マイクロメートル"
+    },
+    {
+      "literal": "β",
+      "meaning": "演算・範囲・単位を示す記号",
+      "reading": "ベータ"
+    },
+    {
+      "literal": "mSv",
+      "meaning": "式または規格の読み",
+      "reading": "ミリシーベルト"
+    },
+    {
+      "literal": "α",
+      "meaning": "演算・範囲・単位を示す記号",
+      "reading": "アルファ"
+    },
+    {
+      "literal": "γ",
+      "meaning": "演算・範囲・単位を示す記号",
+      "reading": "ガンマ"
+    },
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "一番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "二番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "三番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "四番"
+    },
+    {
+      "literal": "5",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "五番"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "解説の判定に用いた資料",
+      "source": "https://www.mhlw.go.jp/web/t_doc?dataId=74102000&dataType=0&pageNo=1"
+    },
+    {
+      "claim": "解説の判定に用いた資料",
+      "source": "https://www.mhlw.go.jp/web/t_doc?dataId=74101000"
+    },
+    {
+      "claim": "解説の判定に用いた資料",
+      "source": "https://atomica.jaea.go.jp/data/detail/dat_detail_18-04-02-05.html"
+    },
+    {
+      "claim": "解説の判定に用いた資料",
+      "source": "https://atomica.jaea.go.jp/data/detail/dat_detail_18-04-02-03.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "空気カーマと実効線量",
+      "caption": "カーマは空気の質量当たりのエネルギー",
+      "rows": [
+        [
+          "空気カーマ",
+          "二次粒子の初めの運動エネルギーの合計 ÷ 空気の質量"
+        ],
+        [
+          "実効線量",
+          "放射線の種類と各組織への影響を重み付け"
+        ]
+      ]
+    }
+  ]
+}

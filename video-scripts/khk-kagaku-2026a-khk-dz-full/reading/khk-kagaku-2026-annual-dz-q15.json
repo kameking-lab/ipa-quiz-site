@@ -1,0 +1,306 @@
+{
+  "question_id": "khk-kagaku-2026-annual-dz-q15",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8DZ.pdf",
+    "answer_url": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+  },
+  "original": {
+    "prompt": "直径 30 mm の一様な断面をもつ鋼製丸棒に 120 kN の引張荷重をかけたとき、丸棒の断面にはおよそ何 MPa の応力が生じるか。",
+    "conditions": [
+      "問題中において、「標準大気圧」とは、圧力0.1013 MPa（絶対圧力）を表し、「標準状態」とは、温度0 ℃、圧力0.1013 MPa（絶対圧力）の状態を表しています。特に記述のない場合、圧力は絶対圧力で表しています。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "0.042 MPa"
+      },
+      {
+        "label_official": "2",
+        "text": "0.17 MPa"
+      },
+      {
+        "label_official": "3",
+        "text": "42 MPa"
+      },
+      {
+        "label_official": "4",
+        "text": "170 MPa"
+      },
+      {
+        "label_official": "5",
+        "text": "530 MPa"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "鋼製丸棒の断面にはおよそ何メガパスカルの応力が生じますか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。鋼製丸棒の応力。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "問題中において、標準大気圧とは、圧力ゼロ点一ゼロ一三メガパスカル、絶対圧力、を表し、標準状態とは、温度ゼロ度、圧力ゼロ点一ゼロ一三メガパスカル、絶対圧力、の状態を表しています。特に記述のない場合、圧力は絶対圧力で表しています。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "直径三十ミリメートルの一様な断面をもつ鋼製丸棒に百二十キロニュートンの引張荷重をかけたとき、丸棒の断面にはおよそ何メガパスカルの応力が生じるか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番。ゼロ点ゼロ四二メガパスカル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番。ゼロ点一七メガパスカル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番。四十二メガパスカル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番。百七十メガパスカル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "五番。五百三十メガパスカル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "鋼製丸棒の断面にはおよそ何メガパスカルの応力が生じますか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は四番。断面に生じる引張応力は約百七十メガパスカルです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "四番の百七十メガパスカルは、断面積当たりの引っ張る力です。条件は、丸棒の直径が三十ミリメートル、引張荷重が百二十キロニュートンです。半径は半分の十五ミリメートル。円周率に十五の二乗を掛け、断面積は約七百七平方ミリメートルです。荷重を十二万ニュートンに直し、七百七で割ると約百七十です。一平方ミリメートル当たり一ニュートンは、一メガパスカルです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "丸棒の応力は、直径から円の断面積を出し、引っ張る力をその面積で割って求めます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "0.042 MPa",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "0.17 MPa",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "42 MPa",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "170 MPa",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "530 MPa",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "MPa",
+      "meaning": "単位・略号・変数の読み",
+      "reading": "メガパスカル"
+    },
+    {
+      "literal": "℃",
+      "meaning": "単位・略号・変数の読み",
+      "reading": "度"
+    },
+    {
+      "literal": "mm",
+      "meaning": "単位・略号・変数の読み",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "kN",
+      "meaning": "単位・略号・変数の読み",
+      "reading": "キロニュートン"
+    },
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "一番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "二番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "三番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "四番"
+    },
+    {
+      "literal": "5",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "五番"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "設問の判定と計算の前提",
+      "source": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8DZ.pdf"
+    },
+    {
+      "claim": "公式正答ラベル",
+      "source": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "丸棒の引張応力",
+      "caption": "1 N/mm²は1 MPa",
+      "pinned_numbers": [
+        "直径 30 mm",
+        "荷重 120 kN"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "半径",
+          "30 ÷ 2 ＝ 15 mm"
+        ],
+        [
+          "円の断面積",
+          "π × 15² ≒ 707 mm²"
+        ],
+        [
+          "引張応力",
+          "120,000 N ÷ 707 mm² ≒ 170 MPa"
+        ]
+      ]
+    }
+  ]
+}

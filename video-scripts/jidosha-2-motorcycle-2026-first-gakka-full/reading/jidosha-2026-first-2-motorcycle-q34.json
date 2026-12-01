@@ -1,0 +1,284 @@
+{
+  "question_id": "jidosha-2026-first-2-motorcycle-q34",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_2n.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_kai.pdf",
+    "attribution": "出典：日本自動車整備振興会連合会 令和8年度第1回自動車整備技能登録試験 二級２輪自動車 No.34"
+  },
+  "original": {
+    "prompt": "エンジン回転速度6,000 min⁻¹、ピストンのストローク90 mmの平均ピストン速度として、適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "6 m/s"
+      },
+      {
+        "label_official": "2",
+        "text": "9 m/s"
+      },
+      {
+        "label_official": "3",
+        "text": "18 m/s"
+      },
+      {
+        "label_official": "4",
+        "text": "24 m/s"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "平均ピストン速度の記述として、適切なものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問34。平均ピストン速度。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エンジン回転速度6000回転毎分、ピストンのストローク90ミリメートルの平均ピストン速度として、適切なものは次のうちどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。6メートル毎秒。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。9メートル毎秒。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。18メートル毎秒。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。24メートル毎秒。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "平均ピストン速度の記述として、適切なものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は三番。平均ピストン速度は、毎秒十八メートルです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "三番は毎秒十八メートルです。一分に六千回転なので、六十で割ると一秒に百回転します。一回転でピストンは九十ミリメートルを往復するため、零点一八メートル動きます。百回分を掛けて、毎秒十八メートルです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "一番は毎秒六メートルです。一秒に百往復し、一往復で零点一八メートル進むので、六メートルより長くなります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "二番は毎秒九メートルです。九十ミリメートルを片道分だけで計算するとこの値になります。戻る距離も加えると二倍です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "四番は毎秒二十四メートルです。一回転の距離と一秒間の回転数を掛けると、十八メートルにとどまります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "平均ピストン速度は、一往復の距離に一秒当たりの回転数を掛けます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "6 m/s",
+      "error_span": "6 m/s",
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "9 m/s",
+      "error_span": "9 m/s",
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "18 m/s",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "24 m/s",
+      "error_span": "24 m/s",
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "min⁻¹",
+      "meaning": "単位・略号・用語の読み",
+      "reading": "回転毎分"
+    },
+    {
+      "literal": "mm",
+      "meaning": "単位・略号・用語の読み",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "m/s",
+      "meaning": "単位・略号・用語の読み",
+      "reading": "メートル毎秒"
+    },
+    {
+      "literal": "×",
+      "meaning": "演算・範囲・行の区切り",
+      "reading": "かける"
+    },
+    {
+      "literal": "÷",
+      "meaning": "演算・範囲・行の区切り",
+      "reading": "割る"
+    },
+    {
+      "literal": "＝",
+      "meaning": "演算・範囲・行の区切り",
+      "reading": "イコール"
+    },
+    {
+      "literal": "m",
+      "meaning": "数値に付く単位",
+      "reading": "メートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-9",
+        "reason-11"
+      ],
+      "kind": "calc",
+      "title": "1秒で往復する距離",
+      "rows": [
+        [
+          "回転速度",
+          "6,000 ÷ 60 = 100 回/s"
+        ],
+        [
+          "1往復",
+          "0.09 × 2 = 0.18 m"
+        ],
+        [
+          "平均速度",
+          "0.18 × 100 = 18 m/s"
+        ]
+      ],
+      "caption": "回転数と距離の単位をそろえる",
+      "pinned_numbers": [
+        "6,000 回/min",
+        "ストローク 90 mm"
+      ],
+      "progressive": true
+    }
+  ]
+}

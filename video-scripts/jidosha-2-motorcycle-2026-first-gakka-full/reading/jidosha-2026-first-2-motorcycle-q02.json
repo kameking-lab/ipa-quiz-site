@@ -1,0 +1,237 @@
+{
+  "question_id": "jidosha-2026-first-2-motorcycle-q02",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_2n.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_kai.pdf",
+    "attribution": "出典：日本自動車整備振興会連合会 令和8年度第1回自動車整備技能登録試験 二級２輪自動車 No.2"
+  },
+  "original": {
+    "prompt": "ガソリン ・ エンジンの性能に関する記述として、 不適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "平均有効圧力は、1サイクルの仕事を行程容積で除したもので、排気量や作動方式の異なるエンジンの性能を比較する場合などに用いられる。"
+      },
+      {
+        "label_official": "2",
+        "text": "体積効率と充填効率は、平地ではほとんど同じであるが、高山など気圧の低い場所では差が生じる。"
+      },
+      {
+        "label_official": "3",
+        "text": "平均有効圧力には、理論平均有効圧力、図示平均有効圧力及び正味平均有効圧力の三つがある。"
+      },
+      {
+        "label_official": "4",
+        "text": "図示熱効率とは、理論サイクルにおいて仕事に変えることのできる熱量と、供給する熱量との割合をいう。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "ガソリンエンジンの性能に関する記述として、不適切なものを一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。ガソリンエンジンの性能。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ガソリンエンジンの性能に関する記述として、不適切なものは次のうちどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。平均有効圧力は、1サイクルの仕事を行程容積で除したもので、排気量や作動方式の異なるエンジンの性能を比較する場合などに用いられる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。体積効率と充填効率は、平地ではほとんど同じであるが、高山など気圧の低い場所では差が生じる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。平均有効圧力には、理論平均有効圧力、図示平均有効圧力及び正味平均有効圧力の三つがある。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。図示熱効率とは、理論サイクルにおいて仕事に変えることのできる熱量と、供給する熱量との割合をいう。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ガソリンエンジンの性能に関する記述として、不適切なものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は四番。理論サイクルの仕事を使う割合は、理論熱効率です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "四番は、理想化したサイクルで仕事に変わる熱の割合を図示熱効率と呼んでいました。図示熱効率を求めるときは、実際のシリンダー内の圧力変化から得た仕事を、供給した熱量で割ります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "一番は、仕事を行程容積で割った平均有効圧力で比較するという説明です。排気量当たりに直せば、大きさが違うエンジンも比べられます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "二番は、気圧の低い場所で体積効率と充填効率に差が出るという説明です。基準に取る空気の密度が異なるので、周囲の気圧が変わると差が出ます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "三番は、理論、図示、正味の平均有効圧力の区別です。計算上の仕事、筒内の仕事、軸から取り出す仕事のうち、どれで割り算の分子を出すかが違います。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "熱効率の名前は、供給した熱で割る前に、どの仕事を測っているかで決まります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "平均有効圧力は、1サイクルの仕事を行程容積で除したもので、排気量や作動方式の異なるエンジンの性能を比較する場合などに用いられる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "体積効率と充填効率は、平地ではほとんど同じであるが、高山など気圧の低い場所では差が生じる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "平均有効圧力には、理論平均有効圧力、図示平均有効圧力及び正味平均有効圧力の三つがある。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "図示熱効率とは、理論サイクルにおいて仕事に変えることのできる熱量と、供給する熱量との割合をいう。",
+      "error_span": "図示熱効率とは、理論サイクルにおいて仕事に変えることのできる熱量と、供給する熱量との割合をいう。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-9",
+        "reason-12"
+      ],
+      "kind": "compare",
+      "title": "どの仕事を使うか",
+      "rows": [
+        [
+          "理論",
+          "理想サイクルの仕事"
+        ],
+        [
+          "図示",
+          "シリンダー内の仕事"
+        ],
+        [
+          "正味",
+          "軸から取り出す仕事"
+        ]
+      ],
+      "caption": "仕事の取り出し方"
+    }
+  ]
+}

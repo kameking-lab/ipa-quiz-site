@@ -1,0 +1,275 @@
+{
+  "question_id": "keiryoshi-soon-2025-annual-houki-q6",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/00_download/5_R07houki.pdf",
+    "answer_url": "https://www.meti.go.jp/information/license/data/pdf/c251215aj.pdf",
+    "law_reference_date": "2025-12-14"
+  },
+  "original": {
+    "prompt": "計量法第 13 条第 1 項の政令で定める特定商品（密封をしたときに特定物象量を表記すべき特定商品）に該当しないものを、次の中から一つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ビスケット類、米菓及びキャンデー（ナッツ類、クリーム、チョコレート等をはさみ、入れ、又は付けたものを除くものとし、1 個の質量が 3 グラム未満のものに限る。）"
+      },
+      {
+        "label_official": "2",
+        "text": "ゆでめん"
+      },
+      {
+        "label_official": "3",
+        "text": "ゼリー（缶入りのものに限る。）"
+      },
+      {
+        "label_official": "4",
+        "text": "チョコレート（ナッツ類、キャンデー等を入れ、若しくは付けたもの又は細工ものを除く。）"
+      },
+      {
+        "label_official": "5",
+        "text": "スナック菓子（ポップコーンを除く。）"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "計量法の密封された特定商品について、該当しないものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。密封された特定商品。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "計量法第13条第1項の政令で定める特定商品、密封をしたときに特定物象量を表記すべき特定商品、に該当しないものを、次の中から一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ビスケット類、米菓及びキャンデー、ナッツ類、クリーム、チョコレート等をはさみ、入れ、又は付けたものを除くものとし、1個の質量が3グラム未満のものに限る。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ゆでめん。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ゼリー、缶入りのものに限る。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。チョコレート、ナッツ類、キャンデー等を入れ、若しくは付けたもの又は細工ものを除く。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。スナック菓子、ポップコーンを除く。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "計量法の密封された特定商品について、該当しないものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。ゆでめんです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "令和7年12月、出題時点、の法令に基づく解説。ゆでめんは、この設問の密封時に量表示を要する指定特定商品に該当しない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、記述された条件の小粒のビスケット類等は密封時の量表示の対象に含まれる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、缶入りゼリーは対象に含まれる。缶入りという限定がある。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、記述された除外品を除いたチョコレートは対象に含まれる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、ポップコーンを除くスナック菓子は対象に含まれる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "ゆでめんは、この設問の密封時に量表示を要する指定特定商品に該当しない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ビスケット類、米菓及びキャンデー（ナッツ類、クリーム、チョコレート等をはさみ、入れ、又は付けたものを除くものとし、1 個の質量が 3 グラム未満のものに限る。）",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "ゆでめん",
+      "error_span": "ゆでめん",
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ゼリー（缶入りのものに限る。）",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "チョコレート（ナッツ類、キャンデー等を入れ、若しくは付けたもの又は細工ものを除く。）",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "スナック菓子（ポップコーンを除く。）",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "（",
+      "meaning": "書式または区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "）",
+      "meaning": "書式または区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "改行",
+      "meaning": "本文と記述の区切り",
+      "reading": "。"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "\n\nゆでめんは、この設問の密封時に量表示を要する指定特定商品に該当しない。",
+      "source": "https://laws.e-gov.go.jp/law/404AC0000000051"
+    }
+  ]
+}

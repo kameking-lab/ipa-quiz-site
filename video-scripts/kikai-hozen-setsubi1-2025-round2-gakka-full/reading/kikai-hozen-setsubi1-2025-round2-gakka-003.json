@@ -1,0 +1,230 @@
+{
+  "question_id": "kikai-hozen-setsubi1-2025-round2-gakka-003",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kikaihozenshi.jp/pdf/2025/2025_1kyu_setubi_mondai.pdf#page=2",
+    "answer_url": "https://www.kikaihozenshi.jp/pdf/2025/2025_1kyu_setubi_kaitou.pdf"
+  },
+  "original": {
+    "prompt": "下図に示す回路に流れる電流Iは、0.5Aである。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（〇）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "直流回路の電流について、記述は正しいですか。まるか、ばつか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。直流回路の電流。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-03",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "六ボルトの電源につながる二本の枝があります。一方は五十オームの抵抗二本の並列に、五オームを直列につないだ枝。もう一方は二十オームの枝です。電源につながる線の全電流がアイです。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "回路に流れる電流アイは、0.5アンペアである。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる、正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ、誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "直流回路の電流について、記述は正しいですか。まるか、ばつか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-08",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる。電源から出る電流は、0.5アンペアです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[○]",
+      "say": "条件は6ボルトで、抵抗は50オームが2本、5オーム、20オームです。同じ50オームを並列にすると25オームになります。そこに直列の5オームを足すと、片方の枝は30オームです。もう一方の20オームと並列なので、積の600を和の50で割って12オームです。6ボルトを12オームで割ると、0.5アンペアです。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "summary-10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "枝の中の並列と直列を先にまとめると、回路全体の電流を出せます。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "0.5Aである",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-09"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "0.5Aである",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "数値に付く単位・変数",
+      "reading": "アンペア"
+    },
+    {
+      "literal": "I",
+      "meaning": "原文の英字記号、略語または単位",
+      "reading": "アイ"
+    },
+    {
+      "literal": "（〇）",
+      "meaning": "真偽の記号",
+      "reading": "、まる"
+    },
+    {
+      "literal": "○",
+      "meaning": "選択肢の公式ラベル",
+      "reading": "まる"
+    },
+    {
+      "literal": "（×）",
+      "meaning": "真偽の記号",
+      "reading": "、ばつ"
+    },
+    {
+      "literal": "×",
+      "meaning": "選択肢の公式ラベル",
+      "reading": "ばつ"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "calc",
+      "title": "抵抗をまとめて全体の電流を出す",
+      "rows": [
+        [
+          "50 Ωの並列",
+          "50 ÷ 2 = 25 Ω"
+        ],
+        [
+          "5 Ωを直列に足す",
+          "25 + 5 = 30 Ω"
+        ],
+        [
+          "20 Ωと並列",
+          "30 × 20 ÷ (30 + 20) = 12 Ω"
+        ],
+        [
+          "全電流",
+          "6 ÷ 12 = 0.5 A"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "電源",
+          "6 V"
+        ],
+        [
+          "片方の枝",
+          "50 Ωが2本と5 Ω"
+        ],
+        [
+          "もう片方",
+          "20 Ω"
+        ]
+      ]
+    }
+  ]
+}

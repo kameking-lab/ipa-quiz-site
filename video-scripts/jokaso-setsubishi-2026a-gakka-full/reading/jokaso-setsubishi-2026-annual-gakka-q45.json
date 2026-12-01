@@ -1,0 +1,222 @@
+{
+  "question_id": "jokaso-setsubishi-2026-annual-gakka-q45",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jeces.or.jp/files/libs/4387/202607140947083453.pdf",
+    "answer_url": "https://www.jeces.or.jp/files/libs/4388/202607140947168145.pdf"
+  },
+  "original": {
+    "prompt": "浄化槽の型式認定に関する記述として、最も不適当なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "型式認定を受けようとする者は、氏名または名称及び住所を記載した申請書を国土交通大臣に提出しなければならない。"
+      },
+      {
+        "label_official": "2",
+        "text": "型式認定を受けようとする者は、申請書に、構造図、仕様書、計算書を添付しなければならない。"
+      },
+      {
+        "label_official": "3",
+        "text": "型式認定は、一定期間ごとに更新を受けなければ効力を失う。"
+      },
+      {
+        "label_official": "4",
+        "text": "外国の工場において本邦に輸出される浄化槽を製造しようとする者は、型式認定が免除される。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "浄化槽の型式認定について、最も不適当なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問45。浄化槽の型式認定。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "浄化槽の型式認定に関する記述として、最も不適当なものは次のうちどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。型式認定を受けようとする者は、氏名または名称及び住所を記載した申請書を国土交通大臣に提出しなければならない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。型式認定を受けようとする者は、申請書に、構造図、仕様書、計算書を添付しなければならない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。型式認定は、一定期間ごとに更新を受けなければ効力を失う。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。外国の工場において本邦に輸出される浄化槽を製造しようとする者は、型式認定が免除される。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "浄化槽の型式認定について、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。日本へ輸出する浄化槽を外国で製造する場合も、外国製というだけで型式認定は免除されません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "外国工場で日本向けに造れば型式認定が免除される、という説明です。型式認定は、量産する構造や仕様が求められる基準に合うかを審査する仕組みです。日本向けの製品であれば、外国の工場で造ることだけを理由に外れません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "申請者の氏名か名称と住所を書き、国土交通大臣に出します。審査の申請者を特定する情報です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "構造図、仕様書、計算書を添えます。製品の構造や性能を審査できるようにする資料です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "認定は一定期間で更新が必要です。更新を受けず期限を過ぎると、効力を失います。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "型式認定では、申請する人と製品の内容を確認します。申請先、添付資料、認定の更新も押さえます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "型式認定を受けようとする者は、氏名または名称及び住所を記載した申請書を国土交通大臣に提出しなければならない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "型式認定を受けようとする者は、申請書に、構造図、仕様書、計算書を添付しなければならない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "型式認定は、一定期間ごとに更新を受けなければ効力を失う。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "外国の工場において本邦に輸出される浄化槽を製造しようとする者は、型式認定が免除される。",
+      "error_span": "型式認定が免除される",
+      "reason_mode": "detailed",
+      "covered_by": "reason-09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "記述の区切りまたは記号",
+      "reading": "、"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "外国の工場で日本向けの浄化槽を製造する場合も、法令による型式認定の対象となり、外国製というだけで免除されない。",
+      "source": "https://laws.e-gov.go.jp/law/358AC1000000043"
+    }
+  ]
+}

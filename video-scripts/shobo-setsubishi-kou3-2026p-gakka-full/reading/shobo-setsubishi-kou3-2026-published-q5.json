@@ -1,0 +1,248 @@
+{
+  "question_id": "shobo-setsubishi-kou3-2026-published-q5",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.shoubo-shiken.or.jp/pdf_files/shoubou_kou.pdf#page=3",
+    "answer_url": "https://www.shoubo-shiken.or.jp/pdf_files/shoubou_kou.pdf#page=25"
+  },
+  "original": {
+    "prompt": "次の文中の【　】に当てはまる数及び語句の組合せとして、消防法令上、正しいものはどれか。\n「消防設備士免状を亡失してその再交付を受けた者が、亡失した免状を発見した場合には、これを【ア】日以内に免状の再交付をした【イ】に提出しなければならない。」",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ア：20　イ：市町村長"
+      },
+      {
+        "label_official": "2",
+        "text": "ア：14　イ：消防長"
+      },
+      {
+        "label_official": "3",
+        "text": "ア：10　イ：都道府県知事"
+      },
+      {
+        "label_official": "4",
+        "text": "ア：7　イ：消防署長"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "発見した消防設備士免状の提出期限と提出先は、消防法令上、どの組合せが正しいか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。亡失後に発見した免状。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の文中の空欄に当てはまる数及び語句の組合せとして、消防法令上、正しいものはどれか。消防設備士免状を亡失してその再交付を受けた者が、亡失した免状を発見した場合には、これを空欄ア日以内に免状の再交付をした空欄イに提出しなければならない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番。空欄アは二十空欄イは市町村長。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番。空欄アは十四空欄イは消防長。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番。空欄アは十空欄イは都道府県知事。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番。空欄アは七空欄イは消防署長。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "発見した消防設備士免状の提出期限と提出先は、消防法令上、どの組合せが正しいか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は三番。アは十日、イは再交付をした都道府県知事です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "三番は、十日以内に都道府県知事へ提出するという組合せでした。亡失とは、免状をなくすことです。それで新しい免状を交付してもらった後、古い免状が出てくると、手元に両方が残ります。消防法施行規則では、見つかった古い免状を十日以内に提出します。提出先は、市町村長や消防署長ではなく、再交付した都道府県知事です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "再交付後に元の免状が見つかったら、発見から十日以内に、再交付した都道府県知事へ提出します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "20　イ：市町村長",
+      "error_span": "20　イ：市町村長",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ア：14　イ：消防長",
+      "error_span": "ア：14　イ：消防長",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "10　イ：都道府県知事",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ア：7　イ：消防署長",
+      "error_span": "ア：7　イ：消防署長",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "【ア】",
+      "meaning": "式または規格の読み",
+      "reading": "空欄ア"
+    },
+    {
+      "literal": "【イ】",
+      "meaning": "式または規格の読み",
+      "reading": "空欄イ"
+    },
+    {
+      "literal": "【 】",
+      "meaning": "式または規格の読み",
+      "reading": "空欄"
+    },
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "一番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "二番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "三番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "四番"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "当該設備または手続の基準",
+      "source": "https://laws.e-gov.go.jp/law/336M50000008006/"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "再交付後に古い免状が見つかったら",
+      "caption": "提出先は再交付をした都道府県知事",
+      "rows": [
+        [
+          "きっかけ",
+          "亡失した旧免状を発見"
+        ],
+        [
+          "期限",
+          "発見から10日以内"
+        ],
+        [
+          "提出する物",
+          "見つかった旧免状"
+        ]
+      ]
+    }
+  ]
+}
