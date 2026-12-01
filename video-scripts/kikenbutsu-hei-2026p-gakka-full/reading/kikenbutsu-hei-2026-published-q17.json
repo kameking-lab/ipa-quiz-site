@@ -103,7 +103,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。霧状の水を放射する消火器です。",
+      "say": "正解は4番。灯油を扱う場所に不適切なのは、霧状の水を出す消火器です。",
       "transform_codes": [
         "label"
       ],
@@ -113,7 +113,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "この選択肢群では霧状の水を放射する消火器が不適切。",
+      "say": "4番は、霧状の水を出す消火器でした。灯油のような油の火災には、油火災に適応する表示のある消火器が必要です。水を霧にしただけのものと、油火災に使える霧状の強化液を分けて判断します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -121,7 +121,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。泡が液面を覆い酸素供給と蒸発を抑えるため、灯油を扱う場所に適した消火器に当たる。",
+      "say": "1番の泡消火器は、泡で油の表面を覆って空気との接触を減らせるので適しています。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。霧状の強化液は油火災への適応がある。単なる水の棒状放射と同じ扱いにしません。",
+      "say": "2番の霧状の強化液は、水に成分を加えた消火剤で、この選択肢のものは油火災に適応します。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。リン酸塩類等の粉末消火器は油火災にも適応するため、灯油に不適切とはいえない。",
+      "say": "3番のリン酸塩類などを使う粉末消火器も、この問題で挙げられている油火災に適した種類です。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "強化液と水を区別して選ぶ。",
+      "say": "油火災用の消火器は、噴き出す形だけでなく、消火剤と適応する火災で判断します。",
       "transform_codes": [],
       "choice_label": "4"
     }
@@ -162,7 +162,7 @@
       "verdict": "incorrect",
       "judgement_span": "泡を放射する消火器",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -170,7 +170,7 @@
       "verdict": "incorrect",
       "judgement_span": "霧状の強化液を放射する消火器",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -178,16 +178,47 @@
       "verdict": "incorrect",
       "judgement_span": "消火粉末を放射する消火器（リン酸塩類等を成分とするもの）",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
       "judgement_span": "霧状の水を放射する消火器",
-      "error_span": "霧状の水を放射する消火器",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "kind": "compare",
+      "title": "灯油を扱う場所の消火器",
+      "rows": [
+        [
+          "霧状の水",
+          "不適切"
+        ],
+        [
+          "泡",
+          "適応"
+        ],
+        [
+          "霧状の強化液",
+          "適応"
+        ],
+        [
+          "リン酸塩類などの粉末",
+          "適応"
+        ]
+      ]
     }
   ]
 }

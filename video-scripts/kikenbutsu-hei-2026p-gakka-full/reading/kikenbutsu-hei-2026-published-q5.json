@@ -103,7 +103,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。現住所が変わったとき。",
+      "say": "正解は3番。書換え事由に当たらないのは、現住所が変わったときです。",
       "transform_codes": [
         "label"
       ],
@@ -113,7 +113,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "現住所の変更だけでは免状の書換え事由に該当しません。",
+      "say": "3番は、引っ越しなどで現住所が変わった場合です。書換えとは、免状の記載事項や写真を更新する手続きです。現住所が変わっただけでは、この免状の書換えの対象になりません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -121,7 +121,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。氏名は免状記載事項であり、その変更は書換えの対象となる。該当しない事由ではありません。",
+      "say": "1番の氏名は免状の記載事項なので、氏名が変われば書換えが必要です。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。写真の撮影から10年を超えた場合は写真の書換えの対象となる。氏名等の変更と別に管理します。",
+      "say": "2番の写真は、撮影から10年を超えたときに書換えが必要です。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。本籍地の属する都道府県の変更は書換え事由に該当する。現住所の変更とは扱いが異なる。",
+      "say": "4番の本籍地は、戸籍が置かれている場所です。本籍地が属する都道府県の変更は書換えの対象です。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "この肢を選ぶ。",
+      "say": "住所と本籍を区別し、氏名、写真、本籍の都道府県に関する書換え条件を確認します。",
       "transform_codes": [],
       "choice_label": "3"
     }
@@ -162,7 +162,7 @@
       "verdict": "incorrect",
       "judgement_span": "氏名が変わったとき。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -170,14 +170,14 @@
       "verdict": "incorrect",
       "judgement_span": "撮影した写真が10年を超えたとき。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
       "judgement_span": "現住所が変わったとき。",
-      "error_span": "現住所が変わったとき。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s09"
     },
@@ -188,6 +188,37 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "kind": "compare",
+      "title": "免状の書換え",
+      "rows": [
+        [
+          "現住所の変更",
+          "書換え事由に当たらない"
+        ],
+        [
+          "氏名の変更",
+          "書換えが必要"
+        ],
+        [
+          "写真",
+          "撮影から10年を超えたら書換え"
+        ],
+        [
+          "本籍地",
+          "都道府県が変われば書換え"
+        ]
+      ]
     }
   ]
 }

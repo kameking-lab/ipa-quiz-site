@@ -103,7 +103,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。アセトンは特殊引火物である。",
+      "say": "正解は2番。誤りは、アセトンを特殊引火物に分類する記述です。",
       "transform_codes": [
         "label"
       ],
@@ -113,7 +113,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "アセトンは特殊引火物ではなく第1石油類に分類するため、この肢が誤り。",
+      "say": "2番のアセトンは特殊引火物とされていました。特殊引火物は、特に引火しやすい液体を法律で分けた区分です。アセトンを法の別表で引くと、第1石油類に入ります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -121,7 +121,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。第1類から第6類という分類自体は原問の危険物区分に一致する。類の数と品名の分類を区別します。",
+      "say": "1番の第1類から第6類は、消防法が危険物を性質に応じて分ける6つの大分類です。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。灯油は第2石油類に当たり、ここに示された分類は正しい。ガソリンの第1石油類と区別します。",
+      "say": "3番の灯油は、引火性液体である第4類の中で、第2石油類に指定されています。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。クレオソート油は第3石油類であり、原問で挙げられた分類に誤りはありません。",
+      "say": "4番のクレオソート油も第4類ですが、品名の区分は第3石油類です。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "低い引火点だけで特殊引火物としません。",
+      "say": "第4類という大きな区分の中で、アセトン、灯油、クレオソート油の品名を分けます。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -162,14 +162,14 @@
       "verdict": "incorrect",
       "judgement_span": "危険物の区分として、第1類から第6類までに分類されている。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "アセトンは特殊引火物である。",
-      "error_span": "アセトンは特殊引火物である。",
+      "judgement_span": "特殊引火物",
+      "error_span": "特殊引火物",
       "reason_mode": "detailed",
       "covered_by": "s09"
     },
@@ -178,7 +178,7 @@
       "verdict": "incorrect",
       "judgement_span": "灯油は第2石油類である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -186,8 +186,35 @@
       "verdict": "incorrect",
       "judgement_span": "クレオソート油は第3石油類である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "kind": "compare",
+      "title": "第4類の品名",
+      "rows": [
+        [
+          "アセトン",
+          "第1石油類"
+        ],
+        [
+          "灯油",
+          "第2石油類"
+        ],
+        [
+          "クレオソート油",
+          "第3石油類"
+        ]
+      ]
     }
   ]
 }

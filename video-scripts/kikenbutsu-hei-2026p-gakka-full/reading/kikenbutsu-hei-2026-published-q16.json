@@ -104,7 +104,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。無色無臭である。",
+      "say": "正解は2番。すべて無色無臭である、という記述が妥当ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -114,7 +114,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ガソリンや重油などには臭いや色があります。",
+      "say": "2番は、丙種の対象となる危険物には色もにおいもないとしています。ガソリンには特有のにおいがあり、重油には色があります。燃えやすさが共通していても、見た目やにおいまで同じとは限りません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -122,7 +122,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。丙種の対象危険物は燃える性質を持つ液体であり、可燃性という共通項は妥当です。",
+      "say": "1番の可燃性とは燃える性質で、この問題の危険物に共通します。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。この設問で扱う丙種対象の危険物について、20度セルシウスで液体という説明は妥当です。",
+      "say": "3番の20度で液体という状態も、この問題で扱う丙種の対象に当てはまります。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -143,7 +143,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。原問の対象について発火点が100度セルシウスより高いという説明は妥当。引火点と発火点を区別します。",
+      "say": "4番は発火点が100度より高いという記述です。発火点は、火花などを近づけず、物質が熱で燃え始める温度です。火を近づけて燃え始める引火点と分けて考えます。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -154,7 +154,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "全て無色無臭という共通性はなく、この肢が不適切。",
+      "say": "可燃性などの共通点と、色やにおいのように品目で異なる性質を切り分けます。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -165,14 +165,14 @@
       "verdict": "incorrect",
       "judgement_span": "可燃性である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "無色無臭である。",
-      "error_span": "無色無臭である。",
+      "judgement_span": "無色無臭",
+      "error_span": "無色無臭",
       "reason_mode": "detailed",
       "covered_by": "s09"
     },
@@ -181,7 +181,7 @@
       "verdict": "incorrect",
       "judgement_span": "20℃では液体である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -198,6 +198,33 @@
       "literal": "℃",
       "meaning": "数値、単位又は核種",
       "reading": "度セルシウス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "kind": "compare",
+      "title": "丙種の対象品目の性状",
+      "rows": [
+        [
+          "共通する性質",
+          "可燃性・20 °Cで液体"
+        ],
+        [
+          "品目で異なる性質",
+          "色やにおい"
+        ],
+        [
+          "発火点",
+          "点火源なしで燃え始める温度"
+        ]
+      ]
     }
   ]
 }

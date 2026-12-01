@@ -102,7 +102,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。室内では、危険物の容器は、ふたを開放した状態にしておく。",
+      "say": "正解は1番。妥当でないのは、室内で容器のふたを開けたままにすることです。",
       "transform_codes": [
         "label"
       ],
@@ -112,7 +112,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "開放した容器から蒸気が広がるため、ふたを開放して保管するのは不適切。",
+      "say": "1番は、室内では危険物のふたを開けておくという扱いでした。引火性液体は、燃える蒸気が出る液体です。ふたを開けたままだと、蒸気が室内に出続けます。蒸気を広げないよう、使わないときは容器を閉じます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -120,7 +120,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。蒸気が低所に滞留しやすいことを考慮し、低所を十分換気するという注意は適切。",
+      "say": "2番は低いところを換気する注意で、空気より重い蒸気が低いところにたまるのを防ぎます。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。機器を接地して静電気の蓄積を防ぎ、放電火花による着火を防止するという注意は適切。",
+      "say": "3番の接地は、機器を地面につないで電気を逃がし、放電火花を防ぐ方法です。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。火気の近くで詰替えをしないことは、発生する蒸気への着火を防ぐために適切です。",
+      "say": "4番の火気の近くで詰め替えないという注意は、出てきた蒸気に火がつくのを防ぎます。",
       "transform_codes": [
         "label"
       ],
@@ -150,7 +150,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "必要時以外は密栓します。",
+      "say": "引火性液体では、蒸気を出さないことと、たまった蒸気に点火させないことの両方が大切です。",
       "transform_codes": [],
       "choice_label": "1"
     }
@@ -159,8 +159,8 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "室内では、危険物の容器は、ふたを開放した状態にしておく。",
-      "error_span": "室内では、危険物の容器は、ふたを開放した状態にしておく。",
+      "judgement_span": "ふたを開放した状態",
+      "error_span": "ふたを開放した状態",
       "reason_mode": "detailed",
       "covered_by": "s09"
     },
@@ -169,7 +169,7 @@
       "verdict": "incorrect",
       "judgement_span": "室内で取り扱うときは、低所の換気を十分に行う。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -177,7 +177,7 @@
       "verdict": "incorrect",
       "judgement_span": "取扱機器を接地し、静電気の蓄積を防止する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -185,8 +185,39 @@
       "verdict": "incorrect",
       "judgement_span": "火気のある場所では、危険物の詰替えを行わない。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "kind": "compare",
+      "title": "引火性液体の取扱い",
+      "rows": [
+        [
+          "容器",
+          "必要なとき以外は閉じる"
+        ],
+        [
+          "換気",
+          "低所の蒸気を外へ"
+        ],
+        [
+          "接地",
+          "静電気を逃がす"
+        ],
+        [
+          "詰替え",
+          "火気の近くで行わない"
+        ]
+      ]
     }
   ]
 }

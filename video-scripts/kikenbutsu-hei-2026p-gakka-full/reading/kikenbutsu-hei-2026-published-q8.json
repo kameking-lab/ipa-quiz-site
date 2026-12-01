@@ -103,7 +103,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。販売取扱所は、空地を保有しなければならない。",
+      "say": "正解は3番。誤りは、販売取扱所にも保有空地が必要という記述です。",
       "transform_codes": [
         "label"
       ],
@@ -113,7 +113,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "販売取扱所に保有空地の義務があるとする点が誤り。",
+      "say": "3番は、販売取扱所の周りに空地を確保する義務があるとしています。保有空地とは、危険物施設の周りに法令で確保する空間です。どの施設でも必要になるわけではなく、販売取扱所にはその義務がありません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -121,7 +121,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。地下タンク貯蔵所では、原問がいう周囲の保有空地は不要である。この説明は正しい。",
+      "say": "1番の地下タンク貯蔵所は、地面の下に埋めたタンクを使う区分で、問われている保有空地は不要です。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。屋内タンク貯蔵所も、原問がいう保有空地を必要としない区分であり正しい。",
+      "say": "2番の屋内タンク貯蔵所も、この周囲の保有空地は必要とされません。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。屋外設置の簡易タンク貯蔵所では、簡易貯蔵タンクの周囲の空地を保有します。",
+      "say": "4番は、屋外の簡易貯蔵タンクの周囲です。この設置形態では、保有空地が必要です。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "地下・屋内タンクと同様にこの空地は不要。",
+      "say": "保有空地が必要かを判断するときは、施設名と、タンクが屋内か屋外かを確認します。",
       "transform_codes": [],
       "choice_label": "3"
     }
@@ -162,7 +162,7 @@
       "verdict": "incorrect",
       "judgement_span": "地下タンク貯蔵所は、空地の保有を必要としない。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -170,14 +170,14 @@
       "verdict": "incorrect",
       "judgement_span": "屋内タンク貯蔵所は、空地の保有を必要としない。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "販売取扱所は、空地を保有しなければならない。",
-      "error_span": "販売取扱所は、空地を保有しなければならない。",
+      "judgement_span": "空地を保有しなければならない",
+      "error_span": "空地を保有しなければならない",
       "reason_mode": "detailed",
       "covered_by": "s09"
     },
@@ -188,6 +188,37 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "kind": "compare",
+      "title": "保有空地が必要な施設",
+      "rows": [
+        [
+          "販売取扱所",
+          "不要"
+        ],
+        [
+          "地下タンク貯蔵所",
+          "不要"
+        ],
+        [
+          "屋内タンク貯蔵所",
+          "不要"
+        ],
+        [
+          "屋外の簡易タンク貯蔵所",
+          "必要"
+        ]
+      ]
     }
   ]
 }

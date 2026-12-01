@@ -104,7 +104,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。乾性油がしみ込んだ布を積み重ねて放置しておくと、酸化熱により自然発火するおそれがある。",
+      "say": "正解は3番。乾性油が染みた布には、酸化熱による自然発火のおそれがあります。",
       "transform_codes": [
         "label"
       ],
@@ -114,7 +114,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "乾性油が付いた布を積むと酸化熱が逃げにくく、蓄熱により自然発火するおそれがあります。",
+      "say": "3番は、乾性油が染みた布を積むと、自然発火するおそれがあるという記述です。乾性油は、空気に触れて酸化し、固まりやすい油です。酸化すると熱が出ます。熱が逃げにくい状態では温度が上がるので、布を重ねたまま放置しません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -122,7 +122,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。動植物油類は加熱しても水によく溶ける性質にはならない。温度上昇と水溶性を混同している。",
+      "say": "1番は温めると水に溶けるという記述ですが、動植物油は加熱しても水によく溶けるようにはなりません。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。常温20度セルシウスで引火しやすいという説明は適切でない。ガソリンと同じ揮発性とはいえない。",
+      "say": "2番は20度で可燃性蒸気が出て引火するという説明ですが、この問題の動植物油をガソリンと同様に扱うのは誤りです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -143,7 +143,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。動植物油類の引火点が灯油より低いという比較が誤り。原問の油類は灯油より高い。",
+      "say": "4番は引火点を灯油より低いとしていますが、この問題の動植物油は灯油より高くなります。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "動植物油類の性状の設問の答えは3番です。",
+      "say": "動植物油では、蒸気への引火と、乾性油の酸化で熱がたまる自然発火を区別します。",
       "transform_codes": [],
       "choice_label": "3"
     }
@@ -163,16 +163,16 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "加熱すると、水によく溶ける。",
-      "error_span": "加熱すると、水によく溶ける。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "常温（20℃）で可燃性蒸気を発生し、引火するおそれがある。",
-      "error_span": "常温（20℃）で可燃性蒸気を発生し、引火するおそれがある。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -187,8 +187,8 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "引火点はガソリンより高く、灯油より低い。",
-      "error_span": "引火点はガソリンより高く、灯油より低い。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     }
   ],
@@ -197,6 +197,33 @@
       "literal": "℃",
       "meaning": "数値、単位又は核種",
       "reading": "度セルシウス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "kind": "compare",
+      "title": "油が染みた布と酸化熱",
+      "rows": [
+        [
+          "乾性油",
+          "空気に触れて酸化する"
+        ],
+        [
+          "酸化",
+          "熱が出る"
+        ],
+        [
+          "布を積んだまま放置",
+          "熱が逃げにくいため避ける"
+        ]
+      ]
     }
   ]
 }

@@ -103,7 +103,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。丙種危険物取扱者が乗車していれば、すべての危険物を移動タンク貯蔵所で移送することができる。",
+      "say": "正解は2番。誤りは、丙種取扱者が乗っていれば、すべての危険物を移送できるという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -113,7 +113,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "丙種の免状で全危険物を移送できるわけではありません。",
+      "say": "2番は、丙種の資格者が移動タンク貯蔵所の車に乗れば、あらゆる危険物を運べるとしています。移送とは、移動タンク貯蔵所で送ることです。乗車する人には、実際に移送する品目を扱える資格が必要です。丙種で扱える品目には限りがあります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -121,7 +121,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。製造所等を設置する際に市町村長等の許可を受けるという説明は適切です。",
+      "say": "1番の製造所などを設置する許可は、設置前に市町村長等から受ける手続きです。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。運搬基準は指定数量未満にも適用される。指定数量未満だから自由に運べるとはならない。",
+      "say": "3番の容器に入れて運ぶ運搬では、品目ごとの指定数量に満たなくても、運搬の基準に従います。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。指定数量未満の貯蔵・取扱いの技術上の基準を市町村条例で定めるという説明は適切。",
+      "say": "4番の指定数量未満の貯蔵や取扱いについては、市町村条例で技術上の基準が定められます。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "乗車する取扱者の資格範囲が問題となります。",
+      "say": "施設の設置、タンクでの移送、容器での運搬には、それぞれ別の決まりが適用されます。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -162,14 +162,14 @@
       "verdict": "incorrect",
       "judgement_span": "製造所等を設置する場合は、市町村長等の設置許可を受けなければならない。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "丙種危険物取扱者が乗車していれば、すべての危険物を移動タンク貯蔵所で移送することができる。",
-      "error_span": "丙種危険物取扱者が乗車していれば、すべての危険物を移動タンク貯蔵所で移送することができる。",
+      "judgement_span": "すべての危険物",
+      "error_span": "すべての危険物",
       "reason_mode": "detailed",
       "covered_by": "s09"
     },
@@ -178,7 +178,7 @@
       "verdict": "incorrect",
       "judgement_span": "危険物を運搬する場合は、指定数量未満であっても運搬基準に従わなければならない。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -186,8 +186,39 @@
       "verdict": "incorrect",
       "judgement_span": "指定数量未満の危険物の貯蔵及び取扱いの技術上の基準は、市町村条例で定められている。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "kind": "compare",
+      "title": "危険物規制の場面",
+      "rows": [
+        [
+          "タンクでの移送",
+          "実際の品目を扱える資格者が乗車"
+        ],
+        [
+          "製造所等の設置",
+          "市町村長等の許可"
+        ],
+        [
+          "容器での運搬",
+          "指定数量未満でも基準に従う"
+        ],
+        [
+          "指定数量未満の貯蔵・取扱い",
+          "市町村条例"
+        ]
+      ]
     }
   ]
 }

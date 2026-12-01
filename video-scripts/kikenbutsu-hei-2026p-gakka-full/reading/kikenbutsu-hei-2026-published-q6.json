@@ -103,7 +103,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。第2種販売取扱所です。",
+      "say": "正解は3番。この中で定期点検の義務がないのは、第2種販売取扱所です。",
       "transform_codes": [
         "label"
       ],
@@ -113,7 +113,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "第2種販売取扱所は、この選択肢群では法令上の定期点検の対象外に当たる。",
+      "say": "3番は第2種販売取扱所です。販売取扱所は、容器に入った危険物をそのまま販売する施設です。定期点検とは、法令で決められた対象施設の状態を繰り返し調べることです。この施設は、問われている定期点検の対象に入りません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -121,7 +121,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。地下タンク貯蔵所は定期点検の対象であり、実施しなくてもよい施設には当たらない。",
+      "say": "1番の地下タンク貯蔵所は、地面の下に埋めた危険物タンクを持ち、定期点検の対象です。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。移動タンク貯蔵所は定期点検の対象であり、移動式であることを理由に対象外にはならない。",
+      "say": "2番の移動タンク貯蔵所は、車両に固定したタンクを用いる施設で、移動式でも定期点検が必要です。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。危険物を取り扱う地下タンクを有する給油取扱所は定期点検の対象となります。",
+      "say": "4番は地下に危険物タンクがある給油取扱所で、この設備の組合せは定期点検の対象です。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "製造所等の定期点検では、第2種販売取扱所が判断の要点です。",
+      "say": "定期点検の義務は、施設の区分と、その施設が地下タンクを持つかなどで判定します。",
       "transform_codes": [],
       "choice_label": "3"
     }
@@ -162,7 +162,7 @@
       "verdict": "incorrect",
       "judgement_span": "地下タンク貯蔵所",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -170,14 +170,14 @@
       "verdict": "incorrect",
       "judgement_span": "移動タンク貯蔵所",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
       "judgement_span": "第2種販売取扱所",
-      "error_span": "第2種販売取扱所",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s09"
     },
@@ -186,8 +186,39 @@
       "verdict": "incorrect",
       "judgement_span": "危険物を取り扱うタンクで地下にあるものを有する給油取扱所",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "kind": "compare",
+      "title": "定期点検の対象",
+      "rows": [
+        [
+          "第2種販売取扱所",
+          "対象外"
+        ],
+        [
+          "地下タンク貯蔵所",
+          "対象"
+        ],
+        [
+          "移動タンク貯蔵所",
+          "対象"
+        ],
+        [
+          "地下タンクがある給油取扱所",
+          "対象"
+        ]
+      ]
     }
   ]
 }

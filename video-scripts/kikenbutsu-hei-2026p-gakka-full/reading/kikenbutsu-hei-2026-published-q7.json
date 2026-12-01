@@ -103,7 +103,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。ガソリン、灯油、重油、シリンダー油です。",
+      "say": "正解は1番。ガソリン、灯油、重油、シリンダー油の組合せです。",
       "transform_codes": [
         "label"
       ],
@@ -113,7 +113,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ガソリン・灯油・重油・シリンダー油はいずれも丙種の取扱範囲に入り、この組合せが正しい。",
+      "say": "1番は、燃料となるガソリン、灯油、重油と、潤滑用のシリンダー油です。丙種は、第4類のうち法令で決められた品目を取り扱える資格です。この組合せは、4品目ともその範囲に入ります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -121,7 +121,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。エタノールが丙種の取扱範囲に入らない。ガソリン・軽油・重油が含まれていても組合せ全体は誤り。",
+      "say": "2番のガソリン、軽油、重油は扱えますが、アルコール類のエタノールはこの免状の範囲外です。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ジエチルエーテルは丙種の取扱範囲に入らない。ギヤー油等と一緒に扱えるとはならない。",
+      "say": "3番はギヤー油、重油、軽油に加えて、丙種では扱えないジエチルエーテルを含みます。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。アセトン及びエタノールは丙種の取扱範囲に入らない。第4類すべてを扱える資格ではありません。",
+      "say": "4番の灯油と重油は範囲内ですが、アセトンとエタノールは範囲外です。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "丙種免状の取扱い範囲では、ガソリン、灯油、重油、シリンダー油が判断の要点です。",
+      "say": "丙種で取り扱えるかは、同じ第4類でも、品目をそれぞれ確認します。",
       "transform_codes": [],
       "choice_label": "1"
     }
@@ -169,25 +169,48 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ガソリン、軽油、エタノール、重油",
-      "error_span": "ガソリン、軽油、エタノール、重油",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ギヤー油、重油、軽油、ジエチルエーテル",
-      "error_span": "ギヤー油、重油、軽油、ジエチルエーテル",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "灯油、アセトン、エタノール、重油",
-      "error_span": "灯油、アセトン、エタノール、重油",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "kind": "compare",
+      "title": "丙種の取扱範囲",
+      "rows": [
+        [
+          "範囲内の例",
+          "ガソリン・灯油・重油・シリンダー油"
+        ],
+        [
+          "範囲外の例",
+          "エタノール・ジエチルエーテル・アセトン"
+        ]
+      ]
     }
   ]
 }

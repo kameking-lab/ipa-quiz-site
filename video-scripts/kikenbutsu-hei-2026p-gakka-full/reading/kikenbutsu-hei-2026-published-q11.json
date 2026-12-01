@@ -102,7 +102,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ガソリン、空気、静電気火花です。",
+      "say": "正解は4番。三つの条件がそろっているのは、ガソリン、空気、静電気火花の組合せです。",
       "transform_codes": [
         "label"
       ],
@@ -112,7 +112,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ガソリンが可燃物、空気が酸素供給源、静電気火花が点火源となり、三要素を満たす。",
+      "say": "4番は、ガソリン、空気、静電気火花の組合せでした。燃焼には燃えるもの、酸素を供給するもの、火がつくきっかけが必要です。この肢には、それぞれの役割を果たすものがそろっています。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -120,7 +120,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。重油は可燃物、酸素は酸素供給源だが、二酸化炭素は点火源ではなく三要素を満たさない。",
+      "say": "1番の重油と酸素は条件に合いますが、二酸化炭素は火がつくきっかけになりません。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。軽油と電気火花はあるが、窒素は燃焼を支える酸素供給源にならず条件が不足します。",
+      "say": "2番の軽油と電気火花は条件に合いますが、窒素は燃焼に必要な酸素を供給しません。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。灯油と空気はあるが、二酸化炭素は点火源にならないので燃焼の三要素がそろわない。",
+      "say": "3番の灯油と空気は条件に合いますが、二酸化炭素は火花などの点火源になりません。",
       "transform_codes": [
         "label"
       ],
@@ -150,7 +150,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "燃焼の成立条件では、ガソリン、空気、静電気火花が判断の要点です。",
+      "say": "燃焼を考えるときは、燃えるもの、酸素を供給するもの、点火源を一つずつ確認します。",
       "transform_codes": [],
       "choice_label": "4"
     }
@@ -161,7 +161,7 @@
       "verdict": "incorrect",
       "judgement_span": "重油……酸素……二酸化炭素",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -169,7 +169,7 @@
       "verdict": "incorrect",
       "judgement_span": "軽油……窒素……電気火花",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -177,7 +177,7 @@
       "verdict": "incorrect",
       "judgement_span": "灯油……二酸化炭素……空気",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -187,6 +187,33 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "kind": "compare",
+      "title": "燃焼の3要素",
+      "rows": [
+        [
+          "可燃物",
+          "燃えるもの"
+        ],
+        [
+          "酸素供給源",
+          "酸素を供給するもの"
+        ],
+        [
+          "点火源",
+          "火がつくきっかけ"
+        ]
+      ]
     }
   ]
 }

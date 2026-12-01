@@ -102,7 +102,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。ガソリンは水よりも軽いため水に浮き、燃焼面が広がるからです。",
+      "say": "正解は3番。ガソリンが水に浮いて広がり、燃えている面が大きくなるためです。",
       "transform_codes": [
         "label"
       ],
@@ -112,7 +112,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ガソリンは水より軽く混ざりにくいため水面に広がり、水をかけると燃焼面を拡大させ得る。",
+      "say": "3番は、ガソリンが水に浮いて、燃える面が広がるという説明でした。ガソリンは同じ体積の水より軽く、水と混ざりにくい液体です。水をかけると、水面に浮いた燃料が外へ広がるため、火が広がるおそれがあります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -120,7 +120,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ガソリンと水が均一に混ざって量が増えるためではない。水に浮く油の燃焼面拡大が問題。",
+      "say": "1番の、水と混ざってガソリンの量が増えるという説明では、互いに混ざりにくい性質を説明できません。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ガソリンが水を分解して揮発性ガスを生むためではない。液体同士の密度と混ざりにくさが要点。",
+      "say": "2番の、水が分解してガスが出るという説明ではなく、ガソリンが水に浮くことが理由です。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。水がガソリンを分解して有毒ガスを生むためではない。油が水面に広がる物理的挙動が理由。",
+      "say": "4番はガソリンが水で分解して有毒ガスが出るとしていますが、危険の理由は燃焼面が広がることです。",
       "transform_codes": [
         "label"
       ],
@@ -150,7 +150,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "ガソリン火災と水では、ガソリンは水よりも軽いため水に浮き、燃焼面が広がるからが判断の要点です。",
+      "say": "燃えているガソリンに水をかける危険は、水に浮いた燃料が広がることにあります。",
       "transform_codes": [],
       "choice_label": "3"
     }
@@ -160,16 +160,16 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ガソリンと水が混合し、量が増えるから",
-      "error_span": "ガソリンと水が混合し、量が増えるから",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ガソリンによって水が分解し、揮発性ガスが発生するから",
-      "error_span": "ガソリンによって水が分解し、揮発性ガスが発生するから",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -184,9 +184,36 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ガソリンが水によって分解し、有毒ガスが発生するから",
-      "error_span": "ガソリンが水によって分解し、有毒ガスが発生するから",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "kind": "compare",
+      "title": "燃焼面が広がる仕組み",
+      "rows": [
+        [
+          "密度",
+          "ガソリンは水より小さい"
+        ],
+        [
+          "溶け方",
+          "水と混ざりにくい"
+        ],
+        [
+          "水をかけたとき",
+          "水に浮いた燃料が広がる"
+        ]
+      ]
     }
   ]
 }

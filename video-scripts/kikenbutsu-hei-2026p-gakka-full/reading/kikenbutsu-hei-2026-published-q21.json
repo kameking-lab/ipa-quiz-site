@@ -103,7 +103,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。電気の不良導体である。",
+      "say": "正解は4番。灯油は、電気を通しにくい不良導体です。",
       "transform_codes": [
         "label"
       ],
@@ -113,7 +113,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "灯油は電気の不良導体です。",
+      "say": "4番は、灯油が電気の不良導体という説明でした。不良導体とは、電気を通しにくい物質です。灯油の中では、電気が移動しにくいため、この性質に当てはまります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -121,7 +121,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。灯油は水とあらゆる割合で混合しない。水溶性液体と同じ性質であるとする点が誤り。",
+      "say": "1番の、水とあらゆる割合で混ざるという説明は誤りで、灯油は水と混ざりにくい液体です。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。灯油の蒸気は空気より重い。蒸気比重が1未満という説明は、低所滞留の性質に反します。",
+      "say": "2番は蒸気比重が1より小さいという記述です。蒸気比重は、同じ体積の空気と比べた蒸気の重さです。灯油の蒸気は空気より重いので、1より大きくなります。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。原問では20度セルシウスで引火するとの説明は適切でない。発生蒸気が引火に足りる温度かを区別します。",
+      "say": "3番は20度で引火するという説明ですが、この問題では、20度では判断基準となる引火温度に達しません。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -152,7 +152,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "電荷が逃げにくいため、取扱いでは静電気の蓄積に注意します。",
+      "say": "灯油は、電気の通り方、水との混ざり方、蒸気の重さをそれぞれ別に見ます。",
       "transform_codes": [],
       "choice_label": "4"
     }
@@ -162,15 +162,15 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "水とは、あらゆる割合で混合する。",
-      "error_span": "水とは、あらゆる割合で混合する。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "蒸気比重は1より小さい。",
-      "error_span": "蒸気比重は1より小さい。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s11"
     },
@@ -178,8 +178,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "20℃で引火の危険性がある。",
-      "error_span": "20℃で引火の危険性がある。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -196,6 +196,37 @@
       "literal": "℃",
       "meaning": "数値、単位又は核種",
       "reading": "度セルシウス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "kind": "compare",
+      "title": "灯油の性状",
+      "rows": [
+        [
+          "電気",
+          "通しにくい"
+        ],
+        [
+          "水",
+          "混ざりにくい"
+        ],
+        [
+          "蒸気",
+          "空気より重い"
+        ],
+        [
+          "20 °C",
+          "この設問の引火温度に達しない"
+        ]
+      ]
     }
   ]
 }

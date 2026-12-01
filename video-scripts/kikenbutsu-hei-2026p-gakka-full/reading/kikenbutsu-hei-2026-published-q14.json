@@ -102,7 +102,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。粉末消火器で消火した。冷却消火です。",
+      "say": "正解は1番。誤りは、粉末消火器の主な作用を冷却とする組合せです。",
       "transform_codes": [
         "label"
       ],
@@ -112,7 +112,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "粉末消火器の主な作用を冷却とするのは不適切。",
+      "say": "1番は、粉末消火器を冷却消火と組み合わせていました。冷却消火は、燃えているものから熱を奪う方法です。粉末消火剤は、炎が続く化学反応を抑える作用などで消火します。水で冷やす作用とは区別します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -120,7 +120,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ふたをして空気の供給を断つため、アルコールランプの窒息消火という対応は正しい。",
+      "say": "2番のアルコールランプにふたをする方法は、空気が入るのを止める窒息消火です。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。元栓を閉めて燃料供給を止めるため、可燃物を取り除く除去消火という対応は正しい。",
+      "say": "3番のガスの元栓を閉める方法は、燃料の供給を止める除去消火です。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。水が熱を奪って温度を下げるため、水による冷却消火という対応は正しい。",
+      "say": "4番の水は、燃えているものから熱を奪うので、冷却消火です。",
       "transform_codes": [
         "label"
       ],
@@ -150,7 +150,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "燃焼の連鎖反応の抑制などで消火します。",
+      "say": "消火の原理は、熱、酸素、燃料、炎が続く反応のうち、何に働くかで分けます。",
       "transform_codes": [],
       "choice_label": "1"
     }
@@ -159,8 +159,8 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "粉末消火器で消火した。……冷却消火",
-      "error_span": "粉末消火器で消火した。……冷却消火",
+      "judgement_span": "冷却消火",
+      "error_span": "冷却消火",
       "reason_mode": "detailed",
       "covered_by": "s09"
     },
@@ -169,7 +169,7 @@
       "verdict": "incorrect",
       "judgement_span": "アルコールランプにふたをして消火した。……窒息消火",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -177,7 +177,7 @@
       "verdict": "incorrect",
       "judgement_span": "ガスこんろの元栓を閉じて消火した。……除去消火",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -185,8 +185,39 @@
       "verdict": "incorrect",
       "judgement_span": "水をかけて消火した。……冷却消火",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "kind": "compare",
+      "title": "消火方法と主な作用",
+      "rows": [
+        [
+          "粉末",
+          "炎が続く反応を抑える"
+        ],
+        [
+          "ふたをする",
+          "窒息"
+        ],
+        [
+          "元栓を閉める",
+          "燃料を除去"
+        ],
+        [
+          "水で熱を奪う",
+          "冷却"
+        ]
+      ]
     }
   ]
 }

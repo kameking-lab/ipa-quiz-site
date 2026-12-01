@@ -102,7 +102,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。比重は1より大きく、水に溶ける。",
+      "say": "正解は4番。妥当でないのは、重油が水より重く、水に溶けるとする記述です。",
       "transform_codes": [
         "label"
       ],
@@ -112,7 +112,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "重油は水に溶けない。",
+      "say": "4番は、比重が1より大きく、水に溶けるという説明でした。比重は、水と同じ体積で比べた重さです。水に溶けるかは別の性質で、重油は水に溶けません。そこだけでも、この記述が誤りだと判断できます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -120,7 +120,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。重油が一般に褐色又は暗褐色の液体という説明は妥当であり、無色とはいえない。",
+      "say": "1番の褐色や暗褐色は、重油に一般的に見られる液体の色です。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。重油の引火点はガソリンより高い。揮発しやすいガソリンとの比較として適切。",
+      "say": "2番は引火点がガソリンより高いという記述です。引火点は、火を近づけたときに蒸気に火がつく最低温度です。重油の方が高い温度を必要とします。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。液温が上がると蒸気の発生が増え、引火の危険が高まるという説明は妥当です。",
+      "say": "3番の、温度が高いほど引火しやすくなるという説明は、温まると燃える蒸気が出やすくなるためです。",
       "transform_codes": [
         "label"
       ],
@@ -150,7 +150,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "比重が1より大きく、水に溶けるとひとまとめに断定するのは不適切。",
+      "say": "重油の性質を判定するときは、水への溶けやすさと、蒸気に火がつく温度を分けます。",
       "transform_codes": [
         "format"
       ],
@@ -163,7 +163,7 @@
       "verdict": "incorrect",
       "judgement_span": "一般に褐色または暗褐色の液体である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -179,16 +179,47 @@
       "verdict": "incorrect",
       "judgement_span": "液温が高くなると引火の危険性が大きくなる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "比重は1より大きく、水に溶ける。",
-      "error_span": "比重は1より大きく、水に溶ける。",
+      "judgement_span": "水に溶ける",
+      "error_span": "水に溶ける",
       "reason_mode": "detailed",
       "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "kind": "compare",
+      "title": "重油の性状",
+      "rows": [
+        [
+          "水",
+          "溶けない"
+        ],
+        [
+          "外観",
+          "褐色または暗褐色"
+        ],
+        [
+          "引火点",
+          "ガソリンより高い"
+        ],
+        [
+          "温度が上がると",
+          "引火の危険が増す"
+        ]
+      ]
     }
   ]
 }

@@ -104,7 +104,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。水に溶けるものと溶けないものがある。",
+      "say": "正解は2番。第3石油類には、水に溶けるものと溶けないものがあります。",
       "transform_codes": [
         "label"
       ],
@@ -114,7 +114,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "第3石油類には水溶性と非水溶性の両方があります。",
+      "say": "2番は、水に溶けるものと溶けないものがある、という記述です。水溶性とは、水に溶けやすい性質です。消防法は、第3石油類の中に、水溶性液体と非水溶性液体の両方の区分を設けています。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -122,7 +122,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。第3石油類は引火点が20度セルシウス未満の区分ではない。低い引火点の第1石油類等と区別します。",
+      "say": "1番は引火点が20度より低いとしていますが、第3石油類は、それより高い引火点の区分です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -133,7 +133,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。比重は物質によって異なるので、全てが1未満で水より軽いとの断定はできない。",
+      "say": "3番の、比重がすべて1未満という説明は、水との重さの比較が品目ごとに異なるため、当てはまりません。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。発火点も物質ごとに異なり、全て200度セルシウス以下とする共通の性状ではありません。",
+      "say": "4番の、発火点がすべて200度以下という説明は、品目ごとに異なる発火点を一律に扱っています。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -154,7 +154,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "引火点による分類と水への溶解性は別です。",
+      "say": "第3石油類でも、水への溶けやすさや比重、発火点は品目ごとに確かめます。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -164,8 +164,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "引火点は20℃よりも低い。",
-      "error_span": "引火点は20℃よりも低い。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -180,16 +180,16 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "比重は、すべて1より小さい。",
-      "error_span": "比重は、すべて1より小さい。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "発火点は、すべて200℃以下である。",
-      "error_span": "発火点は、すべて200℃以下である。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     }
   ],
@@ -198,6 +198,33 @@
       "literal": "℃",
       "meaning": "数値、単位又は核種",
       "reading": "度セルシウス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "kind": "compare",
+      "title": "第3石油類の性状",
+      "rows": [
+        [
+          "水溶性",
+          "水に溶ける区分"
+        ],
+        [
+          "非水溶性",
+          "水に溶けにくい区分"
+        ],
+        [
+          "比重・発火点",
+          "品目ごとに異なる"
+        ]
+      ]
     }
   ]
 }

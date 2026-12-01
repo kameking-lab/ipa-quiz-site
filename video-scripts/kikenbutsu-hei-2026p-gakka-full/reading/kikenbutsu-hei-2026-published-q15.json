@@ -102,7 +102,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。放電火花を発して、点火源となるおそれがあるためです。",
+      "say": "正解は1番。静電気が放電して火花を出すと、点火源になるおそれがあるためです。",
       "transform_codes": [
         "label"
       ],
@@ -112,7 +112,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "蓄積した静電気の放電火花が可燃性蒸気への点火源となり得ることが、ここで問う危険性です。",
+      "say": "1番は、放電火花が点火源になるという説明です。静電気は、電気が物にたまった状態です。たまった電気が一気に移動すると、小さな火花を出すことがあります。その火花で、液体から出た燃える蒸気に火がつくおそれがあります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -120,7 +120,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。容器を熱破壊することが主因ではない。少ない放電エネルギーでも蒸気を着火させる点が問題。",
+      "say": "2番の、放電の熱で容器が破壊されるという説明は、この問題が問う蒸気への着火とは別です。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。この設問は可燃性液体の着火危険を問う。人体の感電障害を主因とした説明は適切ではありません。",
+      "say": "3番は人が感電するという説明ですが、ここで問うのは可燃性液体を扱うときの火災の危険です。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。液体全体を静電気で加熱することが主因ではなく、放電火花による着火を防ぐ必要があります。",
+      "say": "4番は液体が加熱されるという説明ですが、この問題の着火のきっかけは放電火花です。",
       "transform_codes": [
         "label"
       ],
@@ -150,7 +150,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "液体の取扱いと静電気では、放電火花を発して、点火源となるおそれがあるためが判断の要点です。",
+      "say": "可燃性液体を扱う場面では、静電気の火花が蒸気に火をつけるおそれを考えます。",
       "transform_codes": [],
       "choice_label": "1"
     }
@@ -168,25 +168,48 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "放電したときの熱により容器等が破壊されるため",
-      "error_span": "放電したときの熱により容器等が破壊されるため",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "感電し、重大な障害を受けることがあるため",
-      "error_span": "感電し、重大な障害を受けることがあるため",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "静電気で可燃性液体が加熱されるため",
-      "error_span": "静電気で可燃性液体が加熱されるため",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "kind": "compare",
+      "title": "可燃性液体と静電気",
+      "rows": [
+        [
+          "静電気がたまる",
+          "放電で火花が出ることがある"
+        ],
+        [
+          "液体から出る蒸気",
+          "火花で引火するおそれ"
+        ]
+      ]
     }
   ]
 }
