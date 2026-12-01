@@ -113,7 +113,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はロ。両刃ではなく、片刃であるです。",
+      "say": "正解はロ。一般的なフローリストナイフは片刃です。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "一般的なフローリストナイフは片刃で、刃の片側に刃付けがあります。",
+      "say": "ロは両刃ではなく片刃という選択肢でした。片刃は、刃の片側にだけ斜めに削った面がある形です。茎を切るときにその面の向きが関わるため、右利き用と左利き用では向きが変わります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。片刃は刃付けの面があるため、右利き用と左利き用で向きが異なります。",
+      "say": "イ。利き手が違っても刃の向きが同じという記述でした。片刃では、右利き用と左利き用で刃付けの面が異なります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。切れ味を保つには、状態に応じた手入れが必要です。",
+      "say": "ニ。半永久的に研がなくてよいという記述でした。切れ味は使ううちに落ちるので、状態に合った手入れが必要です。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "刃の長さよりも、どちらの面に刃が付いているかが判断点です。",
+      "say": "片刃かどうかは、刃付けの面が片側か両側かで判断します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -158,7 +158,7 @@
       "verdict": "incorrect",
       "judgement_span": "右利き用と左利き用の刃の向きは、同じである",
       "error_span": "右利き用と左利き用の刃の向きは、同じである",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s10"
       ]
@@ -168,7 +168,7 @@
       "verdict": "correct",
       "judgement_span": "両刃ではなく、片刃である",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s09"
       ]
@@ -188,7 +188,7 @@
       "verdict": "incorrect",
       "judgement_span": "半永久的に研ぐ必要はない",
       "error_span": "半永久的に研ぐ必要はない",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s11"
       ]
@@ -214,6 +214,28 @@
       "literal": "ニ",
       "reading": "ニ",
       "meaning": "公式選択肢ラベル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "ナイフの刃付け",
+      "rows": [
+        [
+          "片刃",
+          "片面に刃付け"
+        ],
+        [
+          "両刃",
+          "両面に刃付け"
+        ]
+      ]
     }
   ]
 }
