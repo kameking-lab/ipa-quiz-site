@@ -1,0 +1,250 @@
+{
+  "question_id": "kangoshi-2023-annual-am-q20",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-05a_01.pdf#page=11",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-05seitou.pdf#page=1",
+    "references": [
+      "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp240424-03_04_05.html",
+      "https://www.mhlw.go.jp/web/t_doc?dataId=80092000&dataType=0&pageNo=3"
+    ]
+  },
+  "original": {
+    "prompt": "医療法施行規則に定められている病院の一般病床における患者1人に必要な病室床面積はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "3.4 m² 以上"
+      },
+      {
+        "label_official": "2",
+        "text": "4.4 m² 以上"
+      },
+      {
+        "label_official": "3",
+        "text": "5.4 m² 以上"
+      },
+      {
+        "label_official": "4",
+        "text": "6.4 m² 以上"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "医療法施行規則に定められている病院の一般病床における患者1人に必要な病室床面積はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問20。一般病床の病室面積。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "医療法施行規則に定められている病院の一般病床における患者1人に必要な病室床面積はどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。3.4平方メートル 以上。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。4.4平方メートル 以上。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。5.4平方メートル 以上。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。6.4平方メートル 以上。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "医療法施行規則に定められている病院の一般病床における患者1人に必要な病室床面積はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。6.4平方メートル 以上。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "医療法施行規則は病室の広さを、患者1人あたりの床面積で定めています。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、6.4平方メートル 以上という内容でした。医療法施行規則による一般病床の病室面積は、患者1人につき6.4平方メートル以上です。設問は面積を問うため、平方メートルで確認します。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、3.4平方メートル 以上という内容でした。一般病床について問われている1人当たりの床面積基準を満たしません。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、4.4平方メートル 以上という内容でした。一般病床の基準6.4平方メートルを下回ります。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "13-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、5.4平方メートル 以上という内容でした。一般病床の基準6.4平方メートルを下回ります。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "14-summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "医療法施行規則による一般病床の病室面積は、患者1人につき6.4平方メートル以上です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "3.4 m² 以上",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "4.4 m² 以上",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "12-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "5.4 m² 以上",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "13-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "6.4 m² 以上",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式選択肢のラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式選択肢のラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式選択肢のラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式選択肢のラベル",
+      "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "10-reason",
+        "14-summary"
+      ],
+      "kind": "table",
+      "title": "一般病床の病室面積",
+      "rows": [
+        [
+          "一般病床の病室",
+          "患者1人あたり6.4 m²以上"
+        ]
+      ]
+    }
+  ]
+}

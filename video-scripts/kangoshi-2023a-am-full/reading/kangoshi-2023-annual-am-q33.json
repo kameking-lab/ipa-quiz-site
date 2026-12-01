@@ -1,0 +1,253 @@
+{
+  "question_id": "kangoshi-2023-annual-am-q33",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-05a_01.pdf#page=16",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-05seitou.pdf#page=1",
+    "references": [
+      "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp240424-03_04_05.html"
+    ]
+  },
+  "original": {
+    "prompt": "入院中のA さんの親族と名乗る者から｢急用があるためA さんと話をさせてほしい｣と病棟に電話があった。看護師の対応で正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "｢用件を教えてください｣"
+      },
+      {
+        "label_official": "2",
+        "text": "｢このままおつなぎします｣"
+      },
+      {
+        "label_official": "3",
+        "text": "｢A さんにかけ直してもらいます｣"
+      },
+      {
+        "label_official": "4",
+        "text": "｢A さんという方が入院中かどうかはお答えできません｣"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "当てはまるものを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問33。入院患者についての電話対応。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "入院中のA さんの親族と名乗る者から急用があるためA さんと話をさせてほしいと病棟に電話があった。看護師の対応で正しいのはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。用件を教えてください。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。このままおつなぎします。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エーさんにかけ直してもらいます。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エーさんという方が入院中かどうかはお答えできません。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "当てはまるものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。エーさんという方が入院中かどうかはお答えできません。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "入院しているという事実も個人情報です。電話だけで相手の関係を確認するのは難しい場面です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、エーさんという方が入院中かどうかはお答えできませんという内容でした。入院の有無も個人情報です。電話の相手が親族と名乗っただけでは本人確認や患者の意向を確認できないため、入院の事実を答えません。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、用件を教えてくださいという内容でした。用件を聞くだけでは相手の身元や情報提供の可否を確認できません。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、このままおつなぎしますという内容でした。本人確認や患者の意向を確認せずにつなぐと、入院情報を漏らすおそれがあります。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "13-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、エーさんにかけ直してもらいますという内容でした。折り返すと答えること自体が、患者の入院を認めることになります。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "14-summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "入院の有無も個人情報です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "｢用件を教えてください｣",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "｢このままおつなぎします｣",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "｢A さんにかけ直してもらいます｣",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "13-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "｢A さんという方が入院中かどうかはお答えできません｣",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式選択肢のラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式選択肢のラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式選択肢のラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式選択肢のラベル",
+      "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "10-reason",
+        "14-summary"
+      ],
+      "kind": "compare",
+      "title": "入院患者についての電話対応",
+      "rows": [
+        [
+          "電話で問い合わせ",
+          "相手の身元が未確認"
+        ],
+        [
+          "保護",
+          "入院の有無を伝えない"
+        ]
+      ]
+    }
+  ]
+}

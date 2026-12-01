@@ -1,0 +1,238 @@
+{
+  "question_id": "kangoshi-2023-annual-am-q103",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-05a_01.pdf#page=44",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-05seitou.pdf#page=1",
+    "references": [
+      "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp240424-03_04_05.html"
+    ]
+  },
+  "original": {
+    "prompt": "次の文を読み103〜105 の問いに答えよ。A ちゃんは出生前診断で羊水過多があり先天性食道閉鎖症の 疑いを指摘されていた。在胎37 週5日に帝王切開で出生、出生体重2,780 g、Apgar〈アプガー〉スコア1分後8点、5分後9点である。出生後、A ちゃんは先天性食道閉鎖症と 診断された。\n\n出生直後のA ちゃんにみられるのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "腹部エックス線写真の鏡面像"
+      },
+      {
+        "label_official": "2",
+        "text": "口腔内の泡沫状唾液の流出"
+      },
+      {
+        "label_official": "3",
+        "text": "胆汁性の嘔吐"
+      },
+      {
+        "label_official": "4",
+        "text": "噴水状の嘔吐"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "出生直後のA ちゃんにみられるのはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問103。出生直後の食道閉鎖の所見。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の文を読み103から105 の問いに答えよ。エーちゃんは出生前診断で羊水過多があり先天性食道閉鎖症の 疑いを指摘されていた。在胎37 週5日に帝王切開で出生、出生体重2780グラム、Apgar、アプガー、スコア1分後8点、5分後9点である。出生後、エーちゃんは先天性食道閉鎖症と 診断された。出生直後のA ちゃんにみられるのはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。腹部エックス線写真の鏡面像。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。口腔内の泡沫状唾液の流出。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。胆汁性の嘔吐。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。噴水状の嘔吐。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "出生直後のA ちゃんにみられるのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。口腔内の泡沫状唾液の流出。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "食道が途中でつながっていないと、口から飲み込んだ唾液が胃まで流れません。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、口腔内の泡沫状唾液の流出という内容でした。食道閉鎖では唾液を胃へ飲み込めず、口腔内にたまって泡沫状に流出します。腸閉塞や幽門狭窄による嘔吐と区別します。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、腹部エックス線写真の鏡面像という内容でした。鏡面像は腸閉塞などで認める所見で、出生直後の食道閉鎖の代表的所見ではありません。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、胆汁性の嘔吐という内容でした。胆汁が混じる嘔吐は、食道閉鎖による唾液の貯留とは異なります。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "13-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、噴水状の嘔吐という内容でした。噴水状の嘔吐は幽門狭窄などでみられ、食道閉鎖の代表的所見ではありません。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "14-summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "食道閉鎖では唾液を胃へ飲み込めず、口腔内にたまって泡沫状に流出します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "腹部エックス線写真の鏡面像",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "口腔内の泡沫状唾液の流出",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "胆汁性の嘔吐",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "12-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "噴水状の嘔吐",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "13-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式選択肢のラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式選択肢のラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式選択肢のラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式選択肢のラベル",
+      "reading": "4番"
+    },
+    {
+      "literal": "〜",
+      "reading": "から",
+      "meaning": "数値の範囲"
+    }
+  ]
+}
