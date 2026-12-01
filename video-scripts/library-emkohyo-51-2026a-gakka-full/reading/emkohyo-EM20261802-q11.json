@@ -137,7 +137,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。シーは、シーの添字1をイーの添字1で割った値、足す、シーの添字2をイーの添字2で割った値、以下同様です。",
+      "say": "正解は2番。各有機溶剤の測定値を、その溶剤の管理濃度で割って足す式です。",
       "transform_codes": [
         "label"
       ],
@@ -147,7 +147,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "種類ごとに、その有機溶剤の測定値をその管理濃度で割ります。こうして得られた比を全て足すと、測定点ごとの換算値になります。",
+      "say": "2番は、各溶剤の測定値を、その溶剤の管理濃度で割ってから足す式です。2種類以上の有機溶剤があり、測定点ごとに測定値と管理濃度が与えられます。管理濃度は、作業場所の測定結果を評価するための目安です。まず溶剤ごとに、測定値が目安の何倍かを求めます。最後に、求めた割合を全部足します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -155,7 +155,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。測定値を分子、管理濃度を分母にします。この式では分子と分母が逆です。",
+      "say": "1番は、管理濃度を測定値で割っています。何倍かを出すには、測定値が分子、管理濃度が分母です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -163,7 +163,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。種類ごとに管理濃度が異なるので、先に測定値と管理濃度をそれぞれ合計してはいけません。",
+      "say": "3番は、測定値と管理濃度をそれぞれ合計してから割っています。溶剤ごとに基準が違うので、1種類ずつ割ります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -171,7 +171,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。各濃度の比に、測定値の構成割合を掛ける必要はありません。",
+      "say": "4番は、溶剤ごとの比に、全測定値に占めるその溶剤の割合まで掛けています。その重み付けはしません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -179,7 +179,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。測定値の構成割合で重み付けした合計を分子にする式ではありません。",
+      "say": "5番のように、割合で重み付けした測定値の合計を分子にしても、各溶剤の管理濃度との比にはなりません。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -187,7 +187,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "混合物の換算では、濃度そのものではなく、管理濃度に対する比を足します。",
+      "say": "混合物の換算値は、溶剤ごとの測定値と管理濃度を先に割り、その比を最後に足して求めます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -197,8 +197,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "C ＝（E₁/C₁）+（E₂/C₂）＋…",
-      "error_span": "C ＝（E₁/C₁）+（E₂/C₂）＋…",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s12"
     },
     {
@@ -213,23 +213,23 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "C ＝（C₁＋C₂＋…）/（E₁＋E₂＋…）",
-      "error_span": "C ＝（C₁＋C₂＋…）/（E₁＋E₂＋…）",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s13"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "C ＝（R₁C₁/E₁）+（R₂C₂/E₂）＋…",
-      "error_span": "C ＝（R₁C₁/E₁）+（R₂C₂/E₂）＋…",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s14"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "C ＝（R₁C₁＋R₂C₂＋…）/（E₁＋E₂＋…）",
-      "error_span": "C ＝（R₁C₁＋R₂C₂＋…）/（E₁＋E₂＋…）",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s15"
     }
@@ -275,6 +275,37 @@
     {
       "claim": "作業環境評価基準第2条第4項の換算式はC＝Σ(Ci/Ei)。各有機溶剤の測定値をその管理濃度で割り、全成分を加算する肢2が正しい。",
       "source": "https://www.mhlw.go.jp/web/t_doc?dataId=74088000"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "calc",
+      "title": "混合物の評価用換算値",
+      "rows": [
+        [
+          "各溶剤で割る",
+          "C₁ ÷ E₁、C₂ ÷ E₂、…"
+        ],
+        [
+          "比を足す",
+          "C = C₁/E₁ ＋ C₂/E₂ ＋ …"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "測定点ごと",
+        "有機溶剤2種類以上",
+        "Cₙは測定値",
+        "Eₙは管理濃度"
+      ]
     }
   ]
 }

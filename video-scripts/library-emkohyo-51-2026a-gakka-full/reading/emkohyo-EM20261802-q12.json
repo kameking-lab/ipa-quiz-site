@@ -126,7 +126,7 @@
       "id": "s9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。第3類物質等とは、第3類物質と特別有機溶剤との混合物をいう。",
+      "say": "正解は3番。誤りは、第3類物質等を、特別有機溶剤との混合物とする定義です。",
       "transform_codes": [
         "format",
         "label"
@@ -137,7 +137,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "第三類物質と特別有機溶剤は異なる区分です。第三類物質等は、第三類物質を一定の割合を超えて含む製剤その他の物を含みます。特別有機溶剤との混合物という定義ではありません。",
+      "say": "3番は、第3類物質等を第3類物質と特別有機溶剤の混合物としています。特定化学物質は、健康への影響を防ぐために法令で分類されます。第3類物質等には、定められた割合より多く第3類物質を含む物も入ります。特別有機溶剤との混合は条件ではありません。4番のオルトトリジンは第1類、5番のフェノールは第3類の例です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -145,7 +145,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。オルトトリジンは第一類物質に分類されます。",
+      "say": "1番は、労働安全衛生法で製造などが禁止される有害物等です。禁止された物の規定と、特定化学物質の指定は別の区分です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -153,7 +153,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。フェノールは第三類物質に分類されます。",
+      "say": "2番は製剤などに含まれる量による区分です。ここで問う1パーセント以下の基準は原則として重量で、ベンゼンは体積で見ます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -161,7 +161,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "特定化学物質は、類ごとの定義に沿って区分を確認します。",
+      "say": "特定化学物質の区分は物質の指定と含有量で確認し、特別有機溶剤との混合を定義に加えません。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -172,7 +172,7 @@
       "verdict": "incorrect",
       "judgement_span": "労働安全衛生法により製造等が禁止される有害物等は、特定化学物質に該当しない。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -180,14 +180,14 @@
       "verdict": "incorrect",
       "judgement_span": "特定化学物質を含有する製剤その他の物のうち、特定化学物質の含有量が重量の１％以下（ベンゼンにあっては容量の１％以下）のものは、特定化学物質に該当しない。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "第３類物質等とは、第３類物質と特別有機溶剤との混合物をいう。",
-      "error_span": "第３類物質等とは、第３類物質と特別有機溶剤との混合物をいう。",
+      "judgement_span": "第３類物質と特別有機溶剤との混合物",
+      "error_span": "第３類物質と特別有機溶剤との混合物",
       "reason_mode": "detailed",
       "covered_by": "s10"
     },
@@ -196,7 +196,7 @@
       "verdict": "incorrect",
       "judgement_span": "オルト-トリジンは、第１類物質である。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
@@ -204,7 +204,7 @@
       "verdict": "incorrect",
       "judgement_span": "フェノールは、第３類物質である。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     }
   ],
@@ -218,6 +218,32 @@
       "literal": "オルト-",
       "meaning": "化学名の接頭辞",
       "reading": "オルト"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "kind": "compare",
+      "title": "特定化学物質の分類",
+      "rows": [
+        [
+          "第3類物質等",
+          "特別有機溶剤との混合は条件外"
+        ],
+        [
+          "第1類の例",
+          "オルトトリジン"
+        ],
+        [
+          "第3類の例",
+          "フェノール"
+        ]
+      ]
     }
   ]
 }
