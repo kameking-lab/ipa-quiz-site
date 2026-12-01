@@ -1,0 +1,236 @@
+{
+  "question_id": "kyoin-kochi-2025-annual-kyotsu-35",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.kochi.lg.jp/doc/2019112600143/file_contents/file_2025112631592_1.pdf",
+    "answer_url": "https://www.pref.kochi.lg.jp/doc/2019112600143/file_contents/file_2025112631592_2.pdf"
+  },
+  "original": {
+    "prompt": "2025年3月1日時点の高知県の推計人口は65万1,287人だった。2024年1年間に県内で誕生した新生児数は、前年より257人少ない何人か。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1,505人"
+      },
+      {
+        "label_official": "2",
+        "text": "3,123人"
+      },
+      {
+        "label_official": "3",
+        "text": "4,671人"
+      },
+      {
+        "label_official": "4",
+        "text": "6,529人"
+      },
+      {
+        "label_official": "5",
+        "text": "8,314人"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "二〇二四年の一年間に高知県内で誕生した新生児は何人ですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問35。高知県の出生数。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "二千二十五年三月一日時点の高知県の推計人口は六十五万千二百八十七人だった。二千二十四年一年間に県内で誕生した新生児数は、前年より二百五十七人少ない何人か。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番。千五百五人。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番。三千百二十三人。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番。四千六百七十一人。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番。六千五百二十九人。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "五番。八千三百十四人。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "二〇二四年の一年間に高知県内で誕生した新生児は何人ですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "9",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は二番。三千百二十三人です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "二千二十四年は三千百二十三人で、前年の三千三百八十人から二百五十七人減った。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "11",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "推計人口と、一年間に生まれた人数は異なる統計です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1,505人",
+      "error_span": "1,505人",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "3,123人",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "4,671人",
+      "error_span": "4,671人",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "6,529人",
+      "error_span": "6,529人",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "8,314人",
+      "error_span": "8,314人",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式選択肢のラベル",
+      "reading": "一番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式選択肢のラベル",
+      "reading": "二番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式選択肢のラベル",
+      "reading": "三番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式選択肢のラベル",
+      "reading": "四番"
+    },
+    {
+      "literal": "5",
+      "meaning": "公式選択肢のラベル",
+      "reading": "五番"
+    }
+  ]
+}
