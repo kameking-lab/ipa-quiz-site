@@ -1,0 +1,176 @@
+{
+  "question_id": "toso1-2023-early-gakka-a-012",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B84-%E5%A1%97%E8%A3%85%EF%BC%88%E5%BB%BA%E7%AF%89%E5%A1%97%E8%A3%85%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B84-%E5%A1%97%E8%A3%85%EF%BC%88%E5%BB%BA%E7%AF%89%E5%A1%97%E8%A3%85%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "マンセル記号の色相番号BGが表す色相は、青紫である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "マンセル記号の色相番号BGが表す色相について、この記述は正しいですか、誤りですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q12.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。マンセル記号の色相番号ビージーが表す色相。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "マンセル記号の色相番号ビージーが表す色相は、青紫である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q12.03",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q12.04",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q12.05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "マンセル記号の色相番号ビージーが表す色相について、この記述は正しいですか、誤りですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.06",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ、誤りです。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q12.07",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "マンセルは、色を色相、明度、彩度で示す方法です。色相は、赤や青など色みの違いです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.08",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "記述のポイントは、マンセル記号の色相番号ビージーが表す色相は、青紫であるという内容でした。ビージーは青緑を表します。青紫はピービーに対応するので、英字の並びと色相の対応を取り違えないようにします。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q12.09",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "青紫はピービーに対応するので、英字の並びと色相の対応を取り違えないようにします。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "マンセル記号の色相番号BGが表す色相は、青紫である。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q12.08"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "マンセル記号の色相番号BGが表す色相は、青紫である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q12.08"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "BG",
+      "meaning": "英字、略語または変数の読み",
+      "reading": "ビージー"
+    },
+    {
+      "literal": "PB",
+      "meaning": "英字、略語または変数の読み",
+      "reading": "ピービー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q12.08",
+        "q12.09"
+      ],
+      "kind": "compare",
+      "title": "マンセル記号の色相番号BGが表す色相",
+      "rows": [
+        [
+          "記述は誤り",
+          "BGは青緑を表します。青紫はPBに対応するので、英字の並びと色相の対応を取り違えないようにします"
+        ]
+      ],
+      "active": {
+        "q12.08": 0
+      }
+    }
+  ]
+}

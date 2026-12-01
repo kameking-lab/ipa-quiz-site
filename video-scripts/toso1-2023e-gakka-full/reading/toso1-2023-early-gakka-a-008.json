@@ -1,0 +1,210 @@
+{
+  "question_id": "toso1-2023-early-gakka-a-008",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B84-%E5%A1%97%E8%A3%85%EF%BC%88%E5%BB%BA%E7%AF%89%E5%A1%97%E8%A3%85%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B84-%E5%A1%97%E8%A3%85%EF%BC%88%E5%BB%BA%E7%AF%89%E5%A1%97%E8%A3%85%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "ポンプの圧力倍率が30：1のエアレススプレー塗装機では、ポンプに供給する圧縮空気圧が0.5MPaの場合、塗料の噴出圧は、60MPaとなる。ただし、塗料経路における圧力損失は考えないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "吹付け機の圧力について、この記述は正しいですか、誤りですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q8.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。吹付け機の圧力。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ポンプの圧力倍率が30対1のエアレススプレー塗装機では、ポンプに供給する圧縮空気圧が0点5メガパスカルの場合、塗料の噴出圧は、60メガパスカルとなる。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q8.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ただし、塗料経路における圧力損失は考えないものとする。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q8.04",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q8.05",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q8.06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "吹付け機の圧力について、この記述は正しいですか、誤りですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.07",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ、誤りです。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q8.08",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "計算に使う条件を確認します。圧力の倍率は30対1、元の空気圧は0点5メガパスカル。途中で失われる圧力は考えません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "記述のポイントは、ポンプの圧力倍率が30対1のエアレススプレー塗装機では、ポンプに供給する圧縮空気圧が0点5メガパスカルの場合、塗料の噴出圧は、60メガパスカルとなる。ただし、塗料経路における圧力損失は考えないものとするという内容でした。損失を無視した噴出圧は、供給圧力と圧力倍率の積です。0点5かける30イコール15メガパスカルとなり、60メガパスカルではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q8.10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "噴出圧は、0点5、かける、30、イコール、15メガパスカルです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "ポンプの圧力倍率が30：1のエアレススプレー塗装機では、ポンプに供給する圧縮空気圧が0.5MPaの場合、塗料の噴出圧は、60MPaとなる。ただし、塗料経路における圧力損失は考えないものとする。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q8.09"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "ポンプの圧力倍率が30：1のエアレススプレー塗装機では、ポンプに供給する圧縮空気圧が0.5MPaの場合、塗料の噴出圧は、60MPaとなる。ただし、塗料経路における圧力損失は考えないものとする。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q8.09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "MPa",
+      "meaning": "数値の単位",
+      "reading": "メガパスカル"
+    },
+    {
+      "literal": ":",
+      "meaning": "比",
+      "reading": "対"
+    },
+    {
+      "literal": "0.",
+      "meaning": "小数点または小数点を含む番号",
+      "reading": "0点"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "かける"
+    },
+    {
+      "literal": "=",
+      "meaning": "等式",
+      "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q8.08",
+        "q8.09",
+        "q8.10"
+      ],
+      "kind": "calc",
+      "title": "吹付け機の圧力",
+      "rows": [
+        [
+          "噴出圧",
+          "0.5 × 30 = 15MPa"
+        ]
+      ],
+      "pinned_numbers": [
+        "倍率30 : 1",
+        "空気圧0.5MPa"
+      ],
+      "progressive": true
+    }
+  ]
+}
