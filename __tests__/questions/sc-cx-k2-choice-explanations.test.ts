@@ -133,12 +133,10 @@ describe("SC cx-k2 choice explanations", () => {
       && q.type === "multiple-choice" && Object.keys(q.choices ?? {}).length === 4
       && !q.choiceExplanations && !(q.id in existingOverlay),
     );
-    expect(targets).toHaveLength(221);
+    expect(targets).toHaveLength(219);
     expect(Object.keys(overlay).filter(id => original.get(id)!.year >= 2019)).toHaveLength(218);
     expect(targets.filter(q => !(q.id in overlay)).map(q => q.id).sort()).toEqual([
       "sc-2019a-am2-q22", // State diagram and device specification.
-      "sc-2020a-am2-q11", // Responsibility allocation table.
-      "sc-2020a-am2-q24", // TCO cost table.
     ]);
   });
 
