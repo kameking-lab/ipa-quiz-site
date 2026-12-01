@@ -1,0 +1,188 @@
+{
+  "question_id": "dokugeki-tokyo-2026-nougyou-04",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.hokeniryo.metro.tokyo.lg.jp/documents/d/hokeniryo/r8nougyo",
+    "answer_url": "https://www.hokeniryo.metro.tokyo.lg.jp/documents/d/hokeniryo/r8seito",
+    "law_reference_date": "2026-07-12"
+  },
+  "original": {
+    "prompt": "次の毒物及び劇物取締法の条文について、空欄にあてはまる字句として、正しいものはどれか。\n\n（禁止規定）第３条の４引火性、発火性又は （　） のある毒物又は劇物であつて政令で定めるものは、業務その他正当な理由による場合を除いては、 所持 してはならない。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "発煙性"
+      },
+      {
+        "label_official": "2",
+        "text": "発熱性"
+      },
+      {
+        "label_official": "3",
+        "text": "爆発性"
+      },
+      {
+        "label_official": "4",
+        "text": "燃焼性"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "毒物及び劇物取締法の条文で、空欄に入る正しい字句はどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。所持制限の対象。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の毒物及び劇物取締法の条文について、空欄にあてはまる字句として、正しいものはどれか。禁止規定、第3条の4。引火性、発火性又は空欄のある毒物又は劇物であつて政令で定めるものは、業務その他正当な理由による場合を除いては、所持してはならない。",
+      "transform_codes": [
+        "oral_reference",
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、発煙性。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、発熱性。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、爆発性。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、燃焼性。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "毒物及び劇物取締法の条文で、空欄に入る正しい字句はどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。爆発性です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-8",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "引火性、発火性に続いて爆発性が挙げられる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "毒物及び劇物取締法第3条の4は引火性、発火性又は爆発性のある毒物、劇物のうち政令で定めるものについて規定する。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "発煙性",
+      "error_span": "発煙性",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-8"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "発熱性",
+      "error_span": "発熱性",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-8"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "爆発性",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-8"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "燃焼性",
+      "error_span": "燃焼性",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-8"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "( )",
+      "meaning": "空欄のラベル",
+      "reading": "空欄"
+    }
+  ]
+}
