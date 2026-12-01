@@ -1,0 +1,200 @@
+{
+  "question_id": "tsushin1-2026-september-mondai-b-q20",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907e_mondaib.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907e_seitou.pdf"
+  },
+  "original": {
+    "prompt": "施工計画の作成にあたっての留意事項に関する次の記述のうち，適当でないものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "発注者の要求品質を確保するとともに，安全を最優先にした施工を基本とした計画とする。"
+      },
+      {
+        "label_official": "2",
+        "text": "発注者から示された工程が，最適工程であるとは限らないので，経済性や安全性，品質の確保を考慮して検討する。"
+      },
+      {
+        "label_official": "3",
+        "text": "施工計画は，1 つの計画のみではなく，いくつかの代替案を作り比較検討のうえ最適案を採用する。"
+      },
+      {
+        "label_official": "4",
+        "text": "施工計画は確実に施工できるものでなければならず，新工法や新技術の採用は検討に加えずに過去の実績や経験で作成する。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "施工計画の作成にあたっての留意事項に関する次の記述のうち、適当でないものはどれか。一つ選びます。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。施工計画の作成。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "施工計画の作成にあたっての留意事項に関する次の記述のうち、適当でないものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。発注者の要求品質を確保するとともに、安全を最優先にした施工を基本とした計画とする。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。発注者から示された工程が、最適工程であるとは限らないので、経済性や安全性、品質の確保を考慮して検討する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。施工計画は,1つの計画のみではなく、いくつかの代替案を作り比較検討のうえ最適案を採用する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。施工計画は確実に施工できるものでなければならず、新工法や新技術の採用は検討に加えずに過去の実績や経験で作成する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "施工計画の作成にあたっての留意事項に関する次の記述のうち、適当でないものはどれか。一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。施工計画は確実に施工できるものでなければならず、新工法や新技術の採用は検討に加えずに過去の実績や経験で作成するです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "施工計画では安全、品質、工期、経済性を照合し、新工法も実現性を評価したうえで候補に含める。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について。要求品質の達成と安全を最優先にする計画は妥当。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番について。発注者提示の工程をそのまま最適とせず安全、原価、品質の面から再検討する。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番について。複数の代替案を比較し、施工条件に最も適した案を採用する。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "施工計画の作成は、設問の条件と各記述を照らし合わせて判断します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "発注者の要求品質を確保するとともに，安全を最優先にした施工を基本とした計画とする。",
+      "error_span": "発注者の要求品質を確保するとともに，安全を最優先にした施工を基本とした計画とする。",
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "発注者から示された工程が，最適工程であるとは限らないので，経済性や安全性，品質の確保を考慮して検討する。",
+      "error_span": "発注者から示された工程が，最適工程であるとは限らないので，経済性や安全性，品質の確保を考慮して検討する。",
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "施工計画は，1 つの計画のみではなく，いくつかの代替案を作り比較検討のうえ最適案を採用する。",
+      "error_span": "施工計画は，1 つの計画のみではなく，いくつかの代替案を作り比較検討のうえ最適案を採用する。",
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "施工計画は確実に施工できるものでなければならず，新工法や新技術の採用は検討に加えずに過去の実績や経験で作成する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-9"
+    }
+  ]
+}

@@ -1,0 +1,212 @@
+{
+  "question_id": "tsushin1-2026-september-mondai-a-q14",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907e_mondaia.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907e_seitou.pdf"
+  },
+  "original": {
+    "prompt": "データ伝送における誤り検出・訂正に関する次の記述のうち，適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "水平垂直パリティ方式は，誤り箇所の特定と誤り訂正を行うことができ，2 ビットの誤りが発生したときでも誤り訂正ができる。"
+      },
+      {
+        "label_official": "2",
+        "text": "ARQ 方式は，送信側で情報データに誤り検出符号を付加して送信し，受信側で誤りを検出し，送信側に再送を要求する方式であり，制御回線が不要で伝送遅延も発生しない。"
+      },
+      {
+        "label_official": "3",
+        "text": "インタリーブとは，送信側でデータを並び替えて送信し，受信側で逆に並び替えて元に戻す方法であり，集中したバースト誤りが分散されるため，効果的な誤り訂正が可能になる。"
+      },
+      {
+        "label_official": "4",
+        "text": "FEC 方式は，送信側で情報データに誤り検出符号を付加して送信し，発生した誤りを受信側の符号判定時に訂正するものであり，条件によらず全ての誤りを訂正できる。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "データ伝送における誤り検出、訂正に関する次の記述のうち、適当なものはどれか。一つ選びます。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。データ伝送の誤り制御。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "データ伝送における誤り検出、訂正に関する次の記述のうち、適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。水平垂直パリティ方式は、誤り箇所の特定と誤り訂正を行うことができ,2、ビットの誤りが発生したときでも誤り訂正ができる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エーアールキュー、方式は、送信側で情報データに誤り検出符号を付加して送信し、受信側で誤りを検出し、送信側に再送を要求する方式であり、制御回線が不要で伝送遅延も発生しない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。インタリーブとは、送信側でデータを並び替えて送信し、受信側で逆に並び替えて元に戻す方法であり、集中したバースト誤りが分散されるため、効果的な誤り訂正が可能になる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エフイーシー、方式は、送信側で情報データに誤り検出符号を付加して送信し、発生した誤りを受信側の符号判定時に訂正するものであり、条件によらず全ての誤りを訂正できる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "データ伝送における誤り検出、訂正に関する次の記述のうち、適当なものはどれか。一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。インタリーブとは、送信側でデータを並び替えて送信し、受信側で逆に並び替えて元に戻す方法であり、集中したバースト誤りが分散されるため、効果的な誤り訂正が可能になるです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "インタリーブは送信順序を入れ替え、受信側で元に戻すことで連続するバースト誤りを分散します。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について。水平垂直パリティで単一ビット誤りを特定できますが、任意の2ビット誤りまで訂正できるわけではありません。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番について。エーアールキューは誤り検出後に再送を要求するため、再送制御と遅延が生じます。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番について。エフイーシーで訂正できる誤りの数には符号の性能による限界があります。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "誤り訂正符号と組み合わせると訂正しやすくなり、選択肢3が適当です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "水平垂直パリティ方式は，誤り箇所の特定と誤り訂正を行うことができ，2 ビットの誤りが発生したときでも誤り訂正ができる。",
+      "error_span": "水平垂直パリティ方式は，誤り箇所の特定と誤り訂正を行うことができ，2 ビットの誤りが発生したときでも誤り訂正ができる。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ARQ 方式は，送信側で情報データに誤り検出符号を付加して送信し，受信側で誤りを検出し，送信側に再送を要求する方式であり，制御回線が不要で伝送遅延も発生しない。",
+      "error_span": "ARQ 方式は，送信側で情報データに誤り検出符号を付加して送信し，受信側で誤りを検出し，送信側に再送を要求する方式であり，制御回線が不要で伝送遅延も発生しない。",
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "インタリーブとは，送信側でデータを並び替えて送信し，受信側で逆に並び替えて元に戻す方法であり，集中したバースト誤りが分散されるため，効果的な誤り訂正が可能になる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "FEC 方式は，送信側で情報データに誤り検出符号を付加して送信し，発生した誤りを受信側の符号判定時に訂正するものであり，条件によらず全ての誤りを訂正できる。",
+      "error_span": "FEC 方式は，送信側で情報データに誤り検出符号を付加して送信し，発生した誤りを受信側の符号判定時に訂正するものであり，条件によらず全ての誤りを訂正できる。",
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ARQ",
+      "meaning": "英字・式・略語の読み",
+      "reading": "エーアールキュー"
+    },
+    {
+      "literal": "FEC",
+      "meaning": "英字・式・略語の読み",
+      "reading": "エフイーシー"
+    }
+  ]
+}

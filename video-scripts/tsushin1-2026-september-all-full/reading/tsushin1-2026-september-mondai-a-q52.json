@@ -1,0 +1,233 @@
+{
+  "question_id": "tsushin1-2026-september-mondai-a-q52",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907e_mondaia.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907e_seitou.pdf"
+  },
+  "original": {
+    "prompt": "換気方式に関する次の記述のうち，適当でないものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "換気回数は，1 時間あたりの換気量を室容積で割ることで求められ，換気回数が多いほど空気の入れ替わりが多い。"
+      },
+      {
+        "label_official": "2",
+        "text": "温度差換気を行う場合，屋内外の圧力差が0 （ゼロ）となる中性帯の位置に換気口を設けると良い。"
+      },
+      {
+        "label_official": "3",
+        "text": "第1 種機械換気では，給気機，排気機ともに設置され，室内圧を自由に制御できる。"
+      },
+      {
+        "label_official": "4",
+        "text": "第2 種機械換気では，給気機のみ設置され，室内が正圧になるので，外部から室内に汚染物質が侵入するのを防ぐことができる。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "換気方式に関する次の記述のうち、適当でないものはどれか。一つ選びます。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問52。建物の換気方式。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "換気方式に関する次の記述のうち、適当でないものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。換気回数は,1、時間あたりの換気量を室容積で割ることで求められ、換気回数が多いほど空気の入れ替わりが多い。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。温度差換気を行う場合、屋内外の圧力差が0、ゼロ、となる中性帯の位置に換気口を設けると良い。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。第1、種機械換気では、給気機、排気機ともに設置され、室内圧を自由に制御できる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。第2、種機械換気では、給気機のみ設置され、室内が正圧になるので、外部から室内に汚染物質が侵入するのを防ぐことができる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "換気方式に関する次の記述のうち、適当でないものはどれか。一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。温度差換気を行う場合、屋内外の圧力差が0、ゼロ、となる中性帯の位置に換気口を設けると良いです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "温度差換気は屋内外の温度差による圧力差を利用するが、中性帯ではその圧力差がゼロになる。したがって換気口を中性帯だけに設けても空気の出入りを促しにくく、肢2が不適当。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について。換気回数、回割るエイチ、イコール換気量、立方メートル割るエイチ、割る室容積、立方メートル。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番について。第1種は給気、排気を共に機械で行い、風量調整により室圧を制御する。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番について。第2種は機械給気、自然排気で正圧を作り、外部汚染の流入を抑える。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "換気回数の計算式や第1種、第2種機械換気の給排気構成は正しい。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "換気回数は，1 時間あたりの換気量を室容積で割ることで求められ，換気回数が多いほど空気の入れ替わりが多い。",
+      "error_span": "換気回数は，1 時間あたりの換気量を室容積で割ることで求められ，換気回数が多いほど空気の入れ替わりが多い。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "温度差換気を行う場合，屋内外の圧力差が0 （ゼロ）となる中性帯の位置に換気口を設けると良い。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "第1 種機械換気では，給気機，排気機ともに設置され，室内圧を自由に制御できる。",
+      "error_span": "第1 種機械換気では，給気機，排気機ともに設置され，室内圧を自由に制御できる。",
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "第2 種機械換気では，給気機のみ設置され，室内が正圧になるので，外部から室内に汚染物質が侵入するのを防ぐことができる。",
+      "error_span": "第2 種機械換気では，給気機のみ設置され，室内が正圧になるので，外部から室内に汚染物質が侵入するのを防ぐことができる。",
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m³",
+      "meaning": "面積・体積等の単位",
+      "reading": "立方メートル"
+    },
+    {
+      "literal": "h",
+      "meaning": "英字・式・略語の読み",
+      "reading": "エイチ"
+    },
+    {
+      "literal": "=",
+      "meaning": "記号の読み",
+      "reading": "イコール"
+    },
+    {
+      "literal": "÷",
+      "meaning": "記号の読み",
+      "reading": "割る"
+    },
+    {
+      "literal": "/",
+      "meaning": "記号の読み",
+      "reading": "割る"
+    }
+  ]
+}
