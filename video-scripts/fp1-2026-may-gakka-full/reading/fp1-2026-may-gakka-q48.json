@@ -1,0 +1,263 @@
+{
+  "question_id": "fp1-2026-may-gakka-q48",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://products.kinzai.or.jp/wp-content/uploads/2026/11/fp01_g_kiso_202605.pdf",
+    "answer_url": "https://products.kinzai.or.jp/wp-content/uploads/2026/11/fp01_g_202605.pdf",
+    "law_reference_date": "2025-10-01"
+  },
+  "original": {
+    "prompt": "下記の〈Ｘ社の配当金額等のデータ〉に基づき計算したＸ社株式の１株当たりの配当還元価額として、次のうち最も適切なものはどれか。なお、記載のない事項については考慮しないものとする。\n〈Ｘ社の配当金額等のデータ〉\n\n・直前期の年配当金額：180万円\n・直前々期の年配当金額：120万円\n・直前期末の資本金等の額：1,500万円\n・直前期末の発行済株式数：３万株",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "400円"
+      },
+      {
+        "label_official": "2",
+        "text": "500円"
+      },
+      {
+        "label_official": "3",
+        "text": "600円"
+      },
+      {
+        "label_official": "4",
+        "text": "1,000円"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "相続と事業承継で、最も適切ものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q48.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問48。相続と事業承継。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q48.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の、エックス社の配当金額等のデータ、に基づき計算したエックス社株式の1株当たりの配当還元価額として、次のうち最も適切なものはどれか。なお、記載のない事項については考慮しないものとする。エックス社の配当金額等のデータ。直前期の年配当金額、180万円。直前々期の年配当金額、120万円。直前期末の資本金等の額、1,500万円。直前期末の発行済株式数、3万株。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q48.choice1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、400円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q48.choice2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、500円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q48.choice3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、600円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q48.choice4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、1,000円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q48.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "相続と事業承継で、最も適切ものはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q48.reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。500円です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q48.basis",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "相続は、亡くなった人の財産や債務を引き継ぐことです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q48.reason2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、500円、という内容でした。条件を確認します。1株、年配当金額は180万円、年配当金額は120万円、1,500万円。直前2期の年配当金額の平均は、180万円足す120万円、割る2イコール150万円です。1株当たりの年配当額は150万円割る3万株イコール50円。資本金等の額は1株当たり1,500万円割る3万株イコール500円です。配当還元価額は、50円基準に換算した配当額5円割る10パーセント掛ける、500円割る50円、イコール500円です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q48.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "求める値は500円です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "400円",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q48.reason2"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "500円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q48.reason2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "600円",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q48.reason2"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "1,000円",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q48.reason2"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "X",
+      "meaning": "アルファベット表記",
+      "reading": "エックス"
+    },
+    {
+      "literal": "％",
+      "meaning": "割合の単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "＋",
+      "meaning": "資料の表記",
+      "reading": "足す"
+    },
+    {
+      "literal": "÷",
+      "meaning": "除算",
+      "reading": "割る"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "掛ける"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q48.reason2",
+      "kind": "calc",
+      "title": "相続と事業承継",
+      "rows": [
+        [
+          "1段階目",
+          "直前2期の年配当金額の平均は(180万円＋120万円)÷2＝150万円です"
+        ],
+        [
+          "2段階目",
+          "1株当たりの年配当額は150万円÷3万株＝50円"
+        ],
+        [
+          "3段階目",
+          "資本金等の額は1株当たり1,500万円÷3万株＝500円です"
+        ],
+        [
+          "4段階目",
+          "配当還元価額は、50円基準に換算した配当額5円÷10％×(500円÷50円)＝500円です"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "設問の数値",
+          "1株"
+        ],
+        [
+          "年配当金額",
+          "180万円"
+        ],
+        [
+          "年配当金額",
+          "120万円"
+        ],
+        [
+          "設問の数値",
+          "1,500万円"
+        ]
+      ],
+      "progressive": true
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "2期平均年配当150万円と発行済株式3万株から1株当たり配当50円を求め、配当還元方式で500円となります。",
+      "source": "https://www.nta.go.jp/law/tsutatsu/kihon/sisan/hyoka_new/08/04.htm"
+    }
+  ]
+}
