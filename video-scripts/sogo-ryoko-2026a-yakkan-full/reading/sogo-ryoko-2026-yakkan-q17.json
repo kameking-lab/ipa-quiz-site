@@ -162,32 +162,40 @@
       "id": "reason-a",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。旅行中に買った切手を挙げています。切手は有価証券などと同じように、購入した時にかかわらず補償の対象外です。",
-      "transform_codes": [],
+      "say": "エーは「旅行者が企画旅行参加中に購入した記念切手の盗難」でした。旅行中に買った切手を挙げています。切手は有価証券などと同じように、購入した時にかかわらず補償の対象外です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
       "choice_label": "a"
     },
     {
       "id": "reason-b",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビー。義歯などを挙げています。義歯、義肢、コンタクトレンズなどは、規程で対象から外しています。",
-      "transform_codes": [],
+      "say": "ビーは「旅行者が食事をしているときに欠けた義歯」でした。義歯などを挙げています。義歯、義肢、コンタクトレンズなどは、規程で対象から外しています。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
       "choice_label": "b"
     },
     {
       "id": "reason-c",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。資格のない人が運転し、同乗者の持ち物が壊れた事例です。無資格運転を理由に補償しないのは運転した本人で、同乗者の対象品は補償されます。",
-      "transform_codes": [],
+      "say": "シーは「旅行者が法令に定められた運転資格を持たないで自動車を運転している間に生じた事故で、同乗していた他の旅行者が被った補償対象品の損害」でした。資格のない人が運転し、同乗者の持ち物が壊れた事例です。無資格運転を理由に補償しないのは運転した本人で、同乗者の対象品は補償されます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
       "choice_label": "c"
     },
     {
       "id": "reason-d",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディー。液体が漏れてノートパソコンが壊れた事例です。漏れた液体の損害は対象外ですが、液体が別の対象品を壊した損害は対象になります。",
-      "transform_codes": [],
+      "say": "ディーは「旅行者のスーツケースに入っていた化粧品の容器が壊れ、流出した液体によって機能に支障をきたしたノートパソコン」でした。液体が漏れてノートパソコンが壊れた事例です。漏れた液体の損害は対象外ですが、液体が別の対象品を壊した損害は対象になります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
       "choice_label": "d"
     },
     {
@@ -202,7 +210,7 @@
   "explanations": [
     {
       "choice_label": "a",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "旅行者が企画旅行参加中に購入した記念切手の盗難",
       "error_span": "旅行者が企画旅行参加中に購入した記念切手の盗難",
       "reason_mode": "detailed",
@@ -212,7 +220,7 @@
     },
     {
       "choice_label": "b",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "旅行者が食事をしているときに欠けた義歯",
       "error_span": "旅行者が食事をしているときに欠けた義歯",
       "reason_mode": "detailed",
@@ -222,7 +230,7 @@
     },
     {
       "choice_label": "c",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "旅行者が法令に定められた運転資格を持たないで自動車を運転している間に生じた事故で、同乗していた他の旅行者が被った補償対象品の損害",
       "error_span": null,
       "reason_mode": "detailed",
@@ -232,7 +240,7 @@
     },
     {
       "choice_label": "d",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "旅行者のスーツケースに入っていた化粧品の容器が壊れ、流出した液体によって機能に支障をきたしたノートパソコン",
       "error_span": null,
       "reason_mode": "detailed",

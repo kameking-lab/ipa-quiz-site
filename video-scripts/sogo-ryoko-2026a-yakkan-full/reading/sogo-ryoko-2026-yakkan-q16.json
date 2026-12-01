@@ -177,9 +177,10 @@
       "id": "reason-a",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。宿泊以外の施設は入場した時点とする記述です。宿以外の施設では、利用手続が終わった時点です。",
+      "say": "エーは「最初の運送・宿泊機関等が宿泊機関以外の施設であるときは、当該施設への入場時」でした。宿泊以外の施設は入場した時点とする記述です。宿以外の施設では、利用手続が終わった時点です。",
       "transform_codes": [
-        "format"
+        "format",
+        "oral_syntax"
       ],
       "choice_label": "a"
     },
@@ -187,24 +188,30 @@
       "id": "reason-b",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビー。船に乗った時点とする記述です。船では、実際に乗る前の乗船手続が終わった時点です。",
-      "transform_codes": [],
+      "say": "ビーは「最初の運送・宿泊機関等が船舶であるときは、当該船舶への乗船時」でした。船に乗った時点とする記述です。船では、実際に乗る前の乗船手続が終わった時点です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
       "choice_label": "b"
     },
     {
       "id": "reason-c",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。宿の手続が済んだ時点とする記述です。宿泊機関では、施設へ入場した時点です。",
-      "transform_codes": [],
+      "say": "シーは「最初の運送・宿泊機関等が宿泊機関であるときは、当該施設の宿泊手続終了時」でした。宿の手続が済んだ時点とする記述です。宿泊機関では、施設へ入場した時点です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
       "choice_label": "c"
     },
     {
       "id": "reason-d",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディー。鉄道は改札が済んだ時点とする記述です。改札がなければ、列車に乗った時点からです。",
-      "transform_codes": [],
+      "say": "ディーは「最初の運送・宿泊機関等が鉄道であるときは、改札の終了時又は改札のないときは当該列車乗車時」でした。鉄道は改札が済んだ時点とする記述です。改札がなければ、列車に乗った時点からです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
       "choice_label": "d"
     },
     {
@@ -219,7 +226,7 @@
   "explanations": [
     {
       "choice_label": "a",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "入場時",
       "error_span": "入場時",
       "reason_mode": "detailed",
@@ -229,7 +236,7 @@
     },
     {
       "choice_label": "b",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "最初の運送・宿泊機関等が船舶であるときは、当該船舶への乗船時",
       "error_span": "最初の運送・宿泊機関等が船舶であるときは、当該船舶への乗船時",
       "reason_mode": "detailed",
@@ -239,7 +246,7 @@
     },
     {
       "choice_label": "c",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "最初の運送・宿泊機関等が宿泊機関であるときは、当該施設の宿泊手続終了時",
       "error_span": "最初の運送・宿泊機関等が宿泊機関であるときは、当該施設の宿泊手続終了時",
       "reason_mode": "detailed",
@@ -249,7 +256,7 @@
     },
     {
       "choice_label": "d",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "最初の運送・宿泊機関等が鉄道であるときは、改札の終了時又は改札のないときは当該列車乗車時",
       "error_span": null,
       "reason_mode": "detailed",
