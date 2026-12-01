@@ -83,7 +83,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "ばつです。すき間を小さくすると弁が開いている時間は長くなります。",
       "transform_codes": [
         "label"
       ],
@@ -93,7 +93,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "バルブクリアランスを小さくすると、弁を押す機構の動きが早く弁に伝わります。その分、開いている時間は短くなるのではなく、長くなります。",
+      "say": "バルブクリアランスを減らすと、弁の開いている時間が短くなる、という記述です。クリアランスは、弁と押す部品の間のすき間です。すき間が小さいと押す動きが早く届き、開き始めが早く、閉じるのが遅くなります。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -101,7 +101,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "すきまが小さいと、弁の動き始めが早く、閉じるのが遅くなります。",
+      "say": "すき間の分だけ、弁を押す動きが空振りする時間が変わります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -110,16 +110,16 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "エンジンのバルブクリアランスを少なくすると、バルブの開いている時間が短くなる。",
-      "error_span": "エンジンのバルブクリアランスを少なくすると、バルブの開いている時間が短くなる。",
+      "judgement_span": "バルブの開いている時間が短くなる",
+      "error_span": "バルブの開いている時間が短くなる",
       "reason_mode": "omitted_trivial",
       "covered_by": "s07"
     },
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "エンジンのバルブクリアランスを少なくすると、バルブの開いている時間が短くなる。",
-      "error_span": "エンジンのバルブクリアランスを少なくすると、バルブの開いている時間が短くなる。",
+      "judgement_span": "バルブの開いている時間が短くなる",
+      "error_span": "バルブの開いている時間が短くなる",
       "reason_mode": "detailed",
       "covered_by": "s07"
     }
@@ -134,6 +134,28 @@
       "literal": "×",
       "meaning": "誤りを選ぶ公式ラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "steps",
+      "title": "すき間を小さくすると",
+      "rows": [
+        [
+          "開く",
+          "押す動きが早く伝わる"
+        ],
+        [
+          "閉じる",
+          "押しが抜けるのが遅くなる"
+        ],
+        [
+          "結果",
+          "開いている時間が長くなる"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

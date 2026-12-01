@@ -83,7 +83,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "まるです。変化する重みや繰り返す力も考えます。",
       "transform_codes": [
         "label"
       ],
@@ -93,7 +93,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "動荷重は構造物に衝撃を与えたり、繰り返し作用したりします。設問の比較では、静荷重の場合より安全率を大きくします。",
+      "say": "動荷重を受ける構造物は一般に静荷重より安全率を大きくする、という記述です。安全率は、壊れる強さと使うときの力の間に取る余裕です。急な衝撃や繰り返しで傷みが進むため、設問の比較では余裕を多く取ります。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -101,7 +101,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "荷重が変動する構造物では、衝撃や繰返しの影響も見込みます。",
+      "say": "荷重が一定か、衝撃や繰り返しがあるかで条件が変わります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -110,7 +110,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "動荷重がかかる構造物は、静荷重がかかる構造物よりも、安全率を大きくする。",
+      "judgement_span": "安全率を大きくする",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s07"
@@ -118,7 +118,7 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "動荷重がかかる構造物は、静荷重がかかる構造物よりも、安全率を大きくする。",
+      "judgement_span": "安全率を大きくする",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s07"
@@ -134,6 +134,23 @@
       "literal": "×",
       "meaning": "誤りを選ぶ公式ラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "compare",
+      "title": "荷重のかかり方",
+      "rows": [
+        [
+          "静荷重",
+          "静かにかかり続ける"
+        ],
+        [
+          "動荷重",
+          "急に加わる・繰り返し変わる"
+        ]
+      ]
     }
   ]
 }

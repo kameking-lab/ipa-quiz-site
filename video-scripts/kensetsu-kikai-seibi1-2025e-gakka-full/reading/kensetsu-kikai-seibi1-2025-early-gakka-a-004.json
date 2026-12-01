@@ -83,7 +83,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "まるです。油を受け入れたり戻したりして、圧力の波を小さくします。",
       "transform_codes": [
         "label"
       ],
@@ -93,7 +93,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "アキュムレータは圧力が高いときに油を受け入れ、低いときには放出できます。その働きで、周期的な圧力の変動が和らぎます。",
+      "say": "アキュムレータは油圧の脈動を抑える、という記述です。脈動とは、圧力の上がり下がりが繰り返されることです。圧力が上がると装置が油を受け入れ、下がると蓄えた油を戻すため、変化がゆるやかになります。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -101,7 +101,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "圧力エネルギーを一時的に蓄えることで、油圧の変動を抑えます。",
+      "say": "圧力の高いときと低いときで、油が動く向きが逆になります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -110,7 +110,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "油圧回路に設けたアキュムレータは、油圧の脈動を減衰する働きがある。",
+      "judgement_span": "油圧の脈動を減衰する",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s07"
@@ -118,7 +118,7 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "油圧回路に設けたアキュムレータは、油圧の脈動を減衰する働きがある。",
+      "judgement_span": "油圧の脈動を減衰する",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s07"
@@ -134,6 +134,23 @@
       "literal": "×",
       "meaning": "誤りを選ぶ公式ラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "compare",
+      "title": "圧力をならす働き",
+      "rows": [
+        [
+          "圧力が上がる",
+          "油を受け入れる"
+        ],
+        [
+          "圧力が下がる",
+          "油を戻す"
+        ]
+      ]
     }
   ]
 }

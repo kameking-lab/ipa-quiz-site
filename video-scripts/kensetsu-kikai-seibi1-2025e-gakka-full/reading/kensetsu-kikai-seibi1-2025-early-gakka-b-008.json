@@ -113,7 +113,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。ドレン量が多い側の走行モータの回転が速くなるという記述です。",
+      "say": "正解は、いです。内部で漏れる油が増えると、回転には不利です。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "内部漏れが増えると、モータを回すために使われる油が減ります。ドレン量が増えた側のモータが速くなるという説明は逆です。",
+      "say": "選択肢、イ。ドレン量の多い側のモータが速くなるという内容です。ドレンは内部で漏れて戻る油です。漏れが増えると、モータの回転に使える油は減ります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。左右の油圧条件がそろわなくなり、直進しにくくなる原因となる。",
+      "say": "選択肢、ロ。走行ブレーキ弁の設定のずれで蛇行するという内容です。左右の動きがそろわず、まっすぐ走りにくくなります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。走行回路へ十分な油を送れなくなるなど、性能に影響する。",
+      "say": "選択肢、ハ。センタジョイントの内部漏れです。旋回する車体へ油を通す継手で漏れれば、走行側に十分な油が届きにくくなります。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。モータの回転速度は供給流量の影響を受け、流量低下で遅くなる。",
+      "say": "選択肢、ニ。ポンプが送る油が少ないと回転が遅いという内容です。モータを回す油の量が減るためです。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "走行モータのドレン増加は、内部漏れを疑う手掛かりです。",
+      "say": "走行モータに届く油がどこで減ったかを見れば、回転が遅くなる理由が分かります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -174,7 +174,7 @@
       "verdict": "incorrect",
       "judgement_span": "走行が蛇行する原因の一つに、走行ブレーキバルブのリリーフセット圧の調整不良がある。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
@@ -182,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "センタジョイントに、内部漏れが生じると走行性能に悪影響が出る。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -190,8 +190,34 @@
       "verdict": "incorrect",
       "judgement_span": "走行モータに対応するポンプの吐出量が少なくなると、走行モータの回転も遅くなる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "steps",
+      "title": "油圧で走るときの油の流れ",
+      "rows": [
+        [
+          "供給",
+          "ポンプが油を送り出す"
+        ],
+        [
+          "伝達",
+          "継手などを通る"
+        ],
+        [
+          "回転",
+          "走行モータに届いて働く"
+        ]
+      ]
     }
   ]
 }

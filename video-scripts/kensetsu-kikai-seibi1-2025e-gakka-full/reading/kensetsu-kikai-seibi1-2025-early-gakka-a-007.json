@@ -83,7 +83,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "ばつです。同じ濃度なら、温まった液の比重は小さくなります。",
       "transform_codes": [
         "label"
       ],
@@ -93,7 +93,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "同じ濃度の電解液でも、温度が高くなると膨張して、比重は小さくなります。液温が高いほど比重が大きくなるという記述は逆です。",
+      "say": "バッテリの電解液は高温になると比重が大きくなる、という記述です。同じ量の液を温めると、体積は大きくなります。同じ体積に入る質量が小さくなるため、水を基準にした比重の値も小さくなります。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -101,7 +101,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "電解液の比重を比較するときは、液温の影響を考えます。",
+      "say": "比重から液の濃度を比べるときは、液温の影響を考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -110,16 +110,16 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "バッテリの電解液（希硫酸）の液温が高ければ、比重は大きくなる。",
-      "error_span": "バッテリの電解液（希硫酸）の液温が高ければ、比重は大きくなる。",
+      "judgement_span": "比重は大きくなる",
+      "error_span": "比重は大きくなる",
       "reason_mode": "omitted_trivial",
       "covered_by": "s07"
     },
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "バッテリの電解液（希硫酸）の液温が高ければ、比重は大きくなる。",
-      "error_span": "バッテリの電解液（希硫酸）の液温が高ければ、比重は大きくなる。",
+      "judgement_span": "比重は大きくなる",
+      "error_span": "比重は大きくなる",
       "reason_mode": "detailed",
       "covered_by": "s07"
     }
@@ -134,6 +134,28 @@
       "literal": "×",
       "meaning": "誤りを選ぶ公式ラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "steps",
+      "title": "同じ濃度の液を温める",
+      "rows": [
+        [
+          "温度",
+          "高くなる"
+        ],
+        [
+          "体積",
+          "膨張して大きくなる"
+        ],
+        [
+          "比重",
+          "小さくなる"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

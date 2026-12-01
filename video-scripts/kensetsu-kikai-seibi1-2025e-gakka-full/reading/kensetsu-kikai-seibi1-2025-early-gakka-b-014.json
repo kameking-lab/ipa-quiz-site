@@ -113,7 +113,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。被覆材には溶接部の酸化を促進する役割があるという記述です。",
+      "say": "正解は、いです。被覆剤には酸化を抑える役割があります。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "被覆剤から生じるガスやスラグは、溶接部を空気から守り、酸化を抑えます。酸化を促進するという説明は反対です。",
+      "say": "選択肢、イ。溶接部の酸化を促すという内容です。被覆剤から生じるガスや、表面を覆うスラグが、熱い金属を空気から隔てます。酸化を進めるのではなく、抑える働きです。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。脱酸や不純物の除去などに寄与する。",
+      "say": "選択肢、ロ。溶けた金属を精錬するという内容です。脱酸などでいらない成分を取り除くのを助けます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。アークを安定させ、適切な溶接を助ける作用がある。",
+      "say": "選択肢、ハ。放電を安定させるという内容です。アークが狙った場所で続きやすくなります。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。生成したスラグが溶接部を覆い、急な冷却を和らげる。",
+      "say": "選択肢、ニ。急な冷却を防ぐという内容です。スラグが表面を覆い、熱が急に逃げるのを抑えます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "被覆剤は、溶融した金属とアークを保護する役割を持ちます。",
+      "say": "被覆剤は、放電を安定させ、溶けた金属を空気や急な冷却から守ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -174,7 +174,7 @@
       "verdict": "incorrect",
       "judgement_span": "溶融金属の精錬作用がある。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
@@ -182,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "安定した集中性のよいアークを作る。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -190,8 +190,38 @@
       "verdict": "incorrect",
       "judgement_span": "急冷を防ぐ。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "溶接棒の被覆剤の働き",
+      "rows": [
+        [
+          "空気を遮る",
+          "酸化を抑える"
+        ],
+        [
+          "精錬",
+          "いらない成分を取り除く"
+        ],
+        [
+          "放電",
+          "アークを安定させる"
+        ],
+        [
+          "保温",
+          "急冷を抑える"
+        ]
+      ]
     }
   ]
 }

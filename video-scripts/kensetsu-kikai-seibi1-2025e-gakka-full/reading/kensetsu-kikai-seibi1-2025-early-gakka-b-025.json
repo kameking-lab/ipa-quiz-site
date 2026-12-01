@@ -114,7 +114,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。回転の状態を定格負荷最高回転時に調べるという組合せです。",
+      "say": "正解は、ろです。最高回転数は荷重をかけていない条件で調べます。",
       "transform_codes": [
         "label"
       ],
@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "エンジンの回転数は、アイドリング時と無負荷最高回転時に調べます。定格負荷をかけた場合の最高回転時に調べるという組合せは適切でありません。",
+      "say": "選択肢、ロ。アイドリングと定格負荷をかけた最高回転時を測るという内容です。規定の検査では、アイドリングと、負荷がないときの最高回転数を調べます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。ケースの損傷や接続部の緩みは、異物の吸込みなどにつながるので確認する。",
+      "say": "選択肢、ニ。エアクリーナのひびや接続の緩みです。空気をろ過する部品が傷むと、異物が入りやすくなります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。かかり具合や始動時の異音は、始動性の確認項目です。",
+      "say": "選択肢、イ。エンジンがかかる様子と異音です。始動しやすさを確かめます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。過給機本体や配管の接続部からのガス漏れを確認する。",
+      "say": "選択肢、ハ。過給機や配管からのガス漏れです。接続部を含めて確認します。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "エンジン回転の状態は、検査基準に指定された運転状態で調べます。",
+      "say": "回転数の検査では、何回転かだけでなく、値を測るときの負荷の条件を押さえます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -167,7 +167,7 @@
       "verdict": "incorrect",
       "judgement_span": "エンジンの始動性 ― エンジンのかかり具合及び異音の有無を調べる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -183,7 +183,7 @@
       "verdict": "incorrect",
       "judgement_span": "過給機 ― 本体及び吸排気管接続部等からのガス漏れの有無を調べる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
     },
     {
@@ -200,6 +200,36 @@
       "literal": "―",
       "meaning": "組合せの二つの項目の区切り",
       "reading": "。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "ディーゼルエンジンの点検",
+      "rows": [
+        [
+          "始動性",
+          "かかり具合・異音"
+        ],
+        [
+          "エンジン回転",
+          "アイドリング・無負荷最高回転"
+        ],
+        [
+          "過給機",
+          "ガス漏れ"
+        ],
+        [
+          "エアクリーナ",
+          "ケースや接続部"
+        ]
+      ]
     }
   ]
 }

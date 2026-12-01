@@ -125,7 +125,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。1が静止摩擦力、2が最大摩擦力、3が比例の組合せです。",
+      "say": "正解は、はです。静止摩擦力、最大摩擦力、比例の順です。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "物体が止まっている間は、引く力に応じた静止摩擦力が働きます。動き出す境目が最大摩擦力で、その大きさは接触面に垂直な力に比例します。",
+      "say": "選択肢、ハ。動く前は静止摩擦力です。引く力が強まるにつれて、止める側の力も増えます。動きだす直前の上限が最大摩擦力です。同じ面なら、垂直に強く押すほど、この上限は比例して大きくなります。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -143,7 +143,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "止まっている間の摩擦力の最大値は、物体が動き始める直前に現れます。",
+      "say": "止まっている間の力と、その上限を分けます。上限は面を垂直に押す力に比例します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -153,7 +153,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "①最大摩擦力　②静止摩擦力　③比例",
-      "error_span": "①最大摩擦力　②静止摩擦力　③比例",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -161,7 +161,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "①最大摩擦力　②静止摩擦力　③反比例",
-      "error_span": "①最大摩擦力　②静止摩擦力　③反比例",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -177,7 +177,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "①静止摩擦力　②最大摩擦力　③反比例",
-      "error_span": "①静止摩擦力　②最大摩擦力　③反比例",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     }
@@ -187,6 +187,28 @@
       "literal": "①・②・③",
       "meaning": "穴埋めの位置",
       "reading": "空欄1、空欄2、空欄3"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "steps",
+      "title": "止まっていた物体を引く",
+      "rows": [
+        [
+          "小さく引く",
+          "静止摩擦力がつり合う"
+        ],
+        [
+          "強く引く",
+          "静止摩擦力が増える"
+        ],
+        [
+          "動く直前",
+          "最大摩擦力に達する"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

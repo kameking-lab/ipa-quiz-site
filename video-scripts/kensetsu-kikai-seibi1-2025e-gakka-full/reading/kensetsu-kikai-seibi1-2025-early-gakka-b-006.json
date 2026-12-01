@@ -113,7 +113,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。形削り盤で、ラムに取り付けたバイトを回転させるという記述です。",
+      "say": "正解は、いです。形削り盤の刃物は直線的に往復します。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "形削り盤では、バイトを付けたラムが直線的に往復して削ります。バイトを回転させるという説明が誤りです。",
+      "say": "選択肢、イ。形削り盤では刃物を回すという内容です。刃物を付けたラムという部品は、まっすぐ往復します。主にその一方向の動きで品物の表面を削ります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。工作物を回し、バイトを送り込む旋盤の基本動作です。",
+      "say": "選択肢、ロ。旋盤では品物を回すという内容です。固定した刃物を品物に当てて削ります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。回転するフライスに対して工作物を送って切削する。",
+      "say": "選択肢、ハ。フライス盤では刃物を回すという内容です。台に付けた品物を送りながら表面などを削ります。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。回転工具により、既存の穴の内面を加工する機械です。",
+      "say": "選択肢、ニ。横中ぐり盤で穴の内面を削るという内容です。品物を固定して、穴に入れた刃物を回します。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "工作機械ごとに、刃物と工作物のどちらがどの方向に動くかを確認します。",
+      "say": "どちらが動くか、動きが回転か往復かを比べます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -174,7 +174,7 @@
       "verdict": "incorrect",
       "judgement_span": "旋盤は、工作物に回転を与え、これを刃物台に固定された刃物で切削する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
@@ -182,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "フライス盤は、刃物を回転させ、テーブル上に固定した工作物を移動することにより切削する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -190,8 +190,38 @@
       "verdict": "incorrect",
       "judgement_span": "横中ぐり盤は、固定された工作物の穴の内面を回転するバイトで切削する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "切削機械の主な動き",
+      "rows": [
+        [
+          "形削り盤",
+          "刃物が直線往復"
+        ],
+        [
+          "旋盤",
+          "品物が回転"
+        ],
+        [
+          "フライス盤",
+          "刃物が回転し、品物を送る"
+        ],
+        [
+          "横中ぐり盤",
+          "穴の中で刃物が回転"
+        ]
+      ]
     }
   ]
 }

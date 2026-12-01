@@ -113,7 +113,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。サイクロイド歯車は歯形が作りやすく広く用いられるという記述です。",
+      "say": "正解は、ろです。加工しやすく広く用いられる歯形は、インボリュートです。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "加工しやすく広く用いられる代表的な歯形はインボリュートです。サイクロイド歯車に、その特徴を対応させた記述が不適切です。",
+      "say": "選択肢、ロ。作りやすく広く使われるものをサイクロイド歯車とした内容です。この特徴は、一般にインボリュートと呼ばれる曲線を使う歯車に当てはまります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。モジュールは、基準円の直径を歯数で割って求めます。歯の大きさを表す尺度です。",
+      "say": "選択肢、イ。モジュールは基準円の直径を歯数で割るという内容です。歯の大きさを表す目安です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。歯先と相手歯底の間に設けるすきまを説明している。",
+      "say": "選択肢、ハ。歯の先と相手側の歯の底とのすき間です。底へ当たるのを防ぐ頂げきです。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。かみ合い歯面間に設ける円周方向の遊びを表す。",
+      "say": "選択肢、ニ。歯がかみ合うときの円周方向の遊びです。向きを変えたときの動き出しに関係するバックラッシです。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "歯形の種類と、かみ合いの寸法を表す用語を区別します。",
+      "say": "歯形の名前、歯の大きさ、かみ合ったところのすき間を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -182,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "頂げきとは、歯車をかみ合わせた時、歯先が相手側の歯底に当たらないように、歯元のたけを歯末のたけより大きく作る、その差のことをいう。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -190,8 +190,34 @@
       "verdict": "incorrect",
       "judgement_span": "バックラッシとは、互いにかみ合う一対の歯車のピッチ円周上の遊びをいう。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "term_list",
+      "title": "歯車の用語",
+      "rows": [
+        [
+          "モジュール",
+          "基準円直径 ÷ 歯数"
+        ],
+        [
+          "頂げき",
+          "歯先から相手の歯底までのすき間"
+        ],
+        [
+          "バックラッシ",
+          "かみ合いの円周方向の遊び"
+        ]
+      ]
     }
   ]
 }

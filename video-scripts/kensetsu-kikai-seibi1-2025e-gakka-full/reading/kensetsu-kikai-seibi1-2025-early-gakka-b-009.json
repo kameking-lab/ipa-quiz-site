@@ -113,7 +113,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。母材または既に溶接した部分に生じた止端の溝です。",
+      "say": "正解は、はです。溶接部の端に残る溝がアンダカットです。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "溶接部と母材などの境目を止端といいます。アンダカットは、その止端で母材や既に溶接した部分がえぐれて残った溝です。",
+      "say": "選択肢、ハ。溶接で止端にできた溝です。止端は、溶接で盛った部分と元の金属の境目です。そこが溶けてえぐれ、溝が残ります。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。圧縮空気で溶融金属を除去するのはアークエアガウジングの説明です。",
+      "say": "選択肢、イ。圧縮空気で溶けた材料を飛ばして溝を掘る作業です。意図して金属を除くガウジングです。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。最初にアークを発生させる操作で、アンダカットという欠陥ではない。",
+      "say": "選択肢、ロ。溶接を始めるために放電を起こす操作です。溶接後の欠陥の名前ではありません。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。融合せずに重なった部分はオーバラップです。",
+      "say": "選択肢、ニ。元の金属と溶け合わずはみ出した部分です。これはオーバラップです。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "アンダカットは、溶接の縁に材料が欠けてできる溝です。",
+      "say": "溶接の境目でへこんだ溝はアンダカット、溶け合わず重なった出っ張りはオーバラップです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -165,16 +165,16 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "アーク熱で溶かした金属を、圧縮空気で連続的に吹き飛ばし金属表面に溝を掘る作業のことである。",
-      "error_span": "アーク熱で溶かした金属を、圧縮空気で連続的に吹き飛ばし金属表面に溝を掘る作業のことである。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "アーク溶接をはじめるとき最初にアークを発生させることである。",
-      "error_span": "アーク溶接をはじめるとき最初にアークを発生させることである。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -189,9 +189,31 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "溶接の止端で母材に融合せずに重なった部分のことである。",
-      "error_span": "溶接の止端で母材に融合せずに重なった部分のことである。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "溶接の境目にできる欠陥",
+      "rows": [
+        [
+          "アンダカット",
+          "端がえぐれて溝が残る"
+        ],
+        [
+          "オーバラップ",
+          "金属が融合せず重なる"
+        ]
+      ]
     }
   ]
 }

@@ -135,7 +135,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。長さ50ミリメートル、ピッチ300ミリメートルの千鳥溶接です。",
+      "say": "正解は、ろです。長さ五十ミリメートル、ピッチ三百ミリメートルの千鳥溶接です。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "基準線の上下で三角の位置がずれているので、千鳥溶接です。右の50と300は、1か所の長さ50ミリメートルと、断続のピッチ300ミリメートルを表します。",
+      "say": "選択肢、ロ。千鳥溶接を表す組合せです。基準線の上下にある三角形が左右にずれています。継ぎ目の両側で、溶接する場所も互いにずらします。右の五十は一箇所の長さ、三百は同じ側の溶接を繰り返す間隔です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -153,7 +153,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "すみ肉記号の位置と右側の寸法で、配置、長さ、間隔を読みます。",
+      "say": "三角形のずれで溶接位置を読み、右の数値で一箇所の長さと繰返しの間隔を読みます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -163,7 +163,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "脚長50mm、溶接長さが300mmの溶接を指示している。",
-      "error_span": "脚長50mm、溶接長さが300mmの溶接を指示している。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s11"
     },
@@ -179,7 +179,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "1個の溶接長さが50mm、断続のピッチが300mmの並列溶接を指示している。",
-      "error_span": "1個の溶接長さが50mm、断続のピッチが300mmの並列溶接を指示している。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s11"
     },
@@ -187,7 +187,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "1個の溶接長さを50～300mmの範囲で、適切な長さを選択してよいことを指示している。",
-      "error_span": "1個の溶接長さを50～300mmの範囲で、適切な長さを選択してよいことを指示している。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s11"
     }
@@ -222,6 +222,27 @@
     {
       "claim": "千鳥の配置と寸法指定は原題の溶接記号に対応。",
       "source": "https://www.kentei.javada.or.jp/pdf/R07-1-B48-%E5%BB%BA%E8%A8%AD%E6%A9%9F%E6%A2%B0%E6%95%B4%E5%82%99%EF%BC%88%E5%BB%BA%E8%A8%AD%E6%A9%9F%E6%A2%B0%E6%95%B4%E5%82%99%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=9"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "table",
+      "title": "断続溶接の記号",
+      "rows": [
+        [
+          "三角形の位置",
+          "上下でずれるため千鳥"
+        ],
+        [
+          "50 mm",
+          "1箇所の長さ"
+        ],
+        [
+          "300 mm",
+          "ピッチ"
+        ]
+      ]
     }
   ]
 }

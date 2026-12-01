@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。5オームです。",
+      "say": "正解は、はです。エーとビーの間は五オームです。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "3オームと6オームの並列部分は、3かける6を、3足す6で割ります。18を9で割ると2オームです。そこへ直列の3オームを足して、5オームになります。",
+      "say": "選択肢、ハ。五オームです。条件は、入口側に三オームが一つ、その先で三オームと六オームが並列です。並列は二つの積を和で割ります。十八を九で割るので二オームです。最後に、入口側の三オームを足して五オームです。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "並列部分を一つの抵抗に置き換えてから、直列の抵抗を足します。",
+      "say": "枝分かれした部分を先に一つの抵抗に置き換え、それから一本道の抵抗を足します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -162,7 +162,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "1Ω",
-      "error_span": "1Ω",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s11"
     },
@@ -170,7 +170,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "3Ω",
-      "error_span": "3Ω",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s11"
     },
@@ -186,7 +186,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "7Ω",
-      "error_span": "7Ω",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s11"
     }
@@ -226,6 +226,34 @@
     {
       "claim": "合成抵抗は、原題の抵抗の値と直列・並列の接続から計算。",
       "source": "https://www.kentei.javada.or.jp/pdf/R07-1-B48-%E5%BB%BA%E8%A8%AD%E6%A9%9F%E6%A2%B0%E6%95%B4%E5%82%99%EF%BC%88%E5%BB%BA%E8%A8%AD%E6%A9%9F%E6%A2%B0%E6%95%B4%E5%82%99%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=9"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "calc",
+      "title": "並列から先にまとめる",
+      "rows": [
+        [
+          "並列の2本",
+          "(3 × 6) ÷ (3 + 6) = 2 Ω"
+        ],
+        [
+          "直列を加える",
+          "3 + 2 = 5 Ω"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "3 Ω",
+          "入口側の直列抵抗"
+        ],
+        [
+          "3 Ω・6 Ω",
+          "並列の2本"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

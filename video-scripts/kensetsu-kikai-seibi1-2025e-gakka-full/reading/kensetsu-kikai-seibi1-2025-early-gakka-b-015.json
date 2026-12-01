@@ -113,7 +113,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。窒化を高温で行うためひずみが大きいという記述です。",
+      "say": "正解は、ろです。窒化は比較的低温で行い、変形を小さくしやすい処理です。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "窒化は比較的低い温度で行い、焼入れのような急冷を要しません。高温で処理するためひずみが大きい、という説明は適切でありません。",
+      "say": "選択肢、ロ。窒化は高温で行い、ひずみが大きいという内容です。窒化では表面に窒素を入り込ませます。比較的低温で行い、急冷もいらないため、変形を小さく抑えやすくなります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。表面に炭素を浸透させる処理の説明です。表面硬化にはその後の焼入れ条件も関係する。",
+      "say": "選択肢、イ。浸炭剤の中で鋼を熱するという内容です。鋼の表面に炭素を入り込ませます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。火炎で表面を加熱し、急冷して表面を硬化させる。",
+      "say": "選択肢、ハ。炎で熱して水で急冷するという内容です。炎焼入れは、主に表面だけを硬くします。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。電磁誘導によって表面を急速に加熱し、焼入れする方法です。",
+      "say": "選択肢、ニ。コイルに高い周波数の電流を流し、表面を熱して急冷するという内容です。電磁誘導を使う焼入れです。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "窒化は、鋼の表面を硬くする際に、ひずみを抑えやすい方式です。",
+      "say": "表面に元素を加える処理と、表面を熱して急冷する処理を分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -182,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "炎焼入れ法は、酸素・アセチレンガス火炎等で急激に熱し、水で急冷する操作をいう。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -190,8 +190,38 @@
       "verdict": "incorrect",
       "judgement_span": "高周波焼入れ法は、コイルの中に置き、周波数の高い交流電流を通し、表面を急激に加熱した後、急冷する操作をいう。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "term_list",
+      "title": "鋼材の表面硬化",
+      "rows": [
+        [
+          "窒化",
+          "表面へ窒素を入れる"
+        ],
+        [
+          "浸炭",
+          "表面へ炭素を入れる"
+        ],
+        [
+          "炎焼入れ",
+          "火炎で加熱して急冷"
+        ],
+        [
+          "高周波焼入れ",
+          "電磁誘導で加熱して急冷"
+        ]
+      ]
     }
   ]
 }

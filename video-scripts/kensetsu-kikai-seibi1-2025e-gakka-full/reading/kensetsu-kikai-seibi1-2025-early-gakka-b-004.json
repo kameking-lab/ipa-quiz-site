@@ -113,7 +113,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。平均有効圧力と発生馬力が増加するという記述です。",
+      "say": "正解は、にです。ノックを起こすと馬力が上がるという説明は適切ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "着火が遅れ、たまった燃料が急激に燃えると、圧力が急に上がって振動を生じます。平均有効圧力や馬力が増加する効果として説明するのは適切でありません。",
+      "say": "選択肢、ニ。平均有効圧力と馬力が増えるという内容です。ノックでは燃料が一気に燃え、圧力が急に上がります。その瞬間の高い圧力と、エンジンが平均して生む力は別です。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。急激な燃焼で圧力上昇が大きくなり、振動や打撃音を生じる。",
+      "say": "選択肢、イ。燃焼の最高圧力と振動が増えるという内容です。瞬間的な強い力が機械を揺らします。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。着火遅れ中に燃料がたまり、その後に急激な燃焼を起こすことがある。",
+      "say": "選択肢、ロ。着火の遅れです。火がつくまでに燃料がたまり、その後にまとめて燃える場合があります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。異常な燃焼に伴って煙などの不調が現れることがある。",
+      "say": "選択肢、ハ。不完全燃焼で煙が出るという内容です。燃料が十分に燃えず、煙として表れることがあります。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "急激な圧力上昇によるノックと、正常に得られる出力は区別します。",
+      "say": "急な圧力の上昇は異常な燃え方です。馬力が増えたと判断する根拠にはなりません。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -166,7 +166,7 @@
       "verdict": "incorrect",
       "judgement_span": "燃焼最高圧力が高くなり、機械の振動が増大する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
@@ -174,7 +174,7 @@
       "verdict": "incorrect",
       "judgement_span": "着火遅れが生じている可能性がある。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -182,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "燃焼が不完全になり、煙が出る。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
     },
     {
@@ -192,6 +192,32 @@
       "error_span": "平均有効圧力は増大し、発生馬力も増加する。",
       "reason_mode": "detailed",
       "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "steps",
+      "title": "ディーゼルノックの流れ",
+      "rows": [
+        [
+          "着火遅れ",
+          "燃料がたまる"
+        ],
+        [
+          "急燃焼",
+          "圧力が急上昇"
+        ],
+        [
+          "観察",
+          "打撃音や振動が出る"
+        ]
+      ]
     }
   ]
 }

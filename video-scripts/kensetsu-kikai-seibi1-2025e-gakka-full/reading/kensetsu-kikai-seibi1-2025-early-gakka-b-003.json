@@ -113,7 +113,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。上部ローラがトラクタの重量を履帯上に分布させるという記述です。",
+      "say": "正解は、ろです。車体の重さを分けて受けるのは下部ローラです。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "トラクタの重量を地面側の履帯に分散させるのは下部ローラです。上部ローラの役割に置き換えた説明が不適切です。",
+      "say": "選択肢、ロ。上部ローラに車体の重さを履帯へ分散させる働きがある、という内容です。履帯は車体を走らせる帯です。上部ローラは上を通る帯を支え、車体の重みは地面側の下部ローラが受けます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。遊動輪の前後移動により履帯の張りを調整し、ばねとともに衝撃を逃がす。",
+      "say": "選択肢、ハ。遊動輪が前後に動くという内容です。帯の張りを調整し、衝撃が入ったときには動いて力を逃がします。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。片側の駆動を切り、ブレーキを作用させて小さく旋回する方式がある。",
+      "say": "選択肢、イ。操向クラッチに急旋回用のブレーキを持つ方式です。片側の動力を切り、走行を抑えて旋回します。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。左右のトラックフレームへの荷重配分を助ける部材です。",
+      "say": "選択肢、ニ。イコライザバーで左右の荷重をそろえるという内容です。左右の走行枠にかかる重みの偏りを小さくします。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "下部ローラは機体の荷重を受け、上部ローラは戻り側の履帯を支えます。",
+      "say": "上のローラは帯を支え、下のローラは車体の重みを地面側へ伝えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -166,7 +166,7 @@
       "verdict": "incorrect",
       "judgement_span": "操向クラッチには、急旋回するために外部から締め付ける方式のブレーキが付いている機構のものもある。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -190,8 +190,30 @@
       "verdict": "incorrect",
       "judgement_span": "イコライザバーは、走行により生ずる衝撃を緩衝し、左右のトラックフレームにかかる荷重を均等にする役割をもつ。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "上部と下部のローラ",
+      "rows": [
+        [
+          "上部",
+          "上を通る履帯を支える"
+        ],
+        [
+          "下部",
+          "車体の重みを下の履帯へ分ける"
+        ]
+      ]
     }
   ]
 }

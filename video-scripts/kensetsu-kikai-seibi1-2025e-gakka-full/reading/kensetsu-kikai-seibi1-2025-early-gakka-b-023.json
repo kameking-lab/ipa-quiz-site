@@ -113,7 +113,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。周波数が低下すると電動機の速度が増大するという記述です。",
+      "say": "正解は、ろです。周波数を下げると、回る速さは下がります。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "極数が一定なら、同期速度は周波数に比例します。周波数が下がると電動機が速くなるという説明は、増減の向きが逆です。",
+      "say": "選択肢、ロ。周波数を下げると電動機が速くなるという内容です。周波数は、電気の変化が一秒に何回あるかです。モーターを回す磁界の回転は、極の数が同じなら周波数と一緒に下がります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。欠相により過大な電流が流れるなどして焼損につながるため、保護が必要です。",
+      "say": "選択肢、ニ。ヒューズが切れて一相が欠ける場合です。残る相に無理な電流が流れて、熱で傷むことがあります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。始動トルクは電圧低下の影響を強く受け、始動しにくくなる。",
+      "say": "選択肢、イ。電圧が低いと始動する力が減るという内容です。回し始める力が足りず、動き出しにくくなります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。相間の不平衡で電流が偏り、発熱が増える。",
+      "say": "選択肢、ハ。各相の電圧がそろわない場合です。電流に偏りが生じ、発熱を増やす原因になります。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "周波数が下がると同期速度が下がり、電動機の回転速度も下がります。",
+      "say": "周波数は回転の速さに関わります。電圧の低下や相の偏りは力や発熱にも関わります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -166,7 +166,7 @@
       "verdict": "incorrect",
       "judgement_span": "電源電圧が低下すると始動トルクは著しく減少する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -182,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "電源の各相電圧が不平衡になれば、電流は増加し、過熱の原因となる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
     },
     {
@@ -192,6 +192,32 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "3相誘導電動機と電源",
+      "rows": [
+        [
+          "周波数の低下",
+          "回転速度が下がる"
+        ],
+        [
+          "電圧の低下",
+          "始動トルクが下がる"
+        ],
+        [
+          "不平衡・欠相",
+          "発熱のおそれ"
+        ]
+      ]
     }
   ]
 }

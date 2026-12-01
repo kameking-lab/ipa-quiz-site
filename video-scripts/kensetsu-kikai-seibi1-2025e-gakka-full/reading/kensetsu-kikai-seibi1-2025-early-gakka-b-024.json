@@ -113,7 +113,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。平形といしの側面でたがねを研削するという記述です。",
+      "say": "正解は、はです。側面用でない平形といしの側面は使いません。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "側面での使用を目的としていない平形といしで側面研削をすると、破損や飛散のおそれがあります。これをたがねの研削に使うという選択肢が不適切です。",
+      "say": "選択肢、ハ。平形といしの側面でたがねを削るという内容です。外周を使うためのといしを横から押すと、想定外の力がかかって割れ、飛び散る危険があります。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。作業開始前には1分以上の試運転を行う。",
+      "say": "選択肢、イ。その日の作業を始める前に一分以上の試運転です。回り方に異常がないかを確認します。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。交換時は3分以上の試運転を行い、異常がないことを確認する。",
+      "say": "選択肢、ロ。交換後に三分以上の試運転です。交換後は取り付けた状態も確認するので、時間が長くなります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。万一の破損に備え、飛散方向を避けた安全な位置で確認する。",
+      "say": "選択肢、ニ。飛散する方向に立たないという内容です。万一割れても飛んだ破片を受けにくい場所から点検します。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "といしの使用面を守り、試運転中は飛散方向を避けます。",
+      "say": "といしの使える面を守り、作業前と交換後に決められた時間の試運転を行います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -166,7 +166,7 @@
       "verdict": "incorrect",
       "judgement_span": "研削といしについては、その日の作業を開始する前には1分以上試運転を行う。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
@@ -174,7 +174,7 @@
       "verdict": "incorrect",
       "judgement_span": "研削といしを取り替えたので、3分以上試運転を行う。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -190,7 +190,7 @@
       "verdict": "incorrect",
       "judgement_span": "試運転中は、研削といしが破壊して飛散する方向に位置することを避ける。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
     }
   ],
@@ -198,6 +198,32 @@
     {
       "claim": "研削といしの試運転と側面の使用制限は労働安全衛生規則第118条・第119条。",
       "source": "https://laws.e-gov.go.jp/law/347M50002000032#Mp-At_118"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "研削といしの試運転",
+      "rows": [
+        [
+          "その日の作業前",
+          "1分以上"
+        ],
+        [
+          "交換後",
+          "3分以上"
+        ],
+        [
+          "確認時の位置",
+          "飛散方向を避ける"
+        ]
+      ]
     }
   ]
 }

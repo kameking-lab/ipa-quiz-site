@@ -113,7 +113,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。せん断応力とせん断ひずみの比例定数を、たて弾性係数とする記述です。",
+      "say": "正解は、はです。せん断応力とせん断ひずみを結ぶのは横弾性係数です。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "せん断応力をせん断ひずみで割った量は横弾性係数です。縦弾性係数は、引張りなどの垂直応力と縦方向のひずみの関係を表します。",
+      "say": "選択肢、ハ。せん断の比例定数をたて弾性係数と呼ぶという内容です。せん断とは、隣の層を横にずらすような力のかかり方です。この力とずれ方を結ぶのは横弾性係数です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。細長い部材では、材料自体の圧縮破壊に至る前に横に曲がる座屈が起こる。",
+      "say": "選択肢、ニ。細長い棒を押すと途中で曲がるという内容です。棒の材質がつぶれる前に形を失う現象を座屈と呼びます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。内部に作用する力を面積当たりで示す量が応力です。",
+      "say": "選択肢、イ。内側に働く力を面積当たりで表す応力です。力が同じでも支える面が狭ければ大きくなります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。軸方向ひずみは長さの変化量を元の長さで割って表す。",
+      "say": "選択肢、ロ。伸びなどの変化量を元の長さで割るひずみです。元の長さに対してどれだけ変形したかを表します。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "縦方向に引く場合と、面に沿ってずらす場合では、弾性係数が異なります。",
+      "say": "ずらす力に対する変形は横弾性係数で、引張りや圧縮で長さが変わるときは縦弾性係数で考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -166,7 +166,7 @@
       "verdict": "incorrect",
       "judgement_span": "物体が荷重を受けたとき、それに応じて内部に生じる単位面積あたりの力を応力という。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -174,7 +174,7 @@
       "verdict": "incorrect",
       "judgement_span": "荷重が作用して、材料の長さが変形したとき、元の長さに対する変形量の割合をひずみという。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
     },
     {
@@ -192,6 +192,28 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "変形の方向と弾性係数",
+      "rows": [
+        [
+          "縦弾性係数",
+          "引張りや圧縮による長さの変化"
+        ],
+        [
+          "横弾性係数",
+          "層をずらす力による変形"
+        ]
+      ]
     }
   ]
 }
