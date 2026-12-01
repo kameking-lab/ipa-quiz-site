@@ -1,0 +1,271 @@
+{
+  "question_id": "kojo-bankin2-2024-early-gakka-b-006",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-1-B25-%E5%B7%A5%E5%A0%B4%E6%9D%BF%E9%87%91%EF%BC%88%E6%9B%B2%E3%81%92%E6%9D%BF%E9%87%91%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=5",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-1-B25-%E5%B7%A5%E5%A0%B4%E6%9D%BF%E9%87%91%EF%BC%88%E6%9B%B2%E3%81%92%E6%9D%BF%E9%87%91%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "文中の(　)内に当てはまる語句として、適切なものはどれか。\n不良を内容別に分類して、不良数の多い順に並べて累積和を示した下図のような管理図を(　)と呼ぶ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "特性要因図"
+      },
+      {
+        "label_official": "ロ",
+        "text": "散布図"
+      },
+      {
+        "label_official": "ハ",
+        "text": "ヒストグラム"
+      },
+      {
+        "label_official": "ニ",
+        "text": "パレート図"
+      }
+    ],
+    "answer_official_label": "ニ"
+  },
+  "ask": {
+    "text": "不良件数を整理する図で、適切ものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q31.title01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問31。不良件数を整理する図。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q31.figure_notice01",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q31.prompt01",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "文中の空欄内に当てはまる語句として、適切なものはどれか。。不良を内容別に分類して、不良数の多い順に並べて累積和を示した問題に示された図のような管理図を空欄と呼ぶ。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q31.figure_overview01",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "不良の種類ごとの件数を棒で示し、左から右へ棒が低くなります。棒の上の折れ線は、左から右に上がり、最後に100パーセントに達します。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q31.choice01",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、特性要因図。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q31.choice02",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ、散布図。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q31.choice03",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ、ヒストグラム。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q31.choice04",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ、パレート図。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "q31.ask01",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "不良件数を整理する図で、適切ものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q31.reveal01",
+      "role": "reveal",
+      "source_ref": "choices[ニ]",
+      "say": "正解はニ。答えの選択肢は、パレート図。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "q31.reason01",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニは、パレート図、という内容でした。パレート図は、項目を件数の多い順に並べ、累計も示す図です。不良の項目を件数順に棒で表し、累積比率を折れ線で示す図です。重点的に改善する項目を見つけます。",
+      "transform_codes": [],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "q31.reason02",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、特性要因図、という内容でした。特性要因図は原因と結果の関係を系統的に整理する図です。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q31.reason03",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロは、散布図、という内容でした。散布図は二つの変量を点で表して関係を見る図です。",
+      "transform_codes": [],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q31.reason04",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハは、ヒストグラム、という内容でした。ヒストグラムは、数値を範囲ごとに分け、個数を柱で表す図です。ヒストグラムは測定値を区間に分け、分布を見る図です。",
+      "transform_codes": [],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q31.summary01",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "不良の項目を件数順に棒で表し、累積比率を折れ線で示す図です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "特性要因図",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q31.reason02"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "散布図",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q31.reason03"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "ヒストグラム",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q31.reason04"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "correct",
+      "judgement_span": "パレート図",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q31.reason01"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/kojo-bankin2/2024-early-b-006.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q31.reason01",
+        "q31.reason02",
+        "q31.reason03",
+        "q31.reason04"
+      ],
+      "kind": "compare",
+      "title": "不良件数を整理する図",
+      "rows": [
+        [
+          "イ",
+          "特性要因図"
+        ],
+        [
+          "ロ",
+          "散布図"
+        ],
+        [
+          "ハ",
+          "ヒストグラム"
+        ],
+        [
+          "ニ",
+          "パレート図"
+        ]
+      ],
+      "active": {
+        "q31.reason01": 3,
+        "q31.reason02": 0,
+        "q31.reason03": 1,
+        "q31.reason04": 2
+      }
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "( )",
+      "meaning": "穴埋めの空欄",
+      "reading": "空欄"
+    }
+  ]
+}

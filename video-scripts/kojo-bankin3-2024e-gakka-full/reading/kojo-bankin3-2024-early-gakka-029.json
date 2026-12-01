@@ -1,0 +1,155 @@
+{
+  "question_id": "kojo-bankin3-2024-early-gakka-029",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-1-D12-%E5%B7%A5%E5%A0%B4%E6%9D%BF%E9%87%91%EF%BC%88%E6%9B%B2%E3%81%92%E6%9D%BF%E9%87%91%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-1-D12-%E5%B7%A5%E5%A0%B4%E6%9D%BF%E9%87%91%EF%BC%88%E6%9B%B2%E3%81%92%E6%9D%BF%E9%87%91%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "絞り加工における板取りは、一般に、素板（ブランク）の面積が完成品の表面積と等しいと仮定して計算又は展開法による作図によって求める。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "絞り加工の板取りの記述は正しいですか。まるか、ばつか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q29.title01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問29。絞り加工の板取り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q29.prompt01",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "絞り加工における板取りは、一般に、素板、ブランク、の面積が完成品の表面積と等しいと仮定して計算又は展開法による作図によって求める。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q29.choice01",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる、正しい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q29.choice02",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ、誤り。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q29.ask01",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "絞り加工の板取りの記述は正しいですか。まるか、ばつか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q29.reveal01",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる。この記述は正しいです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q29.reason01",
+      "role": "reason",
+      "source_ref": "choices[○]",
+      "say": "まるです。問題文は、加工前の板と完成品の表面積が等しいと仮定する、という内容でした。絞りでは、平らな板を容器のような形に変えます。大まかな板取りでは、厚みの変化を小さいと考えます。仕上がる面に必要な面積を足し、その面積を持つ板を選びます。",
+      "transform_codes": [],
+      "choice_label": "○"
+    },
+    {
+      "id": "q29.summary01",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "板取りの出発点は、仕上がる面の面積から元の板を見積もることです。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "絞り加工における板取りは、一般に、素板（ブランク）の面積が完成品の表面積と等しいと仮定して計算又は展開法による作図によって求める。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q29.reason01"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "絞り加工における板取りは、一般に、素板（ブランク）の面積が完成品の表面積と等しいと仮定して計算又は展開法による作図によって求める。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q29.reason01"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q29.reason01",
+      "kind": "steps",
+      "title": "面積から素板を見積もる",
+      "rows": [
+        [
+          "完成品",
+          "各面を足して面積を求める"
+        ],
+        [
+          "加工前",
+          "同じ面積の板を考える"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "真偽法の公式記号",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "真偽法の公式記号",
+      "reading": "ばつ"
+    }
+  ]
+}

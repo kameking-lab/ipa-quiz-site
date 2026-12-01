@@ -1,0 +1,150 @@
+{
+  "question_id": "kogyo-hoso2-2023-late-gakka-a-004",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-2-B69-%E5%B7%A5%E6%A5%AD%E5%8C%85%E8%A3%85%EF%BC%88%E5%B7%A5%E6%A5%AD%E5%8C%85%E8%A3%85%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-2-B69-%E5%B7%A5%E6%A5%AD%E5%8C%85%E8%A3%85%EF%BC%88%E5%B7%A5%E6%A5%AD%E5%8C%85%E8%A3%85%E4%BD%9C%E6%A5%AD%EF%BC%89-%EF%BC%92%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "日本産業規格（JIS）によれば、枠組箱とは、枠組部材を用いて組み立てた箱で、一般に、内容品質量500kg以上の包装に用いるものをいう。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "日本産業規格（JIS）に照らし、枠組箱の用途の記述は正しいですか。まるか、ばつか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q4.title01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。枠組箱の用途。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.prompt01",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "日本産業規格、ジス、によれば、枠組箱とは、枠組部材を用いて組み立てた箱で、一般に、内容品質量500キログラム以上の包装に用いるものをいう。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.choice01",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる、正しい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q4.choice02",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ、誤り。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q4.ask01",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "日本産業規格、ジス、に照らし、枠組箱の用途の記述は正しいですか。まるか、ばつか。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.reveal01",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる。この記述は正しいです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q4.reason01",
+      "role": "reason",
+      "source_ref": "choices[○]",
+      "say": "まるです。問題文は、枠組部材で組む木箱は一般に内容品質量500キログラム以上の包装に使う、という内容でした。枠組箱は、木の枠で強度を出す木箱です。枠組箱は枠組部材を組み立てて荷重を支える構造です。設問の一般的な用途と内容品質量の記述は、公式正答で正しいとされています。",
+      "transform_codes": [],
+      "choice_label": "○"
+    },
+    {
+      "id": "q4.summary01",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "枠組箱は枠組部材を組み立てて荷重を支える構造です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "日本産業規格（JIS）によれば、枠組箱とは、枠組部材を用いて組み立てた箱で、一般に、内容品質量500kg以上の包装に用いるものをいう。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q4.reason01"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "日本産業規格（JIS）によれば、枠組箱とは、枠組部材を用いて組み立てた箱で、一般に、内容品質量500kg以上の包装に用いるものをいう。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q4.reason01"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "JIS",
+      "meaning": "単位・記号・略語の読み",
+      "reading": "ジス"
+    },
+    {
+      "literal": "kg",
+      "meaning": "単位",
+      "reading": "キログラム"
+    },
+    {
+      "literal": "○",
+      "meaning": "真偽法の公式記号",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "真偽法の公式記号",
+      "reading": "ばつ"
+    }
+  ]
+}

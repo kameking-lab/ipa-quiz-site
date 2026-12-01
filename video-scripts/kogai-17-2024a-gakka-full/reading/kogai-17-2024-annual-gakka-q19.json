@@ -1,0 +1,332 @@
+{
+  "question_id": "kogai-17-2024-annual-gakka-q19",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://web.archive.org/web/20250214035211id_/https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R06_17.pdf",
+    "answer_url": "https://web.archive.org/web/20250214050321id_/https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR06.pdf"
+  },
+  "original": {
+    "prompt": "セメント製造工程のSOₓ対策に関する記述中，（ア）〜（ウ）の空欄の中に挿入すべき語句の組合せとして，正しいものはどれか。",
+    "conditions": [
+      "セメント製造工程で発生した二酸化硫黄（SO₂）は，温度領域400〜1000℃の空欄アにおいて，セメント原料中の空欄イなどと反応し吸着されることで，空欄ウ％程度が脱硫される。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ロータリーキルン　石灰石　80〜90"
+      },
+      {
+        "label_official": "2",
+        "text": "ロータリーキルン　活性炭　80〜90"
+      },
+      {
+        "label_official": "3",
+        "text": "ロータリーキルン　石灰石　97〜99"
+      },
+      {
+        "label_official": "4",
+        "text": "プレヒーター部　活性炭　97〜99"
+      },
+      {
+        "label_official": "5",
+        "text": "プレヒーター部　石灰石　97〜99"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "セメント製造工程の脱硫で、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q19.title01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。セメント製造工程の脱硫。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.prompt01",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "セメント製造工程の硫黄酸化物対策に関する記述中、空欄アから空欄ウの空欄の中に挿入すべき語句の組合せとして、正しいものはどれか。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.condition01",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "セメント製造工程で発生した二酸化硫黄、二酸化硫黄、は、温度領域400から1000度の空欄アにおいて、セメント原料中の空欄イなどと反応し吸着されることで、空欄ウパーセント程度が脱硫される。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.choice01",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、空欄アは、ロータリーキルン。空欄イは、石灰石。空欄ウは、80から90パーセント。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q19.choice02",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、空欄アは、ロータリーキルン。空欄イは、活性炭。空欄ウは、80から90パーセント。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q19.choice03",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、空欄アは、ロータリーキルン。空欄イは、石灰石。空欄ウは、97から99パーセント。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q19.choice04",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、空欄アは、プレヒーター部。空欄イは、活性炭。空欄ウは、97から99パーセント。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q19.choice05",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、空欄アは、プレヒーター部。空欄イは、石灰石。空欄ウは、97から99パーセント。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q19.ask01",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "セメント製造工程の脱硫で、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.reveal01",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。答えの選択肢は、空欄アは、プレヒーター部。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q19.reason01",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、空欄アは、プレヒーター部、という内容でした。吸着は、粒などの表面に物質がくっつくことです。プレヒーターを通る排ガスが石灰石などに接触し、二酸化硫黄が反応、吸着されます。設問の目安は97から99パーセントです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q19.reason02",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、空欄アは、ロータリーキルン、という内容でした。脱硫は、硫黄を含むものを取り除くことです。主に二酸化硫黄が原料に取り込まれるのはプレヒーター部です。石灰石は合っていますが、場所と脱硫割合が一致しません。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q19.reason03",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、空欄アは、ロータリーキルン、という内容でした。活性炭は、表面に細かな穴が多く、物質が付きやすい炭です。活性炭を別途使う説明ではなく、石灰石などの原料自体がプレヒーターで二酸化硫黄を取り込みます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q19.reason04",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、空欄アは、ロータリーキルン、という内容でした。原料の石灰石と97から99パーセントという値は合っています。原料が排ガスに接触して脱硫する主な部位はプレヒーターです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q19.reason05",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、空欄アは、プレヒーター部、という内容でした。プレヒーターと97から99パーセントは合っていますが、反応、吸着に寄与するのは活性炭ではなく石灰石などの原料です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q19.summary01",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "プレヒーターを通る排ガスが石灰石などに接触し、二酸化硫黄が反応、吸着されます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ロータリーキルン　石灰石　80〜90",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q19.reason02"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ロータリーキルン　活性炭　80〜90",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q19.reason03"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ロータリーキルン　石灰石　97〜99",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q19.reason04"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "プレヒーター部　活性炭　97〜99",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q19.reason05"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "プレヒーター部　石灰石　97〜99",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q19.reason01"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q19.reason01",
+        "q19.reason02",
+        "q19.reason03",
+        "q19.reason04",
+        "q19.reason05"
+      ],
+      "kind": "compare",
+      "title": "セメント製造工程の脱硫",
+      "rows": [
+        [
+          "1番",
+          "ロータリーキルン 石灰石 80〜90"
+        ],
+        [
+          "2番",
+          "ロータリーキルン 活性炭 80〜90"
+        ],
+        [
+          "3番",
+          "ロータリーキルン 石灰石 97〜99"
+        ],
+        [
+          "4番",
+          "プレヒーター部 活性炭 97〜99"
+        ],
+        [
+          "5番",
+          "プレヒーター部 石灰石 97〜99"
+        ]
+      ],
+      "active": {
+        "q19.reason01": 4,
+        "q19.reason02": 0,
+        "q19.reason03": 1,
+        "q19.reason04": 2,
+        "q19.reason05": 3
+      }
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "SOₓ",
+      "meaning": "単位・記号・略語の読み",
+      "reading": "硫黄酸化物"
+    },
+    {
+      "literal": "〜",
+      "meaning": "数値の範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "(ア)",
+      "meaning": "穴埋めのラベル",
+      "reading": "空欄ア"
+    },
+    {
+      "literal": "(ウ)",
+      "meaning": "穴埋めのラベル",
+      "reading": "空欄ウ"
+    },
+    {
+      "literal": "SO₂",
+      "meaning": "単位・記号・略語の読み",
+      "reading": "二酸化硫黄"
+    },
+    {
+      "literal": "℃",
+      "meaning": "単位・記号・略語の読み",
+      "reading": "度"
+    },
+    {
+      "literal": "%",
+      "meaning": "単位・記号・略語の読み",
+      "reading": "パーセント"
+    }
+  ]
+}

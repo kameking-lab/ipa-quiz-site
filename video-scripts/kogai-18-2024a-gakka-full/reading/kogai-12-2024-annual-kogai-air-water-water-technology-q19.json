@@ -1,0 +1,227 @@
+{
+  "question_id": "kogai-12-2024-annual-kogai-air-water-water-technology-q19",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R06_18.pdf#page=10",
+    "answer_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR06.pdf"
+  },
+  "original": {
+    "prompt": "開放循環式冷却水系が運転されている時の濃縮倍数が3 のとき、蒸発水量割合が1.0 ％、飛散水量割合が0.2 ％とすると、ブロー水量割合（％）はいくらになるか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "0.3"
+      },
+      {
+        "label_official": "2",
+        "text": "0.6"
+      },
+      {
+        "label_official": "3",
+        "text": "1.0"
+      },
+      {
+        "label_official": "4",
+        "text": "2.0"
+      },
+      {
+        "label_official": "5",
+        "text": "3.0"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "冷却水のブロー水量に当てはまるものを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q19.title01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。冷却水のブロー水量。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.prompt01",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "開放循環式冷却水系が運転されている時の濃縮倍数が3のとき、蒸発水量割合が1点ゼロパーセント、飛散水量割合が0点にパーセントとすると、ブロー水量割合、パーセント、はいくらになるか。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.choice01",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、0点さんパーセント。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q19.choice02",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、0点ろくパーセント。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q19.choice03",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、1点ゼロパーセント。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q19.choice04",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、2点ゼロパーセント。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q19.choice05",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、3点ゼロパーセント。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q19.ask01",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "冷却水のブロー水量に当てはまるものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.reveal01",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。答えの選択肢は、0点さんパーセント。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q19.reason01",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、0点さんパーセントでした。条件は濃縮倍数3、蒸発1点ゼロパーセント、飛散0点にパーセントです。蒸発時には溶けた塩類が残り、飛散時には水滴に入ったまま外に出ます。濃縮倍数から1を引いた2で蒸発量を割ると、塩を伴って出る水は合わせて0点ごパーセントです。そこから飛散の0点にを引くと、管理のために抜くブロー水は0点さんパーセントです。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "q19.summary01",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ブロー水量を求めるときは、塩を伴う水の合計から飛散を引きます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "0.3",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q19.reason01"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "0.6",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q19.reason01"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "1.0",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q19.reason01"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "2.0",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q19.reason01"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "3.0",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q19.reason01"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q19.reason01",
+      "kind": "calc",
+      "title": "冷却水のブロー水量",
+      "rows": [
+        [
+          "塩類を伴う排出",
+          "1.0 ÷ (3 − 1) = 0.5%"
+        ],
+        [
+          "ブロー水量",
+          "0.5 − 0.2 = 0.3%"
+        ]
+      ],
+      "pinned_numbers": [
+        "濃縮倍数 3",
+        "蒸発量 1.0%",
+        "飛散量 0.2%"
+      ],
+      "progressive": true,
+      "caption": "ブロー水量を求めるときは、塩を伴う水の合計から飛散を引きます"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "単位・記号・略語の読み",
+      "reading": "パーセント"
+    }
+  ]
+}

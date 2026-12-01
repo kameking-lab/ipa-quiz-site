@@ -1,0 +1,165 @@
+{
+  "question_id": "kojo-bankin3-2023-early-gakka-021",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-1-D12-%E5%B7%A5%E5%A0%B4%E6%9D%BF%E9%87%91%EF%BC%88%E6%9B%B2%E3%81%92%E6%9D%BF%E9%87%91%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-1-D12-%E5%B7%A5%E5%A0%B4%E6%9D%BF%E9%87%91%EF%BC%88%E6%9B%B2%E3%81%92%E6%9D%BF%E9%87%91%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "労働安全衛生法関係法令によれば、事業者は、ボール盤、面取り盤等の回転する刃物に作業中の労働者の手が巻き込まれるおそれのあるときは、当該労働者に手袋を使用させてはならない。また、労働者も手袋の使用を禁止されたときは、これを使用してはならないと規定されている。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "労働安全衛生法関係法令に照らし、回転刃物と手袋の記述は正しいですか。まるか、ばつか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q21.title01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。回転刃物と手袋。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.prompt01",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "労働安全衛生法関係法令によれば、事業者は、ボール盤、面取り盤等の回転する刃物に作業中の労働者の手が巻き込まれるおそれのあるときは、当該労働者に手袋を使用させてはならない。また、労働者も手袋の使用を禁止されたときは、これを使用してはならないと規定されている。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.choice01",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる、正しい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q21.choice02",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ、誤り。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q21.ask01",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "労働安全衛生法関係法令に照らし、回転刃物と手袋の記述は正しいですか。まるか、ばつか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.reveal01",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる。この記述は正しいです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q21.reason01",
+      "role": "reason",
+      "source_ref": "choices[○]",
+      "say": "まるです。問題文は、手が巻き込まれるおそれがあるときは手袋を使用してはならない、という内容でした。回転する刃に手袋が引っかかると、布だけでなく手も引き込まれます。この危険がある場合、事業者は手袋を使用させてはなりません。禁止された労働者も手袋を使用してはなりません。",
+      "transform_codes": [],
+      "choice_label": "○"
+    },
+    {
+      "id": "q21.summary01",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "回転する刃への巻き込みのおそれが、手袋の使用を禁じる条件です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "労働安全衛生法関係法令によれば、事業者は、ボール盤、面取り盤等の回転する刃物に作業中の労働者の手が巻き込まれるおそれのあるときは、当該労働者に手袋を使用させてはならない。また、労働者も手袋の使用を禁止されたときは、これを使用してはならないと規定されている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q21.reason01"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "労働安全衛生法関係法令によれば、事業者は、ボール盤、面取り盤等の回転する刃物に作業中の労働者の手が巻き込まれるおそれのあるときは、当該労働者に手袋を使用させてはならない。また、労働者も手袋の使用を禁止されたときは、これを使用してはならないと規定されている。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q21.reason01"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q21.reason01",
+      "kind": "steps",
+      "title": "回転刃物の巻き込み防止",
+      "rows": [
+        [
+          "条件",
+          "手が巻き込まれるおそれ"
+        ],
+        [
+          "事業者",
+          "手袋を使用させない"
+        ],
+        [
+          "労働者",
+          "禁止された手袋を使わない"
+        ]
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "回転刃物に手が巻き込まれるおそれがある作業での手袋の使用禁止",
+      "source": "https://laws.e-gov.go.jp/law/347M50002000032#Mp-At_111"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "真偽法の公式記号",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "真偽法の公式記号",
+      "reading": "ばつ"
+    }
+  ]
+}

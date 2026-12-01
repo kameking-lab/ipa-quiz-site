@@ -1,0 +1,343 @@
+{
+  "question_id": "kogai-17-2024-annual-gakka-q01",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://web.archive.org/web/20250214035211id_/https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R06_17.pdf",
+    "answer_url": "https://web.archive.org/web/20250214050321id_/https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR06.pdf"
+  },
+  "original": {
+    "prompt": "下記の液体燃料，固体燃料のうち，（ア）及び（イ）に示す燃料の組合せとして，正しいものはどれか。",
+    "conditions": [
+      "液体燃料：軽油，JIS 1種重油，JIS 3種重油。",
+      "固体燃料：褐炭，歴青炭，オイルコークス。",
+      "（ア）常温で動粘度が最も大きな液体燃料。",
+      "（イ）無水状態で発熱量が最も小さな固体燃料。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "軽油　褐炭"
+      },
+      {
+        "label_official": "2",
+        "text": "JIS 1種重油　歴青炭"
+      },
+      {
+        "label_official": "3",
+        "text": "JIS 1種重油　オイルコークス"
+      },
+      {
+        "label_official": "4",
+        "text": "JIS 3種重油　オイルコークス"
+      },
+      {
+        "label_official": "5",
+        "text": "JIS 3種重油　褐炭"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "液体燃料と固体燃料の正しい組合せはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q1.title01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。液体燃料と固体燃料。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.prompt01",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "下記の液体燃料、固体燃料のうち、空欄ア及び空欄イに示す燃料の組合せとして、正しいものはどれか。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.condition01",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "液体燃料、軽油、ジス1種重油、ジス3種重油。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.condition02",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "固体燃料、褐炭、歴青炭、オイルコークス。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.condition03",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "空欄ア常温で動粘度が最も大きな液体燃料。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.condition04",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "空欄イ無水状態で発熱量が最も小さな固体燃料。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.choice01",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、空欄アは、軽油。空欄イは、褐炭。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q1.choice02",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、空欄アは、ジス1種重油。空欄イは、歴青炭。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q1.choice03",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、空欄アは、ジス1種重油。空欄イは、オイルコークス。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q1.choice04",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、空欄アは、ジス3種重油。空欄イは、オイルコークス。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q1.choice05",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、空欄アは、ジス3種重油。空欄イは、褐炭。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q1.ask01",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "液体燃料と固体燃料の正しい組合せはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.reveal01",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。答えの選択肢は、空欄アは、ジス3種重油。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q1.reason01",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、空欄アは、ジス3種重油、という内容でした。動粘度は、流れにくさを密度で割った値です。最も重質な3種重油が最大の動粘度を持ち、石炭化が進んでいない褐炭が無水でも最も低発熱量です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q1.reason02",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、空欄アは、軽油、という内容でした。褐炭の発熱量は最も小さいですが、軽油は3種重油より軽質で動粘度が低くなります。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "q1.reason03",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、空欄アは、ジス1種重油、という内容でした。1種重油より3種重油の方が粘度が高く、瀝青炭は褐炭より石炭化が進んで発熱量が大きいです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q1.reason04",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、空欄アは、ジス1種重油、という内容でした。1種重油は最も高粘度ではありません。オイルコークスは残油から作る炭素分の多い固体で、低発熱量の側ではありません。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q1.reason05",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、空欄アは、ジス3種重油、という内容でした。液体の3種重油は正しいですが、石炭化の進んでいない褐炭のほうがオイルコークスより低発熱量です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q1.summary01",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "最も重質な3種重油が最大の動粘度を持ち、石炭化が進んでいない褐炭が無水でも最も低発熱量です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "軽油　褐炭",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q1.reason02"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "JIS 1種重油　歴青炭",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q1.reason03"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "JIS 1種重油　オイルコークス",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1.reason04"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "JIS 3種重油　オイルコークス",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q1.reason05"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "JIS 3種重油　褐炭",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q1.reason01"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q1.reason01",
+        "q1.reason02",
+        "q1.reason03",
+        "q1.reason04",
+        "q1.reason05"
+      ],
+      "kind": "compare",
+      "title": "液体燃料と固体燃料",
+      "rows": [
+        [
+          "1番",
+          "軽油 褐炭"
+        ],
+        [
+          "2番",
+          "JIS 1種重油 歴青炭"
+        ],
+        [
+          "3番",
+          "JIS 1種重油 オイルコークス"
+        ],
+        [
+          "4番",
+          "JIS 3種重油 オイルコークス"
+        ],
+        [
+          "5番",
+          "JIS 3種重油 褐炭"
+        ]
+      ],
+      "active": {
+        "q1.reason01": 4,
+        "q1.reason02": 0,
+        "q1.reason03": 1,
+        "q1.reason04": 2,
+        "q1.reason05": 3
+      }
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(ア)",
+      "meaning": "穴埋めのラベル",
+      "reading": "空欄ア"
+    },
+    {
+      "literal": "(イ)",
+      "meaning": "穴埋めのラベル",
+      "reading": "空欄イ"
+    },
+    {
+      "literal": "JIS",
+      "meaning": "単位・記号・略語の読み",
+      "reading": "ジス"
+    }
+  ]
+}
