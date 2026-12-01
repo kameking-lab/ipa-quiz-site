@@ -268,7 +268,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エーは傍観者的行動、ビーは協同遊び、シーは連合遊び、ディーは平行遊びの組み合わせです。",
+      "say": "正解は3番。傍観者的行動、協同遊び、連合遊び、平行遊びの順です。",
       "transform_codes": [
         "label"
       ],
@@ -278,7 +278,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エーは、他児の遊びを見て話しかけることはあるが参加しないので傍観者的行動、ア。ビーは、共通の目的に向けて話し合い、役割を分担して協力するので協同遊び、ク。シーは、道具の貸し借りや会話などのやり取りがあり一緒に遊んでいるが、役割分担や組織化はないので連合遊び、カ。",
+      "say": "エーは、砂場で他の子を見たり声をかけたりしながら、遊びには加わらない場面です。この参加の仕方を傍観者的行動と呼びます。ビーは、お化け屋敷を作るという目標を共有し、役を決めるので協同遊びです。シーは、病院ごっこで物を貸し合い、役分担を決めずに一緒に楽しむので連合遊びです。ディーは、近くで同じようにブロックで遊び、互いのやり取りはないので平行遊びです。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -290,7 +290,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ディーは、他児のそばで同じような遊びをしているが、互いのやり取りがないので平行遊び、エ、である。",
+      "say": "遊びの分類は、近さ、やり取り、共通の目標や役割分担を順に確かめます。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -303,16 +303,16 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ア　キ　オ　ウ",
-      "error_span": "ア　キ　オ　ウ",
+      "judgement_span": "キ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ア　キ　カ　ウ",
-      "error_span": "ア　キ　カ　ウ",
+      "judgement_span": "キ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -327,16 +327,16 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "イ　キ　オ　ウ",
-      "error_span": "イ　キ　オ　ウ",
+      "judgement_span": "イ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "イ　ク　カ　エ",
-      "error_span": "イ　ク　カ　エ",
+      "judgement_span": "イ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -436,6 +436,33 @@
     {
       "claim": "Aは、他児の遊びを見て話しかけることはあるが参加しないので傍観者的行動（ア）。Bは、共通の目的に向けて話し合い、役割を分担して協力するので協同遊び（ク）。Cは、道具の貸し借りや会話などのやり取りがあり一緒に遊んでいるが、役割分担や組織化はないので連合遊び（カ）。Dは、他児のそばで同じような遊びをしているが、互いのやり取りがないので平行遊び（エ）である。",
       "source": "https://www.communityplaythings.co.uk/learning-library/articles/mildred-parten-and-her-six-stages-of-play"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "パーテンの遊びの分類",
+      "rows": [
+        [
+          "傍観者的行動",
+          "遊びを見守り、加わらない"
+        ],
+        [
+          "協同遊び",
+          "共通の目的があり、役割を分ける"
+        ],
+        [
+          "連合遊び",
+          "やり取りはあり、役割分担はない"
+        ],
+        [
+          "平行遊び",
+          "同じように遊び、やり取りはない"
+        ]
+      ],
+      "progressive": true,
+      "caption": "やり取りと役割分担で見分ける"
     }
   ]
 }

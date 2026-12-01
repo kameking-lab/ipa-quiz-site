@@ -168,7 +168,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。エーはばつ、ビーはまる、シーはばつ、ディーはばつです。",
+      "say": "正解は4番。心身症を説明したビーだけが適切です。",
       "transform_codes": [
         "label",
         "format"
@@ -179,7 +179,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "エーはばつ。生後6から8か月頃の後追いやしがみつきは正常な分離不安であり、障害としての分離不安症ではない。ビーはまる。子どもの心身症は、身体症状を示す病態のうち、その発症や経過に心理社会的因子が関与するものを指す。シーはばつ。連発、伸発、難発は吃音の症状の型である。ディーはばつ。反応性アタッチメント障害は、養育者に安心や慰めを求めることがほとんどない抑制的な状態が特徴である。",
+      "say": "ビーは、心身症では体の症状が起きたり続いたりすることに、心や生活環境が関わるという記述です。例えば、学校の緊張によって繰り返す腹痛が悪化する場合があります。エーは、赤ちゃんが養育者と離れて泣くことを分離不安症としています。この時期の後追いやしがみつきには、発達の過程で生じる分離不安があります。シーは、連発型などをチックに含めています。チックは突然の動きや声が繰り返されることです。連発、伸発、難発は吃音の特徴を表す分類です。ディーは、誰にでも過度に親しげに接することを反応性アタッチメント障害の特徴としています。この障害の特徴は、苦しいときに養育者に慰めを求めにくいことです。誰にでも親しげに近づく姿は、脱抑制型対人交流障害に見られます。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -192,7 +192,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "初対面の人にもためらわず馴れ馴れしく接する様子は、脱抑制型対人交流障害の特徴である。",
+      "say": "現れる行動を具体的に確かめ、よく似た呼び名や発達上の反応を区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -204,7 +204,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "○　○　×　○",
-      "error_span": "○　○　×　○",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -212,7 +212,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "○　×　○　×",
-      "error_span": "○　×　○　×",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -220,7 +220,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "×　○　○　×",
-      "error_span": "×　○　○　×",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -236,7 +236,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "×　×　○　○",
-      "error_span": "×　×　○　○",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -310,6 +310,33 @@
     {
       "claim": "Aは×。生後6〜8か月頃の後追いやしがみつきは正常な分離不安であり、障害としての分離不安症ではない。Bは○。子どもの心身症は、身体症状を示す病態のうち、その発症や経過に心理社会的因子が関与するものを指す。Cは×。連発・伸発・難発は吃音の症状の型である。Dは×。反応性アタッチメント障害は、養育者に安心や慰めを求めることがほとんどない抑制的な状態が特徴である。初対面の人にもためらわず馴れ馴れしく接する様子は、脱抑制型対人交流障害の特徴である。",
       "source": "https://cir.nii.ac.jp/crid/1521136280662924800"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "子どもの状態と用語の対応",
+      "rows": [
+        [
+          "心身症",
+          "体の症状に心や生活環境が関わる"
+        ],
+        [
+          "乳児期の分離不安",
+          "養育者が離れると泣く・後を追う"
+        ],
+        [
+          "チックと吃音",
+          "突然の動きや声／言葉の連発など"
+        ],
+        [
+          "対人交流の特徴",
+          "慰めを求めにくい／過度に親しげ"
+        ]
+      ],
+      "progressive": true,
+      "caption": "状況や行動から用語を見分ける"
     }
   ]
 }
