@@ -103,7 +103,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。三角形の妻壁がある切妻屋根です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -114,7 +114,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "二つの屋根面が棟で合わさり、棟の両端に三角形の妻壁ができる形は、切妻屋根です。寄棟屋根は、建物の四方へ屋根面が下ります。",
+      "say": "屋根の形を寄棟と呼ぶ、という記述でした。屋根の一番上の合わせ目を棟といいます。棟から二方向に屋根面が下り、両端に三角形の壁が残る形は切妻です。寄棟では、棟の端からも屋根が下り、四方向に面ができます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -124,7 +124,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "屋根の種類は、棟からどの方向に屋根面が下るかで見分けられます。",
+      "say": "屋根面が二方向か四方向かで、切妻と寄棟を見分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -135,7 +135,7 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "寄棟屋根である",
+      "judgement_span": "寄棟屋根",
       "error_span": "寄棟屋根である",
       "reason_mode": "omitted_trivial",
       "covered_by": [
@@ -145,7 +145,7 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "寄棟屋根である",
+      "judgement_span": "寄棟屋根",
       "error_span": "寄棟屋根である",
       "reason_mode": "detailed",
       "covered_by": [
@@ -171,6 +171,23 @@
       "literal": "誤り（×）",
       "meaning": "真偽法の解答記号",
       "reading": "ばつ、誤り。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-2",
+      "kind": "compare",
+      "title": "屋根面の向き",
+      "rows": [
+        [
+          "切妻屋根",
+          "2方向。棟の両端に三角形の壁"
+        ],
+        [
+          "寄棟屋根",
+          "4方向に屋根面"
+        ]
+      ]
     }
   ]
 }
