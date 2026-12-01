@@ -1,0 +1,321 @@
+{
+  "question_id": "kyusui-2021-annual-gakka-q35",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kyuukou.or.jp/shiken/file-r03/file-r03_gakka-01.pdf",
+    "answer_url": "https://www.kyuukou.or.jp/shiken/file-r03/file-r03_seitou-num.pdf"
+  },
+  "original": {
+    "question_number": 35,
+    "prompt": "図－1 に示す給水管（口径25mm）において、ＡからＦに向かって48 L/min の水を流した場合、管路Ａ～Ｆ間の総損失水頭として、次のうち、最も近い値はどれか。",
+    "conditions": [
+      "ただし、総損失水頭は管の摩擦損失水頭と高低差のみの合計とし、水道メーター、給水用具類は配管内に無く、管の曲がりによる損失水頭は考慮しない。また、給水管の水量と動水勾配の関係は、図－2 を用いて求めるものとする。",
+      "なお、Ａ～Ｂ、Ｃ～Ｄ、Ｅ～Ｆは水平方向に、Ｂ～Ｃ、Ｄ～Ｅは鉛直方向に配管されている。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "4ｍ"
+      },
+      {
+        "label_official": "2",
+        "text": "6ｍ"
+      },
+      {
+        "label_official": "3",
+        "text": "8ｍ"
+      },
+      {
+        "label_official": "4",
+        "text": "10ｍ"
+      },
+      {
+        "label_official": "5",
+        "text": "12ｍ"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "配管の総損失水頭に最も近い値を1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q35.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問35。配管の総損失水頭。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q35.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q35.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図1 に示す給水管、口径25ミリメートル、において、エーからエフに向かって48リットル割るmin の水を流した場合、管路エーからエフ間の総損失水頭として、次のうち、最も近い値はどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q35.04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "給水管はエーからエフまで3つの水平区間と2つの上り区間でつながります。水平は順に5、7、5メートル。上りは順に1、2メートルです。もう一つの図は、口径別に水量と動水勾配の関係を示します。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q35.05",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ただし、総損失水頭は管の摩擦損失水頭と高低差のみの合計とし、水道メーター、給水用具類は配管内に無く、管の曲がりによる損失水頭は考慮しない。また、給水管の水量と動水勾配の関係は、図2 を用いて求めるものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q35.06",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "なお、エーからビー、シーからディー、イーからFは水平方向に、ビーからシー、ディーからEは鉛直方向に配管されている。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q35.07",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。4メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q35.08",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。6メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q35.09",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。8メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q35.10",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。10メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q35.11",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。12メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q35.12",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "配管の総損失水頭に最も近い値を1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q35.13",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。6メートル。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q35.14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、6メートル、という内容でした。条件は口径25ミリメートル、流量毎分48リットルです。秒当たりに直すと、48を60で割って0.8リットルです。ウエストン公式の流量図で、口径25ミリの線を使います。この条件での動水勾配は約140パーミルです。管1メートル当たり約0.14メートルの損失です。水平17メートルと上り3メートルを合わせ、管は20メートルです。20に0.14を掛けて摩擦損失は約2.8メートルです。水を高い所へ上げる3メートルを足すと約5.8メートルです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q35.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "管の摩擦で失う分に、水を高い場所へ運ぶ分を足します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "4ｍ",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q35.14"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "selected": true,
+      "judgement_span": "6ｍ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q35.14"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "8ｍ",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q35.14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "10ｍ",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q35.14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "12ｍ",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q35.14"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/kyusui/2021-gakka1/q35-p29.png"
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q35.14",
+      "kind": "calc",
+      "title": "配管の総損失水頭",
+      "rows": [
+        [
+          "流量換算",
+          "48 ÷ 60 ＝ 0.8 L/s"
+        ],
+        [
+          "管路長",
+          "5 ＋ 1 ＋ 7 ＋ 2 ＋ 5 ＝ 20 m"
+        ],
+        [
+          "摩擦損失水頭",
+          "20 × 約0.14 ＝ 約2.8 m"
+        ],
+        [
+          "総損失水頭",
+          "約2.8 ＋ 3 ＝ 約5.8 m"
+        ]
+      ],
+      "pinned_numbers": [
+        "口径25 mm",
+        "流量48 L/min",
+        "水平5・7・5 m",
+        "上り1・2 m"
+      ],
+      "progressive": true
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "L/min",
+      "meaning": "毎分の体積流量",
+      "reading": "リットル毎分"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "試験で採用された設問条件と正答",
+      "source": "https://www.kyuukou.or.jp/shiken/file-r03/file-r03_seitou-num.pdf"
+    }
+  ]
+}

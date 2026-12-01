@@ -1,0 +1,240 @@
+{
+  "question_id": "kyusui-2021-annual-gakka-q29",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kyuukou.or.jp/shiken/file-r03/file-r03_gakka-01.pdf",
+    "answer_url": "https://www.kyuukou.or.jp/shiken/file-r03/file-r03_seitou-num.pdf"
+  },
+  "original": {
+    "question_number": 29,
+    "prompt": "給水装置の逆流防止に関する次の記述の［　］内に入る語句の組み合わせのうち、適当なものはどれか。",
+    "conditions": [
+      "呼び径が20mm を超え25mm 以下のものについては、［ア］から吐水口の中心までの水平距離を［イ］mm 以上とし、［ウ］から吐水口の［エ］までの垂直距離は［オ］mm 以上とする。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ア：近接壁、イ：100、ウ：越流面、エ：最下端、オ：100"
+      },
+      {
+        "label_official": "2",
+        "text": "ア：越流面、イ：50、ウ：近接壁、エ：中心、オ：100"
+      },
+      {
+        "label_official": "3",
+        "text": "ア：近接壁、イ：50、ウ：越流面、エ：最下端、オ：50"
+      },
+      {
+        "label_official": "4",
+        "text": "ア：越流面、イ：100、ウ：近接壁、エ：中心、オ：50"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "吐水口空間で適当な組み合わせを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q29.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問29。吐水口空間。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q29.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "給水装置の逆流防止に関する次の記述の空欄内に入る語句の組み合わせのうち、適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q29.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "呼び径が20ミリメートル を超え25ミリメートル 以下のものについては、空欄アから吐水口の中心までの水平距離を空欄イmm 以上とし、空欄ウから吐水口の空欄エまでの垂直距離は空欄オmm 以上とする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q29.04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ア、近接壁、イ、100、ウ、越流面、エ、最下端、オ、100。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q29.05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ア、越流面、イ、50、ウ、近接壁、エ、中心、オ、100。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q29.06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ア、近接壁、イ、50、ウ、越流面、エ、最下端、オ、50。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q29.07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ア、越流面、イ、100、ウ、近接壁、エ、中心、オ、50。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q29.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "吐水口空間で適当な組み合わせを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q29.09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。ア、近接壁、イ、50、ウ、越流面、エ、最下端、オ、50。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q29.10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、ア、近接壁、イ、50、ウ、越流面、エ、最下端、オ、50、という内容でした。ア、水平距離を測り始める基準は近接壁です。 イ、近接壁から吐水口中心までの水平距離は50ミリメートル以上です。 ウ、垂直距離は水受け容器の越流面から測ります。 エ、垂直距離で見る吐水口側の点は最下端です。 オ、この呼び径区分での垂直距離は50ミリメートル以上です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q29.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、ア、近接壁、イ、100、ウ、越流面、エ、最下端、オ、100、という内容でした。イ、近接壁から吐水口中心までの水平距離は50ミリメートル以上です。 オ、この呼び径区分での垂直距離は50ミリメートル以上です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q29.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、ア、越流面、イ、50、ウ、近接壁、エ、中心、オ、100、という内容でした。ア、水平距離を測り始める基準は近接壁です。 ウ、垂直距離は水受け容器の越流面から測ります。 エ、垂直距離で見る吐水口側の点は最下端です。 オ、この呼び径区分での垂直距離は50ミリメートル以上です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q29.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、ア、越流面、イ、100、ウ、近接壁、エ、中心、オ、50、という内容でした。ア、水平距離を測り始める基準は近接壁です。 イ、近接壁から吐水口中心までの水平距離は50ミリメートル以上です。 ウ、垂直距離は水受け容器の越流面から測ります。 エ、垂直距離で見る吐水口側の点は最下端です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q29.14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "水が出る口を水面や壁から離して、汚れた水とのつながりを断ちます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "ア：近接壁、イ：100、ウ：越流面、エ：最下端、オ：100",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q29.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "ア：越流面、イ：50、ウ：近接壁、エ：中心、オ：100",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q29.12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "selected": true,
+      "judgement_span": "ア：近接壁、イ：50、ウ：越流面、エ：最下端、オ：50",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q29.10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "ア：越流面、イ：100、ウ：近接壁、エ：中心、オ：50",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q29.13"
+    }
+  ]
+}

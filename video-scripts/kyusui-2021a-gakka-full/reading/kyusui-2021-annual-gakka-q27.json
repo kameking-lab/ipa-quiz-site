@@ -1,0 +1,266 @@
+{
+  "question_id": "kyusui-2021-annual-gakka-q27",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kyuukou.or.jp/shiken/file-r03/file-r03_gakka-01.pdf",
+    "answer_url": "https://www.kyuukou.or.jp/shiken/file-r03/file-r03_seitou-num.pdf"
+  },
+  "original": {
+    "question_number": 27,
+    "prompt": "凍結深度に関する次の記述の［　］内に入る語句の組み合わせのうち、適当なものはどれか。",
+    "conditions": [
+      "凍結深度は、［ア］温度が0℃になるまでの地表からの深さとして定義され、気象条件の他、［イ］によって支配される。屋外配管は、凍結深度より［ウ］布設しなければならないが、下水道管等の地下埋設物の関係で、やむを得ず凍結深度より［エ］布設する場合、又は擁壁、側溝、水路等の側壁からの離隔が十分に取れない場合等凍結深度内に給水装置を設置する場合は保温材（発泡スチロール等）で適切な防寒措置を講じる。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ア：地中、イ：管の材質、ウ：深く、エ：浅く"
+      },
+      {
+        "label_official": "2",
+        "text": "ア：管内、イ：土質や含水率、ウ：浅く、エ：深く"
+      },
+      {
+        "label_official": "3",
+        "text": "ア：地中、イ：土質や含水率、ウ：深く、エ：浅く"
+      },
+      {
+        "label_official": "4",
+        "text": "ア：管内、イ：管の材質、ウ：浅く、エ：深く"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "地中の凍結深度で適当な組み合わせを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q27.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問27。地中の凍結深度。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q27.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "凍結深度に関する次の記述の空欄内に入る語句の組み合わせのうち、適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q27.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "凍結深度は、空欄ア温度が0°Cになるまでの地表からの深さとして定義され、気象条件の他、空欄イによって支配される。屋外配管は、凍結深度より空欄ウ布設しなければならないが、下水道管等の地下埋設物の関係で、やむを得ず凍結深度より空欄エ布設する場合、又は擁壁、側溝、水路等の側壁からの離隔が十分に取れない場合等凍結深度内に給水装置を設置する場合は保温材、発泡スチロール等、で適切な防寒措置を講じる。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q27.04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ア、地中、イ、管の材質、ウ、深く、エ、浅く。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q27.05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ア、管内、イ、土質や含水率、ウ、浅く、エ、深く。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q27.06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ア、地中、イ、土質や含水率、ウ、深く、エ、浅く。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q27.07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ア、管内、イ、管の材質、ウ、浅く、エ、深く。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q27.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "地中の凍結深度で適当な組み合わせを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q27.09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。ア、地中、イ、土質や含水率、ウ、深く、エ、浅く。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q27.10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、ア、地中、イ、土質や含水率、ウ、深く、エ、浅く、という内容でした。ア、凍結深度で見るのは地中の温度です。 イ、凍結深度は気象のほか、土質や含水率にも左右されます。 ウ、屋外配管は、凍結深度より深く布設するのが原則です。 エ、やむを得ず浅く布設するときは、保温などの防寒措置を施します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q27.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、ア、地中、イ、管の材質、ウ、深く、エ、浅く、という内容でした。イ、凍結深度は気象のほか、土質や含水率にも左右されます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q27.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、ア、管内、イ、土質や含水率、ウ、浅く、エ、深く、という内容でした。ア、凍結深度で見るのは地中の温度です。 ウ、屋外配管は、凍結深度より深く布設するのが原則です。 エ、やむを得ず浅く布設するときは、保温などの防寒措置を施します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q27.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、ア、管内、イ、管の材質、ウ、浅く、エ、深く、という内容でした。ア、凍結深度で見るのは地中の温度です。 イ、凍結深度は気象のほか、土質や含水率にも左右されます。 ウ、屋外配管は、凍結深度より深く布設するのが原則です。 エ、やむを得ず浅く布設するときは、保温などの防寒措置を施します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q27.14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "地面からどこまで凍るかを考え、管をその深さより下に埋めます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "ア：地中、イ：管の材質、ウ：深く、エ：浅く",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q27.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "ア：管内、イ：土質や含水率、ウ：浅く、エ：深く",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q27.12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "selected": true,
+      "judgement_span": "ア：地中、イ：土質や含水率、ウ：深く、エ：浅く",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q27.10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "ア：管内、イ：管の材質、ウ：浅く、エ：深く",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q27.13"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q27.10",
+      "kind": "table",
+      "title": "地中の凍結深度の空欄",
+      "rows": [
+        [
+          "空欄ア",
+          "地中"
+        ],
+        [
+          "空欄イ",
+          "土質や含水率"
+        ],
+        [
+          "空欄ウ",
+          "深く"
+        ],
+        [
+          "空欄エ",
+          "浅く"
+        ]
+      ]
+    }
+  ]
+}
