@@ -1,0 +1,249 @@
+{
+  "question_id": "qual-new7-2025-resource-III-12",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.engineer.or.jp/c_topics/011/attached/attach_11457_10.pdf",
+    "answer_url": "https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf#page=10"
+  },
+  "original": {
+    "prompt": "ある露天採掘場では、降雨時の排水を1箇所の沈殿池に導水して処理している。この採掘場は、集水面積10 [ha](ヘクタール),流出係数は0.75である。汚濁による増量を考慮しないものとし、この採掘場に流達時間内の平均降雨強度25 [mm/h]の降雨があった場合、沈殿池への降雨による流入水量[m³/s]に最も近い値は次のどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "①",
+        "text": "0.19"
+      },
+      {
+        "label_official": "②",
+        "text": "0.33"
+      },
+      {
+        "label_official": "③",
+        "text": "0.52"
+      },
+      {
+        "label_official": "④",
+        "text": "0.69"
+      },
+      {
+        "label_official": "⑤",
+        "text": "0.93"
+      }
+    ],
+    "answer_official_label": "③"
+  },
+  "ask": {
+    "text": "露天採掘場の雨水排水。最も近い値は次のどれか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。露天採掘場の雨水排水。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある露天採掘場では、降雨時の排水を1箇所の沈殿池に導水して処理している。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "この採掘場は、集水面積10 ヘクタール、流出係数は0.75である。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "汚濁による増量を考慮しないものとし、この採掘場に流達時間内の平均降雨強度25 、ミリメートル毎時、の降雨があった場合、沈殿池への降雨による流入水量、立方メートル毎秒、に最も近い値は次のどれか。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[①]",
+      "say": "1番。0.19。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "①"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[②]",
+      "say": "2番。0.33。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "②"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[③]",
+      "say": "3番。0.52。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[④]",
+      "say": "4番。0.69。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "④"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[⑤]",
+      "say": "5番。0.93。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "⑤"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "露天採掘場の雨水排水。最も近い値は次のどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[③]",
+      "say": "正解は3番。0.52の肢です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "reason-correct",
+      "role": "reason",
+      "source_ref": "choices[③]",
+      "say": "集水面積10ヘクタールは10万平方メートル、降雨強度25ミリメートル毎時は0.025メートル毎時です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "reason-correct-2",
+      "role": "reason",
+      "source_ref": "choices[③]",
+      "say": "これらに流出係数0.75を掛けると1875立方メートル毎時で、3600で割ると約0.52立方メートル毎秒です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[③]",
+      "say": "流出係数を掛けてから、毎時の流量を毎秒の流量に換算します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "③"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "①",
+      "verdict": "incorrect",
+      "judgement_span": "0.19",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-correct"
+    },
+    {
+      "choice_label": "②",
+      "verdict": "incorrect",
+      "judgement_span": "0.33",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-correct"
+    },
+    {
+      "choice_label": "③",
+      "verdict": "correct",
+      "judgement_span": "0.52",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-correct"
+    },
+    {
+      "choice_label": "④",
+      "verdict": "incorrect",
+      "judgement_span": "0.69",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-correct"
+    },
+    {
+      "choice_label": "⑤",
+      "verdict": "incorrect",
+      "judgement_span": "0.93",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-correct"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "[ha](ヘクタール)",
+      "meaning": "原文の式・単位・略語の読み",
+      "reading": "ヘクタール"
+    },
+    {
+      "literal": "mm/h",
+      "meaning": "原文の式・単位・略語の読み",
+      "reading": "ミリメートル毎時"
+    },
+    {
+      "literal": "m³/s",
+      "meaning": "原文の式・単位・略語の読み",
+      "reading": "立方メートル毎秒"
+    }
+  ]
+}
