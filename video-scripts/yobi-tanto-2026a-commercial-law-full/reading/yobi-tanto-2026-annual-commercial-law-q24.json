@@ -176,7 +176,7 @@
       "id": "reveal-14",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。記述ア、記述オの組合せです。",
+      "say": "正解は2番。定款の変更に関するアと、残った財産の分け方を述べたオです。",
       "transform_codes": [
         "label"
       ],
@@ -186,7 +186,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "記述アは誤り。持分会社は、定款に別段の定めがある場合を除き、総社員の同意によって定款の変更をすることができる、会社法637条。3分の2以上の多数では足りない。記述イは正しい。持分会社は総社員の同意によって解散する、会社法641条3号。記述ウは正しい。社員が2人以上ある場合には、持分会社の業務は、定款に別段の定めがある場合を除き、社員の過半数をもって決定する、会社法590条2項。常務は各社員が単独で行うことができる、同条3項。記述エは正しい。業務を執行する社員を定款で定めた場合でも、各社員は、持分会社の業務を執行する権利を有しないときであっても、その業務及び財産の状況を調査することができる、会社法592条1項。記述オは誤り。残余財産の分配の割合について定款の定めがないときは、その割合は各社員の出資の価額に応じて定める、会社法666条。社員の数に応じた均等分配ではありません。",
+      "say": "持分会社の社員とは、従業員ではなく会社に出資した人です。アの定款は会社の基本ルールです。定款に別の決め方がなければ、変更には社員全員の同意が要ります。3分の2では足りません。オの残余財産は借金などを払った後に残る財産です。定款に分け方がなければ、人数で均等にせず、出資した額に応じて分けます。イの会社を解散する理由には社員全員の同意があります。ウは、日常の決まった仕事を除く業務の決定です。社員が複数いて、定款に別の定めがなければ、過半数で決めます。エの業務を担当しない社員も、会社の仕事や財産の状況を調べられます。",
       "transform_codes": [
         "format"
       ],
@@ -196,7 +196,7 @@
       "id": "summary-16",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "持分会社の定款変更、通常の業務決定、残余財産の分配は、それぞれ基準が異なります。",
+      "say": "会社のルールを変える決定と日常の業務の決定では、必要な賛成の範囲が違います。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -205,8 +205,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ア ウ",
-      "error_span": "ア ウ",
+      "judgement_span": "ウ",
+      "error_span": "ウ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-15"
@@ -225,8 +225,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "イ ウ",
-      "error_span": "イ ウ",
+      "judgement_span": "イ",
+      "error_span": "イ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-15"
@@ -235,8 +235,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "イ エ",
-      "error_span": "イ エ",
+      "judgement_span": "イ",
+      "error_span": "イ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-15"
@@ -245,8 +245,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "エ オ",
-      "error_span": "エ オ",
+      "judgement_span": "エ",
+      "error_span": "エ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-15"
@@ -285,6 +285,27 @@
     {
       "claim": "正誤の判定に使う条文または判例",
       "source": "会社法666条"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-15",
+      "kind": "compare",
+      "title": "持分会社の同意と分配",
+      "rows": [
+        [
+          "定款変更",
+          "原則として社員全員の同意"
+        ],
+        [
+          "常務を除く業務の決定",
+          "原則として社員の過半数"
+        ],
+        [
+          "残余財産の分配",
+          "定款に定めがなければ出資額に比例"
+        ]
+      ]
     }
   ]
 }
