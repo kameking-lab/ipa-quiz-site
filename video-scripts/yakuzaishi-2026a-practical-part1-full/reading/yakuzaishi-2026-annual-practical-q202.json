@@ -1,0 +1,333 @@
+{
+  "question_id": "yakuzaishi-2026-annual-practical-q202",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/content/001677930.pdf",
+    "answer_url": "https://www.mhlw.go.jp/content/001677933.pdf"
+  },
+  "original": {
+    "prompt": "52歳男性。4月の定期健診で便潜血陽性と判定され、5月上旬にA市立病院消化器外科を受診した。その結果、大腸がんの疑いで全大腸内視鏡検査を5月下旬に受けることになった。検査の前処置を自宅で行うため前投薬として以下の処方1及び2の薬剤が処方され、薬剤師が服薬指導を行った。診療録より10年前から糖尿病でインスリンの自己皮下注射(1回2単位、1日3回食前)をしていることが分かった。\n(処方1) ピコスルファートNa経口液0.75% 10mL 1回1本 1本を検査前日の夕食後に服用\n(処方2) ニフレック配合内用剤(注) 1袋 1袋に水2Lを加えて溶解し、検査当日の7時から1L/hの速度で服用\n注:1袋中、塩化ナトリウム2.93g、塩化カリウム1.485g、炭酸水素ナトリウム3.37g、無水硫酸ナトリウム11.37g、その他マクロゴール4000(ポリエチレングリコール4000)など数種類の添加剤を含む。\n\nこの患者に対する服薬指導として適切なのはどれか。２つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "検査当日の朝は、インスリンを注射しないでください。"
+      },
+      {
+        "label_official": "2",
+        "text": "処方1の薬剤を検査前日に飲み忘れた場合は、検査当日の起床時に服用してください。"
+      },
+      {
+        "label_official": "3",
+        "text": "2Lが飲みきれないと感じる場合は、処方2の薬剤を溶解する水の量を半分にしてください。"
+      },
+      {
+        "label_official": "4",
+        "text": "処方2の薬剤は必ず水で溶かしてください。"
+      },
+      {
+        "label_official": "5",
+        "text": "処方2の薬剤は1袋を1時間で飲みきって構いません。"
+      }
+    ],
+    "answer_official_label": [
+      "1",
+      "4"
+    ]
+  },
+  "ask": {
+    "text": "内視鏡検査前の服薬指導について、適切なのはどれか。二つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問202。内視鏡検査前の服薬指導。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "52歳男性。4月の定期健診で便潜血陽性と判定され、5月上旬にエー市立病院消化器外科を受診した。その結果、大腸がんの疑いで全大腸内視鏡検査を5月下旬に受けることになった。検査の前処置を自宅で行うため前投薬として以下の処方1及び2の薬剤が処方され、薬剤師が服薬指導を行った。診療録より10年前から糖尿病でインスリンの自己皮下注射、1回2単位、1日3回食前、をしていることが分かった。処方1、ピコスルファートエヌエー経口液0.75パーセント10ミリリットル1回1本1本を検査前日の夕食後に服用。処方2、ニフレック配合内用剤、注、1袋1袋に水2リットルを加えて溶解し、検査当日の7時から1リットル毎時の速度で服用。注、1袋中、塩化ナトリウム2.93グラム、塩化カリウム1.485グラム、炭酸水素ナトリウム3.37グラム、無水硫酸ナトリウム11.37グラム、その他マクロゴール4000、ポリエチレングリコール4000、など数種類の添加剤を含む。この患者に対する服薬指導として適切なのはどれか。2つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、検査当日の朝は、インスリンを注射しないでください。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、処方1の薬剤を検査前日に飲み忘れた場合は、検査当日の起床時に服用してください。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、2リットルが飲みきれないと感じる場合は、処方2の薬剤を溶解する水の量を半分にしてください。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、処方2の薬剤は必ず水で溶かしてください。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、処方2の薬剤は1袋を1時間で飲みきって構いません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "内視鏡検査前の服薬指導について、適切なのはどれか。二つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。検査当日の朝は、インスリンを注射しないでください、という選択肢です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。処方2の薬剤は必ず水で溶かしてくださいです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "検査当日は絶食で腸管洗浄液を服用するため食事が摂れず、食前の速効型などのインスリンを注射すると低血糖の恐れがあります。したがって、当日朝のインスリン注射は行わないよう指導します、選択肢1。また、ニフレック配合内用剤は規定量、2リットル、の水に溶かして、浸透圧や電解質バランスが適切になるように調製した液です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "当日朝は絶食のため、インスリンを通常どおり注射すると低血糖を起こすおそれがあります。注射しないよう指導します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "規定量の水に溶解して調製します。他の飲料などで溶かさず、必ず水で溶かすよう指導します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番について、ピコスルファートは前日夕食後に服用して腸の動きを促し、翌朝までに効果を得る前処置薬です。当日の起床時に慌てて服用すると、検査当日の洗浄の時間配分が乱れるため不適切です。飲み忘れた場合は自己判断せず、医師、薬剤師に相談するよう指導します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番について、溶解する水の量を減らすと高張液となり、浸透圧や電解質のバランスが崩れ、効果や安全性に影響します。規定量で溶解し、飲みきれない場合は服用速度を調整するか医療者に相談します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s16",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番について、処方の用法は1リットル毎時の速度で2リットルを服用するものです。1袋、2リットル、を1時間で飲みきると、腸管への急激な負荷や悪心、嘔吐などの原因となります。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "必ず水で溶解するよう指導します、選択肢4。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "検査当日の朝は、インスリンを注射しないでください。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "処方1の薬剤を検査前日に飲み忘れた場合は、検査当日の起床時に服用してください。",
+      "error_span": "処方1の薬剤を検査前日に飲み忘れた場合は、検査当日の起床時に服用してください。",
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "2Lが飲みきれないと感じる場合は、処方2の薬剤を溶解する水の量を半分にしてください。",
+      "error_span": "2Lが飲みきれないと感じる場合は、処方2の薬剤を溶解する水の量を半分にしてください。",
+      "reason_mode": "detailed",
+      "covered_by": "s15"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "処方2の薬剤は必ず水で溶かしてください。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "処方2の薬剤は1袋を1時間で飲みきって構いません。",
+      "error_span": "処方2の薬剤は1袋を1時間で飲みきって構いません。",
+      "reason_mode": "detailed",
+      "covered_by": "s16"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "0.75%",
+      "meaning": "数値と単位",
+      "reading": "0.75パーセント"
+    },
+    {
+      "literal": "10mL",
+      "meaning": "数値と単位",
+      "reading": "10ミリリットル"
+    },
+    {
+      "literal": "2L",
+      "meaning": "数値と単位",
+      "reading": "2リットル"
+    },
+    {
+      "literal": "1L/h",
+      "meaning": "数値と単位",
+      "reading": "1リットル毎時"
+    },
+    {
+      "literal": "2.93g",
+      "meaning": "数値と単位",
+      "reading": "2.93グラム"
+    },
+    {
+      "literal": "1.485g",
+      "meaning": "数値と単位",
+      "reading": "1.485グラム"
+    },
+    {
+      "literal": "3.37g",
+      "meaning": "数値と単位",
+      "reading": "3.37グラム"
+    },
+    {
+      "literal": "11.37g",
+      "meaning": "数値と単位",
+      "reading": "11.37グラム"
+    },
+    {
+      "literal": "A",
+      "meaning": "文字、略号または型番",
+      "reading": "エー"
+    },
+    {
+      "literal": "Na",
+      "meaning": "文字、略号または型番",
+      "reading": "エヌエー"
+    },
+    {
+      "literal": "(",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": ":",
+      "meaning": "列や項目の区切り",
+      "reading": "、"
+    }
+  ]
+}

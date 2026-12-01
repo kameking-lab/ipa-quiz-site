@@ -1,0 +1,278 @@
+{
+  "question_id": "yakuzaishi-2026-annual-practical-q313",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/content/001677932.pdf",
+    "answer_url": "https://www.mhlw.go.jp/content/001677933.pdf"
+  },
+  "original": {
+    "prompt": "49歳男性。職場の健康診断で尿糖が「要注意」と判定され、生活習慣を改善するよう指導されたため、健康診断結果を持って薬局に相談に来た。薬剤師が糖尿病の予後や合併症を説明したところ、男性は食事の改善と運動の実践を決意し、「自宅で尿糖を測定したいので尿糖検査薬を購入したい。」と申し出た。相談の結果、一般用検査薬である尿糖検査薬（第2類医薬品）を購入することになった。\n\n男性は、この検査薬を継続して使用することを考えており、今後の製品の購入に関して質問した。薬剤師の説明として正しいのはどれか。２つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "販売できるのは薬剤師又は登録販売者に限られるため、不在時には購入できません。"
+      },
+      {
+        "label_official": "2",
+        "text": "健康診断結果又は医師の指示書を持参しないと購入できません。"
+      },
+      {
+        "label_official": "3",
+        "text": "薬局だけではなく店舗販売業の許可を受けたドラッグストアでも購入が可能です。"
+      },
+      {
+        "label_official": "4",
+        "text": "インターネットでの販売が認められていない製品です。"
+      },
+      {
+        "label_official": "5",
+        "text": "高度管理医療機器の販売業の許可を得ていない店舗では購入できません。"
+      }
+    ],
+    "answer_official_label": [
+      "1",
+      "3"
+    ]
+  },
+  "ask": {
+    "text": "薬剤師の説明として正しいのはどれか。二つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問313。尿糖検査薬の販売。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "49歳男性。職場の健康診断で尿糖が、要注意、と判定され、生活習慣を改善するよう指導されたため、健康診断結果を持って薬局に相談に来た。薬剤師が糖尿病の予後や合併症を説明したところ、男性は食事の改善と運動の実践を決意し、自宅で尿糖を測定したいので尿糖検査薬を購入したい。と申し出た。相談の結果、一般用検査薬である尿糖検査薬、第2類医薬品を購入することになった。男性は、この検査薬を継続して使用することを考えており、今後の製品の購入に関して質問した。薬剤師の説明として正しいのはどれか。2つ選べ。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、販売できるのは薬剤師又は登録販売者に限られるため、不在時には購入できません。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、健康診断結果又は医師の指示書を持参しないと購入できません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、薬局だけではなく店舗販売業の許可を受けたドラッグストアでも購入が可能です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、インターネットでの販売が認められていない製品です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、高度管理医療機器の販売業の許可を得ていない店舗では購入できません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "薬剤師の説明として正しいのはどれか。二つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。販売できるのは薬剤師又は登録販売者に限られるため、不在時には購入できません、という選択肢です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。薬局だけではなく店舗販売業の許可を受けたドラッグストアでも購入が可能ですです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "この尿糖検査薬は第2類医薬品なので、販売できるのは薬剤師または登録販売者です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "第2類医薬品の販売は薬剤師または登録販売者が行うため、どちらも不在の時間帯には購入できません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "薬局だけでなく、店舗販売業の許可を受けたドラッグストアでも販売できます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番について、一般用検査薬は処方箋なしで購入できます。健康診断結果や医師の指示書は必要ありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番について、第2類医薬品はインターネットで販売できます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s16",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番について、この製品は第2類医薬品で、高度管理医療機器の販売業の許可は不要です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "薬局のほか、店舗販売業の許可を受けた店舗でも販売できます。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "販売できるのは薬剤師又は登録販売者に限られるため、不在時には購入できません。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "健康診断結果又は医師の指示書を持参しないと購入できません。",
+      "error_span": "健康診断結果又は医師の指示書を持参しないと購入できません。",
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "薬局だけではなく店舗販売業の許可を受けたドラッグストアでも購入が可能です。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "インターネットでの販売が認められていない製品です。",
+      "error_span": "インターネットでの販売が認められていない製品です。",
+      "reason_mode": "brief",
+      "covered_by": "s15"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "高度管理医療機器の販売業の許可を得ていない店舗では購入できません。",
+      "error_span": "高度管理医療機器の販売業の許可を得ていない店舗では購入できません。",
+      "reason_mode": "brief",
+      "covered_by": "s16"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "「",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": "」",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": "(",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    }
+  ]
+}

@@ -1,0 +1,271 @@
+{
+  "question_id": "yakuzaishi-2026-annual-practical-q291",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/content/001677932.pdf",
+    "answer_url": "https://www.mhlw.go.jp/content/001677933.pdf"
+  },
+  "original": {
+    "prompt": "問290-291 33歳既婚女性。頭痛、生理痛及び便秘があり、薬局へ相談に訪れた。薬剤師は相談者から以下の内容を聞き取った。・挙児を強く希望しているが、いまだ妊娠には至っていない。・出産経験はない。・妊娠を考えて、症状があってもなるべく薬を飲まないように我慢していた。・生理時に下腹部だけでなく骨盤の辺りも痛むようになったが、痛みがあるのは生理期間中の数日間だけなので、市販の薬で乗り切りたい。・週に5日ほど排便がない時がある。・天気の悪い日は頭が痛くなる。・妊娠から授乳期まで服用しても安心な薬があるなら使用したい。\n\n数日後、この女性は婦人科を受診し、子宮内膜症と診断された。本患者における子宮内膜症の病態として、正しいのはどれか。２つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "出産の経験がないことが、発症のリスク因子である。"
+      },
+      {
+        "label_official": "2",
+        "text": "黄体ホルモンの作用により、病変組織が発生した。"
+      },
+      {
+        "label_official": "3",
+        "text": "子宮内腔以外に病変は発生しない。"
+      },
+      {
+        "label_official": "4",
+        "text": "疼痛の悪化には、月経を重ねたことが関係している。"
+      },
+      {
+        "label_official": "5",
+        "text": "子宮体がんを合併するリスクが高い。"
+      }
+    ],
+    "answer_official_label": [
+      "1",
+      "4"
+    ]
+  },
+  "ask": {
+    "text": "本患者における子宮内膜症の病態として、正しいのはどれか。二つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問291。子宮内膜症の病態。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "問290から問291までの共通事例です。33歳既婚女性。頭痛、生理痛及び便秘があり、薬局へ相談に訪れた。薬剤師は相談者から以下の内容を聞き取った。挙児を強く希望しているが、いまだ妊娠には至っていない。出産経験はない。妊娠を考えて、症状があってもなるべく薬を飲まないように我慢していた。生理時に下腹部だけでなく骨盤の辺りも痛むようになったが、痛みがあるのは生理期間中の数日間だけなので、市販の薬で乗り切りたい。週に5日ほど排便がない時がある。天気の悪い日は頭が痛くなる。妊娠から授乳期まで服用しても安心な薬があるなら使用したい。数日後、この女性は婦人科を受診し、子宮内膜症と診断された。本患者における子宮内膜症の病態として、正しいのはどれか。2つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、出産の経験がないことが、発症のリスク因子である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、黄体ホルモンの作用により、病変組織が発生した。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、子宮内腔以外に病変は発生しない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、疼痛の悪化には、月経を重ねたことが関係している。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、子宮体がんを合併するリスクが高い。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "本患者における子宮内膜症の病態として、正しいのはどれか。二つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。出産の経験がないことが、発症のリスク因子である、という選択肢です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。疼痛の悪化には、月経を重ねたことが関係している、という選択肢です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "子宮内膜症では、未産、出産経験なしがリスク因子の1つです。また、月経の回数を重ねるほど病変が進行し、疼痛が増悪しやすくなります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "出産経験がないことは、リスク因子の1つです。正しい記述です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "月経を重ねることで病変が進行し、疼痛が悪化することと関係します。正しい記述です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番について、子宮内膜症はエストロゲン依存性の疾患で、黄体ホルモンの作用で発生するわけではありません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番について、子宮内膜様組織は卵巣や骨盤腹膜など子宮内腔以外に発生します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s16",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番について、子宮内膜症で上昇が知られているのは主に卵巣がんで、子宮体がんの合併リスクが高いとはいえません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "病変はエストロゲン依存性で、子宮内腔以外、卵巣や骨盤内など、にも生じます。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "出産の経験がないことが、発症のリスク因子である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "黄体ホルモンの作用により、病変組織が発生した。",
+      "error_span": "黄体ホルモンの作用により、病変組織が発生した。",
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "子宮内腔以外に病変は発生しない。",
+      "error_span": "子宮内腔以外に病変は発生しない。",
+      "reason_mode": "brief",
+      "covered_by": "s15"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "疼痛の悪化には、月経を重ねたことが関係している。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "子宮体がんを合併するリスクが高い。",
+      "error_span": "子宮体がんを合併するリスクが高い。",
+      "reason_mode": "detailed",
+      "covered_by": "s16"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    }
+  ]
+}
