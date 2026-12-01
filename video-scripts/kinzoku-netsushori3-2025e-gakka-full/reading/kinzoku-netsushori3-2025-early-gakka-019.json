@@ -79,7 +79,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。この記述は正しいです。",
+      "say": "正解はまる。処理した鋼の表面を、ビッカースやロックウェルの試験機で測れます。",
       "transform_codes": [
         "label"
       ],
@@ -89,7 +89,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "表面を硬化させた鋼の硬さ評価に、ビッカースやロックウェルの試験機を用いることがあります。",
+      "say": "浸炭焼入れなどをした表面に、ビッカースやロックウェルを使うという記述でした。どちらも試料に硬い部品を押し当てます。ビッカースはくぼみの対角線を、ロックウェルは押し込んだ深さの変化を利用します。",
       "transform_codes": [
         "format"
       ],
@@ -99,7 +99,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "設問はその測定機の例を述べています。",
+      "say": "表面を硬くした鋼では、確かめたい硬さに合った試験方法を選びます。",
       "transform_codes": []
     }
   ],
@@ -107,7 +107,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "浸炭焼入れや高周波焼入れを施した鋼表面の硬さ試験には、ビッカース硬さ試験機、ロックウェル硬さ試験機等が用いられる。",
+      "judgement_span": "ビッカース硬さ試験機、ロックウェル硬さ試験機等",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s07"
@@ -115,7 +115,7 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "浸炭焼入れや高周波焼入れを施した鋼表面の硬さ試験には、ビッカース硬さ試験機、ロックウェル硬さ試験機等が用いられる。",
+      "judgement_span": "ビッカース硬さ試験機、ロックウェル硬さ試験機等",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s07"
@@ -131,6 +131,25 @@
       "literal": "×",
       "meaning": "真偽法の公式ラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s07"
+      ],
+      "kind": "compare",
+      "title": "硬さの試験で使う値",
+      "rows": [
+        [
+          "ビッカース",
+          "くぼみの対角線"
+        ],
+        [
+          "ロックウェル",
+          "押し込んだ深さの変化"
+        ]
+      ]
     }
   ]
 }
