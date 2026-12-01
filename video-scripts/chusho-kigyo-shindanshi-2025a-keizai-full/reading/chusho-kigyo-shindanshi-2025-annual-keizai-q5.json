@@ -1,0 +1,220 @@
+{
+  "question_id": "chusho-kigyo-shindanshi-2025-annual-keizai-q5",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jf-cmca.jp/attach/test/shikenmondai/1ji2025/A1JI2025.pdf",
+    "answer_url": "https://www.jf-cmca.jp/attach/test/r07/1ji_seikai/2025a.pdf"
+  },
+  "original": {
+    "prompt": "２種類の財（Ｘ財とＹ財）の数値例で物価指数を計算する。これらの財の単位当た\nりの価格と数量は、それぞれ以下の表のとおりである。基準年の物価指数を100 と\nした場合、比較年の物価指数として、最も適切なものを下記の解答群から選べ。\n\n|年|X財価格|X財数量|Y財価格|Y財数量|\n|---|---:|---:|---:|---:|\n|基準年|10|5|5|10|\n|比較年|12|5|6|9|",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "ラスパイレス指数では95、パーシェ指数では114。"
+      },
+      {
+        "label_official": "イ",
+        "text": "ラスパイレス指数では114、パーシェ指数では95。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ラスパイレス指数では114、パーシェ指数では120。"
+      },
+      {
+        "label_official": "エ",
+        "text": "ラスパイレス指数では120、パーシェ指数では95。"
+      },
+      {
+        "label_official": "オ",
+        "text": "ラスパイレス指数では120、パーシェ指数でも120。"
+      }
+    ],
+    "answer_official_label": "オ"
+  },
+  "ask": {
+    "text": "二つの物価指数について、最も適切な選択肢を一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": null,
+      "say": "問5。二つの物価指数。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "2種類の財、エックス財とワイ財の数値例で物価指数を計算する。これらの財の単位当たりの価格と数量は、それぞれ以問題の表のとおりである。基準年の物価指数を100 とした場合、比較年の物価指数として、最も適切なものを選択肢から選べ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "price-quantity-table",
+      "say": "基準年は、エックス財の価格が10で数量が5、ワイ財の価格が5で数量が10。比較年は、エックス財の価格が12で数量が5、ワイ財の価格が6で数量が9です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。ラスパイレス指数では95、パーシェ指数では114。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ラスパイレス指数では114、パーシェ指数では95。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。ラスパイレス指数では114、パーシェ指数では120。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。ラスパイレス指数では120、パーシェ指数では95。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[オ]",
+      "say": "オ。ラスパイレス指数では120、パーシェ指数でも120。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "ask-9",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "二つの物価指数について、最も適切な選択肢を一つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-10",
+      "role": "reveal",
+      "source_ref": "choices[オ]",
+      "say": "正解はオの選択肢。ラスパイレス指数では120、パーシェ指数でも120です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[オ]",
+      "say": "ラスパイレス指数は基準年の数量で比較します。比較年の価格で評価した金額は、12かける5たす6かける10で120。基準年の価格では、10かける5たす5かける10で100です。120を100で割って100倍し、指数は120です。パーシェ指数は比較年の数量で比較します。比較年の価格で114、基準年の価格で95なので、114を95で割って100倍し、こちらも120です。",
+      "transform_codes": [],
+      "choice_label": "オ"
+    },
+    {
+      "id": "summary-12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "物価指数の二つの方式の違いは、重みに使う数量の年です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "ラスパイレス指数では95、パーシェ指数では114。",
+      "error_span": "ラスパイレス指数では95、パーシェ指数では114。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "ラスパイレス指数では114、パーシェ指数では95。",
+      "error_span": "ラスパイレス指数では114、パーシェ指数では95。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "ラスパイレス指数では114、パーシェ指数では120。",
+      "error_span": "ラスパイレス指数では114、パーシェ指数では120。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "ラスパイレス指数では120、パーシェ指数では95。",
+      "error_span": "ラスパイレス指数では120、パーシェ指数では95。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "オ",
+      "verdict": "correct",
+      "judgement_span": "ラスパイレス指数では120、パーシェ指数でも120。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "X",
+      "meaning": "文字または識別子",
+      "reading": "エックス"
+    },
+    {
+      "literal": "Y",
+      "meaning": "文字または識別子",
+      "reading": "ワイ"
+    }
+  ],
+  "figures": [
+    {
+      "id": "price-quantity-table",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ]
+}
