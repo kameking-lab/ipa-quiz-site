@@ -113,7 +113,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はに。微分動作単独での制御も可能である、という選択肢です。",
+      "say": "正解はニ。温度の変化を先読みする微分動作は、ほかの制御動作と組み合わせます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,7 +124,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "誤りです。微分動作だけで制御することはできません。比例積分などとの組合せで用います。",
+      "say": "ニは、微分動作だけでも温度を制御できるという説明でした。微分で見るのは、温度のずれが変わる速さです。一定のずれが残っていても、ずれが変化しないと微分の出力はゼロになり、目標温度へ戻せません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "いは、比例微分積分は温度自動制御で用いる動作の種類であり、正しい記述です。",
+      "say": "イは、比例、微分、積分という動作の区分です。それぞれ、ずれの大きさ、変化の速さ、積み重なりを使います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -145,7 +145,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ろは、比例動作では偏差に比例して出力を変えます。ピー動作の特徴を説明した正しい記述です。",
+      "say": "ロは、比例動作で偏差に応じて出力を変えるという説明です。偏差は目標温度と実際の温度の差で、差が大きいほど出力を大きく変えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "はは、比例動作だけでは定常偏差が残るため、オフセットを防げないという記述は正しいものです。",
+      "say": "ハは、比例動作だけではオフセットを防げないという説明です。熱が逃げ続ける炉では、出力を保つために目標との差が残る場合があります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -167,7 +167,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "電気炉の温度自動制御の記述で、誤りに当たるのはにです。",
+      "say": "目標との差の大きさ、変化の速さ、積み重なりを組み合わせて炉の温度を調整します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -188,7 +188,7 @@
       "verdict": "incorrect",
       "judgement_span": "比例動作は、設定値と測定値の差(偏差)に対し、出力が比例する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -196,14 +196,14 @@
       "verdict": "incorrect",
       "judgement_span": "比例動作は、オフセット(定常的に残る偏差)を防ぐことができない。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "ニ",
       "verdict": "correct",
-      "judgement_span": "微分動作単独での制御も可能である。",
-      "error_span": "微分動作単独での制御も可能である。",
+      "judgement_span": "微分動作単独での制御も可能",
+      "error_span": "微分動作単独での制御も可能",
       "reason_mode": "detailed",
       "covered_by": "reason-9"
     }
@@ -213,6 +213,33 @@
       "literal": "P",
       "meaning": "英字の読み",
       "reading": "ピー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-9",
+        "reason-10",
+        "reason-11",
+        "reason-12"
+      ],
+      "kind": "compare",
+      "title": "温度制御が見るもの",
+      "rows": [
+        [
+          "比例",
+          "現在のずれ"
+        ],
+        [
+          "積分",
+          "ずれの積み重なり"
+        ],
+        [
+          "微分",
+          "ずれの変化の速さ"
+        ]
+      ],
+      "caption": "目標からのずれを使う"
     }
   ]
 }

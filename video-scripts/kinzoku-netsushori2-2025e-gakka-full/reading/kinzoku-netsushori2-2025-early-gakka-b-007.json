@@ -113,7 +113,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はろ。誘導加熱は、急速加熱ができない、という選択肢です。",
+      "say": "正解はロ。誘導加熱では、金属そのものに電流を発生させて素早く加熱できます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,7 +124,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "誤りです。誘導加熱は急速加熱が可能であり、できない、とした点が逆です。",
+      "say": "ロは、誘導加熱で急速加熱はできないという説明です。コイルの磁界を変化させると、近くの金属の中に電流が流れます。その電流で金属自体が発熱するため、外からの熱が伝わるのを待たずに温度を上げられます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "いは、液体燃料や気体燃料を熱源に用いるという記述は正しいものです。",
+      "say": "イは、液体燃料や気体燃料で熱処理炉を加熱する例です。燃料が燃えるときに出す熱を利用します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -145,7 +145,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "はは、発熱体は金属製のものだけではなく、非金属発熱体もあります。",
+      "say": "ハは、非金属の発熱体もあるという説明です。例えば炭化けい素の発熱体は、電気を流すと熱を出します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "には、同容量で比較するとプロパンの発熱量はブタンより小さく、この記述は正しいものです。",
+      "say": "ニは、同じ量の気体を体積で比べるとプロパンの発熱量がブタンより少ないという説明です。体積をそろえた比較だと押さえます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -167,7 +167,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "加熱装置の熱源の記述で、誤りに当たるのはろです。",
+      "say": "誘導加熱では、加工物の中で発生した電流が熱源になります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -186,8 +186,8 @@
     {
       "choice_label": "ロ",
       "verdict": "correct",
-      "judgement_span": "誘導加熱は、急速加熱ができない。",
-      "error_span": "誘導加熱は、急速加熱ができない。",
+      "judgement_span": "急速加熱ができない",
+      "error_span": "急速加熱ができない",
       "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
@@ -204,8 +204,30 @@
       "verdict": "incorrect",
       "judgement_span": "気体燃料のプロパンガスは、同容量のブタンガスよりも発熱量が小さい。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "steps",
+      "title": "誘導加熱で熱が出るまで",
+      "rows": [
+        [
+          "コイル",
+          "変化する磁界を作る"
+        ],
+        [
+          "金属",
+          "誘導された電流が流れる"
+        ],
+        [
+          "結果",
+          "金属自身が発熱"
+        ]
+      ],
+      "caption": "金属の中に電流を作る"
     }
   ]
 }

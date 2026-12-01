@@ -121,7 +121,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はは。エーシーの添字1です。",
+      "say": "正解はハ。加熱中にオーステナイトができ始める温度は、エーシーの添字一です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -132,7 +132,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "エーシーの添字1が加熱時にオーステナイトの生成が始まる温度です。シーは加熱時の変態を区別する記号です。",
+      "say": "ハはエーシーの添字一です。鋼は温度が変わると内部の結晶の並び方も変わります。この記号のシーで加熱時を、添字一でオーステナイトが現れ始める温度を表します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -142,7 +142,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "いは、エーアールの添字1は冷却時の記号であり、加熱で生成し始める温度の答えにはなりません。",
+      "say": "イはエーアールの添字一です。アールは冷却時の変態点を表します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -153,7 +153,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ろは、エーアールの添字3も冷却時の記号です。加熱時を問う設問とは対応しません。",
+      "say": "ロはエーアールの添字三です。冷却時にオーステナイトから別の相が出始める側の記号です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -164,7 +164,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "には、エーシーの添字3は加熱時の変態に関係しますが、生成し始める温度を示すエーシーの添字1とは異なります。",
+      "say": "ニはエーシーの添字三です。対象となる鋼を加熱したときに組織がすべてオーステナイトになる側の温度です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "加熱時の鋼の変態点の設問の答えははです。",
+      "say": "記号は、シーかアールで加熱か冷却かを判別し、そのあとに添字を見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -188,7 +188,7 @@
       "verdict": "incorrect",
       "judgement_span": "Ar₁",
       "error_span": "Ar₁",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -196,7 +196,7 @@
       "verdict": "incorrect",
       "judgement_span": "Ar₃",
       "error_span": "Ar₃",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -212,7 +212,7 @@
       "verdict": "incorrect",
       "judgement_span": "Ac₃",
       "error_span": "Ac₃",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     }
   ],
@@ -231,6 +231,32 @@
       "literal": "c",
       "meaning": "英字の読み",
       "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-9",
+        "reason-12",
+        "reason-10"
+      ],
+      "kind": "compare",
+      "title": "鋼の変態点の記号",
+      "rows": [
+        [
+          "Ac₁",
+          "加熱でオーステナイトが現れる"
+        ],
+        [
+          "Ac₃",
+          "加熱ですべてオーステナイトに"
+        ],
+        [
+          "Ar",
+          "冷却時の変態点"
+        ]
+      ],
+      "caption": "方向と添字を確認"
     }
   ]
 }

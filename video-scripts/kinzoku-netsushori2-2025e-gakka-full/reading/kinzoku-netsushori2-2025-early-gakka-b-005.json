@@ -115,7 +115,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はに。加熱後の冷却によって硬くなる、という選択肢です。",
+      "say": "正解はニ。固溶化熱処理の冷却は、オーステナイト系ステンレスを硬くするための操作ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -126,7 +126,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "誤りです。オーステナイト系ステンレス鋼の固溶化熱処理を、冷却して硬化させる焼入れと混同しています。",
+      "say": "ニは、加熱後に冷やすと硬くなるという説明です。固溶化熱処理では、加熱して析出した成分をオーステナイトに溶け込ませます。急冷するのは、溶けた成分が途中で再び出てこないようにするためです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "いは、均一なオーステナイト組織にするという目的の説明は正しい記述です。",
+      "say": "イは、均一なオーステナイトにするという目的です。成分の偏りを減らして均一な組織に整えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ろは、固溶化熱処理後の機械的性質に規定があるという記述は正しいものです。",
+      "say": "ロは、処理後の機械的性質がジスに規定されるという説明です。強さや伸びなども製品の品質を確認する項目です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -158,7 +158,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "はは、エスユーエス304について、この試験で問われる固溶化熱処理温度は1010から1150度です。",
+      "say": "ハは、エスユーエス三〇四を千十度から千百五十度で固溶化するという温度範囲です。設問の材質に対応した範囲です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -169,7 +169,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ステンレス鋼の固溶化熱処理の記述で、誤りに当たるのはにです。",
+      "say": "固溶化では、加熱して溶け込ませた成分が冷却時に再び析出しないようにします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -198,14 +198,14 @@
       "verdict": "incorrect",
       "judgement_span": "SUS304の固溶化熱処理温度は、1010～1150℃である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "ニ",
       "verdict": "correct",
-      "judgement_span": "加熱後の冷却によって硬くなる。",
-      "error_span": "加熱後の冷却によって硬くなる。",
+      "judgement_span": "加熱後の冷却によって硬くなる",
+      "error_span": "加熱後の冷却によって硬くなる",
       "reason_mode": "detailed",
       "covered_by": "reason-9"
     }
@@ -230,6 +230,27 @@
       "literal": "～",
       "meaning": "演算・範囲・行の区切り",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-9",
+        "reason-12"
+      ],
+      "kind": "steps",
+      "title": "固溶化熱処理の目的",
+      "rows": [
+        [
+          "加熱",
+          "1,010～1,150 ℃で成分を溶かす"
+        ],
+        [
+          "急冷",
+          "再析出を抑えて均一に保つ"
+        ]
+      ],
+      "caption": "SUS304の例"
     }
   ]
 }

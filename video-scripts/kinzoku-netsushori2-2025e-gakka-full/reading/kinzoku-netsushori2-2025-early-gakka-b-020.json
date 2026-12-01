@@ -117,7 +117,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はは。機械構造用合金鋼の焼入れでは、エーの添字3変態点以上30から50度に加熱し、急冷する、という選択肢です。",
+      "say": "正解はハ。機械構造用合金鋼の焼入れでは、エーの添字三の変態点より三十度から五十度高く加熱し、急冷します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -128,7 +128,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "機械構造用合金鋼の焼入れ条件として、エーの添字3変態点より30から50度高く加熱して急冷するという記述が正解です。",
+      "say": "ハは、エーの添字三の変態点より三十度から五十度上まで加熱してから急冷する方法です。加熱で組織をオーステナイトにし、そこから急いで冷やすと硬いマルテンサイトを作れます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -138,7 +138,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "いは、肉厚に関係なく適用できるという断定が誤りです。オーステンパ処理の適用には制約があります。",
+      "say": "イは、肉厚に関係なくオーステンパ処理ができるという説明です。厚い品物の中心は冷えるのが遅く、保持温度に達する前に別の組織へ変わることがあります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ろは、塩浴焼入れの説明として50から80度という範囲を示す点が誤りです。この温度条件は答えになりません。",
+      "say": "ロは、オーステナイトにした鋼を五十度から八十度に焼き入れるという説明です。塩浴は塩を溶かして液体で使うため、この温度は一般的な焼入れ用の溶融塩浴の条件に合いません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "には、切削工具用のエスケーエス2について、焼戻し温度を約100度とする点が誤りです。",
+      "say": "ニは、切削工具用のエスケーエス二を約百度で焼き戻すという説明です。工具として必要な硬さと割れにくさを得る所定の焼戻し温度より低い設定です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "鋼の熱処理の設問の答えははです。",
+      "say": "焼入れの加熱温度は変態点を基準に選び、加熱でできた組織を急冷で変化させます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -184,7 +184,7 @@
       "verdict": "incorrect",
       "judgement_span": "オーステンパ処理は、機械構造用合金鋼であれば、肉厚に関係なく適用できる。",
       "error_span": "オーステンパ処理は、機械構造用合金鋼であれば、肉厚に関係なく適用できる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -192,13 +192,13 @@
       "verdict": "incorrect",
       "judgement_span": "塩浴焼入れとは、オーステナイト化後、50～80℃に焼入れする処理である。",
       "error_span": "塩浴焼入れとは、オーステナイト化後、50～80℃に焼入れする処理である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "ハ",
       "verdict": "correct",
-      "judgement_span": "機械構造用合金鋼の焼入れでは、A₃変態点以上30～50℃に加熱し、急冷する。",
+      "judgement_span": "A₃変態点以上30～50℃に加熱し、急冷する",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-9"
@@ -208,7 +208,7 @@
       "verdict": "incorrect",
       "judgement_span": "SKS2を切削工具として使用する場合には、焼入後、約100℃で焼戻しする。",
       "error_span": "SKS2を切削工具として使用する場合には、焼入後、約100℃で焼戻しする。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     }
   ],
@@ -238,6 +238,24 @@
     {
       "claim": "機械構造用合金鋼の焼入れ条件として、エーの添字3変態点より30から50度高く加熱して急冷するという記述が正解です。",
       "source": "https://www.asahi-nets.com/glossary"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "steps",
+      "title": "機械構造用合金鋼の焼入れ",
+      "rows": [
+        [
+          "加熱",
+          "A₃変態点より30～50 ℃上"
+        ],
+        [
+          "急冷",
+          "マルテンサイトを形成"
+        ]
+      ],
+      "caption": "変態点を基準に加熱"
     }
   ]
 }

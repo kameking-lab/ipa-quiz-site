@@ -113,7 +113,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はに。添加元素の種類による影響はない、という選択肢です。",
+      "say": "正解はニ。合金に加える元素が変わると、マルテンサイトを作るのに必要な冷却速度も変わります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,7 +124,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "誤りです。添加元素の種類は変態や焼入性に関係し、臨界冷却速度にも影響します。",
+      "say": "ニは、加えた元素の種類は臨界冷却速度に影響しないという説明でした。添加元素によって、パーライトなど別の組織ができ始めるまでの時間が変わります。そのため、別の組織に変わる前に冷やし切るための速さも変わります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "いは、マルテンサイト変態を生じさせるための最小冷却速度という説明は正しい記述です。",
+      "say": "イは、マルテンサイト変態に必要な最小の冷却速度という説明です。臨界は、目的の変態が起き始める境目という意味です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -145,7 +145,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ろは、臨界冷却速度には上部と下部の区分があります。この区別は正しい記述です。",
+      "say": "ロは、上部と下部の区分です。少しでもマルテンサイトができるのか、マルテンサイト組織だけになるのかで境目が違います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "はは、マルテンサイト組織だけになる最小速度が上部臨界冷却速度であり、正しい説明です。",
+      "say": "ハは、マルテンサイトだけになる最小の冷却速度を上部臨界冷却速度とする説明です。ほかの組織の変態が始まらない速さが必要です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -167,7 +167,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "臨界冷却速度の記述で、誤りに当たるのはにです。",
+      "say": "臨界冷却速度は、どの組織まで求めるかと、鋼に何が添加されているかで変わります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,7 +180,7 @@
       "verdict": "incorrect",
       "judgement_span": "マルテンサイト変態を生じるために必要な最小の冷却速度のことである。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -196,14 +196,14 @@
       "verdict": "incorrect",
       "judgement_span": "上部臨界冷却速度とは、マルテンサイト組織だけとなる最小の冷却速度である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "ニ",
       "verdict": "correct",
-      "judgement_span": "添加元素の種類による影響はない。",
-      "error_span": "添加元素の種類による影響はない。",
+      "judgement_span": "添加元素の種類による影響はない",
+      "error_span": "添加元素の種類による影響はない",
       "reason_mode": "detailed",
       "covered_by": "reason-9"
     }
@@ -212,6 +212,28 @@
     {
       "claim": "誤りです。添加元素の種類は変態や焼入性に関係し、臨界冷却速度にも影響します。",
       "source": "https://www.asahi-nets.com/glossary"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-9",
+        "reason-11",
+        "reason-12"
+      ],
+      "kind": "compare",
+      "title": "焼入れに必要な冷却速度",
+      "rows": [
+        [
+          "下部臨界",
+          "マルテンサイトが生じ始める"
+        ],
+        [
+          "上部臨界",
+          "マルテンサイトのみになる"
+        ]
+      ],
+      "caption": "変態の条件で境目が違う"
     }
   ]
 }

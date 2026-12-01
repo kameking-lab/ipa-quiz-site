@@ -113,7 +113,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はろ。ショットピーニングで生成された表面近傍の圧縮残留応力の緩和です。",
+      "say": "正解はロ。ショットピーニングでわざと与えた圧縮残留応力を取り除くことは、この焼なましの目的に当たりません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,7 +124,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ショットピーニングでは、表面の圧縮残留応力を利用します。その有益な応力を緩和することは、ここでの目的に当たりません。",
+      "say": "ロは、ショットピーニングで表面に残した圧縮応力を緩めるという説明です。この力は傷を開きにくくするために加えています。応力除去焼なましでは、製造中に意図せず残り、部品の変形などを起こす力を減らします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "いは、鋳造に伴う残留応力を緩和するのは、応力除去焼なましの目的に含まれます。",
+      "say": "イは、鋳造で生じた残留応力です。溶けた金属が場所ごとに違う速さで冷えて縮むと、内部に力が残ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -145,7 +145,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "はは、溶接で生じた残留応力の緩和は、応力除去焼なましの目的です。",
+      "say": "ハは、溶接で生じた残留応力です。接合部だけ高温になり、冷えるときに周囲と違う量だけ縮みます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "には、機械加工で生じた残留応力を緩和することも、応力除去焼なましの目的です。",
+      "say": "ニは、機械加工で生じた残留応力です。工具で削った部分が変形して残る力を、熱処理で緩められます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -167,7 +167,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "応力除去焼なましの記述で、誤りに当たるのはろです。",
+      "say": "残留応力のうち、強度を高めるために意図して与えた力と、製造時に意図せず残った力を区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -186,8 +186,8 @@
     {
       "choice_label": "ロ",
       "verdict": "correct",
-      "judgement_span": "ショットピーニングで生成された表面近傍の圧縮残留応力の緩和",
-      "error_span": "ショットピーニングで生成された表面近傍の圧縮残留応力の緩和",
+      "judgement_span": "圧縮残留応力の緩和",
+      "error_span": "圧縮残留応力の緩和",
       "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
@@ -212,6 +212,29 @@
     {
       "claim": "ショットピーニングでは、表面の圧縮残留応力を利用します。その有益な応力を緩和することは、ここでの目的に当たりません。",
       "source": "https://www.shotpeening.gr.jp/shotpeening/"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-9",
+        "reason-10",
+        "reason-11",
+        "reason-12"
+      ],
+      "kind": "compare",
+      "title": "製品に残る内部の力",
+      "rows": [
+        [
+          "鋳造・溶接・加工",
+          "意図せず残る力を緩和"
+        ],
+        [
+          "ショットピーニング",
+          "割れを抑える圧縮応力"
+        ]
+      ],
+      "caption": "生じた経緯で判断"
     }
   ]
 }

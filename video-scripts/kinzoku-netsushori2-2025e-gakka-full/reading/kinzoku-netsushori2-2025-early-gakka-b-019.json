@@ -130,7 +130,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はい。750から800度徐冷です。",
+      "say": "正解はイ。エスケーエス三は、七百五十度から八百度に加熱してゆっくり冷やします。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -141,7 +141,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "エスケーエス3の焼なまし条件として、この試験が問う範囲は750から800度で加熱して徐冷するものです。",
+      "say": "イは、七百五十度から八百度に加熱して徐冷する条件です。焼なましでは、加熱した鋼をゆっくり冷やし、次の加工がしやすい状態に整えます。相手の鋼種に応じて温度を選びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ろは、850から900度ではありません。エスケーエス3について問われている温度範囲より高い選択肢です。",
+      "say": "ロは八百五十度から九百度で徐冷です。冷やし方は合っていますが、加熱範囲がこの鋼種の焼なましより高い値です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -162,7 +162,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "はは、950から1000度ではありません。該当する温度範囲は750から800度です。",
+      "say": "ハは九百五十度から千度の徐冷です。設問の温度帯全体より高くなっています。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -173,7 +173,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "には、1000から1050度ではありません。この設問の焼なまし温度より高い範囲です。",
+      "say": "ニは千度から千五十度の徐冷です。エスケーエス三の焼なましに対応する温度ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -184,7 +184,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "合金工具鋼の焼なまし温度の設問の答えはいです。",
+      "say": "焼なまし条件は、鋼の種類、加熱温度、冷却方法を一組として読みます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -205,7 +205,7 @@
       "verdict": "incorrect",
       "judgement_span": "850～900℃ 徐冷",
       "error_span": "850～900℃ 徐冷",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -213,7 +213,7 @@
       "verdict": "incorrect",
       "judgement_span": "950～1000℃ 徐冷",
       "error_span": "950～1000℃ 徐冷",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -221,7 +221,7 @@
       "verdict": "incorrect",
       "judgement_span": "1000～1050℃ 徐冷",
       "error_span": "1000～1050℃ 徐冷",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     }
   ],
@@ -250,6 +250,24 @@
       "literal": "（ ）",
       "meaning": "穴埋め",
       "reading": "空欄"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "table",
+      "title": "SKS3の焼なまし条件",
+      "rows": [
+        [
+          "加熱",
+          "750～800 ℃"
+        ],
+        [
+          "冷却",
+          "徐冷"
+        ]
+      ],
+      "caption": "設問のJISに示される範囲"
     }
   ]
 }
