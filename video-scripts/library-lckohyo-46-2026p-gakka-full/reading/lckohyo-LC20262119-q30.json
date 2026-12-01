@@ -123,7 +123,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。普段どおりの呼吸がないか、あるかどうか分からないときに心肺蘇生を始めるという記述です。",
+      "say": "正解は1番。普段どおりの呼吸がないか、分からない場合は、心肺蘇生を始めます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -134,7 +134,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "胸と腹の動きで普段どおりの呼吸を確認します。正常な呼吸がないか判断できない場合は心停止として、胸骨圧迫を始めます。",
+      "say": "1番は、胸とお腹が呼吸で上下するかを観察する判断です。倒れて反応がない人で、普段どおりの呼吸がない、または判断できないときは、心停止とみなして胸骨圧迫を始めます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -142,7 +142,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、成人への胸骨圧迫は胸の真ん中で、1分間に100回から120回の速さで行います。",
+      "say": "2番は、胸骨の上半分を1分に少なくとも60回押すとしています。成人では胸の真ん中を、1分に100回から120回の速さで押します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -150,7 +150,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、交代できる場合は、胸骨圧迫を止める時間をできるだけ短くして交代します。",
+      "say": "3番は、2人以上いても交代しない方がよいとしています。疲れて圧迫が弱まるのを防ぐため、短い中断で交代します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -158,7 +158,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、頭部を後ろへ傾け、あご先を持ち上げて気道を確保します。",
+      "say": "4番は、後頭部を上げて、あごを下へ押すとしています。通常の方法では頭を後ろへ傾け、あご先を持ち上げて空気の通り道を確保します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -166,7 +166,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、電気ショックを行った後は、エーイーディーの指示に従い胸骨圧迫を再開します。",
+      "say": "5番は、電気ショックの後に胸骨圧迫をしてはいけないとしています。エーイーディーの指示に従って胸骨圧迫を再開します。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -174,7 +174,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "正常な呼吸の有無が判断できないときも、心停止として一次救命処置を始めます。",
+      "say": "反応がなく、普段どおりの呼吸をしていないか判断できない場合は、救命処置を始めます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -193,7 +193,7 @@
       "verdict": "incorrect",
       "judgement_span": "胸骨圧迫は、胸が約５cm沈む強さで胸骨の上半分を圧迫し、１分間に少なくとも60回のテンポで行う。",
       "error_span": "胸骨圧迫は、胸が約５cm沈む強さで胸骨の上半分を圧迫し、１分間に少なくとも60回のテンポで行う。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -237,6 +237,33 @@
     {
       "claim": "正常な呼吸がなければ胸骨圧迫を開始し、必要に応じAEDの指示に従う。",
       "source": "https://www.fdma.go.jp/relocation/kyukyukikaku/oukyu/"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-10",
+        "reason-11",
+        "reason-12",
+        "reason-14"
+      ],
+      "kind": "steps",
+      "title": "一次救命処置で判断すること",
+      "rows": [
+        [
+          "呼吸を確認",
+          "普段どおりの呼吸がないか判断できない"
+        ],
+        [
+          "胸骨圧迫",
+          "胸の真ん中を1分に100〜120回"
+        ],
+        [
+          "AED",
+          "指示に従い、電気ショック後は圧迫を再開"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

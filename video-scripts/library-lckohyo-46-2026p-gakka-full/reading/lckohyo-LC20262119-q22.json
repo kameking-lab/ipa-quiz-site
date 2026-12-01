@@ -118,7 +118,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。心臓の右心房に戻った静脈血は、右心室から肺静脈を通って肺に送られ、そこでガス交換が行われるという記述です。",
+      "say": "正解は3番。右心室から肺へ血液を送るのを、肺静脈とした記述です。",
       "transform_codes": [
         "label"
       ],
@@ -128,7 +128,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "右心室から肺へ静脈血を送るのは肺動脈です。肺静脈は肺から左心房へ酸素化された血液を戻します。血液が流れる向きと、肺動脈・肺静脈の名称を対応させます。",
+      "say": "3番は、心臓から肺へ向かう血液が肺静脈を通るとしています。動脈は心臓から出る血管です。右心室から肺へは、肺動脈を通ります。肺で酸素を受け取った血液は、肺静脈を通って左心房へ戻ります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -136,7 +136,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "肺への血液は肺動脈を通り、肺から心臓へは肺静脈を通ります。",
+      "say": "肺動脈と肺静脈は、酸素の量ではなく、血液が心臓を出るか戻るかで見分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -181,6 +181,28 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "steps",
+      "title": "心臓と肺の血液の流れ",
+      "rows": [
+        [
+          "右心室から肺へ",
+          "肺動脈"
+        ],
+        [
+          "肺",
+          "酸素を取り込み、二酸化炭素を渡す"
+        ],
+        [
+          "肺から左心房へ",
+          "肺静脈"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

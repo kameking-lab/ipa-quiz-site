@@ -123,7 +123,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ヘリウムの分圧は、500キロパスカルを超えてはならないという記述です。",
+      "say": "正解は4番。ヘリウムの分圧に500キロパスカルの上限がある、という記述です。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "高気圧作業安全衛生規則では、窒素や酸素、炭酸ガスについて吸入時の分圧を規定しています。ヘリウムの分圧に500キロパスカルという上限を定める記述は、その規定には当てはまりません。",
+      "say": "4番は、作業者が吸うガスの規則に、ヘリウムの上限があるとしています。分圧は、気体全体の圧力のうち、その成分が受け持つ部分です。設問の規則が分圧を定めるのは、窒素や酸素、炭酸ガスです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -141,7 +141,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、窒素の分圧の上限は400キロパスカルです。",
+      "say": "1番は、窒素の分圧が400キロパスカルを超えてはならない、という規定です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -149,7 +149,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、酸素には160キロパスカルの基準と、必要な安全措置を講じて浮上する場合の例外があります。",
+      "say": "2番は、条件を満たして浮上する場合の酸素に関する例外です。通常の160キロパスカルの上限と区別します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -157,7 +157,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、炭酸ガスの分圧は0点5キロパスカルを超えてはなりません。",
+      "say": "5番は、炭酸ガスの分圧を、0点5キロパスカルを超えない範囲としています。",
       "transform_codes": [
         "number_unit"
       ],
@@ -167,7 +167,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "吸入ガスの規定は、ガスの種類ごとの分圧と例外条件を確認します。",
+      "say": "ガスの圧力を問われたら、全体の圧力か、成分ごとの分圧かと、規定がどの成分を扱うかを確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "酸素の分圧は、潜水作業者が溺水しないよう必要な措置を講じて浮上を行わせる場合を除き、160kPaを超えてはならない。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -230,6 +230,27 @@
     {
       "claim": "吸入ガスの規定は、ガスの種類ごとの分圧と例外条件を確認します。",
       "source": "https://laws.e-gov.go.jp/law/347M50002000040"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "table",
+      "title": "作業者が吸うガスの分圧規定",
+      "rows": [
+        [
+          "窒素",
+          "上限400 kPa"
+        ],
+        [
+          "酸素",
+          "通常の上限160 kPa、条件付きの例外あり"
+        ],
+        [
+          "炭酸ガス",
+          "上限0.5 kPa"
+        ]
+      ]
     }
   ]
 }
