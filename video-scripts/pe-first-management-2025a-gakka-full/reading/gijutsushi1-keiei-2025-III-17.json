@@ -163,7 +163,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[③]",
-      "say": "正解は3番。170の肢です。",
+      "say": "正解は3番。面積が同じなので、平均から標準偏差何個分離れているかを合わせます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -174,7 +174,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "図アでは平均500から境界518までの差18を標準偏差12で割ると1.5です。",
+      "say": "図アの平均は500、境界は518で、差は18です。標準偏差12で割ると、平均より右へ1.5個分です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -184,7 +184,7 @@
       "id": "reason-correct-2",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "図イでは平均200より左に標準偏差の1.5倍の幅を取るので、200から20の1.5倍の30を引くと170です。",
+      "say": "図イは左側の面積なので、平均200から標準偏差20の1.5個分を引きます。200引く30で170です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -194,7 +194,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[③]",
-      "say": "二つの正規分布で面積を比べるときは、平均からの距離を標準偏差で割ります。",
+      "say": "左右に対称な正規分布では、平均から等しい距離にある両端の面積は同じです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -224,7 +224,7 @@
       "judgement_span": "170",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-correct"
+      "covered_by": "reason-correct-2"
     },
     {
       "choice_label": "④",
@@ -256,5 +256,39 @@
       "kind": "diagram",
       "audio_mode": "overview"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-correct",
+        "reason-correct-2"
+      ],
+      "kind": "calc",
+      "title": "正規分布の面積をそろえる",
+      "rows": [
+        [
+          "図ア",
+          "(518 − 500) ÷ 12 = 1.5;図イ＝200 − 1.5 × 20 = 170"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "図アの平均・標準偏差・境界",
+          "500・12・518"
+        ],
+        [
+          "図イの平均と標準偏差",
+          "200・20"
+        ],
+        [
+          "条件",
+          "左右の面積が等しい"
+        ]
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/exam-library/pe-first-management-2025/2ebbd0bad3c3302672c4.png"
   ]
 }

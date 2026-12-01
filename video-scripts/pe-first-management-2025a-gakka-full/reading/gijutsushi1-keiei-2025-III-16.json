@@ -193,7 +193,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[③]",
-      "say": "正解は3番。10ミリメートルの肢です。",
+      "say": "正解は3番。独立な量を引き算するときも、ばらつきは分散で足し合わせます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -205,7 +205,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "紙エーと紙ビーの長さは独立なので、長さの差の分散はそれぞれの分散の和です。",
+      "say": "紙Aの長辺の標準偏差は8ミリメートル、紙Bは6ミリメートルで、長さは独立です。差の分散は8の2乗たす6の2乗です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -215,7 +215,7 @@
       "id": "reason-correct-2",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "8の2乗と6の2乗を足すと100平方ミリメートルで、その平方根は10ミリメートルです。",
+      "say": "64たす36で100平方ミリメートル。その平方根が、標準偏差の10ミリメートルです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -225,7 +225,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[③]",
-      "say": "独立な量の差でも、合計するのは標準偏差ではなく分散です。",
+      "say": "差の標準偏差は、標準偏差を引かずに、2乗してから足して平方根を取ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -255,7 +255,7 @@
       "judgement_span": "10 mm",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-correct"
+      "covered_by": "reason-correct-2"
     },
     {
       "choice_label": "④",
@@ -307,5 +307,35 @@
       "kind": "diagram",
       "audio_mode": "overview"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-correct",
+        "reason-correct-2"
+      ],
+      "kind": "calc",
+      "title": "独立な長さの差",
+      "rows": [
+        [
+          "差の分散",
+          "8² ＋ 6² = 100 mm²;差の標準偏差＝√100 = 10 mm"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "標準偏差（A・B）",
+          "8 mm・6 mm"
+        ],
+        [
+          "条件",
+          "AとBの長辺は独立"
+        ]
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/exam-library/pe-first-management-2025/2ab30814cfa754dfb4fc.png"
   ]
 }

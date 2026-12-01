@@ -164,7 +164,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[②]",
-      "say": "正解は2番。1.3の肢です。",
+      "say": "正解は2番。製品が合格する幅を、普段の製品に見られるばらつきの幅と比べます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "上限12.0センチメートルから下限8.0センチメートルを引き、規格の幅4.0センチメートルを求めます。",
+      "say": "規格は下限8.0、上限12.0センチメートルだから、合格する幅は4.0センチメートルです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -185,7 +185,7 @@
       "id": "reason-correct-2",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "参照区間は標準偏差0.5センチメートルの6倍で3.0センチメートルです。",
+      "say": "参照区間は標準偏差0.5センチメートルの6倍です。幅は3.0センチメートルになります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -195,7 +195,7 @@
       "id": "reason-correct-3",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "4を3で割ると約1.33で、最も近いのは1.3です。",
+      "say": "4.0を3.0で割ると約1.33。選択肢では1.3が最も近くなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -205,7 +205,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[②]",
-      "say": "両側規格の工程能力指数は規格幅を参照区間で割った値です。",
+      "say": "両側規格の工程能力指数では、規格の全幅を標準偏差6個分の幅で割ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -227,7 +227,7 @@
       "judgement_span": "1.3",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-correct"
+      "covered_by": "reason-correct-2"
     },
     {
       "choice_label": "③",
@@ -264,6 +264,34 @@
       "literal": "σ",
       "meaning": "ギリシャ文字",
       "reading": "シグマ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-correct",
+        "reason-correct-2",
+        "reason-correct-3"
+      ],
+      "kind": "calc",
+      "title": "両側規格の工程能力指数",
+      "rows": [
+        [
+          "規格幅",
+          "12.0 − 8.0 = 4.0 cm;参照区間＝6 × 0.5 = 3.0 cm;指数＝4.0 ÷ 3.0 ≈ 1.33"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "規格の下限・上限",
+          "8.0 cm・12.0 cm"
+        ],
+        [
+          "標準偏差・参照区間",
+          "0.5 cm・6σ"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

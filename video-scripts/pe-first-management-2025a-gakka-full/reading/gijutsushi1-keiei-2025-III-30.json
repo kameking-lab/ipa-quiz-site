@@ -144,7 +144,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[②]",
-      "say": "正解は2番。ビー案。投資額250万円、収益額423万円の肢です。",
+      "say": "正解は2番。返済する金額には、借りた元金と1年分の利子が含まれます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -155,7 +155,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "423から250かける1.15イコール135.5万円で最大。",
+      "say": "2番のBは250万円を年15パーセントで借りるので、返済は250掛ける1.15で287.5万円です。",
       "transform_codes": [
         "oral_syntax",
         "formula",
@@ -167,7 +167,7 @@
       "id": "reason-correct-2",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "金利だけでなく元本も返す計算で比較する。",
+      "say": "収益423万円から引くと135.5万円です。A、C、D、Eは順に134、133、133.5、125万円なので、Bが最大です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -177,7 +177,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[②]",
-      "say": "エー134、ビー135.5、シー133、ディー133.5、イー125万円でビー案が最も有利。",
+      "say": "収益の額だけではなく、元金と利子を返した後に手元に残る額を比べます。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -200,7 +200,7 @@
       "judgement_span": "B案。投資額250万円、収益額423万円。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-correct"
+      "covered_by": "reason-correct-2"
     },
     {
       "choice_label": "③",
@@ -275,5 +275,35 @@
       "kind": "table",
       "audio_mode": "full"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-correct",
+        "reason-correct-2"
+      ],
+      "kind": "calc",
+      "title": "投資の正味利益",
+      "rows": [
+        [
+          "Bの返済額",
+          "250 × 1.15 = 287.5万円;Bの正味利益＝423 − 287.5 = 135.5万円;A・C・D・E＝134・133・133.5・125万円"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "借入金利",
+          "年15%"
+        ],
+        [
+          "B案の元金・収益",
+          "250万円・423万円"
+        ]
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/exam-library/pe-first-management-2025/0f51d78cb2df57e5e203.png"
   ]
 }

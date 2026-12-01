@@ -137,7 +137,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[④]",
-      "say": "正解は4番。1.2分の肢です。",
+      "say": "正解は4番。窓口が忙しいときに来た人の割合を、窓口が使われている時間の割合とみなします。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "標準モデルでローイコール0.6なので平均サービス時間は0.6割る0.5イコール1.2分。",
+      "say": "20分間に10人なので到着は1分に0.5人。10人のうち6人が待つので、設問の平衡状態のモデルでは利用率は0.6です。",
       "transform_codes": [
         "oral_syntax",
         "formula"
@@ -159,7 +159,7 @@
       "id": "reason-correct-2",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "サービス率は約0.833人、分となる。",
+      "say": "利用率は到着率に平均サービス時間を掛けた値です。0.6を0.5で割ると1.2分です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -169,7 +169,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "1番。0.3分ならローイコール0.5かける0.3イコール0.15であり、待つ割合0.6と一致しない。到着率と利用率を掛けて時間を求めない。",
+      "say": "0.3分だと利用率は0.5掛ける0.3で0.15になり、6割と合いません。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -181,7 +181,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "2番。0.5は到着率の数値で単位は人、分。サービス時間0.5分とすればローイコール0.25となる。",
+      "say": "毎分0.5人は到着率です。サービス時間0.5分を代入しても利用率は0.25です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -193,7 +193,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "3番。0.8分は待たない割合0.4をラムダイコール0.5で割った値。必要なのは忙しい窓口に到着して待つ割合0.6である。",
+      "say": "0.8分は待たなかった4人の割合を使った値です。ここでの利用率は待った6人から考えます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -205,7 +205,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "5番。3分ならローイコール1.5となり、単一窓口で安定した平衡状態を保つロー小なり1に反する。",
+      "say": "3分では1分に到着する人を処理するのに1.5分が必要となり、安定した状態を保てません。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -217,7 +217,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[④]",
-      "say": "平衡状態という条件だけでこの関係があらゆる到着過程に成立するわけではなく、この標準モデルによる計算は公式正答4番と整合する。",
+      "say": "待った割合を利用率として、1分あたりの到着人数で割り、時間に直します。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -256,7 +256,7 @@
       "judgement_span": "1.2分",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-correct"
+      "covered_by": "reason-correct-2"
     },
     {
       "choice_label": "⑤",
@@ -302,6 +302,37 @@
       "literal": "④",
       "meaning": "選択肢の番号",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-correct",
+        "reason-correct-2"
+      ],
+      "kind": "calc",
+      "title": "窓口の平均サービス時間",
+      "rows": [
+        [
+          "到着率",
+          "10 ÷ 20 = 0.5人/分;利用率＝6 ÷ 10 = 0.6;サービス時間＝0.6 ÷ 0.5 = 1.2分"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "到着",
+          "20分で10人"
+        ],
+        [
+          "待ちを経験",
+          "6人"
+        ],
+        [
+          "窓口",
+          "1つ、平衡状態"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

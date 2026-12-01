@@ -216,7 +216,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[④]",
-      "say": "正解は4番。ディー案。設備4台、利益780万円、1台当たり利益195万円の肢です。",
+      "say": "正解は4番。表の利益にはレンタル代がまだ入っていないので、差し引いて比較します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -227,7 +227,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "ディー案は780から120かける4イコール300万円で、借入費控除後の総利益が最大となる。",
+      "say": "1台あたり年120万円です。Dは4台で、780万円から480万円を引いて300万円です。A、B、C、Eの差引後は順に80、60、270、250万円なので、Dが最大です。",
       "transform_codes": [
         "oral_syntax",
         "formula",
@@ -240,7 +240,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[④]",
-      "say": "1台当たり利益や借入費控除前利益の最大化とは違う。",
+      "say": "1台あたりの利益ではなく、台数分のレンタル代を引いた後の総利益で決めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -362,5 +362,34 @@
       "kind": "table",
       "audio_mode": "full"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-correct"
+      ],
+      "kind": "calc",
+      "title": "レンタル費を引いた利益",
+      "rows": [
+        [
+          "D",
+          "780 − 120 × 4 = 300万円;A・B・C・E＝80・60・270・250万円;最大＝D"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "1年間の設備借入費用",
+          "120万円/台"
+        ],
+        [
+          "D案の設備・借入費控除前利益",
+          "4台・780万円"
+        ]
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/exam-library/pe-first-management-2025/f4a5cfa2404f906495b4.png"
   ]
 }
