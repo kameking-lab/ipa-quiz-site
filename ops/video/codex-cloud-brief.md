@@ -106,3 +106,10 @@ R5 reading JSON のトップレベルに任意の `visuals` 配列を置く。`s
 2. ops/video/codex-cloud-tasks.json の自分のタスク名の branches（書き直し済みの cx/rev* ブランチ）を fetch し、1本目から `cx/<タスク名>-20261201` を作って残りを merge する。
 3. 全台本を1問ずつ点検し、足りないところを直す：各選択肢の解説の頭に原文ポイントの振り返りがあるか／中学生が前提から分かるか（専門用語の言い換え・なぜそうなるか）／計算問題に pinned_numbers があり、式の数字が条件と一致するか／画面文字が算用数字か／公式正答と一致するか／visuals が詰め込み過ぎでなく、理解を助ける問に入っているか（表・途中式・対比・図への印）。直したら check.json を更新。
 4. unit ごとにコミットして push。止まらず最後まで。最後に「点検した問数・直した問数・よくあった不足」を review-d.md に書く。
+
+
+## E. 過去の年度の台本を増やす（タスク名 old01〜）
+1. `git fetch origin ops/video-script-brief main` し、この文書の A・A2・A3 を読む。
+2. ops/video/codex-cloud-tasks.json の自分のタスク名の exams（examCode・channel・existingUnits）を見る。各試験について、origin/main の data/questions にあって existingUnits に無い年度・回・区分を新しい順に探し、1回分（その年度・回の公開問題ひとまとまり）を1 unit にする。unitId は既存の命名（例 `<examCode>-<年度コード>-<区分>-full`）にそろえ、manifest に channel・questionIds（data の順）・公式URL（sourcePdfUrl）を書く。
+3. A・A2・A3 のとおり台本を作る（中学生向け・各選択肢の振り返り・計算は pinned_numbers・算用数字・visuals）。公式正答と食い違う問は held。
+4. unit ごとにコミットして `cx/<タスク名>-20261201` に push。1試験につき古い順に最大3回分まで、全試験を回る。止まらず最後まで。最後に作った unit の一覧を units-<タスク名>.json として push。
