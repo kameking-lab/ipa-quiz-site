@@ -149,7 +149,7 @@
       "id": "reveal-009",
       "role": "reveal",
       "source_ref": "answer",
-      "say": "正解はイー、ウとオ、です。",
+      "say": "正解はイー。事実婚の後の受給権についてのウと、特別支給が始まる年齢についてのオが正しいです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -162,7 +162,7 @@
       "id": "reason-010",
       "role": "reason",
       "source_ref": "explanations[E]",
-      "say": "イー。正しいのはウとオです。ウは、遺族厚生年金の受給権者が事実婚をした場合も受給権が消滅するため正しい記述です。オは、昭和38年10月7日生まれの女性で、第1号厚生年金被保険者期間のみという条件では、報酬比例部分の支給開始年齢が63歳となるため正しい記述です。",
+      "say": "ウは、亡くなった人の母が遺族厚生年金を受けるようになり、後に事実婚をした場合です。婚姻届を出さなくても、事実上婚姻と同じ関係になれば、その遺族年金を受ける権利は消えます。オは、昭和38年10月7日生まれで、種別が第1号だけの女性です。この条件では、特別支給の老齢厚生年金の報酬比例部分を63歳から受け取れます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -175,7 +175,7 @@
       "id": "reason-additional-1",
       "role": "reason",
       "source_ref": "explanations[A]",
-      "say": "アの増進改定請求は、原則として受給権取得日又は診査を受けた日から1年を経過した日後にできます。1年6か月ではありません。",
+      "say": "アは、障害が重くなって年金額を上げてもらう請求を、1年6か月経過後とする内容です。法定の例外を除き、受給権を得た日や診査を受けた日から1年を過ぎた後に請求できます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -187,7 +187,7 @@
       "id": "reason-additional-2",
       "role": "reason",
       "source_ref": "explanations[C]",
-      "say": "イの障害手当金では、計算の基礎となる被保険者期間が300月未満なら300月とみなします。実際の月数だけで計算するのではありません。",
+      "say": "イは、障害手当金を計算するとき、加入期間が300か月未満なら、実際の月数を使うという内容です。この場合は300か月あったものとして計算します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -199,7 +199,7 @@
       "id": "reason-additional-3",
       "role": "reason",
       "source_ref": "explanations[B]",
-      "say": "エの離婚時みなし被保険者期間は、配偶者加給年金額に必要な240月の要件には含めません。",
+      "say": "エは、離婚で相手から標準報酬の分割を受けた期間を、配偶者加給年金額に必要な加入月数に入れるという内容です。配偶者の加算で必要な240か月の条件には、その期間を入れません。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -211,7 +211,7 @@
       "id": "summary-011",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "遺族年金の失権事由と、生年月日による支給開始年齢を確認します。",
+      "say": "遺族年金は婚姻に当たる関係を確認します。老齢年金の開始年齢は、生年月日と加入の種別で確かめます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -229,6 +229,7 @@
       "error_span": "（アとウ）",
       "reason_mode": "detailed",
       "covered_by": [
+        "reason-010",
         "reason-additional-1"
       ]
     },
@@ -239,6 +240,7 @@
       "error_span": "（アとエ）",
       "reason_mode": "detailed",
       "covered_by": [
+        "reason-additional-1",
         "reason-additional-3"
       ]
     },
@@ -249,7 +251,8 @@
       "error_span": "（イとエ）",
       "reason_mode": "detailed",
       "covered_by": [
-        "reason-additional-2"
+        "reason-additional-2",
+        "reason-additional-3"
       ]
     },
     {
@@ -259,6 +262,7 @@
       "error_span": "（イとオ）",
       "reason_mode": "omitted_trivial",
       "covered_by": [
+        "reason-010",
         "reason-additional-2"
       ]
     },
@@ -336,6 +340,31 @@
       "literal": "E",
       "meaning": "解答欄の選択肢ラベル。本文中のカタカナの記述記号と区別する。",
       "reading": "イー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-010",
+        "reason-additional-1",
+        "reason-additional-2",
+        "reason-additional-3"
+      ],
+      "kind": "table",
+      "title": "ウとオが示す年金の条件",
+      "rows": [
+        [
+          "ウ 遺族厚生年金",
+          "受給権者の事実婚でも受給権が消滅"
+        ],
+        [
+          "オ 特別支給",
+          "昭和38年10月7日生まれの女性で、第1号期間のみなら報酬比例部分は63歳から"
+        ]
+      ],
+      "pinned_numbers": [
+        "障害手当金は加入300か月未満なら300か月とみなす"
+      ]
     }
   ]
 }
