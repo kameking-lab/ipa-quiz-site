@@ -1,0 +1,248 @@
+{
+  "question_id": "fe-2023cbt-kamoku-a-q14",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_fe_kamoku_a_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_fe_kamoku_a_ans.pdf"
+  },
+  "original": {
+    "prompt": "A 社では,従業員が自宅の PC からインターネット経由で自社のネットワークに接続して仕事を行うテレワーキングの実施を計画している。A社が定めたテレワーキング運用規程について,情報セキュリティ管理基準(平成 28 年)に従って監査を実施した。判明した事項のうち,監査人が,指摘事項として監査報告書に記載すべきものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "テレワーキング運用規程に従うことを条件に、全ての従業員が利用できる。"
+      },
+      {
+        "label_official": "イ",
+        "text": "テレワーキングで従業員が使用する PC は, A 社から支給されたものに限定する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "テレワーキングで使用する PC へのマルウェア対策ソフト導入の要不要は,従業員それぞれが判断する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "テレワーキングで使用する PC を、従業員の家族に使用させない。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "判明した事項のうち、監査人が、指摘事項として監査報告書に記載すべきものはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。セキュリティ。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エー 社では、従業員が自宅の ピーシー からインターネット経由で自社のネットワークに接続して仕事を行うテレワーキングの実施を計画している。エー社が定めたテレワーキング運用規程について、情報セキュリティ管理基準、平成 28 年、に従って監査を実施した。判明した事項のうち、監査人が、指摘事項として監査報告書に記載すべきものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、テレワーキング運用規程に従うことを条件に、全ての従業員が利用できる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、テレワーキングで従業員が使用する ピーシー は、 エー 社から支給されたものに限定する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、テレワーキングで使用する ピーシー へのマルウェア対策ソフト導入の要不要は、従業員それぞれが判断する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、テレワーキングで使用する ピーシー を、従業員の家族に使用させない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "判明した事項のうち、監査人が、指摘事項として監査報告書に記載すべきものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。テレワーキングで使用する ピーシー へのマルウェア対策ソフト導入の要不要は、従業員それぞれが判断するです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「テレワーキングで使用する ピーシー へのマルウェア対策ソフト導入の要不要は、従業員それぞれが判断する」という内容でした。基準6.2.2.11では、マルウェア対策の要件などを考慮して利用条件を定めます。対策の要不要を個々の従業員に委ねる規程は指摘対象です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「テレワーキング運用規程に従うことを条件に、全ての従業員が利用できる」という内容でした。利用条件と手順を規程で定め、それを守る従業員に利用を認めています。全従業員を対象にするという理由だけでは不備とはいえません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「テレワーキングで従業員が使用する ピーシー は、 エー 社から支給されたものに限定する」という内容でした。支給端末に限れば、組織が設定やセキュリティ状態を確認できます。個人所有の端末を許可せず、組織が機器を用意する運用は基準に沿います。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「テレワーキングで使用する ピーシー を、従業員の家族に使用させない」という内容でした。業務用端末を家族と共有させないことは、本人以外による操作や業務情報の閲覧を防ぐための利用制限です。監査で指摘する不備ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "テレワーキングの条件や制限を定める際にマルウェア対策などの要件を考慮するよう定めています。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "テレワーキングで使用する PC へのマルウェア対策ソフト導入の要不要は,従業員それぞれが判断する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "テレワーキング運用規程に従うことを条件に、全ての従業員が利用できる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "テレワーキングで従業員が使用する PC は, A 社から支給されたものに限定する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "テレワーキングで使用する PC を、従業員の家族に使用させない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "エー",
+      "reading": "エー"
+    },
+    {
+      "literal": "PC",
+      "meaning": "ピーシー",
+      "reading": "ピーシー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "セキュリティ",
+      "rows": [
+        [
+          "判断のポイント",
+          "基準6.2.2.11では、マルウェア対策の要件などを考慮して利用条件を定めます"
+        ]
+      ],
+      "caption": "基準6.2.2.11では、マルウェア対策の要件などを考慮して利用条件を定めます"
+    }
+  ]
+}

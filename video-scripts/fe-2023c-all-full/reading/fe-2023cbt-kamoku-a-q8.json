@@ -1,0 +1,263 @@
+{
+  "question_id": "fe-2023cbt-kamoku-a-q8",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_fe_kamoku_a_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_fe_kamoku_a_ans.pdf"
+  },
+  "original": {
+    "prompt": "IPv4 ネットワークにおいて,ネットワークの疎通確認に使われるものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "BOOTP"
+      },
+      {
+        "label_official": "イ",
+        "text": "DHCP"
+      },
+      {
+        "label_official": "ウ",
+        "text": "MIB"
+      },
+      {
+        "label_official": "エ",
+        "text": "ping"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "IPv4 ネットワークにおいて、ネットワークの疎通確認に使われるものはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。ネットワーク。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "IPv4 ネットワークにおいて、ネットワークの疎通確認に使われるものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、ビーオーオーティーピー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、ディーエイチシーピー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、エムアイビー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、ping。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "IPv4 ネットワークにおいて、ネットワークの疎通確認に使われるものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。pingです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「ping」という内容でした。pingはアイシーエムピーのエコー要求を送り、エコー応答が返るかを確かめます。応答があれば、その相手とのアイピー通信ができていると分かります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「ビーオーオーティーピー」という内容でした。ビーオーオーティーピーは、端末にアイピーアドレスなどの起動時のネットワーク設定を知らせるプロトコルです。指定した相手から応答があるかを調べる用途ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「ディーエイチシーピー」という内容でした。ディーエイチシーピーは端末にアイピーアドレスなどを自動設定します。ネットワーク設定を取得することと、任意の相手に到達できるか確認することは別です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「エムアイビー」という内容でした。エムアイビーは機器の状態や設定など、ネットワーク管理で参照する情報を定義したものです。相手に確認用のパケットを送る機能ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "pingは、アイピーネットワーク上で特定のホストへの到達可能性を確認するためのコマンドラインツールです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "ping",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "BOOTP",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "DHCP",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "MIB",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "BOOTP",
+      "meaning": "ビーオーオーティーピー",
+      "reading": "ビーオーオーティーピー"
+    },
+    {
+      "literal": "DHCP",
+      "meaning": "ディーエイチシーピー",
+      "reading": "ディーエイチシーピー"
+    },
+    {
+      "literal": "MIB",
+      "meaning": "エムアイビー",
+      "reading": "エムアイビー"
+    },
+    {
+      "literal": "IP",
+      "meaning": "アイピー",
+      "reading": "アイピー"
+    },
+    {
+      "literal": "ICMP",
+      "meaning": "アイシーエムピー",
+      "reading": "アイシーエムピー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "ネットワーク",
+      "rows": [
+        [
+          "判断のポイント",
+          "pingはICMPのエコー要求を送り、エコー応答が返るかを確かめます"
+        ]
+      ],
+      "caption": "pingはICMPのエコー要求を送り、エコー応答が返るかを確かめます"
+    }
+  ]
+}

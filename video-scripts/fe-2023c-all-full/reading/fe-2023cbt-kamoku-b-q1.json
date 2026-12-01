@@ -1,0 +1,320 @@
+{
+  "question_id": "fe-2023cbt-kamoku-b-q1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_fe_kamoku_b_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_fe_kamoku_b_ans.pdf"
+  },
+  "original": {
+    "prompt": "次のプログラム中の［a］と［b］に入れる正しい答えの組合せを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。\n\n関数findPrimeNumbersは，引数で与えられた整数以下の，全ての素数だけを格納した配列を返す関数である。ここで，引数に与える整数は2以上である。\n\n〔プログラム〕\n```text\n○整数型の配列: findPrimeNumbers(整数型: maxNum)\n  整数型の配列: pnList ← {}  // 要素数0の配列\n  整数型: i, j\n  論理型: divideFlag\n  for (i を 2 から ［a］ まで 1 ずつ増やす)\n    divideFlag ← true\n    /* iの正の平方根の整数部分が2未満のときは，繰返し処理を実行しない */\n    for (j を 2 から iの正の平方根の整数部分 まで 1 ずつ増やす)  // α\n      if (［b］)\n        divideFlag ← false\n        αの行から始まる繰返し処理を終了する\n      endif\n    endfor\n    if (divideFlag が true と等しい)\n      pnListの末尾 に iの値 を追加する\n    endif\n  endfor\n  return pnList\n```",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "a：maxNum ／ b：i ÷ j の余り が 0 と等しい"
+      },
+      {
+        "label_official": "イ",
+        "text": "a：maxNum ／ b：i ÷ j の商 が 1 と等しくない"
+      },
+      {
+        "label_official": "ウ",
+        "text": "a：maxNum ＋ 1 ／ b：i ÷ j の余り が 0 と等しい"
+      },
+      {
+        "label_official": "エ",
+        "text": "a：maxNum ＋ 1 ／ b：i ÷ j の商 が 1 と等しくない"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "正しいものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。アルゴリズムとプログラミング。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のプログラム中の空欄エーと空欄ビーに入れる正しい答えの組合せを、解答群の中から選べ。ここで、配列の要素番号は1から始まる。 関数findPrimeNumbersは、引数で与えられた整数以下の、全ての素数だけを格納した配列を返す関数である。ここで、引数に与える整数は2以上である。 空欄プログラム 整数型の配列: findPrimeNumbers、括弧の始め、整数型: maxNum、括弧の終わり、 整数型の配列: pnList に代入する値は、 要素がない並び 注記、要素数0の配列 整数型: アイ、 ジェー 論理型: divideFlag for、括弧の始め、アイ を 2 から 空欄エー まで 1 ずつ増やす、括弧の終わり、 divideFlag に代入する値は、 true 割るかける アイの正の平方根の整数部分が2未満のときは、繰返し処理を実行しない かける割る for、括弧の始め、ジェー を 2 から アイの正の平方根の整数部分 まで 1 ずつ増やす、括弧の終わり、 注記、アルファ if、括弧の始め、空欄ビー、括弧の終わり、 divideFlag に代入する値は、 false アルファの行から始まる繰返し処理を終了する endif endfor if、括弧の始め、divideFlag が true と等しい、括弧の終わり、 pnListの末尾 に アイの値 を追加する endif endfor return pnList。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "2023年度 基本情報技術者 科目ビー 問1 擬似言語の共通記述形式、公式ピーディーエフ 2ページ。2023年度 基本情報技術者 科目ビー 問1 擬似言語の共通記述形式、公式ピーディーエフ 3ページ。2023年度 基本情報技術者 科目ビー 問1 問題、プログラム、解答群、公式ピーディーエフ 4ページ。",
+      "transform_codes": [
+        "figure",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、エー、maxNum 、次に、 ビー、アイ 割る ジェー の余り が 0 と等しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、エー、maxNum 、次に、 ビー、アイ 割る ジェー の商 が 1 と等しくない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、エー、maxNum 足す 1 、次に、 ビー、アイ 割る ジェー の余り が 0 と等しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、エー、maxNum 足す 1 、次に、 ビー、アイ 割る ジェー の商 が 1 と等しくない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "正しいものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。エー、maxNum 、次に、 ビー、アイ 割る ジェー の余り が 0 と等しいです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「エー、maxNum 、次に、 ビー、アイ 割る ジェー の余り が 0 と等しい」という内容でした。調べる整数は2以上maxNum以下なので、外側の繰返しの上限エーはmaxNumとなる。maxNum足す1にすると、引数で指定した上限を超える数まで調べてしまう。整数アイが2以上の整数ジェーで割り切れるときは素数ではない。その判定は商の値ではなく、余りが0かどうかで行う。割り切れた時点でdivideFlagをfalseにして内側の繰返しを終了し、約数が見つからなかったアイだけをpnListへ追加する。したがって組合せはアである。アイが合成数なら、平方根以下に少なくとも一つの約数がある。この性質により、内側の繰返しをアイの正の平方根の整数部分までに制限できる。出典、アイピーエー公式問題。公式解答例。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "調べる整数は2以上maxNum以下なので、外側の繰返しの上限エーはmaxNumとなる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "a：maxNum ／ b：i ÷ j の余り が 0 と等しい",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "a：maxNum ／ b：i ÷ j の商 が 1 と等しくない",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "a：maxNum ＋ 1 ／ b：i ÷ j の余り が 0 と等しい",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "a：maxNum ＋ 1 ／ b：i ÷ j の商 が 1 と等しくない",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "［a］",
+      "meaning": "空欄エー",
+      "reading": "空欄エー"
+    },
+    {
+      "literal": "［b］",
+      "meaning": "空欄ビー",
+      "reading": "空欄ビー"
+    },
+    {
+      "literal": "〔プログラム〕",
+      "meaning": "空欄プログラム",
+      "reading": "空欄プログラム"
+    },
+    {
+      "literal": "α",
+      "meaning": "アルファ",
+      "reading": "アルファ"
+    },
+    {
+      "literal": "*",
+      "meaning": "かける",
+      "reading": "かける"
+    },
+    {
+      "literal": "/",
+      "meaning": "割る",
+      "reading": "割る"
+    },
+    {
+      "literal": "i",
+      "meaning": "アイ",
+      "reading": "アイ"
+    },
+    {
+      "literal": "j",
+      "meaning": "ジェー",
+      "reading": "ジェー"
+    },
+    {
+      "literal": "B",
+      "meaning": "ビー",
+      "reading": "ビー"
+    },
+    {
+      "literal": "PDF",
+      "meaning": "ピーディーエフ",
+      "reading": "ピーディーエフ"
+    },
+    {
+      "literal": "÷",
+      "meaning": "割る",
+      "reading": "割る"
+    },
+    {
+      "literal": "／",
+      "meaning": "、次に、",
+      "reading": "、次に、"
+    },
+    {
+      "literal": "a",
+      "meaning": "エー",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "ビー",
+      "reading": "ビー"
+    },
+    {
+      "literal": "＋",
+      "meaning": "足す",
+      "reading": "足す"
+    },
+    {
+      "literal": "IPA",
+      "meaning": "アイピーエー",
+      "reading": "アイピーエー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "compare",
+      "title": "アルゴリズムとプログラミング",
+      "rows": [
+        [
+          "判断のポイント",
+          "調べる整数は2以上maxNum以下なので、外側の繰返しの上限aはmaxNumとなる"
+        ]
+      ],
+      "caption": "調べる整数は2以上maxNum以下なので、外側の繰返しの上限aはmaxNumとなる"
+    }
+  ],
+  "imageUrls": [
+    "/questions/ipa-plan5-qb8/2023r05_fe_kamoku_b-p2.webp",
+    "/questions/ipa-plan5-qb8/2023r05_fe_kamoku_b-p3.webp",
+    "/questions/ipa-plan5-qb8/2023r05_fe_kamoku_b-p4.webp"
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "2023年度 基本情報技術者 科目B 問1 擬似言語の共通記述形式（公式PDF 2ページ）。2023年度 基本情報技術者 科目B 問1 擬似言語の共通記述形式（公式PDF 3ページ）。2023年度 基本情報技術者 科目B 問1 問題・プログラム・解答群（公式PDF 4ページ）。"
+    }
+  ]
+}

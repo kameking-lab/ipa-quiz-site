@@ -1,0 +1,236 @@
+{
+  "question_id": "fe-2023cbt-kamoku-a-q15",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_fe_kamoku_a_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_fe_kamoku_a_ans.pdf"
+  },
+  "original": {
+    "prompt": "ハイブリッドクラウドの説明はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "クラウドサービスが提供している機能の一部を、自社用にカスタマイズして利用すること"
+      },
+      {
+        "label_official": "イ",
+        "text": "クラウドサービスのサービス内容を,消費者向けと法人向けの両方を対象とするように構成して提供すること"
+      },
+      {
+        "label_official": "ウ",
+        "text": "クラウドサービスのサービス内容を,有償サービスと無償サービスとに区分して提供すること"
+      },
+      {
+        "label_official": "エ",
+        "text": "自社専用に使用するクラウドサービスと,汎用のクラウドサービスとの間でデータ及びアプリケーションソフトウェアの連携や相互運用が可能となる環境を提供すること"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "ハイブリッドクラウドの説明はどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。ネットワーク。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ハイブリッドクラウドの説明はどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、クラウドサービスが提供している機能の一部を、自社用にカスタマイズして利用すること。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、クラウドサービスのサービス内容を、消費者向けと法人向けの両方を対象とするように構成して提供すること。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、クラウドサービスのサービス内容を、有償サービスと無償サービスとに区分して提供すること。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、自社専用に使用するクラウドサービスと、汎用のクラウドサービスとの間でデータおよびアプリケーションソフトウェアの連携や相互運用が可能となる環境を提供すること。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ハイブリッドクラウドの説明はどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。自社専用に使用するクラウドサービスとという内容の選択肢です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「自社専用に使用するクラウドサービスと、汎用のクラウドサービスとの間でデータおよびアプリケーションソフトウェアの連携や相互運用が可能となる環境を提供すること」という内容でした。自社用のクラウドと広く提供されるクラウドなど、別々のクラウドを接続し、データや処理を連携させて使えるようにします。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「クラウドサービスが提供している機能の一部を、自社用にカスタマイズして利用すること」という内容でした。既存サービスの設定を自社に合わせるカスタマイズです。一つのクラウドの使い方を変えるだけでは、クラウド間の連携は生じません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「クラウドサービスのサービス内容を、消費者向けと法人向けの両方を対象とするように構成して提供すること」という内容でした。消費者向けと法人向けに分けるのは、サービスの対象を決めることです。利用対象が二つあるだけでは、クラウドの構成を示せません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「クラウドサービスのサービス内容を、有償サービスと無償サービスとに区分して提供すること」という内容でした。有償と無償の区別はサービスの料金体系です。異なるクラウド間でデータやアプリケーションを連携させる仕組みではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "例えば自社専用のクラウドと事業者が広く提供するクラウドを、データやアプリケーションを連携できるように組み合わせる構成です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "自社専用に使用するクラウドサービスと,汎用のクラウドサービスとの間でデータ及びアプリケーションソフトウェアの連携や相互運用が可能となる環境を提供すること",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "クラウドサービスが提供している機能の一部を、自社用にカスタマイズして利用すること",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "クラウドサービスのサービス内容を,消費者向けと法人向けの両方を対象とするように構成して提供すること",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "クラウドサービスのサービス内容を,有償サービスと無償サービスとに区分して提供すること",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "ネットワーク",
+      "rows": [
+        [
+          "判断のポイント",
+          "別々のクラウドを接続し、データや処理を連携させて使えるようにします"
+        ]
+      ],
+      "caption": "別々のクラウドを接続し、データや処理を連携させて使えるようにします"
+    }
+  ]
+}
