@@ -106,7 +106,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "正解はばつ。四角の中で対角線が交差する図は、給気側の記号です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -117,7 +117,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "図の対角線が交差する記号は給気側の表示です。排煙ダクトとする記述は誤りです。",
+      "say": "図には四角の向かい合う角を結ぶ線が2本あり、中央で交わっています。この記号が示すのは、室内へ空気を送る給気です。火災の煙を外へ出す排煙ダクトを表すという判断が誤りです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -129,7 +129,7 @@
       "id": "10",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "対角線の本数と用途を対応させて確認します。",
+      "say": "四角に交差する対角線が入った記号は給気です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -140,18 +140,18 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "次図は、排煙ダクトを表す記号である。",
-      "error_span": "次図は、排煙ダクトを表す記号である。",
+      "judgement_span": "排煙ダクト",
+      "error_span": "排煙ダクト",
       "reason_mode": "omitted_trivial",
-      "covered_by": "×"
+      "covered_by": "09"
     },
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "次図は、排煙ダクトを表す記号である。",
+      "judgement_span": "排煙ダクト",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     }
   ],
   "figures": [
@@ -160,5 +160,26 @@
       "kind": "diagram",
       "audio_mode": "overview"
     }
+  ],
+  "visuals": [
+    {
+      "kind": "figure_marks",
+      "title": "給気を表す記号",
+      "rows": [
+        [
+          "目印",
+          "交差する2本の対角線"
+        ],
+        [
+          "用途",
+          "室内へ空気を送る"
+        ]
+      ],
+      "caption": "四角の内側を確認",
+      "after_segment": "09"
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/kenchiku-bankin-duct2/kenchiku-bankin-duct2-2024-early-022.png"
   ]
 }

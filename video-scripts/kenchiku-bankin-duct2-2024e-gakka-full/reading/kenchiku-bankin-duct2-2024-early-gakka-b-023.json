@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。曲がり部半径が大きい、空気抵抗が大きいです。",
+      "say": "正解はハ。曲がりをゆるくすると空気の流れが乱れにくくなり、抵抗は小さくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "曲がり半径を大きくすると流れが緩やかになり、一般に局部抵抗は小さくなります。",
+      "say": "ハは、曲がり部の半径が大きいと抵抗が大きいという組合せでした。半径を大きくすれば流れが急に向きを変えずに済み、渦による損失が小さくなります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。同じ風量では断面が大きいほど風速が下がり、抵抗を小さくできます。",
+      "say": "イは、断面積を大きくすると抵抗が小さくなる関係です。同じ風量なら、広い管を流れる空気はゆっくり進みます。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。扁平な断面ほど摩擦の影響が増えやすくなります。",
+      "say": "ロは、縦横の長さが大きく違う断面ほど抵抗が大きくなる関係です。同じ断面積なら、細長い形は周囲の長さが増え、空気が壁の影響を受けやすくなります。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。内面が粗いほど摩擦による圧力損失が増えます。",
+      "say": "ニは、内面が粗いほど抵抗が大きい関係です。壁の凹凸によって流れが乱れ、圧力を失いやすくなります。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "曲がり半径を大きくすると流れが緩やかになり、一般に局部抵抗は小さくなります。",
+      "say": "同じ風量なら、広めの断面、ゆるい曲がり、滑らかな内面で空気抵抗を抑えやすくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,16 +193,16 @@
       "verdict": "incorrect",
       "judgement_span": "断面積が大きい：空気抵抗が小さい",
       "error_span": null,
-      "reason_mode": "brief",
-      "covered_by": null
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "縦横比の差が大きい：空気抵抗が大きい",
       "error_span": null,
-      "reason_mode": "brief",
-      "covered_by": null
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "ハ",
@@ -210,15 +210,46 @@
       "judgement_span": "曲がり部半径が大きい：空気抵抗が大きい",
       "error_span": "曲がり部半径が大きい：空気抵抗が大きい",
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "内面仕上げ粗さが大きい：空気抵抗が大きい",
       "error_span": null,
-      "reason_mode": "brief",
-      "covered_by": null
+      "reason_mode": "detailed",
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "ダクトの形と空気抵抗",
+      "rows": [
+        [
+          "曲がり半径を大きく",
+          "抵抗が小さくなる"
+        ],
+        [
+          "断面積を大きく",
+          "風速が下がる"
+        ],
+        [
+          "断面を扁平にする",
+          "壁の影響が増える"
+        ],
+        [
+          "内面を粗くする",
+          "抵抗が増える"
+        ]
+      ],
+      "caption": "風量を同じにして考える",
+      "after_segment": [
+        "09",
+        "10",
+        "11",
+        "12"
+      ]
     }
   ]
 }

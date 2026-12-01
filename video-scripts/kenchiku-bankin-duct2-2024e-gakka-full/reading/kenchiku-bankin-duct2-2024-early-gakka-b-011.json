@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。塑性です。",
+      "say": "正解はニ。力を抜いても変形が残る性質を塑性と呼びます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "荷重を取り去っても変形が残る性質を塑性と呼びます。",
+      "say": "ニの塑性は、形を変えた後、力を取り除いても完全には元へ戻らない性質です。針金を大きく曲げ、手を離しても曲がりが残るのが例です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。変形量を元の寸法で割った量を指し、性質の名称ではありません。",
+      "say": "イのひずみは、元の寸法に対してどれだけ変形したかを表します。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。材料内部に生じる単位面積当たりの力です。",
+      "say": "ロの応力は、材料の内部が単位面積当たりどれだけの力を受けているかを表します。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。荷重を除くと元の形に戻る性質です。",
+      "say": "ハの弾性は、力を抜くと元の形へ戻る性質です。軽く伸ばしたばねを離すと長さが戻るのが例です。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "板金成形に利用する性質です。",
+      "say": "力を抜いて形が戻れば弾性、形が残れば塑性です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,25 +192,25 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "ひずみ",
-      "error_span": "ひずみ",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "応力",
-      "error_span": "応力",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "弾性",
-      "error_span": "弾性",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
     },
     {
       "choice_label": "ニ",
@@ -218,7 +218,7 @@
       "judgement_span": "塑性",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     }
   ],
   "symbols": [
@@ -226,6 +226,27 @@
       "literal": "( )",
       "meaning": "穴埋めの空欄",
       "reading": "空欄ア"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "弾性と塑性の見分け方",
+      "rows": [
+        [
+          "弾性",
+          "元に戻る"
+        ],
+        [
+          "塑性",
+          "変形が残る"
+        ]
+      ],
+      "caption": "力を取り除いた後の形を見る",
+      "after_segment": [
+        "09",
+        "12"
+      ]
     }
   ]
 }

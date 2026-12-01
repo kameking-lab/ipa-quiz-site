@@ -86,7 +86,7 @@
       "id": "06",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "正解はばつ。可燃物からの標準仕様書の離隔は、必要な防火被覆をしない場合に150ミリメートル以上です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -97,7 +97,7 @@
       "id": "07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "出題時の仕様書では可燃物との離隔は150ミリメートル以上です。1メートルという値は同規定の基準値と異なります。",
+      "say": "火災の煙を通すダクトは高温になり、近くの木材などへ熱を伝えることがあります。出題時の標準仕様書では、指定の被覆で熱対策をする場合を除き、可燃物との間に150ミリメートル以上の間隔を取ります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -109,7 +109,7 @@
       "id": "08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "出題時の令和4年版2.2.4の規定です。",
+      "say": "排煙ダクトの可燃物との離隔は、被覆の条件も確認し、原則150ミリメートル以上です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -120,18 +120,18 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "公共建築工事標準仕様書(機械設備工事編)によれば、排煙ダクトは、木材その他の可燃物から1m以上離して設置しなければならない。",
-      "error_span": "公共建築工事標準仕様書(機械設備工事編)によれば、排煙ダクトは、木材その他の可燃物から1m以上離して設置しなければならない。",
+      "judgement_span": "1m以上",
+      "error_span": "1m以上",
       "reason_mode": "omitted_trivial",
-      "covered_by": "×"
+      "covered_by": "07"
     },
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "公共建築工事標準仕様書(機械設備工事編)によれば、排煙ダクトは、木材その他の可燃物から1m以上離して設置しなければならない。",
+      "judgement_span": "1m以上",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "07"
     }
   ],
   "symbols": [
@@ -150,6 +150,28 @@
     {
       "claim": "出題時の仕様書では可燃物との離隔は150ミリメートル以上です。1メートルという値は同規定の基準値と異なります。出題時の令和4年版2.2.4の規定です",
       "source": "https://www.mlit.go.jp/gobuild/content/001879206.pdf"
+    },
+    {
+      "claim": "排煙ダクトと可燃物との離隔及び被覆の条件",
+      "source": "https://www.mlit.go.jp/gobuild/content/001879206.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "排煙ダクトと可燃物の離隔",
+      "rows": [
+        [
+          "被覆で対策しない場合",
+          "150 mm以上"
+        ],
+        [
+          "問題の数値",
+          "1 m以上"
+        ]
+      ],
+      "caption": "出題時の公共建築工事標準仕様書",
+      "after_segment": "07"
     }
   ]
 }

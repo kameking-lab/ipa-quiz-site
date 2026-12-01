@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。2分以内です。",
+      "say": "正解はイ。定格30アンペア以下の配線用遮断器は、定格の2倍の電流では2分以内に動作します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "公式正答は2分以内です。",
+      "say": "イは2分以内です。配線用遮断器は、電流が流れすぎたときに回路を切ります。この問題の条件は定格が30アンペア以下、試験電流が定格の200パーセントなので、動作時間の上限は2分です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。30アンペア以下・200パーセントという条件の規定値より長い時間です。",
+      "say": "ロは4分以内です。2分を過ぎても適合すると読めるため、この条件の上限より長い値です。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。この設問の条件で選ぶ動作時間ではありません。",
+      "say": "ハの6分以内と、ニの8分以内も、定格の2倍に対する2分の上限を超えています。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "定格電流の大きさと過電流の倍率を組み合わせて判定します。",
+      "say": "定格30アンペア以下、定格の200パーセントの組合せでは、2分以内です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -181,31 +181,31 @@
       "judgement_span": "2分以内",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "4分以内",
-      "error_span": "4分以内",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "6分以内",
-      "error_span": "6分以内",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "8分以内",
-      "error_span": "8分以内",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "イ"
+      "covered_by": "09"
     }
   ],
   "symbols": [
@@ -218,6 +218,34 @@
       "literal": "%",
       "meaning": "単位",
       "reading": "パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "配線用遮断器の過負荷試験",
+      "rows": [
+        [
+          "定格電流",
+          "30 A以下"
+        ],
+        [
+          "試験電流",
+          "定格の200%"
+        ],
+        [
+          "動作時間",
+          "2分以内"
+        ]
+      ],
+      "caption": "設問の条件と動作時間",
+      "after_segment": "09"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "定格30 A以下の配線用遮断器は定格電流の200%で2分以内に動作",
+      "source": "https://www.meti.go.jp/policy/safety_security/industrial_safety/sangyo/electric/files/20241022-2.pdf#page=41"
     }
   ]
 }

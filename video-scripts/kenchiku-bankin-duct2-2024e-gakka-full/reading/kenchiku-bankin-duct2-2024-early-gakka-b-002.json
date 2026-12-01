@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。クリアランスの大きさには、板金の材質は関係しない。",
+      "say": "正解はイ。刃のすきまは板の厚さだけでなく、割れ方を左右する材質でも変わります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "適正なすきまは板厚だけでなく材質にも左右されます。",
+      "say": "イは、材質が刃のすきまに関係しないという説明でした。同じ厚さでも、伸びやすさや硬さが違うと板の割れ方が変わるため、材質も見てすきまを決めます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。厚板に合わせて刃のすきまも広げるのが一般的です。",
+      "say": "ロは、厚い板ほどすきまを大きくする考え方です。厚みを増すと、上下から入った割れがつながるのに適したすきまも一般に広がります。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。過大なすきまでは切口の変形やかえりが増えます。",
+      "say": "ハのようにすきまが広すぎると、板は切れる前にすきまへ大きく押し込まれ、角が丸くなるだれや、突起のかえりが目立ちます。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。すきまが小さすぎると切断抵抗が増して刃に負担がかかります。",
+      "say": "ニのようにすきまが狭すぎると、刃にかかる力が大きくなり、刃が摩耗したり欠けたりしやすくなります。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "材質を無関係とする点が誤りです。",
+      "say": "せん断のすきまは板厚と材質で決めます。広すぎると切り口、狭すぎると刃に影響します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -194,15 +194,15 @@
       "judgement_span": "クリアランスの大きさには、板金の材質は関係しない。",
       "error_span": "クリアランスの大きさには、板金の材質は関係しない。",
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "クリアランスは、一般に、板厚が厚くなるほど大きくした方がよい。",
       "error_span": null,
-      "reason_mode": "brief",
-      "covered_by": null
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "ハ",
@@ -210,7 +210,7 @@
       "judgement_span": "クリアランスが大きすぎると、だれやかえりが大きくなる。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "ニ",
@@ -218,7 +218,34 @@
       "judgement_span": "クリアランスが小さいと、刃の摩耗や損傷が生じやすくなる。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "せん断のクリアランス",
+      "rows": [
+        [
+          "決める条件",
+          "材質と板厚"
+        ],
+        [
+          "広すぎる",
+          "だれ・かえり"
+        ],
+        [
+          "狭すぎる",
+          "刃の摩耗や損傷"
+        ]
+      ],
+      "caption": "上下の刃のすきま",
+      "after_segment": [
+        "09",
+        "10",
+        "11",
+        "12"
+      ]
     }
   ]
 }

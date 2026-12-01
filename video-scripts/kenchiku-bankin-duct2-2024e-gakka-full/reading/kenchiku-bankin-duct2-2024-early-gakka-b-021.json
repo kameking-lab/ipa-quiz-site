@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。280です。",
+      "say": "正解はニ。排煙ダクトに付ける防火ダンパーの温度ヒューズは、280度で作動する仕様です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "排煙ダクトに設ける場合の温度ヒューズは280度とする規定です。",
+      "say": "ニは280度です。温度ヒューズは設定温度に達すると働き、防火ダンパーを閉じるきっかけになります。火災時の熱い煙を扱う排煙ダクトの場合、出題時の標準仕様書が280度を指定しています。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。排煙ダクト用として規定された作動温度ではありません。",
+      "say": "イは180度です。排煙ダクトという設問の条件で指定された280度より低い値です。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。同仕様書の指定温度280度と異なります。",
+      "say": "ロは220度で、排煙ダクト用の規定値に届きません。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。空欄に指定された作動温度より低い値です。",
+      "say": "ハは250度です。選択肢の中で280度に近い値ですが、問われた作動温度とは異なります。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "通常の空調用と区別します。",
+      "say": "排煙ダクトの場合、仕様書が定める温度ヒューズの作動温度は280度です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,25 +192,25 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "180",
-      "error_span": "180",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "220",
-      "error_span": "220",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "250",
-      "error_span": "250",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
     },
     {
       "choice_label": "ニ",
@@ -218,7 +218,7 @@
       "judgement_span": "280",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     }
   ],
   "symbols": [
@@ -236,6 +236,10 @@
   "evidence": [
     {
       "claim": "排煙ダクトに設ける場合の温度ヒューズは280度とする規定です。通常の空調用と区別します",
+      "source": "https://www.mlit.go.jp/gobuild/content/001879206.pdf"
+    },
+    {
+      "claim": "排煙ダクトの防火ダンパーに用いる温度ヒューズの作動温度",
       "source": "https://www.mlit.go.jp/gobuild/content/001879206.pdf"
     }
   ]

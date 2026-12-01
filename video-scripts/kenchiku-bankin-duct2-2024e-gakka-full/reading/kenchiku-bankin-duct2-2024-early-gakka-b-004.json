@@ -138,7 +138,7 @@
       "id": "10",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。2かけるディープラスシーマイナス4です。",
+      "say": "正解はハ。曲げは2か所なので、仕上がりの外側寸法を足した値から4ミリメートル引きます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "1回の曲げで外側寸法合計から2ミリメートルを引きます。",
+      "say": "ハは、ディー2本とシーを足し、4ミリメートルを引く式です。左の例では、曲げた後の外側寸法の合計が、元の板の長さより2ミリメートル大きくなります。板を切る長さに戻すには、曲げ1か所につき2ミリメートルを引きます。右の形には直角の曲げが2か所あるので、引く量は合計4ミリメートルです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -161,7 +161,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。曲げ1か所分しか補正していません。右図は曲げが2か所あります。",
+      "say": "イは、外側寸法の合計から2ミリメートルだけ引いています。1か所分の補正で止まっています。",
       "transform_codes": [
         "label",
         "format",
@@ -174,7 +174,7 @@
       "id": "13",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。与えられた1か所2ミリメートルの補正量と曲げ回数が一致しません。",
+      "say": "ロは、外側寸法の合計から3ミリメートル引く式です。1か所2ミリメートルの補正を2回分足すと4になります。",
       "transform_codes": [
         "label",
         "format",
@@ -187,7 +187,7 @@
       "id": "14",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。板取りでは外側寸法合計から曲げ補正を引くため、加算ではありません。",
+      "say": "ニは、外側寸法の合計に2ミリメートル足す式です。元の板の長さを出すときは、曲げで増えた分を引く方向です。",
       "transform_codes": [
         "label",
         "format",
@@ -200,7 +200,7 @@
       "id": "15",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "2回分で2ディープラスシーマイナス4ミリメートルです。",
+      "say": "外側寸法を合計し、2か所分の曲げ補正である4ミリメートルを引きます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -212,17 +212,17 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "2×d＋c−2",
-      "error_span": "2×d＋c−2",
+      "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "12"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "2×d＋c−3",
-      "error_span": "2×d＋c−3",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "13"
     },
     {
       "choice_label": "ハ",
@@ -230,15 +230,15 @@
       "judgement_span": "2×d＋c−4",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "2×d＋c＋2",
-      "error_span": "2×d＋c＋2",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "14"
     }
   ],
   "symbols": [
@@ -299,5 +299,37 @@
       "kind": "diagram",
       "audio_mode": "overview"
     }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "板取り寸法の曲げ補正",
+      "rows": [
+        [
+          "合計",
+          "2d + c"
+        ],
+        [
+          "曲げ2か所",
+          "2 mm × 2 = 4 mm"
+        ],
+        [
+          "板取り寸法",
+          "2d + c − 4 mm"
+        ]
+      ],
+      "caption": "外側を測った寸法から元の長さへ",
+      "progressive": true,
+      "after_segment": "11",
+      "pinned_numbers": [
+        "90°",
+        "2 mm",
+        "2か所",
+        "4 mm"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/kenchiku-bankin-duct2/kenchiku-bankin-duct2-2024-early-029.png"
   ]
 }

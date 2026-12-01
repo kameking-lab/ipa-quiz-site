@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。軟らかい材質の切断には、刃数の多いのこ刃を使用する。",
+      "say": "正解はハ。やわらかい材料の切りくずを逃がすには、目の粗い刃を選びます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "軟らかい材料には一般に粗い刃を選びます。",
+      "say": "ハは、やわらかい材料に刃数の多いのこ刃を使う説明でした。刃数が多いと山と山の間が狭くなります。やわらかい材料では切りくずが詰まりやすいため、一般に刃の少ない粗目を選びます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。固定長のフレームと長さを調整できるフレームがあります。",
+      "say": "イの固定式と調整式は、刃を取り付ける枠の種類です。調整式なら、枠を伸縮させて刃の長さに合わせられます。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。1インチ当たりの山数で刃の細かさを表します。",
+      "say": "ロの25.4ミリメートルは1インチです。その長さに入る山の数が、刃の細かさを表します。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。刃がたわまないよう適切な張力で取り付けます。",
+      "say": "ニは、ねじで刃を適度に張る取り付け方です。刃が緩いと切る途中でたわみ、切り口が曲がりやすくなります。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "刃数を多くするという対応が逆です。",
+      "say": "のこの粗さは1インチ当たりの山数で表し、やわらかい材料では一般に粗目を選びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,16 +193,16 @@
       "verdict": "incorrect",
       "judgement_span": "刃を取り付けるフレームには、固定式と調整式がある。",
       "error_span": null,
-      "reason_mode": "brief",
-      "covered_by": null
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "のこ刃の粗さは、25.4mm(1インチ)当たりの刃数で表される。",
       "error_span": null,
-      "reason_mode": "brief",
-      "covered_by": null
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "ハ",
@@ -210,15 +210,15 @@
       "judgement_span": "軟らかい材質の切断には、刃数の多いのこ刃を使用する。",
       "error_span": "軟らかい材質の切断には、刃数の多いのこ刃を使用する。",
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "のこ刃は、適度な張りを持つようにねじで締め付ける。",
       "error_span": null,
-      "reason_mode": "brief",
-      "covered_by": null
+      "reason_mode": "detailed",
+      "covered_by": "12"
     }
   ],
   "symbols": [
@@ -226,6 +226,24 @@
       "literal": "mm",
       "meaning": "単位",
       "reading": "ミリメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "金切りのこの刃の粗さ",
+      "rows": [
+        [
+          "粗目",
+          "刃数が少なく切りくずが逃げやすい"
+        ],
+        [
+          "細目",
+          "刃数が多く山の間が狭い"
+        ]
+      ],
+      "caption": "同じ長さに並ぶ山の数を比べる",
+      "after_segment": "09"
     }
   ]
 }

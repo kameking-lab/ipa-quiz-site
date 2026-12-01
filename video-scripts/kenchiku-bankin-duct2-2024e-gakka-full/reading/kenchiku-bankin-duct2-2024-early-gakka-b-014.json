@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。電力イコール電流かける電圧です。",
+      "say": "正解はイ。直流の電力は、電流と電圧を掛けて求めます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "直流の電力はピーイコールブイアイです。",
+      "say": "イは、流れる電流に電圧を掛ける式です。電流は毎秒どれだけの電荷が流れるか、電圧は電荷にどれだけのエネルギーを渡せるかを表します。掛けると、1秒当たりに渡すエネルギーである電力が求まります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。電流と時間の積は電気量で、電力ではありません。",
+      "say": "ロの電流と時間の積は、その間に流れた電荷の量です。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。電流と抵抗の積はオームの法則による電圧です。",
+      "say": "ハの電流と抵抗の積は、オームの法則で求める電圧です。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。電力の式にはならず、単位もダブリューになりません。",
+      "say": "ニの電圧と抵抗を掛けても電力にはなりません。抵抗が分かっているなら、まず電圧を抵抗で割って電流を求められます。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "ブイとエーの積がダブリューになります。",
+      "say": "電力の式は電流を電圧に掛ける式で、答えの単位はワットです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -194,31 +194,31 @@
       "judgement_span": "電力＝電流×電圧",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "電力＝電流×時間",
-      "error_span": "電力＝電流×時間",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "電力＝電流×抵抗",
-      "error_span": "電力＝電流×抵抗",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "電力＝電圧×抵抗",
-      "error_span": "電力＝電圧×抵抗",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
     }
   ],
   "symbols": [
@@ -256,6 +256,37 @@
       "literal": "W",
       "meaning": "アルファベットの表記",
       "reading": "ダブリュー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "電流・電圧・抵抗を含む式",
+      "rows": [
+        [
+          "電流 × 電圧",
+          "電力"
+        ],
+        [
+          "電流 × 時間",
+          "電荷"
+        ],
+        [
+          "電流 × 抵抗",
+          "電圧"
+        ],
+        [
+          "電圧 ÷ 抵抗",
+          "電流"
+        ]
+      ],
+      "caption": "何を求めるかで式を選ぶ",
+      "after_segment": [
+        "09",
+        "10",
+        "11",
+        "12"
+      ]
     }
   ]
 }

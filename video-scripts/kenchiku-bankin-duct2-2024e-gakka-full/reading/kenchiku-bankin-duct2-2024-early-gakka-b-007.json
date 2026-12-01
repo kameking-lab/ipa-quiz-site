@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。ガングスリッタです。",
+      "say": "正解はハ。ガングスリッタは、幅の広いコイルを送りながら、何本もの細い帯に分けます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "複数組の回転刃でコイルを長手方向に切り、所定幅の帯板に分ける機械です。",
+      "say": "ハのガングスリッタは何組もの円い刃を軸に並べています。鋼板を送ると、各組の刃が長手方向に別々の位置を切ります。そのため、一度の送りで複数の帯板が取れます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。回転刃で切断しますが、複数の帯への連続分割を示す名称ではありません。",
+      "say": "イのロータリーシャーも回転する刃で切りますが、問題が求める、何組もの刃で帯をまとめて切り出す機械を指してはいません。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。小さな打抜きを繰り返して輪郭を切断する機械です。",
+      "say": "ロのニブリングマシンは、小さな打ち抜きを順につなげて、必要な輪郭を切り出します。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。ふところ部を利用した切断機で、コイルの多条分割とは用途が異なります。",
+      "say": "ニのギャップシャーは、機械の奥にすきまを設けたせん断機です。コイルを複数の帯に分ける刃の列を指す名前ではありません。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "複数組の回転刃でコイルを長手方向に切り、所定幅の帯板に分ける機械です。",
+      "say": "コイルを長手方向に何条も連続して切るのがガングスリッタです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,17 +192,17 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "ロータリーシャー",
-      "error_span": "ロータリーシャー",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "ニブリングマシン",
-      "error_span": "ニブリングマシン",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "ハ",
@@ -210,15 +210,38 @@
       "judgement_span": "ガングスリッタ",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "ギャップシャー",
-      "error_span": "ギャップシャー",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "ガングスリッタで帯板を取る",
+      "rows": [
+        [
+          "入口",
+          "広幅のコイルを送る"
+        ],
+        [
+          "刃",
+          "複数組の円形刃で長手に切る"
+        ],
+        [
+          "出口",
+          "幅の狭い帯板が複数できる"
+        ]
+      ],
+      "caption": "コイルの幅を分割する",
+      "progressive": true,
+      "after_segment": "09"
     }
   ]
 }

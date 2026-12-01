@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。リベットの径は、接合する母材の厚さとは関係がない。",
+      "say": "正解はニ。リベットの径を選ぶときは、留める板の厚さと継手の強さを考えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "径は母材の厚さや必要強度を考慮して決めます。",
+      "say": "ニは、リベットの径と母材の厚さは無関係という説明でした。板の厚さは、リベットや穴の周りが力を受ける条件に関わります。母材の厚さや必要な強度に合わせて寸法を選びます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。加工性や母材との相性に応じて材質を選びます。",
+      "say": "イの軟鋼、黄銅、アルミニウム合金はいずれもリベットに使われる材質です。取り付ける板との相性や加工のしやすさも見ます。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。頭部形状には丸頭や皿頭などの種類があります。",
+      "say": "ロの丸、皿、なべ、平は頭の形です。例えば、皿リベットは頭を板の面に収められます。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。板を重ねる形式と、当て板を使って突き合わせる形式があります。",
+      "say": "ハの重ね継手は板同士を重ねて留めます。突合せ継手は、板の端を合わせて当て板でつなぎます。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "板厚と無関係という点が誤りです。",
+      "say": "リベットを選ぶときは、材質と頭の形に加え、母材の厚さを踏まえて径を決めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,24 +193,24 @@
       "verdict": "incorrect",
       "judgement_span": "リベットの材質には、軟鋼、黄銅、アルミニウム合金などがある。",
       "error_span": null,
-      "reason_mode": "brief",
-      "covered_by": null
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "リベットの形状には、丸、皿、なべ、平などがある。",
       "error_span": null,
-      "reason_mode": "brief",
-      "covered_by": null
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "リベット継手には、重ね継手と突合せ継手がある。",
       "error_span": null,
-      "reason_mode": "brief",
-      "covered_by": null
+      "reason_mode": "detailed",
+      "covered_by": "12"
     },
     {
       "choice_label": "ニ",
@@ -218,7 +218,25 @@
       "judgement_span": "リベットの径は、接合する母材の厚さとは関係がない。",
       "error_span": "リベットの径は、接合する母材の厚さとは関係がない。",
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "リベットで板をつなぐ方法",
+      "rows": [
+        [
+          "重ね継手",
+          "板同士を重ねる"
+        ],
+        [
+          "突合せ継手",
+          "端を合わせて当て板を使う"
+        ]
+      ],
+      "caption": "接合する2枚の板の位置で区別",
+      "after_segment": "12"
     }
   ]
 }

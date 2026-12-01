@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。使用の際、容器の温度が低いときは、ガスバーナーで暖めるとよいです。",
+      "say": "正解はロ。アセチレンの入った容器を、ガスバーナーの炎で暖めてはいけません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "可燃性ガス容器を火炎で加熱する行為は危険です。",
+      "say": "ロは、冷えた溶解アセチレン容器をガスバーナーで暖める説明でした。容器を火炎で局所的に熱すると、可燃性ガスを入れた容器の温度と圧力を上げることになり、事故につながります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。容器弁を衝撃から守るための措置です。",
+      "say": "イの保護キャップは、容器の弁を運搬時などの衝撃から守ります。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。泡の発生で漏れを確認でき、火炎を使う検査と区別します。",
+      "say": "ハの石けん水は、接続部からガスが漏れると泡ができるので、漏れの確認に使えます。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。内部の溶剤が流出しないよう、立てて使用します。",
+      "say": "ニのように容器を立てると、内部の溶剤が弁から流れ出るのを防げます。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "ガスバーナーで暖めてはいけません。",
+      "say": "溶解アセチレン容器は立てて使い、ガスの漏れは石けん水の泡で確認できます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -194,7 +194,7 @@
       "judgement_span": "容器弁には、保護キャップを使用する。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "ロ",
@@ -202,7 +202,7 @@
       "judgement_span": "使用の際、容器の温度が低いときは、ガスバーナーで暖めるとよい。",
       "error_span": "使用の際、容器の温度が低いときは、ガスバーナーで暖めるとよい。",
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "ハ",
@@ -210,7 +210,7 @@
       "judgement_span": "漏れの検査には、石けん水を使用してもよい。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "ニ",
@@ -218,7 +218,38 @@
       "judgement_span": "容器は、立てて使用する。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "溶解アセチレン容器の安全",
+      "rows": [
+        [
+          "低温時",
+          "火炎で加熱しない"
+        ],
+        [
+          "移動など",
+          "弁を保護する"
+        ],
+        [
+          "漏れの確認",
+          "石けん水"
+        ],
+        [
+          "使用時",
+          "立てて使う"
+        ]
+      ],
+      "caption": "弁と容器を守る",
+      "after_segment": [
+        "09",
+        "10",
+        "11",
+        "12"
+      ]
     }
   ]
 }

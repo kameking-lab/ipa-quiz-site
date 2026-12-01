@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。コーナーシャーです。",
+      "say": "正解はニ。コーナーシャーは、板を曲げず、角を切り落とします。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "板の角をせん断して切り欠く機械です。",
+      "say": "ニのコーナーシャーでは、刃を通して板の角をせん断します。板の形が変わるのは一部を切り取るからです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。パイプを所定の曲率に曲げる機械です。",
+      "say": "イのパイプベンダーは、パイプを所定の半径に曲げる機械です。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。板にひも状の成形をするロール機です。",
+      "say": "ロのひも出しロール機は、板をロールに通し、表面に細長い盛り上がりを作ります。材料が切れずに変形する加工です。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。板をロール間に通して円筒状などに曲げる機械です。",
+      "say": "ハの3本ロール機は、板を3本のロールの間に通し、円筒の側面のように丸く曲げます。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "曲げる機械ではありません。",
+      "say": "コーナーシャーの仕事は角の切断です。ベンダーやロール機は材料を変形させます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -194,15 +194,15 @@
       "judgement_span": "パイプベンダー",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "ひも出しロール機",
       "error_span": null,
-      "reason_mode": "brief",
-      "covered_by": null
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "ハ",
@@ -210,7 +210,7 @@
       "judgement_span": "3本ロール機",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "12"
     },
     {
       "choice_label": "ニ",
@@ -218,7 +218,38 @@
       "judgement_span": "コーナーシャー",
       "error_span": "コーナーシャー",
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "板金機械と加工内容",
+      "rows": [
+        [
+          "コーナーシャー",
+          "角を切る"
+        ],
+        [
+          "パイプベンダー",
+          "パイプを曲げる"
+        ],
+        [
+          "ひも出しロール機",
+          "板に細長い盛り上がり"
+        ],
+        [
+          "3本ロール機",
+          "板を丸める"
+        ]
+      ],
+      "caption": "板を切り取るのはどれか",
+      "after_segment": [
+        "09",
+        "10",
+        "11",
+        "12"
+      ]
     }
   ]
 }
