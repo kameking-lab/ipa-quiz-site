@@ -1,0 +1,158 @@
+{
+  "question_id": "tekkin-zumen2-2024-late-gakka-a-007",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B48B49-%E9%89%84%E7%AD%8B%E6%96%BD%E5%B7%A5%EF%BC%88%E9%89%84%E7%AD%8B%E6%96%BD%E5%B7%A5%E5%9B%B3%E4%BD%9C%E6%88%90%E4%BD%9C%E6%A5%AD%EF%BC%89%EF%BC%88%E9%89%84%E7%AD%8B%E7%B5%84%E7%AB%8B%E3%81%A6%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B48-%E9%89%84%E7%AD%8B%E6%96%BD%E5%B7%A5%EF%BC%88%E9%89%84%E7%AD%8B%E6%96%BD%E5%B7%A5%E5%9B%B3%E4%BD%9C%E6%88%90%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "次図の帯筋の切断寸法は、2100mmである。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "この記述は正しいですか。まるかばつを一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問7。帯筋の切断寸法。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図の条件で作る帯筋の切断寸法は、2100ミリメートルである。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-4",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "呼び名ディー10の帯筋は、外形が縦横ともに520ミリメートルです。角は丸く曲がり、左上にフックが二つあります。曲げ内径は鉄筋径の3倍で、フックの余長は鉄筋径の6倍以上です。",
+      "transform_codes": [
+        "figure",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる、正しい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ、誤り。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいですか。まるかばつを一つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[×]",
+      "say": "図の520ミリメートルは帯筋の外形寸法です。切断寸法は鉄筋の中心線に沿って、直線部、丸く曲げる部分、フックの余長を合わせて考えます。2100ミリメートルという記述は誤りです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "summary-10",
+      "role": "summary",
+      "source_ref": "choices[×]",
+      "say": "外形の一辺を4倍するだけでは、帯筋に必要な切断寸法になりません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "×"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "正しい",
+      "error_span": "正しい",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-9"
+      ]
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "誤り",
+      "error_span": "2100mm",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-9"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ]
+}

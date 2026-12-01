@@ -1,0 +1,216 @@
+{
+  "question_id": "tekkin-zumen2-2024-late-gakka-b-022",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B48B49-%E9%89%84%E7%AD%8B%E6%96%BD%E5%B7%A5%EF%BC%88%E9%89%84%E7%AD%8B%E6%96%BD%E5%B7%A5%E5%9B%B3%E4%BD%9C%E6%88%90%E4%BD%9C%E6%A5%AD%EF%BC%89%EF%BC%88%E9%89%84%E7%AD%8B%E7%B5%84%E7%AB%8B%E3%81%A6%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=9",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B48-%E9%89%84%E7%AD%8B%E6%96%BD%E5%B7%A5%EF%BC%88%E9%89%84%E7%AD%8B%E6%96%BD%E5%B7%A5%E5%9B%B3%E4%BD%9C%E6%88%90%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf",
+    "law_reference_date": null
+  },
+  "original": {
+    "prompt": "建築基準法関係法令によれば、居室の天井の高さとして、正しいものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "1.8m以上"
+      },
+      {
+        "label_official": "ロ",
+        "text": "1.9m以上"
+      },
+      {
+        "label_official": "ハ",
+        "text": "2.0m以上"
+      },
+      {
+        "label_official": "ニ",
+        "text": "2.1m以上"
+      }
+    ],
+    "answer_official_label": "ニ"
+  },
+  "ask": {
+    "text": "建築基準法関係法令に照らし、正しいものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問47。居室の天井高さ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築基準法関係法令によれば、居室の天井の高さとして、正しいものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、1点8メートル以上。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ、1点9メートル以上。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ、2点0メートル以上。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ、2点1メートル以上。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築基準法関係法令に照らし、正しいものを一つ選んでください。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[ニ]",
+      "say": "正解はニ。2点1メートル以上です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "本問の居室の天井高さは2点1メートル以上です。寸法の下限を選びます。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "summary-10",
+      "role": "summary",
+      "source_ref": "choices[ニ]",
+      "say": "居室の天井高さの答えは、2点1メートル以上です。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "1.8m以上",
+      "error_span": "1.8m以上",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-9"
+      ]
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "1.9m以上",
+      "error_span": "1.9m以上",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-9"
+      ]
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "2.0m以上",
+      "error_span": "2.0m以上",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-9"
+      ]
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "correct",
+      "judgement_span": "2.1m以上",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-9"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1.8",
+      "meaning": "小数",
+      "reading": "1点8"
+    },
+    {
+      "literal": "m",
+      "meaning": "単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "1.9",
+      "meaning": "小数",
+      "reading": "1点9"
+    },
+    {
+      "literal": "2.0",
+      "meaning": "小数",
+      "reading": "2点0"
+    },
+    {
+      "literal": "2.1",
+      "meaning": "小数",
+      "reading": "2点1"
+    }
+  ]
+}
