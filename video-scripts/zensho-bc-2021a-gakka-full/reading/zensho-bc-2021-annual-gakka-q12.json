@@ -1,0 +1,275 @@
+{
+  "question_id": "zensho-bc-2021-annual-gakka-q12",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2021/bc_9_hikki_exa.pdf#page=4",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2021/bc_9_hikki_ans.pdf#page=1"
+  },
+  "original": {
+    "prompt": "営業部のＸさんは，来訪した取引先と自社の社員を引き合わせることになった。Ｘさんがそれぞれを紹介する順序として最も適切なものを一つ選びなさい。〈紹介する人物〉　取引先２名：社員Ａ　課長Ｂ自　社２名：同僚Ｃ　部長Ｄ",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "Ａ→Ｂ→Ｃ→Ｄ"
+      },
+      {
+        "label_official": "イ",
+        "text": "Ｂ→Ａ→Ｄ→Ｃ"
+      },
+      {
+        "label_official": "ウ",
+        "text": "Ｃ→Ｄ→Ａ→Ｂ"
+      },
+      {
+        "label_official": "エ",
+        "text": "Ｄ→Ｃ→Ｂ→Ａ"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "最も適切なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q12.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。応接室での案内。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "営業部のエックスさんは、来訪した取引先と自社の社員を引き合わせることになった。エックスさんがそれぞれを紹介する順序として最も適切なものを一つ選びなさい。紹介する人物、 取引先2名、社員エー 課長ビー自、社2名、同僚シー 部長ディー。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.c03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。エーからビーからシーからディー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q12.c04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ビーからエーからディーからシー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q12.c05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。シーからディーからエーからビー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q12.c06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。ディーからシーからビーからエー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q12.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "最も適切なものを1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.c08",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解はウです。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.c09",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、シーからディーからエーからビー、という内容です。先に自社のシー、ディーを紹介し、その後で取引先のエー、ビーを紹介する。各組では役職が下の人が先になる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q12.c10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、エーからビーからシーからディー、という内容です。先に取引先を紹介しており、社外の相手への配慮に欠ける。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q12.c11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、ビーからエーからディーからシー、という内容です。取引先が先のうえ、両組とも役職が上の人から始めている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q12.c12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、ディーからシーからビーからエー、という内容です。自社を先にする点は合うが、各組の役職順が逆です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ウ",
+      "verdict": "selected",
+      "judgement_span": "Ｃ→Ｄ→Ａ→Ｂ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q12.c09"
+      ]
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "not_selected",
+      "judgement_span": "Ａ→Ｂ→Ｃ→Ｄ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q12.c10"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "not_selected",
+      "judgement_span": "Ｂ→Ａ→Ｄ→Ｃ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q12.c11"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "not_selected",
+      "judgement_span": "Ｄ→Ｃ→Ｂ→Ａ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q12.c12"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "設問の条件と公表正答",
+      "source": "https://zensho.or.jp/puf/download/exam/pastexam/2021/bc_9_hikki_ans.pdf#page=1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q12.c09",
+        "q12.c10",
+        "q12.c11",
+        "q12.c12"
+      ],
+      "kind": "compare",
+      "title": "応接室での案内の判断",
+      "rows": [
+        [
+          "ウ　Ｃ→Ｄ→Ａ→Ｂ",
+          "先に自社のＣ、Ｄを紹介し、その後で取引先のＡ、Ｂを紹介する"
+        ],
+        [
+          "ア　Ａ→Ｂ→Ｃ→Ｄ",
+          "先に取引先を紹介しており、社外の相手への配慮に欠ける"
+        ],
+        [
+          "イ　Ｂ→Ａ→Ｄ→Ｃ",
+          "取引先が先のうえ、両組とも役職が上の人から始めている"
+        ],
+        [
+          "エ　Ｄ→Ｃ→Ｂ→Ａ",
+          "自社を先にする点は合うが、各組の役職順が逆です"
+        ]
+      ],
+      "active": {
+        "q12.c09": 0,
+        "q12.c10": 1,
+        "q12.c11": 2,
+        "q12.c12": 3
+      },
+      "progressive": false
+    }
+  ]
+}
