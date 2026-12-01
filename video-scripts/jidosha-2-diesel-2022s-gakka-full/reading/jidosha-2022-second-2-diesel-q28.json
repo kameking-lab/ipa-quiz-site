@@ -1,0 +1,258 @@
+{
+  "question_id": "jidosha-2022-second-2-diesel-q28",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2022/20230326_2d.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2022/20230326_ka1.pdf"
+  },
+  "original": {
+    "prompt": "CAN通信システムに関する記述として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "(1) 一端の終端抵抗が断線した場合は耐ノイズ性が低下し、通信が停止してしまう。"
+      },
+      {
+        "label_official": "2",
+        "text": "(2) CAN-Hが3.5 V、CAN-Lが1.5 Vのときはドミナントで、デジタル信号値1が送信される。"
+      },
+      {
+        "label_official": "3",
+        "text": "(3) サブ・バス・ラインを部分修理すると耐ノイズ性が低下し、通信エラーの原因になるおそれがある。"
+      },
+      {
+        "label_official": "4",
+        "text": "(4) 受信側ECUは、CAN-HからCAN-Lへ電流を流し、その変化から情報を読み取る。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "CAN通信システムに関する記述として、適切なものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問28。CAN通信システム。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "シー、エー、エヌ通信システムに関する記述として、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。一端の終端抵抗が断線した場合は耐ノイズ性が低下し、通信が停止してしまう。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。シー、エー、エヌひくエイチが3.5ボルト、シー、エー、エヌひくエルが1.5ボルトのときはドミナントで、デジタル信号値1が送信される。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。サブ、バス、ラインを部分修理すると耐ノイズ性が低下し、通信エラーの原因になるおそれがある。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。受信側イー、シー、ユーは、シー、エー、エヌひくエイチからシー、エー、エヌひくエルへ電流を流し、その変化から情報を読み取る。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "シー、エー、エヌ通信システムに関する記述として、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「サブ、バス、ラインを部分修理すると耐ノイズ性が低下し、通信エラーの原因になるおそれがある」という内容でした。ツイスト線の特性が部分修理で変わるとノイズ耐性が下がり、通信エラーにつながるおそれがある。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「一端の終端抵抗が断線した場合は耐ノイズ性が低下し、通信が停止してしまう」という内容でした。終端抵抗が片側で断線すると信号の反射や耐ノイズ性低下が起こり得るが、必ず通信が停止するとは限らない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「シー、エー、エヌひくエイチが3.5ボルト、シー、エー、エヌひくエルが1.5ボルトのときはドミナントで、デジタル信号値1が送信される」という内容でした。シー、エー、エヌひくエイチがシー、エー、エヌひくエルより高い電位になるのはドミナントです。対応する論理値は0である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「受信側イー、シー、ユーは、シー、エー、エヌひくエイチからシー、エー、エヌひくエルへ電流を流し、その変化から情報を読み取る」という内容でした。受信側はシー、エー、エヌひくエイチとシー、エー、エヌひくエルの電位差を読み取る。受信側がバス間に流す電流の変化を読むわけではない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "(3) サブ・バス・ラインを部分修理すると耐ノイズ性が低下し、通信エラーの原因になるおそれがある。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "(1) 一端の終端抵抗が断線した場合は耐ノイズ性が低下し、通信が停止してしまう。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "(2) CAN-Hが3.5 V、CAN-Lが1.5 Vのときはドミナントで、デジタル信号値1が送信される。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "(4) 受信側ECUは、CAN-HからCAN-Lへ電流を流し、その変化から情報を読み取る。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-3",
+        "reason-1",
+        "reason-2",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "CAN通信システム",
+      "rows": [
+        [
+          "一端の終端抵抗が断線した場合は耐ノイズ性が低下し",
+          "終端抵抗が片側で断線すると信号の反射や耐ノイズ性低下が起こり得るが"
+        ],
+        [
+          "CAN-Hが3.5 V",
+          "CAN-HがCAN-Lより高い電位になるのはドミナントである"
+        ],
+        [
+          "受信側ECUは",
+          "受信側はCAN-HとCAN-Lの電位差を読み取る"
+        ]
+      ]
+    }
+  ]
+}

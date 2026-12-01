@@ -1,0 +1,258 @@
+{
+  "question_id": "jidosha-2022-second-2-diesel-q35",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2022/20230326_2d.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2022/20230326_ka1.pdf"
+  },
+  "original": {
+    "prompt": "軽油に関する記述として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "(1) セタン価が高いほど揮発性が高い。"
+      },
+      {
+        "label_official": "2",
+        "text": "(2) セタン価が低いほど低温での始動性が良い。"
+      },
+      {
+        "label_official": "3",
+        "text": "(3) 寒冷地用の軽油（3号又は特3号）は、一般の軽油（2号）より流動点が低い。"
+      },
+      {
+        "label_official": "4",
+        "text": "(4) 燃料装置の潤滑や排出ガス後処理装置の浄化効率を高めるため、硫黄分を多くする必要がある。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "軽油に関する記述として、適切なものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問35。軽油。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "軽油に関する記述として、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。セタン価が高いほど揮発性が高い。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。セタン価が低いほど低温での始動性が良い。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。寒冷地用の軽油、3号又は特3号、は、一般の軽油、2号、より流動点が低い。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。燃料装置の潤滑や排出ガス後処理装置の浄化効率を高めるため、硫黄分を多くする必要がある。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "軽油に関する記述として、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番、寒冷地用の軽油、3号又は特3号、は、一般の軽油、2号、より流動点が低い。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「寒冷地用の軽油、3号又は特3号、は、一般の軽油、2号、より流動点が低い」という内容でした。寒冷地向けの3号や特3号は、低温でも燃料を送れるように、2号より流動点が低い。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「セタン価が高いほど揮発性が高い」という内容でした。セタン価は着火のしやすさを表す指標で、揮発性を直接表さない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「セタン価が低いほど低温での始動性が良い」という内容でした。一般にセタン価が高い方が着火遅れが短くなり、冷間始動しやすい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「燃料装置の潤滑や排出ガス後処理装置の浄化効率を高めるため、硫黄分を多くする必要がある」という内容でした。硫黄分は排気と後処理装置への影響を抑えるため低くする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "(3) 寒冷地用の軽油（3号又は特3号）は、一般の軽油（2号）より流動点が低い。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "(1) セタン価が高いほど揮発性が高い。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "(2) セタン価が低いほど低温での始動性が良い。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "(4) 燃料装置の潤滑や排出ガス後処理装置の浄化効率を高めるため、硫黄分を多くする必要がある。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-3",
+        "reason-1",
+        "reason-2",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "軽油",
+      "rows": [
+        [
+          "寒冷地用の軽油（3号又は特3号）は",
+          "寒冷地向けの3号や特3号は"
+        ],
+        [
+          "セタン価が高いほど揮発性が高い",
+          "セタン価は着火のしやすさを表す指標で、揮発性を直接表さない"
+        ],
+        [
+          "セタン価が低いほど低温での始動性が良い",
+          "一般にセタン価が高い方が着火遅れが短くなり、冷間始動しやすい"
+        ]
+      ]
+    }
+  ]
+}
