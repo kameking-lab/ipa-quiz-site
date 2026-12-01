@@ -128,7 +128,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。同温、同圧で同体積の気体の中には、気体の種類によらず、同数の分子が含まれるという記述です。",
+      "say": "正解は3番。同じ温度、圧力、体積の気体には、種類によらず同じ数の分子が含まれるという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -138,7 +138,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "同温、同圧、同体積で分子数が等しいというアボガドロの法則です。",
+      "say": "3番は「同温、同圧、同体積なら分子数が同じ」でした。これはアボガドロの法則です。例えば同じ大きさの容器で温度と圧力をそろえると、理想気体としては種類が違っても分子の個数が等しくなります。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -149,7 +149,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。温度と体積の関係を述べた記述は、圧力を一定にしたときのシャルルの法則に対応します。",
+      "say": "1番は「体積は圧力に反比例し、絶対温度に比例」でした。これは物質量を一定にしたときに、温度と圧力を変える関係です。問題の法則は、温度と圧力を同じにして分子数を比べます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -160,7 +160,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "アボガドロの法則では、同温、同圧、同体積という三つの条件がそろいます。",
+      "say": "アボガドロの法則は、温度と圧力と体積をそろえて気体の分子数を比べます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -173,7 +173,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "一定物質量の気体の体積は、圧力に反比例し、絶対温度に比例する。",
-      "error_span": "一定物質量の気体の体積は、圧力に反比例し、絶対温度に比例する。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
@@ -181,7 +181,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "一つの化合物をつくる成分元素の質量比は、常に一定である。",
-      "error_span": "一つの化合物をつくる成分元素の質量比は、常に一定である。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-9"
     },
@@ -197,7 +197,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "化学反応の前後において、物質全体の質量は変化しない。",
-      "error_span": "化学反応の前後において、物質全体の質量は変化しない。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-9"
     },
@@ -205,9 +205,27 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "一定温度・一定体積のもとで、気体の圧力はその物質量に比例する。",
-      "error_span": "一定温度・一定体積のもとで、気体の圧力はその物質量に比例する。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-9"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "compare",
+      "title": "気体を比べる条件",
+      "rows": [
+        [
+          "アボガドロ",
+          "同温・同圧・同体積なら分子数が同じ"
+        ],
+        [
+          "選択肢1",
+          "物質量を固定して体積と温度・圧力を比べる"
+        ]
+      ],
+      "caption": "何を同じにして何を比べるかを見る"
     }
   ]
 }

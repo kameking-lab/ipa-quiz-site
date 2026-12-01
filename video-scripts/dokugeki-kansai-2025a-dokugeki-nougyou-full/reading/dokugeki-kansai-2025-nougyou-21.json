@@ -130,7 +130,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エー、二酸化炭素、ビー、逆、シー、正四面体です。",
+      "say": "正解は2番。二酸化炭素では結合の偏りが逆向きで、メタンは正四面体になる組合せです。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エーは無極性なのは二酸化炭素です。ビーは二酸化炭素の二つの結合の極性は逆向きです。シーはメタンは正四面体形です。",
+      "say": "2番は「二酸化炭素、逆、正四面体」でした。極性とは、電気が片側に偏ることです。二酸化炭素は直線の両側で偏りが打ち消し合います。メタンも、正四面体の形に対称に結合が並ぶため、全体では偏りがありません。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -151,7 +151,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "二酸化炭素は直線形で結合の極性が打ち消し合い、メタンは正四面体形で全体として無極性です。",
+      "say": "結合ごとに偏りがあっても、分子全体では形が対称だと打ち消し合います。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -164,7 +164,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ａ：二酸化炭素 ／ ｂ：同じ ／ ｃ：立方体",
-      "error_span": "ａ：二酸化炭素 ／ ｂ：同じ ／ ｃ：立方体",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-9"
     },
@@ -180,7 +180,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ａ：二酸化炭素 ／ ｂ：逆 ／ ｃ：立方体",
-      "error_span": "ａ：二酸化炭素 ／ ｂ：逆 ／ ｃ：立方体",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-9"
     },
@@ -188,7 +188,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ａ：水 ／ ｂ：逆 ／ ｃ：正四面体",
-      "error_span": "ａ：水 ／ ｂ：逆 ／ ｃ：正四面体",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-9"
     },
@@ -196,7 +196,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ａ：水 ／ ｂ：同じ ／ ｃ：立方体",
-      "error_span": "ａ：水 ／ ｂ：同じ ／ ｃ：立方体",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-9"
     }
@@ -276,6 +276,24 @@
       "literal": "a",
       "meaning": "略語、元素記号又は項目の読み",
       "reading": "エー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "compare",
+      "title": "分子の形と電気の偏り",
+      "rows": [
+        [
+          "二酸化炭素",
+          "直線形で左右の偏りが相殺"
+        ],
+        [
+          "メタン",
+          "正四面体で全体の偏りが相殺"
+        ]
+      ],
+      "caption": "結合の向きと対称性を見る"
     }
   ]
 }

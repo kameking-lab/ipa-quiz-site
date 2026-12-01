@@ -129,7 +129,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。エー、正、ビー、正、シー、誤です。",
+      "say": "正解は1番。黄色のヨードホルムと紫色のニンヒドリン反応は正しく、銀の反応で赤い沈殿とする記述は誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "エーは正、アセトンはヨードホルム反応で黄色の沈殿を生じる。ビーは正、多くのアミノ酸でニンヒドリンによる紫色の呈色が見られる。シーは誤、鏡面を形成する金属銀が析出する。",
+      "say": "1番は「エーとビーが正しく、シーは誤り」でした。エーのヨードホルムは黄色の沈殿です。ビーのニンヒドリンでは多くのアミノ酸に紫色が現れます。シーの銀鏡反応では、金属の銀が鏡のように付きます。",
       "transform_codes": [
         "oral_syntax",
         "format",
@@ -151,7 +151,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ヨードホルム反応は黄色沈殿を生じ、典型的なニンヒドリン反応は紫色を呈する。",
+      "say": "反応を見分けるときは、色だけでなく、液の色か沈殿か、面に付く物かを確認します。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -172,7 +172,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ａ：正 ／ ｂ：誤 ／ ｃ：正",
-      "error_span": "ａ：正 ／ ｂ：誤 ／ ｃ：正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-9"
     },
@@ -180,7 +180,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ａ：誤 ／ ｂ：正 ／ ｃ：正",
-      "error_span": "ａ：誤 ／ ｂ：正 ／ ｃ：正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-9"
     },
@@ -188,7 +188,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ａ：誤 ／ ｂ：正 ／ ｃ：誤",
-      "error_span": "ａ：誤 ／ ｂ：正 ／ ｃ：誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-9"
     },
@@ -196,7 +196,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ａ：誤 ／ ｂ：誤 ／ ｃ：正",
-      "error_span": "ａ：誤 ／ ｂ：誤 ／ ｃ：正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-9"
     }
@@ -241,6 +241,28 @@
       "literal": "a",
       "meaning": "略語、元素記号又は項目の読み",
       "reading": "エー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "table",
+      "title": "反応を見分ける色と状態",
+      "rows": [
+        [
+          "ヨードホルム",
+          "黄色い沈殿"
+        ],
+        [
+          "ニンヒドリン",
+          "紫色"
+        ],
+        [
+          "銀鏡反応",
+          "金属の銀が鏡のように付く"
+        ]
+      ],
+      "caption": "赤い沈殿を銀鏡反応と取り違えない"
     }
   ]
 }

@@ -130,7 +130,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。回収した後の残留液を土壌で覆って十分に接触させる方法です。",
+      "say": "正解は1番。漏れた液を回収し、残った分を土壌と接触させる記述が基準に合います。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "設問が対象とする応急措置基準では、回収後のジクワットの残留液を土壌と十分に接触させる手順が対応します。選択肢を比べるときは、回収の後に何を用いるかを確認します。",
+      "say": "1番は「回収後に残った液を土壌と十分に接触させる」でした。設問の応急措置基準では、この部分がジクワットの処理の手がかりです。事故時は範囲を立入禁止にし、対応は物質別の公式基準に従います。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -151,7 +151,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。消石灰水溶液や界面活性剤を使う記述は、ジクワットの基準と異なる。",
+      "say": "2番は「残った分を消石灰の液や界面活性剤で処理」でした。設問のジクワット用の基準には対応しません。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -162,7 +162,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。蒸発を待つ方法ではなく、基準は漏えい液の回収と残留分の処理を求める。",
+      "say": "5番は「その場で蒸発させる」でした。設問の基準では回収し、残った分にも処置を行う点が違います。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -173,7 +173,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "流出を止めて回収する工程に続く、残留分の処理が選択肢を分けます。",
+      "say": "応急措置では、回収の有無と、回収後の処置を規定と照らします。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -194,15 +194,15 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "漏えいした液は土砂等でその流れを止め、安全な場所に導き、空容器にできるだけ回収し、そのあとを水酸化カルシウム（消石灰）等の水溶液を用いて処理し、中性洗剤等の界面活性剤を使用して多量の水で洗い流す。",
-      "error_span": "漏えいした液は土砂等でその流れを止め、安全な場所に導き、空容器にできるだけ回収し、そのあとを水酸化カルシウム（消石灰）等の水溶液を用いて処理し、中性洗剤等の界面活性剤を使用して多量の水で洗い流す。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "飛散したものは空容器にできるだけ回収し、そのあとを水酸化カルシウム（消石灰）、炭酸ナトリウム（ソーダ灰）等の水溶液を用いて処理し、多量の水で洗い流す。",
-      "error_span": "飛散したものは空容器にできるだけ回収し、そのあとを水酸化カルシウム（消石灰）、炭酸ナトリウム（ソーダ灰）等の水溶液を用いて処理し、多量の水で洗い流す。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-9"
     },
@@ -210,7 +210,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "飛散したものは速やかに掃き集めて空容器にできるだけ回収し、そのあとは多量の水で洗い流す。",
-      "error_span": "飛散したものは速やかに掃き集めて空容器にできるだけ回収し、そのあとは多量の水で洗い流す。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-9"
     },
@@ -218,8 +218,8 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "多量の場合、漏えいした液は土砂等でその流れを止め、液が広がらないようにして蒸発させる。",
-      "error_span": "多量の場合、漏えいした液は土砂等でその流れを止め、液が広がらないようにして蒸発させる。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     }
   ],

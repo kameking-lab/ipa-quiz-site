@@ -136,7 +136,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。5点4モル毎リットルです。",
+      "say": "正解は3番。水酸化ナトリウムのモル濃度は、1リットル当たり5点ヨンモルです。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "密度が1点2グラム毎立方センチメートルなので、溶液1リットルは1200グラムです。その18パーセントは216グラムです。水酸化ナトリウムのモル質量40グラム毎モルで割ると、1リットル当たり5点4モルになります。",
+      "say": "3番は「1リットル当たり5点ヨンモル」でした。条件は濃度18パーセント、密度は1立方センチメートル当たり1点ニグラムです。まず1リットルは1000立方センチメートルなので、溶液は1200グラムです。その18パーセントの216グラムが水酸化ナトリウムです。1モルが40グラムなので、216を40で割ると5点ヨンモルです。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -157,7 +157,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "密度で溶液1リットルの質量を求めてから、溶質の物質量に直します。",
+      "say": "モル濃度は、溶液1リットルに溶けている成分のモル数です。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -170,7 +170,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "３.８",
-      "error_span": "３.８",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-9"
     },
@@ -178,7 +178,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "４.５",
-      "error_span": "４.５",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-9"
     },
@@ -194,7 +194,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "６.８",
-      "error_span": "６.８",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-9"
     },
@@ -202,7 +202,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "７.５",
-      "error_span": "７.５",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-9"
     }
@@ -252,6 +252,33 @@
       "literal": "Na",
       "meaning": "略語、元素記号又は項目の読み",
       "reading": "エヌエー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "calc",
+      "title": "質量パーセントからモル濃度を求める",
+      "rows": [
+        [
+          "溶液1 Lの質量",
+          "1.2 × 1000 ＝ 1200 g"
+        ],
+        [
+          "水酸化ナトリウムの質量",
+          "1200 × 0.18 ＝ 216 g"
+        ],
+        [
+          "モル濃度",
+          "216 ÷ 40 ＝ 5.4 mol/L"
+        ]
+      ],
+      "caption": "溶液1 Lを基準にする",
+      "pinned_numbers": [
+        "濃度18%",
+        "密度1.2 g/cm³",
+        "NaOH 40 g/mol"
+      ]
     }
   ]
 }

@@ -130,7 +130,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エー、30パーセント、ビー、35パーセント、シー、ナトリウムです。",
+      "say": "正解は2番。製剤の指定基準はエーが30パーセント、ビーが35パーセントで、シーに入る物質はナトリウムです。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エーは亜塩素酸ナトリウムの製剤は30パーセント以上が条文の基準。ビーは塩素酸塩類の製剤は35パーセント以上が条文の基準。シーは列挙される物質はナトリウム。",
+      "say": "2番は「亜塩素酸ナトリウムの欄が30パーセント、塩素酸塩類が35パーセント、残る欄がナトリウム」でした。この数字は、製剤が規制の対象になるかを区分する条文上の基準です。両方とも「以上」なので、基準値と同じ含量も含まれます。",
       "transform_codes": [
         "oral_syntax",
         "format",
@@ -153,7 +153,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "製剤の含有率と単体の物質名は、所持規制で見る別々の条件です。",
+      "say": "条文の数字は、どの製剤の基準であるかと、「以上」という境界を一緒に読みます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -166,7 +166,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ａ：３０パーセント ／ ｂ：３０パーセント ／ ｃ：次亜塩素酸",
-      "error_span": "ａ：３０パーセント ／ ｂ：３０パーセント ／ ｃ：次亜塩素酸",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-9"
     },
@@ -182,7 +182,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ａ：３０パーセント ／ ｂ：３５パーセント ／ ｃ：次亜塩素酸",
-      "error_span": "ａ：３０パーセント ／ ｂ：３５パーセント ／ ｃ：次亜塩素酸",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-9"
     },
@@ -190,7 +190,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ａ：３５パーセント ／ ｂ：３０パーセント ／ ｃ：ナトリウム",
-      "error_span": "ａ：３５パーセント ／ ｂ：３０パーセント ／ ｃ：ナトリウム",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-9"
     },
@@ -198,7 +198,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ａ：３５パーセント ／ ｂ：３０パーセント ／ ｃ：次亜塩素酸",
-      "error_span": "ａ：３５パーセント ／ ｂ：３０パーセント ／ ｃ：次亜塩素酸",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-9"
     }
@@ -272,6 +272,28 @@
     {
       "claim": "ａは亜塩素酸ナトリウムの製剤は30％以上が条文の基準。ｂは塩素酸塩類の製剤は35％以上が条文の基準。ｃは列挙される物質は「ナトリウム」。",
       "source": "https://laws.e-gov.go.jp/law/326M50000100004"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "table",
+      "title": "発火性・爆発性に関する規制対象",
+      "rows": [
+        [
+          "亜塩素酸ナトリウムを含む製剤",
+          "30%以上"
+        ],
+        [
+          "塩素酸塩類を含む製剤",
+          "35%以上"
+        ],
+        [
+          "条文に列挙される物質",
+          "ナトリウム"
+        ]
+      ],
+      "caption": "含量の条件はいずれも「以上」"
     }
   ]
 }
