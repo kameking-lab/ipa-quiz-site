@@ -126,7 +126,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。7490キロヘルツです。",
+      "say": "答えは5番。影像周波数は7490キロヘルツです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -137,7 +137,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "エフ下付きエルオーイコール8400ひく455イコール7945キロヘルツ。",
+      "say": "5番は7490キロヘルツです。希望波は8400で、中間周波数は455キロヘルツです。",
       "transform_codes": [
         "formula",
         "number_unit",
@@ -149,7 +149,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "影像は局発の反対側でエフアイエムエージーイーイコール7945ひく455イコール7490キロヘルツとなり、局発との差の絶対値が同じ455キロヘルツ。",
+      "say": "影像とは別の周波数なのに、変換すると希望波と同じ中間周波数になる波です。",
       "transform_codes": [
         "formula",
         "label",
@@ -161,7 +161,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "エフ下付きアイエフイコール絶対値、エフ下付きアールエフひくエフ下付きエルオー、の絶対値。",
+      "say": "周波数変換では希望波と局部発振の差を取ります。",
       "transform_codes": [
         "format",
         "formula",
@@ -173,7 +173,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "下側局発なのでエフ下付きエルオーイコールエフ下付きアールエフひくエフ下付きアイエフ。",
+      "say": "局部発振は希望波より下なので7945です。そのさらに455下が影像です。",
       "transform_codes": [
         "formula",
         "oral_syntax"
@@ -184,7 +184,7 @@
       "id": "reason-choice-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。9310イコール8400たす2かける455キロヘルツは上側局発の場合の影像周波数。本問は局発が受信波より低いので不適切。",
+      "say": "1番の9310は、局部発振を希望波の上に取った場合の影像です。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -195,7 +195,7 @@
       "id": "reason-choice-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。8855イコール8400たす455キロヘルツは上側局発周波数に相当し、本問の下側局発でも影像周波数でもない。",
+      "say": "2番の8855は希望波の上455です。下側の局部発振との差は910です。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -206,7 +206,7 @@
       "id": "reason-choice-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。8400キロヘルツは受信希望周波数そのものであり、局発を挟んだ反対側の影像周波数ではありません。",
+      "say": "3番の8400は希望波自身です。別の周波数を求めます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -216,7 +216,7 @@
       "id": "reason-choice-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。7945イコール8400ひく455キロヘルツは局部発振周波数であり、局発との差が0なので中間周波数455キロヘルツを生じない。",
+      "say": "4番の7945は局部発振です。ここから455下へずらします。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -227,7 +227,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "エフアイエムエージーイーイコールエフ下付きエルオーひくエフ下付きアイエフイコールエフ下付きアールエフマイナス2エフ下付きアイエフイコール8400ひく910イコール7490キロヘルツ。",
+      "say": "局部発振をはさみ、希望波と対称の位置にある周波数が影像です。",
       "transform_codes": [
         "formula",
         "label",
@@ -243,7 +243,7 @@
       "verdict": "incorrect",
       "judgement_span": "9,310〔kHz〕",
       "error_span": "9,310〔kHz〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-1"
     },
     {
@@ -251,7 +251,7 @@
       "verdict": "incorrect",
       "judgement_span": "8,855〔kHz〕",
       "error_span": "8,855〔kHz〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-2"
     },
     {
@@ -259,7 +259,7 @@
       "verdict": "incorrect",
       "judgement_span": "8,400〔kHz〕",
       "error_span": "8,400〔kHz〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-3"
     },
     {
@@ -267,7 +267,7 @@
       "verdict": "incorrect",
       "judgement_span": "7,945〔kHz〕",
       "error_span": "7,945〔kHz〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-4"
     },
     {
@@ -344,6 +344,35 @@
       "literal": "×",
       "meaning": "演算、範囲または参照の記号",
       "reading": "かける"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "calc",
+      "title": "下側局発の影像周波数",
+      "rows": [
+        [
+          "局部発振",
+          "8,400−455＝7,945 kHz"
+        ],
+        [
+          "影像",
+          "7,945−455＝7,490 kHz"
+        ]
+      ],
+      "pinned_numbers": [
+        "8,400 kHz",
+        "455 kHz",
+        "7,945 kHz",
+        "7,490 kHz"
+      ],
+      "progressive": true
     }
   ]
 }

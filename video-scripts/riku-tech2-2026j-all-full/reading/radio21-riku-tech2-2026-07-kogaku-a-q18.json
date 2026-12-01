@@ -146,7 +146,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エーは、直流電圧、ビーは、積分、シーは、コンパレータです。",
+      "say": "答えは3番。直流電圧、積分、コンパレータです。",
       "transform_codes": [
         "format",
         "label"
@@ -157,7 +157,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "入力を直流電圧へ変換し、積分型はランプの傾斜や基準電圧による積分時間を利用する。",
+      "say": "3番は直流電圧、積分、比較器です。測定した電圧や電流、抵抗を数字にしやすい直流電圧にそろえます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -165,7 +165,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "直接比較はコンパレータで入力と基準の大小を判定する。",
+      "say": "積分は入力を時間とともに積み重ねる操作です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -173,7 +173,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "積分器の傾斜はディーブイオーユーティー割るディーティーイコールマイナスブイアイエヌ割る括弧開き、アールシー、括弧閉じで一定入力に比例。",
+      "say": "入力が大きいほど、積分した値の変わり方が急になります。",
       "transform_codes": [
         "format",
         "formula",
@@ -185,7 +185,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "時間量等へ変換して比較できます。",
+      "say": "基準の電圧と比べて、傾きや時間から大きさを数字に直せます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -193,7 +193,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "直接比較、ブイアイエヌとブイアールイーエフの大小を比較器で判定。",
+      "say": "直接比較方式は、比較器で入力と基準のどちらが大きいか判断します。",
       "transform_codes": [
         "format",
         "label"
@@ -204,7 +204,7 @@
       "id": "reason-choice-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。エーとシーは適切だが、一定入力を傾斜波形へ換えるのは積分であり、微分ではありません。",
+      "say": "1番の微分は変化の速さを取る処理です。使うのは入力を積み重ねる積分です。",
       "transform_codes": [
         "label"
       ],
@@ -214,7 +214,7 @@
       "id": "reason-choice-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。エーは適切だが、間接比較は積分、直接比較は大小を判定するコンパレータを使う。周波数混合を行うミクサではありません。",
+      "say": "2番はミクサを選んでいます。周波数を混ぜる回路で、電圧の大小を比べるのは比較器です。",
       "transform_codes": [
         "label"
       ],
@@ -224,7 +224,7 @@
       "id": "reason-choice-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。シーは適切だが、入力変換部の出力は直流電圧。一定入力から傾斜波を作る操作も微分ではなく積分です。",
+      "say": "4番の交流電圧は変換前の測定対象になることはあります。数字にする前に直流の形へそろえます。",
       "transform_codes": [
         "label"
       ],
@@ -234,7 +234,7 @@
       "id": "reason-choice-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。ビーは適切だが、入力変換後の量は直流電圧であり、比較素子はコンパレータ。ミクサではありません。",
+      "say": "5番の積分は合います。入力に使うのは直流電圧で、直接比較には比較器を使います。",
       "transform_codes": [
         "label"
       ],
@@ -244,7 +244,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "機種固有の速度、精度数値を一般論として追加しない。",
+      "say": "測った値を直流電圧にそろえて、時間への変換や基準値との比較で数字にします。",
       "transform_codes": [
         "format"
       ],
@@ -257,7 +257,7 @@
       "verdict": "incorrect",
       "judgement_span": "A：直流電圧／B：微分／C：コンパレータ",
       "error_span": "A：直流電圧／B：微分／C：コンパレータ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-1"
     },
     {
@@ -265,7 +265,7 @@
       "verdict": "incorrect",
       "judgement_span": "A：直流電圧／B：微分／C：ミクサ",
       "error_span": "A：直流電圧／B：微分／C：ミクサ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-2"
     },
     {
@@ -281,7 +281,7 @@
       "verdict": "incorrect",
       "judgement_span": "A：交流電圧／B：微分／C：コンパレータ",
       "error_span": "A：交流電圧／B：微分／C：コンパレータ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-4"
     },
     {
@@ -289,7 +289,7 @@
       "verdict": "incorrect",
       "judgement_span": "A：交流電圧／B：積分／C：ミクサ",
       "error_span": "A：交流電圧／B：積分／C：ミクサ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-5"
     }
   ],
@@ -420,6 +420,39 @@
       "literal": "・",
       "meaning": "区切りの表記",
       "reading": "、"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/questions/riku-tech2/2026-07-kogaku-a-q18-p01.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4",
+        "reason-5"
+      ],
+      "kind": "steps",
+      "title": "デジタルマルチメータの処理",
+      "rows": [
+        [
+          "入力",
+          "直流電圧に変換"
+        ],
+        [
+          "積分型",
+          "電圧を時間などに変換"
+        ],
+        [
+          "直接比較",
+          "コンパレータ"
+        ]
+      ]
     }
   ]
 }

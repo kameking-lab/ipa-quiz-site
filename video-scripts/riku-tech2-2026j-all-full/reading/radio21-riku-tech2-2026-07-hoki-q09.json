@@ -113,7 +113,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エー場所、人が通常、集合し、通行し、その他出入りする場所に限るです。",
+      "say": "答えは3番。人が通常出入りする場所、取扱者、移動する無線局です。",
       "transform_codes": [
         "format",
         "label"
@@ -124,7 +124,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "適合。",
+      "say": "3番は人が普通に集まる、通る場所で、取扱者以外が容易に入れないようにします。例外に、実際に移動する局の設備があります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -132,7 +132,7 @@
       "id": "reason-choice-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。対象場所は人が通常集合、通行その他出入りする場所に限定され、立入りを認める者も無線従事者ではなく取扱者とされるため、エーとビーが異なります。",
+      "say": "1番は人が入る可能性のある全ての場所で、無線従事者としています。場所は人が通常出入りする範囲で、条文の呼び名は取扱者です。",
       "transform_codes": [
         "format",
         "label"
@@ -143,7 +143,7 @@
       "id": "reason-choice-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。エーは対象場所の限定に合うが、容易に出入りできる者は無線従事者に限定されず取扱者であり、例外は移動業務全体ではなく移動する無線局の設備です。",
+      "say": "2番は場所の条件は合います。例外は移動業務を行う局全てではなく、移動する局を指します。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-choice-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ビーは整合するが、エーは規制対象を過度に広くし、シーも移動する無線局ではなく移動業務の無線局全体としている点が異なります。",
+      "say": "4番の取扱者は合います。場所を広げすぎ、移動するかどうかを業務の種類と取り違えています。",
       "transform_codes": [
         "label"
       ],
@@ -163,7 +163,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "安全施設の対象場所、立入りを許される者、適用除外となる移動する無線局という三つの要素が規定の組合せに一致します。",
+      "say": "場所は通常の利用状況で判断します。取扱者と無線従事者は、ここでは条文の言葉を区別します。",
       "transform_codes": [],
       "choice_label": "3"
     }
@@ -174,7 +174,7 @@
       "verdict": "incorrect",
       "judgement_span": "Ａ 場所（人が出入りするおそれのあるいかなる場所も含む",
       "error_span": "Ａ 場所（人が出入りするおそれのあるいかなる場所も含む",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-1"
     },
     {
@@ -182,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "Ａ 場所（人が通常、集合し、通行し、その他出入りする場所に限る",
       "error_span": "Ａ 場所（人が通常、集合し、通行し、その他出入りする場所に限る",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-2"
     },
     {
@@ -198,7 +198,7 @@
       "verdict": "incorrect",
       "judgement_span": "Ａ 場所（人が出入りするおそれのあるいかなる場所も含む",
       "error_span": "Ａ 場所（人が出入りするおそれのあるいかなる場所も含む",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-4"
     }
   ],
@@ -272,6 +272,29 @@
       "literal": "・",
       "meaning": "区切りの表記",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1"
+      ],
+      "kind": "table",
+      "title": "電波の強度に対する安全施設",
+      "rows": [
+        [
+          "対象の場所",
+          "人が通常出入りする場所"
+        ],
+        [
+          "出入りできる者",
+          "取扱者"
+        ],
+        [
+          "例外の例",
+          "移動する無線局の設備"
+        ]
+      ]
     }
   ]
 }

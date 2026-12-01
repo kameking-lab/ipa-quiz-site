@@ -108,7 +108,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。電波法第8条の予備免許を受けた者は、無線設備の設置場所を変更したときは、遅滞なくその旨を総務大臣に届け出なければならない、という記述です。",
+      "say": "答えは3番。設置場所の変更を事後の届出でよいとした記述です。",
       "transform_codes": [
         "label"
       ],
@@ -118,7 +118,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "電波法9条4項は無線設備の設置場所の変更を事前許可の対象としている。",
+      "say": "3番は、設置場所を変えた後に届けるという内容です。無線の届き方は場所で変わります。第9条は原則として移す前に許可を受けるよう定めています。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -126,7 +126,7 @@
       "id": "reason-choice-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。電波法9条4項は、予備免許を受けた者が通信の相手方又は通信事項を変更しようとするとき、あらかじめ総務大臣の許可を受けることを要求している。",
+      "say": "1番は通信の相手や内容を変えるときの事前許可です。予備免許の条件に関わるため、前もって許可を受けます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -134,7 +134,7 @@
       "id": "reason-choice-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。電波法9条3項は、工事設計の変更によって周波数、電波の型式又は空中線電力を変えてはならず、関係する技術基準に合致することを要求している。",
+      "say": "2番は工事設計を変える場合です。周波数などの指定を変えず、技術基準も満たします。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -142,7 +142,7 @@
       "id": "reason-choice-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。電波法9条1項は工事設計の変更を事前許可の対象とし、省令で定める軽微な事項をただし書で除外している。なお、その軽微な変更は同条2項により変更後の届出を要する。",
+      "say": "4番は工事設計の事前許可です。総務省令で定めた軽微な事項には例外があります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -150,7 +150,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "本肢のように変更後の遅滞ない届出へ置き換えることはできない。",
+      "say": "設置場所や工事設計を変えるときは、変更してよいか事前に確かめます。",
       "transform_codes": [],
       "choice_label": "3"
     }
@@ -161,7 +161,7 @@
       "verdict": "incorrect",
       "judgement_span": "電波法第８条の予備免許を受けた者は、通信の相手方又は通信事項を変更しようとするときは、あらかじめ、総務大臣の許可を受けなければならない",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-1"
     },
     {
@@ -169,7 +169,7 @@
       "verdict": "incorrect",
       "judgement_span": "電波法第８条の予備免許を受けた者が行う工事設計の変更は、周波数、電波の型式又は空中線電力に変更を来すものであってはならず、かつ、電波法第７条（申請の審査）第１項第１号の技術基準に合致するものでなければならない",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-2"
     },
     {
@@ -185,7 +185,7 @@
       "verdict": "incorrect",
       "judgement_span": "電波法第８条の予備免許を受けた者は、工事設計を変更しようとするときは、あらかじめ、総務大臣の許可を受けなければならない",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-4"
     }
   ],
@@ -204,6 +204,29 @@
       "literal": ")",
       "meaning": "区切りの表記",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1"
+      ],
+      "kind": "compare",
+      "title": "予備免許での変更",
+      "rows": [
+        [
+          "設置場所",
+          "原則事前許可"
+        ],
+        [
+          "工事設計",
+          "原則事前許可"
+        ],
+        [
+          "工事設計変更の条件",
+          "技術基準を満たす"
+        ]
+      ]
     }
   ]
 }

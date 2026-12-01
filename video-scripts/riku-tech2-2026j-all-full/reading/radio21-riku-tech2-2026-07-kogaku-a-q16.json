@@ -159,7 +159,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。エーは、ディー割るビーは、2トンプラス1割るシーは、ティーです。",
+      "say": "答えは5番。距離はディー、最小距離は2ティー足す1以上、訂正はティー個までです。",
       "transform_codes": [
         "format",
         "formula",
@@ -172,7 +172,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "異なるビット数がディーなので距離ディー。",
+      "say": "5番はディー、2ティー足す1、ティーです。ハミング距離とは違う位置のビットを数えた値です。",
       "transform_codes": [
         "label"
       ],
@@ -182,7 +182,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "三角不等式から半径ティーの二球が重なるなら符号語距離は2トン以下となるため、整数距離2トンプラス1以上でティー個までの誤りを一意に訂正できます。",
+      "say": "ディー個を反転すると片方の符号が他方と一致するなら、距離はディーです。",
       "transform_codes": [
         "formula",
         "label",
@@ -194,7 +194,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "ディーエイチ、エス下付き1、エス下付き2、イコール相違ビーアイティー数イコールディー。",
+      "say": "ティー個までの誤りで到達する範囲を、各符号を中心とした半径ティーの円にたとえます。",
       "transform_codes": [
         "format",
         "formula",
@@ -206,7 +206,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "ティー訂正の条件はディー下付きミンより大きい2トン、整数でディー下付きミン以上2トンプラス1。",
+      "say": "中心間が2ティー以下だと範囲が重なり、元を特定できない場合があります。整数でその次は2ティー足す1です。",
       "transform_codes": [
         "format",
         "formula",
@@ -220,7 +220,7 @@
       "id": "reason-choice-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ディー個の相違ビットを反転して一致するので距離はディーであり、2ディーではない。また半径ティーの二球を分離するには整数距離で2トンプラス1以上が必要。",
+      "say": "1番は距離を2ディーとします。違う位置の数は片方で数えたディーです。",
       "transform_codes": [
         "formula",
         "label",
@@ -232,7 +232,7 @@
       "id": "reason-choice-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。距離はディーであり2ディーではありません。ビーは適切だが、ディー下付きミン以上2トンプラス1で保証できる訂正はティー個までであり2トン個ではありません。",
+      "say": "2番は2ティー個まで直すとします。半径は各側ティー個です。",
       "transform_codes": [
         "format",
         "formula",
@@ -246,7 +246,7 @@
       "id": "reason-choice-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。エーは適切だが、ディー下付きミン以上2トンマイナス1では半径ティーの領域が重なり得る。2トン個訂正を保証するには少なくとも4トンプラス1の距離が必要。",
+      "say": "3番は2ティー引く1なら訂正できるとします。その距離ではまだ二つの範囲が重なります。",
       "transform_codes": [
         "format",
         "formula",
@@ -260,7 +260,7 @@
       "id": "reason-choice-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。エーとシーは適切だが、ビーは2トンプラス1。ディー下付きミンイコール2トンマイナス1を許すと、受信語が二つの符号語に近い場合を除けない。",
+      "say": "4番は距離ディーと訂正ティーは合います。必要な中心間の距離が小さすぎます。",
       "transform_codes": [
         "formula",
         "label",
@@ -273,7 +273,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "一般に訂正可能数はエフエルオーオーアール、括弧開き、ディー下付きミンマイナス1、括弧閉じ割る2。",
+      "say": "誤りがティー個のときに元の候補を一つに絞るには、符号語を2ティーより離します。",
       "transform_codes": [
         "format",
         "formula",
@@ -289,7 +289,7 @@
       "verdict": "incorrect",
       "judgement_span": "A：2d／B：2t−1／C：t",
       "error_span": "A：2d／B：2t−1／C：t",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-1"
     },
     {
@@ -297,7 +297,7 @@
       "verdict": "incorrect",
       "judgement_span": "A：2d／B：2t+1／C：2t",
       "error_span": "A：2d／B：2t+1／C：2t",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-2"
     },
     {
@@ -305,7 +305,7 @@
       "verdict": "incorrect",
       "judgement_span": "A：d／B：2t−1／C：2t",
       "error_span": "A：d／B：2t−1／C：2t",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-3"
     },
     {
@@ -313,7 +313,7 @@
       "verdict": "incorrect",
       "judgement_span": "A：d／B：2t−1／C：t",
       "error_span": "A：d／B：2t−1／C：t",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-4"
     },
     {
@@ -492,6 +492,38 @@
       "literal": "floor",
       "meaning": "英字または略記",
       "reading": "エフエルオーオーアール"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/questions/riku-tech2/2026-07-kogaku-a-q16-p01.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "steps",
+      "title": "誤り訂正と符号語の距離",
+      "rows": [
+        [
+          "ハミング距離",
+          "異なるビットの個数"
+        ],
+        [
+          "半径",
+          "t個の誤り"
+        ],
+        [
+          "訂正に必要な最小距離",
+          "2t＋1以上"
+        ]
+      ]
     }
   ]
 }

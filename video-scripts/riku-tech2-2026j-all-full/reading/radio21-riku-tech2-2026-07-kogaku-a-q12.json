@@ -127,7 +127,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。エーは、高度、ビーは、三次元、シーは、ドプラ効果です。",
+      "say": "答えは1番。高度、三次元、ドプラ効果です。",
       "transform_codes": [
         "format",
         "label"
@@ -138,7 +138,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "エーエスアールの距離、方位にエスエスアールの高度情報を組み合わせて三次元的位置を把握する。",
+      "say": "1番は高度を加えて三次元の位置が分かり、移動の判定にドプラ効果を使う組合せです。",
       "transform_codes": [
         "format",
         "label"
@@ -149,7 +149,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "移動による往復伝搬位相の変化はドプラ効果に対応し、固定物標を抑えるエムティーアイに利用される。",
+      "say": "空港監視レーダーで得る距離と方位に、別の監視装置の高度情報を加えます。",
       "transform_codes": [
         "label"
       ],
@@ -159,7 +159,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "反射波位相ファイイコール4パイアール割るラムダ、時間変化はディーファイ割るディーティーイコール4パイブイアール割るラムダで移動物標のドプラ周波数2ブイアール割るラムダに対応。",
+      "say": "物体が近づいたり遠ざかったりすると、反射波の周波数がわずかに変わります。",
       "transform_codes": [
         "format",
         "formula",
@@ -171,7 +171,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "距離、方位たす高度で三次元。",
+      "say": "この変化を手がかりに、動く航空機と動かない地物を分けます。",
       "transform_codes": [
         "format",
         "formula"
@@ -182,7 +182,7 @@
       "id": "reason-choice-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。エーとビーは適切だが、エムティーアイが利用する移動に伴う位相変化はドプラ効果。偏波面回転などのファラデー効果ではありません。",
+      "say": "2番は高度と三次元は合います。ファラデー効果は磁界で波の偏りが回る現象です。",
       "transform_codes": [
         "label"
       ],
@@ -192,7 +192,7 @@
       "id": "reason-choice-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。シーは適切だが、追加する情報は高度であり、既存の距離、方位と合わせ三次元になります。",
+      "say": "3番は方位を加えて二次元とします。方位はすでにあり、高さを加えて三次元です。",
       "transform_codes": [
         "format",
         "label"
@@ -203,7 +203,7 @@
       "id": "reason-choice-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。エスエスアールによる追加情報を方位としており不適切。位置把握は高度を含め三次元で、エムティーアイの原理もドプラ効果。",
+      "say": "4番は方位と二次元に加え、ファラデー効果を選びます。動きによる周波数変化はドプラ効果です。",
       "transform_codes": [
         "label"
       ],
@@ -213,7 +213,7 @@
       "id": "reason-choice-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。ビーとシーは適切だが、三次元化のためエスエスアールから追加する情報は高度であり、方位ではありません。",
+      "say": "5番の三次元とドプラ効果は合います。追加する情報は方位ではなく高度です。",
       "transform_codes": [
         "label"
       ],
@@ -223,7 +223,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "特定エーエスアール製品の仕様値は必要としない一般原理。",
+      "say": "位置は距離、方位、高度の3つです。動いているかどうかは反射波の変化で見分けます。",
       "transform_codes": [
         "label"
       ],
@@ -244,7 +244,7 @@
       "verdict": "incorrect",
       "judgement_span": "A：高度／B：三次元／C：ファラデー効果",
       "error_span": "A：高度／B：三次元／C：ファラデー効果",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-2"
     },
     {
@@ -252,7 +252,7 @@
       "verdict": "incorrect",
       "judgement_span": "A：方位／B：二次元／C：ドプラ効果",
       "error_span": "A：方位／B：二次元／C：ドプラ効果",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-3"
     },
     {
@@ -260,7 +260,7 @@
       "verdict": "incorrect",
       "judgement_span": "A：方位／B：二次元／C：ファラデー効果",
       "error_span": "A：方位／B：二次元／C：ファラデー効果",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-4"
     },
     {
@@ -268,7 +268,7 @@
       "verdict": "incorrect",
       "judgement_span": "A：方位／B：三次元／C：ドプラ効果",
       "error_span": "A：方位／B：三次元／C：ドプラ効果",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-5"
     }
   ],
@@ -402,6 +402,32 @@
       "literal": "+",
       "meaning": "演算、範囲または参照の記号",
       "reading": "たす"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "航空機の位置と動き",
+      "rows": [
+        [
+          "一次レーダー",
+          "距離と方位"
+        ],
+        [
+          "二次レーダーの情報",
+          "高度"
+        ],
+        [
+          "移動の判定",
+          "ドプラ効果"
+        ]
+      ]
     }
   ]
 }

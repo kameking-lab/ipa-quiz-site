@@ -129,7 +129,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。110ワットです。",
+      "say": "答えは4番。搬送波の電力は約110ワットです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -140,7 +140,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ブイ、ティー、イコールブイシーかける括弧開き、1たすエムコサインオメガエムティー、コサインオメガシーティーを二乗平均するとピーイコールピーシーかける括弧開き、1たす平方メートル割る2。",
+      "say": "4番は約110ワットです。条件は変調度50パーセント、変調時の総電力124ワットです。",
       "transform_codes": [
         "format",
         "formula",
@@ -153,7 +153,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "エムイコール0.50よりピーシーイコール124割る1.125はおよそ110.22ワットで、最も近い値は110ワット。",
+      "say": "振幅変調では搬送波の両側に、それぞれ情報を含む波ができます。",
       "transform_codes": [
         "formula",
         "label",
@@ -165,7 +165,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "エムイコール50割る100イコール0.5。",
+      "say": "変調度50パーセントを0.5に直します。",
       "transform_codes": [
         "formula",
         "label"
@@ -176,7 +176,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "各側波帯電力はピーシー平方メートル割る4、二側波帯の和はピーシー平方メートル割る2。",
+      "say": "両側の電力を合わせると、搬送波に0.5の二乗を2で割った分を掛けた値です。",
       "transform_codes": [
         "formula",
         "label",
@@ -188,7 +188,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "124ワットイコールピーシーかける括弧開き、1たす0.52乗割る2、括弧閉じイコール1.125ピーシー、したがってピーシーイコール110.222。ダブリュー。",
+      "say": "総電力は元の搬送波の1.125倍です。124を1.125で割ると約110.2になります。",
       "transform_codes": [
         "format",
         "formula",
@@ -201,7 +201,7 @@
       "id": "reason-choice-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。単一正弦波エーエムの平均電力はピーシーかける括弧開き、1たす平方メートル割る2。ピーシーイコール124割る1.125はおよそ110.22ワットであり、55ワットはほぼその半分となって不適切。",
+      "say": "1番の55は、正しい搬送波の約半分です。両側は搬送波と同じ強さではありません。",
       "transform_codes": [
         "format",
         "formula",
@@ -214,7 +214,7 @@
       "id": "reason-choice-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。62ワットは124ワットを単純に2で割った値です。搬送波と側波帯の平均電力は等しくなく、エムイコール0.5では合計側波帯電力はピーシー割る8なので不適切。",
+      "say": "2番の62は124の半分です。総電力は搬送波の2倍でなく1.125倍です。",
       "transform_codes": [
         "formula",
         "label",
@@ -226,7 +226,7 @@
       "id": "reason-choice-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。99ワットは124割る括弧開き、1たす0.52乗、括弧閉じはおよそ99.2ワットに近いが、単一正弦波の二乗平均で1割る2が必要。正しくは124割る括弧開き、1たす0.52乗割る2、括弧閉じはおよそ110.22ワット。",
+      "say": "3番の99では、両側波帯を加えても124に届きません。",
       "transform_codes": [
         "format",
         "formula",
@@ -238,7 +238,7 @@
       "id": "reason-choice-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。120ワットではピーイコール120かける1.125イコール135ワットとなり、与えられた124ワットを再現しない。必要な搬送波電力は約110.22ワット。",
+      "say": "5番の120では搬送波に近すぎます。両側の電力12.5パーセント分を含めます。",
       "transform_codes": [
         "formula",
         "label",
@@ -250,7 +250,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "次元は電力ダブリューであり、無変調搬送波電力が被変調平均124ワットより小さくなることも確認。",
+      "say": "総電力のうち、搬送波以外に両側の波の電力があります。その分を式に入れて逆算します。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -264,7 +264,7 @@
       "verdict": "incorrect",
       "judgement_span": "55〔W〕",
       "error_span": "55〔W〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-1"
     },
     {
@@ -272,7 +272,7 @@
       "verdict": "incorrect",
       "judgement_span": "62〔W〕",
       "error_span": "62〔W〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-2"
     },
     {
@@ -280,7 +280,7 @@
       "verdict": "incorrect",
       "judgement_span": "99〔W〕",
       "error_span": "99〔W〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-3"
     },
     {
@@ -296,7 +296,7 @@
       "verdict": "incorrect",
       "judgement_span": "120〔W〕",
       "error_span": "120〔W〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-5"
     }
   ],
@@ -435,6 +435,39 @@
       "literal": "(1+0.5²)",
       "meaning": "数式・単位・記号・書面参照の読み方",
       "reading": "括弧開き、1+0.5²、括弧閉じ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4",
+        "reason-5"
+      ],
+      "kind": "calc",
+      "title": "AM送信機の搬送波電力",
+      "rows": [
+        [
+          "変調度",
+          "50%＝0.5"
+        ],
+        [
+          "総電力の倍率",
+          "1＋0.5²/2＝1.125"
+        ],
+        [
+          "搬送波",
+          "124/1.125≒110 W"
+        ]
+      ],
+      "pinned_numbers": [
+        "124 W",
+        "50%",
+        "約110 W"
+      ],
+      "progressive": true
     }
   ]
 }

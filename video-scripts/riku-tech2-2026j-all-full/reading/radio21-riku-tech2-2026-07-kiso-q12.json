@@ -159,7 +159,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エーは、ブイ下付き1割る5、ビーは、アイ下付き1たすアイ下付き2、シーは、マイナス、2ボルト下付き1たす5ボルト下付き2、です。",
+      "say": "答えは3番。電流は加算し、出力は2ブイ1と5ブイ2の和にマイナスを付けます。",
       "transform_codes": [
         "format",
         "formula",
@@ -172,7 +172,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "理想演算増幅器の反転入力点は仮想接地なので、アイ下付き1イコールブイ下付き1割る5ミリアンペア、アイ下付き2イコールブイ下付き2割る2ミリアンペアです。",
+      "say": "3番はブイ1割る5、電流の和、加重した和にマイナスです。抵抗は入力に5と2キロオーム、帰還に10キロオームです。反転入力はほぼ0ボルトなので、各入力電圧を各抵抗で割ります。電流を足し、10キロオームを掛けて符号を反転します。",
       "transform_codes": [
         "format",
         "formula",
@@ -185,7 +185,7 @@
       "id": "reason-choice-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。エーとビーは合うが、二つの入力電流は加算されるためブイ下付き2項も反転され、シーはマイナス、2ボルト下付き1たす5ボルト下付き2、となります。",
+      "say": "1番は出力で2つの項を引きます。入力の2枝の電流は足します。",
       "transform_codes": [
         "format",
         "formula",
@@ -198,7 +198,7 @@
       "id": "reason-choice-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。反転入力の加算点ではアイ下付き1とアイ下付き2がともに帰還抵抗へ流れるため、アイはアイ下付き1ひくアイ下付き2ではなくアイ下付き1たすアイ下付き2です。",
+      "say": "2番の出力は合いますが、途中で電流を引く式は分岐点のつながりと違います。",
       "transform_codes": [
         "format",
         "formula",
@@ -210,7 +210,7 @@
       "id": "reason-choice-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。5キロオーム抵抗の電流アイ下付き1はその両端電圧ブイ下付き1だけで決まり、括弧開き、ブイ下付き1たすブイ下付き2、括弧閉じ割る7ではなくブイ下付き1割る5ミリアンペアです。",
+      "say": "4番は電流1を入力電圧の和から求めます。ブイ1の枝は独自にブイ1割る5です。",
       "transform_codes": [
         "format",
         "formula",
@@ -223,7 +223,7 @@
       "id": "reason-choice-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。入力抵抗は直列ではないためエーが成立せず、加算点の電流関係及び出力式も一致しない。",
+      "say": "5番は入力電圧をまとめた上で電流を引いています。別の抵抗でそれぞれ割り、足します。",
       "transform_codes": [
         "label"
       ],
@@ -233,7 +233,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "アイイコールアイ下付き1たすアイ下付き2、ブイ下付きオーイコールマイナス10アイイコールマイナス10、ブイ下付き1割る5たすブイ下付き2割る2、イコールマイナス、2ボルト下付き1たす5ボルト下付き2、単位はボルト、となります。",
+      "say": "反転入力をほぼ0ボルトとして、入力ごとの電流を足します。",
       "transform_codes": [
         "format",
         "formula",
@@ -249,7 +249,7 @@
       "verdict": "incorrect",
       "judgement_span": "A：V_1/5、B：I_1+I_2、C：-(2V_1-5V_2)",
       "error_span": "A：V_1/5、B：I_1+I_2、C：-(2V_1-5V_2)",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-1"
     },
     {
@@ -257,7 +257,7 @@
       "verdict": "incorrect",
       "judgement_span": "A：V_1/5、B：I_1-I_2、C：-(2V_1+5V_2)",
       "error_span": "A：V_1/5、B：I_1-I_2、C：-(2V_1+5V_2)",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-2"
     },
     {
@@ -273,7 +273,7 @@
       "verdict": "incorrect",
       "judgement_span": "A：(V_1+V_2)/7、B：I_1+I_2、C：-(2V_1+5V_2)",
       "error_span": "A：(V_1+V_2)/7、B：I_1+I_2、C：-(2V_1+5V_2)",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-4"
     },
     {
@@ -281,7 +281,7 @@
       "verdict": "incorrect",
       "judgement_span": "A：(V_1+V_2)/7、B：I_1-I_2、C：-(2V_1-5V_2)",
       "error_span": "A：(V_1+V_2)/7、B：I_1-I_2、C：-(2V_1-5V_2)",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-5"
     }
   ],
@@ -462,6 +462,41 @@
       "literal": "C",
       "meaning": "英字または略記",
       "reading": "シー"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/questions/riku-tech2/2026-07-kiso-q12-p01.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1"
+      ],
+      "kind": "calc",
+      "title": "反転加算回路",
+      "rows": [
+        [
+          "各枝の電流",
+          "I1＝V1/5 mA、I2＝V2/2 mA"
+        ],
+        [
+          "帰還の電流",
+          "I1＋I2"
+        ],
+        [
+          "出力",
+          "−(2V1＋5V2)"
+        ]
+      ],
+      "pinned_numbers": [
+        "5 kΩ",
+        "2 kΩ",
+        "10 kΩ"
+      ],
+      "progressive": true
     }
   ]
 }

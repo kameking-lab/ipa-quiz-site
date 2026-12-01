@@ -211,7 +211,7 @@
       "id": "reveal-あ",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "空欄あの正解は1番。許容偏差。",
+      "say": "空欄あは1番。許容偏差です。",
       "transform_codes": [
         "label"
       ],
@@ -221,7 +221,7 @@
       "id": "reveal-い",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "空欄いの正解は3番。2分の1。",
+      "say": "空欄いは3番。2分の1以下です。",
       "transform_codes": [
         "label"
       ],
@@ -231,7 +231,7 @@
       "id": "reveal-う",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "空欄うの正解は5番。を超える。",
+      "say": "空欄うは5番。26.175メガヘルツを超えるです。",
       "transform_codes": [
         "label"
       ],
@@ -241,7 +241,7 @@
       "id": "reveal-え",
       "role": "reveal",
       "source_ref": "choices[7]",
-      "say": "空欄えの正解は7番。50ワット。",
+      "say": "空欄えは7番。50ワットです。",
       "transform_codes": [
         "label"
       ],
@@ -251,7 +251,7 @@
       "id": "reveal-お",
       "role": "reveal",
       "source_ref": "choices[9]",
-      "say": "空欄おの正解は9番。特性周波数。",
+      "say": "空欄おは9番。特性周波数です。",
       "transform_codes": [
         "label"
       ],
@@ -261,7 +261,7 @@
       "id": "reason-あ",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "空欄あ。提示された電波法第31条は、測定装置の誤差を使用周波数の、許容偏差、を基準として規定しているため。",
+      "say": "あは計器に許される誤差の基準です。使う周波数がずれてよい幅、つまり許容偏差を基にします。",
       "transform_codes": [
         "format"
       ],
@@ -271,7 +271,7 @@
       "id": "reason-い",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "空欄い。同条は誤差の上限を許容偏差の、二分の一以下、と直接規定しているため。",
+      "say": "いは測定器の誤差の上限です。周波数が許容内と言えるよう、計器の誤差は許容偏差の半分以下にします。",
       "transform_codes": [
         "format"
       ],
@@ -281,7 +281,7 @@
       "id": "reason-う",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "空欄う。提示された施行規則第11条の3第1号は、26.175メガヘルツを超える周波数、と規定しているため。",
+      "say": "うは備付けの例外となる周波数帯です。26.175メガヘルツを超える設備です。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -292,7 +292,7 @@
       "id": "reason-え",
       "role": "reason",
       "source_ref": "choices[7]",
-      "say": "空欄え。同条第5号は基幹放送局について、空中線電力五まるワツト以下、と規定しているため。",
+      "say": "えは基幹放送局の例外です。アンテナへの電力が50ワット以下なら、設問の備付け対象から外れます。",
       "transform_codes": [
         "format",
         "label"
@@ -303,7 +303,7 @@
       "id": "reason-お",
       "role": "reason",
       "source_ref": "choices[9]",
-      "say": "空欄お。同条第7号は測定対象を、設備から発射される電波の、特性周波数、と規定しているため。",
+      "say": "おはアマチュア局の代わりの装置が測る値です。発射波を代表する特性周波数で、許可帯域内か確認します。",
       "transform_codes": [
         "format"
       ],
@@ -313,7 +313,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "正答は、空欄あが1番、空欄いが3番、空欄うが5番、空欄えが7番、空欄おが9番です。",
+      "say": "測定器自身の誤差と、送信設備の周波数の許容偏差を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -890,6 +890,33 @@
       "literal": "〇",
       "meaning": "正しいことを表す正誤ラベル",
       "reading": "まる"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-あ",
+        "reason-い",
+        "reason-う",
+        "reason-え",
+        "reason-お"
+      ],
+      "kind": "table",
+      "title": "周波数測定装置の条件",
+      "rows": [
+        [
+          "測定誤差",
+          "許容偏差の1/2以下"
+        ],
+        [
+          "周波数での例外",
+          "26.175 MHz超"
+        ],
+        [
+          "基幹放送局の例外",
+          "50 W以下"
+        ]
+      ]
     }
   ]
 }

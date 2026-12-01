@@ -211,7 +211,7 @@
       "id": "reveal-あ",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "空欄あの正解は1番。回折。",
+      "say": "空欄あは1番。回折です。",
       "transform_codes": [
         "label"
       ],
@@ -221,7 +221,7 @@
       "id": "reveal-い",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "空欄いの正解は2番。山岳。",
+      "say": "空欄いは2番。山岳です。",
       "transform_codes": [
         "label"
       ],
@@ -231,7 +231,7 @@
       "id": "reveal-う",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "空欄うの正解は3番。屈折率。",
+      "say": "空欄うは3番。屈折率です。",
       "transform_codes": [
         "label"
       ],
@@ -241,7 +241,7 @@
       "id": "reveal-え",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "空欄えの正解は4番。位相。",
+      "say": "空欄えは4番。位相です。",
       "transform_codes": [
         "label"
       ],
@@ -251,7 +251,7 @@
       "id": "reveal-お",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "空欄おの正解は5番。レイリー。",
+      "say": "空欄おは5番。レイリーフェージングです。",
       "transform_codes": [
         "label"
       ],
@@ -261,7 +261,7 @@
       "id": "reason-あ",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "空欄あ。回折は障害物の縁から幾何学的な影へ電波が回り込む現象であり、原文の、裏側にも回り込んで、に対応します。",
+      "say": "あは障害物の裏へ波が回り込む現象です。障害物の縁で波が広がる回折です。",
       "transform_codes": [
         "format"
       ],
@@ -271,7 +271,7 @@
       "id": "reason-い",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "空欄い。適切な位置、高さの山岳があると、その尾根が回折縁として働き、球面大地だけで強く減衰する経路より受信電界が上がることがあります。常に上がるとするものではありません。",
+      "say": "いは見通し外の経路にある山です。条件によって、尾根の回折で電界が強くなることがあります。",
       "transform_codes": [
         "format"
       ],
@@ -281,7 +281,7 @@
       "id": "reason-う",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "空欄う。大気の温度、圧力、水蒸気量の変動により屈折率が局所的に変化し、その不均一性が電波を散乱させます。",
+      "say": "うは乱れた大気の中で周囲と違う性質です。屈折率が違う場所で、電波の一部が別の方向に散ります。",
       "transform_codes": [
         "format"
       ],
@@ -291,7 +291,7 @@
       "id": "reason-え",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "空欄え。散乱経路長が異なるとファイイコール2パイエル割るラムダが異なり、振幅と位相の異なる波が加算される。位相差により強め合いと打ち消し合いが変動する。",
+      "say": "えは別の経路を通った波で異なる量です。通った道の長さが異なるため、波の山が来る時刻、つまり位相がずれます。",
       "transform_codes": [
         "format",
         "formula",
@@ -303,7 +303,7 @@
       "id": "reason-お",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "空欄お。多数の独立した散乱成分をランダム位相で加算し、強い支配的直接波がない場合、直交二成分がほぼガウス分布となり、包絡線はレイリー分布に従う。",
+      "say": "おはたくさんの散乱波が重なって起きる強さの変動です。支配的な直接波がないとき、レイリー分布で近似されます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -311,7 +311,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "正答は、空欄あが1番、空欄いが2番、空欄うが3番、空欄えが4番、空欄おが5番です。",
+      "say": "障害物の縁で回り込む回折と、大気の不均一な場所で波が散る散乱を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -878,6 +878,33 @@
       "literal": "/",
       "meaning": "演算、範囲または参照の記号",
       "reading": "割る"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-あ",
+        "reason-い",
+        "reason-う",
+        "reason-え",
+        "reason-お"
+      ],
+      "kind": "compare",
+      "title": "見通し外に届く波",
+      "rows": [
+        [
+          "回折",
+          "障害物の縁から回り込む"
+        ],
+        [
+          "散乱",
+          "大気の屈折率のむらから広がる"
+        ],
+        [
+          "受信の変動",
+          "散乱波の振幅・位相の違い"
+        ]
+      ]
     }
   ]
 }

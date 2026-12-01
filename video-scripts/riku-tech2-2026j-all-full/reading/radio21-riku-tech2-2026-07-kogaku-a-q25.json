@@ -143,7 +143,7 @@
       "id": "reveal-あ",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "記述あの正解は1番。正しい。",
+      "say": "記述あは1番。数字にした波形は解析しやすいです。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
       "id": "reveal-い",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "記述いの正解は1番。正しい。",
+      "say": "記述いは1番。標本を記録して表示です。",
       "transform_codes": [
         "label"
       ],
@@ -163,7 +163,7 @@
       "id": "reveal-う",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "記述うの正解は2番。誤っている。",
+      "say": "記述うは2番。周波数上限は標本化周波数の半分です。",
       "transform_codes": [
         "label"
       ],
@@ -173,7 +173,7 @@
       "id": "reveal-え",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "記述えの正解は2番。誤っている。",
+      "say": "記述えは2番。単発はリアルタイムで採取です。",
       "transform_codes": [
         "label"
       ],
@@ -183,7 +183,7 @@
       "id": "reveal-お",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "記述おの正解は1番。正しい。",
+      "say": "記述おは1番。一度だけの現象も静止表示できます。",
       "transform_codes": [
         "label"
       ],
@@ -193,7 +193,7 @@
       "id": "reason-あ",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "記述あ。数値化した標本を保存でき、平均、数値演算、周波数解析などを行いやすい。",
+      "say": "あはデジタルにすると処理しやすいという内容です。数値として保存できるので、複数回の平均などを計算できます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -201,7 +201,7 @@
       "id": "reason-い",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "記述い。アナログからデジタルへの変換変換で得た時系列標本をメモリへ記録し、読み出して表示するのが基本動作。",
+      "say": "いは入力を数字にして順に記録する仕組みです。あとで記録を読み出し、波形を再現します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -211,7 +211,7 @@
       "id": "reason-う",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "記述う。適切な判定は誤り。サンプリング周波数の2倍、は逆で、理想的なナイキスト上限はエフエス割る2。実際の波形観測にはさらに余裕が必要。",
+      "say": "うは直接観測できる上限を標本化周波数の2倍とします。理論上の上限は半分で、実際には余裕も必要です。",
       "transform_codes": [
         "format",
         "formula",
@@ -223,7 +223,7 @@
       "id": "reason-え",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "記述え。適切な判定は誤り。非周期の単発波形は一回の取得で記録するリアルタイムサンプリングを用いる。",
+      "say": "えは一度だけの波形を繰り返しから組み立てる方式としています。一度の取得で記録するリアルタイム標本化を使います。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -231,7 +231,7 @@
       "id": "reason-お",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "記述お。一回だけの現象でも、取得標本をメモリへ保持し繰り返し読めば静止表示できます。",
+      "say": "おは一度しか起きない波形も静止表示できるという内容です。保存した標本を繰り返し読み出せます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -239,7 +239,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "正答は、記述あが1番、記述いが1番、記述うが2番、記述えが2番、記述おが1番です。",
+      "say": "波形を数値として保存できるので、一度だけの現象も止めて観察できます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -249,7 +249,7 @@
       "slot_label": "ア",
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "アナログ方式による観測に比べ、観測データの解析や処理が容易に行える。",
+      "judgement_span": "アナログ方式による観測に比べ、観測データの解析や処理が容易に行える",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-あ"
@@ -258,16 +258,16 @@
       "slot_label": "ア",
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "アナログ方式による観測に比べ、観測データの解析や処理が容易に行える。",
-      "error_span": "誤っている",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "アナログ方式による観測に比べ、観測データの解析や処理が容易に行える",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-あ"
     },
     {
       "slot_label": "イ",
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "入力波形をA/D変換によりデジタル信号にしてメモリに順次記録し、そのデータは観測波形としてディスプレイに表示される。",
+      "judgement_span": "入力波形をA/D変換によりデジタル信号にしてメモリに順次記録し、そのデータは観測波形としてディスプレイに表示される",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-い"
@@ -276,25 +276,25 @@
       "slot_label": "イ",
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "入力波形をA/D変換によりデジタル信号にしてメモリに順次記録し、そのデータは観測波形としてディスプレイに表示される。",
-      "error_span": "誤っている",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "入力波形をA/D変換によりデジタル信号にしてメモリに順次記録し、そのデータは観測波形としてディスプレイに表示される",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-い"
     },
     {
       "slot_label": "ウ",
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "標本化定理によれば、直接観測することが可能な周波数の上限はサンプリング周波数の2倍までである。",
-      "error_span": "正しい",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "標本化定理によれば、直接観測することが可能な周波数の上限はサンプリング周波数の2倍までである",
+      "error_span": "標本化定理によれば、直接観測することが可能な周波数の上限はサンプリング周波数の2倍までである",
+      "reason_mode": "brief",
       "covered_by": "reason-う"
     },
     {
       "slot_label": "ウ",
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "標本化定理によれば、直接観測することが可能な周波数の上限はサンプリング周波数の2倍までである。",
+      "judgement_span": "標本化定理によれば、直接観測することが可能な周波数の上限はサンプリング周波数の2倍までである",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-う"
@@ -303,16 +303,16 @@
       "slot_label": "エ",
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "単発性のパルスなど周期性のない波形に対しては、等価時間サンプリングを用いて観測できる。",
-      "error_span": "正しい",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "単発性のパルスなど周期性のない波形に対しては、等価時間サンプリングを用いて観測できる",
+      "error_span": "単発性のパルスなど周期性のない波形に対しては、等価時間サンプリングを用いて観測できる",
+      "reason_mode": "brief",
       "covered_by": "reason-え"
     },
     {
       "slot_label": "エ",
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "単発性のパルスなど周期性のない波形に対しては、等価時間サンプリングを用いて観測できる。",
+      "judgement_span": "単発性のパルスなど周期性のない波形に対しては、等価時間サンプリングを用いて観測できる",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-え"
@@ -321,7 +321,7 @@
       "slot_label": "オ",
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "単発現象でも、メモリに記録した波形情報を読み出すことによって静止波形として観測できる。",
+      "judgement_span": "単発現象でも、メモリに記録した波形情報を読み出すことによって静止波形として観測できる",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-お"
@@ -330,9 +330,9 @@
       "slot_label": "オ",
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "単発現象でも、メモリに記録した波形情報を読み出すことによって静止波形として観測できる。",
-      "error_span": "誤っている",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "単発現象でも、メモリに記録した波形情報を読み出すことによって静止波形として観測できる",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-お"
     }
   ],
@@ -361,6 +361,33 @@
       "literal": "」",
       "meaning": "区切りの表記",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-あ",
+        "reason-い",
+        "reason-う",
+        "reason-え",
+        "reason-お"
+      ],
+      "kind": "compare",
+      "title": "デジタルオシロスコープ",
+      "rows": [
+        [
+          "記録",
+          "標本を順にメモリへ"
+        ],
+        [
+          "理論上の周波数上限",
+          "標本化周波数の1/2"
+        ],
+        [
+          "単発波形",
+          "リアルタイムで取得"
+        ]
+      ]
     }
   ]
 }

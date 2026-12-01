@@ -150,7 +150,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。エーイコールオメガエル割る2、ビーイコール平行、シーイコールビーオメガエル2乗です。",
+      "say": "答えは5番。辺の速さはオメガエルの半分、コイル面が平行のとき最大です。",
       "transform_codes": [
         "formula",
         "label"
@@ -161,7 +161,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "回転半径はエル割る2なのでブイイコールオメガエル割る2。",
+      "say": "5番は辺の速さがオメガエルの半分、面が磁束と平行なとき最大です。条件は一辺エルメートル、角速度オメガ、磁束密度ビーです。軸から辺までの距離はエルの半分です。",
       "transform_codes": [
         "formula",
         "label"
@@ -172,7 +172,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "コイル面がビーと平行のとき磁束の変化率が最大となります。",
+      "say": "磁束が面に平行な瞬間は、面を通る磁束の変わり方が最も速いです。1辺の起電力はビー掛ける辺の長さ掛ける速さで、向かい合う2辺分を足します。",
       "transform_codes": [
         "label"
       ],
@@ -182,7 +182,7 @@
       "id": "reason-choice-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。辺エービー、シーディーは回転軸からエル割る2だけ離れているので速度はオメガエル割る2であり、オメガエル割るパイではない。また起電力の単位には面積エル2乗が必要で、ビーオメガエルはブイの次元にならない。",
+      "say": "1番は半径を使わずパイで割っています。辺の速さは半径エルの半分と角速度の積です。",
       "transform_codes": [
         "format",
         "formula",
@@ -194,7 +194,7 @@
       "id": "reason-choice-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。速度式と起電力式がともに不適切です。面が磁界と直角のときは磁束が極値で、その瞬間の磁束変化率は零になります。",
+      "say": "2番は面が磁束と直角のとき最大とします。その瞬間は磁束自体が最大で、変化の速さはゼロです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -202,7 +202,7 @@
       "id": "reason-choice-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。速度と面の向きは適切だが、各有効辺の起電力ビーエルブイイコールビーオメガエル2乗割る2が2辺分加算されるため、全起電力はビーオメガエル2乗です。",
+      "say": "3番は速さと向きは合います。速さにも辺の長さにもエルを使うため、起電力にはエルの二乗が入ります。",
       "transform_codes": [
         "formula",
         "label"
@@ -213,7 +213,7 @@
       "id": "reason-choice-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。速度と最大値の式は候補上整合するが、コイル面がビーと直角のとき磁束は最大または最小で、誘導起電力は零となるため、最大条件が誤りです。",
+      "say": "4番は速さと式は合います。最大になるのは面が磁束に平行なときです。",
       "transform_codes": [
         "label"
       ],
@@ -223,7 +223,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "各有効辺はビーエルブイイコールビーオメガエル2乗割る2を生じ、2辺が加算されてイーイコールビーオメガエル2乗ブイとなります。",
+      "say": "起電力を決めるのは、コイルを貫く磁束の量そのものではなく、その変化の速さです。",
       "transform_codes": [
         "formula",
         "label"
@@ -237,7 +237,7 @@
       "verdict": "incorrect",
       "judgement_span": "A＝ωl/π、B＝平行、C＝Bωl",
       "error_span": "A＝ωl/π、B＝平行、C＝Bωl",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-1"
     },
     {
@@ -245,7 +245,7 @@
       "verdict": "incorrect",
       "judgement_span": "A＝ωl/π、B＝直角、C＝Bωl",
       "error_span": "A＝ωl/π、B＝直角、C＝Bωl",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-2"
     },
     {
@@ -253,7 +253,7 @@
       "verdict": "incorrect",
       "judgement_span": "A＝ωl/2、B＝平行、C＝Bωl",
       "error_span": "A＝ωl/2、B＝平行、C＝Bωl",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-3"
     },
     {
@@ -261,7 +261,7 @@
       "verdict": "incorrect",
       "judgement_span": "A＝ωl/2、B＝直角、C＝Bωl²",
       "error_span": "A＝ωl/2、B＝直角、C＝Bωl²",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-4"
     },
     {
@@ -440,6 +440,43 @@
       "literal": "Blv",
       "meaning": "英字または略記",
       "reading": "ビーエルブイ"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/questions/riku-tech2/2026-07-kiso-q04-p01.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "calc",
+      "title": "回転コイルの最大起電力",
+      "rows": [
+        [
+          "辺の速さ",
+          "v＝ωl/2"
+        ],
+        [
+          "最大となる向き",
+          "コイル面が磁束に平行"
+        ],
+        [
+          "2辺の起電力",
+          "2Blv＝Bωl²"
+        ]
+      ],
+      "pinned_numbers": [
+        "l m",
+        "ω rad/s",
+        "B T",
+        "Bωl² V"
+      ],
+      "progressive": true
     }
   ]
 }

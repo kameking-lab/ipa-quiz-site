@@ -132,7 +132,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。1割る、1割る括弧開き、シー割るエヌ下付き1、括弧閉じプラス1割る括弧開き、シー割るエヌ下付き2、括弧閉じプラス1割る括弧開き、シー割るエヌ下付き3、括弧閉じプラス1割る括弧開き、シー割るエヌ下付き4、括弧閉じ、です。",
+      "say": "答えは4番。各比を逆にして足し、最後に逆数を取ります。",
       "transform_codes": [
         "format",
         "formula",
@@ -144,7 +144,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "エヌイコールエヌ下付き1たすエヌ下付き2たすエヌ下付き3たすエヌ下付き4よりエヌ割るシーイコールシグマ、エヌアイ割るシー、イコールシグマ1割る括弧開き、シー割るエヌアイ、括弧閉じ。",
+      "say": "4番は比の逆数を合計し、さらにその逆数を取る式です。",
       "transform_codes": [
         "format",
         "formula",
@@ -156,7 +156,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "その逆数が総合シー割るエヌとなります。",
+      "say": "雑音は4つの原因による電力を足せます。信号に対してどれだけ雑音があるか、という比なら足せます。",
       "transform_codes": [
         "formula",
         "label"
@@ -167,7 +167,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "アールアイイコールシー割るエヌアイとおくとアール総合イコール1割る括弧開き、シグマアイ1割るアールアイ、括弧閉じ。",
+      "say": "問題で与えられるのは信号を雑音で割った比です。これを逆にし、各雑音が信号の何倍かを足します。",
       "transform_codes": [
         "format",
         "formula",
@@ -179,7 +179,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "入力値は真数であり、デシベル値をそのまま逆数へ入れない。",
+      "say": "合計をもう一度逆にすると、雑音全体に対する信号の比になります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -189,7 +189,7 @@
       "id": "reason-choice-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。シー割るエヌの算術平均ではありません。共通の搬送波基準へ換算した雑音電力を加算するので、各比の逆数を加えさらに逆数を取る。",
+      "say": "1番は信号対雑音比の平均です。合計すべき雑音を表しません。",
       "transform_codes": [
         "formula",
         "label"
@@ -200,7 +200,7 @@
       "id": "reason-choice-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。各シー割るエヌを直接加えると、雑音源を増やすほど総合シー割るエヌが大きくなるという逆の結果を与える。",
+      "say": "2番は比の合計です。雑音が加われば、信号対雑音比は上がりません。",
       "transform_codes": [
         "formula",
         "label"
@@ -211,7 +211,7 @@
       "id": "reason-choice-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。これはシグマエヌアイ割るシー、すなわち総合エヌ割るシーであり、求めるシー割るエヌの逆数です。",
+      "say": "3番は逆数の合計なので、信号に対する雑音の比です。最後の逆数が必要です。",
       "transform_codes": [
         "format",
         "formula",
@@ -223,7 +223,7 @@
       "id": "reason-choice-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。分子の4は不要。同じ比アールの四雑音源なら総合シー、エヌはアール割る4だが、この式はアールを与えて雑音加算を反映しない。",
+      "say": "5番は最後に4倍しています。4つの雑音は平均せず合計します。",
       "transform_codes": [
         "formula",
         "label"
@@ -234,7 +234,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "四つのアールアイが100ならエヌ割るシーイコール0.04、総合シー割るエヌイコール25。",
+      "say": "デシベルの値は先に普通の倍率へ戻します。足すのは雑音の側です。",
       "transform_codes": [
         "formula",
         "label"
@@ -248,7 +248,7 @@
       "verdict": "incorrect",
       "judgement_span": "(C/N₁+C/N₂+C/N₃+C/N₄)/4",
       "error_span": "(C/N₁+C/N₂+C/N₃+C/N₄)/4",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-1"
     },
     {
@@ -256,7 +256,7 @@
       "verdict": "incorrect",
       "judgement_span": "C/N₁+C/N₂+C/N₃+C/N₄",
       "error_span": "C/N₁+C/N₂+C/N₃+C/N₄",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-2"
     },
     {
@@ -264,7 +264,7 @@
       "verdict": "incorrect",
       "judgement_span": "1/(C/N₁)+1/(C/N₂)+1/(C/N₃)+1/(C/N₄)",
       "error_span": "1/(C/N₁)+1/(C/N₂)+1/(C/N₃)+1/(C/N₄)",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-3"
     },
     {
@@ -280,7 +280,7 @@
       "verdict": "incorrect",
       "judgement_span": "4/{1/(C/N₁)+1/(C/N₂)+1/(C/N₃)+1/(C/N₄)}",
       "error_span": "4/{1/(C/N₁)+1/(C/N₂)+1/(C/N₃)+1/(C/N₄)}",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-5"
     }
   ],
@@ -419,6 +419,32 @@
       "literal": "dB",
       "meaning": "単位",
       "reading": "デシベル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "steps",
+      "title": "衛星回線の総合C/N",
+      "rows": [
+        [
+          "各部の比を反転",
+          "N1/C、N2/C、N3/C、N4/C"
+        ],
+        [
+          "合計",
+          "N/C"
+        ],
+        [
+          "逆数",
+          "C/N"
+        ]
+      ]
     }
   ]
 }

@@ -153,7 +153,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ブイ下付き1イコール54ボルト、ブイ下付き2イコール36ボルト、ブイ下付き3イコール18ボルトです。",
+      "say": "答えは4番。電圧は順に54、36、18ボルトです。",
       "transform_codes": [
         "formula",
         "label",
@@ -165,7 +165,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "下側回路はシーと、シーを2個直列にしたシー割る2との並列なので合成容量は3クーロン割る2。",
+      "say": "4番は54、36、18ボルトです。同じ容量シーのコンデンサを使い、全体は90ボルトです。下の並列部分はシーと半分のシーの和で、1.5シーです。",
       "transform_codes": [
         "formula",
         "label",
@@ -177,7 +177,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "これと上側シーの直列合成は3クーロン割る5で、電荷は括弧開き、3クーロン割る5、括弧閉じかける90イコール54クーロン。",
+      "say": "上のシーと下の1.5シーには同じ電荷がたまります。電圧は容量の逆比なので54と36です。下の直列2個では36を等分し18です。",
       "transform_codes": [
         "format",
         "formula",
@@ -190,7 +190,7 @@
       "id": "reason-choice-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。直列区間の電圧和がブイ下付き1たすブイ下付き2イコール40ボルトとなり、電源電圧90ボルトと一致しない。また右側の同容量直列コンデンサではブイ下付き2イコール2ボルト下付き3でなければならないが、16と等しくない40です。",
+      "say": "1番の24と16を足しても40です。電源の90ボルトと合いません。",
       "transform_codes": [
         "formula",
         "label",
@@ -202,7 +202,7 @@
       "id": "reason-choice-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ブイ下付き1たすブイ下付き2イコール40ボルトで90ボルトにならず、右側直列枝についてもブイ下付き2イコール2ボルト下付き3の関係を満たさない。",
+      "say": "2番も上24、下16では電源の90に届きません。",
       "transform_codes": [
         "formula",
         "label",
@@ -214,7 +214,7 @@
       "id": "reason-choice-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ブイ下付き1たすブイ下付き2イコール90ボルトは満たすが、右側の同容量2個の直列枝では各電圧が18ボルトとなるため、ブイ下付き3イコール24ボルトは不適切です。",
+      "say": "3番は54と36は合います。二つの同じ容量で36を分けると各18です。",
       "transform_codes": [
         "formula",
         "label",
@@ -226,7 +226,7 @@
       "id": "reason-choice-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。右側枝のブイ下付き2イコール36ボルト、ブイ下付き3イコール18ボルトは整合するが、ブイ下付き1たすブイ下付き2イコール108ボルトとなり、電源電圧90ボルトを超える。",
+      "say": "5番は72と36を足すと108です。電源の90を超えます。",
       "transform_codes": [
         "formula",
         "label",
@@ -238,7 +238,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "よってブイ下付き1イコール54ボルト、ブイ下付き2イコール90ひく54イコール36ボルト、右側の同容量2個には各18ボルトがかかる。",
+      "say": "先に分岐部分の容量をまとめます。同じ電荷なら小さい容量ほど大きい電圧がかかります。",
       "transform_codes": [
         "format",
         "formula",
@@ -254,7 +254,7 @@
       "verdict": "incorrect",
       "judgement_span": "V₁＝24〔V〕、V₂＝16〔V〕、V₃＝20〔V〕",
       "error_span": "V₁＝24〔V〕、V₂＝16〔V〕、V₃＝20〔V〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-1"
     },
     {
@@ -262,7 +262,7 @@
       "verdict": "incorrect",
       "judgement_span": "V₁＝24〔V〕、V₂＝16〔V〕、V₃＝18〔V〕",
       "error_span": "V₁＝24〔V〕、V₂＝16〔V〕、V₃＝18〔V〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-2"
     },
     {
@@ -270,7 +270,7 @@
       "verdict": "incorrect",
       "judgement_span": "V₁＝54〔V〕、V₂＝36〔V〕、V₃＝24〔V〕",
       "error_span": "V₁＝54〔V〕、V₂＝36〔V〕、V₃＝24〔V〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-3"
     },
     {
@@ -286,7 +286,7 @@
       "verdict": "incorrect",
       "judgement_span": "V₁＝72〔V〕、V₂＝36〔V〕、V₃＝18〔V〕",
       "error_span": "V₁＝72〔V〕、V₂＝36〔V〕、V₃＝18〔V〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-5"
     }
   ],
@@ -382,6 +382,47 @@
       "literal": "-",
       "meaning": "数式・単位・記号・書面参照の読み方",
       "reading": "ひく"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/questions/riku-tech2/2026-07-kiso-q02-p01.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "calc",
+      "title": "コンデンサ回路の分圧",
+      "rows": [
+        [
+          "下側の合成容量",
+          "C＋C/2＝1.5C"
+        ],
+        [
+          "直列の電圧比",
+          "1.5：1"
+        ],
+        [
+          "上と下",
+          "54 V、36 V"
+        ],
+        [
+          "直列枝の1個",
+          "36/2＝18 V"
+        ]
+      ],
+      "pinned_numbers": [
+        "90 V",
+        "54 V",
+        "36 V",
+        "18 V"
+      ],
+      "progressive": true
     }
   ]
 }

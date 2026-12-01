@@ -129,7 +129,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。5秒です。",
+      "say": "答えは1番。平均で5秒に1ビットです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -140,7 +140,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "平均誤り数、秒イコール20かける106乗かける10マイナス8乗イコール0.2ビット毎秒なので、平均1誤りまでの時間は1割る0.2イコール5秒。",
+      "say": "1番は5秒です。毎秒2000万ビットを送り、誤り率は10のマイナス8乗です。",
       "transform_codes": [
         "format",
         "formula",
@@ -152,7 +152,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ビーイーアールイコール誤りビーアイティー数、総ビーアイティー数イコール1割る括弧開き、アールビーティー、括弧閉じ。",
+      "say": "毎秒のビット数に誤りの割合を掛けると、1秒当たりの誤りは平均0.2ビットです。",
       "transform_codes": [
         "format",
         "formula",
@@ -164,7 +164,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "よってティーイコール1割る括弧開き、アールビービーイーアール、括弧閉じイコール1割る括弧開き、20かける106乗かける10マイナス8乗、括弧閉じイコール5秒。",
+      "say": "平均で1ビット誤る時間は、1を0.2で割った5秒です。",
       "transform_codes": [
         "format",
         "formula",
@@ -177,7 +177,7 @@
       "id": "reason-choice-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。6秒なら20かける106乗かける6ビットにつき1誤りでビーイーアールはおよそ8.33かける10マイナス9乗となり、与えられた10マイナス8乗とは異なります。",
+      "say": "2番の6秒なら平均1.2ビット分に当たります。",
       "transform_codes": [
         "formula",
         "label",
@@ -189,7 +189,7 @@
       "id": "reason-choice-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。8秒ならビーイーアールイコール1割る括弧開き、20かける106乗かける8、括弧閉じイコール6.25かける10マイナス9乗となり、指定値と合わない。",
+      "say": "3番の8秒なら平均1.6ビット分です。",
       "transform_codes": [
         "format",
         "formula",
@@ -202,7 +202,7 @@
       "id": "reason-choice-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。10秒ならビーイーアールイコール5かける10マイナス9乗となります。与えられた誤り率の平均間隔はその半分の5秒。",
+      "say": "4番の10秒なら平均2ビット分です。",
       "transform_codes": [
         "formula",
         "label",
@@ -214,7 +214,7 @@
       "id": "reason-choice-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。15秒ならビーイーアールはおよそ3.33かける10マイナス9乗となり、指定値の1割る3。必要なのは5秒です。",
+      "say": "5番の15秒なら平均3ビット分です。求めるのは1ビット分です。",
       "transform_codes": [
         "formula",
         "label",
@@ -226,7 +226,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "平均的、は各5秒ごとに必ず1個誤るという周期的発生を意味しない。",
+      "say": "毎秒の誤り数を出してから逆数を取ると、1回当たりの平均の間隔が求まります。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -248,7 +248,7 @@
       "verdict": "incorrect",
       "judgement_span": "6〔s〕",
       "error_span": "6〔s〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-2"
     },
     {
@@ -256,7 +256,7 @@
       "verdict": "incorrect",
       "judgement_span": "8〔s〕",
       "error_span": "8〔s〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-3"
     },
     {
@@ -264,7 +264,7 @@
       "verdict": "incorrect",
       "judgement_span": "10〔s〕",
       "error_span": "10〔s〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-4"
     },
     {
@@ -272,7 +272,7 @@
       "verdict": "incorrect",
       "judgement_span": "15〔s〕",
       "error_span": "15〔s〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-5"
     }
   ],
@@ -396,6 +396,34 @@
       "literal": "」",
       "meaning": "区切りの表記",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "calc",
+      "title": "誤りまでの平均時間",
+      "rows": [
+        [
+          "毎秒の誤り",
+          "20×10⁶×10⁻⁸＝0.2 bit/s"
+        ],
+        [
+          "1ビット分の時間",
+          "1/0.2＝5 s"
+        ]
+      ],
+      "pinned_numbers": [
+        "20 Mbit/s",
+        "誤り率 10⁻⁸",
+        "0.2 bit/s",
+        "5 s"
+      ],
+      "progressive": true
     }
   ]
 }

@@ -155,7 +155,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。アイディーイコール3ミリアンペア、ブイディーエスイコール6ボルトです。",
+      "say": "答えは5番。電流は3ミリアンペア、素子の両端は6ボルトです。",
       "transform_codes": [
         "formula",
         "label",
@@ -167,7 +167,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "アイディーイコール6ボルト割る2キロオームイコール3ミリアンペア、ブイディーエスイコール12ボルトひく6ボルトイコール6ボルトとなり、両方とも一致します。",
+      "say": "5番は3ミリアンペアと6ボルトです。電源は12ボルト、直列抵抗は2キロオームで、抵抗の両端は6ボルトです。電流は6を2で割った3ミリアンペアです。電源の残り6ボルトが素子にかかります。",
       "transform_codes": [
         "formula",
         "label",
@@ -179,7 +179,7 @@
       "id": "reason-choice-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。アール2を流れる電流は、電圧計の指示6ボルトとアール2イコール2キロオームからアイディーイコール6割る括弧開き、2かける10の3乗、括弧閉じイコール3かける10のマイナス3乗エーイコール3ミリアンペアであり、6ミリアンペアではない。また、ブイディーエスは電源電圧12ボルトからアール2の電圧6ボルトを差し引いた6ボルトであり、8ボルトではありません。",
+      "say": "1番の6ミリアンペアなら2キロオームに12ボルトかかり、測定値6に合いません。",
       "transform_codes": [
         "format",
         "formula",
@@ -192,7 +192,7 @@
       "id": "reason-choice-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。計算値はアイディーイコール6ボルト割る2キロオームイコール3ミリアンペア、ブイディーエスイコール12ボルトひく6ボルトイコール6ボルトであるため、両方とも一致しない。",
+      "say": "2番の4ミリアンペアなら抵抗に8ボルトがかかります。",
       "transform_codes": [
         "formula",
         "label",
@@ -204,7 +204,7 @@
       "id": "reason-choice-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ブイディーエスイコール6ボルトは一致するが、アイディーは4ミリアンペアではなく3ミリアンペアです。",
+      "say": "3番は素子の6ボルトは合います。抵抗の6ボルトから出る電流は3ミリアンペアです。",
       "transform_codes": [
         "formula",
         "label",
@@ -216,7 +216,7 @@
       "id": "reason-choice-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。アイディーイコール3ミリアンペアは一致するが、ブイディーエスは8ボルトではなく、12ボルトひく6ボルトイコール6ボルトです。",
+      "say": "4番の電流は合います。抵抗に6、素子に8では、電源電圧12を超えます。",
       "transform_codes": [
         "formula",
         "label",
@@ -228,7 +228,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "アイディーイコール6ボルト割る2キロオームイコール3ミリアンペア、ブイディーエスイコール12ボルトひく6ボルトイコール6ボルトとなり、両方とも一致します。",
+      "say": "抵抗の電圧から電流を出し、電源電圧から抵抗の電圧を引くと素子の電圧です。",
       "transform_codes": [
         "formula",
         "label",
@@ -243,7 +243,7 @@
       "verdict": "incorrect",
       "judgement_span": "ID＝6〔mA〕、VDS＝8〔V〕",
       "error_span": "ID＝6〔mA〕、VDS＝8〔V〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-1"
     },
     {
@@ -251,7 +251,7 @@
       "verdict": "incorrect",
       "judgement_span": "ID＝4〔mA〕、VDS＝8〔V〕",
       "error_span": "ID＝4〔mA〕、VDS＝8〔V〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-2"
     },
     {
@@ -267,7 +267,7 @@
       "verdict": "incorrect",
       "judgement_span": "ID＝3〔mA〕、VDS＝8〔V〕",
       "error_span": "ID＝3〔mA〕、VDS＝8〔V〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-4"
     },
     {
@@ -396,6 +396,38 @@
       "literal": "×",
       "meaning": "演算、範囲または参照の記号",
       "reading": "かける"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/questions/riku-tech2/2026-07-kiso-q14-p01.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1"
+      ],
+      "kind": "calc",
+      "title": "FETと直列抵抗",
+      "rows": [
+        [
+          "電流",
+          "6 V/2 kΩ＝3 mA"
+        ],
+        [
+          "素子の電圧",
+          "12−6＝6 V"
+        ]
+      ],
+      "pinned_numbers": [
+        "12 V",
+        "6 V",
+        "2 kΩ",
+        "3 mA"
+      ],
+      "progressive": true
     }
   ]
 }

@@ -161,7 +161,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。シーエックスイコール0.02マイクロファラド、アールエックスイコール100オームです。",
+      "say": "答えは4番。容量0.02マイクロファラド、抵抗100オームです。",
       "transform_codes": [
         "formula",
         "label",
@@ -173,7 +173,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "直列アールシー枝の平衡条件括弧開き、アールエスたす1割る括弧開き、ジェーオメガシーエス、括弧閉じ、括弧閉じ割るアールエーイコール括弧開き、アールエックスたす1割る括弧開き、ジェーオメガシーエックス、括弧閉じ、括弧閉じ割るアールビーから、アールエックスイコールアールエスかけるアールビー割るアールエーイコール200かける500割る1000イコール100オーム、シーエックスイコールシーエスかけるアールエー割るアールビーイコール0.01かける1000割る500イコール0.02マイクロファラドとなります。",
+      "say": "4番は0.02マイクロファラドと100オームです。下の抵抗は1000と500オームで、既知の上側は200オームと0.01マイクロファラドです。平衡時は左右の枝の比が合います。右の抵抗は半分、容量は交流で逆に効くので2倍になります。",
       "transform_codes": [
         "format",
         "formula",
@@ -186,7 +186,7 @@
       "id": "reason-choice-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。平衡条件からアールエックス割るアールビーイコールアールエス割るアールエーとなるのでアールエックスイコール200かける500割る1000イコール100オーム。また、シーエックスイコールシーエスかけるアールエー割るアールビーイコール0.01かける1000割る500イコール0.02マイクロファラドであり、提示値はいずれも一致しない。",
+      "say": "1番は右の素子が両方とも左と同じです。下の抵抗比が2対1なので同じ値にはなりません。",
       "transform_codes": [
         "formula",
         "label",
@@ -198,7 +198,7 @@
       "id": "reason-choice-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。アールエックスイコール100オームは一致するが、シーエックスは0.01マイクロファラドではなく0.02マイクロファラドです。",
+      "say": "2番の100オームは合います。容量は同じでなく、0.01の2倍です。",
       "transform_codes": [
         "formula",
         "label",
@@ -210,7 +210,7 @@
       "id": "reason-choice-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。平衡条件による計算値シーエックスイコール0.02マイクロファラド、アールエックスイコール100オームのいずれとも一致しない。",
+      "say": "3番の50オームは200の4分の1です。下の抵抗の比は2分の1です。",
       "transform_codes": [
         "formula",
         "label",
@@ -222,7 +222,7 @@
       "id": "reason-choice-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。シーエックスイコール0.02マイクロファラドは一致するが、アールエックスは50オームではなく100オームです。",
+      "say": "5番の容量は合います。抵抗は200を半分にした100です。",
       "transform_codes": [
         "formula",
         "label",
@@ -234,7 +234,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "直列アールシー枝の平衡条件括弧開き、アールエスたす1割る括弧開き、ジェーオメガシーエス、括弧閉じ、括弧閉じ割るアールエーイコール括弧開き、アールエックスたす1割る括弧開き、ジェーオメガシーエックス、括弧閉じ、括弧閉じ割るアールビーから、アールエックスイコールアールエスかけるアールビー割るアールエーイコール200かける500割る1000イコール100オーム、シーエックスイコールシーエスかけるアールエー割るアールビーイコール0.01かける1000割る500イコール0.02マイクロファラドとなります。",
+      "say": "平衡では、抵抗の倍率と容量の倍率が逆です。容量が大きいほど交流を通しやすいためです。",
       "transform_codes": [
         "format",
         "formula",
@@ -250,7 +250,7 @@
       "verdict": "incorrect",
       "judgement_span": "CX＝0.01〔μF〕、RX＝200〔Ω〕",
       "error_span": "CX＝0.01〔μF〕、RX＝200〔Ω〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-1"
     },
     {
@@ -258,7 +258,7 @@
       "verdict": "incorrect",
       "judgement_span": "CX＝0.01〔μF〕、RX＝100〔Ω〕",
       "error_span": "CX＝0.01〔μF〕、RX＝100〔Ω〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-2"
     },
     {
@@ -266,7 +266,7 @@
       "verdict": "incorrect",
       "judgement_span": "CX＝0.01〔μF〕、RX＝50〔Ω〕",
       "error_span": "CX＝0.01〔μF〕、RX＝50〔Ω〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-3"
     },
     {
@@ -282,7 +282,7 @@
       "verdict": "incorrect",
       "judgement_span": "CX＝0.02〔μF〕、RX＝50〔Ω〕",
       "error_span": "CX＝0.02〔μF〕、RX＝50〔Ω〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-5"
     }
   ],
@@ -418,6 +418,44 @@
       "literal": "×",
       "meaning": "演算、範囲または参照の記号",
       "reading": "かける"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/questions/riku-tech2/2026-07-kiso-q20-p01.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1"
+      ],
+      "kind": "calc",
+      "title": "直列RCブリッジの平衡",
+      "rows": [
+        [
+          "下側の抵抗比",
+          "500/1,000＝1/2"
+        ],
+        [
+          "未知の抵抗",
+          "200×1/2＝100 Ω"
+        ],
+        [
+          "未知の容量",
+          "0.01×2＝0.02 µF"
+        ]
+      ],
+      "pinned_numbers": [
+        "1,000 Ω",
+        "500 Ω",
+        "200 Ω",
+        "0.01 µF",
+        "100 Ω",
+        "0.02 µF"
+      ],
+      "progressive": true
     }
   ]
 }

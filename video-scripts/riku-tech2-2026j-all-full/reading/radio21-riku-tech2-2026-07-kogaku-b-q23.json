@@ -228,7 +228,7 @@
       "id": "reveal-あ",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "空欄あの正解は1番。横幅ダブリューは長さエルより十分小さく、エルは波長ラムダ以下。",
+      "say": "空欄あは1番。幅は長さより十分小さく、長さは波長以下です。",
       "transform_codes": [
         "format",
         "label"
@@ -239,7 +239,7 @@
       "id": "reveal-い",
       "role": "reveal",
       "source_ref": "choices[7]",
-      "say": "空欄いの正解は7番。水平偏波。",
+      "say": "空欄いは7番。水平偏波です。",
       "transform_codes": [
         "label"
       ],
@@ -249,7 +249,7 @@
       "id": "reveal-う",
       "role": "reveal",
       "source_ref": "choices[8]",
-      "say": "空欄うの正解は8番。ダイポール。",
+      "say": "空欄うは8番。ダイポールアンテナです。",
       "transform_codes": [
         "label"
       ],
@@ -259,7 +259,7 @@
       "id": "reveal-え",
       "role": "reveal",
       "source_ref": "choices[9]",
-      "say": "空欄えの正解は9番。大きい。",
+      "say": "空欄えは9番。中央の入力インピーダンスは大きいです。",
       "transform_codes": [
         "label"
       ],
@@ -269,7 +269,7 @@
       "id": "reveal-お",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "空欄おの正解は5番。位置。",
+      "say": "空欄おは5番。給電位置を変えるです。",
       "transform_codes": [
         "label"
       ],
@@ -279,7 +279,7 @@
       "id": "reason-あ",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "空欄あ。狭いスロットは横幅ダブリューが長さエルより十分小さく、長さを通常ラムダ割る2程度にするため、ダブリューより十分小さいエル以下ラムダを満たす。",
+      "say": "あは切れ目の幅と長さの関係です。幅は長さよりずっと狭く、長さは波長以下で、半波長ほどがよく使われます。",
       "transform_codes": [
         "format",
         "formula",
@@ -291,7 +291,7 @@
       "id": "reason-い",
       "role": "reason",
       "source_ref": "choices[7]",
-      "say": "空欄い。図の長手方向は鉛直で、細いスロットの幅方向に電界がかかる。電界は大地面に平行なので水平偏波となります。",
+      "say": "いは電界の向きです。縦長の切れ目を横切るように電界がかかるため、水平偏波です。",
       "transform_codes": [],
       "choice_label": "7"
     },
@@ -299,7 +299,7 @@
       "id": "reason-う",
       "role": "reason",
       "source_ref": "choices[8]",
-      "say": "空欄う。狭いスロットと、同形状の細長い導体ダイポールは補対関係にある。十分大きい導体板では電界と磁界を交換した指向性の対応が得られる。",
+      "say": "うは金属とすき間を入れ替えた形です。切れ目に対応する細長い導体はダイポールです。電界と磁界を入れ替えると指向性が対応します。",
       "transform_codes": [],
       "choice_label": "8"
     },
@@ -307,7 +307,7 @@
       "id": "reason-え",
       "role": "reason",
       "source_ref": "choices[9]",
-      "say": "空欄え。中央給電の狭い半波長スロットは数百オーム程度の高い入力インピーダンスを持ち、一般的な50から75オーム同軸より大きい。したがって給電位置で変換する。",
+      "say": "えは切れ目の中央で電流がどれだけ流れにくいかです。中央の値は一般的な同軸ケーブルより大きくなります。",
       "transform_codes": [
         "formula",
         "label",
@@ -319,7 +319,7 @@
       "id": "reason-お",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "空欄お。スロットの中央から長手方向へ給電位置をずらすと入力インピーダンスを変えられる。これにより同軸の特性インピーダンスへ合わせます。",
+      "say": "おは同軸と整合させる方法です。電力を入れる位置を中央からずらし、見かけの通りにくさを変えます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -327,7 +327,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "正答は、空欄あが1番、空欄いが7番、空欄うが8番、空欄えが9番、空欄おが5番です。",
+      "say": "縦のスロットでは電界は横向きです。同軸との整合には給電位置を使います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -896,6 +896,43 @@
       "literal": "～",
       "meaning": "演算、範囲または参照の記号",
       "reading": "から"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/questions/riku-tech2/2026-07-kogaku-b-q23-p01.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-あ",
+        "reason-い",
+        "reason-う",
+        "reason-え",
+        "reason-お"
+      ],
+      "kind": "steps",
+      "title": "縦長スロットの特徴",
+      "rows": [
+        [
+          "寸法",
+          "w ≪ l ≦ λ"
+        ],
+        [
+          "偏波",
+          "水平"
+        ],
+        [
+          "補対の形",
+          "ダイポール"
+        ],
+        [
+          "整合",
+          "給電位置を変更"
+        ]
+      ]
     }
   ]
 }

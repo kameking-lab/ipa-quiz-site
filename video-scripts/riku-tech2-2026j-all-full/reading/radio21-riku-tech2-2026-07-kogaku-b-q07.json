@@ -125,7 +125,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。56パーセントです。",
+      "say": "答えは5番。波長短縮率は約56パーセントです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -136,7 +136,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "ラムダジー割るラムダ0イコール1割るルートイプシロンアールイコール1割る1.8イコール0.55556。",
+      "say": "5番は56パーセントです。条件は同軸の中の材料の比誘電率が3.24です。",
       "transform_codes": [
         "formula",
         "label"
@@ -147,7 +147,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "百分率で55.556パーセントなので56パーセントが最も近い。",
+      "say": "自由空間に対する波長の割合は、比誘電率の平方根で割ります。3.24の平方根は1.8です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -157,7 +157,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "ケーイコールラムダジー割るラムダ0イコール1割るルートイプシロンアール。",
+      "say": "1を1.8で割った0.556を百分率にすると55.6パーセントです。",
       "transform_codes": [
         "formula",
         "label"
@@ -168,7 +168,7 @@
       "id": "reason-choice-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。短縮率はラムダジー割るラムダ0イコール1割るルート3.24イコール1割る1.8イコール0.5556です。11パーセントはこの関係から得られない。",
+      "say": "1番の11はほぼ9分の1で、平方根1.8の逆数より小さいです。",
       "transform_codes": [
         "formula",
         "label",
@@ -180,7 +180,7 @@
       "id": "reason-choice-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。比誘電率そのものではなく平方根を用いる。1割るルート3.24イコール0.5556であり22パーセントではありません。",
+      "say": "2番の22は、自由空間に対する波長を小さく見積もりすぎています。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -191,7 +191,7 @@
       "id": "reason-choice-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。1割るイプシロンアールイコール1割る3.24はおよそ0.309と、速度、波長の1割るルートイプシロンアールを取り違えてはならない。波長短縮率は約56パーセントです。",
+      "say": "3番の33は約3分の1です。材料の値3.24をそのまま分母にせず、平方根を取ります。",
       "transform_codes": [
         "format",
         "formula",
@@ -204,7 +204,7 @@
       "id": "reason-choice-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。44パーセントは自由空間波長から減った割合1ひく1割るルート3.24はおよそ44.4パーセントに近い。本問の波長短縮率は残る波長の比であり、約55.6パーセントです。",
+      "say": "4番の44は約56パーセントから減った分に相当します。短縮後の波長の割合は56です。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -215,7 +215,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "ルート3.24イコール1.8。",
+      "say": "波長短縮率は、どれだけ減ったかではなく、自由空間の波長に対して何割残ったかです。",
       "transform_codes": [
         "formula"
       ],
@@ -228,7 +228,7 @@
       "verdict": "incorrect",
       "judgement_span": "11〔%〕",
       "error_span": "11〔%〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-1"
     },
     {
@@ -236,7 +236,7 @@
       "verdict": "incorrect",
       "judgement_span": "22〔%〕",
       "error_span": "22〔%〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-2"
     },
     {
@@ -244,7 +244,7 @@
       "verdict": "incorrect",
       "judgement_span": "33〔%〕",
       "error_span": "33〔%〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-3"
     },
     {
@@ -252,7 +252,7 @@
       "verdict": "incorrect",
       "judgement_span": "44〔%〕",
       "error_span": "44〔%〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-4"
     },
     {
@@ -334,6 +334,36 @@
       "literal": "−",
       "meaning": "演算、範囲または参照の記号",
       "reading": "ひく"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "calc",
+      "title": "同軸ケーブルでの波長",
+      "rows": [
+        [
+          "比誘電率の平方根",
+          "√3.24＝1.8"
+        ],
+        [
+          "波長の比",
+          "1/1.8≒0.556"
+        ],
+        [
+          "百分率",
+          "約56%"
+        ]
+      ],
+      "pinned_numbers": [
+        "比誘電率 3.24",
+        "約56%"
+      ],
+      "progressive": true
     }
   ]
 }

@@ -126,7 +126,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。9.0ワットです。",
+      "say": "答えは1番。放射電力は約9ワットです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -137,7 +137,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "半波長ダイポール最大方向ではイーはおよそ7ルートピーティー割るディー。",
+      "say": "1番は約9ワットです。条件は最大方向で距離15キロメートル、電界は毎メートル1.4ミリボルトです。",
       "transform_codes": [
         "formula",
         "label"
@@ -148,7 +148,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ディーイコール15000メートル、イーイコール0.0014ボルト毎メートルなのでピーティーイコール括弧開き、0.0014かける15000割る7、括弧閉じ2乗イコール9ワットです。",
+      "say": "半波長ダイポールの最大方向では、電界は約7掛ける放射電力の平方根を距離で割った値です。",
       "transform_codes": [
         "format",
         "formula",
@@ -161,7 +161,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "イーイコールルート、括弧開き、30ジーピーティー、割るディー、ジーはおよそ1.64。",
+      "say": "距離を1万5000メートルに直します。電界と距離を掛け、7で割ると3です。これを二乗して9ワットです。",
       "transform_codes": [
         "format",
         "formula",
@@ -173,7 +173,7 @@
       "id": "reason-choice-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。6.5ワットなら同じ距離でイーはおよそ7ルート6.5割る15000イコール1.19ミリボルト毎メートルとなり、指定の1.4ミリボルト毎メートルに足りない。正しい放射電力は約9ワットです。",
+      "say": "2番の6.5では平方根が3より小さく、指定の電界に届きません。",
       "transform_codes": [
         "formula",
         "label",
@@ -185,7 +185,7 @@
       "id": "reason-choice-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。4ワットならイーはおよそ0.933ミリボルト毎メートルです。電界は電力に比例せず平方根に比例するので、イーからピーティーを求めるときは最後に二乗する。",
+      "say": "3番の4.0は平方根が2です。電界と距離から求めた平方根は3です。",
       "transform_codes": [
         "formula",
         "label",
@@ -197,7 +197,7 @@
       "id": "reason-choice-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。2.5ワットならイーはおよそ0.738ミリボルト毎メートルとなります。距離をキロメートルのままボルト毎メートルの式へ代入せず、15キロメートルイコール15000メートルに変換する必要があります。",
+      "say": "4番の2.5は条件を満たす放射電力より小さくなります。",
       "transform_codes": [
         "formula",
         "label",
@@ -209,7 +209,7 @@
       "id": "reason-choice-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。1ワットの半波長ダイポールなら15キロメートル地点の電界は約0.467ミリボルト毎メートル。指定値はその3倍なので電力は9倍の9ワットとなります。",
+      "say": "5番の1.0なら、電界は出題された値の約3分の1です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -219,7 +219,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "ピーティーイコール括弧開き、イーディー割る7、括弧閉じ2乗。",
+      "say": "電界は電力の平方根に比例します。電界から逆算するときは、最後に二乗します。",
       "transform_codes": [
         "format",
         "formula",
@@ -242,7 +242,7 @@
       "verdict": "incorrect",
       "judgement_span": "6.5〔W〕",
       "error_span": "6.5〔W〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-2"
     },
     {
@@ -250,7 +250,7 @@
       "verdict": "incorrect",
       "judgement_span": "4.0〔W〕",
       "error_span": "4.0〔W〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-3"
     },
     {
@@ -258,7 +258,7 @@
       "verdict": "incorrect",
       "judgement_span": "2.5〔W〕",
       "error_span": "2.5〔W〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-4"
     },
     {
@@ -266,7 +266,7 @@
       "verdict": "incorrect",
       "judgement_span": "1.0〔W〕",
       "error_span": "1.0〔W〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-5"
     }
   ],
@@ -400,6 +400,37 @@
       "literal": "Ed",
       "meaning": "英字または略記",
       "reading": "イーディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "calc",
+      "title": "放射電力の逆算",
+      "rows": [
+        [
+          "測定距離",
+          "15 km＝15,000 m"
+        ],
+        [
+          "電界の関係",
+          "E≒7√Pt/d"
+        ],
+        [
+          "放射電力",
+          "(0.0014×15,000/7)²≒9 W"
+        ]
+      ],
+      "pinned_numbers": [
+        "15 km",
+        "1.4 mV/m",
+        "約9 W"
+      ],
+      "progressive": true
     }
   ]
 }

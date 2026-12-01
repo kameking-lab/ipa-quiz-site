@@ -153,7 +153,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。アイ、ビーは、30マイクロアンペア、アイ、シーは、4.5ミリアンペアです。",
+      "say": "答えは1番。ベースは約30マイクロアンペア、コレクタは約4.5ミリアンペアです。",
       "transform_codes": [
         "format",
         "label",
@@ -165,7 +165,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "アイ下付きシーイコールエイチ下付きエフイーアイ下付きビー、アイ下付きイーイコールアイ下付きシープラスアイ下付きビーイコール括弧開き、エイチ下付きエフイープラス1、括弧閉じアイ下付きビーより、アイ下付きビーイコール4.5ミリアンペア割る151イコール0.0298ミリアンペアはおよそ30マイクロアンペア、アイ下付きシーイコール150かける0.0298ミリアンペアイコール4.47ミリアンペアはおよそ4.5ミリアンペアです。",
+      "say": "1番は30マイクロアンペアと約4.5ミリアンペアです。エミッタは4.5ミリアンペア、電流増幅率は150です。エミッタはベースとコレクタの和なので、ベースの151倍です。4.5を151で割り、コレクタはその150倍です。",
       "transform_codes": [
         "format",
         "formula",
@@ -178,7 +178,7 @@
       "id": "reason-choice-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。アイ下付きビーはおよそ30マイクロアンペアは近いが、アイ下付きシーイコールエイチ下付きエフイーアイ下付きビーはおよそ4.47ミリアンペアなので4.0ミリアンペアより4.5ミリアンペアに近い。",
+      "say": "2番はベース30は合います。150倍すると4.0ではなく約4.5ミリアンペアです。",
       "transform_codes": [
         "format",
         "formula",
@@ -191,7 +191,7 @@
       "id": "reason-choice-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。アイ下付きシーはおよそ4.5ミリアンペアは近いが、アイ下付きビーイコールアイ下付きイー割る括弧開き、エイチ下付きエフイープラス1、括弧閉じはおよそ30マイクロアンペアであり18マイクロアンペアではありません。",
+      "say": "3番はコレクタは近いです。ベース18を150倍すると2.7ミリアンペアで合いません。",
       "transform_codes": [
         "format",
         "formula",
@@ -204,7 +204,7 @@
       "id": "reason-choice-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。計算値アイ下付きビーはおよそ30マイクロアンペア、アイ下付きシーはおよそ4.47ミリアンペアのいずれにも最も近い組合せではありません。",
+      "say": "4番の18と4.0は、電流の和も増幅率も条件に合いません。",
       "transform_codes": [
         "format",
         "formula",
@@ -217,7 +217,7 @@
       "id": "reason-choice-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。エイチ下付きエフイーイコール150及びアイ下付きイーイコール4.5ミリアンペアから得られるアイ下付きビーとアイ下付きシーのどちらにも一致しない。",
+      "say": "5番の15を150倍しても3.5ミリアンペアにはなりません。",
       "transform_codes": [
         "format",
         "formula",
@@ -230,7 +230,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "アイ下付きシーイコールエイチ下付きエフイーアイ下付きビー、アイ下付きイーイコールアイ下付きシープラスアイ下付きビーイコール括弧開き、エイチ下付きエフイープラス1、括弧閉じアイ下付きビーより、アイ下付きビーイコール4.5ミリアンペア割る151イコール0.0298ミリアンペアはおよそ30マイクロアンペア、アイ下付きシーイコール150かける0.0298ミリアンペアイコール4.47ミリアンペアはおよそ4.5ミリアンペアです。",
+      "say": "エミッタ電流を割る数は増幅率に1を足した151です。そこから他の2本の電流が出ます。",
       "transform_codes": [
         "format",
         "formula",
@@ -254,7 +254,7 @@
       "verdict": "incorrect",
       "judgement_span": "I_B：30〔μA〕、I_C：4.0〔mA〕",
       "error_span": "I_B：30〔μA〕、I_C：4.0〔mA〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-2"
     },
     {
@@ -262,7 +262,7 @@
       "verdict": "incorrect",
       "judgement_span": "I_B：18〔μA〕、I_C：4.5〔mA〕",
       "error_span": "I_B：18〔μA〕、I_C：4.5〔mA〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-3"
     },
     {
@@ -270,7 +270,7 @@
       "verdict": "incorrect",
       "judgement_span": "I_B：18〔μA〕、I_C：4.0〔mA〕",
       "error_span": "I_B：18〔μA〕、I_C：4.0〔mA〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-4"
     },
     {
@@ -278,7 +278,7 @@
       "verdict": "incorrect",
       "judgement_span": "I_B：15〔μA〕、I_C：3.5〔mA〕",
       "error_span": "I_B：15〔μA〕、I_C：3.5〔mA〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-5"
     }
   ],
@@ -399,6 +399,42 @@
       "literal": "×",
       "meaning": "演算、範囲または参照の記号",
       "reading": "かける"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/questions/riku-tech2/2026-07-kiso-q13-p01.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1"
+      ],
+      "kind": "calc",
+      "title": "3端子の電流",
+      "rows": [
+        [
+          "エミッタ",
+          "IE＝(150＋1)IB"
+        ],
+        [
+          "ベース",
+          "4.5/151 mA≒30 µA"
+        ],
+        [
+          "コレクタ",
+          "150IB≒4.47 mA"
+        ]
+      ],
+      "pinned_numbers": [
+        "4.5 mA",
+        "増幅率 150",
+        "約30 µA",
+        "約4.47 mA"
+      ],
+      "progressive": true
     }
   ]
 }

@@ -146,7 +146,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。11.1パーセントです。",
+      "say": "答えは3番。電圧変動率は約11.1パーセントです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -157,7 +157,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "グラフの20ボルトと18ボルトから括弧開き、20ひく18、括弧閉じ割る18かける100イコール100割る9はおよそ11.1パーセント。",
+      "say": "3番は11.1パーセントです。無負荷では20ボルト、定格4アンペアで18ボルトです。差は2ボルトです。",
       "transform_codes": [
         "format",
         "formula",
@@ -169,7 +169,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "横軸4アンペアの曲線上で18ボルト、横軸0アンペアで20ボルト。",
+      "say": "定格負荷の18を基準にします。差2を18で割って百分率にすると約11.1です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -179,7 +179,7 @@
       "id": "reason-choice-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。原紙から無負荷20ボルト、定格4アンペアで18ボルトを読む。変動率は括弧開き、20ひく18、括弧閉じ割る18かける100はおよそ11.1パーセントであり、9.5パーセントではありません。",
+      "say": "1番の9.5は基準の18ボルトで2を割った値より小さいです。",
       "transform_codes": [
         "format",
         "formula",
@@ -191,7 +191,7 @@
       "id": "reason-choice-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。10.0パーセントは電圧差2ボルトを無負荷20ボルトで割った値です。電圧変動率の分母は定格負荷電圧18ボルトなので不適切。",
+      "say": "2番の10は無負荷の20を基準にしています。使うのは定格負荷の電圧です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -201,7 +201,7 @@
       "id": "reason-choice-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。変動率は電圧差2ボルトと定格負荷18ボルトの比であり、95パーセントの大幅変動はグラフを再現しない。",
+      "say": "4番の95は電圧の差を百分率にした値ではありません。差は2ボルトです。",
       "transform_codes": [
         "number_unit"
       ],
@@ -211,7 +211,7 @@
       "id": "reason-choice-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。111.1パーセントは20割る18かける100であり、電圧差を取っていない。変動率はそこから100ポイント引いた11.1パーセント。",
+      "say": "5番の111.1は20を18で割った全体の割合です。求めるのは増加分だけです。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -222,7 +222,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "イプシロンイコール括弧開き、ブイ下付き0マイナスブイ定格、括弧閉じ割るブイ定格かける100イコール括弧開き、20ひく18、括弧閉じ割る18かける100はおよそ11.111パーセント。",
+      "say": "電圧の差を、定格負荷のときの電圧で割ります。",
       "transform_codes": [
         "format",
         "formula",
@@ -238,7 +238,7 @@
       "verdict": "incorrect",
       "judgement_span": "9.5〔%〕",
       "error_span": "9.5〔%〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-1"
     },
     {
@@ -246,7 +246,7 @@
       "verdict": "incorrect",
       "judgement_span": "10.0〔%〕",
       "error_span": "10.0〔%〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-2"
     },
     {
@@ -262,7 +262,7 @@
       "verdict": "incorrect",
       "judgement_span": "95.0〔%〕",
       "error_span": "95.0〔%〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-4"
     },
     {
@@ -270,7 +270,7 @@
       "verdict": "incorrect",
       "judgement_span": "111.1〔%〕",
       "error_span": "111.1〔%〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-5"
     }
   ],
@@ -356,6 +356,44 @@
       "literal": "ε",
       "meaning": "ギリシャ文字または記号",
       "reading": "イプシロン"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/questions/riku-tech2/2026-07-kogaku-a-q09-p01.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "calc",
+      "title": "電源の電圧変動率",
+      "rows": [
+        [
+          "無負荷",
+          "20 V"
+        ],
+        [
+          "定格負荷",
+          "18 V"
+        ],
+        [
+          "変動率",
+          "(20−18)/18×100≒11.1%"
+        ]
+      ],
+      "pinned_numbers": [
+        "0 A",
+        "4 A",
+        "20 V",
+        "18 V",
+        "11.1%"
+      ],
+      "progressive": true
     }
   ]
 }

@@ -209,7 +209,7 @@
       "id": "reveal-あ",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "空欄あの正解は1番。受信周波数。",
+      "say": "空欄あは1番。近接周波数妨害です。",
       "transform_codes": [
         "label"
       ],
@@ -219,7 +219,7 @@
       "id": "reveal-い",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "空欄いの正解は2番。中間周波増幅器。",
+      "say": "空欄いは2番。中間周波段です。",
       "transform_codes": [
         "label"
       ],
@@ -229,7 +229,7 @@
       "id": "reveal-う",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "空欄うの正解は3番。2。",
+      "say": "空欄うは3番。中間周波数の2倍です。",
       "transform_codes": [
         "label"
       ],
@@ -239,7 +239,7 @@
       "id": "reveal-え",
       "role": "reveal",
       "source_ref": "choices[9]",
-      "say": "空欄えの正解は9番。選択度を向上。",
+      "say": "空欄えは9番。高周波増幅段です。",
       "transform_codes": [
         "label"
       ],
@@ -249,7 +249,7 @@
       "id": "reveal-お",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "空欄おの正解は5番。下げる。",
+      "say": "空欄おは5番。入力を下げるです。",
       "transform_codes": [
         "label"
       ],
@@ -259,7 +259,7 @@
       "id": "reason-あ",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "空欄あ。希望受信周波数の近傍にある妨害波を近接周波数妨害という。",
+      "say": "あは希望波の近くにいる妨害波です。周波数が近いため、一緒に受信されやすくなります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -267,7 +267,7 @@
       "id": "reason-い",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "空欄い。混合後の希望波と近接妨害波を、中間周波段の狭い通過帯域で分離する。",
+      "say": "いは近い波を選り分ける場所です。中間周波段の狭いフィルタで希望波を通します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -275,7 +275,7 @@
       "id": "reason-う",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "空欄う。エフ下付きアールエフイコールエフ下付きエルオープラスマイナスエフ下付きアイエフ、エフアイエムエージーイーイコールエフ下付きエルオーマイナスプラスエフ下付きアイエフなので離隔は2エフ下付きアイエフ。",
+      "say": "うは影像と希望波の離れ方です。どちらも局部発振から中間周波数分離れ、互いに反対側です。離れ方は中間周波数の2倍です。",
       "transform_codes": [
         "formula",
         "label",
@@ -287,7 +287,7 @@
       "id": "reason-え",
       "role": "reason",
       "source_ref": "choices[9]",
-      "say": "空欄え。混合前の高周波増幅段で希望周波数を通し、影像周波数を減衰する選択度を高める。",
+      "say": "えは影像を弱める場所です。変換後は希望波と同じ周波数になるので、変換前の高周波増幅段で分けます。",
       "transform_codes": [],
       "choice_label": "9"
     },
@@ -295,7 +295,7 @@
       "id": "reason-お",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "空欄お。入力を下げて高周波段等を直線動作範囲へ戻すと、非直線相互変調や混変調が軽減する。",
+      "say": "おは入力が強くて増幅回路がひずむときの対策です。入力を下げると、強さに比例して増幅できる範囲へ戻せます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -303,7 +303,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "正答は、空欄あが1番、空欄いが2番、空欄うが3番、空欄えが9番、空欄おが5番です。",
+      "say": "妨害の種類によって、周波数を変える前と後のどちらで取り除くかが変わります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -313,7 +313,7 @@
       "slot_label": "ア",
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "近接周波数妨害を起こす周波数の基準ア。",
+      "judgement_span": "近接周波数妨害を起こす周波数の基準ア",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-あ"
@@ -322,7 +322,7 @@
       "slot_label": "ア",
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "近接周波数妨害を起こす周波数の基準ア。",
+      "judgement_span": "近接周波数妨害を起こす周波数の基準ア",
       "error_span": "中間周波増幅器",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-あ"
@@ -331,7 +331,7 @@
       "slot_label": "ア",
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "近接周波数妨害を起こす周波数の基準ア。",
+      "judgement_span": "近接周波数妨害を起こす周波数の基準ア",
       "error_span": "2",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-あ"
@@ -340,7 +340,7 @@
       "slot_label": "ア",
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "近接周波数妨害を起こす周波数の基準ア。",
+      "judgement_span": "近接周波数妨害を起こす周波数の基準ア",
       "error_span": "増幅度を増加",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-あ"
@@ -349,7 +349,7 @@
       "slot_label": "ア",
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "近接周波数妨害を起こす周波数の基準ア。",
+      "judgement_span": "近接周波数妨害を起こす周波数の基準ア",
       "error_span": "下げる",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-あ"
@@ -358,7 +358,7 @@
       "slot_label": "ア",
       "choice_label": "6",
       "verdict": "incorrect",
-      "judgement_span": "近接周波数妨害を起こす周波数の基準ア。",
+      "judgement_span": "近接周波数妨害を起こす周波数の基準ア",
       "error_span": "局部発振周波数",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-あ"
@@ -367,7 +367,7 @@
       "slot_label": "ア",
       "choice_label": "7",
       "verdict": "incorrect",
-      "judgement_span": "近接周波数妨害を起こす周波数の基準ア。",
+      "judgement_span": "近接周波数妨害を起こす周波数の基準ア",
       "error_span": "高周波増幅器",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-あ"
@@ -376,7 +376,7 @@
       "slot_label": "ア",
       "choice_label": "8",
       "verdict": "incorrect",
-      "judgement_span": "近接周波数妨害を起こす周波数の基準ア。",
+      "judgement_span": "近接周波数妨害を起こす周波数の基準ア",
       "error_span": "3",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-あ"
@@ -385,7 +385,7 @@
       "slot_label": "ア",
       "choice_label": "9",
       "verdict": "incorrect",
-      "judgement_span": "近接周波数妨害を起こす周波数の基準ア。",
+      "judgement_span": "近接周波数妨害を起こす周波数の基準ア",
       "error_span": "選択度を向上",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-あ"
@@ -394,7 +394,7 @@
       "slot_label": "ア",
       "choice_label": "10",
       "verdict": "incorrect",
-      "judgement_span": "近接周波数妨害を起こす周波数の基準ア。",
+      "judgement_span": "近接周波数妨害を起こす周波数の基準ア",
       "error_span": "上げる",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-あ"
@@ -403,7 +403,7 @@
       "slot_label": "イ",
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "近接妨害を抑える選択度を向上させる増幅器イ。",
+      "judgement_span": "近接妨害を抑える選択度を向上させる増幅器イ",
       "error_span": "受信周波数",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-い"
@@ -412,7 +412,7 @@
       "slot_label": "イ",
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "近接妨害を抑える選択度を向上させる増幅器イ。",
+      "judgement_span": "近接妨害を抑える選択度を向上させる増幅器イ",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-い"
@@ -421,7 +421,7 @@
       "slot_label": "イ",
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "近接妨害を抑える選択度を向上させる増幅器イ。",
+      "judgement_span": "近接妨害を抑える選択度を向上させる増幅器イ",
       "error_span": "2",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-い"
@@ -430,7 +430,7 @@
       "slot_label": "イ",
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "近接妨害を抑える選択度を向上させる増幅器イ。",
+      "judgement_span": "近接妨害を抑える選択度を向上させる増幅器イ",
       "error_span": "増幅度を増加",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-い"
@@ -439,7 +439,7 @@
       "slot_label": "イ",
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "近接妨害を抑える選択度を向上させる増幅器イ。",
+      "judgement_span": "近接妨害を抑える選択度を向上させる増幅器イ",
       "error_span": "下げる",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-い"
@@ -448,7 +448,7 @@
       "slot_label": "イ",
       "choice_label": "6",
       "verdict": "incorrect",
-      "judgement_span": "近接妨害を抑える選択度を向上させる増幅器イ。",
+      "judgement_span": "近接妨害を抑える選択度を向上させる増幅器イ",
       "error_span": "局部発振周波数",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-い"
@@ -457,7 +457,7 @@
       "slot_label": "イ",
       "choice_label": "7",
       "verdict": "incorrect",
-      "judgement_span": "近接妨害を抑える選択度を向上させる増幅器イ。",
+      "judgement_span": "近接妨害を抑える選択度を向上させる増幅器イ",
       "error_span": "高周波増幅器",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-い"
@@ -466,7 +466,7 @@
       "slot_label": "イ",
       "choice_label": "8",
       "verdict": "incorrect",
-      "judgement_span": "近接妨害を抑える選択度を向上させる増幅器イ。",
+      "judgement_span": "近接妨害を抑える選択度を向上させる増幅器イ",
       "error_span": "3",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-い"
@@ -475,7 +475,7 @@
       "slot_label": "イ",
       "choice_label": "9",
       "verdict": "incorrect",
-      "judgement_span": "近接妨害を抑える選択度を向上させる増幅器イ。",
+      "judgement_span": "近接妨害を抑える選択度を向上させる増幅器イ",
       "error_span": "選択度を向上",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-い"
@@ -484,7 +484,7 @@
       "slot_label": "イ",
       "choice_label": "10",
       "verdict": "incorrect",
-      "judgement_span": "近接妨害を抑える選択度を向上させる増幅器イ。",
+      "judgement_span": "近接妨害を抑える選択度を向上させる増幅器イ",
       "error_span": "上げる",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-い"
@@ -493,7 +493,7 @@
       "slot_label": "ウ",
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "影像周波数と受信周波数との差を中間周波数のウ倍で表す。",
+      "judgement_span": "影像周波数と受信周波数との差を中間周波数のウ倍で表す",
       "error_span": "受信周波数",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-う"
@@ -502,7 +502,7 @@
       "slot_label": "ウ",
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "影像周波数と受信周波数との差を中間周波数のウ倍で表す。",
+      "judgement_span": "影像周波数と受信周波数との差を中間周波数のウ倍で表す",
       "error_span": "中間周波増幅器",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-う"
@@ -511,7 +511,7 @@
       "slot_label": "ウ",
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "影像周波数と受信周波数との差を中間周波数のウ倍で表す。",
+      "judgement_span": "影像周波数と受信周波数との差を中間周波数のウ倍で表す",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-う"
@@ -520,7 +520,7 @@
       "slot_label": "ウ",
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "影像周波数と受信周波数との差を中間周波数のウ倍で表す。",
+      "judgement_span": "影像周波数と受信周波数との差を中間周波数のウ倍で表す",
       "error_span": "増幅度を増加",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-う"
@@ -529,7 +529,7 @@
       "slot_label": "ウ",
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "影像周波数と受信周波数との差を中間周波数のウ倍で表す。",
+      "judgement_span": "影像周波数と受信周波数との差を中間周波数のウ倍で表す",
       "error_span": "下げる",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-う"
@@ -538,7 +538,7 @@
       "slot_label": "ウ",
       "choice_label": "6",
       "verdict": "incorrect",
-      "judgement_span": "影像周波数と受信周波数との差を中間周波数のウ倍で表す。",
+      "judgement_span": "影像周波数と受信周波数との差を中間周波数のウ倍で表す",
       "error_span": "局部発振周波数",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-う"
@@ -547,7 +547,7 @@
       "slot_label": "ウ",
       "choice_label": "7",
       "verdict": "incorrect",
-      "judgement_span": "影像周波数と受信周波数との差を中間周波数のウ倍で表す。",
+      "judgement_span": "影像周波数と受信周波数との差を中間周波数のウ倍で表す",
       "error_span": "高周波増幅器",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-う"
@@ -556,7 +556,7 @@
       "slot_label": "ウ",
       "choice_label": "8",
       "verdict": "incorrect",
-      "judgement_span": "影像周波数と受信周波数との差を中間周波数のウ倍で表す。",
+      "judgement_span": "影像周波数と受信周波数との差を中間周波数のウ倍で表す",
       "error_span": "3",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-う"
@@ -565,7 +565,7 @@
       "slot_label": "ウ",
       "choice_label": "9",
       "verdict": "incorrect",
-      "judgement_span": "影像周波数と受信周波数との差を中間周波数のウ倍で表す。",
+      "judgement_span": "影像周波数と受信周波数との差を中間周波数のウ倍で表す",
       "error_span": "選択度を向上",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-う"
@@ -574,7 +574,7 @@
       "slot_label": "ウ",
       "choice_label": "10",
       "verdict": "incorrect",
-      "judgement_span": "影像周波数と受信周波数との差を中間周波数のウ倍で表す。",
+      "judgement_span": "影像周波数と受信周波数との差を中間周波数のウ倍で表す",
       "error_span": "上げる",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-う"
@@ -583,7 +583,7 @@
       "slot_label": "エ",
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "影像妨害を減らす高周波増幅器の特性変更エ。",
+      "judgement_span": "影像妨害を減らす高周波増幅器の特性変更エ",
       "error_span": "受信周波数",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-え"
@@ -592,7 +592,7 @@
       "slot_label": "エ",
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "影像妨害を減らす高周波増幅器の特性変更エ。",
+      "judgement_span": "影像妨害を減らす高周波増幅器の特性変更エ",
       "error_span": "中間周波増幅器",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-え"
@@ -601,7 +601,7 @@
       "slot_label": "エ",
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "影像妨害を減らす高周波増幅器の特性変更エ。",
+      "judgement_span": "影像妨害を減らす高周波増幅器の特性変更エ",
       "error_span": "2",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-え"
@@ -610,7 +610,7 @@
       "slot_label": "エ",
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "影像妨害を減らす高周波増幅器の特性変更エ。",
+      "judgement_span": "影像妨害を減らす高周波増幅器の特性変更エ",
       "error_span": "増幅度を増加",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-え"
@@ -619,7 +619,7 @@
       "slot_label": "エ",
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "影像妨害を減らす高周波増幅器の特性変更エ。",
+      "judgement_span": "影像妨害を減らす高周波増幅器の特性変更エ",
       "error_span": "下げる",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-え"
@@ -628,7 +628,7 @@
       "slot_label": "エ",
       "choice_label": "6",
       "verdict": "incorrect",
-      "judgement_span": "影像妨害を減らす高周波増幅器の特性変更エ。",
+      "judgement_span": "影像妨害を減らす高周波増幅器の特性変更エ",
       "error_span": "局部発振周波数",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-え"
@@ -637,7 +637,7 @@
       "slot_label": "エ",
       "choice_label": "7",
       "verdict": "incorrect",
-      "judgement_span": "影像妨害を減らす高周波増幅器の特性変更エ。",
+      "judgement_span": "影像妨害を減らす高周波増幅器の特性変更エ",
       "error_span": "高周波増幅器",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-え"
@@ -646,7 +646,7 @@
       "slot_label": "エ",
       "choice_label": "8",
       "verdict": "incorrect",
-      "judgement_span": "影像妨害を減らす高周波増幅器の特性変更エ。",
+      "judgement_span": "影像妨害を減らす高周波増幅器の特性変更エ",
       "error_span": "3",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-え"
@@ -655,7 +655,7 @@
       "slot_label": "エ",
       "choice_label": "9",
       "verdict": "correct",
-      "judgement_span": "影像妨害を減らす高周波増幅器の特性変更エ。",
+      "judgement_span": "影像妨害を減らす高周波増幅器の特性変更エ",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-え"
@@ -664,7 +664,7 @@
       "slot_label": "エ",
       "choice_label": "10",
       "verdict": "incorrect",
-      "judgement_span": "影像妨害を減らす高周波増幅器の特性変更エ。",
+      "judgement_span": "影像妨害を減らす高周波増幅器の特性変更エ",
       "error_span": "上げる",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-え"
@@ -673,7 +673,7 @@
       "slot_label": "オ",
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "非直線性による妨害を減らす入力レベル変更オ。",
+      "judgement_span": "非直線性による妨害を減らす入力レベル変更オ",
       "error_span": "受信周波数",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-お"
@@ -682,7 +682,7 @@
       "slot_label": "オ",
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "非直線性による妨害を減らす入力レベル変更オ。",
+      "judgement_span": "非直線性による妨害を減らす入力レベル変更オ",
       "error_span": "中間周波増幅器",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-お"
@@ -691,7 +691,7 @@
       "slot_label": "オ",
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "非直線性による妨害を減らす入力レベル変更オ。",
+      "judgement_span": "非直線性による妨害を減らす入力レベル変更オ",
       "error_span": "2",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-お"
@@ -700,7 +700,7 @@
       "slot_label": "オ",
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "非直線性による妨害を減らす入力レベル変更オ。",
+      "judgement_span": "非直線性による妨害を減らす入力レベル変更オ",
       "error_span": "増幅度を増加",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-お"
@@ -709,7 +709,7 @@
       "slot_label": "オ",
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "非直線性による妨害を減らす入力レベル変更オ。",
+      "judgement_span": "非直線性による妨害を減らす入力レベル変更オ",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-お"
@@ -718,7 +718,7 @@
       "slot_label": "オ",
       "choice_label": "6",
       "verdict": "incorrect",
-      "judgement_span": "非直線性による妨害を減らす入力レベル変更オ。",
+      "judgement_span": "非直線性による妨害を減らす入力レベル変更オ",
       "error_span": "局部発振周波数",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-お"
@@ -727,7 +727,7 @@
       "slot_label": "オ",
       "choice_label": "7",
       "verdict": "incorrect",
-      "judgement_span": "非直線性による妨害を減らす入力レベル変更オ。",
+      "judgement_span": "非直線性による妨害を減らす入力レベル変更オ",
       "error_span": "高周波増幅器",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-お"
@@ -736,7 +736,7 @@
       "slot_label": "オ",
       "choice_label": "8",
       "verdict": "incorrect",
-      "judgement_span": "非直線性による妨害を減らす入力レベル変更オ。",
+      "judgement_span": "非直線性による妨害を減らす入力レベル変更オ",
       "error_span": "3",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-お"
@@ -745,7 +745,7 @@
       "slot_label": "オ",
       "choice_label": "9",
       "verdict": "incorrect",
-      "judgement_span": "非直線性による妨害を減らす入力レベル変更オ。",
+      "judgement_span": "非直線性による妨害を減らす入力レベル変更オ",
       "error_span": "選択度を向上",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-お"
@@ -754,7 +754,7 @@
       "slot_label": "オ",
       "choice_label": "10",
       "verdict": "incorrect",
-      "judgement_span": "非直線性による妨害を減らす入力レベル変更オ。",
+      "judgement_span": "非直線性による妨害を減らす入力レベル変更オ",
       "error_span": "上げる",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-お"
@@ -820,6 +820,33 @@
       "literal": "∓",
       "meaning": "演算、範囲または参照の記号",
       "reading": "マイナスプラス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-あ",
+        "reason-い",
+        "reason-う",
+        "reason-え",
+        "reason-お"
+      ],
+      "kind": "compare",
+      "title": "妨害を抑える場所",
+      "rows": [
+        [
+          "近接周波数",
+          "中間周波段のフィルタ"
+        ],
+        [
+          "影像",
+          "周波数変換の前"
+        ],
+        [
+          "ひずみによる混変調",
+          "入力を下げる"
+        ]
+      ]
     }
   ]
 }

@@ -209,7 +209,7 @@
       "id": "reveal-あ",
       "role": "reveal",
       "source_ref": "choices[6]",
-      "say": "空欄あの正解は6番。表皮。",
+      "say": "空欄あは6番。表皮効果です。",
       "transform_codes": [
         "label"
       ],
@@ -219,7 +219,7 @@
       "id": "reveal-い",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "空欄いの正解は2番。誘電。",
+      "say": "空欄いは2番。誘電損です。",
       "transform_codes": [
         "label"
       ],
@@ -229,7 +229,7 @@
       "id": "reveal-う",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "空欄うの正解は3番。大きい。",
+      "say": "空欄うは3番。導電率が大きいです。",
       "transform_codes": [
         "label"
       ],
@@ -239,7 +239,7 @@
       "id": "reveal-え",
       "role": "reveal",
       "source_ref": "choices[9]",
-      "say": "空欄えの正解は9番。乾燥空気。",
+      "say": "空欄えは9番。乾燥空気です。",
       "transform_codes": [
         "label"
       ],
@@ -249,7 +249,7 @@
       "id": "reveal-お",
       "role": "reveal",
       "source_ref": "choices[10]",
-      "say": "空欄おの正解は10番。絶縁破壊。",
+      "say": "空欄おは10番。絶縁破壊です。",
       "transform_codes": [
         "label"
       ],
@@ -259,7 +259,7 @@
       "id": "reason-あ",
       "role": "reason",
       "source_ref": "choices[6]",
-      "say": "空欄あ。表皮効果で浸透深さデルタイコールルート、括弧開き、2割る括弧開き、オメガミューシグマ、括弧閉じ、が小さくなり、実効断面積が減って高周波抵抗、オーム損が増す。",
+      "say": "あは高周波で導体の抵抗が増える理由です。電流が表面に集中し、通り道が薄くなる表皮効果が起きます。",
       "transform_codes": [
         "format",
         "formula",
@@ -271,7 +271,7 @@
       "id": "reason-い",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "空欄い。同軸の心線支持には誘電体を用い、交流電界により誘電損が生じます。理想的に空気で満たした中空導波管には固体誘電体の支持部がありません。",
+      "say": "いは同軸の中心導体を支える絶縁物による損失です。交流の電界で絶縁物に熱が出る誘電損です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -279,7 +279,7 @@
       "id": "reason-う",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "空欄う。導電率シグマが大きい材料ほど表面抵抗アールエスイコールルート、括弧開き、パイエフミュー割るシグマ、が小さくなります。銀、金等のめっきで導体損を抑える。",
+      "say": "うは導波管の内壁で電気の損失を減らす材料です。電気を通しやすい銀や金などで面を覆います。",
       "transform_codes": [
         "format",
         "formula",
@@ -291,7 +291,7 @@
       "id": "reason-え",
       "role": "reason",
       "source_ref": "choices[9]",
-      "say": "空欄え。乾燥空気を注入して内部を乾燥させ、外部からの水分の侵入、結露を抑えて誘電損の増加を防ぐ。",
+      "say": "えは管に水が入る場合の対策です。乾いた空気を入れ、水分による損失を防ぎます。",
       "transform_codes": [
         "format"
       ],
@@ -301,7 +301,7 @@
       "id": "reason-お",
       "role": "reason",
       "source_ref": "choices[10]",
-      "say": "空欄お。同軸の絶縁体等に強い電界が加わると絶縁破壊を生じます。中空導波管は一般に大きな断面をとれ、同軸より大電力を扱いやすい。ただし絶縁破壊が絶対に起きないとはしない。",
+      "say": "おは電界が強すぎるときに絶縁物が耐えられなくなる現象です。中空の導波管では同軸より生じにくいのが利点です。",
       "transform_codes": [],
       "choice_label": "10"
     },
@@ -309,7 +309,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "正答は、空欄あが6番、空欄いが2番、空欄うが3番、空欄えが9番、空欄おが10番です。",
+      "say": "中空の導波管は、固体の絶縁物による損失を避け、内壁での損失も抑えられます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -886,6 +886,33 @@
       "literal": "f",
       "meaning": "英字または略記",
       "reading": "エフ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-あ",
+        "reason-い",
+        "reason-う",
+        "reason-え",
+        "reason-お"
+      ],
+      "kind": "table",
+      "title": "導波管の損失と対策",
+      "rows": [
+        [
+          "内壁の電流",
+          "導電率の大きい材料でめっき"
+        ],
+        [
+          "水分による損失",
+          "乾燥空気で抑える"
+        ],
+        [
+          "大電力",
+          "絶縁破壊が同軸より起きにくい"
+        ]
+      ]
     }
   ]
 }

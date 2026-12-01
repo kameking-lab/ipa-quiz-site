@@ -229,7 +229,7 @@
       "id": "reveal-あ",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "空欄あの正解は1番。インピーダンス。",
+      "say": "空欄あは1番。入力インピーダンスです。",
       "transform_codes": [
         "label"
       ],
@@ -239,7 +239,7 @@
       "id": "reveal-い",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "空欄いの正解は2番。単位はオーム。",
+      "say": "空欄いは2番。オームです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -250,7 +250,7 @@
       "id": "reveal-う",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "空欄うの正解は3番。エイチエフイーアイビー。",
+      "say": "空欄うは3番。増幅率とベース電流の積です。",
       "transform_codes": [
         "label"
       ],
@@ -260,7 +260,7 @@
       "id": "reveal-え",
       "role": "reveal",
       "source_ref": "choices[9]",
-      "say": "空欄えの正解は9番。エイチエフイーアールエル割るエイチアイイー。",
+      "say": "空欄えは9番。電流増幅率と負荷抵抗の積を入力インピーダンスで割った値です。",
       "transform_codes": [
         "formula",
         "label"
@@ -271,7 +271,7 @@
       "id": "reveal-お",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "空欄おの正解は5番。逆位相。",
+      "say": "空欄おは5番。逆位相です。",
       "transform_codes": [
         "label"
       ],
@@ -281,7 +281,7 @@
       "id": "reason-あ",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "空欄あ。エイチアイイーは、出力側の影響を無視した簡易エイチ定数等価回路における入力電圧ブイビーイーと入力電流アイビーの比ブイビーイー割るアイビーであり、入力インピーダンスを表します。",
+      "say": "あは入力の電圧を入力電流で割った量です。入力が電流をどれだけ通しにくいかを表します。",
       "transform_codes": [
         "formula",
         "label"
@@ -292,7 +292,7 @@
       "id": "reason-い",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "空欄い。エイチアイイーイコールブイビーイー割るアイビーなので、単位はブイ割るエーイコールオームとなります。",
+      "say": "いは入力インピーダンスの単位です。ボルトをアンペアで割るとオームです。",
       "transform_codes": [
         "formula",
         "label"
@@ -303,7 +303,7 @@
       "id": "reason-う",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "空欄う。電流増幅率エイチエフイーはアイシー割るアイビーであり、出力側の制御電流はアイシーイコールエイチエフイーアイビーとなるため、理想電流源の値はエイチエフイーアイビー、単位はアンペア、です。",
+      "say": "うはコレクタ側の電流です。ベース電流の変化を電流増幅率だけ大きくします。",
       "transform_codes": [
         "formula",
         "label",
@@ -315,7 +315,7 @@
       "id": "reason-え",
       "role": "reason",
       "source_ref": "choices[9]",
-      "say": "空欄え。ブイアイイコールブイビーイーイコールエイチアイイーアイビー、出力電圧の大きさは絶対値、ブイオー、の絶対値イコールアイシーアールエルイコールエイチエフイーアイビーアールエルである。したがって絶対値、ブイオー割るブイアイ、の絶対値イコール括弧開き、エイチエフイーアイビーアールエル、括弧閉じ、括弧開き、エイチアイイーアイビー、括弧閉じイコールエイチエフイーアールエル割るエイチアイイーとなります。",
+      "say": "えは電圧利得の大きさです。出力側は増幅された電流に負荷抵抗を掛けます。入力側はベース電流に入力インピーダンスを掛けるので、その比を取ります。",
       "transform_codes": [
         "format",
         "formula",
@@ -327,7 +327,7 @@
       "id": "reason-お",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "空欄お。入力ブイビーイーが増加するとアイシーイコールエイチエフイーアイビーが増加し、負荷抵抗に生じる電圧降下が増えるためコレクタ電位ブイシーイーは低下する。よってブイビーイーとブイシーイーは逆位相です。",
+      "say": "おは入力と出力の位相です。入力が増加すると負荷での電圧降下が増え、出力の電圧は下がります。",
       "transform_codes": [
         "formula",
         "label"
@@ -338,7 +338,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "正答は、空欄あが1番、空欄いが2番、空欄うが3番、空欄えが9番、空欄おが5番です。",
+      "say": "入力が上がると出力が下がります。これがエミッタ接地増幅の反転です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -348,7 +348,7 @@
       "slot_label": "ア",
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "(1) hieの名称は、入力［ア］である。",
+      "judgement_span": "(1) hieの名称は、入力［ア］である",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-あ"
@@ -357,7 +357,7 @@
       "slot_label": "ア",
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "(1) hieの名称は、入力［ア］である。",
+      "judgement_span": "(1) hieの名称は、入力［ア］である",
       "error_span": "〔Ω〕",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-あ"
@@ -366,7 +366,7 @@
       "slot_label": "ア",
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "(1) hieの名称は、入力［ア］である。",
+      "judgement_span": "(1) hieの名称は、入力［ア］である",
       "error_span": "hfeIB",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-あ"
@@ -375,7 +375,7 @@
       "slot_label": "ア",
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "(1) hieの名称は、入力［ア］である。",
+      "judgement_span": "(1) hieの名称は、入力［ア］である",
       "error_span": "hfehie/RL",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-あ"
@@ -384,7 +384,7 @@
       "slot_label": "ア",
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "(1) hieの名称は、入力［ア］である。",
+      "judgement_span": "(1) hieの名称は、入力［ア］である",
       "error_span": "逆位相",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-あ"
@@ -393,7 +393,7 @@
       "slot_label": "ア",
       "choice_label": "6",
       "verdict": "incorrect",
-      "judgement_span": "(1) hieの名称は、入力［ア］である。",
+      "judgement_span": "(1) hieの名称は、入力［ア］である",
       "error_span": "コンダクタンス",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-あ"
@@ -402,7 +402,7 @@
       "slot_label": "ア",
       "choice_label": "7",
       "verdict": "incorrect",
-      "judgement_span": "(1) hieの名称は、入力［ア］である。",
+      "judgement_span": "(1) hieの名称は、入力［ア］である",
       "error_span": "〔S〕",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-あ"
@@ -411,7 +411,7 @@
       "slot_label": "ア",
       "choice_label": "8",
       "verdict": "incorrect",
-      "judgement_span": "(1) hieの名称は、入力［ア］である。",
+      "judgement_span": "(1) hieの名称は、入力［ア］である",
       "error_span": "hfeIC",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-あ"
@@ -420,7 +420,7 @@
       "slot_label": "ア",
       "choice_label": "9",
       "verdict": "incorrect",
-      "judgement_span": "(1) hieの名称は、入力［ア］である。",
+      "judgement_span": "(1) hieの名称は、入力［ア］である",
       "error_span": "hfeRL/hie",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-あ"
@@ -429,7 +429,7 @@
       "slot_label": "ア",
       "choice_label": "10",
       "verdict": "incorrect",
-      "judgement_span": "(1) hieの名称は、入力［ア］である。",
+      "judgement_span": "(1) hieの名称は、入力［ア］である",
       "error_span": "同位相",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-あ"
@@ -438,7 +438,7 @@
       "slot_label": "イ",
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "(2) hieの単位は、［イ］である。",
+      "judgement_span": "(2) hieの単位は、［イ］である",
       "error_span": "インピーダンス",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-い"
@@ -447,7 +447,7 @@
       "slot_label": "イ",
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "(2) hieの単位は、［イ］である。",
+      "judgement_span": "(2) hieの単位は、［イ］である",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-い"
@@ -456,7 +456,7 @@
       "slot_label": "イ",
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "(2) hieの単位は、［イ］である。",
+      "judgement_span": "(2) hieの単位は、［イ］である",
       "error_span": "hfeIB",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-い"
@@ -465,7 +465,7 @@
       "slot_label": "イ",
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "(2) hieの単位は、［イ］である。",
+      "judgement_span": "(2) hieの単位は、［イ］である",
       "error_span": "hfehie/RL",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-い"
@@ -474,7 +474,7 @@
       "slot_label": "イ",
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "(2) hieの単位は、［イ］である。",
+      "judgement_span": "(2) hieの単位は、［イ］である",
       "error_span": "逆位相",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-い"
@@ -483,7 +483,7 @@
       "slot_label": "イ",
       "choice_label": "6",
       "verdict": "incorrect",
-      "judgement_span": "(2) hieの単位は、［イ］である。",
+      "judgement_span": "(2) hieの単位は、［イ］である",
       "error_span": "コンダクタンス",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-い"
@@ -492,7 +492,7 @@
       "slot_label": "イ",
       "choice_label": "7",
       "verdict": "incorrect",
-      "judgement_span": "(2) hieの単位は、［イ］である。",
+      "judgement_span": "(2) hieの単位は、［イ］である",
       "error_span": "〔S〕",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-い"
@@ -501,7 +501,7 @@
       "slot_label": "イ",
       "choice_label": "8",
       "verdict": "incorrect",
-      "judgement_span": "(2) hieの単位は、［イ］である。",
+      "judgement_span": "(2) hieの単位は、［イ］である",
       "error_span": "hfeIC",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-い"
@@ -510,7 +510,7 @@
       "slot_label": "イ",
       "choice_label": "9",
       "verdict": "incorrect",
-      "judgement_span": "(2) hieの単位は、［イ］である。",
+      "judgement_span": "(2) hieの単位は、［イ］である",
       "error_span": "hfeRL/hie",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-い"
@@ -519,7 +519,7 @@
       "slot_label": "イ",
       "choice_label": "10",
       "verdict": "incorrect",
-      "judgement_span": "(2) hieの単位は、［イ］である。",
+      "judgement_span": "(2) hieの単位は、［イ］である",
       "error_span": "同位相",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-い"
@@ -528,7 +528,7 @@
       "slot_label": "ウ",
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "(3) 図中の理想電流源の値は、電流増幅率をhfeとすると［ウ］〔A〕である。",
+      "judgement_span": "(3) 図中の理想電流源の値は、電流増幅率をhfeとすると［ウ］〔A〕である",
       "error_span": "インピーダンス",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-う"
@@ -537,7 +537,7 @@
       "slot_label": "ウ",
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "(3) 図中の理想電流源の値は、電流増幅率をhfeとすると［ウ］〔A〕である。",
+      "judgement_span": "(3) 図中の理想電流源の値は、電流増幅率をhfeとすると［ウ］〔A〕である",
       "error_span": "〔Ω〕",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-う"
@@ -546,7 +546,7 @@
       "slot_label": "ウ",
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "(3) 図中の理想電流源の値は、電流増幅率をhfeとすると［ウ］〔A〕である。",
+      "judgement_span": "(3) 図中の理想電流源の値は、電流増幅率をhfeとすると［ウ］〔A〕である",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-う"
@@ -555,7 +555,7 @@
       "slot_label": "ウ",
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "(3) 図中の理想電流源の値は、電流増幅率をhfeとすると［ウ］〔A〕である。",
+      "judgement_span": "(3) 図中の理想電流源の値は、電流増幅率をhfeとすると［ウ］〔A〕である",
       "error_span": "hfehie/RL",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-う"
@@ -564,7 +564,7 @@
       "slot_label": "ウ",
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "(3) 図中の理想電流源の値は、電流増幅率をhfeとすると［ウ］〔A〕である。",
+      "judgement_span": "(3) 図中の理想電流源の値は、電流増幅率をhfeとすると［ウ］〔A〕である",
       "error_span": "逆位相",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-う"
@@ -573,7 +573,7 @@
       "slot_label": "ウ",
       "choice_label": "6",
       "verdict": "incorrect",
-      "judgement_span": "(3) 図中の理想電流源の値は、電流増幅率をhfeとすると［ウ］〔A〕である。",
+      "judgement_span": "(3) 図中の理想電流源の値は、電流増幅率をhfeとすると［ウ］〔A〕である",
       "error_span": "コンダクタンス",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-う"
@@ -582,7 +582,7 @@
       "slot_label": "ウ",
       "choice_label": "7",
       "verdict": "incorrect",
-      "judgement_span": "(3) 図中の理想電流源の値は、電流増幅率をhfeとすると［ウ］〔A〕である。",
+      "judgement_span": "(3) 図中の理想電流源の値は、電流増幅率をhfeとすると［ウ］〔A〕である",
       "error_span": "〔S〕",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-う"
@@ -591,7 +591,7 @@
       "slot_label": "ウ",
       "choice_label": "8",
       "verdict": "incorrect",
-      "judgement_span": "(3) 図中の理想電流源の値は、電流増幅率をhfeとすると［ウ］〔A〕である。",
+      "judgement_span": "(3) 図中の理想電流源の値は、電流増幅率をhfeとすると［ウ］〔A〕である",
       "error_span": "hfeIC",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-う"
@@ -600,7 +600,7 @@
       "slot_label": "ウ",
       "choice_label": "9",
       "verdict": "incorrect",
-      "judgement_span": "(3) 図中の理想電流源の値は、電流増幅率をhfeとすると［ウ］〔A〕である。",
+      "judgement_span": "(3) 図中の理想電流源の値は、電流増幅率をhfeとすると［ウ］〔A〕である",
       "error_span": "hfeRL/hie",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-う"
@@ -609,7 +609,7 @@
       "slot_label": "ウ",
       "choice_label": "10",
       "verdict": "incorrect",
-      "judgement_span": "(3) 図中の理想電流源の値は、電流増幅率をhfeとすると［ウ］〔A〕である。",
+      "judgement_span": "(3) 図中の理想電流源の値は、電流増幅率をhfeとすると［ウ］〔A〕である",
       "error_span": "同位相",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-う"
@@ -618,7 +618,7 @@
       "slot_label": "エ",
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "(4) 電圧増幅度の大きさ |Vo/Vi| は、［エ］である。",
+      "judgement_span": "(4) 電圧増幅度の大きさ |Vo/Vi| は、［エ］である",
       "error_span": "インピーダンス",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-え"
@@ -627,7 +627,7 @@
       "slot_label": "エ",
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "(4) 電圧増幅度の大きさ |Vo/Vi| は、［エ］である。",
+      "judgement_span": "(4) 電圧増幅度の大きさ |Vo/Vi| は、［エ］である",
       "error_span": "〔Ω〕",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-え"
@@ -636,7 +636,7 @@
       "slot_label": "エ",
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "(4) 電圧増幅度の大きさ |Vo/Vi| は、［エ］である。",
+      "judgement_span": "(4) 電圧増幅度の大きさ |Vo/Vi| は、［エ］である",
       "error_span": "hfeIB",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-え"
@@ -645,7 +645,7 @@
       "slot_label": "エ",
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "(4) 電圧増幅度の大きさ |Vo/Vi| は、［エ］である。",
+      "judgement_span": "(4) 電圧増幅度の大きさ |Vo/Vi| は、［エ］である",
       "error_span": "hfehie/RL",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-え"
@@ -654,7 +654,7 @@
       "slot_label": "エ",
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "(4) 電圧増幅度の大きさ |Vo/Vi| は、［エ］である。",
+      "judgement_span": "(4) 電圧増幅度の大きさ |Vo/Vi| は、［エ］である",
       "error_span": "逆位相",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-え"
@@ -663,7 +663,7 @@
       "slot_label": "エ",
       "choice_label": "6",
       "verdict": "incorrect",
-      "judgement_span": "(4) 電圧増幅度の大きさ |Vo/Vi| は、［エ］である。",
+      "judgement_span": "(4) 電圧増幅度の大きさ |Vo/Vi| は、［エ］である",
       "error_span": "コンダクタンス",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-え"
@@ -672,7 +672,7 @@
       "slot_label": "エ",
       "choice_label": "7",
       "verdict": "incorrect",
-      "judgement_span": "(4) 電圧増幅度の大きさ |Vo/Vi| は、［エ］である。",
+      "judgement_span": "(4) 電圧増幅度の大きさ |Vo/Vi| は、［エ］である",
       "error_span": "〔S〕",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-え"
@@ -681,7 +681,7 @@
       "slot_label": "エ",
       "choice_label": "8",
       "verdict": "incorrect",
-      "judgement_span": "(4) 電圧増幅度の大きさ |Vo/Vi| は、［エ］である。",
+      "judgement_span": "(4) 電圧増幅度の大きさ |Vo/Vi| は、［エ］である",
       "error_span": "hfeIC",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-え"
@@ -690,7 +690,7 @@
       "slot_label": "エ",
       "choice_label": "9",
       "verdict": "correct",
-      "judgement_span": "(4) 電圧増幅度の大きさ |Vo/Vi| は、［エ］である。",
+      "judgement_span": "(4) 電圧増幅度の大きさ |Vo/Vi| は、［エ］である",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-え"
@@ -699,7 +699,7 @@
       "slot_label": "エ",
       "choice_label": "10",
       "verdict": "incorrect",
-      "judgement_span": "(4) 電圧増幅度の大きさ |Vo/Vi| は、［エ］である。",
+      "judgement_span": "(4) 電圧増幅度の大きさ |Vo/Vi| は、［エ］である",
       "error_span": "同位相",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-え"
@@ -708,7 +708,7 @@
       "slot_label": "オ",
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "(5) VBEとVCEの位相は、［オ］である。",
+      "judgement_span": "(5) VBEとVCEの位相は、［オ］である",
       "error_span": "インピーダンス",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-お"
@@ -717,7 +717,7 @@
       "slot_label": "オ",
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "(5) VBEとVCEの位相は、［オ］である。",
+      "judgement_span": "(5) VBEとVCEの位相は、［オ］である",
       "error_span": "〔Ω〕",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-お"
@@ -726,7 +726,7 @@
       "slot_label": "オ",
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "(5) VBEとVCEの位相は、［オ］である。",
+      "judgement_span": "(5) VBEとVCEの位相は、［オ］である",
       "error_span": "hfeIB",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-お"
@@ -735,7 +735,7 @@
       "slot_label": "オ",
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "(5) VBEとVCEの位相は、［オ］である。",
+      "judgement_span": "(5) VBEとVCEの位相は、［オ］である",
       "error_span": "hfehie/RL",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-お"
@@ -744,7 +744,7 @@
       "slot_label": "オ",
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "(5) VBEとVCEの位相は、［オ］である。",
+      "judgement_span": "(5) VBEとVCEの位相は、［オ］である",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-お"
@@ -753,7 +753,7 @@
       "slot_label": "オ",
       "choice_label": "6",
       "verdict": "incorrect",
-      "judgement_span": "(5) VBEとVCEの位相は、［オ］である。",
+      "judgement_span": "(5) VBEとVCEの位相は、［オ］である",
       "error_span": "コンダクタンス",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-お"
@@ -762,7 +762,7 @@
       "slot_label": "オ",
       "choice_label": "7",
       "verdict": "incorrect",
-      "judgement_span": "(5) VBEとVCEの位相は、［オ］である。",
+      "judgement_span": "(5) VBEとVCEの位相は、［オ］である",
       "error_span": "〔S〕",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-お"
@@ -771,7 +771,7 @@
       "slot_label": "オ",
       "choice_label": "8",
       "verdict": "incorrect",
-      "judgement_span": "(5) VBEとVCEの位相は、［オ］である。",
+      "judgement_span": "(5) VBEとVCEの位相は、［オ］である",
       "error_span": "hfeIC",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-お"
@@ -780,7 +780,7 @@
       "slot_label": "オ",
       "choice_label": "9",
       "verdict": "incorrect",
-      "judgement_span": "(5) VBEとVCEの位相は、［オ］である。",
+      "judgement_span": "(5) VBEとVCEの位相は、［オ］である",
       "error_span": "hfeRL/hie",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-お"
@@ -789,7 +789,7 @@
       "slot_label": "オ",
       "choice_label": "10",
       "verdict": "incorrect",
-      "judgement_span": "(5) VBEとVCEの位相は、［オ］である。",
+      "judgement_span": "(5) VBEとVCEの位相は、［オ］である",
       "error_span": "同位相",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-お"
@@ -1017,6 +1017,43 @@
       "literal": "VCE",
       "meaning": "英字または略記",
       "reading": "ブイシーイー"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/questions/riku-tech2/2026-07-kiso-q24-p01.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-あ",
+        "reason-い",
+        "reason-う",
+        "reason-え",
+        "reason-お"
+      ],
+      "kind": "steps",
+      "title": "エミッタ接地増幅の等価回路",
+      "rows": [
+        [
+          "入力抵抗",
+          "VBE/IB"
+        ],
+        [
+          "出力電流",
+          "hFE×IB"
+        ],
+        [
+          "利得の大きさ",
+          "hFE×RL/hie"
+        ],
+        [
+          "位相",
+          "反転"
+        ]
+      ]
     }
   ]
 }

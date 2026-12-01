@@ -141,7 +141,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。図1はエーとビーシーの論理和の論理積。図2はエーの否定と、ビーとシーそれぞれの否定の論理和との論理積の組合せ、という記述です。",
+      "say": "答えは3番。図1はエーかつビーまたはシー、図2はエーがゼロでビーとシーの少なくとも一方がゼロです。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "図1では、ビーとシーの論理和を求め、その結果とエーとの論理積を取ります。",
+      "say": "3番は図1でエーと、ビーまたはシーを組み合わせます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -159,7 +159,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "図2では、エーとビーシーの論理積との論理和を取り、その全体を否定します。",
+      "say": "図2はエーと、ビーかつシー、のどちらかが1なら出力0です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -167,7 +167,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ドモルガンの法則を使うと、エーの否定と、ビーシーの論理積全体の否定との論理積になります。",
+      "say": "出力1になるには、エーが0で、ビーとシーのうち少なくとも一方が0です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -175,7 +175,7 @@
       "id": "reason-choice-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。図1はビーとシーのオーアール出力をエーとエーエヌディーするためエックスイコールエーかける、ビーたすシー、であり、提示式と一致しない。図2も提示式とは一致しない。",
+      "say": "1番は図2を図1の式としています。同じに見えても最後がノアで、結果を反転します。",
       "transform_codes": [
         "format",
         "formula",
@@ -187,7 +187,7 @@
       "id": "reason-choice-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。図1は正しい。図2はエーと、ビーかけるシー、を入力とするエヌオーアールなのでエックスイコール全体の否定。括弧開き、エーたすビーかけるシー、イコールエーの否定、ビーの否定たすシーの否定、であり、エーの否定、全体の否定。括弧開き、ビーたすシー、ではありません。",
+      "say": "2番は図2でビーとシーが両方ゼロの場合だけを残します。どちらか一方がゼロならビーかつシーはゼロです。",
       "transform_codes": [
         "format",
         "formula",
@@ -199,7 +199,7 @@
       "id": "reason-choice-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。図2は正しいが、図1はエーと、ビーたすシー、のエーエヌディーであり、エックスイコールエーたす括弧開き、ビーかけるシー、括弧閉じではなくエックスイコールエーかける、ビーたすシー、です。",
+      "say": "4番は図1のオアとアンドを入れ替えています。まずビーまたはシーで、エーの条件は最後です。",
       "transform_codes": [
         "format",
         "formula",
@@ -211,7 +211,7 @@
       "id": "reason-choice-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。図1はオーアールではなく最終段がエーエヌディーであるため誤り。図2も正しくはエックスイコールエーの否定、ビーの否定たすシーの否定、であり、提示式とは一致しない。",
+      "say": "5番は図2でエーの否定と他の条件をオアでつなぎます。エーが0でもビーとシーが両方1なら出力0です。",
       "transform_codes": [
         "format",
         "formula",
@@ -223,7 +223,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "ビーとシーの論理積全体の否定は、ビーの否定とシーの否定の論理和です。",
+      "say": "ゲートの順番をたどります。ノアの出力が1になるのは、全ての入力が0のときです。",
       "transform_codes": [],
       "choice_label": "3"
     }
@@ -234,7 +234,7 @@
       "verdict": "incorrect",
       "judgement_span": "図1：X＝A̅＋(B̅・C̅)、図2：X＝A・(B＋C)",
       "error_span": "図1：X＝A̅＋(B̅・C̅)、図2：X＝A・(B＋C)",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-1"
     },
     {
@@ -242,7 +242,7 @@
       "verdict": "incorrect",
       "judgement_span": "図1：X＝A・(B＋C)、図2：X＝A̅・overline(B＋C)",
       "error_span": "図1：X＝A・(B＋C)、図2：X＝A̅・overline(B＋C)",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-2"
     },
     {
@@ -258,7 +258,7 @@
       "verdict": "incorrect",
       "judgement_span": "図1：X＝A＋(B・C)、図2：X＝A̅・(B̅＋C̅)",
       "error_span": "図1：X＝A＋(B・C)、図2：X＝A̅・(B̅＋C̅)",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-4"
     },
     {
@@ -266,7 +266,7 @@
       "verdict": "incorrect",
       "judgement_span": "図1：X＝A＋(B・C)、図2：X＝A̅＋(B̅・C̅)",
       "error_span": "図1：X＝A＋(B・C)、図2：X＝A̅＋(B̅・C̅)",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-5"
     }
   ],
@@ -372,6 +372,37 @@
       "literal": "(BかけるC)",
       "meaning": "数式・単位・記号・書面参照の読み方",
       "reading": "括弧開き、BかけるC、括弧閉じ"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/questions/riku-tech2/2026-07-kiso-q16-p01.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "steps",
+      "title": "論理式を回路の順に読む",
+      "rows": [
+        [
+          "図1",
+          "B OR C、次にAとAND"
+        ],
+        [
+          "図2",
+          "B AND C、次にAとNOR"
+        ],
+        [
+          "図2が1",
+          "Aが0、かつBかCが0"
+        ]
+      ]
     }
   ]
 }

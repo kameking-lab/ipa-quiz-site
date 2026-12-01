@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。エー経度のプラスマイナス0.1度、ビーデータ伝送、シー経度のプラスマイナス0.5度です。",
+      "say": "答えは4番。経度0.1度以内、データ伝送、経度0.5度以内です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -123,7 +123,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "適合。",
+      "say": "4番は固定地点間の中継で経度のずれ0.1度以内、業務の語がデータ伝送、その他の局で経度0.5度以内です。静止衛星でも決めた位置からのずれを管理します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -131,7 +131,7 @@
       "id": "reason-choice-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。施行規則32条の4第1項のエーは経度のプラスマイナス0.1度であり、緯度ではありません。2項のビーもデータ放送ではなくデータ伝送です。シーの経度のプラスマイナス0.5度は3項に一致します。",
+      "say": "1番は中継で緯度を使い、データ放送とします。中継は経度で、正しい語はデータ伝送です。",
       "transform_codes": [
         "formula",
         "label"
@@ -142,7 +142,7 @@
       "id": "reason-choice-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。エーの経度のプラスマイナス0.1度は施行規則32条の4第1項に一致するが、ビーは2項のデータ伝送、シーは3項の経度のプラスマイナス0.5度でなければならない。誤りは用語と方向であり、0.1度、0.5度という数値ではありません。",
+      "say": "2番は中継の経度は合います。その他の局も緯度でなく経度です。",
       "transform_codes": [
         "format",
         "formula",
@@ -154,7 +154,7 @@
       "id": "reason-choice-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ビーは整合する一方、固定地点間通信についてエーを緯度とし、その他の局についてシーも緯度としているため、位置維持に用いる方向が規定と異なります。",
+      "say": "3番はデータ伝送は合います。中継とその他の局のどちらも、指定は経度です。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "固定地点間通信を中継する局の経度、一般公衆向け業務に含まれるデータ伝送、その他の局の経度という規定上の区分に対応します。",
+      "say": "固定地点の中継、一般公衆が直接受信する業務、その他の局で条件を分けます。",
       "transform_codes": [],
       "choice_label": "4"
     }
@@ -175,7 +175,7 @@
       "verdict": "incorrect",
       "judgement_span": "Ａ 緯度の（±）０．１度　Ｂ データ放送　Ｃ 経度の（±）０.５度",
       "error_span": "Ａ 緯度の（±）０．１度　Ｂ データ放送　Ｃ 経度の（±）０.５度",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-1"
     },
     {
@@ -183,7 +183,7 @@
       "verdict": "incorrect",
       "judgement_span": "Ａ 経度の（±）０．１度　Ｂ データ放送　Ｃ 緯度の（±）０.５度",
       "error_span": "Ａ 経度の（±）０．１度　Ｂ データ放送　Ｃ 緯度の（±）０.５度",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-2"
     },
     {
@@ -191,7 +191,7 @@
       "verdict": "incorrect",
       "judgement_span": "Ａ 緯度の（±）０．１度　Ｂ データ伝送　Ｃ 緯度の（±）０.５度",
       "error_span": "Ａ 緯度の（±）０．１度　Ｂ データ伝送　Ｃ 緯度の（±）０.５度",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-3"
     },
     {
@@ -278,6 +278,29 @@
       "literal": "・",
       "meaning": "区切りの表記",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1"
+      ],
+      "kind": "table",
+      "title": "静止衛星局の位置維持",
+      "rows": [
+        [
+          "固定地点間の中継",
+          "経度±0.1°"
+        ],
+        [
+          "一般公衆が直接受信",
+          "緯度・経度それぞれ±0.1°"
+        ],
+        [
+          "その他",
+          "経度±0.5°"
+        ]
+      ]
     }
   ]
 }

@@ -107,7 +107,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。空中線の近傍にある物体による影響をなるべく受けないものであること、という記述です。",
+      "say": "答えは2番。近くの物体の影響を受けにくいことを条件に挙げた記述です。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "適合しない。",
+      "say": "2番は近くの物体の影響をなるべく受けないという内容です。実際の設置では大事ですが、第20条が列挙する条件ではありません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -125,7 +125,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "無線設備規則20条が列挙する条件は、利得及び能率がなるべく大であること、整合が十分であること、満足な指向特性が得られることの3点です。",
+      "say": "第20条にあるのは、利得と能率、指向特性、整合です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -133,7 +133,7 @@
       "id": "reason-choice-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。適合する事項。送信に供給された電力を有効に放射するため、空中線の利得及び能率をなるべく大きくすることは、型式、構成上求められる条件に含まれる。",
+      "say": "1番は利得と能率をなるべく大きくする条件です。送った電力を役立つ放射に回します。",
       "transform_codes": [
         "format"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-choice-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。適合する事項。目的とする方向へ適切に電波を放射し、不要方向への放射を抑えるため、満足な指向特性が得られることは送信空中線の条件となります。",
+      "say": "3番は望ましい方向へ電波を出せることです。それを指向特性と呼びます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -151,7 +151,7 @@
       "id": "reason-choice-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。適合する事項。給電線と空中線の整合を十分にし、反射や損失を抑えて適切に電力を供給できることは、送信空中線系に求められる条件です。",
+      "say": "4番は十分な整合です。給電線とアンテナの性質を合わせ、電力の反射を減らします。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -159,7 +159,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "本肢の近傍物体による影響という文言は含まれていない。",
+      "say": "アンテナの性能で大事なことの中から、第20条が明示する三つを見分けます。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -170,7 +170,7 @@
       "verdict": "incorrect",
       "judgement_span": "空中線の利得及び能率がなるべく大であること",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-1"
     },
     {
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "満足な指向特性が得られること",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-3"
     },
     {
@@ -194,7 +194,7 @@
       "verdict": "incorrect",
       "judgement_span": "整合が十分であること",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-4"
     }
   ],
@@ -218,6 +218,30 @@
       "literal": "・",
       "meaning": "区切りの表記",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "term_list",
+      "title": "送信空中線の型式の条件",
+      "rows": [
+        [
+          "利得・能率",
+          "なるべく大きい"
+        ],
+        [
+          "指向特性",
+          "満足な方向特性"
+        ],
+        [
+          "整合",
+          "反射を抑えるよう十分に合わせる"
+        ]
+      ]
     }
   ]
 }

@@ -152,7 +152,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。アイエムイコール4.0ミリアンペア、ブイエムイコール400ボルトです。",
+      "say": "答えは5番。計れる最大は4ミリアンペアと約400ボルトです。",
       "transform_codes": [
         "formula",
         "label",
@@ -164,7 +164,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "アールエーとアールエスはいずれも1オームなので、エーエーが2.0ミリアンペアの最大目盛となるときアールエスにも2.0ミリアンペアが流れ、アイエムイコール4.0ミリアンペア。",
+      "say": "5番は4ミリアンペアと約400ボルトです。計器は最大2ミリアンペア、並列の2枝は各1オームです。各枝2ミリアンペアになるため合計4です。電圧測定では100キロオームを直列に足し、4ミリアンペアを掛けると約400ボルトです。",
       "transform_codes": [
         "formula",
         "label",
@@ -176,7 +176,7 @@
       "id": "reason-choice-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。アールエーイコールアールエスイコール1オームなので電流は等分され、電流測定時の最大値は2.0たす2.0イコール4.0ミリアンペアです。電圧測定時はアールエムイコール100キロオームを約4.0ミリアンペアが流れるためブイエムは約400ボルトであり、いずれも一致しない。",
+      "say": "1番の3ミリアンペアと150ボルトは両方とも上限に届きません。",
       "transform_codes": [
         "formula",
         "label",
@@ -188,7 +188,7 @@
       "id": "reason-choice-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。最大電流は4.0ミリアンペア、最大電圧は約400ボルトであり、両方とも一致しない。",
+      "say": "2番の3ミリアンペアと300ボルトは、針が最大になる手前です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -198,7 +198,7 @@
       "id": "reason-choice-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。アイエムイコール4.0ミリアンペアは一致するが、ブイエムは約150ボルトではなく、4.0ミリアンペアかける100キロオームに計器並列部の微小電圧を加えた約400ボルトです。",
+      "say": "3番は4ミリアンペアが合います。100キロオームと掛けると150より大きい約400です。",
       "transform_codes": [
         "formula",
         "label",
@@ -210,7 +210,7 @@
       "id": "reason-choice-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。アイエムイコール4.0ミリアンペアは一致するが、ブイエムは約300ボルトではなく約400ボルトです。",
+      "say": "4番は電流は合います。電圧を300とすると、計器の枝は約1.5ミリアンペアで最大の2に届きません。",
       "transform_codes": [
         "formula",
         "label",
@@ -222,7 +222,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "電圧測定時にはアールエムを約4.0ミリアンペアが流れるので、ブイエムはおよそ4.0ミリアンペアかける100キロオームイコール400ボルトとなります。",
+      "say": "電流の上限を分流から出して、その電流を基に、直列の倍率抵抗で測れる電圧を求めます。",
       "transform_codes": [
         "formula",
         "label",
@@ -237,7 +237,7 @@
       "verdict": "incorrect",
       "judgement_span": "Im＝3.0〔mA〕、Vm＝150〔V〕",
       "error_span": "Im＝3.0〔mA〕、Vm＝150〔V〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-1"
     },
     {
@@ -245,7 +245,7 @@
       "verdict": "incorrect",
       "judgement_span": "Im＝3.0〔mA〕、Vm＝300〔V〕",
       "error_span": "Im＝3.0〔mA〕、Vm＝300〔V〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-2"
     },
     {
@@ -253,7 +253,7 @@
       "verdict": "incorrect",
       "judgement_span": "Im＝4.0〔mA〕、Vm＝150〔V〕",
       "error_span": "Im＝4.0〔mA〕、Vm＝150〔V〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-3"
     },
     {
@@ -261,7 +261,7 @@
       "verdict": "incorrect",
       "judgement_span": "Im＝4.0〔mA〕、Vm＝300〔V〕",
       "error_span": "Im＝4.0〔mA〕、Vm＝300〔V〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-4"
     },
     {
@@ -390,6 +390,43 @@
       "literal": "≒",
       "meaning": "演算、範囲または参照の記号",
       "reading": "はおよそ"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/questions/riku-tech2/2026-07-kiso-q19-p01.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1"
+      ],
+      "kind": "calc",
+      "title": "電流計と電圧計の上限",
+      "rows": [
+        [
+          "電流測定",
+          "2＋2＝4 mA"
+        ],
+        [
+          "並列の内部抵抗",
+          "1 Ω ∥ 1 Ω＝0.5 Ω"
+        ],
+        [
+          "電圧測定",
+          "4 mA×100,000.5 Ω≒400 V"
+        ]
+      ],
+      "pinned_numbers": [
+        "2 mA",
+        "1 Ω",
+        "100 kΩ",
+        "4 mA",
+        "約400 V"
+      ],
+      "progressive": true
     }
   ]
 }

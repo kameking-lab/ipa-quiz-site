@@ -133,7 +133,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。マイナス98デシベルミリワットです。",
+      "say": "答えは2番。出力雑音はマイナス98デシベルミリワットです。",
       "transform_codes": [
         "formula",
         "label",
@@ -145,7 +145,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エヌオーユーティーイコールエフジーエヌアイエヌよりデシベル表現でエヌオーユーティーイコールマイナス118たす14たす6イコールマイナス98デシベルミリワット。",
+      "say": "2番はマイナス98です。条件は入力雑音マイナス118デシベルミリワット、利得14デシベル、雑音指数6デシベルです。",
       "transform_codes": [
         "formula",
         "label",
@@ -157,7 +157,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "信号利得に加えて増幅器自身の付加雑音も含める。",
+      "say": "利得は信号や入力雑音を大きくする度合いです。雑音指数は増幅器が加える雑音も反映します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -165,7 +165,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エフイコール10の、括弧6割る10括弧閉じ、乗、ジーイコール10の、括弧14割る10括弧閉じ、乗なのでエフジーイコール102乗イコール100。",
+      "say": "デシベルで計算すると、倍率を掛ける代わりに14と6を足して20です。",
       "transform_codes": [
         "format",
         "formula",
@@ -177,7 +177,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "マイナス118デシベルミリワットの100倍はマイナス98デシベルミリワット。",
+      "say": "マイナス118に20を足すとマイナス98です。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -188,7 +188,7 @@
       "id": "reason-choice-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。出力雑音は入力雑音に有能利得14デシベルと雑音指数6デシベルを加え、マイナス98デシベルミリワットとなります。マイナス26デシベルミリワットはこの20デシベル増加と一致しない。",
+      "say": "1番のマイナス26は入力より92デシベル高く、増分20と合いません。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -199,7 +199,7 @@
       "id": "reason-choice-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。マイナス100デシベルミリワットは入力から18デシベル増加であり、与えられたジーたすエヌエフイコール20デシベルを再現しない。",
+      "say": "3番のマイナス100は増分18です。利得と雑音指数を足すと20です。",
       "transform_codes": [
         "formula",
         "label",
@@ -211,7 +211,7 @@
       "id": "reason-choice-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。マイナス110デシベルミリワットはマイナス118たす14ひく6で雑音指数を減算した値。雑音指数は出力雑音を増やすため加算する。",
+      "say": "4番のマイナス110は増分8で、増幅器全体の影響より小さいです。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -222,7 +222,7 @@
       "id": "reason-choice-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。マイナス138デシベルミリワットは利得と雑音指数をともに減算した値。増幅器出力雑音は入力から20デシベル増加する。",
+      "say": "5番はマイナス138で入力より20デシベル低くします。雑音は出力側で増えます。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -233,7 +233,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "デシベルミリワットの基準は維持して差だけをデシベルで加算。",
+      "say": "出力の雑音には、入力から増幅された分と、増幅器自体の雑音の影響があります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -246,7 +246,7 @@
       "verdict": "incorrect",
       "judgement_span": "−26〔dBm〕",
       "error_span": "−26〔dBm〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-1"
     },
     {
@@ -262,7 +262,7 @@
       "verdict": "incorrect",
       "judgement_span": "−100〔dBm〕",
       "error_span": "−100〔dBm〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-3"
     },
     {
@@ -270,7 +270,7 @@
       "verdict": "incorrect",
       "judgement_span": "−110〔dBm〕",
       "error_span": "−110〔dBm〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-4"
     },
     {
@@ -278,7 +278,7 @@
       "verdict": "incorrect",
       "judgement_span": "−138〔dBm〕",
       "error_span": "−138〔dBm〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-5"
     }
   ],
@@ -382,6 +382,39 @@
       "literal": "NF",
       "meaning": "英字または略記",
       "reading": "エヌエフ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "calc",
+      "title": "出力の有能雑音電力",
+      "rows": [
+        [
+          "入力",
+          "−118 dBm"
+        ],
+        [
+          "増分",
+          "14＋6＝20 dB"
+        ],
+        [
+          "出力",
+          "−118＋20＝−98 dBm"
+        ]
+      ],
+      "pinned_numbers": [
+        "−118 dBm",
+        "14 dB",
+        "6 dB",
+        "−98 dBm"
+      ],
+      "progressive": true
     }
   ]
 }

@@ -127,7 +127,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。19ミリボルト毎メートルです。",
+      "say": "答えは4番。電界強度は毎メートル約19ミリボルトです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -138,7 +138,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "イーイコールイータ下付き0エイチイコール120パイかける5かける10マイナス5乗イコール0.0188496ボルト毎メートルイコール18.8496ミリボルト毎メートル。",
+      "say": "4番は毎メートル19ミリボルトです。自由空間の平面波で、磁界は毎メートル50マイクロアンペアです。",
       "transform_codes": [
         "format",
         "formula",
@@ -151,7 +151,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "したがって最も近いのは19ミリボルト毎メートルです。",
+      "say": "電界は電気の力、磁界は磁気の力の大きさです。平面波ではこの2つの比が一定です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -161,7 +161,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "自由空間の一様平面波。",
+      "say": "自由空間ではその比が120パイオームです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -169,7 +169,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "イータ下付き0イコールルート、括弧開き、ミュー下付き0割るイプシロン下付き0、はおよそ120パイオーム。",
+      "say": "120パイは約377です。磁界をアンペアに直して掛けると、毎メートル約0.01885ボルトです。",
       "transform_codes": [
         "format",
         "formula",
@@ -181,7 +181,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "120パイオームかける5かける10マイナス5乗アンペア毎メートルイコール0.0188495559ボルト毎メートル。",
+      "say": "ミリボルトに直すと18.85で、最も近いのは19です。",
       "transform_codes": [
         "format",
         "formula",
@@ -194,7 +194,7 @@
       "id": "reason-choice-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。自由空間の平面波ではイー割るエイチイコール120パイオームです。98ミリボルト毎メートルはエイチイコール約2.60かける10マイナス4乗アンペア毎メートルに相当し、与えられた磁界の約5.2倍です。",
+      "say": "1番の98は、自由空間の比を掛けた電界より約5倍大きいです。",
       "transform_codes": [
         "format",
         "formula",
@@ -207,7 +207,7 @@
       "id": "reason-choice-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。イーイコール120パイかける5かける10マイナス5乗イコール0.01885ボルト毎メートルであり、69ミリボルト毎メートルにはならない。69ミリボルト毎メートルはイー割るエイチイコール1380オームとなり自由空間の波動インピーダンスと合わない。",
+      "say": "2番の69は、磁界50マイクロアンペアに377を掛けた値を上回ります。",
       "transform_codes": [
         "format",
         "formula",
@@ -220,7 +220,7 @@
       "id": "reason-choice-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。38ミリボルト毎メートルは正しい18.85ミリボルト毎メートルのおよそ2倍です。イーとエイチをともに同じ実効値又は振幅で扱うため、余分な2倍を掛けない。",
+      "say": "3番の38は、同じ空間で磁界を約2倍にした場合の値です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -231,7 +231,7 @@
       "id": "reason-choice-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。磁界の数値をそのまま電界へ置き換えることはできない。イー割るエイチイコール約377オームを掛ける必要があり、5ミリボルト毎メートルではイー割るエイチイコール100オームとなります。",
+      "say": "5番の5は小さすぎます。磁界に約377オームを掛けると19に近づきます。",
       "transform_codes": [
         "formula",
         "label",
@@ -243,7 +243,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "オームかけるアンペア毎メートルイコールボルト毎メートル。",
+      "say": "自由空間の平面波では、電界は磁界に約377オームを掛けた値です。",
       "transform_codes": [
         "format",
         "formula",
@@ -259,7 +259,7 @@
       "verdict": "incorrect",
       "judgement_span": "98〔mV/m〕",
       "error_span": "98〔mV/m〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-1"
     },
     {
@@ -267,7 +267,7 @@
       "verdict": "incorrect",
       "judgement_span": "69〔mV/m〕",
       "error_span": "69〔mV/m〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-2"
     },
     {
@@ -275,7 +275,7 @@
       "verdict": "incorrect",
       "judgement_span": "38〔mV/m〕",
       "error_span": "38〔mV/m〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-3"
     },
     {
@@ -291,7 +291,7 @@
       "verdict": "incorrect",
       "judgement_span": "5〔mV/m〕",
       "error_span": "5〔mV/m〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-5"
     }
   ],
@@ -410,6 +410,39 @@
       "literal": "·",
       "meaning": "数式・単位・記号・書面参照の読み方",
       "reading": "かける"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4",
+        "reason-5"
+      ],
+      "kind": "calc",
+      "title": "磁界から電界を求める",
+      "rows": [
+        [
+          "平面波の電界と磁界の比",
+          "120π Ω≒377 Ω"
+        ],
+        [
+          "電界",
+          "377×50×10⁻⁶≒0.01885 V/m"
+        ],
+        [
+          "換算",
+          "約19 mV/m"
+        ]
+      ],
+      "pinned_numbers": [
+        "50 µA/m",
+        "377 Ω",
+        "約19 mV/m"
+      ],
+      "progressive": true
     }
   ]
 }

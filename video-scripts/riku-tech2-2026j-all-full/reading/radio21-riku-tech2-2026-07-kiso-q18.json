@@ -157,7 +157,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エーは、エー2、ビーは、5、シーは、35です。",
+      "say": "答えは3番。エー2が先に最大となり、エー1は5ミリアンペア、合計35ミリアンペアです。",
       "transform_codes": [
         "format",
         "label"
@@ -168,7 +168,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エー2の最大目盛時電圧は30ミリアンペアかける0.5オームイコール15ミリボルトで、エー1の30ミリボルトより低いためエー2が先に最大目盛となる。",
+      "say": "3番はエー2が先で、残り5、合計35ミリアンペアです。エー1は10ミリアンペアと3オーム、エー2は30ミリアンペアと0.5オームです。最大目盛の電圧は順に30と15ミリボルトです。15ミリボルトに達したときエー1は5なので、合計35です。",
       "transform_codes": [
         "formula",
         "label",
@@ -180,7 +180,7 @@
       "id": "reason-choice-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。エー1の最大目盛時端子電圧は10ミリアンペアかける3オームイコール30ミリボルト、エー2は30ミリアンペアかける0.5オームイコール15ミリボルトなので、先に最大目盛となるのはエー2であり、エー1ではありません。",
+      "say": "1番はエー1が先で他方15とします。並列なので同じ電圧になり、先に限界となるのはエー2です。",
       "transform_codes": [
         "formula",
         "label",
@@ -192,7 +192,7 @@
       "id": "reason-choice-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。先に最大目盛となる計器がエー1ではない。また、エー2が最大目盛となる端子電圧15ミリボルトではエー1の電流は15ミリボルト割る3オームイコール5ミリアンペア、合計は35ミリアンペアです。",
+      "say": "2番もエー1が先としています。エー1が最大の30ミリボルトまで上げると、エー2が上限を超えます。",
       "transform_codes": [
         "formula",
         "label",
@@ -204,7 +204,7 @@
       "id": "reason-choice-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。エー2が先に最大目盛となり合計35ミリアンペアとなる点は一致するが、そのときエー1の指示は10ミリアンペアではなく5ミリアンペアです。",
+      "say": "4番のエー1の10は両端30ミリボルトの場合です。上限の電圧は15です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -215,7 +215,7 @@
       "id": "reason-choice-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。エー2が先に最大目盛となる点だけが一致する。もう一方のエー1は5ミリアンペアを示し、最大測定電流は35ミリアンペアです。",
+      "say": "5番のエー1の15は計器自身の最大目盛10も超えています。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -226,7 +226,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "このときエー1イコール15ミリボルト割る3オームイコール5ミリアンペア、したがってアイイコール30たす5イコール35ミリアンペアです。",
+      "say": "並列の電流計では最大目盛の電圧を比べます。低い方が全体の上限を決めます。",
       "transform_codes": [
         "formula",
         "label",
@@ -241,7 +241,7 @@
       "verdict": "incorrect",
       "judgement_span": "A：A1、B：15、C：35",
       "error_span": "A：A1、B：15、C：35",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-1"
     },
     {
@@ -249,7 +249,7 @@
       "verdict": "incorrect",
       "judgement_span": "A：A1、B：15、C：25",
       "error_span": "A：A1、B：15、C：25",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-2"
     },
     {
@@ -265,7 +265,7 @@
       "verdict": "incorrect",
       "judgement_span": "A：A2、B：10、C：35",
       "error_span": "A：A2、B：10、C：35",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-4"
     },
     {
@@ -273,7 +273,7 @@
       "verdict": "incorrect",
       "judgement_span": "A：A2、B：15、C：25",
       "error_span": "A：A2、B：15、C：25",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-5"
     }
   ],
@@ -404,6 +404,47 @@
       "literal": "+",
       "meaning": "演算、範囲または参照の記号",
       "reading": "たす"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/questions/riku-tech2/2026-07-kiso-q18-p01.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1"
+      ],
+      "kind": "calc",
+      "title": "並列電流計の上限",
+      "rows": [
+        [
+          "A1の上限電圧",
+          "10 mA×3 Ω＝30 mV"
+        ],
+        [
+          "A2の上限電圧",
+          "30 mA×0.5 Ω＝15 mV"
+        ],
+        [
+          "そのときのA1",
+          "15 mV/3 Ω＝5 mA"
+        ],
+        [
+          "合計",
+          "30＋5＝35 mA"
+        ]
+      ],
+      "pinned_numbers": [
+        "10 mA",
+        "3 Ω",
+        "30 mA",
+        "0.5 Ω",
+        "15 mV"
+      ],
+      "progressive": true
     }
   ]
 }

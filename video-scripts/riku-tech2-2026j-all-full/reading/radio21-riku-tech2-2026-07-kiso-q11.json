@@ -148,7 +148,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。エーは、ローマ数字の1、ビーは、スイッチング、シーは、0です。",
+      "say": "答えは4番。構造はローマ数字の1、スイッチングを行い、この条件では電流はゼロです。",
       "transform_codes": [
         "format",
         "label"
@@ -159,7 +159,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "図ローマ数字の1はアノード側からピーひくエヌひくピーひくエヌとなり、ピー層にゲートを設けた構造です。",
+      "say": "4番は構造1、スイッチング、電流ゼロです。アノード側からピー、エヌ、ピー、エヌが並びます。",
       "transform_codes": [
         "format",
         "label"
@@ -170,7 +170,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "素子はゲート電流によって主電流をスイッチングする。",
+      "say": "ゲートは主電流を流し始めるための端子です。設問ではゲートが開いていて、電源も自力で導通する電圧以下なので電流はゼロです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -178,7 +178,7 @@
       "id": "reason-choice-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ピーゲート逆阻止3端子サイリスタの構造は図ローマ数字の1であり、図3ではゲート電流が与えられないためブイ、アールは流れない。",
+      "say": "1番は構造が逆で、電源をつないだだけで電流が流れるとします。ゲートが働かなければオフです。",
       "transform_codes": [
         "format",
         "label"
@@ -189,7 +189,7 @@
       "id": "reason-choice-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。構造は図ローマ数字の1であり、サイリスタの基本動作は増幅ではなくスイッチングです。",
+      "say": "2番は電流ゼロは合います。図2の構造は1で、用途は増幅ではなくオンとオフの切替えです。",
       "transform_codes": [
         "format"
       ],
@@ -199,7 +199,7 @@
       "id": "reason-choice-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。構造の選択は合うが、動作を増幅としている点と、ゲート駆動なしでブイ割るアールが流れるとしている点が誤る。",
+      "say": "3番は構造は合いますが、スイッチング素子です。ゲートをつながない回路はオフです。",
       "transform_codes": [
         "formula",
         "label"
@@ -210,7 +210,7 @@
       "id": "reason-choice-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。エーとビーは合うが、図3ではゲート電流がなくブレークオーバも生じないため、アイイコールブイ割るアールではなく0アンペアです。",
+      "say": "5番は構造と切替えは合います。電流が流れるには、ゲートのきっかけなどが必要です。",
       "transform_codes": [
         "formula",
         "label",
@@ -222,7 +222,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "図3ではゲートが駆動されず、ブイもブレークオーバ電圧以下なのでオフ状態を保ち、アイイコール0アンペアとなります。",
+      "say": "主電源のスイッチを入れても、ゲートが開き、導通を始める電圧に届かなければオフです。",
       "transform_codes": [
         "formula",
         "label",
@@ -237,7 +237,7 @@
       "verdict": "incorrect",
       "judgement_span": "A：Ⅱ、B：スイッチング、C：V/R",
       "error_span": "A：Ⅱ、B：スイッチング、C：V/R",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-1"
     },
     {
@@ -245,7 +245,7 @@
       "verdict": "incorrect",
       "judgement_span": "A：Ⅱ、B：増幅、C：0",
       "error_span": "A：Ⅱ、B：増幅、C：0",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-2"
     },
     {
@@ -253,7 +253,7 @@
       "verdict": "incorrect",
       "judgement_span": "A：Ⅰ、B：増幅、C：V/R",
       "error_span": "A：Ⅰ、B：増幅、C：V/R",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-3"
     },
     {
@@ -269,7 +269,7 @@
       "verdict": "incorrect",
       "judgement_span": "A：Ⅰ、B：スイッチング、C：V/R",
       "error_span": "A：Ⅰ、B：スイッチング、C：V/R",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-5"
     }
   ],
@@ -360,6 +360,36 @@
       "literal": "=",
       "meaning": "演算、範囲または参照の記号",
       "reading": "イコール"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/questions/riku-tech2/2026-07-kiso-q11-p01.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "steps",
+      "title": "サイリスタが導通する条件",
+      "rows": [
+        [
+          "内部構造",
+          "P・N・P・N"
+        ],
+        [
+          "用途",
+          "主電流の切替え"
+        ],
+        [
+          "設問",
+          "ゲート開放・電流0 A"
+        ]
+      ]
     }
   ]
 }

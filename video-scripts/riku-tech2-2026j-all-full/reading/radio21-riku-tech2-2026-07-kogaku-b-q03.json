@@ -126,7 +126,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。エー可逆性割るビー誘起電圧割るシー関係しないです。",
+      "say": "答えは5番。可逆性、誘起電圧、遠方での距離には関係しない、です。",
       "transform_codes": [
         "formula",
         "label"
@@ -137,7 +137,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "相反性により送信の放射電界と受信の誘起電圧は同じ方向特性を持つ。",
+      "say": "5番は可逆性、誘起電圧、距離には関係しない、です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -145,7 +145,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "指向性係数は方向ごとの比として規格化され、遠方界の共通距離因子を含まない。",
+      "say": "可逆性とは、送信と受信を入れ替えても、向きによる得意不得意が同じことです。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -153,7 +153,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "線形、相反アンテナの遠方界。",
+      "say": "送信では向きごとの電界、受信ではアンテナに生じる電圧を比べます。",
       "transform_codes": [
         "format"
       ],
@@ -163,7 +163,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "イー、アール、シータ、ファイ、イコールエフ、シータ、ファイ、イーの指数が括弧開き、マイナスジェーケーアール、括弧閉じ割るアール。",
+      "say": "十分遠くで測ると、距離が増えるほど、どの向きでも電界が弱くなります。",
       "transform_codes": [
         "format",
         "formula",
@@ -175,7 +175,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "規格化指向性イコールエフ、シータ、ファイ、割るエフエムエーエックス。",
+      "say": "指向性は最大値などに対する比です。全方向に共通の距離による弱まりは比を取ると消えます。",
       "transform_codes": [
         "format",
         "formula",
@@ -187,7 +187,7 @@
       "id": "reason-choice-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。通常の相反アンテナでは送受信の可逆性が成り立つ。また電界そのものの1割るアール減衰と、規格化された指向性係数の距離依存を混同している。",
+      "say": "1番の誘起電圧は合います。向きの特性は送受信で共通で、距離への反比例は電界そのものに当てはまります。",
       "transform_codes": [
         "formula",
         "label"
@@ -198,7 +198,7 @@
       "id": "reason-choice-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。距離に関係しない点だけはよいが、成立するのは可逆性であり、受信時の方向特性は誘起電圧について定義する。耐電力の方向特性ではありません。",
+      "say": "2番の距離に関係しない点は合います。可逆であり、受信での指標は耐えられる電力ではなく誘起電圧です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -206,7 +206,7 @@
       "id": "reason-choice-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。可逆性と誘起電圧は正しいが、指向性係数は同じ距離の基準電界などで規格化するため、共通の1割るアール因子が消え、距離に反比例しない。",
+      "say": "3番は可逆性と誘起電圧が合います。規格化した指向性は遠方で距離に反比例しません。",
       "transform_codes": [
         "formula",
         "label"
@@ -217,7 +217,7 @@
       "id": "reason-choice-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。送受信の可逆性はよいが、受信の指向特性は誘起電圧で比較する。また指向性係数は遠方界において距離に関係しない。",
+      "say": "4番は可逆性は合います。受信の指標は誘起電圧で、方向の比から距離は消えます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -225,7 +225,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "可逆性、誘起電圧、距離に関係しない。",
+      "say": "遠方での電界そのものは距離で変わります。方向ごとの比を見ると、距離の影響が消えます。",
       "transform_codes": [],
       "choice_label": "5"
     }
@@ -236,7 +236,7 @@
       "verdict": "incorrect",
       "judgement_span": "A 非可逆性／B 誘起電圧／C 反比例する",
       "error_span": "A 非可逆性／B 誘起電圧／C 反比例する",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-1"
     },
     {
@@ -244,7 +244,7 @@
       "verdict": "incorrect",
       "judgement_span": "A 非可逆性／B 耐電力／C 関係しない",
       "error_span": "A 非可逆性／B 耐電力／C 関係しない",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-2"
     },
     {
@@ -252,7 +252,7 @@
       "verdict": "incorrect",
       "judgement_span": "A 可逆性／B 誘起電圧／C 反比例する",
       "error_span": "A 可逆性／B 誘起電圧／C 反比例する",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-3"
     },
     {
@@ -260,7 +260,7 @@
       "verdict": "incorrect",
       "judgement_span": "A 可逆性／B 耐電力／C 反比例する",
       "error_span": "A 可逆性／B 耐電力／C 反比例する",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-4"
     },
     {
@@ -407,6 +407,33 @@
       "literal": "Fmax",
       "meaning": "英字または略記",
       "reading": "エフエムエーエックス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4",
+        "reason-5"
+      ],
+      "kind": "compare",
+      "title": "送受信の指向性",
+      "rows": [
+        [
+          "送信の指標",
+          "向きごとの放射電界"
+        ],
+        [
+          "受信の指標",
+          "向きごとの誘起電圧"
+        ],
+        [
+          "遠方での規格化",
+          "共通の距離要因が消える"
+        ]
+      ]
     }
   ]
 }

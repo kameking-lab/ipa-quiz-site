@@ -134,7 +134,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。マイナス92デシベルワットです。",
+      "say": "答えは4番。必要な入力はマイナス92デシベルワットです。",
       "transform_codes": [
         "formula",
         "label",
@@ -146,7 +146,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "帯域項は10エルオージー下付き10、4かける106乗、イコール66デシベル、入力換算雑音はマイナス204たす66たす6イコールマイナス132デシベルワット。",
+      "say": "4番はマイナス92です。雑音密度は1ヘルツ当たりマイナス204デシベルワット、帯域は4メガヘルツ、雑音指数は6デシベルです。比の目標は40デシベルです。",
       "transform_codes": [
         "format",
         "formula",
@@ -159,7 +159,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "要求シー割るエヌイコール40デシベルを加えてマイナス92デシベルワット。",
+      "say": "帯域に合わせると雑音が66デシベル増えます。雑音指数6も加えると、入力に換算した雑音はマイナス132デシベルワットです。",
       "transform_codes": [
         "formula",
         "label",
@@ -171,7 +171,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "10エルオージー下付き104イコール20エルオージー下付き102イコール6デシベル、10エルオージー下付き10106乗イコール60デシベル。",
+      "say": "信号は雑音より40デシベル高くします。マイナス132に40を足します。",
       "transform_codes": [
         "formula",
         "label",
@@ -183,7 +183,7 @@
       "id": "reason-choice-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。エヌイコールマイナス204たす10エルオージー下付き10括弧開き、4かける106乗、括弧閉じプラス6イコールマイナス132デシベルワット。シーイコールエヌたす40イコールマイナス92デシベルワットで、マイナス104デシベルワットではシー割るエヌイコール28デシベルしか得られない。",
+      "say": "1番のマイナス104は、雑音との差が28デシベルしかありません。",
       "transform_codes": [
         "format",
         "formula",
@@ -196,7 +196,7 @@
       "id": "reason-choice-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。マイナス100デシベルワットでは等価入力雑音マイナス132デシベルワットに対してシー割るエヌイコール32デシベルであり、要求40デシベルに届かない。",
+      "say": "2番のマイナス100は差が32で、目標の40に届きません。",
       "transform_codes": [
         "formula",
         "label",
@@ -208,7 +208,7 @@
       "id": "reason-choice-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。マイナス98デシベルワットは雑音指数6デシベルを加えず、マイナス204たす66たす40とした値。受信機雑音指数を含めるとマイナス92デシベルワット。",
+      "say": "3番のマイナス98は差が34です。雑音指数の6を含めた雑音と比べます。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -219,7 +219,7 @@
       "id": "reason-choice-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。マイナス86デシベルワットは必要電力より6デシベル大きく、シー割るエヌイコール46デシベルとなります。雑音指数を二重加算するなどした値であり、要求40デシベルに対応する値ではありません。",
+      "say": "5番のマイナス86は差が46となり、求める40より大きいです。",
       "transform_codes": [
         "formula",
         "label",
@@ -231,7 +231,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "シー、単位はデシベルワット、イコールケーティー、デシベルワット、ヘルツ、プラス10エルオージー下付き10ビー、単位はヘルツ、プラスエヌエフ、単位はデシベル、たす括弧開き、シー割るエヌ、括弧閉じ、単位はデシベル、イコールマイナス204たす66たす6たす40イコールマイナス92デシベルワット。",
+      "say": "1ヘルツ当たりの雑音を受信帯域全体へ換算し、雑音指数と必要な信号対雑音比を加えます。",
       "transform_codes": [
         "format",
         "formula",
@@ -247,7 +247,7 @@
       "verdict": "incorrect",
       "judgement_span": "−104〔dBW〕",
       "error_span": "−104〔dBW〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-1"
     },
     {
@@ -255,7 +255,7 @@
       "verdict": "incorrect",
       "judgement_span": "−100〔dBW〕",
       "error_span": "−100〔dBW〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-2"
     },
     {
@@ -263,7 +263,7 @@
       "verdict": "incorrect",
       "judgement_span": "−98〔dBW〕",
       "error_span": "−98〔dBW〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-3"
     },
     {
@@ -279,7 +279,7 @@
       "verdict": "incorrect",
       "judgement_span": "−86〔dBW〕",
       "error_span": "−86〔dBW〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-5"
     }
   ],
@@ -478,6 +478,39 @@
       "literal": "]",
       "meaning": "区切りの表記",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "calc",
+      "title": "必要な受信信号電力",
+      "rows": [
+        [
+          "帯域の換算",
+          "10log₁₀(4×10⁶)≒66 dB"
+        ],
+        [
+          "入力換算雑音",
+          "−204＋66＋6＝−132 dBW"
+        ],
+        [
+          "信号",
+          "−132＋40＝−92 dBW"
+        ]
+      ],
+      "pinned_numbers": [
+        "−204 dBW/Hz",
+        "4 MHz",
+        "6 dB",
+        "40 dB",
+        "−92 dBW"
+      ],
+      "progressive": true
     }
   ]
 }

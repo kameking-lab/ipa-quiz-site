@@ -151,7 +151,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エーは、移相形、ビーは、パイ、シーは、低くです。",
+      "say": "答えは2番。移相形、位相差はパイ、周波数は低くなる、です。",
       "transform_codes": [
         "format",
         "label"
@@ -162,7 +162,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "図は三段のシーアール回路を帰還路に持つ移相形発振回路です。",
+      "say": "2番は移相形、半周の位相差、アールシーが大きいと低い周波数です。増幅で半周ずれ、3段の回路で半周加わると、元の向きで信号が戻って振動を続けます。抵抗と容量の積が大きいと変化が遅くなります。",
       "transform_codes": [
         "label"
       ],
@@ -172,7 +172,7 @@
       "id": "reason-choice-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。三段のシーアール移相回路を用いるので名称は移相形であるが、増幅回路の入力と出力の位相差はパイラジアンであり、パイ割る2ラジアンではない。また、発振周波数はアールシー積に反比例するため、アールかけるシーを大きくすると低くなります。",
+      "say": "1番は移相形は合いますが、増幅部を4分の1周にしています。積を大きくすると周波数は下がります。",
       "transform_codes": [
         "format",
         "formula",
@@ -185,7 +185,7 @@
       "id": "reason-choice-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。名称と周波数変化は一致するが、ブイアイとブイオーの位相差はパイ割る2ラジアンではなくパイラジアンです。",
+      "say": "3番は周波数の低下と回路名は合います。位相差はパイ、半周です。",
       "transform_codes": [
         "format",
         "formula",
@@ -198,7 +198,7 @@
       "id": "reason-choice-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。図はウィーンブリッジ形ではなく三段シーアールの移相形であり、位相差及び周波数変化も一致しない。",
+      "say": "4番はウィーンブリッジ形とします。この図の3段は移相形の特徴です。",
       "transform_codes": [
         "label"
       ],
@@ -208,7 +208,7 @@
       "id": "reason-choice-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。位相差パイラジアン及びアールかけるシー増加時に周波数が低くなる点は一致するが、回路名称はウィーンブリッジ形ではなく移相形です。",
+      "say": "5番の位相差と周波数の向きは合います。回路はウィーンブリッジ形ではなく移相形です。",
       "transform_codes": [
         "format",
         "formula",
@@ -221,7 +221,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "発振時、増幅回路の入力ブイアイと出力ブイオーはパイラジアンの位相差を持ち、発振周波数はアールシー積に反比例するのでアールかけるシーを大きくすると低くなります。",
+      "say": "増幅と帰還を合わせて1周ずらすと発振します。時間の目安になる抵抗と容量の積を大きくすると遅くなります。",
       "transform_codes": [
         "format",
         "formula",
@@ -237,7 +237,7 @@
       "verdict": "incorrect",
       "judgement_span": "A：移相形、B：π/2、C：高く",
       "error_span": "A：移相形、B：π/2、C：高く",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-1"
     },
     {
@@ -253,7 +253,7 @@
       "verdict": "incorrect",
       "judgement_span": "A：移相形、B：π/2、C：低く",
       "error_span": "A：移相形、B：π/2、C：低く",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-3"
     },
     {
@@ -261,7 +261,7 @@
       "verdict": "incorrect",
       "judgement_span": "A：ウィーンブリッジ形、B：π/2、C：高く",
       "error_span": "A：ウィーンブリッジ形、B：π/2、C：高く",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-4"
     },
     {
@@ -269,7 +269,7 @@
       "verdict": "incorrect",
       "judgement_span": "A：ウィーンブリッジ形、B：π、C：低く",
       "error_span": "A：ウィーンブリッジ形、B：π、C：低く",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-5"
     }
   ],
@@ -395,6 +395,35 @@
       "literal": "rad",
       "meaning": "単位",
       "reading": "ラジアン"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/questions/riku-tech2/2026-07-kiso-q15-p01.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1"
+      ],
+      "kind": "steps",
+      "title": "抵抗と容量を使う移相発振",
+      "rows": [
+        [
+          "増幅部",
+          "π rad"
+        ],
+        [
+          "3段の帰還",
+          "π rad"
+        ],
+        [
+          "RCを大きく",
+          "発振周波数が下がる"
+        ]
+      ]
     }
   ]
 }

@@ -145,7 +145,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。変圧器の鉄心には磁気ヒステリシスループの面積エスが大きい材料がよい、という記述です。",
+      "say": "答えは2番。変圧器の鉄心はループの面積が大きい方がよいとした記述です。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ループ面積は1周期当たりのヒステリシス損に対応します。",
+      "say": "2番は鉄心のループ面積が大きい方がよいとします。磁気が変わるたび、ループ面積に応じて熱の損失が出ます。変圧器では損失を抑えるため面積の小さい材料を選びます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -163,7 +163,7 @@
       "id": "reason-choice-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。永久磁石には残留磁束密度ビーアールと保磁力エイチシーが大きく、磁化状態を維持しやすい硬磁性材料が適するため、正しい記述です。",
+      "say": "1番は残る磁気と、磁気を消す力がともに大きい材料を永久磁石に使うという話です。磁石の力が保たれます。",
       "transform_codes": [
         "label"
       ],
@@ -173,7 +173,7 @@
       "id": "reason-choice-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ビーひくエイチループの面積は単位体積、1周期当たりのヒステリシス損を表すため、正しい記述です。",
+      "say": "3番はループの面積に損失が比例するという内容です。磁化を往復させるたびに失うエネルギーを表します。",
       "transform_codes": [
         "format",
         "label"
@@ -184,7 +184,7 @@
       "id": "reason-choice-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。磁束密度ビーを零に戻すために必要な逆向き磁界の大きさエイチシーは保磁力であり、正しい。",
+      "say": "4番のエイチシーは保磁力です。磁束をゼロに戻すのに必要な磁界の強さです。",
       "transform_codes": [
         "label"
       ],
@@ -194,7 +194,7 @@
       "id": "reason-choice-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。外部磁界エイチを零にした後に残る磁束密度ビーアールを残留磁気、残留磁束密度、というため、正しい。",
+      "say": "5番のビーアールは残留磁気です。外からの磁界をゼロにしても残る値です。",
       "transform_codes": [
         "format",
         "label"
@@ -205,7 +205,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "変圧器鉄心では損失を小さくする必要があるため、面積エスの小さい軟磁性材料が望ましく、この記述が誤りです。",
+      "say": "磁石には磁気を保つ材料、変圧器には向きを繰り返し変えても損失が小さい材料が向きます。",
       "transform_codes": [
         "label"
       ],
@@ -218,7 +218,7 @@
       "verdict": "incorrect",
       "judgement_span": "BrとHcが共に大きい材料は、永久磁石の材料に適している",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-1"
     },
     {
@@ -234,7 +234,7 @@
       "verdict": "incorrect",
       "judgement_span": "磁気材料のヒステリシス損は、磁気ヒステリシスループの面積Sに比例する",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-3"
     },
     {
@@ -242,7 +242,7 @@
       "verdict": "incorrect",
       "judgement_span": "図のHc〔A/m〕は、保磁力という",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-4"
     },
     {
@@ -250,7 +250,7 @@
       "verdict": "incorrect",
       "judgement_span": "図のBr〔T〕は、残留磁気という",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-5"
     }
   ],
@@ -326,6 +326,35 @@
       "literal": "・",
       "meaning": "区切りの表記",
       "reading": "、"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/questions/riku-tech2/2026-07-kiso-q03-p01.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1"
+      ],
+      "kind": "compare",
+      "title": "磁気ヒステリシスの読み方",
+      "rows": [
+        [
+          "縦軸の切片",
+          "残留磁束密度 Br"
+        ],
+        [
+          "横軸の切片",
+          "保磁力 Hc"
+        ],
+        [
+          "内側の面積",
+          "磁化1周期の損失に対応"
+        ]
+      ]
     }
   ]
 }

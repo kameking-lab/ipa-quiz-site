@@ -109,7 +109,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。主任無線従事者の職務を遂行するために必要な事項に関し免許人等に対して意見書を作成し提出すること、という記述です。",
+      "say": "答えは1番。意見書を作って提出することまで職務とした記述です。",
       "transform_codes": [
         "label"
       ],
@@ -119,7 +119,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "該当しない。",
+      "say": "1番は必要な事項の意見書を作り、提出するという内容です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -127,7 +127,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "第34条の5第4号は職務の遂行に必要な事項について免許人等に、意見を述べること、を定めている。",
+      "say": "施行規則は免許人などに意見を述べることとしています。書面の作成までを職務として指定していません。",
       "transform_codes": [
         "format"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-choice-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。無線業務日誌等の作成、作成監督と、その記載事項に応じた必要措置は、主任無線従事者による運用管理上の職務に含まれる内容と判断した。",
+      "say": "2番は業務日誌の作成と監督です。記録を確かめ、必要なら措置を取ります。",
       "transform_codes": [
         "format"
       ],
@@ -147,7 +147,7 @@
       "id": "reason-choice-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。監督下で操作する者の知識、技能を確保するための訓練計画の立案及び実施は、主任無線従事者の監督責任に結び付く職務として規定内容と整合すると判断した。",
+      "say": "3番は監督を受けて操作する人の訓練です。訓練の計画と実施を含みます。",
       "transform_codes": [
         "format"
       ],
@@ -157,7 +157,7 @@
       "id": "reason-choice-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。該当する。第34条の5第2号は、無線設備の機器の点検若しくは保守を行い、又はその監督を行うことを主任無線従事者の職務として明記している。",
+      "say": "4番は無線設備を点検・保守するか、その監督をする職務です。設備の状態を確かめます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -165,7 +165,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "意見書を作成し提出すること、として書面の作成、提出を職務要件にする記述ではありません。",
+      "say": "主任無線従事者は、記録、訓練、設備の確認を担います。免許人などに意見を述べることも職務です。",
       "transform_codes": [
         "format"
       ],
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "無線業務日誌その他の書類を作成し、又はその作成を監督すること（記載された事項に関し必要な措置を執ることを含む",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-2"
     },
     {
@@ -194,7 +194,7 @@
       "verdict": "incorrect",
       "judgement_span": "主任無線従事者の監督を受けて無線設備の操作を行う者に対する訓練（実習を含む",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-3"
     },
     {
@@ -202,7 +202,7 @@
       "verdict": "incorrect",
       "judgement_span": "無線設備の機器の点検若しくは保守を行い、又はその監督を行うこと",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-4"
     }
   ],
@@ -236,6 +236,34 @@
       "literal": "・",
       "meaning": "区切りの表記",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "term_list",
+      "title": "主任無線従事者の職務",
+      "rows": [
+        [
+          "人",
+          "操作する人の訓練"
+        ],
+        [
+          "書類",
+          "作成と監督"
+        ],
+        [
+          "設備",
+          "点検・保守と監督"
+        ],
+        [
+          "意見",
+          "免許人などに述べる"
+        ]
+      ]
     }
   ]
 }

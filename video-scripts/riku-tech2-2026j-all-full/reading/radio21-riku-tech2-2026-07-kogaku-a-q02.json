@@ -147,7 +147,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。エーは、周波数シンセサイザ、ビーは、拡散復調部、シーは、拡散符号発生部です。",
+      "say": "答えは4番。周波数シンセサイザ、拡散復調部、拡散符号発生部です。",
       "transform_codes": [
         "format",
         "label"
@@ -158,7 +158,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "送受信のエーは符号に従ってホッピング周波数を作る周波数シンセサイザ。",
+      "say": "4番は周波数を作る回路、拡散を元に戻す回路、符号を作る回路です。周波数ホッピングは送る周波数を順に切り替える方式です。",
       "transform_codes": [
         "label"
       ],
@@ -168,7 +168,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "受信側は符号同期部から、次に、シーの拡散符号発生部から、次に、エーの順で同じ周波数列を再現し、ビーの拡散復調部で逆ホッピングしてから情報を復調する。",
+      "say": "受信側でも切替えの時刻と順番を合わせます。同じ周波数の変化を作って初めて、情報を取り出せます。",
       "transform_codes": [
         "formula",
         "label"
@@ -179,7 +179,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "送信側、情報変調部から、次に、拡散変調部から、次に、電力増幅部。",
+      "say": "送信信号は、まず情報を載せ、次に周波数を切り替え、最後に増幅します。",
       "transform_codes": [
         "format",
         "formula"
@@ -190,7 +190,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "拡散符号発生部から、次に、エーから、次に、拡散変調部。",
+      "say": "送信側の符号は切替えの順番を決めます。シンセサイザは符号に応じた周波数を作ります。",
       "transform_codes": [
         "formula",
         "label"
@@ -201,7 +201,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "受信側、高周波増幅部から、次に、ビーから、次に、情報復調部。",
+      "say": "受信側のビーは拡散を元に戻す場所です。その後の情報復調部でデータに戻します。",
       "transform_codes": [
         "format",
         "formula",
@@ -213,7 +213,7 @@
       "id": "reason-6",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "高周波増幅部の出力を符号同期部から、次に、シーから、次に、エーへ分岐し、エーからビーへ局部信号を供給する。",
+      "say": "受けた信号から切替えのタイミングを合わせ、符号発生部から周波数を作る回路へ渡します。",
       "transform_codes": [
         "formula",
         "label"
@@ -224,7 +224,7 @@
       "id": "reason-choice-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。エフエイチのエーは拡散符号に応じて周波数を切り替える周波数シンセサイザであり、位相変調器ではありません。ビーは適切だが、シーも同期した拡散符号発生部が必要で、ガウス雑音発生部ではありません。",
+      "say": "1番は位相変調と雑音発生を挙げます。必要なのは狙った順番の周波数を作ることです。",
       "transform_codes": [
         "label"
       ],
@@ -234,7 +234,7 @@
       "id": "reason-choice-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。エーは周波数シンセサイザ、受信信号が通過するビーは拡散復調部、シーは拡散符号発生部です。三つとも図の機能と一致しない。",
+      "say": "2番は受信信号の経路に符号発生器を置いています。その経路では拡散を元に戻します。",
       "transform_codes": [
         "label"
       ],
@@ -244,7 +244,7 @@
       "id": "reason-choice-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。シーは適切だが、エーは周波数シンセサイザであり、ビーは受信側で逆ホッピングを行う拡散復調部です。拡散符号発生部を信号経路のビーへ置くのは誤り。",
+      "say": "3番の符号発生部をシーに置く点は合います。エーは周波数作成、ビーは拡散復調です。",
       "transform_codes": [
         "label"
       ],
@@ -254,7 +254,7 @@
       "id": "reason-choice-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。エーとビーは適切だが、シーは送信側と同期した拡散符号発生部です。ランダムなガウス雑音では送信側のホッピング系列を再現できない。",
+      "say": "5番は雑音発生部を使うとします。同じ順番を再現できる符号が必要です。",
       "transform_codes": [
         "label"
       ],
@@ -264,7 +264,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "エフエイチは同一符号系列で送受の周波数遷移を同期させて逆拡散するため、エーイコール周波数シンセサイザ、ビーイコール拡散復調部、シーイコール拡散符号発生部。",
+      "say": "受信側は送信側の周波数の切替えを同期して再現し、元の信号へ戻します。",
       "transform_codes": [
         "formula",
         "label"
@@ -278,7 +278,7 @@
       "verdict": "incorrect",
       "judgement_span": "A：位相変調器／B：拡散復調部／C：ガウス雑音発生部",
       "error_span": "A：位相変調器／B：拡散復調部／C：ガウス雑音発生部",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-1"
     },
     {
@@ -286,7 +286,7 @@
       "verdict": "incorrect",
       "judgement_span": "A：位相変調器／B：拡散符号発生部／C：ガウス雑音発生部",
       "error_span": "A：位相変調器／B：拡散符号発生部／C：ガウス雑音発生部",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-2"
     },
     {
@@ -294,7 +294,7 @@
       "verdict": "incorrect",
       "judgement_span": "A：位相変調器／B：拡散符号発生部／C：拡散符号発生部",
       "error_span": "A：位相変調器／B：拡散符号発生部／C：拡散符号発生部",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-3"
     },
     {
@@ -310,7 +310,7 @@
       "verdict": "incorrect",
       "judgement_span": "A：周波数シンセサイザ／B：拡散復調部／C：ガウス雑音発生部",
       "error_span": "A：周波数シンセサイザ／B：拡散復調部／C：ガウス雑音発生部",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-5"
     }
   ],
@@ -396,6 +396,44 @@
       "literal": "=",
       "meaning": "演算、範囲または参照の記号",
       "reading": "イコール"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/questions/riku-tech2/2026-07-kogaku-a-q02-p01.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4",
+        "reason-5",
+        "reason-6"
+      ],
+      "kind": "steps",
+      "title": "ホッピングを戻す流れ",
+      "rows": [
+        [
+          "符号同期",
+          "切替えの時刻を合わせる"
+        ],
+        [
+          "拡散符号発生",
+          "送信側と同じ順番を作る"
+        ],
+        [
+          "周波数シンセサイザ",
+          "対応する周波数を出す"
+        ],
+        [
+          "拡散復調",
+          "周波数の切替えを戻す"
+        ]
+      ]
     }
   ]
 }

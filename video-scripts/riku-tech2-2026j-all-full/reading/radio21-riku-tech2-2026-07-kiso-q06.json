@@ -147,7 +147,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。120オームです。",
+      "say": "答えは5番。各抵抗は120オームです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -158,7 +158,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "格子回路の合成抵抗はアールエービーイコール3アール割る2です。",
+      "say": "5番は120オームです。端子間の合成は180オームです。対称性で同じ電圧の点をまとめます。端子に近い2本は並列で、内側には並列4本の組が2つできます。半分のアールが2組と、4分の1アールが2組なので、合成は1.5アールです。",
       "transform_codes": [
         "formula",
         "label"
@@ -169,7 +169,7 @@
       "id": "reason-choice-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。同一抵抗から成る図の格子回路を対称性と直並列、節点解析で縮約するとアールエービーイコール3アール割る2。アールイコール300オームならアールエービーイコール450オームとなり、180オームではありません。",
+      "say": "1番の300なら合成は450オームになります。",
       "transform_codes": [
         "format",
         "formula",
@@ -182,7 +182,7 @@
       "id": "reason-choice-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。アールエービーイコール3アール割る2より、アールイコール250オームではアールエービーイコール375オームとなります。",
+      "say": "2番の250なら格子の合成は375オームです。",
       "transform_codes": [
         "formula",
         "label",
@@ -194,7 +194,7 @@
       "id": "reason-choice-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。アールエービーイコール3アール割る2より、アールイコール225オームではアールエービーイコール337.5オームとなります。",
+      "say": "3番の225なら1.5倍して337.5オームです。",
       "transform_codes": [
         "formula",
         "label",
@@ -206,7 +206,7 @@
       "id": "reason-choice-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。アールエービーイコール3アール割る2より、アールイコール150オームではアールエービーイコール225オームとなります。",
+      "say": "4番の150を使うと合成は225オームです。条件は180オームです。",
       "transform_codes": [
         "formula",
         "label",
@@ -218,7 +218,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "180イコール3アール割る2よりアールイコール120オームとなります。",
+      "say": "対称な点は電圧が同じです。つないでまとめても電流の配分は変わりません。",
       "transform_codes": [
         "formula",
         "label",
@@ -233,7 +233,7 @@
       "verdict": "incorrect",
       "judgement_span": "300〔Ω〕",
       "error_span": "300〔Ω〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-1"
     },
     {
@@ -241,7 +241,7 @@
       "verdict": "incorrect",
       "judgement_span": "250〔Ω〕",
       "error_span": "250〔Ω〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-2"
     },
     {
@@ -249,7 +249,7 @@
       "verdict": "incorrect",
       "judgement_span": "225〔Ω〕",
       "error_span": "225〔Ω〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-3"
     },
     {
@@ -257,7 +257,7 @@
       "verdict": "incorrect",
       "judgement_span": "150〔Ω〕",
       "error_span": "150〔Ω〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-4"
     },
     {
@@ -326,6 +326,44 @@
       "literal": "・",
       "meaning": "区切りの表記",
       "reading": "、"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/questions/riku-tech2/2026-07-kiso-q06-p01.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1"
+      ],
+      "kind": "calc",
+      "title": "格子抵抗の合成",
+      "rows": [
+        [
+          "端子側の2組",
+          "R/2＋R/2"
+        ],
+        [
+          "内側の2組",
+          "R/4＋R/4"
+        ],
+        [
+          "合成",
+          "1.5R"
+        ],
+        [
+          "各抵抗",
+          "180/1.5＝120 Ω"
+        ]
+      ],
+      "pinned_numbers": [
+        "180 Ω",
+        "120 Ω"
+      ],
+      "progressive": true
     }
   ]
 }

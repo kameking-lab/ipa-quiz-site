@@ -230,7 +230,7 @@
       "id": "reveal-あ",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "空欄あの正解は1番。シー下付きエスプラスシー下付きエックス。",
+      "say": "空欄あは1番。標準容量と分布容量の和です。",
       "transform_codes": [
         "format",
         "formula",
@@ -242,7 +242,7 @@
       "id": "reveal-い",
       "role": "reveal",
       "source_ref": "choices[7]",
-      "say": "空欄いの正解は7番。1割るエフの2乗。",
+      "say": "空欄いは7番。周波数の二乗の逆数を使う式です。",
       "transform_codes": [
         "format",
         "formula",
@@ -254,7 +254,7 @@
       "id": "reveal-う",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "空欄うの正解は3番。オーピー。",
+      "say": "空欄うは3番。横軸の切片は分布容量のマイナスです。",
       "transform_codes": [
         "label"
       ],
@@ -264,7 +264,7 @@
       "id": "reveal-え",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "空欄えの正解は4番。周波数。",
+      "say": "空欄えは4番。発振器の周波数を変えるです。",
       "transform_codes": [
         "label"
       ],
@@ -274,7 +274,7 @@
       "id": "reveal-お",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "空欄おの正解は5番。最大。",
+      "say": "空欄おは5番。電流計が最大になるよう容量を調整です。",
       "transform_codes": [
         "label"
       ],
@@ -284,7 +284,7 @@
       "id": "reason-あ",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "空欄あ。エル下付きエックスに並列に存在する全静電容量は、可変標準コンデンサシー下付きエスとコイルの分布容量シー下付きエックスの和です。並列共振条件オメガ2乗エル下付きエックス、シー下付きエスプラスシー下付きエックス、イコール1に一致します。",
+      "say": "あはコイルと並列になる全容量です。コイルが自身に持つ分布容量と、標準コンデンサの容量を足します。",
       "transform_codes": [
         "format",
         "formula",
@@ -296,7 +296,7 @@
       "id": "reason-い",
       "role": "reason",
       "source_ref": "choices[7]",
-      "say": "空欄い。共振条件を変形すると、シー下付きエスプラスシー下付きエックスイコール1割る括弧開き、4パイ2乗エル下付きエックスエフ2乗、括弧閉じイコール、1割る括弧開き、4パイ2乗エル下付きエックス、括弧閉じ、1割るエフ2乗、となるため、定数に掛ける量およびグラフの縦軸は1割るエフ2乗です。",
+      "say": "いは共振の式を容量について解く箇所です。同じコイルなら必要な全容量は周波数の二乗に反比例します。",
       "transform_codes": [
         "format",
         "formula",
@@ -308,7 +308,7 @@
       "id": "reason-う",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "空欄う。1割るエフ2乗イコール4パイ2乗エル下付きエックス、シー下付きエスプラスシー下付きエックス、の直線を横軸まで延長すると、切片はシー下付きエスイコールマイナスシー下付きエックスになります。原点オーから交点ピーまでの横方向の長さオーピーがシー下付きエックスを表します。",
+      "say": "うは直線を横軸まで延ばした位置です。全容量がゼロになるので、標準容量は分布容量のマイナスです。",
       "transform_codes": [
         "format",
         "formula",
@@ -320,7 +320,7 @@
       "id": "reason-え",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "空欄え。複数の共振点から1割るエフ2乗とシー下付きエスの直線を作るため、測定ごとに発振器の周波数エフを変える。",
+      "say": "えは別の共振点を得る方法です。発振器の周波数を変え、毎回共振する容量を探します。",
       "transform_codes": [
         "format",
         "formula",
@@ -332,7 +332,7 @@
       "id": "reason-お",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "空欄お。疎結合された発振器から共振回路へ供給される電力と回路電流は共振時に大きくなり、直列に挿入された交流電流計エーの指示が最大になるようシー下付きエスを調節して共振点を検出する。",
+      "say": "おは共振点の見つけ方です。弱く結合した回路では、電流計の指示が最大となるよう標準容量を調整します。",
       "transform_codes": [
         "format",
         "label"
@@ -343,7 +343,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "正答は、空欄あが1番、空欄いが7番、空欄うが3番、空欄えが4番、空欄おが5番です。",
+      "say": "異なる周波数の共振点を測り、直線の切片から見えない分布容量を求めます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -353,7 +353,7 @@
       "slot_label": "ア",
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "(1) 回路が共振しているとき、次式が成り立つ。(2πf)^2 L_X ×［ア］＝1。 (2) 式①を変形すると、次式が得られる。［ア］＝1/(4π^2L_X)×［イ］〔F〕。",
+      "judgement_span": "(1) 回路が共振しているとき、次式が成り立つ。(2πf)^2 L_X ×［ア］＝1。 (2) 式①を変形すると、次式が得られる。［ア］＝1/(4π^2L_X)×［イ］〔F〕",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-あ"
@@ -362,7 +362,7 @@
       "slot_label": "ア",
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "(1) 回路が共振しているとき、次式が成り立つ。(2πf)^2 L_X ×［ア］＝1。 (2) 式①を変形すると、次式が得られる。［ア］＝1/(4π^2L_X)×［イ］〔F〕。",
+      "judgement_span": "(1) 回路が共振しているとき、次式が成り立つ。(2πf)^2 L_X ×［ア］＝1。 (2) 式①を変形すると、次式が得られる。［ア］＝1/(4π^2L_X)×［イ］〔F〕",
       "error_span": "f^2",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-あ"
@@ -371,7 +371,7 @@
       "slot_label": "ア",
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "(1) 回路が共振しているとき、次式が成り立つ。(2πf)^2 L_X ×［ア］＝1。 (2) 式①を変形すると、次式が得られる。［ア］＝1/(4π^2L_X)×［イ］〔F〕。",
+      "judgement_span": "(1) 回路が共振しているとき、次式が成り立つ。(2πf)^2 L_X ×［ア］＝1。 (2) 式①を変形すると、次式が得られる。［ア］＝1/(4π^2L_X)×［イ］〔F〕",
       "error_span": "OP",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-あ"
@@ -380,7 +380,7 @@
       "slot_label": "ア",
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "(1) 回路が共振しているとき、次式が成り立つ。(2πf)^2 L_X ×［ア］＝1。 (2) 式①を変形すると、次式が得られる。［ア］＝1/(4π^2L_X)×［イ］〔F〕。",
+      "judgement_span": "(1) 回路が共振しているとき、次式が成り立つ。(2πf)^2 L_X ×［ア］＝1。 (2) 式①を変形すると、次式が得られる。［ア］＝1/(4π^2L_X)×［イ］〔F〕",
       "error_span": "周波数",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-あ"
@@ -389,7 +389,7 @@
       "slot_label": "ア",
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "(1) 回路が共振しているとき、次式が成り立つ。(2πf)^2 L_X ×［ア］＝1。 (2) 式①を変形すると、次式が得られる。［ア］＝1/(4π^2L_X)×［イ］〔F〕。",
+      "judgement_span": "(1) 回路が共振しているとき、次式が成り立つ。(2πf)^2 L_X ×［ア］＝1。 (2) 式①を変形すると、次式が得られる。［ア］＝1/(4π^2L_X)×［イ］〔F〕",
       "error_span": "最大",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-あ"
@@ -398,7 +398,7 @@
       "slot_label": "ア",
       "choice_label": "6",
       "verdict": "incorrect",
-      "judgement_span": "(1) 回路が共振しているとき、次式が成り立つ。(2πf)^2 L_X ×［ア］＝1。 (2) 式①を変形すると、次式が得られる。［ア］＝1/(4π^2L_X)×［イ］〔F〕。",
+      "judgement_span": "(1) 回路が共振しているとき、次式が成り立つ。(2πf)^2 L_X ×［ア］＝1。 (2) 式①を変形すると、次式が得られる。［ア］＝1/(4π^2L_X)×［イ］〔F〕",
       "error_span": "C_SC_X/(C_S＋C_X)",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-あ"
@@ -407,7 +407,7 @@
       "slot_label": "ア",
       "choice_label": "7",
       "verdict": "incorrect",
-      "judgement_span": "(1) 回路が共振しているとき、次式が成り立つ。(2πf)^2 L_X ×［ア］＝1。 (2) 式①を変形すると、次式が得られる。［ア］＝1/(4π^2L_X)×［イ］〔F〕。",
+      "judgement_span": "(1) 回路が共振しているとき、次式が成り立つ。(2πf)^2 L_X ×［ア］＝1。 (2) 式①を変形すると、次式が得られる。［ア］＝1/(4π^2L_X)×［イ］〔F〕",
       "error_span": "1/f^2",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-あ"
@@ -416,7 +416,7 @@
       "slot_label": "ア",
       "choice_label": "8",
       "verdict": "incorrect",
-      "judgement_span": "(1) 回路が共振しているとき、次式が成り立つ。(2πf)^2 L_X ×［ア］＝1。 (2) 式①を変形すると、次式が得られる。［ア］＝1/(4π^2L_X)×［イ］〔F〕。",
+      "judgement_span": "(1) 回路が共振しているとき、次式が成り立つ。(2πf)^2 L_X ×［ア］＝1。 (2) 式①を変形すると、次式が得られる。［ア］＝1/(4π^2L_X)×［イ］〔F〕",
       "error_span": "AP",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-あ"
@@ -425,7 +425,7 @@
       "slot_label": "ア",
       "choice_label": "9",
       "verdict": "incorrect",
-      "judgement_span": "(1) 回路が共振しているとき、次式が成り立つ。(2πf)^2 L_X ×［ア］＝1。 (2) 式①を変形すると、次式が得られる。［ア］＝1/(4π^2L_X)×［イ］〔F〕。",
+      "judgement_span": "(1) 回路が共振しているとき、次式が成り立つ。(2πf)^2 L_X ×［ア］＝1。 (2) 式①を変形すると、次式が得られる。［ア］＝1/(4π^2L_X)×［イ］〔F〕",
       "error_span": "出力電圧",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-あ"
@@ -434,7 +434,7 @@
       "slot_label": "ア",
       "choice_label": "10",
       "verdict": "incorrect",
-      "judgement_span": "(1) 回路が共振しているとき、次式が成り立つ。(2πf)^2 L_X ×［ア］＝1。 (2) 式①を変形すると、次式が得られる。［ア］＝1/(4π^2L_X)×［イ］〔F〕。",
+      "judgement_span": "(1) 回路が共振しているとき、次式が成り立つ。(2πf)^2 L_X ×［ア］＝1。 (2) 式①を変形すると、次式が得られる。［ア］＝1/(4π^2L_X)×［イ］〔F〕",
       "error_span": "最小",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-あ"
@@ -443,7 +443,7 @@
       "slot_label": "イ",
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "(2) ［ア］＝1/(4π^2L_X)×［イ］〔F〕。 (3) 式②の1/(4π^2L_X)は定数であるから、C_Sを横軸に、［イ］を縦軸にしてグラフを描くと、図2の直線ABとなる。 (5) ［イ］とC_Sの値を求めて図2のグラフを描く。",
+      "judgement_span": "(2) ［ア］＝1/(4π^2L_X)×［イ］〔F〕。 (3) 式②の1/(4π^2L_X)は定数であるから、C_Sを横軸に、［イ］を縦軸にしてグラフを描くと、図2の直線ABとなる。 (5) ［イ］とC_Sの値を求めて図2のグラフを描く",
       "error_span": "(C_S＋C_X)",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-い"
@@ -452,7 +452,7 @@
       "slot_label": "イ",
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "(2) ［ア］＝1/(4π^2L_X)×［イ］〔F〕。 (3) 式②の1/(4π^2L_X)は定数であるから、C_Sを横軸に、［イ］を縦軸にしてグラフを描くと、図2の直線ABとなる。 (5) ［イ］とC_Sの値を求めて図2のグラフを描く。",
+      "judgement_span": "(2) ［ア］＝1/(4π^2L_X)×［イ］〔F〕。 (3) 式②の1/(4π^2L_X)は定数であるから、C_Sを横軸に、［イ］を縦軸にしてグラフを描くと、図2の直線ABとなる。 (5) ［イ］とC_Sの値を求めて図2のグラフを描く",
       "error_span": "f^2",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-い"
@@ -461,7 +461,7 @@
       "slot_label": "イ",
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "(2) ［ア］＝1/(4π^2L_X)×［イ］〔F〕。 (3) 式②の1/(4π^2L_X)は定数であるから、C_Sを横軸に、［イ］を縦軸にしてグラフを描くと、図2の直線ABとなる。 (5) ［イ］とC_Sの値を求めて図2のグラフを描く。",
+      "judgement_span": "(2) ［ア］＝1/(4π^2L_X)×［イ］〔F〕。 (3) 式②の1/(4π^2L_X)は定数であるから、C_Sを横軸に、［イ］を縦軸にしてグラフを描くと、図2の直線ABとなる。 (5) ［イ］とC_Sの値を求めて図2のグラフを描く",
       "error_span": "OP",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-い"
@@ -470,7 +470,7 @@
       "slot_label": "イ",
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "(2) ［ア］＝1/(4π^2L_X)×［イ］〔F〕。 (3) 式②の1/(4π^2L_X)は定数であるから、C_Sを横軸に、［イ］を縦軸にしてグラフを描くと、図2の直線ABとなる。 (5) ［イ］とC_Sの値を求めて図2のグラフを描く。",
+      "judgement_span": "(2) ［ア］＝1/(4π^2L_X)×［イ］〔F〕。 (3) 式②の1/(4π^2L_X)は定数であるから、C_Sを横軸に、［イ］を縦軸にしてグラフを描くと、図2の直線ABとなる。 (5) ［イ］とC_Sの値を求めて図2のグラフを描く",
       "error_span": "周波数",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-い"
@@ -479,7 +479,7 @@
       "slot_label": "イ",
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "(2) ［ア］＝1/(4π^2L_X)×［イ］〔F〕。 (3) 式②の1/(4π^2L_X)は定数であるから、C_Sを横軸に、［イ］を縦軸にしてグラフを描くと、図2の直線ABとなる。 (5) ［イ］とC_Sの値を求めて図2のグラフを描く。",
+      "judgement_span": "(2) ［ア］＝1/(4π^2L_X)×［イ］〔F〕。 (3) 式②の1/(4π^2L_X)は定数であるから、C_Sを横軸に、［イ］を縦軸にしてグラフを描くと、図2の直線ABとなる。 (5) ［イ］とC_Sの値を求めて図2のグラフを描く",
       "error_span": "最大",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-い"
@@ -488,7 +488,7 @@
       "slot_label": "イ",
       "choice_label": "6",
       "verdict": "incorrect",
-      "judgement_span": "(2) ［ア］＝1/(4π^2L_X)×［イ］〔F〕。 (3) 式②の1/(4π^2L_X)は定数であるから、C_Sを横軸に、［イ］を縦軸にしてグラフを描くと、図2の直線ABとなる。 (5) ［イ］とC_Sの値を求めて図2のグラフを描く。",
+      "judgement_span": "(2) ［ア］＝1/(4π^2L_X)×［イ］〔F〕。 (3) 式②の1/(4π^2L_X)は定数であるから、C_Sを横軸に、［イ］を縦軸にしてグラフを描くと、図2の直線ABとなる。 (5) ［イ］とC_Sの値を求めて図2のグラフを描く",
       "error_span": "C_SC_X/(C_S＋C_X)",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-い"
@@ -497,7 +497,7 @@
       "slot_label": "イ",
       "choice_label": "7",
       "verdict": "correct",
-      "judgement_span": "(2) ［ア］＝1/(4π^2L_X)×［イ］〔F〕。 (3) 式②の1/(4π^2L_X)は定数であるから、C_Sを横軸に、［イ］を縦軸にしてグラフを描くと、図2の直線ABとなる。 (5) ［イ］とC_Sの値を求めて図2のグラフを描く。",
+      "judgement_span": "(2) ［ア］＝1/(4π^2L_X)×［イ］〔F〕。 (3) 式②の1/(4π^2L_X)は定数であるから、C_Sを横軸に、［イ］を縦軸にしてグラフを描くと、図2の直線ABとなる。 (5) ［イ］とC_Sの値を求めて図2のグラフを描く",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-い"
@@ -506,7 +506,7 @@
       "slot_label": "イ",
       "choice_label": "8",
       "verdict": "incorrect",
-      "judgement_span": "(2) ［ア］＝1/(4π^2L_X)×［イ］〔F〕。 (3) 式②の1/(4π^2L_X)は定数であるから、C_Sを横軸に、［イ］を縦軸にしてグラフを描くと、図2の直線ABとなる。 (5) ［イ］とC_Sの値を求めて図2のグラフを描く。",
+      "judgement_span": "(2) ［ア］＝1/(4π^2L_X)×［イ］〔F〕。 (3) 式②の1/(4π^2L_X)は定数であるから、C_Sを横軸に、［イ］を縦軸にしてグラフを描くと、図2の直線ABとなる。 (5) ［イ］とC_Sの値を求めて図2のグラフを描く",
       "error_span": "AP",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-い"
@@ -515,7 +515,7 @@
       "slot_label": "イ",
       "choice_label": "9",
       "verdict": "incorrect",
-      "judgement_span": "(2) ［ア］＝1/(4π^2L_X)×［イ］〔F〕。 (3) 式②の1/(4π^2L_X)は定数であるから、C_Sを横軸に、［イ］を縦軸にしてグラフを描くと、図2の直線ABとなる。 (5) ［イ］とC_Sの値を求めて図2のグラフを描く。",
+      "judgement_span": "(2) ［ア］＝1/(4π^2L_X)×［イ］〔F〕。 (3) 式②の1/(4π^2L_X)は定数であるから、C_Sを横軸に、［イ］を縦軸にしてグラフを描くと、図2の直線ABとなる。 (5) ［イ］とC_Sの値を求めて図2のグラフを描く",
       "error_span": "出力電圧",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-い"
@@ -524,7 +524,7 @@
       "slot_label": "イ",
       "choice_label": "10",
       "verdict": "incorrect",
-      "judgement_span": "(2) ［ア］＝1/(4π^2L_X)×［イ］〔F〕。 (3) 式②の1/(4π^2L_X)は定数であるから、C_Sを横軸に、［イ］を縦軸にしてグラフを描くと、図2の直線ABとなる。 (5) ［イ］とC_Sの値を求めて図2のグラフを描く。",
+      "judgement_span": "(2) ［ア］＝1/(4π^2L_X)×［イ］〔F〕。 (3) 式②の1/(4π^2L_X)は定数であるから、C_Sを横軸に、［イ］を縦軸にしてグラフを描くと、図2の直線ABとなる。 (5) ［イ］とC_Sの値を求めて図2のグラフを描く",
       "error_span": "最小",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-い"
@@ -533,7 +533,7 @@
       "slot_label": "ウ",
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "(4) 図2において、直線ABを延長し、横軸との交点をPとすると、［ウ］の長さが、分布容量C_Xを表す。 (5) グラフの［ウ］からC_Xを求める。",
+      "judgement_span": "(4) 図2において、直線ABを延長し、横軸との交点をPとすると、［ウ］の長さが、分布容量C_Xを表す。 (5) グラフの［ウ］からC_Xを求める",
       "error_span": "(C_S＋C_X)",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-う"
@@ -542,7 +542,7 @@
       "slot_label": "ウ",
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "(4) 図2において、直線ABを延長し、横軸との交点をPとすると、［ウ］の長さが、分布容量C_Xを表す。 (5) グラフの［ウ］からC_Xを求める。",
+      "judgement_span": "(4) 図2において、直線ABを延長し、横軸との交点をPとすると、［ウ］の長さが、分布容量C_Xを表す。 (5) グラフの［ウ］からC_Xを求める",
       "error_span": "f^2",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-う"
@@ -551,7 +551,7 @@
       "slot_label": "ウ",
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "(4) 図2において、直線ABを延長し、横軸との交点をPとすると、［ウ］の長さが、分布容量C_Xを表す。 (5) グラフの［ウ］からC_Xを求める。",
+      "judgement_span": "(4) 図2において、直線ABを延長し、横軸との交点をPとすると、［ウ］の長さが、分布容量C_Xを表す。 (5) グラフの［ウ］からC_Xを求める",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-う"
@@ -560,7 +560,7 @@
       "slot_label": "ウ",
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "(4) 図2において、直線ABを延長し、横軸との交点をPとすると、［ウ］の長さが、分布容量C_Xを表す。 (5) グラフの［ウ］からC_Xを求める。",
+      "judgement_span": "(4) 図2において、直線ABを延長し、横軸との交点をPとすると、［ウ］の長さが、分布容量C_Xを表す。 (5) グラフの［ウ］からC_Xを求める",
       "error_span": "周波数",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-う"
@@ -569,7 +569,7 @@
       "slot_label": "ウ",
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "(4) 図2において、直線ABを延長し、横軸との交点をPとすると、［ウ］の長さが、分布容量C_Xを表す。 (5) グラフの［ウ］からC_Xを求める。",
+      "judgement_span": "(4) 図2において、直線ABを延長し、横軸との交点をPとすると、［ウ］の長さが、分布容量C_Xを表す。 (5) グラフの［ウ］からC_Xを求める",
       "error_span": "最大",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-う"
@@ -578,7 +578,7 @@
       "slot_label": "ウ",
       "choice_label": "6",
       "verdict": "incorrect",
-      "judgement_span": "(4) 図2において、直線ABを延長し、横軸との交点をPとすると、［ウ］の長さが、分布容量C_Xを表す。 (5) グラフの［ウ］からC_Xを求める。",
+      "judgement_span": "(4) 図2において、直線ABを延長し、横軸との交点をPとすると、［ウ］の長さが、分布容量C_Xを表す。 (5) グラフの［ウ］からC_Xを求める",
       "error_span": "C_SC_X/(C_S＋C_X)",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-う"
@@ -587,7 +587,7 @@
       "slot_label": "ウ",
       "choice_label": "7",
       "verdict": "incorrect",
-      "judgement_span": "(4) 図2において、直線ABを延長し、横軸との交点をPとすると、［ウ］の長さが、分布容量C_Xを表す。 (5) グラフの［ウ］からC_Xを求める。",
+      "judgement_span": "(4) 図2において、直線ABを延長し、横軸との交点をPとすると、［ウ］の長さが、分布容量C_Xを表す。 (5) グラフの［ウ］からC_Xを求める",
       "error_span": "1/f^2",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-う"
@@ -596,7 +596,7 @@
       "slot_label": "ウ",
       "choice_label": "8",
       "verdict": "incorrect",
-      "judgement_span": "(4) 図2において、直線ABを延長し、横軸との交点をPとすると、［ウ］の長さが、分布容量C_Xを表す。 (5) グラフの［ウ］からC_Xを求める。",
+      "judgement_span": "(4) 図2において、直線ABを延長し、横軸との交点をPとすると、［ウ］の長さが、分布容量C_Xを表す。 (5) グラフの［ウ］からC_Xを求める",
       "error_span": "AP",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-う"
@@ -605,7 +605,7 @@
       "slot_label": "ウ",
       "choice_label": "9",
       "verdict": "incorrect",
-      "judgement_span": "(4) 図2において、直線ABを延長し、横軸との交点をPとすると、［ウ］の長さが、分布容量C_Xを表す。 (5) グラフの［ウ］からC_Xを求める。",
+      "judgement_span": "(4) 図2において、直線ABを延長し、横軸との交点をPとすると、［ウ］の長さが、分布容量C_Xを表す。 (5) グラフの［ウ］からC_Xを求める",
       "error_span": "出力電圧",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-う"
@@ -614,7 +614,7 @@
       "slot_label": "ウ",
       "choice_label": "10",
       "verdict": "incorrect",
-      "judgement_span": "(4) 図2において、直線ABを延長し、横軸との交点をPとすると、［ウ］の長さが、分布容量C_Xを表す。 (5) グラフの［ウ］からC_Xを求める。",
+      "judgement_span": "(4) 図2において、直線ABを延長し、横軸との交点をPとすると、［ウ］の長さが、分布容量C_Xを表す。 (5) グラフの［ウ］からC_Xを求める",
       "error_span": "最小",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-う"
@@ -623,7 +623,7 @@
       "slot_label": "エ",
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "(5) 測定では、発振器の［エ］を変えてそのつど交流電流計Aが［オ］になるようにC_Sを調節する。",
+      "judgement_span": "(5) 測定では、発振器の［エ］を変えてそのつど交流電流計Aが［オ］になるようにC_Sを調節する",
       "error_span": "(C_S＋C_X)",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-え"
@@ -632,7 +632,7 @@
       "slot_label": "エ",
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "(5) 測定では、発振器の［エ］を変えてそのつど交流電流計Aが［オ］になるようにC_Sを調節する。",
+      "judgement_span": "(5) 測定では、発振器の［エ］を変えてそのつど交流電流計Aが［オ］になるようにC_Sを調節する",
       "error_span": "f^2",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-え"
@@ -641,7 +641,7 @@
       "slot_label": "エ",
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "(5) 測定では、発振器の［エ］を変えてそのつど交流電流計Aが［オ］になるようにC_Sを調節する。",
+      "judgement_span": "(5) 測定では、発振器の［エ］を変えてそのつど交流電流計Aが［オ］になるようにC_Sを調節する",
       "error_span": "OP",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-え"
@@ -650,7 +650,7 @@
       "slot_label": "エ",
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "(5) 測定では、発振器の［エ］を変えてそのつど交流電流計Aが［オ］になるようにC_Sを調節する。",
+      "judgement_span": "(5) 測定では、発振器の［エ］を変えてそのつど交流電流計Aが［オ］になるようにC_Sを調節する",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-え"
@@ -659,7 +659,7 @@
       "slot_label": "エ",
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "(5) 測定では、発振器の［エ］を変えてそのつど交流電流計Aが［オ］になるようにC_Sを調節する。",
+      "judgement_span": "(5) 測定では、発振器の［エ］を変えてそのつど交流電流計Aが［オ］になるようにC_Sを調節する",
       "error_span": "最大",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-え"
@@ -668,7 +668,7 @@
       "slot_label": "エ",
       "choice_label": "6",
       "verdict": "incorrect",
-      "judgement_span": "(5) 測定では、発振器の［エ］を変えてそのつど交流電流計Aが［オ］になるようにC_Sを調節する。",
+      "judgement_span": "(5) 測定では、発振器の［エ］を変えてそのつど交流電流計Aが［オ］になるようにC_Sを調節する",
       "error_span": "C_SC_X/(C_S＋C_X)",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-え"
@@ -677,7 +677,7 @@
       "slot_label": "エ",
       "choice_label": "7",
       "verdict": "incorrect",
-      "judgement_span": "(5) 測定では、発振器の［エ］を変えてそのつど交流電流計Aが［オ］になるようにC_Sを調節する。",
+      "judgement_span": "(5) 測定では、発振器の［エ］を変えてそのつど交流電流計Aが［オ］になるようにC_Sを調節する",
       "error_span": "1/f^2",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-え"
@@ -686,7 +686,7 @@
       "slot_label": "エ",
       "choice_label": "8",
       "verdict": "incorrect",
-      "judgement_span": "(5) 測定では、発振器の［エ］を変えてそのつど交流電流計Aが［オ］になるようにC_Sを調節する。",
+      "judgement_span": "(5) 測定では、発振器の［エ］を変えてそのつど交流電流計Aが［オ］になるようにC_Sを調節する",
       "error_span": "AP",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-え"
@@ -695,7 +695,7 @@
       "slot_label": "エ",
       "choice_label": "9",
       "verdict": "incorrect",
-      "judgement_span": "(5) 測定では、発振器の［エ］を変えてそのつど交流電流計Aが［オ］になるようにC_Sを調節する。",
+      "judgement_span": "(5) 測定では、発振器の［エ］を変えてそのつど交流電流計Aが［オ］になるようにC_Sを調節する",
       "error_span": "出力電圧",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-え"
@@ -704,7 +704,7 @@
       "slot_label": "エ",
       "choice_label": "10",
       "verdict": "incorrect",
-      "judgement_span": "(5) 測定では、発振器の［エ］を変えてそのつど交流電流計Aが［オ］になるようにC_Sを調節する。",
+      "judgement_span": "(5) 測定では、発振器の［エ］を変えてそのつど交流電流計Aが［オ］になるようにC_Sを調節する",
       "error_span": "最小",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-え"
@@ -713,7 +713,7 @@
       "slot_label": "オ",
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "(5) 発振器の［エ］を変えてそのつど交流電流計Aが［オ］になるようにC_Sを調節して、［イ］とC_Sの値を求めて図2のグラフを描き、グラフの［ウ］からC_Xを求める。",
+      "judgement_span": "(5) 発振器の［エ］を変えてそのつど交流電流計Aが［オ］になるようにC_Sを調節して、［イ］とC_Sの値を求めて図2のグラフを描き、グラフの［ウ］からC_Xを求める",
       "error_span": "(C_S＋C_X)",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-お"
@@ -722,7 +722,7 @@
       "slot_label": "オ",
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "(5) 発振器の［エ］を変えてそのつど交流電流計Aが［オ］になるようにC_Sを調節して、［イ］とC_Sの値を求めて図2のグラフを描き、グラフの［ウ］からC_Xを求める。",
+      "judgement_span": "(5) 発振器の［エ］を変えてそのつど交流電流計Aが［オ］になるようにC_Sを調節して、［イ］とC_Sの値を求めて図2のグラフを描き、グラフの［ウ］からC_Xを求める",
       "error_span": "f^2",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-お"
@@ -731,7 +731,7 @@
       "slot_label": "オ",
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "(5) 発振器の［エ］を変えてそのつど交流電流計Aが［オ］になるようにC_Sを調節して、［イ］とC_Sの値を求めて図2のグラフを描き、グラフの［ウ］からC_Xを求める。",
+      "judgement_span": "(5) 発振器の［エ］を変えてそのつど交流電流計Aが［オ］になるようにC_Sを調節して、［イ］とC_Sの値を求めて図2のグラフを描き、グラフの［ウ］からC_Xを求める",
       "error_span": "OP",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-お"
@@ -740,7 +740,7 @@
       "slot_label": "オ",
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "(5) 発振器の［エ］を変えてそのつど交流電流計Aが［オ］になるようにC_Sを調節して、［イ］とC_Sの値を求めて図2のグラフを描き、グラフの［ウ］からC_Xを求める。",
+      "judgement_span": "(5) 発振器の［エ］を変えてそのつど交流電流計Aが［オ］になるようにC_Sを調節して、［イ］とC_Sの値を求めて図2のグラフを描き、グラフの［ウ］からC_Xを求める",
       "error_span": "周波数",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-お"
@@ -749,7 +749,7 @@
       "slot_label": "オ",
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "(5) 発振器の［エ］を変えてそのつど交流電流計Aが［オ］になるようにC_Sを調節して、［イ］とC_Sの値を求めて図2のグラフを描き、グラフの［ウ］からC_Xを求める。",
+      "judgement_span": "(5) 発振器の［エ］を変えてそのつど交流電流計Aが［オ］になるようにC_Sを調節して、［イ］とC_Sの値を求めて図2のグラフを描き、グラフの［ウ］からC_Xを求める",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-お"
@@ -758,7 +758,7 @@
       "slot_label": "オ",
       "choice_label": "6",
       "verdict": "incorrect",
-      "judgement_span": "(5) 発振器の［エ］を変えてそのつど交流電流計Aが［オ］になるようにC_Sを調節して、［イ］とC_Sの値を求めて図2のグラフを描き、グラフの［ウ］からC_Xを求める。",
+      "judgement_span": "(5) 発振器の［エ］を変えてそのつど交流電流計Aが［オ］になるようにC_Sを調節して、［イ］とC_Sの値を求めて図2のグラフを描き、グラフの［ウ］からC_Xを求める",
       "error_span": "C_SC_X/(C_S＋C_X)",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-お"
@@ -767,7 +767,7 @@
       "slot_label": "オ",
       "choice_label": "7",
       "verdict": "incorrect",
-      "judgement_span": "(5) 発振器の［エ］を変えてそのつど交流電流計Aが［オ］になるようにC_Sを調節して、［イ］とC_Sの値を求めて図2のグラフを描き、グラフの［ウ］からC_Xを求める。",
+      "judgement_span": "(5) 発振器の［エ］を変えてそのつど交流電流計Aが［オ］になるようにC_Sを調節して、［イ］とC_Sの値を求めて図2のグラフを描き、グラフの［ウ］からC_Xを求める",
       "error_span": "1/f^2",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-お"
@@ -776,7 +776,7 @@
       "slot_label": "オ",
       "choice_label": "8",
       "verdict": "incorrect",
-      "judgement_span": "(5) 発振器の［エ］を変えてそのつど交流電流計Aが［オ］になるようにC_Sを調節して、［イ］とC_Sの値を求めて図2のグラフを描き、グラフの［ウ］からC_Xを求める。",
+      "judgement_span": "(5) 発振器の［エ］を変えてそのつど交流電流計Aが［オ］になるようにC_Sを調節して、［イ］とC_Sの値を求めて図2のグラフを描き、グラフの［ウ］からC_Xを求める",
       "error_span": "AP",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-お"
@@ -785,7 +785,7 @@
       "slot_label": "オ",
       "choice_label": "9",
       "verdict": "incorrect",
-      "judgement_span": "(5) 発振器の［エ］を変えてそのつど交流電流計Aが［オ］になるようにC_Sを調節して、［イ］とC_Sの値を求めて図2のグラフを描き、グラフの［ウ］からC_Xを求める。",
+      "judgement_span": "(5) 発振器の［エ］を変えてそのつど交流電流計Aが［オ］になるようにC_Sを調節して、［イ］とC_Sの値を求めて図2のグラフを描き、グラフの［ウ］からC_Xを求める",
       "error_span": "出力電圧",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-お"
@@ -794,7 +794,7 @@
       "slot_label": "オ",
       "choice_label": "10",
       "verdict": "incorrect",
-      "judgement_span": "(5) 発振器の［エ］を変えてそのつど交流電流計Aが［オ］になるようにC_Sを調節して、［イ］とC_Sの値を求めて図2のグラフを描き、グラフの［ウ］からC_Xを求める。",
+      "judgement_span": "(5) 発振器の［エ］を変えてそのつど交流電流計Aが［オ］になるようにC_Sを調節して、［イ］とC_Sの値を求めて図2のグラフを描き、グラフの［ウ］からC_Xを求める",
       "error_span": "最小",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-お"
@@ -997,6 +997,39 @@
       "literal": "O",
       "meaning": "英字または略記",
       "reading": "オー"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/questions/riku-tech2/2026-07-kiso-q25-p01.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-あ",
+        "reason-い",
+        "reason-う",
+        "reason-え",
+        "reason-お"
+      ],
+      "kind": "steps",
+      "title": "分布容量を共振で測る",
+      "rows": [
+        [
+          "条件",
+          "周波数を変える"
+        ],
+        [
+          "測定",
+          "電流計が最大の容量を記録"
+        ],
+        [
+          "グラフ",
+          "横軸の切片が−CX"
+        ]
+      ]
     }
   ]
 }

@@ -233,7 +233,7 @@
       "id": "reveal-あ",
       "role": "reveal",
       "source_ref": "choices[6]",
-      "say": "空欄あの正解は6番。3。",
+      "say": "空欄あは6番。内部抵抗は3オームです。",
       "transform_codes": [
         "label"
       ],
@@ -243,7 +243,7 @@
       "id": "reveal-い",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "空欄いの正解は2番。1。",
+      "say": "空欄いは2番。電源間の電流は1アンペアです。",
       "transform_codes": [
         "label"
       ],
@@ -253,7 +253,7 @@
       "id": "reveal-う",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "空欄うの正解は3番。12。",
+      "say": "空欄うは3番。開放電圧は12ボルトです。",
       "transform_codes": [
         "label"
       ],
@@ -263,7 +263,7 @@
       "id": "reveal-え",
       "role": "reveal",
       "source_ref": "choices[9]",
-      "say": "空欄えの正解は9番。21。",
+      "say": "空欄えは9番。内部抵抗と負荷抵抗の和です。",
       "transform_codes": [
         "label"
       ],
@@ -273,7 +273,7 @@
       "id": "reveal-お",
       "role": "reveal",
       "source_ref": "choices[10]",
-      "say": "空欄おの正解は10番。0.5。",
+      "say": "空欄おは10番。負荷電流は0.5アンペアです。",
       "transform_codes": [
         "label"
       ],
@@ -283,7 +283,7 @@
       "id": "reason-あ",
       "role": "reason",
       "source_ref": "choices[6]",
-      "say": "空欄あ。電圧源を内部抵抗0の短絡に置き換えると、端子エービーから見たアール下付き1とアール下付き2は並列になる。したがってアール下付きエービーイコール6かける6割る括弧開き、6たす6、括弧閉じイコール3オームです。",
+      "say": "あは端子から見た電源側の抵抗です。抵抗は各6オーム、電源は18と6ボルト、負荷は21オームです。理想電源を短絡すると6オームが並列で3オームです。",
       "transform_codes": [
         "format",
         "formula",
@@ -296,7 +296,7 @@
       "id": "reason-い",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "空欄い。図2では二つの電源の電圧差が18ひく6イコール12ボルト、閉回路の抵抗がアール下付き1たすアール下付き2イコール12オームなので、アイイコール12割る12イコール1アンペアです。",
+      "say": "いは負荷を外したときの電源間の電流です。電源の差12ボルトを、直列の合計12オームで割ると1アンペアです。",
       "transform_codes": [
         "formula",
         "label",
@@ -308,7 +308,7 @@
       "id": "reason-う",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "空欄う。端子電圧はブイ下付き1側から求めるとブイイコールブイ下付き1ひくアイアール下付き1イコール18ひく1かける6イコール12ボルトです。ブイ下付き2側でもブイイコールブイ下付き2たすアイアール下付き2イコール6たす1かける6イコール12ボルトとなります。",
+      "say": "うは端子を開いたときの電圧です。18ボルトから6オームで落ちる6ボルトを引くと12ボルトです。",
       "transform_codes": [
         "formula",
         "label",
@@ -320,7 +320,7 @@
       "id": "reason-え",
       "role": "reason",
       "source_ref": "choices[9]",
-      "say": "空欄え。エスダブリューをオンにすると、テブナン等価回路のアール下付きエービーと負荷抵抗アール下付き0が直列になるため、分母はアール下付きエービープラスアール下付き0です。アール下付き0イコール21オームなので21を入れる。",
+      "say": "えは負荷をつないだ後の電流の分母です。等価な内部抵抗3と負荷21を直列として足します。",
       "transform_codes": [
         "format",
         "formula",
@@ -334,7 +334,7 @@
       "id": "reason-お",
       "role": "reason",
       "source_ref": "choices[10]",
-      "say": "空欄お。アイ下付き0イコールブイ割る括弧開き、アール下付きエービープラスアール下付き0、括弧閉じイコール12割る括弧開き、3たす21、括弧閉じイコール12割る24イコール0.5アンペアです。",
+      "say": "おは負荷電流です。12ボルトを24オームで割って0.5アンペアです。",
       "transform_codes": [
         "format",
         "formula",
@@ -347,7 +347,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "正答は、空欄あが6番、空欄いが2番、空欄うが3番、空欄えが9番、空欄おが10番です。",
+      "say": "端子の外から見れば、複雑な電源側を電圧源1つと抵抗1つに置き換えられます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -357,7 +357,7 @@
       "slot_label": "ア",
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "(1) SWを断(OFF)にしたとき、端子abから電源側を見た合成抵抗R_abは、R_ab＝［ア］〔Ω〕である。",
+      "judgement_span": "(1) SWを断(OFF)にしたとき、端子abから電源側を見た合成抵抗R_abは、R_ab＝［ア］〔Ω〕である",
       "error_span": "2",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-あ"
@@ -366,7 +366,7 @@
       "slot_label": "ア",
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "(1) SWを断(OFF)にしたとき、端子abから電源側を見た合成抵抗R_abは、R_ab＝［ア］〔Ω〕である。",
+      "judgement_span": "(1) SWを断(OFF)にしたとき、端子abから電源側を見た合成抵抗R_abは、R_ab＝［ア］〔Ω〕である",
       "error_span": "1",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-あ"
@@ -375,7 +375,7 @@
       "slot_label": "ア",
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "(1) SWを断(OFF)にしたとき、端子abから電源側を見た合成抵抗R_abは、R_ab＝［ア］〔Ω〕である。",
+      "judgement_span": "(1) SWを断(OFF)にしたとき、端子abから電源側を見た合成抵抗R_abは、R_ab＝［ア］〔Ω〕である",
       "error_span": "12",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-あ"
@@ -384,7 +384,7 @@
       "slot_label": "ア",
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "(1) SWを断(OFF)にしたとき、端子abから電源側を見た合成抵抗R_abは、R_ab＝［ア］〔Ω〕である。",
+      "judgement_span": "(1) SWを断(OFF)にしたとき、端子abから電源側を見た合成抵抗R_abは、R_ab＝［ア］〔Ω〕である",
       "error_span": "7",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-あ"
@@ -393,7 +393,7 @@
       "slot_label": "ア",
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "(1) SWを断(OFF)にしたとき、端子abから電源側を見た合成抵抗R_abは、R_ab＝［ア］〔Ω〕である。",
+      "judgement_span": "(1) SWを断(OFF)にしたとき、端子abから電源側を見た合成抵抗R_abは、R_ab＝［ア］〔Ω〕である",
       "error_span": "0.25",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-あ"
@@ -402,7 +402,7 @@
       "slot_label": "ア",
       "choice_label": "6",
       "verdict": "correct",
-      "judgement_span": "(1) SWを断(OFF)にしたとき、端子abから電源側を見た合成抵抗R_abは、R_ab＝［ア］〔Ω〕である。",
+      "judgement_span": "(1) SWを断(OFF)にしたとき、端子abから電源側を見た合成抵抗R_abは、R_ab＝［ア］〔Ω〕である",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-あ"
@@ -411,7 +411,7 @@
       "slot_label": "ア",
       "choice_label": "7",
       "verdict": "incorrect",
-      "judgement_span": "(1) SWを断(OFF)にしたとき、端子abから電源側を見た合成抵抗R_abは、R_ab＝［ア］〔Ω〕である。",
+      "judgement_span": "(1) SWを断(OFF)にしたとき、端子abから電源側を見た合成抵抗R_abは、R_ab＝［ア］〔Ω〕である",
       "error_span": "5",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-あ"
@@ -420,7 +420,7 @@
       "slot_label": "ア",
       "choice_label": "8",
       "verdict": "incorrect",
-      "judgement_span": "(1) SWを断(OFF)にしたとき、端子abから電源側を見た合成抵抗R_abは、R_ab＝［ア］〔Ω〕である。",
+      "judgement_span": "(1) SWを断(OFF)にしたとき、端子abから電源側を見た合成抵抗R_abは、R_ab＝［ア］〔Ω〕である",
       "error_span": "11",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-あ"
@@ -429,7 +429,7 @@
       "slot_label": "ア",
       "choice_label": "9",
       "verdict": "incorrect",
-      "judgement_span": "(1) SWを断(OFF)にしたとき、端子abから電源側を見た合成抵抗R_abは、R_ab＝［ア］〔Ω〕である。",
+      "judgement_span": "(1) SWを断(OFF)にしたとき、端子abから電源側を見た合成抵抗R_abは、R_ab＝［ア］〔Ω〕である",
       "error_span": "21",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-あ"
@@ -438,7 +438,7 @@
       "slot_label": "ア",
       "choice_label": "10",
       "verdict": "incorrect",
-      "judgement_span": "(1) SWを断(OFF)にしたとき、端子abから電源側を見た合成抵抗R_abは、R_ab＝［ア］〔Ω〕である。",
+      "judgement_span": "(1) SWを断(OFF)にしたとき、端子abから電源側を見た合成抵抗R_abは、R_ab＝［ア］〔Ω〕である",
       "error_span": "0.5",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-あ"
@@ -447,7 +447,7 @@
       "slot_label": "イ",
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "(2) SWを断(OFF)にしたとき、端子ab間の電圧は、図2の電圧Vである。図2の回路に流れる電流Iは、I＝［イ］〔A〕である。",
+      "judgement_span": "(2) SWを断(OFF)にしたとき、端子ab間の電圧は、図2の電圧Vである。図2の回路に流れる電流Iは、I＝［イ］〔A〕である",
       "error_span": "2",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-い"
@@ -456,7 +456,7 @@
       "slot_label": "イ",
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "(2) SWを断(OFF)にしたとき、端子ab間の電圧は、図2の電圧Vである。図2の回路に流れる電流Iは、I＝［イ］〔A〕である。",
+      "judgement_span": "(2) SWを断(OFF)にしたとき、端子ab間の電圧は、図2の電圧Vである。図2の回路に流れる電流Iは、I＝［イ］〔A〕である",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-い"
@@ -465,7 +465,7 @@
       "slot_label": "イ",
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "(2) SWを断(OFF)にしたとき、端子ab間の電圧は、図2の電圧Vである。図2の回路に流れる電流Iは、I＝［イ］〔A〕である。",
+      "judgement_span": "(2) SWを断(OFF)にしたとき、端子ab間の電圧は、図2の電圧Vである。図2の回路に流れる電流Iは、I＝［イ］〔A〕である",
       "error_span": "12",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-い"
@@ -474,7 +474,7 @@
       "slot_label": "イ",
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "(2) SWを断(OFF)にしたとき、端子ab間の電圧は、図2の電圧Vである。図2の回路に流れる電流Iは、I＝［イ］〔A〕である。",
+      "judgement_span": "(2) SWを断(OFF)にしたとき、端子ab間の電圧は、図2の電圧Vである。図2の回路に流れる電流Iは、I＝［イ］〔A〕である",
       "error_span": "7",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-い"
@@ -483,7 +483,7 @@
       "slot_label": "イ",
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "(2) SWを断(OFF)にしたとき、端子ab間の電圧は、図2の電圧Vである。図2の回路に流れる電流Iは、I＝［イ］〔A〕である。",
+      "judgement_span": "(2) SWを断(OFF)にしたとき、端子ab間の電圧は、図2の電圧Vである。図2の回路に流れる電流Iは、I＝［イ］〔A〕である",
       "error_span": "0.25",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-い"
@@ -492,7 +492,7 @@
       "slot_label": "イ",
       "choice_label": "6",
       "verdict": "incorrect",
-      "judgement_span": "(2) SWを断(OFF)にしたとき、端子ab間の電圧は、図2の電圧Vである。図2の回路に流れる電流Iは、I＝［イ］〔A〕である。",
+      "judgement_span": "(2) SWを断(OFF)にしたとき、端子ab間の電圧は、図2の電圧Vである。図2の回路に流れる電流Iは、I＝［イ］〔A〕である",
       "error_span": "3",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-い"
@@ -501,7 +501,7 @@
       "slot_label": "イ",
       "choice_label": "7",
       "verdict": "incorrect",
-      "judgement_span": "(2) SWを断(OFF)にしたとき、端子ab間の電圧は、図2の電圧Vである。図2の回路に流れる電流Iは、I＝［イ］〔A〕である。",
+      "judgement_span": "(2) SWを断(OFF)にしたとき、端子ab間の電圧は、図2の電圧Vである。図2の回路に流れる電流Iは、I＝［イ］〔A〕である",
       "error_span": "5",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-い"
@@ -510,7 +510,7 @@
       "slot_label": "イ",
       "choice_label": "8",
       "verdict": "incorrect",
-      "judgement_span": "(2) SWを断(OFF)にしたとき、端子ab間の電圧は、図2の電圧Vである。図2の回路に流れる電流Iは、I＝［イ］〔A〕である。",
+      "judgement_span": "(2) SWを断(OFF)にしたとき、端子ab間の電圧は、図2の電圧Vである。図2の回路に流れる電流Iは、I＝［イ］〔A〕である",
       "error_span": "11",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-い"
@@ -519,7 +519,7 @@
       "slot_label": "イ",
       "choice_label": "9",
       "verdict": "incorrect",
-      "judgement_span": "(2) SWを断(OFF)にしたとき、端子ab間の電圧は、図2の電圧Vである。図2の回路に流れる電流Iは、I＝［イ］〔A〕である。",
+      "judgement_span": "(2) SWを断(OFF)にしたとき、端子ab間の電圧は、図2の電圧Vである。図2の回路に流れる電流Iは、I＝［イ］〔A〕である",
       "error_span": "21",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-い"
@@ -528,7 +528,7 @@
       "slot_label": "イ",
       "choice_label": "10",
       "verdict": "incorrect",
-      "judgement_span": "(2) SWを断(OFF)にしたとき、端子ab間の電圧は、図2の電圧Vである。図2の回路に流れる電流Iは、I＝［イ］〔A〕である。",
+      "judgement_span": "(2) SWを断(OFF)にしたとき、端子ab間の電圧は、図2の電圧Vである。図2の回路に流れる電流Iは、I＝［イ］〔A〕である",
       "error_span": "0.5",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-い"
@@ -537,7 +537,7 @@
       "slot_label": "ウ",
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "したがって、Vは、V＝［ウ］〔V〕である。",
+      "judgement_span": "したがって、Vは、V＝［ウ］〔V〕である",
       "error_span": "2",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-う"
@@ -546,7 +546,7 @@
       "slot_label": "ウ",
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "したがって、Vは、V＝［ウ］〔V〕である。",
+      "judgement_span": "したがって、Vは、V＝［ウ］〔V〕である",
       "error_span": "1",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-う"
@@ -555,7 +555,7 @@
       "slot_label": "ウ",
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "したがって、Vは、V＝［ウ］〔V〕である。",
+      "judgement_span": "したがって、Vは、V＝［ウ］〔V〕である",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-う"
@@ -564,7 +564,7 @@
       "slot_label": "ウ",
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "したがって、Vは、V＝［ウ］〔V〕である。",
+      "judgement_span": "したがって、Vは、V＝［ウ］〔V〕である",
       "error_span": "7",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-う"
@@ -573,7 +573,7 @@
       "slot_label": "ウ",
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "したがって、Vは、V＝［ウ］〔V〕である。",
+      "judgement_span": "したがって、Vは、V＝［ウ］〔V〕である",
       "error_span": "0.25",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-う"
@@ -582,7 +582,7 @@
       "slot_label": "ウ",
       "choice_label": "6",
       "verdict": "incorrect",
-      "judgement_span": "したがって、Vは、V＝［ウ］〔V〕である。",
+      "judgement_span": "したがって、Vは、V＝［ウ］〔V〕である",
       "error_span": "3",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-う"
@@ -591,7 +591,7 @@
       "slot_label": "ウ",
       "choice_label": "7",
       "verdict": "incorrect",
-      "judgement_span": "したがって、Vは、V＝［ウ］〔V〕である。",
+      "judgement_span": "したがって、Vは、V＝［ウ］〔V〕である",
       "error_span": "5",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-う"
@@ -600,7 +600,7 @@
       "slot_label": "ウ",
       "choice_label": "8",
       "verdict": "incorrect",
-      "judgement_span": "したがって、Vは、V＝［ウ］〔V〕である。",
+      "judgement_span": "したがって、Vは、V＝［ウ］〔V〕である",
       "error_span": "11",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-う"
@@ -609,7 +609,7 @@
       "slot_label": "ウ",
       "choice_label": "9",
       "verdict": "incorrect",
-      "judgement_span": "したがって、Vは、V＝［ウ］〔V〕である。",
+      "judgement_span": "したがって、Vは、V＝［ウ］〔V〕である",
       "error_span": "21",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-う"
@@ -618,7 +618,7 @@
       "slot_label": "ウ",
       "choice_label": "10",
       "verdict": "incorrect",
-      "judgement_span": "したがって、Vは、V＝［ウ］〔V〕である。",
+      "judgement_span": "したがって、Vは、V＝［ウ］〔V〕である",
       "error_span": "0.5",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-う"
@@ -991,6 +991,48 @@
       "literal": "(3+21)",
       "meaning": "数式・単位・記号・書面参照の読み方",
       "reading": "括弧開き、3+21、括弧閉じ"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/questions/riku-tech2/2026-07-kiso-q22-p01.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-あ",
+        "reason-い",
+        "reason-う",
+        "reason-え",
+        "reason-お"
+      ],
+      "kind": "calc",
+      "title": "電源側を等価回路で表す",
+      "rows": [
+        [
+          "内部抵抗",
+          "6 Ω ∥ 6 Ω＝3 Ω"
+        ],
+        [
+          "開放電圧",
+          "18−1×6＝12 V"
+        ],
+        [
+          "負荷電流",
+          "12/(3＋21)＝0.5 A"
+        ]
+      ],
+      "pinned_numbers": [
+        "6 Ω",
+        "18 V",
+        "6 V",
+        "21 Ω",
+        "12 V",
+        "0.5 A"
+      ],
+      "progressive": true
     }
   ]
 }

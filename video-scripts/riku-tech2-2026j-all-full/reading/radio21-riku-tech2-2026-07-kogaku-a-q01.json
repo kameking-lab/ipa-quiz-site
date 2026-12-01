@@ -132,7 +132,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エーは、パイ割る4割るビーは、6割るシーは、やすくです。",
+      "say": "答えは3番。間隔はパイの4分の1、1状態で6ビット、多値化すると誤りやすくなります。",
       "transform_codes": [
         "format",
         "formula",
@@ -144,7 +144,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "8点を2パイラジアンへ等間隔配置するとパイ割る4ラジアン、64イコール26乗より6ビット、シンボル。",
+      "say": "3番はパイの4分の1と6ビット、誤りやすくなる、の組合せです。条件は位相だけを変える8状態と、振幅も変える64状態です。",
       "transform_codes": [
         "format",
         "formula",
@@ -157,7 +157,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "信号電力を同等とした多値化で点間距離が狭くなると誤判定は起こりやすい。",
+      "say": "位相8状態を1周に均等に並べると、間隔は2パイ割る8です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -165,7 +165,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "デルタファイイコール2パイ割るエムイコール2パイ割る8イコールパイ割る4ラジアン。",
+      "say": "64通りは、0か1を6個並べた数と同じです。1状態で6ビットを運びます。",
       "transform_codes": [
         "format",
         "formula",
@@ -178,7 +178,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "情報量ビーイコールログ下付き2エム、エムイコール64でビーイコール6ビット、シンボル。",
+      "say": "電力が同じなら、点を増やすほど隣り合う点の間が詰まり、雑音で間違えやすくなります。",
       "transform_codes": [
         "format",
         "formula",
@@ -190,7 +190,7 @@
       "id": "reason-choice-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。シーは適切だが、8ピーエスケーの位相間隔は2パイ割る8イコールパイ割る4、64キューエーエムの情報量はエルオージー下付き264イコール6ビットであり、エーとビーが不適切。",
+      "say": "1番は位相間隔がパイの半分で、64状態を4ビットとします。パイの2分の1間隔なら4点、4ビットなら16状態です。",
       "transform_codes": [
         "format",
         "formula",
@@ -202,7 +202,7 @@
       "id": "reason-choice-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。8ピーエスケーはパイ割る4ラジアン間隔、64キューエーエムは6ビット、シンボルです。多値化で点間距離が狭くなると同一条件の雑音による誤りは起こりやすく、三空欄とも不適切。",
+      "say": "2番は点を増やすほど誤りにくいとします。隣の点に近いほど、雑音で見誤りやすくなります。",
       "transform_codes": [
         "format",
         "formula",
@@ -215,7 +215,7 @@
       "id": "reason-choice-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。エーとビーは適切だが、点間距離の縮小は判定余裕を減らすので、シーは、やすく、です。",
+      "say": "4番はパイの4分の1と6ビットは合います。点が密になるので誤りは増えやすいです。",
       "transform_codes": [
         "format",
         "label"
@@ -226,7 +226,7 @@
       "id": "reason-choice-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。エーとシーは適切だが、4ビットで識別できるのは24乗イコール16通りであり、64信号点を表すには6ビットが必要。",
+      "say": "5番の4ビットでは16通りです。64通りには6ビット要ります。",
       "transform_codes": [
         "formula",
         "label"
@@ -237,7 +237,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "雑音、ひずみによる変位が判定境界を越えやすくなるため、多値化の誤り耐性は同一電力などの条件下で低くなります。",
+      "say": "状態を増やすと一度に多く送れます。信号点が近づくため雑音には弱くなります。",
       "transform_codes": [
         "format"
       ],
@@ -250,7 +250,7 @@
       "verdict": "incorrect",
       "judgement_span": "A：π/2／B：4／C：やすく",
       "error_span": "A：π/2／B：4／C：やすく",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-1"
     },
     {
@@ -258,7 +258,7 @@
       "verdict": "incorrect",
       "judgement_span": "A：π/2／B：4／C：難く",
       "error_span": "A：π/2／B：4／C：難く",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-2"
     },
     {
@@ -274,7 +274,7 @@
       "verdict": "incorrect",
       "judgement_span": "A：π/4／B：6／C：難く",
       "error_span": "A：π/4／B：6／C：難く",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-4"
     },
     {
@@ -282,7 +282,7 @@
       "verdict": "incorrect",
       "judgement_span": "A：π/4／B：4／C：やすく",
       "error_span": "A：π/4／B：4／C：やすく",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-5"
     }
   ],
@@ -436,6 +436,39 @@
       "literal": "・",
       "meaning": "区切りの表記",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "calc",
+      "title": "変調方式の状態数",
+      "rows": [
+        [
+          "8PSKの角度",
+          "2π/8＝π/4 rad"
+        ],
+        [
+          "64QAMの情報量",
+          "2⁶＝64なので6ビット"
+        ],
+        [
+          "同じ電力で多値化",
+          "隣接点が近づく"
+        ]
+      ],
+      "pinned_numbers": [
+        "8状態",
+        "64状態",
+        "π/4 rad",
+        "6 bit"
+      ],
+      "progressive": true
     }
   ]
 }

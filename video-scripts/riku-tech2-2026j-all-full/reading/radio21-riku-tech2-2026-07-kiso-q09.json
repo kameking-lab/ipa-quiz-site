@@ -156,7 +156,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。パイ割る2ラジアンです。",
+      "say": "答えは4番。2つの枝の位相差はパイの2分の1です。",
       "transform_codes": [
         "format",
         "formula",
@@ -169,7 +169,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "アイ下付きシーは電源電圧よりエーアールシーティーエーエヌ、エックス下付きシー割るアール、イコールパイ割る4進み、アイ下付きエルはパイ割る4遅れるので、位相差はパイ割る4、マイナスパイ割る4、イコールパイ割る2ラジアンです。",
+      "say": "4番はパイの2分の1、つまり90度です。抵抗、コイルとコンデンサのリアクタンスは全て10オームです。各枝の抵抗とリアクタンスが同じなので、電圧に対してコイル側は45度遅れ、コンデンサ側は45度進みます。",
       "transform_codes": [
         "format",
         "formula",
@@ -182,7 +182,7 @@
       "id": "reason-choice-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。各直列枝でアールとリアクタンスが等しいため、それぞれの位相角の大きさはエーアールシーティーエーエヌかける括弧開き、10割る10、イコールパイ割る4であり、両電流間はパイ割る6にならない。",
+      "say": "1番の30度は、反対方向への45度ずつの差に足りません。",
       "transform_codes": [
         "format",
         "formula",
@@ -194,7 +194,7 @@
       "id": "reason-choice-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。パイ割る4は各枝電流と電源電圧との位相差であり、二つの枝電流相互の位相差ではありません。",
+      "say": "2番の45度は片方の枝と電源との角度です。枝同士はその2倍です。",
       "transform_codes": [
         "format",
         "formula"
@@ -205,7 +205,7 @@
       "id": "reason-choice-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。容量枝のたすパイ割る4と誘導枝のマイナスパイ割る4との差はパイ割る2です。",
+      "say": "3番の60度は、45度と45度を足した値と違います。",
       "transform_codes": [
         "format",
         "formula"
@@ -216,7 +216,7 @@
       "id": "reason-choice-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。二つの電流は逆相ではなく、位相差は90度、すなわちパイ割る2ラジアンです。",
+      "say": "5番の180度は純粋なコイルとコンデンサの場合です。ここには各枝に抵抗もあります。",
       "transform_codes": [
         "format",
         "formula",
@@ -228,7 +228,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "アイ下付きシーは電源電圧よりエーアールシーティーエーエヌ、エックス下付きシー割るアール、イコールパイ割る4進み、アイ下付きエルはパイ割る4遅れるので、位相差はパイ割る4、マイナスパイ割る4、イコールパイ割る2ラジアンです。",
+      "say": "同じ電源を基準に、先に進む側と後に遅れる側を比べます。",
       "transform_codes": [
         "format",
         "formula",
@@ -244,7 +244,7 @@
       "verdict": "incorrect",
       "judgement_span": "π/6〔rad〕",
       "error_span": "π/6〔rad〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-1"
     },
     {
@@ -252,7 +252,7 @@
       "verdict": "incorrect",
       "judgement_span": "π/4〔rad〕",
       "error_span": "π/4〔rad〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-2"
     },
     {
@@ -276,7 +276,7 @@
       "verdict": "incorrect",
       "judgement_span": "π〔rad〕",
       "error_span": "π〔rad〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-5"
     }
   ],
@@ -377,6 +377,42 @@
       "literal": "+",
       "meaning": "演算、範囲または参照の記号",
       "reading": "たす"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/questions/riku-tech2/2026-07-kiso-q09-p01.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1"
+      ],
+      "kind": "calc",
+      "title": "直列RL枝とRC枝の位相差",
+      "rows": [
+        [
+          "コイル側",
+          "−45°"
+        ],
+        [
+          "コンデンサ側",
+          "＋45°"
+        ],
+        [
+          "枝どうしの差",
+          "45−(−45)＝90°"
+        ]
+      ],
+      "pinned_numbers": [
+        "R 10 Ω",
+        "XL 10 Ω",
+        "XC 10 Ω",
+        "π/2 rad"
+      ],
+      "progressive": true
     }
   ]
 }

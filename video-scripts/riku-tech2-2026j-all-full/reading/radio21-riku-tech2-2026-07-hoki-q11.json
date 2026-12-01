@@ -108,7 +108,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。超短波放送を行う地上基幹放送局の送信設備の空中線電力の許容偏差は、上限10パーセント、下限20パーセントとする、という記述です。",
+      "say": "答えは2番。超短波放送の許容偏差は上限10パーセント、下限20パーセントです。",
       "transform_codes": [
         "label"
       ],
@@ -118,7 +118,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "適合。",
+      "say": "2番は超短波放送で、上に10パーセント、下に20パーセントのずれを認める規定です。許容偏差は指定された電力からずれてよい幅です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -126,7 +126,7 @@
       "id": "reason-choice-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。無線設備規則14条の表がこの送信設備に定める許容偏差は上限5パーセント、下限10パーセントであり、本肢の数値とは一致しない。",
+      "say": "1番は中波放送を上下20パーセントとしています。規定は上5パーセント、下10パーセントです。",
       "transform_codes": [
         "format"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-choice-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。無線設備規則14条の表がこの送信設備に定める許容偏差は上限50パーセント、下限70パーセントであり、本肢の数値とは一致しない。",
+      "say": "3番はミリ波レーダー用の特定小電力局を上20、下80とします。規定は上50、下70です。",
       "transform_codes": [
         "format"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-choice-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。無線設備規則14条の表がこの送信設備に定める許容偏差は上限15パーセント、下限15パーセントであり、本肢の数値とは一致しない。",
+      "say": "4番は電気通信業務の無線呼出局を上10、下50とします。規定は上下とも15です。",
       "transform_codes": [
         "format"
       ],
@@ -156,7 +156,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "超短波放送を行う地上基幹放送局について定められた、上限10パーセント、下限20パーセントの許容偏差を示している。",
+      "say": "許容偏差は局の種類で異なります。上の幅と下の幅が同じとは限りません。",
       "transform_codes": [
         "format"
       ],
@@ -169,7 +169,7 @@
       "verdict": "incorrect",
       "judgement_span": "中波放送を行う地上基幹放送局の送信設備の空中線電力の許容偏差は、上限２０パーセント、下限２０パーセントとする",
       "error_span": "中波放送を行う地上基幹放送局の送信設備の空中線電力の許容偏差は、上限２０パーセント、下限２０パーセントとする",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-1"
     },
     {
@@ -185,7 +185,7 @@
       "verdict": "incorrect",
       "judgement_span": "ミリ波レーダー用の特定小電力無線局の送信設備の空中線電力の許容偏差は、上限２０パーセント、下限８０パーセントとする",
       "error_span": "ミリ波レーダー用の特定小電力無線局の送信設備の空中線電力の許容偏差は、上限２０パーセント、下限８０パーセントとする",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-3"
     },
     {
@@ -193,7 +193,7 @@
       "verdict": "incorrect",
       "judgement_span": "無線呼出局（電気通信業務を行うことを目的として開設するものに限る",
       "error_span": "無線呼出局（電気通信業務を行うことを目的として開設するものに限る",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-4"
     }
   ],
@@ -217,6 +217,33 @@
       "literal": "・",
       "meaning": "区切りの表記",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1"
+      ],
+      "kind": "table",
+      "title": "空中線電力の許容偏差",
+      "rows": [
+        [
+          "超短波放送",
+          "＋10%・−20%"
+        ],
+        [
+          "中波放送",
+          "＋5%・−10%"
+        ],
+        [
+          "ミリ波レーダー用特定小電力局",
+          "＋50%・−70%"
+        ],
+        [
+          "無線呼出局",
+          "＋15%・−15%"
+        ]
+      ]
     }
   ]
 }

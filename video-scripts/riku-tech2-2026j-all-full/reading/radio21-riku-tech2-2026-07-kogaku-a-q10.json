@@ -121,7 +121,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。定電圧充電では、充電する電流の大きさは、充電の終期に近づくほど大きくなる、という記述です。",
+      "say": "答えは5番。定電圧充電では終わりほど電流が増えるという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "定電圧では充電が進んで電池の起電力が増すと、電源電圧との差が減って充電電流は一般に小さくなります。",
+      "say": "5番は定電圧で充電を続けると終わりほど電流が増えるとしています。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -139,7 +139,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "大きくなる、は逆。",
+      "say": "充電が進むと電池が押し返す電圧が上がります。",
       "transform_codes": [
         "format"
       ],
@@ -149,7 +149,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "基本関係アイはおよそ括弧開き、ブイ充電マイナスイー電池、括弧閉じ割るアール。",
+      "say": "充電器の電圧は一定なので、両者の差が小さくなります。",
       "transform_codes": [
         "format",
         "formula",
@@ -161,7 +161,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "一定ブイでイー電池が上昇するとアイは減少する。",
+      "say": "電流を押し流す差が小さくなり、流れる電流は減ります。",
       "transform_codes": [
         "label"
       ],
@@ -171,7 +171,7 @@
       "id": "reason-choice-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。初期、中期は電流制限を行い、設定電圧に達すると定電圧へ移り充電電流が減少する。",
+      "say": "1番は初めに電流を保ち、終わりに電圧を保つ方式です。段階ごとに一定にする量を切り替えます。",
       "transform_codes": [
         "format"
       ],
@@ -181,7 +181,7 @@
       "id": "reason-choice-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。低い電池電圧の状態で過大な充電電流を流すと発熱などの負担が増すため、初期電流を制限する。",
+      "say": "2番は初期に電流を流し過ぎないとしています。空に近い電池では流れやすく、電極の負担を抑えます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -189,7 +189,7 @@
       "id": "reason-choice-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。設定した充電電圧を維持し、充電の進行に従い電流が変わる方式です。本問は特定電池の電圧設定値を求めていない。",
+      "say": "3番は終止電圧に設定して一定に保つ方式です。定電圧という名の通りです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -197,7 +197,7 @@
       "id": "reason-choice-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。制御で電流を一定に保つ方式であり、その際の印加電圧は充電状態に応じて変化する。",
+      "say": "4番は電流を常に一定に保ちます。定電流充電では電池の電圧が変わっても電流を調整します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -205,7 +205,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "特定製品の設定値や保護仕様は一般論へ追加しない。",
+      "say": "定電圧では、電池の電圧が充電器に近づくにつれて電流が減ります。",
       "transform_codes": [],
       "choice_label": "5"
     }
@@ -216,7 +216,7 @@
       "verdict": "incorrect",
       "judgement_span": "一般によく用いられる定電流・定電圧充電は、充電の初期及び中期には定電流で充電し、終期には定電圧で充電する",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-1"
     },
     {
@@ -224,7 +224,7 @@
       "verdict": "incorrect",
       "judgement_span": "電池の電極の負担を軽くするには、充電の初期に大きな電流が流れ過ぎないようにする",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-2"
     },
     {
@@ -232,7 +232,7 @@
       "verdict": "incorrect",
       "judgement_span": "定電圧充電は、電池にかける電圧を充電終止電圧に設定し、これを一定に保って充電する",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-3"
     },
     {
@@ -240,7 +240,7 @@
       "verdict": "incorrect",
       "judgement_span": "定電流充電は、常に一定の電流で充電する",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-4"
     },
     {
@@ -312,6 +312,32 @@
       "literal": "/",
       "meaning": "演算、範囲または参照の記号",
       "reading": "割る"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "充電で一定にする量",
+      "rows": [
+        [
+          "定電流",
+          "電流を保つ"
+        ],
+        [
+          "定電圧",
+          "充電器の電圧を保つ"
+        ],
+        [
+          "定電圧の終期",
+          "電流が減る"
+        ]
+      ]
     }
   ]
 }

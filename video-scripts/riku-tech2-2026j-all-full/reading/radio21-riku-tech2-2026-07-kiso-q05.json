@@ -147,7 +147,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。21アールエム、単位は毎ヘンリー、です。",
+      "say": "答えは1番。磁気抵抗は元の約21倍です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -158,7 +158,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "空隙のない鉄心の磁気抵抗をアールエムイコールエルエム割る括弧開き、ミュー下付き0ミューアールエー、括弧閉じとすると、空隙を設けた後はアールイコール括弧開き、エルエムひくエルジー、括弧閉じ、括弧開き、ミュー下付き0ミューアールエー、括弧閉じプラスエルジー割る括弧開き、ミュー下付き0エー、括弧閉じである。",
+      "say": "1番は21倍です。鉄心は平均300ミリメートル、隙間は1ミリメートル、鉄の比透磁率は6000です。同じ長さなら空気の磁気抵抗は鉄の6000倍です。鉄299ミリと空気1ミリを、鉄に換算して足すと6299ミリ相当です。300で割り約21です。",
       "transform_codes": [
         "format",
         "formula",
@@ -170,7 +170,7 @@
       "id": "reason-choice-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。31アールエムには空隙分を30アールエムと見積もる必要があるが、与えられた値から空隙分は20アールエムです。",
+      "say": "2番の31倍は空気1ミリを鉄6000ミリ相当とする計算より大きいです。",
       "transform_codes": [
         "label"
       ],
@@ -180,7 +180,7 @@
       "id": "reason-choice-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。空隙と鉄心は磁束経路上で直列に加算されるが、比はアールジー割るアールエムイコール20であり、合計41アールエムにはならない。",
+      "say": "3番の41倍は鉄の断面と長さが同じという条件の換算に合いません。",
       "transform_codes": [
         "formula",
         "label"
@@ -191,7 +191,7 @@
       "id": "reason-choice-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ミューアールエルジー割るエルエムイコール20であるため、空隙による増分を50アールエムとするこの値は過大です。",
+      "say": "4番の51倍は1ミリの空気がもたらす約20倍の増加を過大にしています。",
       "transform_codes": [
         "formula",
         "label"
@@ -202,7 +202,7 @@
       "id": "reason-choice-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。6000かける1割る300イコール20であり、6000や寸法比をそのまま誤って扱わない限り61アールエムにはならない。",
+      "say": "5番の61倍では約60倍分の増加です。設問の比は6000を300で割ると約20です。",
       "transform_codes": [
         "formula",
         "label"
@@ -213,7 +213,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "したがってアール割るアールエムイコール1ひく1割る300たす6000かける1割る300イコール20.9967となり、最も近い値は21アールエムです。",
+      "say": "磁束の通りにくさは短い空気の隙間でも大きく増えます。",
       "transform_codes": [
         "formula",
         "label"
@@ -235,7 +235,7 @@
       "verdict": "incorrect",
       "judgement_span": "31Rm〔H⁻¹〕",
       "error_span": "31Rm〔H⁻¹〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-2"
     },
     {
@@ -243,7 +243,7 @@
       "verdict": "incorrect",
       "judgement_span": "41Rm〔H⁻¹〕",
       "error_span": "41Rm〔H⁻¹〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-3"
     },
     {
@@ -251,7 +251,7 @@
       "verdict": "incorrect",
       "judgement_span": "51Rm〔H⁻¹〕",
       "error_span": "51Rm〔H⁻¹〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-4"
     },
     {
@@ -259,7 +259,7 @@
       "verdict": "incorrect",
       "judgement_span": "61Rm〔H⁻¹〕",
       "error_span": "61Rm〔H⁻¹〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-choice-5"
     }
   ],
@@ -385,6 +385,42 @@
       "literal": "×",
       "meaning": "演算、範囲または参照の記号",
       "reading": "かける"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/questions/riku-tech2/2026-07-kiso-q05-p01.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1"
+      ],
+      "kind": "calc",
+      "title": "空隙がある鉄心の磁気抵抗",
+      "rows": [
+        [
+          "鉄心部分",
+          "299 mm"
+        ],
+        [
+          "空隙の鉄心換算",
+          "1×6,000＝6,000 mm"
+        ],
+        [
+          "元の値との比",
+          "(299＋6,000)/300≒21"
+        ]
+      ],
+      "pinned_numbers": [
+        "300 mm",
+        "1 mm",
+        "比透磁率 6,000",
+        "約21倍"
+      ],
+      "progressive": true
     }
   ]
 }
