@@ -131,7 +131,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。干渉ケー形の周期が回折ケー形より長いという記述です。",
+      "say": "正解は1番。干渉ケー形の変動周期が回折ケー形より長いとした記述です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "干渉ケー形では、直接波と大地反射波のわずかな経路差の変化で足し合わせ方が変わるため、回折ケー形より変動周期が短くなります。",
+      "say": "1番は、干渉ケー形の周期のほうが長いという内容でした。フェージングとは、受信電波の強さが時間とともに変わる現象です。干渉ケー形では、直接波と地面の反射波の道のりがわずかに変わるだけで、強め合うか、打ち消すかが入れ替わります。そのため変動は短い周期で起きます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -152,7 +152,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "凹凸の大きな反射点や、反射波を地形で遮る経路を選ぶと、大地反射波の影響を減らせます。",
+      "say": "4番は、反射の影響を避ける経路の選び方です。反射が弱い地形や、反射波が遮られる経路を選ぶと、重なる反射波が小さくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -162,7 +162,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "回折ケー形は、等価地球半径係数が小さくなって大地と電波通路の間隔が足りず、回折損が増えるときの現象です。",
+      "say": "5番は、大地に近づいた波が回り込むときの損失です。等価地球半径係数が小さくなり、通路と大地の間隔が不足すると起きやすくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -172,7 +172,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "干渉型は反射波との重なり、回折型は大地との間隔の不足で起こります。",
+      "say": "干渉ケー形は波同士の重なり方、回折ケー形は波と大地の間隔に着目します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -184,7 +184,9 @@
       "judgement_span": "干渉 k 形フェージングの周期は、回折 k 形フェージングの周期に比べて長い。",
       "error_span": "干渉 k 形フェージングの周期は、回折 k 形フェージングの周期に比べて長い。",
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -192,7 +194,9 @@
       "judgement_span": "等価地球半径係数 k が時間的に変化するために生じる。",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -200,23 +204,29 @@
       "judgement_span": "干渉 k 形フェージングは、直接波と大地反射波の干渉が k の変化により変動するために生じる。",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
       "verdict": "correct",
       "judgement_span": "干渉 k 形フェージングの影響を避けるために、電波の反射点が凹凸の大きい地形となるように、あるいは反射波が途中の山などの地形によって遮へいされるように伝搬路を選定する。",
       "error_span": null,
-      "reason_mode": "detailed",
-      "covered_by": "reason-2"
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-2"
+      ]
     },
     {
       "choice_label": "5",
       "verdict": "correct",
       "judgement_span": "回折 k 形フェージングは、電波通路と大地との間隔(クリアランス)が不十分で、かつ、k が小さくなったとき、大地の回折損を受けて生じる。",
       "error_span": null,
-      "reason_mode": "detailed",
-      "covered_by": "reason-3"
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-3"
+      ]
     }
   ],
   "symbols": [
@@ -230,6 +240,28 @@
     {
       "claim": "問題に即した判定と計算",
       "source": "data/questions/general1/two-sittings.json#radio21-general1-2026-09-kogaku-b-q15"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "compare",
+      "title": "ケー形フェージングの原因",
+      "rows": [
+        [
+          "干渉ケー形",
+          "直接波と反射波の重なりが変わる"
+        ],
+        [
+          "回折ケー形",
+          "波の通路と大地との間隔が足りなくなる"
+        ]
+      ],
+      "caption": "受信電波の強さが時間で変わる"
     }
   ]
 }

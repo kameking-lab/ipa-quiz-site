@@ -184,7 +184,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。素子は順に長く、位相の遅れは2パイとディーの積をラムダで割った値、帯域幅は広くなります。",
+      "say": "正解は3番。素子は順に長くなり、位相差は2パイかける距離を波長で割った値で、帯域は広くなります。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -195,7 +195,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "導波器が最も短く、放射器、反射器の順に長くなります。1波長で位相が2パイ進むので、距離ディーに相当する遅れは2パイかける、ラムダ分のディーです。また、素子を太くすると、共振から周波数が外れたときも使いやすくなり、帯域が広がります。",
+      "say": "3番は、導波器、放射器、反射器の順に長くなるという組合せです。距離が1波長違うと、波は2パイ、つまり1回転ずれます。素子の間隔が何波長分かを求め、それに2パイを掛けると遅れが分かります。素子を太くすると、中心の周波数から少し外れても使えるようになり、帯域が広がります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -205,7 +205,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "位相遅れは、素子間隔が波長の何倍かをラジアンに直して求めます。",
+      "say": "素子の長さの順と、1波長が位相の1回転に当たることを押さえます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -217,7 +217,9 @@
       "judgement_span": "A 長く、B 2πλ/d、C 狭く",
       "error_span": "A 長く、B 2πλ/d、C 狭く",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -225,7 +227,9 @@
       "judgement_span": "A 長く、B 2πλ/d、C 広く",
       "error_span": "A 長く、B 2πλ/d、C 広く",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -233,7 +237,9 @@
       "judgement_span": "A 長く、B 2πd/λ、C 広く",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -241,7 +247,9 @@
       "judgement_span": "A 短く、B 2πd/λ、C 広く",
       "error_span": "A 短く、B 2πd/λ、C 広く",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "5",
@@ -249,7 +257,9 @@
       "judgement_span": "A 短く、B 2πd/λ、C 狭く",
       "error_span": "A 短く、B 2πd/λ、C 狭く",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -303,6 +313,28 @@
     {
       "claim": "問題に即した判定と計算",
       "source": "data/questions/general1/two-sittings.json#radio21-general1-2026-09-kogaku-b-q19"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "八木宇田アンテナの素子",
+      "rows": [
+        [
+          "素子の長さ",
+          "導波器、放射器、反射器の順に長い"
+        ],
+        [
+          "距離による位相差",
+          "2πd/λ"
+        ],
+        [
+          "素子を太くする",
+          "使える周波数の帯域が広がる"
+        ]
+      ],
+      "caption": "長さ、間隔、太さが別の特性に効く"
     }
   ]
 }

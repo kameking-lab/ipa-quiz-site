@@ -131,7 +131,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。5.3かける10のマイナス3乗アンペア毎メートルです。",
+      "say": "正解は1番。磁界強度は、約5点3かける10のマイナス3乗アンペア毎メートルです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "自由空間の平面波では、電界強度を固有インピーダンスで割ると磁界強度になります。固有インピーダンスは120パイオーム、約377オームです。2を377で割ると、約5.3かける10のマイナス3乗アンペア毎メートルです。",
+      "say": "1番は、1メートル当たり約0点0053アンペアという値でした。条件は自由空間の平面波で、電界強度が毎メートル2ボルトです。平面波では、電界と磁界が決まった比を保ちます。自由空間でその比は120パイ、約377オームです。電界の2を377で割ると、磁界は約0点0053になります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -152,7 +152,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "平面波の電界と磁界の比は、伝わる媒質の固有インピーダンスです。",
+      "say": "自由空間の平面波では、電界を約377オームで割って磁界の強さを求めます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -164,7 +164,9 @@
       "judgement_span": "5.3×10⁻³〔A/m〕",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -172,7 +174,9 @@
       "judgement_span": "4.5×10⁻³〔A/m〕",
       "error_span": "4.5×10⁻³〔A/m〕",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -180,7 +184,9 @@
       "judgement_span": "2.7×10⁻³〔A/m〕",
       "error_span": "2.7×10⁻³〔A/m〕",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -188,7 +194,9 @@
       "judgement_span": "1.4×10⁻³〔A/m〕",
       "error_span": "1.4×10⁻³〔A/m〕",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "5",
@@ -196,7 +204,9 @@
       "judgement_span": "0.5×10⁻³〔A/m〕",
       "error_span": "0.5×10⁻³〔A/m〕",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -225,6 +235,35 @@
     {
       "claim": "問題に即した判定と計算",
       "source": "data/questions/general1/two-sittings.json#radio21-general1-2026-09-kogaku-b-q01"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "平面波の磁界強度",
+      "rows": [
+        [
+          "固有インピーダンス",
+          "120π Ω ≈ 377 Ω"
+        ],
+        [
+          "磁界強度",
+          "2 ÷ 377 ≈ 5.3 × 10⁻³ A/m"
+        ]
+      ],
+      "caption": "自由空間ではE/H ≈ 377 Ω",
+      "pinned_numbers": [
+        [
+          "電界強度",
+          "2 V/m"
+        ],
+        [
+          "媒質",
+          "自由空間、約377 Ω"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

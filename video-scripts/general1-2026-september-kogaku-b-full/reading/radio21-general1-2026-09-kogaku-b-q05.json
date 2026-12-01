@@ -131,7 +131,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。1.00マイクロ秒です。",
+      "say": "正解は2番。同軸線路を通り抜けるのに、1マイクロ秒かかります。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "伝搬速度は光速を比誘電率の平方根で割った値です。2.25の平方根は1.5なので、速度は毎秒2億メートル。200メートルをこの速度で割ると、1.00マイクロ秒です。",
+      "say": "2番は1マイクロ秒でした。線路の長さは200メートル、内部の材料の比誘電率は2点25です。比誘電率は、電気の場が材料の中でどれほど影響を受けるかの目安です。光の速さを、2点25の平方根である1点5で割ると、毎秒2億メートルです。距離の200メートルをこの速さで割ると、100万分の1秒です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -152,7 +152,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "同軸線路の信号は、内部の誘電体の分だけ真空中より遅く進みます。",
+      "say": "線路内での速度を材料の性質から求め、距離をその速さで割ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -164,7 +164,9 @@
       "judgement_span": "1.25〔μs〕",
       "error_span": "1.25〔μs〕",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -172,7 +174,9 @@
       "judgement_span": "1.00〔μs〕",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -180,7 +184,9 @@
       "judgement_span": "0.75〔μs〕",
       "error_span": "0.75〔μs〕",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -188,7 +194,9 @@
       "judgement_span": "0.50〔μs〕",
       "error_span": "0.50〔μs〕",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "5",
@@ -196,7 +204,9 @@
       "judgement_span": "0.25〔μs〕",
       "error_span": "0.25〔μs〕",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -215,6 +225,39 @@
     {
       "claim": "問題に即した判定と計算",
       "source": "data/questions/general1/two-sittings.json#radio21-general1-2026-09-kogaku-b-q05"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "同軸線路の伝搬時間",
+      "rows": [
+        [
+          "速度",
+          "3 × 10⁸ ÷ √2.25 ＝ 2 × 10⁸ m/s"
+        ],
+        [
+          "時間",
+          "200 ÷ (2 × 10⁸) ＝ 1 µs"
+        ]
+      ],
+      "caption": "材料の中では自由空間より遅い",
+      "pinned_numbers": [
+        [
+          "線路の長さ",
+          "200 m"
+        ],
+        [
+          "比誘電率",
+          "2.25"
+        ],
+        [
+          "光速",
+          "約3 × 10⁸ m/s"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

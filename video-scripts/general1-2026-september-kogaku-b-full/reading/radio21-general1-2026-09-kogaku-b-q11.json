@@ -165,7 +165,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。200メートルです。",
+      "say": "正解は2番。開口面アンテナを測る最小距離は、約200メートルです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -176,7 +176,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "30ギガヘルツでの波長は0.01メートルです。二つの直径の和は1メートルなので、通路差は8かけるアール分の1メートルです。これを波長の16分の1以下に抑えるには、アールは2を0.01で割った値、200メートル以上が必要です。",
+      "say": "2番は200メートルでした。条件は、直径が0点7メートルと0点3メートル、周波数が30ギガヘルツです。波長は光の速さを周波数で割り、0点01メートルです。直径の和は1メートルなので、問題の通路差は1を距離の8倍で割った値です。これを波長の16分の1以下にします。両辺を整理すると、距離は2を波長で割った値以上、200メートル以上です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -186,7 +186,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "開口径が大きいほど、許容する通路差に収めるために測定距離を長く取ります。",
+      "say": "アンテナの端を通る波の経路差を、許される波長の割合以下にします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -198,7 +198,9 @@
       "judgement_span": "135〔m〕",
       "error_span": "135〔m〕",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -206,7 +208,9 @@
       "judgement_span": "200〔m〕",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -214,7 +218,9 @@
       "judgement_span": "270〔m〕",
       "error_span": "270〔m〕",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -222,7 +228,9 @@
       "judgement_span": "400〔m〕",
       "error_span": "400〔m〕",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "5",
@@ -230,7 +238,9 @@
       "judgement_span": "540〔m〕",
       "error_span": "540〔m〕",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -261,6 +271,46 @@
     {
       "claim": "問題に即した判定と計算",
       "source": "data/questions/general1/two-sittings.json#radio21-general1-2026-09-kogaku-b-q11"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general1/2026/2026-09-kogaku-b-official-p03.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "開口面アンテナを測れる距離",
+      "rows": [
+        [
+          "波長",
+          "3 × 10⁸ ÷ (30 × 10⁹) ＝ 0.01 m"
+        ],
+        [
+          "通路差",
+          "(0.7 ＋ 0.3)²/(8R) ＝ 1/(8R)"
+        ],
+        [
+          "必要な距離",
+          "2 ÷ 0.01 ＝ 200 m"
+        ]
+      ],
+      "caption": "許される通路差は波長の1/16",
+      "pinned_numbers": [
+        [
+          "開口の直径",
+          "0.7 m、0.3 m"
+        ],
+        [
+          "測定周波数",
+          "30 GHz"
+        ],
+        [
+          "許容通路差",
+          "波長の1/16"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

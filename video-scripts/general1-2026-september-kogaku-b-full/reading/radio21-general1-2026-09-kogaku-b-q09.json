@@ -191,7 +191,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。頂点、平面波、直線偏波と円偏波を共用できます。",
+      "say": "正解は2番。ホーンの頂点、ほぼ平面波、直線偏波と円偏波を共用できる、の組合せです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -202,7 +202,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "電磁ホーンの励振点を放物面の焦点に合わせると、反射後の波面はほぼ平面になります。直線偏波と円偏波の共用も可能です。",
+      "say": "2番は、ホーンの頂点を焦点と合わせ、平面波を出すという組合せでした。反射鏡は、内側が放物面になる形です。焦点から出た波は、反射すると進む向きがほぼそろいます。偏波は電界の向きの変わり方です。このアンテナは直線偏波と円偏波を共用できます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -212,7 +212,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "放物面反射鏡は、焦点から広がる波をそろえて開口へ送り出します。",
+      "say": "放物面の焦点にホーン側の点を合わせると、反射した波の進む向きがほぼそろいます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -224,7 +224,9 @@
       "judgement_span": "A 頂点(励振点)、B 球面波、C はできない",
       "error_span": "A 頂点(励振点)、B 球面波、C はできない",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -232,7 +234,9 @@
       "judgement_span": "A 頂点(励振点)、B 平面波、C ができる",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -240,7 +244,9 @@
       "judgement_span": "A 焦点、B 平面波、C ができる",
       "error_span": "A 焦点、B 平面波、C ができる",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -248,7 +254,9 @@
       "judgement_span": "A 焦点、B 球面波、C はできない",
       "error_span": "A 焦点、B 球面波、C はできない",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "5",
@@ -256,7 +264,9 @@
       "judgement_span": "A 焦点、B 球面波、C ができる",
       "error_span": "A 焦点、B 球面波、C ができる",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -288,5 +298,8 @@
       "claim": "問題に即した判定と計算",
       "source": "data/questions/general1/two-sittings.json#radio21-general1-2026-09-kogaku-b-q09"
     }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general1/2026/2026-09-kogaku-b-official-p02.png"
   ]
 }

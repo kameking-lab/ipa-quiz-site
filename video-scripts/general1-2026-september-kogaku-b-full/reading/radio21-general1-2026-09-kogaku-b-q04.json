@@ -178,7 +178,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。エーは頂点。ビーは全方向性。シーは広帯域。",
+      "say": "正解は4番。給電点は円すいの頂点にあり、水平面で全方向性、周波数では広帯域です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -189,7 +189,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "同軸の外部導体と内部導体は円すいと円板に分かれて接続され、その間の給電点は円すいの頂点にあります。縦の軸を中心に対称なので水平面内では全方向性で、幅広い周波数で使える構造です。",
+      "say": "4番は、頂点、全方向性、広帯域の組合せでした。ディスコーンには円板と円すいがあり、その間の、円すいのとがった先の位置に電気を送ります。縦の軸を中心に、ぐるりと対称なので、水平面ではどの方向にも放射します。広い範囲の周波数で使えることも特徴です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -199,7 +199,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ディスコーンアンテナの給電位置は、円すいと円板が隣接するところです。",
+      "say": "円板と円すいの間から給電し、水平に広い方位と、幅広い周波数に対応します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -211,7 +211,9 @@
       "judgement_span": "A 底辺、B 全方向性、C 狭帯域",
       "error_span": "A 底辺、B 全方向性、C 狭帯域",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -219,7 +221,9 @@
       "judgement_span": "A 底辺、B 全方向性、C 広帯域",
       "error_span": "A 底辺、B 全方向性、C 広帯域",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -227,7 +231,9 @@
       "judgement_span": "A 底辺、B 単一指向性、C 狭帯域",
       "error_span": "A 底辺、B 単一指向性、C 狭帯域",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -235,7 +241,9 @@
       "judgement_span": "A 頂点、B 全方向性、C 広帯域",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "5",
@@ -243,7 +251,9 @@
       "judgement_span": "A 頂点、B 単一指向性、C 狭帯域",
       "error_span": "A 頂点、B 単一指向性、C 狭帯域",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -274,6 +284,31 @@
     {
       "claim": "問題に即した判定と計算",
       "source": "data/questions/general1/two-sittings.json#radio21-general1-2026-09-kogaku-b-q04"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general1/2026/2026-09-kogaku-b-official-p01.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "ディスコーンアンテナの構造と特性",
+      "rows": [
+        [
+          "給電点",
+          "円すいの頂点側"
+        ],
+        [
+          "水平面",
+          "どの方向にも放射"
+        ],
+        [
+          "周波数",
+          "広い範囲で使える"
+        ]
+      ],
+      "caption": "円板と円すいの回転対称な構造"
     }
   ]
 }

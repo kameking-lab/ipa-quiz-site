@@ -131,7 +131,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。200メガヘルツです。",
+      "say": "正解は1番。定在波の周波数は、200メガヘルツです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "短絡端は電圧の節で、そこから次の電圧最小点までは半波長です。0.75メートルを2倍して一波長は1.5メートル。光速の毎秒3億メートルを1.5で割ると、200メガヘルツです。",
+      "say": "1番は200メガヘルツでした。短絡した端から次の電圧最小点までが、0点75メートルです。短絡端では電圧がゼロになり、反射波との重なりで、電圧の小さい点が半波長おきに現れます。よって波長は0点75の2倍、1点5メートルです。速さの毎秒3億メートルを1点5で割ると、毎秒2億回です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -152,7 +152,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "定在波では、隣り合う最小点の間隔は半波長です。",
+      "say": "電圧が最も小さい点の間隔は半波長なので、2倍してから周波数に換算します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -164,7 +164,9 @@
       "judgement_span": "200〔MHz〕",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -172,7 +174,9 @@
       "judgement_span": "250〔MHz〕",
       "error_span": "250〔MHz〕",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -180,7 +184,9 @@
       "judgement_span": "300〔MHz〕",
       "error_span": "300〔MHz〕",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -188,7 +194,9 @@
       "judgement_span": "350〔MHz〕",
       "error_span": "350〔MHz〕",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "5",
@@ -196,7 +204,9 @@
       "judgement_span": "400〔MHz〕",
       "error_span": "400〔MHz〕",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -215,6 +225,35 @@
     {
       "claim": "問題に即した判定と計算",
       "source": "data/questions/general1/two-sittings.json#radio21-general1-2026-09-kogaku-b-q12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "短絡端から次の電圧最小点まで",
+      "rows": [
+        [
+          "波長",
+          "0.75 × 2 ＝ 1.5 m"
+        ],
+        [
+          "周波数",
+          "3 × 10⁸ ÷ 1.5 ＝ 200 MHz"
+        ]
+      ],
+      "caption": "最小点は半波長おきに並ぶ",
+      "pinned_numbers": [
+        [
+          "短絡端から最小点まで",
+          "0.75 m"
+        ],
+        [
+          "伝搬速度",
+          "約3 × 10⁸ m/s"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

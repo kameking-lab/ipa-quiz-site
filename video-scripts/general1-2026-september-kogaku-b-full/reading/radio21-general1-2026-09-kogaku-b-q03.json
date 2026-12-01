@@ -131,7 +131,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。64センチメートルです。",
+      "say": "正解は2番。線状アンテナの実効長は、約64センチメートルです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "波長は1メートルです。実効面積は絶対利得と波長の二乗を掛け、4パイで割ります。一方、実効面積は実効長の二乗と自由空間の固有インピーダンスの積を、放射抵抗の4倍で割った値です。二つを等しく置くと、実効長の二乗は2かける240をパイかける約377で割った値で、平方根をとると約0.64メートルです。",
+      "say": "2番は、実効長を64センチメートルとした答えです。条件は300メガヘルツで、放射抵抗は240オーム、絶対利得は2です。実効長は、入射した電界が何ボルトの信号になるかを表す長さです。波長は、光の速さを周波数で割った1メートルです。電波を受け取る実効面積を、利得を使った式と実効長を使った式で同じ値に置きます。実効長の2乗は、2かける240を、パイかける377で割った値です。平方根を取ると約0点64メートルです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -152,7 +152,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "実効面積を仲立ちにすると、利得と放射抵抗から実効長を求められます。",
+      "say": "電波を受け取る実効面積を2通りの式で表し、実効長を逆算します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -164,7 +164,9 @@
       "judgement_span": "32〔cm〕",
       "error_span": "32〔cm〕",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -172,7 +174,9 @@
       "judgement_span": "64〔cm〕",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -180,7 +184,9 @@
       "judgement_span": "96〔cm〕",
       "error_span": "96〔cm〕",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -188,7 +194,9 @@
       "judgement_span": "191〔cm〕",
       "error_span": "191〔cm〕",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "5",
@@ -196,7 +204,9 @@
       "judgement_span": "238〔cm〕",
       "error_span": "238〔cm〕",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -220,6 +230,47 @@
     {
       "claim": "問題に即した判定と計算",
       "source": "data/questions/general1/two-sittings.json#radio21-general1-2026-09-kogaku-b-q03"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "線状アンテナの実効長",
+      "rows": [
+        [
+          "波長",
+          "3 × 10⁸ ÷ (300 × 10⁶) ＝ 1 m"
+        ],
+        [
+          "面積の2つの式",
+          "Gλ²/(4π) ＝ Z₀l²/(4R)"
+        ],
+        [
+          "実効長",
+          "√(2 × 240 ÷ (π × 377)) ≈ 0.64 m"
+        ]
+      ],
+      "caption": "2つの実効面積の式を等しく置く",
+      "pinned_numbers": [
+        [
+          "周波数",
+          "300 MHz"
+        ],
+        [
+          "放射抵抗",
+          "240 Ω"
+        ],
+        [
+          "絶対利得",
+          "2"
+        ],
+        [
+          "自由空間の固有インピーダンス",
+          "約377 Ω"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

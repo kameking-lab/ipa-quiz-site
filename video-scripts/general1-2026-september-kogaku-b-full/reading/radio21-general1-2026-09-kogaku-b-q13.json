@@ -178,7 +178,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エーは4分のラムダジー。ビーはパイ。シーは打ち消し合う。",
+      "say": "正解は3番。穴の間隔は管内波長の4分の1で、位相差はパイになり、打ち消し合います。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -189,7 +189,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "端子3へ向かう二経路の差は孔間隔の2倍です。孔間隔が管内波長の4分の1なら、経路差は半波長で位相差はパイとなり、互いに打ち消し合います。",
+      "say": "3番は、管内波長の4分の1、位相差パイ、打ち消す、の組合せでした。2つの穴のどちらを通るかで、副伝送路へ移る波の経路が変わります。端子3へ向かう場合の経路の差は穴の間隔の2倍です。4分の1波長を2倍すると半波長です。山と谷が重なる180度のずれなので、打ち消し合います。端子4へ向かう経路は同じ長さで、波は強め合います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -199,7 +199,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "孔間隔を選ぶことで、副伝送路の片側では波が加わり、反対側では波が消えます。",
+      "say": "同じ長さを通る波は重なって強まり、半波長違う波は打ち消し合います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -211,7 +211,9 @@
       "judgement_span": "A λg/4、B π/2、C 打ち消し合う",
       "error_span": "A λg/4、B π/2、C 打ち消し合う",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -219,7 +221,9 @@
       "judgement_span": "A λg/4、B π/2、C 加わり合う",
       "error_span": "A λg/4、B π/2、C 加わり合う",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -227,7 +231,9 @@
       "judgement_span": "A λg/4、B π、C 打ち消し合う",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -235,7 +241,9 @@
       "judgement_span": "A λg/8、B π、C 打ち消し合う",
       "error_span": "A λg/8、B π、C 打ち消し合う",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "5",
@@ -243,7 +251,9 @@
       "judgement_span": "A λg/8、B π/2、C 加わり合う",
       "error_span": "A λg/8、B π/2、C 加わり合う",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -334,6 +344,42 @@
     {
       "claim": "問題に即した判定と計算",
       "source": "data/questions/general1/two-sittings.json#radio21-general1-2026-09-kogaku-b-q13"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general1/2026/2026-09-kogaku-b-official-p03.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "2つの穴を通った波の重なり",
+      "rows": [
+        [
+          "端子3への経路差",
+          "2 × λg/4 ＝ λg/2"
+        ],
+        [
+          "端子3の位相差",
+          "π rad、互いに打ち消す"
+        ],
+        [
+          "端子4の経路差",
+          "0、同位相で強め合う"
+        ]
+      ],
+      "caption": "経路差を位相のずれに直す",
+      "pinned_numbers": [
+        [
+          "孔の間隔",
+          "管内波長の1/4"
+        ],
+        [
+          "端子3の経路差",
+          "孔の間隔の2倍"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }
