@@ -1,0 +1,193 @@
+{
+  "question_id": "riku-toku-kokunai-2026-june-houki-q10",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kakomon-ai.jp/exam-library/nichimu/riku-toku-kokunai/2026-06/riku-toku-kokunai-hoki.pdf",
+    "answer_url": "https://www.kakomon-ai.jp/exam-library/nichimu/riku-toku-kokunai/2026-06/riku-toku-kokunai-hoki-kaito.pdf",
+    "law_reference_date": "2026-06-01",
+    "attribution": "出典：日本無線協会 国内電信級陸上特殊無線技士 2026年6月 法規 問10。受験学習目的の過去問。"
+  },
+  "original": {
+    "prompt": "無線局が相手局を呼び出そうとする場合（遭難通信等を行う場合を除く。）において、他の通信に混信を与えるおそれがあるときは、どうしなければならないか。次のうちから選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "現に通信を行っている他の無線局の通信に対する混信の程度を確かめてから呼出しを行う。"
+      },
+      {
+        "label_official": "2",
+        "text": "自局の行おうとする通信が急を要する内容のものであれば、直ちに呼出しを行う。"
+      },
+      {
+        "label_official": "3",
+        "text": "その通信が終了した後に呼出しを行う。"
+      },
+      {
+        "label_official": "4",
+        "text": "５分間以上待って呼出しを行う。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "相手局の呼出しで他の通信に混信を与えるおそれがある場合、どうしなければなりませんか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。他の通信と呼出し。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "無線局が相手局を呼び出そうとする場合、遭難通信等を行う場合を除く。において、他の通信に混信を与えるおそれがあるときは、どうしなければならないか。次のうちから選べ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。現に通信を行っている他の無線局の通信に対する混信の程度を確かめてから呼出しを行う。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。自局の行おうとする通信が急を要する内容のものであれば、直ちに呼出しを行う。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。その通信が終了した後に呼出しを行う。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。5分間以上待って呼出しを行う。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "相手局の呼出しで他の通信に混信を与えるおそれがある場合、どうしなければなりませんか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番、その通信が終了した後に呼出しを行うです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "他の通信に混信を与えるおそれがあるときは、その通信が終了した後に呼び出す。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について。混信の程度を確かめるだけでは足りず、混信のおそれがあれば先行する通信の終了を待つ。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番について。急を要するとの自局の判断だけで先行通信中に呼び出せるとは定めていない。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番について。一律に5分待つ規定ではなく、先行する通信の終了が条件である。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "他の通信に混信を与えるおそれがあるときは、その通信が終了した後に呼び出す。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "現に通信を行っている他の無線局の通信に対する混信の程度を確かめてから呼出しを行う。",
+      "error_span": "現に通信を行っている他の無線局の通信に対する混信の程度を確かめてから呼出しを行う。",
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "自局の行おうとする通信が急を要する内容のものであれば、直ちに呼出しを行う。",
+      "error_span": "自局の行おうとする通信が急を要する内容のものであれば、直ちに呼出しを行う。",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "その通信が終了した後に呼出しを行う。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "５分間以上待って呼出しを行う。",
+      "error_span": "５分間以上待って呼出しを行う。",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ]
+}
