@@ -143,7 +143,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。12点5パーセントです。",
+      "say": "正解は5番。粉じんに含まれる石英の割合は約12.5パーセントです。",
       "transform_codes": [
         "number_unit",
         "label"
@@ -154,7 +154,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "主回折線の強度280に吸収補正係数1点25を掛けると、毎秒350カウントです。これを7000で割り、石英の面積あたりの質量を0点05ミリグラム毎平方センチメートルと求めます。面積は、半径1センチメートルの円なので約3点142平方センチメートルです。掛け合わせた石英の質量を粉じん全体の1点26ミリグラムで割り、100を掛けると約12点5パーセントです。",
+      "say": "5番は12.5パーセントです。条件は、直径20ミリメートル、粉じん1.26ミリグラムです。石英の信号は毎秒280カウント、補正係数は1.25です。280に1.25を掛けると350です。面積当たりの石英1ミリグラムに相当する7000で割ると、1平方センチメートル当たり0.05ミリグラムです。直径20ミリメートルなので、半径は1センチです。円の面積約3.142を掛けると、石英は約0.157ミリグラムです。粉じん全体の1.26で割り、100を掛けると約12.5パーセントです。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -162,7 +162,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "石英の面積あたりの質量をフィルター全体の質量に換算してから、含有率を計算します。",
+      "say": "補正した信号を石英の質量に直し、粉じん全体に対する百分率を計算します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -172,7 +172,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "3.2％",
-      "error_span": "3.2％",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s11"
     },
@@ -180,7 +180,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "4.0％",
-      "error_span": "4.0％",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s11"
     },
@@ -188,7 +188,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "7.6％",
-      "error_span": "7.6％",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s11"
     },
@@ -196,7 +196,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "10.0％",
-      "error_span": "10.0％",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s11"
     },
@@ -284,6 +284,40 @@
     {
       "claim": "吸収補正後の強度280×1.25＝350 cpsを7000 cps/(mg・cm⁻²)で割って0.05 mg・cm⁻²、有効面積π×1.0²≈3.142 cm²を掛けて石英0.157 mg、1.26 mgで割ると約12.5 %になる。",
       "source": "https://www.mhlw.go.jp/content/000919437.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12"
+      ],
+      "kind": "calc",
+      "title": "粉じん中の石英含有率",
+      "rows": [
+        [
+          "吸収補正",
+          "280 cps × 1.25 = 350 cps"
+        ],
+        [
+          "面積当たりの量",
+          "350 ÷ 7,000 = 0.05 mg/cm²"
+        ],
+        [
+          "石英の質量",
+          "0.05 × π × 1² ≈ 0.157 mg"
+        ],
+        [
+          "粉じん中の割合",
+          "0.157 ÷ 1.26 × 100 ≈ 12.5%"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "直径20 mm・粉じん1.26 mg",
+        "測定280 cps・補正係数1.25",
+        "1 mg/cm²で7,000 cps"
+      ]
     }
   ]
 }

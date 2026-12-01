@@ -124,7 +124,7 @@
       "id": "s9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。相対濃度計の計数値は、空気吸引流量に影響されるです。",
+      "say": "正解は3番。誤りは、光散乱方式の計数値が、吸引流量に影響されるという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "光散乱方式は、検出空間の粉じんが散乱する光の強さから相対濃度を求めます。吸引流量で質量を計算する方式ではありません。",
+      "say": "3番は、空気を吸い込む流量で計数値が変わるという説明です。この方式では、調べる空間の粒子が散らす光を読みます。通過した空気量から質量を計算する仕組みとは違います。2番の湿度は、この問題では計数値への影響が小さいと扱っています。4番のように、散る光の強さは方向でも変わります。5番の同じ質量濃度では、1マイクロメートルの粒は10マイクロメートルの粒より個数が多く、計数値の比較に影響します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。光散乱光の強さは、粉じんの粒径や組成に影響されます。",
+      "say": "1番は、光学系と粒の性質や分布が一定という条件です。この条件では、散る光の強さが濃度に対応します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -150,7 +150,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "相対濃度計の計数値は、散乱光の強さを手がかりにした値です。",
+      "say": "光散乱方式は光を読み取るので、濃度を比べるときは、粒の大きさや性質の条件も確かめます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -161,7 +161,7 @@
       "verdict": "incorrect",
       "judgement_span": "散乱光の強さは、光学系と粒子の組成・粒径分布が一定であれば粉じんの濃度に比例する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -169,14 +169,14 @@
       "verdict": "incorrect",
       "judgement_span": "相対濃度計の計数値は、相対湿度の影響をほとんど受けない。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "相対濃度計の計数値は、空気吸引流量に影響される。",
-      "error_span": "相対濃度計の計数値は、空気吸引流量に影響される。",
+      "judgement_span": "空気吸引流量に影響される",
+      "error_span": "空気吸引流量に影響される",
       "reason_mode": "detailed",
       "covered_by": "s10"
     },
@@ -185,7 +185,7 @@
       "verdict": "incorrect",
       "judgement_span": "数µmの粒子における散乱光の強度は、散乱する方向によって異なる。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
@@ -193,7 +193,7 @@
       "verdict": "incorrect",
       "judgement_span": "同じ組成、同じ質量濃度の粉じんの場合、粒径1 µm の粒子の方が10 µmの粒子より計数値が大きい。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     }
   ],
@@ -207,6 +207,36 @@
       "literal": " µm",
       "meaning": "数値に付く単位",
       "reading": "マイクロメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "光散乱方式で測るもの",
+      "rows": [
+        [
+          "光の散らばり",
+          "粉じんの相対濃度を示す"
+        ],
+        [
+          "粒の条件",
+          "組成や粒径が影響"
+        ],
+        [
+          "光の強さ",
+          "散乱する方向で変わる"
+        ]
+      ],
+      "active": {
+        "s10": 0,
+        "s11": 1,
+        "s12": 2
+      }
     }
   ]
 }

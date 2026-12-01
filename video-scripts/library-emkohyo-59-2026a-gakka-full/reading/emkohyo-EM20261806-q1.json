@@ -140,7 +140,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。空欄イは粒子の密度、空欄ロは媒質の粘性係数です。",
+      "say": "正解は1番。イは粒子の密度、ロは周りの媒質の粘性係数です。",
       "transform_codes": [
         "format",
         "label"
@@ -151,7 +151,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ストークスの式では、終末速度は、粒子と媒質の密度の差、重力加速度、粒径の2乗の積を、粘性係数の18倍で割った値です。この設問では媒質の密度が十分小さいので、密度の差を粒子の密度で近似します。",
+      "say": "1番は、粒子の密度に比例し、粘性係数に反比例する組合せです。終末速度は、重さと流体の抵抗がつり合って、一定になった速さです。条件は、球形粒子の密度が周りの媒質より十分大きいことです。ストークスの式で、分子の密度差を粒子の密度で近似できます。粘性係数は、流体の流れにくさを表し、分母に入ります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -159,7 +159,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。粒子の密度は2乗せずに式に入ります。",
+      "say": "2番の粒子の密度の二乗は、密度差がそのまま分子に入る式と違います。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -167,7 +167,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。粒径を2倍にすると、そのほかが同じなら終末速度は4倍になります。",
+      "say": "3番は粒子の直径にそのまま比例するとしていますが、直径は二乗して使います。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -175,7 +175,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。イは直径を2乗ではなく1乗としている点が誤りです。さらに重力加速度ジーは式の分子にあり、終末速度はジーに比例します。ジーに反比例としたロも誤りで、両方の欄が式と合わない。",
+      "say": "4番は直径を二乗せず、さらに重力加速度を分母に置いています。直径の二乗と重力加速度は、どちらも分子に入ります。",
       "transform_codes": [
         "label"
       ],
@@ -185,7 +185,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。重力加速度は分子にあります。加速度が大きいほど終末速度は大きくなります。",
+      "say": "5番の直径の二乗は合っていますが、重力加速度は大きいほど落下が速くなるため、分母には入りません。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -193,7 +193,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "粒子と媒質の密度差、粒径、媒質の粘性が、沈降速度を決める要素です。",
+      "say": "ストークスの式では、重い粒や大きい粒は速く落ち、粘性の大きな流体ほど落下が遅くなります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -211,7 +211,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "㋑ 粒子の密度の２乗 ／ ㋺ 媒質の粘性係数",
-      "error_span": "㋑ 粒子の密度の２乗 ／ ㋺ 媒質の粘性係数",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -219,7 +219,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "㋑ 粒子の直径 ／ ㋺ 媒質の粘性係数",
-      "error_span": "㋑ 粒子の直径 ／ ㋺ 媒質の粘性係数",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -227,7 +227,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "㋑ 粒子の直径 ／ ㋺ 重力加速度",
-      "error_span": "㋑ 粒子の直径 ／ ㋺ 重力加速度",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s14"
     },
@@ -235,7 +235,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "㋑ 粒子の直径の２乗 ／ ㋺ 重力加速度",
-      "error_span": "㋑ 粒子の直径の２乗 ／ ㋺ 重力加速度",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s15"
     }
@@ -296,6 +296,40 @@
     {
       "claim": "ストークス式v=(ρp−ρm)gd²/(18η)で、ρp≫ρmなら終末速度は粒子密度に比例し、粘性係数に反比例する。",
       "source": "https://www.nra.go.jp/data/000447909.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "calc",
+      "title": "球形粒子の終末速度",
+      "rows": [
+        [
+          "分子",
+          "粒子と媒質の密度差 × 重力加速度 × 粒径²"
+        ],
+        [
+          "密度差",
+          "粒子の密度で近似"
+        ],
+        [
+          "分母",
+          "18 × 媒質の粘性係数"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "粒径 2〜5 µm",
+        "粒子の密度 ≫ 媒質の密度",
+        "球形・静止した媒質"
+      ]
     }
   ]
 }

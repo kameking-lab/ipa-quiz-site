@@ -133,7 +133,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。19分40秒です。",
+      "say": "正解は3番。最も近い値は19分40秒です。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "18度は15度から20度までの区間の5分の3です。直線で補間すると、水の密度は約0点99859グラム毎立方センチメートル、粘性係数は約0点010588グラム毎センチメートル毎秒です。ストークスの式で求める沈降速度は毎秒約0点00849センチメートルです。10センチメートルをこの速度で割ると約1178秒、つまり19分38秒です。",
+      "say": "3番は19分40秒です。条件は水温18度、粒径10マイクロメートル、粒の密度2.65、沈む距離は10センチです。表の15度から20度までの間で、18度は5分の3進んだ位置です。水の密度と粘りを示す粘性係数を、それぞれ同じ割合で補います。粒径を0.001センチに直します。重力加速度980を使い、ストークスの式で沈む速さを求めます。毎秒約0.00849センチです。距離の10を速さで割ると約1178秒、約19分38秒になります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -151,7 +151,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "沈降時間は、距離を指定温度での沈降速度で割って求めます。",
+      "say": "表の間の値を補って水の性質を求め、沈降距離をストークスの式で求めた速さで割ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -161,7 +161,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "18分40秒",
-      "error_span": "18分40秒",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s11"
     },
@@ -169,7 +169,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "19分10秒",
-      "error_span": "19分10秒",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s11"
     },
@@ -185,7 +185,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "20分10秒",
-      "error_span": "20分10秒",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s11"
     },
@@ -193,7 +193,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "20分40秒",
-      "error_span": "20分40秒",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s11"
     }
@@ -244,6 +244,41 @@
     {
       "claim": "18℃の密度と粘性係数を線形補間しストークス式で計算すると約1178秒、つまり19分38秒で、19分40秒が最も近い。",
       "source": "https://www.nra.go.jp/data/000447909.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12"
+      ],
+      "kind": "calc",
+      "title": "18 °Cの水での沈降時間",
+      "rows": [
+        [
+          "15〜20 °Cの表から補間",
+          "水の密度0.99859 g/cm³、粘性係数0.010588 g/(cm·s)"
+        ],
+        [
+          "粒径を換算",
+          "10.0 µm = 0.001 cm"
+        ],
+        [
+          "沈降速度",
+          "(2.65 − 0.99859) × 980 × 0.001² ÷ (18 × 0.010588)"
+        ],
+        [
+          "時間",
+          "10 cm ÷ 0.00849 cm/s ≈ 1,178秒"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "18.0 °C",
+        "密度2.65 g/cm³・粒径10.0 µm",
+        "距離10 cm",
+        "重力加速度980 cm/s²"
+      ]
     }
   ]
 }

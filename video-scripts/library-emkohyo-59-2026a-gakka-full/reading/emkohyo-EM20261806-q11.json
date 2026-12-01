@@ -147,7 +147,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。0点0026ミリグラムです。",
+      "say": "正解は4番。標本標準偏差に最も近いのは、0.0026ミリグラムです。",
       "transform_codes": [
         "number_unit",
         "label"
@@ -158,7 +158,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "平均は44点303ミリグラムです。平均との差は、順にマイナス0点002、プラス0点003、マイナス0点001ミリグラムです。それぞれを2乗して足すと0点000014。これを自由度の2で割った0点000007の平方根をとると、約0点00265ミリグラムです。",
+      "say": "4番は0.0026ミリグラムです。条件は、同じろ紙を3回量り、44.301、44.306、44.302ミリグラムだったことです。標本標準偏差は、測定値が平均からどれだけばらつくかを表します。まず平均は44.303ミリグラムです。平均からの差は、マイナス0.002、プラス0.003、マイナス0.001です。差を二乗して足すと0.000014です。標本なので、測った回数より1小さい2で割ります。最後に平方根を取ると、約0.00265ミリグラムです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -166,7 +166,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "標本標準偏差の計算では、偏差の二乗和を測定回数から1を引いた数で割ります。",
+      "say": "標本標準偏差は平均との差を二乗して足し、測定回数から1を引いた数で割って平方根を取ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -176,7 +176,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "0.0017mg",
-      "error_span": "0.0017mg",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s12"
     },
@@ -184,7 +184,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "0.0020mg",
-      "error_span": "0.0020mg",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s12"
     },
@@ -192,7 +192,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "0.0023mg",
-      "error_span": "0.0023mg",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s12"
     },
@@ -208,7 +208,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "0.0029mg",
-      "error_span": "0.0029mg",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s12"
     }
@@ -248,6 +248,41 @@
     {
       "claim": "3回の秤量値の平均44.303 mgからの残差の二乗和を自由度n−1＝2で割り、平方根をとると標本標準偏差は約0.00265 mgで、0.0026 mgが最も近い。",
       "source": "https://unit.aist.go.jp/riem/ds-rg/uncertainty/club/club12-1.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13"
+      ],
+      "kind": "calc",
+      "title": "3回の秤量値から標本標準偏差",
+      "rows": [
+        [
+          "平均",
+          "44.303 mg"
+        ],
+        [
+          "平均との差",
+          "−0.002、0.003、−0.001 mg"
+        ],
+        [
+          "二乗の和 ÷ 2",
+          "0.000014 ÷ 2 = 0.000007 mg²"
+        ],
+        [
+          "平方根",
+          "約0.00265 mg → 最も近い0.0026 mg"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "44.301 mg",
+        "44.306 mg",
+        "44.302 mg",
+        "測定3回・読取り限度0.001 mg"
+      ]
     }
   ]
 }
