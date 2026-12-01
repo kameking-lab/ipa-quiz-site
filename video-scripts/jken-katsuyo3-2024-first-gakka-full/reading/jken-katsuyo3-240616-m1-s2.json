@@ -1,0 +1,323 @@
+{
+  "question_id": "jken-katsuyo3-240616-m1-s2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://jken.sgec.or.jp/common/pdf/past_test/240616_mondaijk03.pdf",
+    "answer_url": "https://jken.sgec.or.jp/common/pdf/past_test/240616_kaitojk03.pdf"
+  },
+  "original": {
+    "prompt": "問題1の解答欄(2)に答えてください。",
+    "conditions": [
+      "問題１    次の情報の表現形式に関する記述を読み，各設問に答えよ。\n\n\n      情報やデータの表現形式として，アナログとディジタルがある。コンピュータで取\n  り扱うのはディジタル化されたデータである。\n\n\n ＜設問１＞         次のアナログとディジタルに関する記述中の              (1)   に入れるべき適切\n  な字句を解答群から選べ。\n\n\n      アナログは，電気回路の電圧や電流などの強弱を，連続量で表したものである。ディ\n  ジタルは，電気信号の ON/OFF の動作を基本として，0 と 1 の組み合わせで表現したも\n  のである。\n      次の手順Ⅰから手順Ⅲにより，アナログ信号を，コンピュータで扱えるディジタル\n  信号に変換することができる。\n\n\n  手順Ⅰ(標本化)： 一定時間間隔でアナログ信号の値を読み取る。\n                  この動作をサンプリングといい，1 秒間に読み取る回数がサンプリ\n                  ング周波数であり単位として Hz（ヘルツ）を用いる。\n  手順Ⅱ(量子化)： 読み取ったデータを数値に変換する。\n                  このときに何段階の数値に変換するかを表すのが量子化ビット数\n                  であり，例えば量子化ビット数が 4 の場合は 2⁴ で表せる。\n  手順Ⅲ(符号化)： 量子化された数値を 2 進数でデータ化する。\n\n\n      例えば，サンプリング周波数 44.1kHz，量子化ビット数 16 ビットでアナログ信号を\n  ディジタル信号に変換する場合は， 1 秒間に              (1)     回サンプリングされ，1 回の\n  サンプリングデータが         (2)     段階で表される。\n      また，1 秒間のデータ量は次の計算式で求めることができる。\n\n\n       1 秒間のデータ量（バイト）＝1 秒間のサンプリング数×量子化ビット数÷８\n\n\n      したがって，データ量は          (3)   k バイトとなる。\n\n\n  (1) の解答群\n      ア．44.1           イ．441                ウ．44100\n\n\n  (2) の解答群\n      ア．2⁴            イ．2⁸                ウ．2¹⁶\n\n\n  (3) の解答群\n      ア．88.2           イ．705.6              ウ．70560\n\n\n\n\n\n\n\n         ＜設問２＞      次のアナログ信号をディジタル信号に変換する記述中の                                (1)   に入れ\n          るべき適切な字句を解答群から選べ。\n\n\n           図のようにアナログ信号を⓪～⑤のタイミングでサンプリングして，量子化ビット\n          数 4 で変換する。\n\n\n                                           アナログ信号\n\n\n\n\n                                 7              6\n\n\n\n                                 ⓪     ①        ②     ③      ④   ⑤\n               サンプリング位置              量子化された数値                符号化された 2 進数\n                     ⓪                     7                          (4)\n                     ①                     3                          0011\n                     ②                     6                          (5)\n                     ③                     9                          1001\n                     ④                     8                          (6)\n                     ⑤                     13                         (7)\n\n\n                         図   アナログ信号からディジタル信号への変換例\n\n\n           符号化された 2 進数を⓪～⑤まで順に並べたものがディジタル信号となる。\n\n\n          (4) ～ (7) の解答群\n           ア．0101            イ．0110                 ウ．0111              エ．1000\n           オ．1010            カ．1100                 キ．1101              ク．1110"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "2⁴"
+      },
+      {
+        "label_official": "イ",
+        "text": "2⁸"
+      },
+      {
+        "label_official": "ウ",
+        "text": "2¹⁶"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "問題1の解答欄2に当てはまる選択肢を一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。情報の表現形式。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "問題1の解答欄2に当てはまる選択肢を選べ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "問題1、次の情報の表現形式に関する記述を読み、各設問に答えよ。情報やデータの表現形式として、アナログとディジタルがある。コンピュータで取り扱うのはディジタル化されたデータである。設問1。次のアナログとディジタルに関する記述中の、解答欄1、に入れるべき適切な字句を解答群から選べ。アナログは、電気回路の電圧や電流などの強弱を、連続量で表したものである。ディジタルは、電気信号のオン、オフの動作を基本として、0と1の組み合わせで表現したものである。次の手順1から手順3により、アナログ信号を、コンピュータで扱えるディジタル信号に変換することができる。手順1、標本化、一定時間間隔でアナログ信号の値を読み取る。この動作をサンプリングといい、1秒間に読み取る回数がサンプリング周波数であり単位としてHz、ヘルツ、を用いる。手順2、量子化、読み取ったデータを数値に変換する。このときに何段階の数値に変換するかを表すのが量子化ビット数であり、例えば量子化ビット数が4の場合は2の4乗で表せる。手順3、符号化、量子化された数値を2進数でデータ化する。例えば、サンプリング周波数44.1キロヘルツ、量子化ビット数16ビットでアナログ信号をディジタル信号に変換する場合は、1秒間に、解答欄1、回サンプリングされ、1回のサンプリングデータが、解答欄2、段階で表される。また、1秒間のデータ量は次の計算式で求めることができる。1秒間のデータ量、バイト、に等しい1秒間のサンプリング数かける量子化ビット数割る8。したがって、データ量は、解答欄3、kバイトとなる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-ア",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。2の4乗。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-イ",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。2の8乗。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-ウ",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。2の16乗。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "問題1の解答欄2に当てはまる選択肢を一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。2の16乗です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、2の16乗、という内容でした。ビットは、ゼロかイチで表す情報の最小単位です。条件は、16ビット、1秒です。各ビットには0と1の2通りの値があるので、16ビットでは2の16乗段階を表現できます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-ア",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、2の4乗、という内容でした。2の4乗段階は4ビットの例に対応し、設問の16ビットより少ない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-イ",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、2の8乗、という内容でした。2の8乗段階を表現するには8ビットが必要であり、設問の量子化は16ビットです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "各ビットには0と1の2通りの値があるので、16ビットでは2の16乗段階を表現できます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "2⁴",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-ア"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "2⁸",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-イ"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "2¹⁶",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "kHz",
+      "meaning": "数値の単位",
+      "reading": "キロヘルツ"
+    },
+    {
+      "literal": "(1)",
+      "meaning": "解答欄番号",
+      "reading": "解答欄1"
+    },
+    {
+      "literal": "(2)",
+      "meaning": "解答欄番号",
+      "reading": "解答欄2"
+    },
+    {
+      "literal": "(3)",
+      "meaning": "解答欄番号",
+      "reading": "解答欄3"
+    },
+    {
+      "literal": "OFF",
+      "meaning": "略語の読み",
+      "reading": "オフ"
+    },
+    {
+      "literal": "ON",
+      "meaning": "略語の読み",
+      "reading": "オン"
+    },
+    {
+      "literal": "⁴",
+      "meaning": "指数",
+      "reading": "の4乗"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算または選択欄の記号",
+      "reading": "かける"
+    },
+    {
+      "literal": "÷",
+      "meaning": "除算",
+      "reading": "割る"
+    },
+    {
+      "literal": "=",
+      "meaning": "等号",
+      "reading": "に等しい"
+    },
+    {
+      "literal": "/",
+      "meaning": "項目区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ":",
+      "meaning": "項目区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "Ⅲ",
+      "meaning": "ローマ数字",
+      "reading": "3"
+    },
+    {
+      "literal": "Ⅱ",
+      "meaning": "ローマ数字",
+      "reading": "2"
+    },
+    {
+      "literal": "Ⅰ",
+      "meaning": "ローマ数字",
+      "reading": "1"
+    },
+    {
+      "literal": "(",
+      "meaning": "補足や式の範囲",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "補足や式の範囲",
+      "reading": "、"
+    },
+    {
+      "literal": "⁸",
+      "meaning": "指数",
+      "reading": "の8乗"
+    },
+    {
+      "literal": "¹⁶",
+      "meaning": "指数",
+      "reading": "の16乗"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "calc",
+      "title": "情報の表現形式の計算",
+      "pinned_numbers": [
+        "16 ビット",
+        "1 秒"
+      ],
+      "rows": [
+        [
+          "条件",
+          "16 ビット、1 秒"
+        ],
+        [
+          "結果",
+          "2¹⁶"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}
