@@ -149,7 +149,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。円錐の側面図は二等辺三角形で、斜辺5センチメートル、底辺7点5センチメートルです。",
+      "say": "正解は5番。斜めの辺が5センチメートル、底面の直径が7.5センチメートルです。",
       "transform_codes": [
         "label"
       ],
@@ -159,7 +159,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "母線は扇形の半径と同じ5センチメートルです。弧の長さは2パイかける5かける270割る360イコール7点5パイシー、エムなので、真横から見た底辺は底面の直径7点5センチメートルになる。",
+      "say": "紙は半径5センチメートル、中心角270度の扇形です。円にすると、半径は頂点から底面の縁までの斜めの線になります。この長さは5センチメートルです。半径5の円の1周は、10かけるパイです。扇形の弧は360度のうち270度で、4分の3です。だから、弧は7.5かけるパイです。これが底面の1周になります。底面の1周は直径かけるパイなので、直径は7.5センチメートルです。",
       "transform_codes": [
         "format",
         "formula",
@@ -173,7 +173,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。底面の直径が4センチメートルなら円周は4パイシー、エムになり、扇形の弧の長さ7点5パイシー、エムより短い。",
+      "say": "1番は直径4センチメートルです。円周は4パイで、貼り合わせる弧の7.5パイより短くなります。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -185,7 +185,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。底辺5センチメートルの円錐の底面の円周は5パイシー、エムであり、270度の弧を閉じたときにできる円周には届かない。",
+      "say": "2番は直径5センチメートルです。5センチメートルは扇形の半径であり、円錐の斜めの辺の長さです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -197,7 +197,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。底辺5点5センチメートルなら底面の円周は5点5パイシー、エムにしかならず、扇形の弧7点5パイシー、エムと一致しない。",
+      "say": "3番は直径5.5センチメートルです。それだと円周は5.5パイです。紙の弧の長さを全て使い切れません。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -209,7 +209,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。底辺6点5センチメートルに対応する円周は6点5パイシー、エムなので、この扇形の弧をすべて使って底面を作ると直径はさらに大きくなる。",
+      "say": "4番は直径6.5センチメートルです。その円周は6.5パイなので、270度分の7.5パイには足りません。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -221,7 +221,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "母線は扇形の半径と同じ5センチメートルです。",
+      "say": "扇形の半径は円錐の斜めの辺に、扇形の弧は底面の円周になります。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -259,14 +259,14 @@
       "verdict": "incorrect",
       "judgement_span": "母線5 cm、底辺6.5 cm",
       "error_span": "母線5 cm、底辺6.5 cm",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
       "judgement_span": "母線5 cm、底辺7.5 cm",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     }
@@ -348,6 +348,34 @@
       "literal": "°",
       "meaning": "単位",
       "reading": "度"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "扇形の弧から底面の直径へ",
+      "rows": [
+        [
+          "扇形の割合",
+          "270°÷360°＝3/4"
+        ],
+        [
+          "弧の長さ",
+          "2π×5×3/4＝7.5π cm"
+        ],
+        [
+          "底面の直径",
+          "7.5π÷π＝7.5 cm"
+        ]
+      ],
+      "caption": "円錐の斜めの辺は半径と同じ5 cm",
+      "pinned_numbers": [
+        "扇形の半径 5 cm",
+        "中心角 270°",
+        "円1周 360°"
+      ],
+      "progressive": true
     }
   ]
 }

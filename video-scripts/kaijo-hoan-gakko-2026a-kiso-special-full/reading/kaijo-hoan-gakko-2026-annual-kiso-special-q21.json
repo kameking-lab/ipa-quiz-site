@@ -135,7 +135,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。2分の9大なりエーです。",
+      "say": "正解は4番。エーが9を2で割った値より小さいとき、異なる2つの実数解があります。",
       "transform_codes": [
         "format",
         "formula",
@@ -147,7 +147,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "異なる二つの実数解をもつには判別式かっこマイナス6、かっこ閉じの2乗マイナス4かける2かけるエーイコール36マイナス8エーが正でなければならない。これを解くとエー小なり2分の9となります。",
+      "say": "2次方程式は、解の公式に平方根が出てきます。平方根の中の値を判別式と呼びます。ゼロより大きいと、平方根を足す場合と引く場合で、異なる2つの解が出ます。この式の2乗の係数は2、1乗の係数はマイナス6、定数はエーです。判別式はマイナス6の2乗から、4かける2かけるエーを引き、36引く8エーです。これをゼロより大きくすると、8エーが36より小さくなります。両方を8で割って、エーは9割る2より小さくなります。",
       "transform_codes": [
         "format",
         "formula",
@@ -160,7 +160,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。判別式は36マイナス8エーなので、必要な不等式はエーの上限を与える。例えばエーイコール5はマイナス18小なりエーを満たすが、実数解はありません。",
+      "say": "1番は下限をマイナス18とします。しかし、例えばエーが5なら、その範囲に入っても判別式は負になります。",
       "transform_codes": [
         "format",
         "formula",
@@ -173,7 +173,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。エーは負の値を含めて9スラッシュ2より小さければよい。例えばエーイコールマイナス5でも判別式は正になる。",
+      "say": "2番はエーがマイナス4.5より大きいとします。エーがマイナス5でも、判別式は36に40を足した正の数です。",
       "transform_codes": [
         "format",
         "formula",
@@ -186,7 +186,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。8分の9以上でも、例えばエーイコール2では判別式が36マイナス16イコール20となり、異なる二つの実数解があります。",
+      "say": "3番は上限を9割る8とします。例えばエーが2ならこの範囲の外ですが、36から16を引いて判別式は正です。",
       "transform_codes": [
         "format",
         "formula",
@@ -199,7 +199,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。エーイコール18より小さくても、例えばエーイコール10では判別式が36マイナス80で負となります。",
+      "say": "5番はエーが18未満です。エーが10だとこの範囲に入りますが、36から80を引くので、実数解はありません。",
       "transform_codes": [
         "format",
         "formula",
@@ -212,7 +212,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "異なる二つの実数解をもつには判別式かっこマイナス6、かっこ閉じの2乗マイナス4かける2かけるエーイコール36マイナス8エーが正でなければならない。",
+      "say": "異なる2つの実数解には、判別式がゼロより大きいことが必要です。",
       "transform_codes": [
         "format",
         "formula",
@@ -228,7 +228,7 @@
       "verdict": "incorrect",
       "judgement_span": "−18＜a",
       "error_span": "−18＜a",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -236,7 +236,7 @@
       "verdict": "incorrect",
       "judgement_span": "−9/2＜a",
       "error_span": "−9/2＜a",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -251,7 +251,7 @@
       "choice_label": "4",
       "verdict": "correct",
       "judgement_span": "9/2＞a",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -339,6 +339,34 @@
       "literal": "/",
       "meaning": "音声での表記",
       "reading": "スラッシュ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "判別式で異なる2解の条件を出す",
+      "rows": [
+        [
+          "判別式",
+          "(−6)²−4×2×a＝36−8a"
+        ],
+        [
+          "異なる2解",
+          "36−8a＞0"
+        ],
+        [
+          "aの範囲",
+          "8a＜36 → a＜9/2"
+        ]
+      ],
+      "caption": "判別式が0なら解は重なる",
+      "pinned_numbers": [
+        "x²の係数 2、xの係数 −6",
+        "定数項 a",
+        "必要な実数解 2個"
+      ],
+      "progressive": true
     }
   ]
 }

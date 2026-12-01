@@ -124,7 +124,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。エフは、1番右に並んでいる。",
+      "say": "正解は5番。右端はエフです。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "エーとビーの間に2人を入れ、隣接と間隔の条件を同時に課すとエー、シー、ディー、ビー、イー、エフの順に定まる。したがってエフが右端です。",
+      "say": "エーの3つ右がビーで、シーはエーの隣です。だからシーは必ずビーより左です。もしイーまでビーの左なら、シーとイーの間にいるディーもビーより左です。ディーはビーのすぐ左なので、シーとイーの両方より右になり、間に入れません。従ってイーはビーの右です。イーはビーとエフの間なので、エフはさらに右です。ビーの右に2人、左にエーを含む3人が必要です。並びは左からエー、シー、ディー、ビー、イー、エフです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -145,7 +145,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。条件をすべて満たす左からの並びはエー、シー、ディー、ビー、イー、エフであり、エーとディーの間にはシーがいる。",
+      "say": "1番はエーとディーが隣という記述です。エーのすぐ右にはシーがいて、エーとディーの間に入ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。並びはエー、シー、ディー、ビー、イー、エフなので、ビーは右から3番目に位置する。",
+      "say": "2番はビーが右から2番目です。ビーの右にはイーとエフの2人がいるため、ビーは右から3番目です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -167,7 +167,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。エー、シー、ディー、ビー、イー、エフの順で並び、シーはディーのすぐ左に位置する。",
+      "say": "3番はシーがディーの右という記述です。シーはエーの隣で、ビーのすぐ左にいるディーより左です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -178,7 +178,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。左から3番目はディーで、イーはビーとエフの間の左から5番目に位置する。",
+      "say": "4番はイーが左から3番目です。左から4番目のビーのすぐ右にイーが来るので、イーは5番目です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -189,7 +189,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "エーとビーの間に2人を入れ、隣接と間隔の条件を同時に課すとエー、シー、ディー、ビー、イー、エフの順に定まる。",
+      "say": "エーとビーの間隔を固定し、ビーの左右のどちらにイーを置けるかを確かめます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -234,7 +234,7 @@
       "choice_label": "5",
       "verdict": "correct",
       "judgement_span": "Fは、1番右に並んでいる。",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     }
@@ -274,6 +274,28 @@
       "literal": "～",
       "meaning": "音声での表記",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "6人の並ぶ位置",
+      "rows": [
+        [
+          "AとB",
+          "Aの3つ右にB"
+        ],
+        [
+          "EとF",
+          "EはBの右、Fはさらに右"
+        ],
+        [
+          "左からの順番",
+          "A → C → D → B → E → F"
+        ]
+      ],
+      "caption": "CはAの隣、DはBの隣"
     }
   ]
 }

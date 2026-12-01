@@ -151,7 +151,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。オン、オフ、オン、オフです。",
+      "say": "正解は2番。エーがオン、ビーがオフ、シーがオン、ディーがオフです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -162,7 +162,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "上段はシープライムとディーがともにオフで遮断され、下段も直列のビーがオフで遮断される。",
+      "say": "2番では、エーとシーがオン、ビーとディーがオフです。プライム付きのスイッチは反対になります。上の経路の最初の分かれ道は通れますが、後ろの分かれ道では、シープライムもディーもオフです。上の経路はそこで切れます。下の経路では、途中のビーを必ず通ります。ビーがオフなので、下も切れます。これで、ピーからキューへ進む道がありません。",
       "transform_codes": [
         "formula",
         "label",
@@ -175,7 +175,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。上段のシープライムがオンになり、同じ上段のエーもオンなので、上段を通ってピーとキューがつながる。",
+      "say": "1番はエーとビーがオンで、シーとディーがオフです。上の経路でエーと、シーの反対のシープライムを通れます。",
       "transform_codes": [
         "formula",
         "label",
@@ -188,7 +188,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。上段のエーとディーがオンなので、上段にピーからキューまでの通り道ができます。",
+      "say": "3番はエーとディーがオンです。上の経路で、分かれ道をそれぞれエー、ディーと通れば電流が流れます。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -200,7 +200,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。下段のエープライム、ビー、ディープライムがすべてオンなので、この3個を通って電流が流れる。",
+      "say": "4番はビーだけがオンです。下の経路で、エープライム、ビー、ディープライムが全て通れます。",
       "transform_codes": [
         "formula",
         "label",
@@ -213,7 +213,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。上段のビープライムとディーがオンなので、下段でビーがオフでもピーとキューは上段でつながる。",
+      "say": "5番はエーとビーがオフ、シーとディーがオンです。上の経路でビープライムとディーを通れます。",
       "transform_codes": [
         "formula",
         "label",
@@ -226,7 +226,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "上段はシープライムとディーがともにオフで遮断され、下段も直列のビーがオフで遮断される。",
+      "say": "並列の分かれ道はどちらかが通ればよく、直列の部分は全て通らないといけません。",
       "transform_codes": [
         "formula",
         "label",
@@ -249,7 +249,7 @@
       "choice_label": "2",
       "verdict": "correct",
       "judgement_span": "ON、OFF、ON、OFF",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -335,6 +335,28 @@
       "literal": "′",
       "meaning": "演算・関係の記号",
       "reading": "プライム"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "2番で電流が止まる位置",
+      "rows": [
+        [
+          "上の経路",
+          "C′とDが両方OFF"
+        ],
+        [
+          "下の経路",
+          "通過が必須のBがOFF"
+        ],
+        [
+          "回路全体",
+          "pとqを結ぶ経路がない"
+        ]
+      ],
+      "caption": "プライム付きのスイッチはONとOFFが逆"
     }
   ]
 }

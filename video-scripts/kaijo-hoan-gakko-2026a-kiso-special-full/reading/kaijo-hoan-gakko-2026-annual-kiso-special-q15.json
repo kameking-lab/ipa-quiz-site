@@ -124,7 +124,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。20通りです。",
+      "say": "正解は3番。エーとビーが別々になる分け方は20通りです。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "4人組にはエーかビーのどちらか一方が入り、残り3人は他の5人から選ぶ。したがって2かける5個から3個を選ぶ組合せの数イコール20通りです。",
+      "say": "7人を4人組と3人組に分けます。エーとビーは別の組なので、4人組にこの2人の片方だけを入れます。まずエーが入るとします。残りの3人は、エーとビーを除いた5人から選びます。5人から3人を選ぶ方法は、5かける4かける3を、同じ3人の並び方6で割って10通りです。ビーを4人組にする場合も10通りです。合計20通りです。",
       "transform_codes": [
         "format",
         "formula",
@@ -147,7 +147,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。4人組に入る人をエーに固定すると残りの5人から3人を選んで10通りで、ビーが4人組に入る場合も同数ある。",
+      "say": "1番は10通りです。これはエーが4人組に入る場合だけです。ビーが入る場合も同じ数あります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -158,7 +158,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。エーとビーを同じ組にする分け方が15通りです。全35通りからこれを除くと20通りが残る。",
+      "say": "2番の15通りは、エーとビーを同じ組にする分け方です。今回は2人が違う組になる場合を数えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -169,7 +169,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。4人組がエーかビーの一方を含む場合は各10通りなので、二つの場合を足しても30通りにはならない。",
+      "say": "4番は30通りです。4人組にエーが入るか、ビーが入るかの2通りです。残りの選び方はそれぞれ10通りです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -180,7 +180,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。35通りはエーとビーの所属を問わず、7人から4人組を選ぶ全パターンの数です。",
+      "say": "5番の35通りは、誰と誰が同じ組かを問わず、7人から4人を選んだ場合の数です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -191,7 +191,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "4人組にはエーかビーのどちらか一方が入り、残り3人は他の5人から選ぶ。",
+      "say": "人数が違う組に分けるので、4人組だけを決めれば、3人組は自動的に決まります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -213,14 +213,14 @@
       "verdict": "incorrect",
       "judgement_span": "15通り",
       "error_span": "15通り",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
       "judgement_span": "20通り",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -276,6 +276,34 @@
       "literal": "×",
       "meaning": "演算・関係の記号",
       "reading": "かける"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "片方だけを4人組に入れる",
+      "rows": [
+        [
+          "Aが入る場合",
+          "残る5人から3人を選んで10通り"
+        ],
+        [
+          "Bが入る場合",
+          "残る5人から3人を選んで10通り"
+        ],
+        [
+          "合計",
+          "10＋10＝20通り"
+        ]
+      ],
+      "caption": "4人組を決めれば3人組も決まる",
+      "pinned_numbers": [
+        "人数 7人",
+        "4人組と3人組",
+        "AとBは別の組"
+      ],
+      "progressive": true
     }
   ]
 }

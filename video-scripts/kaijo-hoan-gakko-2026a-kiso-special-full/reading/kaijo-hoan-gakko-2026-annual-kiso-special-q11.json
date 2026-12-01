@@ -124,7 +124,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。3番目に店から出たのはエーである。",
+      "say": "正解は3番。3番目に店を出たのはエーです。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ディーが出たときイーはすでに出ており、ビーはまだ来ていないので、最初の2人はイー、ディーの順です。シーが出るときにビーだけが残るので、ディーに続いて出るのはエーです。",
+      "say": "エーが入った時点でディーとイーがいました。ディーが出た時点にはエーとシーだけがいたので、イーはその前に出ました。ビーが入ったときはエーとシーだけです。ディーはもう出ていて、シーはまだ店にいます。シーが出たときはビーだけです。エーはディーが出た後、シーが出る前に出たことになります。出た順はイー、ディー、エー、シー、ビーです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -145,7 +145,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。ディーが店から出たときエーはまだ店内におり、その時点でイーはすでに店から出ている。",
+      "say": "1番はエーがイーより先に出たという記述です。ディーが出る時、エーは中、イーはもう外でした。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。エーの入店時にディーとイーが店内にいる条件は、ディーとイーの先後を指定していない。",
+      "say": "2番はイーが最初に入ったとしています。エーより先にディーとイーが入ったことは分かりますが、この2人の入った順は分かりません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -167,7 +167,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。ディー、イー、エーが入店した後、イーが退出してからシーが入店しても全条件を満たし、店内の人数は最大で3人となります。",
+      "say": "4番は一度に4人いたという記述です。ディー、イー、エーの3人がそろい、イーが出た後でシーが入る順も可能です。その場合、最大は3人です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -178,7 +178,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。イーはエーの入店時にはまだ店内におり、ディーの退店時にはすでに店外にいるため、イーの退店時には少なくともエーとディーが店内にいる。",
+      "say": "5番はイーが出る時、中にいたのはディーだけという記述です。イーはエーが入る時に中にいて、その後エーより先に出るので、エーも残っています。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -189,7 +189,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ディーが出たときイーはすでに出ており、ビーはまだ来ていないので、最初の2人はイー、ディーの順です。",
+      "say": "それぞれの人が入る時点と出る時点で、誰がまだ店にいるかをたどります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -218,7 +218,7 @@
       "choice_label": "3",
       "verdict": "correct",
       "judgement_span": "3番目に店から出たのはAである。",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -227,7 +227,7 @@
       "verdict": "incorrect",
       "judgement_span": "5人のうち4人が同時に店内にいた時間帯がある。",
       "error_span": "5人のうち4人が同時に店内にいた時間帯がある。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -235,7 +235,7 @@
       "verdict": "incorrect",
       "judgement_span": "Eが店から出たとき、Dのみが店内にいた。",
       "error_span": "Eが店から出たとき、Dのみが店内にいた。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -269,6 +269,28 @@
       "literal": "～",
       "meaning": "音声での表記",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "timeline",
+      "title": "店を出る順番の決め手",
+      "rows": [
+        [
+          "Eが退店",
+          "Dが出る時点でEは店の外"
+        ],
+        [
+          "Dが退店",
+          "AとCが残っている"
+        ],
+        [
+          "Aが退店",
+          "Cが出る時点ではBだけが残る"
+        ]
+      ],
+      "caption": "退店順は E → D → A → C → B"
     }
   ]
 }

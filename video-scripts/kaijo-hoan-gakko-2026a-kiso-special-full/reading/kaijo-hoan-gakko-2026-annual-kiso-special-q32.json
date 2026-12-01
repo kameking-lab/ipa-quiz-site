@@ -131,7 +131,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。その辞書は開いたままになっていた。ザ ディクショナリー ワズ レフト オープン、です。",
+      "say": "正解は1番。辞書が、開いたままにされていたという英文です。",
       "transform_codes": [
         "format",
         "label",
@@ -143,7 +143,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "リーヴと目的語の後にオープンを置くと、目的語を開いたままにするという意味です。ワズ レフト オープンはその受け身です。",
+      "say": "1番の英文は、ザ ディクショナリー ワズ レフト オープンです。辞書を開いたままにするなら、リーヴ ザ ディクショナリー オープンです。ここでは辞書の側を主語にする受け身なので、ワズ レフトになります。日本語の、開いたままになっていた、に合います。",
       "transform_codes": [
         "format",
         "formula",
@@ -156,7 +156,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "イット ワズ ノット ロング ビフォーは、ほどなくして、という意味で、英文は彼がほどなく人気を得たと述べています。",
+      "say": "2番の英文は、ほどなく彼が人気を得たという意味です。人気が続かなかったという日本語は、人気になった後の長さを述べています。",
       "transform_codes": [
         "format",
         "label",
@@ -168,7 +168,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "アズ イフ ヒー ワー ア ロイヤーは、まるで彼が弁護士であるかのように、という仮定です。弁護士だった頃を回想する表現ではありません。",
+      "say": "3番のアズ イフは、まるで何々のように、という意味です。彼が本当に弁護士だった頃の話をすることは表しません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -179,7 +179,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ディドゥント アスク フォー マイ ヘルプは、私に助けを求めなかった、という否定文です。和文は助けを求めたと言っています。",
+      "say": "4番の英文には、ディドゥントがあります。助けを頼まなかったという否定なので、助けを求めたという日本語と向きが逆です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -190,7 +190,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "ハズ ジャスト クローズドは今しがた閉館したという意味です。和文のまもなく閉館するは今後の予定です。",
+      "say": "5番のハズ ジャスト クローズドは、ちょうど閉館したという意味です。まもなく閉館するなら、閉まるのはこれからです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -201,7 +201,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "この受け身は、開ける動作よりも、開いたままの状態に着目する表現です。",
+      "say": "リーヴと目的語の後に状態を置くと、そのままの状態にしておくことを表せます。",
       "transform_codes": [
         "format",
         "formula",
@@ -215,40 +215,40 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "その辞書は開いたままになっていた。／The dictionary was left open.",
-      "error_span": "",
+      "judgement_span": "was left open",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "彼の人気は長くは続かなかった。／It was not long before he became popular.",
-      "error_span": "彼の人気は長くは続かなかった。／It was not long before he became popular.",
-      "reason_mode": "detailed",
+      "judgement_span": "not long before",
+      "error_span": "not long before",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "彼は自分が弁護士だった頃の話をしている。／He talks as if he were a lawyer.",
-      "error_span": "彼は自分が弁護士だった頃の話をしている。／He talks as if he were a lawyer.",
-      "reason_mode": "detailed",
+      "judgement_span": "as if he were a lawyer",
+      "error_span": "as if he were a lawyer",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "彼女は私に助けを求めた。／She didn’t ask for my help.",
-      "error_span": "彼女は私に助けを求めた。／She didn’t ask for my help.",
-      "reason_mode": "detailed",
+      "judgement_span": "didn’t ask",
+      "error_span": "didn’t ask",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "その博物館はまもなく閉館する。／The museum has just closed.",
-      "error_span": "その博物館はまもなく閉館する。／The museum has just closed.",
+      "judgement_span": "has just closed",
+      "error_span": "has just closed",
       "reason_mode": "brief",
       "covered_by": "reason-5"
     }
@@ -423,6 +423,24 @@
       "literal": "～",
       "meaning": "音声での表記",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "辞書を開いたままにする表現",
+      "rows": [
+        [
+          "leave the dictionary open",
+          "辞書を開いたままにする"
+        ],
+        [
+          "The dictionary was left open.",
+          "辞書は開いたままにされていた"
+        ]
+      ],
+      "caption": "openは辞書の状態を表す"
     }
   ]
 }
