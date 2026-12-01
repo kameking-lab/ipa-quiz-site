@@ -1,0 +1,215 @@
+{
+  "question_id": "kenchikushi1-2021-annual-keikaku-q4",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2021-1st-gakka1_2-r.pdf#page=4",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2021-1st-gokakukijun.pdf",
+    "law_reference_date": "2021-01-01"
+  },
+  "original": {
+    "prompt": "建築計画に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "小学校の計画に当たり、インクルーシブ教育システム構築のため、障害のある児童と障害のない児童とが、交流及び共同学習できる施設とした。"
+      },
+      {
+        "label_official": "2",
+        "text": "病院の計画に当たり、医療行為を中断することなく設備更新が行えるように、手術室のある階の上階に設備階（インタースティシャル・スペース）を設けた。"
+      },
+      {
+        "label_official": "3",
+        "text": "ホテルの一般客室を、車椅子使用者用客室へ改修するに当たり、二つの客室の間仕切り壁を撤去して一室化し、客室内にスロープを設置し、客室全体の床の高さを、トイレ・浴室等の床の高さと合わせた。"
+      },
+      {
+        "label_official": "4",
+        "text": "図書館の計画に当たり、地上階に開架書庫や地域住民が利用する施設等を配置したので、半地下階に貴重書保存用書庫を設け、年間を通じて自然換気を行うこととした。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "図書館の書庫と保存について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "keikaku.q4.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。図書館の書庫と保存。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "keikaku.q4.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築計画に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "keikaku.q4.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。小学校の計画に当たり、インクルーシブ教育システム構築のため、障害のある児童と障害のない児童とが、交流及び共同学習できる施設とした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "keikaku.q4.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。病院の計画に当たり、医療行為を中断することなく設備更新が行えるように、手術室のある階の上階に設備階、インタースティシャル、スペース、を設けた。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "keikaku.q4.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ホテルの一般客室を、車椅子使用者用客室へ改修するに当たり、二つの客室の間仕切り壁を撤去して一室化し、客室内にスロープを設置し、客室全体の床の高さを、トイレ、浴室等の床の高さと合わせた。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "keikaku.q4.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。図書館の計画に当たり、地上階に開架書庫や地域住民が利用する施設等を配置したので、半地下階に貴重書保存用書庫を設け、年間を通じて自然換気を行うこととした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "keikaku.q4.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "図書館の書庫と保存について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "keikaku.q4.c08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。図書館の計画に当たり、地上階に開架書庫や地域住民が利用する施設等を配置したので、半地下階に貴重書保存用書庫を設け、年間を通じて自然換気を行うこととした。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "keikaku.q4.c09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「図書館の計画に当たり、地上階に開架書庫や地域住民が利用する施設等を配置したので、半地下階に貴重書保存用書庫を設け、年間を通じて自然換気を行うこととした」という内容でした。貴重書の保存には温湿度の変動を抑えることが求められる。半地下の書庫で通年自然換気を行うと季節や天候による湿度の変動を受けやすく、保存環境を安定させにくい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "keikaku.q4.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「小学校の計画に当たり、インクルーシブ教育システム構築のため、障害のある児童と障害のない児童とが、交流及び共同学習できる施設とした」という内容でした。障害のある児童とない児童が共同で学べる空間をつくることは、インクルーシブ教育の考え方に沿う。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "keikaku.q4.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「病院の計画に当たり、医療行為を中断することなく設備更新が行えるように、手術室のある階の上階に設備階、インタースティシャル、スペース、を設けた」という内容でした。手術室と設備の作業空間を別の階に置くと、設備の保守や更新を行う際に診療への影響を小さくできる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "keikaku.q4.c12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「ホテルの一般客室を、車椅子使用者用客室へ改修するに当たり、二つの客室の間仕切り壁を撤去して一室化し、客室内にスロープを設置し、客室全体の床の高さを、トイレ、浴室等の床の高さと合わせた」という内容でした。二室分の広さを確保し、客室内の段差を処理することで、車椅子で移動しやすい客室になる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "keikaku.q4.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "資料を保存する書庫では、外気による温度や湿度の変動を抑えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "小学校の計画に当たり、インクルーシブ教育システム構築のため、障害のある児童と障害のない児童とが、交流及び共同学習できる施設とした。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "keikaku.q4.c10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "病院の計画に当たり、医療行為を中断することなく設備更新が行えるように、手術室のある階の上階に設備階（インタースティシャル・スペース）を設けた。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "keikaku.q4.c11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ホテルの一般客室を、車椅子使用者用客室へ改修するに当たり、二つの客室の間仕切り壁を撤去して一室化し、客室内にスロープを設置し、客室全体の床の高さを、トイレ・浴室等の床の高さと合わせた。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "keikaku.q4.c12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "図書館の計画に当たり、地上階に開架書庫や地域住民が利用する施設等を配置したので、半地下階に貴重書保存用書庫を設け、年間を通じて自然換気を行うこととした。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "keikaku.q4.c09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "式または区切りの記号",
+      "reading": "、"
+    }
+  ]
+}

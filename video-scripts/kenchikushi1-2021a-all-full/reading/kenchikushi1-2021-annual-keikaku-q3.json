@@ -1,0 +1,260 @@
+{
+  "question_id": "kenchikushi1-2021-annual-keikaku-q3",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2021-1st-gakka1_2-r.pdf#page=3",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2021-1st-gokakukijun.pdf",
+    "law_reference_date": "2021-01-01"
+  },
+  "original": {
+    "prompt": "図に示す日本の歴史的な建築物に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "三重塔の各層に裳階を付け、六つの屋根が交互に出入りする独特の構造を有する建築物である。"
+      },
+      {
+        "label_official": "2",
+        "text": "貫で軸部を水平方向に固め、挿肘木を重ねて軒の荷重を支える大仏様の建築物である。"
+      },
+      {
+        "label_official": "3",
+        "text": "主体部の柱と裳階の柱を海老虹梁でつなぎ、組物を柱の上のみならず柱と柱の間にも組んで詰組とする禅宗様の建築物である。"
+      },
+      {
+        "label_official": "4",
+        "text": "長い束柱を貫で固めた足代によって、急な崖の上に張り出した床を支える懸造の建築物である。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "日本の歴史的な建築物について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "keikaku.q3.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。日本の歴史的な建築物。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "keikaku.q3.c02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "keikaku.q3.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図に示す日本の歴史的な建築物に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "keikaku.q3.c04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "4つの建築物の断面です。1番は背の高い塔で、主な屋根の間に小さな屋根があって交互に張り出します。2番は柱と横材が軸部を固め、軒を何段かの部材で支える大きな建物です。3番は上下の屋根があり、下部の周囲にも庇が回る金堂です。4番は斜面に建ち、斜面の低い側に何本もの長い柱と横材が組まれて、張り出した床を支えます。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "keikaku.q3.c05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。三重塔の各層に裳階を付け、六つの屋根が交互に出入りする独特の構造を有する建築物である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "keikaku.q3.c06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。貫で軸部を水平方向に固め、挿肘木を重ねて軒の荷重を支える大仏様の建築物である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "keikaku.q3.c07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。主体部の柱と裳階の柱を海老虹梁でつなぎ、組物を柱の上のみならず柱と柱の間にも組んで詰組とする禅宗様の建築物である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "keikaku.q3.c08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。長い束柱を貫で固めた足代によって、急な崖の上に張り出した床を支える懸造の建築物である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "keikaku.q3.c09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "日本の歴史的な建築物について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "keikaku.q3.c10",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。主体部の柱と裳階の柱を海老虹梁でつなぎ、組物を柱の上のみならず柱と柱の間にも組んで詰組とする禅宗様の建築物である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "keikaku.q3.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「主体部の柱と裳階の柱を海老虹梁でつなぎ、組物を柱の上のみならず柱と柱の間にも組んで詰組とする禅宗様の建築物である」という内容でした。裳階は主な建物の周囲につける庇のような屋根です。3番は法隆寺金堂で、飛鳥時代から伝わる、上と下に屋根が重なって見える建物です。柱と柱の間まで組物を置く、詰組を特徴とする禅宗様の建物ではありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "keikaku.q3.c12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「三重塔の各層に裳階を付け、六つの屋根が交互に出入りする独特の構造を有する建築物である」という内容でした。薬師寺東塔は三重塔で、各重の裳階によって大きな屋根と小さな屋根が交互に見える。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "keikaku.q3.c13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「貫で軸部を水平方向に固め、挿肘木を重ねて軒の荷重を支える大仏様の建築物である」という内容でした。東大寺南大門は大仏様の例。柱を貫でつなぎ、柱に差し込んだ挿肘木を重ねて軒を支える。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "keikaku.q3.c14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「長い束柱を貫で固めた足代によって、急な崖の上に張り出した床を支える懸造の建築物である」という内容でした。清水寺本堂は斜面へ突き出した舞台を長い束柱と貫で支える懸造である。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "keikaku.q3.c15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "屋根の重なり方と、軒を支える部材の並び方を手掛かりにします。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "三重塔の各層に裳階を付け、六つの屋根が交互に出入りする独特の構造を有する建築物である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "keikaku.q3.c12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "貫で軸部を水平方向に固め、挿肘木を重ねて軒の荷重を支える大仏様の建築物である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "keikaku.q3.c13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "主体部の柱と裳階の柱を海老虹梁でつなぎ、組物を柱の上のみならず柱と柱の間にも組んで詰組とする禅宗様の建築物である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "keikaku.q3.c11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "長い束柱を貫で固めた足代によって、急な崖の上に張り出した床を支える懸造の建築物である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "keikaku.q3.c14"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "4つの建築物の断面です。1番は背の高い塔で、主な屋根の間に小さな屋根があって交互に張り出します。2番は柱と横材が軸部を固め、軒を何段かの部材で支える大きな建物です。3番は上下の屋根があり、下部の周囲にも庇が回る金堂です。4番は斜面に建ち、斜面の低い側に何本もの長い柱と横材が組まれて、張り出した床を支えます。"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/keikaku-3.webp"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "keikaku.q3.c11",
+        "keikaku.q3.c15"
+      ],
+      "kind": "table",
+      "title": "日本の歴史的な建築物",
+      "rows": [
+        [
+          "判断のポイント",
+          "肢3の図は法隆寺金堂で、飛鳥時代の建築である"
+        ],
+        [
+          "適用条件",
+          "二重の屋根と裳階を備えたこの建物を、柱間まで組物を密に置く禅宗様として説明した点が誤り"
+        ]
+      ]
+    }
+  ]
+}

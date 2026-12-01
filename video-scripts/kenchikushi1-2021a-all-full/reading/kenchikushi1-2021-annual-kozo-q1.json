@@ -1,0 +1,301 @@
+{
+  "question_id": "kenchikushi1-2021-annual-kozo-q1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2021-1st-gakka4_5.pdf#page=2",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2021-1st-gokakukijun.pdf",
+    "law_reference_date": "2021-01-01"
+  },
+  "original": {
+    "prompt": "図−1のように、脚部で固定された柱の頂部に、鉛直荷重N及び水平荷重Qが作用している。柱の断面形状は図−2に示すような長方形断面であり、N及びQは断面の図心に作用しているものとする。柱脚部断面における引張縁応力度、圧縮縁応力度及び最大せん断応力度の組合せとして、正しいものは、次のうちどれか。ただし、柱は全長にわたって等質等断面の弾性部材とし、自重は無視する。また、引張応力度を「＋」、圧縮応力度を「−」とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "＋16／−24／0.50 N/mm²"
+      },
+      {
+        "label_official": "2",
+        "text": "＋16／−24／0.75 N/mm²"
+      },
+      {
+        "label_official": "3",
+        "text": "＋26／−34／0.50 N/mm²"
+      },
+      {
+        "label_official": "4",
+        "text": "＋26／−34／0.75 N/mm²"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "柱の軸力と曲げについて、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "kozo.q1.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。柱の軸力と曲げ。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "kozo.q1.c02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "kozo.q1.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図マイナス1のように、脚部で固定された柱の頂部に、鉛直荷重エヌ及び水平荷重キューが作用している。柱の断面形状は図マイナス2に示すような長方形断面であり、エヌ及びキューは断面の図心に作用しているものとする。柱脚部断面における引張縁応力度、圧縮縁応力度及び最大せん断応力度の組合せとして、正しいものは、次のうちどれか。ただし、柱は全長にわたって等質等断面の弾性部材とし、自重は無視する。また、引張応力度を「プラス」、圧縮応力度を「マイナス」とする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "kozo.q1.c04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "固定された柱の高さは2000ミリメートルです。頂部に下向きの荷重エヌ、240キロニュートンと、右向きの荷重キュー、30キロニュートンがかかります。断面は横300、縦200ミリメートルの長方形で、キューは300ミリメートルと平行です。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "kozo.q1.c05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。引張縁はプラス16、圧縮縁はマイナス24、最大せん断は0.50。いずれもニュートン毎平方ミリメートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kozo.q1.c06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。引張縁はプラス16、圧縮縁はマイナス24、最大せん断は0.75。いずれもニュートン毎平方ミリメートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kozo.q1.c07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。引張縁はプラス26、圧縮縁はマイナス34、最大せん断は0.50。いずれもニュートン毎平方ミリメートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kozo.q1.c08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。引張縁はプラス26、圧縮縁はマイナス34、最大せん断は0.75。いずれもニュートン毎平方ミリメートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kozo.q1.c09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "柱の軸力と曲げについて、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "kozo.q1.c10",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。引張縁はプラス16、圧縮縁はマイナス24、最大せん断は0.75。いずれもニュートン毎平方ミリメートル。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kozo.q1.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「引張縁はプラス16、圧縮縁はマイナス24、最大せん断は0.75。いずれもニュートン毎平方ミリメートル」という内容でした。柱の面積は300掛ける200で60000平方ミリメートルです。軸力240000ニュートンをこの面積で割ると、圧縮なのでマイナス4ニュートン毎平方ミリメートルです。横の力による曲げは、力30000と高さ2000を掛け、断面係数3000000で割ると20です。両側の縁では、マイナス4に20を足した16と、20を引いたマイナス24です。最大せん断は平均値0.5の1.5倍で0.75です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kozo.q1.c12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「引張縁はプラス16、圧縮縁はマイナス24、最大せん断は0.50。いずれもニュートン毎平方ミリメートル」という内容でした。曲げと軸力を足した両縁の値は合うが、0.50は断面の平均せん断応力度。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kozo.q1.c13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「引張縁はプラス26、圧縮縁はマイナス34、最大せん断は0.50。いずれもニュートン毎平方ミリメートル」という内容でした。曲げ応力度の算定ではキューの方向の300ミリメートルを曲げのせいに取る。0.50は平均せん断応力度。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kozo.q1.c14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「引張縁はプラス26、圧縮縁はマイナス34、最大せん断は0.75。いずれもニュートン毎平方ミリメートル」という内容でした。最大せん断応力度は合う。引張縁と圧縮縁は、曲げのプラスマイナス20に軸力分マイナス4を加える。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kozo.q1.c15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "柱に均等にかかる圧縮と、曲げで両端に生じる引張りと圧縮を足し合わせます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "＋16／−24／0.50 N/mm²",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kozo.q1.c12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "＋16／−24／0.75 N/mm²",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "kozo.q1.c11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "＋26／−34／0.50 N/mm²",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kozo.q1.c13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "＋26／−34／0.75 N/mm²",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kozo.q1.c14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "−",
+      "meaning": "比較、演算または範囲の記号",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "N",
+      "meaning": "英字・略号",
+      "reading": "エヌ"
+    },
+    {
+      "literal": "Q",
+      "meaning": "英字・略号",
+      "reading": "キュー"
+    },
+    {
+      "literal": "+",
+      "meaning": "式または区切りの記号",
+      "reading": "プラス"
+    },
+    {
+      "literal": "mm",
+      "meaning": "数値の単位",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "±",
+      "meaning": "比較、演算または範囲の記号",
+      "reading": "プラスマイナス"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "固定された柱の高さは2000ミリメートルです。頂部に下向きの荷重エヌ、240キロニュートンと、右向きの荷重キュー、30キロニュートンがかかります。断面は横300、縦200ミリメートルの長方形で、キューは300ミリメートルと平行です。"
+    }
+  ],
+  "imageUrls": [
+    "/images/kenchikushi1/2021-iv-v/iv-01.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "kozo.q1.c11",
+      "kind": "calc",
+      "title": "柱の軸力と曲げ",
+      "rows": [
+        [
+          "断面積",
+          "300×200＝60000 mm²"
+        ],
+        [
+          "軸力による圧縮",
+          "−240000/60000＝−4 N/mm²"
+        ],
+        [
+          "曲げによる両端",
+          "±20 N/mm²"
+        ],
+        [
+          "縁と最大せん断",
+          "＋16、−24、0.75 N/mm²"
+        ]
+      ],
+      "pinned_numbers": [
+        "240 kN",
+        "30 kN",
+        "2000 mm",
+        "300×200 mm"
+      ],
+      "progressive": true
+    }
+  ]
+}

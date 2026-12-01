@@ -1,0 +1,235 @@
+{
+  "question_id": "kenchikushi1-2021-annual-keikaku-q18",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2021-1st-gakka1_2-r.pdf#page=11",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2021-1st-gokakukijun.pdf",
+    "law_reference_date": "2021-01-01"
+  },
+  "original": {
+    "prompt": "設計・監理業務等に関する次の記述のうち、建築士法第25条の規定に基づく「建築士事務所の開設者がその業務に関して請求することのできる報酬の基準（平成31年国土交通省告示第98号）」に照らして、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "業務経費は、それぞれ算定される直接人件費、特別経費、直接経費及び間接経費の合計額であり、これらの経費には課税仕入れの対価に含まれる消費税に相当する額は含まれない。"
+      },
+      {
+        "label_official": "2",
+        "text": "特別経費は、設計等の業務において発揮される技術力、創造力等の対価として支払われる費用である。"
+      },
+      {
+        "label_official": "3",
+        "text": "設計者は、設計図書の定めにより、工事施工段階において行うことに合理性がある工事材料、設備機器等及びそれらの色、柄、形状等の選定に関して、設計意図の観点からの検討を行い、必要な助言を建築主に対して行う。"
+      },
+      {
+        "label_official": "4",
+        "text": "工事監理者は、設計図書の定めにより、工事施工者が作成し、提出する施工図、製作見本、見本施工等が設計図書の内容に適合しているかについて検討し、建築主に報告する。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "建築士法上、設計と監理の報酬について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "keikaku.q18.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。設計と監理の報酬。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "keikaku.q18.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "設計、監理業務等に関する次の記述のうち、建築士法第25条の規定に基づく「建築士事務所の開設者がその業務に関して請求することのできる報酬の基準、平成31年国土交通省告示第98号、」に照らして、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "keikaku.q18.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。業務経費は、それぞれ算定される直接人件費、特別経費、直接経費及び間接経費の合計額であり、これらの経費には課税仕入れの対価に含まれる消費税に相当する額は含まれない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "keikaku.q18.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。特別経費は、設計等の業務において発揮される技術力、創造力等の対価として支払われる費用である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "keikaku.q18.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。設計者は、設計図書の定めにより、工事施工段階において行うことに合理性がある工事材料、設備機器等及びそれらの色、柄、形状等の選定に関して、設計意図の観点からの検討を行い、必要な助言を建築主に対して行う。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "keikaku.q18.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。工事監理者は、設計図書の定めにより、工事施工者が作成し、提出する施工図、製作見本、見本施工等が設計図書の内容に適合しているかについて検討し、建築主に報告する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "keikaku.q18.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築士法上、設計と監理の報酬について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "keikaku.q18.c08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。特別経費は、設計等の業務において発揮される技術力、創造力等の対価として支払われる費用である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "keikaku.q18.c09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「特別経費は、設計等の業務において発揮される技術力、創造力等の対価として支払われる費用である」という内容でした。平成31年告示第98号では、設計者の技術力や創造力への対価は技術料等経費に区分する。特別経費は出張旅費など、個別業務に伴って特別に発生する費用を扱う。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "keikaku.q18.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「業務経費は、それぞれ算定される直接人件費、特別経費、直接経費及び間接経費の合計額であり、これらの経費には課税仕入れの対価に含まれる消費税に相当する額は含まれない」という内容でした。業務経費は直接人件費、特別経費、直接経費、間接経費の合計。消費税相当額は報酬の算定上別に扱う。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "keikaku.q18.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「設計者は、設計図書の定めにより、工事施工段階において行うことに合理性がある工事材料、設備機器等及びそれらの色、柄、形状等の選定に関して、設計意図の観点からの検討を行い、必要な助言を建築主に対して行う」という内容でした。工事中に材料や機器の具体的な仕様を選ぶ際、設計意図との整合を検討して助言するのは設計者の役割である。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "keikaku.q18.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「工事監理者は、設計図書の定めにより、工事施工者が作成し、提出する施工図、製作見本、見本施工等が設計図書の内容に適合しているかについて検討し、建築主に報告する」という内容でした。施工図や見本が設計図書と適合するかを調べ、建築主に伝えることは工事監理の業務に含まれる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "keikaku.q18.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "技術や創造性に対する費用と、案件で個別に発生した支出を区別します。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "業務経費は、それぞれ算定される直接人件費、特別経費、直接経費及び間接経費の合計額であり、これらの経費には課税仕入れの対価に含まれる消費税に相当する額は含まれない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "keikaku.q18.c10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "特別経費は、設計等の業務において発揮される技術力、創造力等の対価として支払われる費用である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "keikaku.q18.c09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "設計者は、設計図書の定めにより、工事施工段階において行うことに合理性がある工事材料、設備機器等及びそれらの色、柄、形状等の選定に関して、設計意図の観点からの検討を行い、必要な助言を建築主に対して行う。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "keikaku.q18.c11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "工事監理者は、設計図書の定めにより、工事施工者が作成し、提出する施工図、製作見本、見本施工等が設計図書の内容に適合しているかについて検討し、建築主に報告する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "keikaku.q18.c12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "式または区切りの記号",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "keikaku.q18.c09",
+        "keikaku.q18.c13"
+      ],
+      "kind": "table",
+      "title": "設計と監理の報酬",
+      "rows": [
+        [
+          "判断のポイント",
+          "平成31年告示第98号では、設計者の技術力や創造力への対価は技術料等経費に区分する"
+        ],
+        [
+          "適用条件",
+          "特別経費は出張旅費など、個別業務に伴って特別に発生する費用を扱う"
+        ]
+      ]
+    }
+  ]
+}

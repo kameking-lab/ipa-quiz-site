@@ -1,0 +1,250 @@
+{
+  "question_id": "kenchikushi1-2021-annual-kozo-q26",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2021-1st-gakka4_5.pdf#page=16",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2021-1st-gokakukijun.pdf",
+    "law_reference_date": "2021-01-01"
+  },
+  "original": {
+    "prompt": "建築物の構造計画に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "建築物の平面形状が細長く、耐力壁が短辺方向の両妻面のみに配置され、剛床と仮定できない場合、両妻面の耐力壁の負担せん断力は、剛床と仮定した場合より大きくなる。"
+      },
+      {
+        "label_official": "2",
+        "text": "地震時水平力を受けて骨組の水平変形が大きくなると、P-Δ効果による付加的な応力及び水平変形が発生する。"
+      },
+      {
+        "label_official": "3",
+        "text": "大きいスパンの建築物において、柱を鉄筋コンクリート造、梁を鉄骨造とする場合、異種構造の部材間における応力の伝達を考慮して設計する必要がある。"
+      },
+      {
+        "label_official": "4",
+        "text": "1階にピロティ階を有する鉄筋コンクリート造建築物において、ピロティ階の独立柱の曲げ降伏による層崩壊を想定する場合、当該階については、地震入力エネルギーの集中を考慮した十分な保有水平耐力を確保する必要がある。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "床と耐震壁の力の分担について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "kozo.q26.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問26。床と耐震壁の力の分担。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "kozo.q26.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築物の構造計画に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "kozo.q26.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。建築物の平面形状が細長く、耐力壁が短辺方向の両妻面のみに配置され、剛床と仮定できない場合、両妻面の耐力壁の負担せん断力は、剛床と仮定した場合より大きくなる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kozo.q26.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。地震時水平力を受けて骨組の水平変形が大きくなると、ピーの差を表すデルタ効果による付加的な応力及び水平変形が発生する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kozo.q26.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。大きいスパンの建築物において、柱を鉄筋コンクリート造、梁を鉄骨造とする場合、異種構造の部材間における応力の伝達を考慮して設計する必要がある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kozo.q26.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。1階にピロティ階を有する鉄筋コンクリート造建築物において、ピロティ階の独立柱の曲げ降伏による層崩壊を想定する場合、当該階については、地震入力エネルギーの集中を考慮した十分な保有水平耐力を確保する必要がある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kozo.q26.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "床と耐震壁の力の分担について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "kozo.q26.c08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。建築物の平面形状が細長く、耐力壁が短辺方向の両妻面のみに配置され、剛床と仮定できない場合、両妻面の耐力壁の負担せん断力は、剛床と仮定した場合より大きくなる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kozo.q26.c09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「建築物の平面形状が細長く、耐力壁が短辺方向の両妻面のみに配置され、剛床と仮定できない場合、両妻面の耐力壁の負担せん断力は、剛床と仮定した場合より大きくなる」という内容でした。床を剛とみなせない細長い建築物では、床の面内変形で妻側の壁に地震力を伝える程度が変わる。剛床の場合に比べて両妻面の壁の負担せん断力が必ず大きくなるとはいえない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kozo.q26.c10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「地震時水平力を受けて骨組の水平変形が大きくなると、ピーの差を表すデルタ効果による付加的な応力及び水平変形が発生する」という内容でした。鉛直荷重ピーに水平変位差を表すデルタによる偏心が生じ、ピー差を表すデルタの付加モーメントが作用する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kozo.q26.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「大きいスパンの建築物において、柱を鉄筋コンクリート造、梁を鉄骨造とする場合、異種構造の部材間における応力の伝達を考慮して設計する必要がある」という内容でした。アールシー柱と鉄骨梁の接合部は、異種部材の間で曲げやせん断を伝えられるように設計する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kozo.q26.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「1階にピロティ階を有する鉄筋コンクリート造建築物において、ピロティ階の独立柱の曲げ降伏による層崩壊を想定する場合、当該階については、地震入力エネルギーの集中を考慮した十分な保有水平耐力を確保する必要がある」という内容でした。変形が集中し得るピロティ階では、その階に集中する地震入力を踏まえて水平耐力を確保する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kozo.q26.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "床の面内変形によって、建物の端の壁にどの程度地震力が伝わるかが変わります。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "建築物の平面形状が細長く、耐力壁が短辺方向の両妻面のみに配置され、剛床と仮定できない場合、両妻面の耐力壁の負担せん断力は、剛床と仮定した場合より大きくなる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "kozo.q26.c09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "地震時水平力を受けて骨組の水平変形が大きくなると、P-Δ効果による付加的な応力及び水平変形が発生する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kozo.q26.c10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "大きいスパンの建築物において、柱を鉄筋コンクリート造、梁を鉄骨造とする場合、異種構造の部材間における応力の伝達を考慮して設計する必要がある。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kozo.q26.c11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "1階にピロティ階を有する鉄筋コンクリート造建築物において、ピロティ階の独立柱の曲げ降伏による層崩壊を想定する場合、当該階については、地震入力エネルギーの集中を考慮した十分な保有水平耐力を確保する必要がある。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kozo.q26.c12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Δ",
+      "meaning": "数式の記号",
+      "reading": "差を表すデルタ"
+    },
+    {
+      "literal": "P",
+      "meaning": "英字・略号",
+      "reading": "ピー"
+    },
+    {
+      "literal": "-",
+      "meaning": "式または区切りの記号",
+      "reading": "の"
+    },
+    {
+      "literal": "RC",
+      "meaning": "英字・略号",
+      "reading": "アールシー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "kozo.q26.c09",
+        "kozo.q26.c13"
+      ],
+      "kind": "table",
+      "title": "床と耐震壁の力の分担",
+      "rows": [
+        [
+          "判断のポイント",
+          "床を剛とみなせない細長い建築物では、床の面内変形で妻側の壁に地震力を伝える程度が変わる"
+        ],
+        [
+          "適用条件",
+          "剛床の場合に比べて両妻面の壁の負担せん断力が必ず大きくなるとはいえない"
+        ]
+      ]
+    }
+  ]
+}

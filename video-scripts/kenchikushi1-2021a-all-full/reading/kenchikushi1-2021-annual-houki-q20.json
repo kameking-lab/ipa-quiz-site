@@ -1,0 +1,220 @@
+{
+  "question_id": "kenchikushi1-2021-annual-houki-q20",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2021-1st-gakka3.pdf",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2021-1st-gokakukijun.pdf",
+    "law_reference_date": "2021-01-01"
+  },
+  "original": {
+    "prompt": "次の記述のうち、建築基準法上、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "都市計画において建築物の高さの限度が10 mと定められた田園住居地域内においては、その敷地内に政令で定める空地を有し、かつ、その敷地面積が政令で定める規模以上である建築物であって、特定行政庁が低層住宅に係る良好な住居の環境を害するおそれがないと認めるものについては、建築物の高さの限度は、12 mとすることができる。"
+      },
+      {
+        "label_official": "2",
+        "text": "地区計画等の区域内における建築物の敷地が特定行政庁の指定した予定道路に接する場合、特定行政庁の許可を受けることなく、当該予定道路を前面道路とみなして建築物の容積率の規定を適用することができる。"
+      },
+      {
+        "label_official": "3",
+        "text": "共同住宅が建築基準法第22条第1項の市街地の区域の内外にわたる場合においては、その全部について同項の市街地の区域内の建築物に関する規定を適用する。"
+      },
+      {
+        "label_official": "4",
+        "text": "建築協定区域内の土地の所有者で当該建築協定の効力が及ばないものは、建築協定の認可等の公告のあった日以後いつでも、特定行政庁に対して書面でその意思を表示することによって、当該建築協定に加わることができる。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "建築基準法上、建築協定について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "houki.q20.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。建築協定。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "houki.q20.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述のうち、建築基準法上、誤っているものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "houki.q20.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。都市計画において建築物の高さの限度が10メートルと定められた田園住居地域内においては、その敷地内に政令で定める空地を有し、かつ、その敷地面積が政令で定める規模以上である建築物であって、特定行政庁が低層住宅に係る良好な住居の環境を害するおそれがないと認めるものについては、建築物の高さの限度は、12メートルとすることができる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "houki.q20.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。地区計画等の区域内における建築物の敷地が特定行政庁の指定した予定道路に接する場合、特定行政庁の許可を受けることなく、当該予定道路を前面道路とみなして建築物の容積率の規定を適用することができる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "houki.q20.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。共同住宅が建築基準法第22条第1項の市街地の区域の内外にわたる場合においては、その全部について同項の市街地の区域内の建築物に関する規定を適用する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "houki.q20.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。建築協定区域内の土地の所有者で当該建築協定の効力が及ばないものは、建築協定の認可等の公告のあった日以後いつでも、特定行政庁に対して書面でその意思を表示することによって、当該建築協定に加わることができる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "houki.q20.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築基準法上、建築協定について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "houki.q20.c08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。地区計画等の区域内における建築物の敷地が特定行政庁の指定した予定道路に接する場合、特定行政庁の許可を受けることなく、当該予定道路を前面道路とみなして建築物の容積率の規定を適用することができる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "houki.q20.c09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「地区計画等の区域内における建築物の敷地が特定行政庁の指定した予定道路に接する場合、特定行政庁の許可を受けることなく、当該予定道路を前面道路とみなして建築物の容積率の規定を適用することができる」という内容でした。法第68条の7第5項で予定道路を容積率算定上の前面道路とみなすには、交通、安全、防火、衛生上の要件を満たすと認めた特定行政庁の許可が必要です。予定道路の指定のみでは適用されません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "houki.q20.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「都市計画において建築物の高さの限度が10メートルと定められた田園住居地域内においては、その敷地内に政令で定める空地を有し、かつ、その敷地面積が政令で定める規模以上である建築物であって、特定行政庁が低層住宅に係る良好な住居の環境を害するおそれがないと認めるものについては、建築物の高さの限度は、12メートルとすることができる」という内容でした。法第55条第2項により、所定の空地と規模を備え、特定行政庁が認めるものは高さの限度を12メートルにできます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "houki.q20.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「共同住宅が建築基準法第22条第1項の市街地の区域の内外にわたる場合においては、その全部について同項の市街地の区域内の建築物に関する規定を適用する」という内容でした。法第24条の扱いにより、第22条の区域の内外にまたがる建築物の全部に区域内の規定が適用されます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "houki.q20.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「建築協定区域内の土地の所有者で当該建築協定の効力が及ばないものは、建築協定の認可等の公告のあった日以後いつでも、特定行政庁に対して書面でその意思を表示することによって、当該建築協定に加わることができる」という内容でした。法第75条の2の手続により、効力が及んでいない区域内の土地所有者は後から書面で加入できます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "houki.q20.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "協定により誰が制限を受けるかと、協定を成立させる手続を確認します。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "都市計画において建築物の高さの限度が10 mと定められた田園住居地域内においては、その敷地内に政令で定める空地を有し、かつ、その敷地面積が政令で定める規模以上である建築物であって、特定行政庁が低層住宅に係る良好な住居の環境を害するおそれがないと認めるものについては、建築物の高さの限度は、12 mとすることができる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "houki.q20.c10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "地区計画等の区域内における建築物の敷地が特定行政庁の指定した予定道路に接する場合、特定行政庁の許可を受けることなく、当該予定道路を前面道路とみなして建築物の容積率の規定を適用することができる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "houki.q20.c09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "共同住宅が建築基準法第22条第1項の市街地の区域の内外にわたる場合においては、その全部について同項の市街地の区域内の建築物に関する規定を適用する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "houki.q20.c11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "建築協定区域内の土地の所有者で当該建築協定の効力が及ばないものは、建築協定の認可等の公告のあった日以後いつでも、特定行政庁に対して書面でその意思を表示することによって、当該建築協定に加わることができる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "houki.q20.c12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m",
+      "meaning": "数値の単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "・",
+      "meaning": "式または区切りの記号",
+      "reading": "、"
+    }
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "question_id": "kenchikushi1-2021-annual-houki-q13",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2021-1st-gakka3.pdf",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2021-1st-gokakukijun.pdf",
+    "law_reference_date": "2021-01-01"
+  },
+  "original": {
+    "prompt": "構造強度に関する次の記述のうち、建築基準法上、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "高さ1.2 mの組積造の塀(補強コンクリートブロック造を除く。)は、原則として、長さ4 m以下ごとに、壁面からその部分における壁の厚さの1.5倍以上突出した控壁(木造のものを除く。)を設けなければならない。"
+      },
+      {
+        "label_official": "2",
+        "text": "建築物の実況によらないで、柱の垂直荷重による圧縮力を計算する場合、公会堂の客席(固定席)で、柱がささえる床の数が6 のときは、床の積載荷重として採用する数値を1,950 N/m²とすることができる。"
+      },
+      {
+        "label_official": "3",
+        "text": "許容応力度等計算を行う場合、建築物の地上部分については、所定の地震力によって各階に生ずる層間変形角が所定の数値以内であることを確かめなければならない。"
+      },
+      {
+        "label_official": "4",
+        "text": "限界耐力計算を行う場合、所定の地震力により建築物の地下部分の構造耐力上主要な部分の断面に生ずる応力度が、短期に生ずる力に対する許容応力度を超えないことを計算により確かめなければならない。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "建築基準法上、客席の積載荷重について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "houki.q13.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。客席の積載荷重。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "houki.q13.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "構造強度に関する次の記述のうち、建築基準法上、誤っているものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "houki.q13.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。高さ1.2メートルの組積造の塀、補強コンクリートブロック造を除く。は、原則として、長さ4メートル以下ごとに、壁面からその部分における壁の厚さの1.5倍以上突出した控壁、木造のものを除く。を設けなければならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "houki.q13.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。建築物の実況によらないで、柱の垂直荷重による圧縮力を計算する場合、公会堂の客席、固定席、で、柱がささえる床の数が6のときは、床の積載荷重として採用する数値を1950ニュートン毎平方メートルとすることができる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "houki.q13.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。許容応力度等計算を行う場合、建築物の地上部分については、所定の地震力によって各階に生ずる層間変形角が所定の数値以内であることを確かめなければならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "houki.q13.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。限界耐力計算を行う場合、所定の地震力により建築物の地下部分の構造耐力上主要な部分の断面に生ずる応力度が、短期に生ずる力に対する許容応力度を超えないことを計算により確かめなければならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "houki.q13.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築基準法上、客席の積載荷重について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "houki.q13.c08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。建築物の実況によらないで、柱の垂直荷重による圧縮力を計算する場合、公会堂の客席、固定席、で、柱がささえる床の数が6のときは、床の積載荷重として採用する数値を1950ニュートン毎平方メートルとすることができる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "houki.q13.c09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「建築物の実況によらないで、柱の垂直荷重による圧縮力を計算する場合、公会堂の客席、固定席、で、柱がささえる床の数が6のときは、床の積載荷重として採用する数値を1950ニュートン毎平方メートルとすることができる」という内容でした。施行令第85条の柱、基礎の積載荷重の低減は、同条の表、五、の客席、集会室には適用しません。固定席の柱用の値2600ニュートン毎平方メートルをそのまま使います。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "houki.q13.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「高さ1.2メートルの組積造の塀、補強コンクリートブロック造を除く。は、原則として、長さ4メートル以下ごとに、壁面からその部分における壁の厚さの1.5倍以上突出した控壁、木造のものを除く。を設けなければならない」という内容でした。補強コンクリートブロック造を除く高さ1.2メートルの組積造の塀では、所定間隔ごとに塀の厚さの1.5倍以上突出する控壁が必要です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "houki.q13.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「許容応力度等計算を行う場合、建築物の地上部分については、所定の地震力によって各階に生ずる層間変形角が所定の数値以内であることを確かめなければならない」という内容でした。許容応力度等計算では各階に生じる層間変形角を計算し、所定値を超えないことを確かめます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "houki.q13.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「限界耐力計算を行う場合、所定の地震力により建築物の地下部分の構造耐力上主要な部分の断面に生ずる応力度が、短期に生ずる力に対する許容応力度を超えないことを計算により確かめなければならない」という内容でした。限界耐力計算では、地下部分の所定の断面に生じる地震時の応力度について、短期許容応力度を超えないことの確認が必要です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "houki.q13.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "柱や基礎の積載荷重を小さくできるかどうかは、室の用途を確認します。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "高さ1.2 mの組積造の塀(補強コンクリートブロック造を除く。)は、原則として、長さ4 m以下ごとに、壁面からその部分における壁の厚さの1.5倍以上突出した控壁(木造のものを除く。)を設けなければならない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "houki.q13.c10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "建築物の実況によらないで、柱の垂直荷重による圧縮力を計算する場合、公会堂の客席(固定席)で、柱がささえる床の数が6 のときは、床の積載荷重として採用する数値を1,950 N/m²とすることができる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "houki.q13.c09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "許容応力度等計算を行う場合、建築物の地上部分については、所定の地震力によって各階に生ずる層間変形角が所定の数値以内であることを確かめなければならない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "houki.q13.c11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "限界耐力計算を行う場合、所定の地震力により建築物の地下部分の構造耐力上主要な部分の断面に生ずる応力度が、短期に生ずる力に対する許容応力度を超えないことを計算により確かめなければならない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "houki.q13.c12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m",
+      "meaning": "数値の単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "N/m²",
+      "meaning": "数値の単位",
+      "reading": "ニュートン毎平方メートル"
+    },
+    {
+      "literal": "・",
+      "meaning": "式または区切りの記号",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "houki.q13.c09",
+      "kind": "calc",
+      "title": "客席の積載荷重",
+      "rows": [
+        [
+          "用途",
+          "固定席の客席"
+        ],
+        [
+          "柱用の積載荷重",
+          "2600 N/m²"
+        ],
+        [
+          "客席・集会室",
+          "柱・基礎の積載荷重の低減は適用外"
+        ]
+      ],
+      "pinned_numbers": [
+        "施行令第85条",
+        "2600 N/m²"
+      ],
+      "progressive": true
+    }
+  ]
+}

@@ -1,0 +1,305 @@
+{
+  "question_id": "kenchikushi1-2021-annual-kozo-q5",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2021-1st-gakka4_5.pdf#page=6",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2021-1st-gokakukijun.pdf",
+    "law_reference_date": "2021-01-01"
+  },
+  "original": {
+    "prompt": "図のような集中荷重Pを受けるトラスA、トラスB及びトラスCにおいて、それぞれのローラー支持点の水平変位δA、δB及びδCの大小関係として、正しいものは、次のうちどれか。ただし、各部材は同一材質の弾性部材とし、斜材の断面積はいずれもa、水平材の断面積はトラスA及びトラスBがa、トラスCが2aとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "δA＝δC＜δB"
+      },
+      {
+        "label_official": "2",
+        "text": "δA＜δC＜δB"
+      },
+      {
+        "label_official": "3",
+        "text": "δC＜δA＝δB"
+      },
+      {
+        "label_official": "4",
+        "text": "δC＜δA＜δB"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "トラス材の伸びと変位について、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "kozo.q5.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。トラス材の伸びと変位。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "kozo.q5.c02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "kozo.q5.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図のような集中荷重ピーを受けるトラスエー、トラスビー及びトラスシーにおいて、それぞれのローラー支持点の水平変位デルタエー、デルタビー及びデルタシーの大小関係として、正しいものは、次のうちどれか。ただし、各部材は同一材質の弾性部材とし、斜材の断面積はいずれもエー、水平材の断面積はトラスエー及びトラスビーがエー、トラスシーが2エーとする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "kozo.q5.c04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "3つとも左右の支点を結ぶ水平材の長さは2エル、高さエルの頂点から左右に45度の斜材が下ります。左右の支点は左がピン、右が水平方向に動くローラーです。エーは頂点の荷重ピーが下向き、ビーとシーは右向きです。斜材の断面積はすべて小文字のエー、下の水平材はエーとビーで小文字のエー、シーでその2倍です。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "kozo.q5.c05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。デルタエーイコールデルタシーはデルタビーより小さい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kozo.q5.c06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。デルタエーはデルタシーより小さいより小さいデルタビー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kozo.q5.c07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。デルタシーはデルタエーより小さいイコールデルタビー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kozo.q5.c08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。デルタシーはデルタエーより小さいより小さいデルタビー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kozo.q5.c09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "トラス材の伸びと変位について、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "kozo.q5.c10",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。デルタシーはデルタエーより小さいイコールデルタビー。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kozo.q5.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「デルタシーはデルタエーより小さいイコールデルタビー」という内容でした。右のローラーが動く量は、下の水平材が伸びる長さです。3つとも水平材を引く力はピーの半分です。他の条件が同じで、シーだけ水平材の断面積が2倍なので、伸びは半分になります。エーとビーは等しく、その両方よりシーが小さくなります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kozo.q5.c12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「デルタエーイコールデルタシーはデルタビーより小さい」という内容でした。シーは水平材の断面積がエーの2倍なので、同じ軸力で伸びはエーより小さい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kozo.q5.c13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「デルタエーはデルタシーより小さいより小さいデルタビー」という内容でした。シーは水平材の断面積がエーより大きく、水平変位はエーより小さい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kozo.q5.c14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「デルタシーはデルタエーより小さいより小さいデルタビー」という内容でした。シーが最小という部分は合うが、水平材の条件が等しいエーとビーの変位は等しい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kozo.q5.c15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "同じ力で引っ張るとき、断面積が大きい材は伸びが小さくなります。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "δA＝δC＜δB",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kozo.q5.c12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "δA＜δC＜δB",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kozo.q5.c13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "δC＜δA＝δB",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "kozo.q5.c11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "δC＜δA＜δB",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kozo.q5.c14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "δ",
+      "meaning": "数式の記号",
+      "reading": "デルタ"
+    },
+    {
+      "literal": "P",
+      "meaning": "英字・略号",
+      "reading": "ピー"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字・略号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字・略号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字・略号",
+      "reading": "シー"
+    },
+    {
+      "literal": "a",
+      "meaning": "英字・略号",
+      "reading": "エー"
+    },
+    {
+      "literal": "<",
+      "meaning": "比較、演算または範囲の記号",
+      "reading": "より小さい"
+    },
+    {
+      "literal": "=",
+      "meaning": "式または区切りの記号",
+      "reading": "イコール"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "3つとも左右の支点を結ぶ水平材の長さは2エル、高さエルの頂点から左右に45度の斜材が下ります。左右の支点は左がピン、右が水平方向に動くローラーです。エーは頂点の荷重ピーが下向き、ビーとシーは右向きです。斜材の断面積はすべて小文字のエー、下の水平材はエーとビーで小文字のエー、シーでその2倍です。"
+    }
+  ],
+  "imageUrls": [
+    "/images/kenchikushi1/2021-iv-v/iv-05.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "kozo.q5.c11",
+      "kind": "calc",
+      "title": "トラス材の伸びと変位",
+      "rows": [
+        [
+          "水平材の軸力",
+          "すべてP/2"
+        ],
+        [
+          "水平材の断面積",
+          "A・Bはa、Cは2a"
+        ],
+        [
+          "変位",
+          "δA＝δB＞δC"
+        ]
+      ],
+      "pinned_numbers": [
+        "水平材の軸力P/2",
+        "断面積a、a、2a"
+      ],
+      "progressive": true
+    }
+  ]
+}

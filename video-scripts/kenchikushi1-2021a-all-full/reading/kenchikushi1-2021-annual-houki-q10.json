@@ -1,0 +1,285 @@
+{
+  "question_id": "kenchikushi1-2021-annual-houki-q10",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2021-1st-gakka3.pdf",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2021-1st-gokakukijun.pdf",
+    "law_reference_date": "2021-01-01"
+  },
+  "original": {
+    "prompt": "建築設備に関する次の記述のうち、建築基準法上、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "エレベーター(所定の特殊な構造又は使用形態のものを除く。)の機械室における床面から天井又ははりの下端までの垂直距離は、かごの定格速度が毎分150 mの場合、2.2 m以上としなければならない。"
+      },
+      {
+        "label_official": "2",
+        "text": "居室を有する建築物の換気設備についてのホルムアルデヒドに関する技術的基準において、機械換気設備の有効換気量(単位 m³/時)は、原則として、その「居室の床面積(単位 m²)」と「居室の天井の高さ(単位 m)」の積に、住宅の居室にあっては0.5 を乗じて得た必要有効換気量以上でなければならない。"
+      },
+      {
+        "label_official": "3",
+        "text": "耐火構造の床若しくは壁又は防火戸その他の所定の防火設備で床面積100 m²以内に区画されたホテルの客室には、窓その他の開口部で開放できる部分(天井又は天井から下方80 cm以内の距離にある部分に限る。)の面積の合計が、当該客室の床面積の1/50未満であっても、排煙設備を設置しなくてよい。"
+      },
+      {
+        "label_official": "4",
+        "text": "エレベーター強度検証法による主要な支持部分等の断面に生ずる常時の応力度は、昇降する部分以外の部分の固定荷重、昇降する部分の固定荷重及びかごの積載荷重を合計した数値により計算する。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "建築基準法上、エレベーターの構造強度について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "houki.q10.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。エレベーターの構造強度。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "houki.q10.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築設備に関する次の記述のうち、建築基準法上、誤っているものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "houki.q10.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エレベーター、所定の特殊な構造又は使用形態のものを除く。の機械室における床面から天井又ははりの下端までの垂直距離は、かごの定格速度が毎分150メートルの場合、2.2メートル以上としなければならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "houki.q10.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。居室を有する建築物の換気設備についてのホルムアルデヒドに関する技術的基準において、機械換気設備の有効換気量、単位エムの3乗、時、は、原則として、その「居室の床面積、単位エムの2乗、」と「居室の天井の高さ、単位エム、」の積に、住宅の居室にあっては0.5を乗じて得た必要有効換気量以上でなければならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "houki.q10.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。耐火構造の床若しくは壁又は防火戸その他の所定の防火設備で床面積100平方メートル以内に区画されたホテルの客室には、窓その他の開口部で開放できる部分、天井又は天井から下方80センチメートル以内の距離にある部分に限る。の面積の合計が、当該客室の床面積の50分の1未満であっても、排煙設備を設置しなくてよい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "houki.q10.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エレベーター強度検証法による主要な支持部分等の断面に生ずる常時の応力度は、昇降する部分以外の部分の固定荷重、昇降する部分の固定荷重及びかごの積載荷重を合計した数値により計算する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "houki.q10.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築基準法上、エレベーターの構造強度について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "houki.q10.c08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。エレベーター強度検証法による主要な支持部分等の断面に生ずる常時の応力度は、昇降する部分以外の部分の固定荷重、昇降する部分の固定荷重及びかごの積載荷重を合計した数値により計算する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "houki.q10.c09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「エレベーター強度検証法による主要な支持部分等の断面に生ずる常時の応力度は、昇降する部分以外の部分の固定荷重、昇降する部分の固定荷重及びかごの積載荷重を合計した数値により計算する」という内容でした。エレベーター強度検証法では、常時の応力度に昇降時の加速度の影響を含めます。算定式は固定部分の力ジーの添え字1に対し、昇降部分の力と積載荷重による力の和に係数アルファの添え字1を乗じて加える形です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "houki.q10.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「エレベーター、所定の特殊な構造又は使用形態のものを除く。の機械室における床面から天井又ははりの下端までの垂直距離は、かごの定格速度が毎分150メートルの場合、2.2メートル以上としなければならない」という内容でした。定格速度が毎分150メートルの区分では、機械室の床から天井等の下端まで2.2メートル以上が必要です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "houki.q10.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「居室を有する建築物の換気設備についてのホルムアルデヒドに関する技術的基準において、機械換気設備の有効換気量、単位エムの3乗、時、は、原則として、その「居室の床面積、単位エムの2乗、」と「居室の天井の高さ、単位エム、」の積に、住宅の居室にあっては0.5を乗じて得た必要有効換気量以上でなければならない」という内容でした。住宅の居室に必要な有効換気量は、床面積と天井高さの積で求めた容積に、換気回数0.5回、エイチを掛けます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "houki.q10.c12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「耐火構造の床若しくは壁又は防火戸その他の所定の防火設備で床面積100平方メートル以内に区画されたホテルの客室には、窓その他の開口部で開放できる部分、天井又は天井から下方80センチメートル以内の距離にある部分に限る。の面積の合計が、当該客室の床面積の50分の1未満であっても、排煙設備を設置しなくてよい」という内容でした。設備を省略できるのは、設問のように客室ごとに所定の防火区画を設けて、区画の床面積を100平方メートル以内とした場合です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "houki.q10.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "エレベーターの強度計算では、昇降時の加速度が構造に与える影響も考えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "エレベーター(所定の特殊な構造又は使用形態のものを除く。)の機械室における床面から天井又ははりの下端までの垂直距離は、かごの定格速度が毎分150 mの場合、2.2 m以上としなければならない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "houki.q10.c10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "居室を有する建築物の換気設備についてのホルムアルデヒドに関する技術的基準において、機械換気設備の有効換気量(単位 m³/時)は、原則として、その「居室の床面積(単位 m²)」と「居室の天井の高さ(単位 m)」の積に、住宅の居室にあっては0.5 を乗じて得た必要有効換気量以上でなければならない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "houki.q10.c11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "耐火構造の床若しくは壁又は防火戸その他の所定の防火設備で床面積100 m²以内に区画されたホテルの客室には、窓その他の開口部で開放できる部分(天井又は天井から下方80 cm以内の距離にある部分に限る。)の面積の合計が、当該客室の床面積の1/50未満であっても、排煙設備を設置しなくてよい。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "houki.q10.c12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "エレベーター強度検証法による主要な支持部分等の断面に生ずる常時の応力度は、昇降する部分以外の部分の固定荷重、昇降する部分の固定荷重及びかごの積載荷重を合計した数値により計算する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "houki.q10.c09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m",
+      "meaning": "数値の単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "³",
+      "meaning": "上付き指数",
+      "reading": "の3乗"
+    },
+    {
+      "literal": "²",
+      "meaning": "上付き指数",
+      "reading": "の2乗"
+    },
+    {
+      "literal": "/",
+      "meaning": "式または区切りの記号",
+      "reading": "、"
+    },
+    {
+      "literal": "m²",
+      "meaning": "数値の単位",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": "cm",
+      "meaning": "数値の単位",
+      "reading": "センチメートル"
+    },
+    {
+      "literal": "1/50",
+      "meaning": "数値の分数",
+      "reading": "50分の1"
+    },
+    {
+      "literal": "₁",
+      "meaning": "添え字",
+      "reading": "の添え字1"
+    },
+    {
+      "literal": "α",
+      "meaning": "数式の記号",
+      "reading": "アルファ"
+    },
+    {
+      "literal": "G",
+      "meaning": "英字・略号",
+      "reading": "ジー"
+    },
+    {
+      "literal": "h",
+      "meaning": "英字・略号",
+      "reading": "エイチ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "houki.q10.c09",
+        "houki.q10.c13"
+      ],
+      "kind": "table",
+      "title": "エレベーターの構造強度",
+      "rows": [
+        [
+          "判断のポイント",
+          "エレベーター強度検証法では、常時の応力度に昇降時の加速度の影響を含めます"
+        ],
+        [
+          "適用条件",
+          "算定式は固定部分の力G₁に対し、昇降部分の力と積載荷重による力の和に係数α₁を乗じて加える形です"
+        ]
+      ]
+    }
+  ]
+}

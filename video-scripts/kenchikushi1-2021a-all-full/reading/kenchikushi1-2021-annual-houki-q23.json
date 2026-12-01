@@ -1,0 +1,228 @@
+{
+  "question_id": "kenchikushi1-2021-annual-houki-q23",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2021-1st-gakka3.pdf",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2021-1st-gokakukijun.pdf",
+    "law_reference_date": "2021-01-01"
+  },
+  "original": {
+    "prompt": "建築士事務所に関する次の記述のうち、建築士法上、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "建築士事務所の開設者は、設計受託契約又は工事監理受託契約を締結する場合、あらかじめ、建築主に対して、報酬の額や契約の解除に関する事項等の重要事項について、所定の方法により管理建築士や当該事務所に所属する建築士に説明させる必要がある。"
+      },
+      {
+        "label_official": "2",
+        "text": "建築士事務所の開設者は、当該事務所に所属する建築士に変更があった場合、管理建築士については2 週間以内に、それ以外の建築士については3月以内に、都道府県知事(都道府県知事が指定事務所登録機関を指定したときは、原則として、当該指定事務所登録機関)に届け出なければならない。"
+      },
+      {
+        "label_official": "3",
+        "text": "建築士事務所を開設しようとする者は、設計等の業務範囲が複数の都道府県にわたる場合、業務を行おうとする全ての地域について都道府県知事(都道府県知事が指定事務所登録機関を指定したときは、原則として、当該指定事務所登録機関)の登録を受ける必要がある。"
+      },
+      {
+        "label_official": "4",
+        "text": "建築士事務所の開設者は、設計等の業務に関し生じた損害を賠償するために必要な金額を担保するための保険契約の締結その他の措置を講ずるよう努めなければならない。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "建築士法上、建築士事務所の登録について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "houki.q23.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問23。建築士事務所の登録。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "houki.q23.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築士事務所に関する次の記述のうち、建築士法上、誤っているものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "houki.q23.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。建築士事務所の開設者は、設計受託契約又は工事監理受託契約を締結する場合、あらかじめ、建築主に対して、報酬の額や契約の解除に関する事項等の重要事項について、所定の方法により管理建築士や当該事務所に所属する建築士に説明させる必要がある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "houki.q23.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。建築士事務所の開設者は、当該事務所に所属する建築士に変更があった場合、管理建築士については2週間以内に、それ以外の建築士については3月以内に、都道府県知事、都道府県知事が指定事務所登録機関を指定したときは、原則として、当該指定事務所登録機関、に届け出なければならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "houki.q23.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。建築士事務所を開設しようとする者は、設計等の業務範囲が複数の都道府県にわたる場合、業務を行おうとする全ての地域について都道府県知事、都道府県知事が指定事務所登録機関を指定したときは、原則として、当該指定事務所登録機関、の登録を受ける必要がある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "houki.q23.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。建築士事務所の開設者は、設計等の業務に関し生じた損害を賠償するために必要な金額を担保するための保険契約の締結その他の措置を講ずるよう努めなければならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "houki.q23.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築士法上、建築士事務所の登録について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "houki.q23.c08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。建築士事務所を開設しようとする者は、設計等の業務範囲が複数の都道府県にわたる場合、業務を行おうとする全ての地域について都道府県知事、都道府県知事が指定事務所登録機関を指定したときは、原則として、当該指定事務所登録機関、の登録を受ける必要がある。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "houki.q23.c09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「建築士事務所を開設しようとする者は、設計等の業務範囲が複数の都道府県にわたる場合、業務を行おうとする全ての地域について都道府県知事、都道府県知事が指定事務所登録機関を指定したときは、原則として、当該指定事務所登録機関、の登録を受ける必要がある」という内容でした。建築士法第23条は、建築士事務所の所在地の都道府県知事の登録を求めています。事務所を増やさずに他都道府県の案件を扱う場合、業務範囲の各都道府県で登録する制度ではありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "houki.q23.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「建築士事務所の開設者は、設計受託契約又は工事監理受託契約を締結する場合、あらかじめ、建築主に対して、報酬の額や契約の解除に関する事項等の重要事項について、所定の方法により管理建築士や当該事務所に所属する建築士に説明させる必要がある」という内容でした。建築士法第24条の7は、契約前の重要事項の説明を管理建築士又は所属建築士に行わせることを定めています。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "houki.q23.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「建築士事務所の開設者は、当該事務所に所属する建築士に変更があった場合、管理建築士については2週間以内に、それ以外の建築士については3月以内に、都道府県知事、都道府県知事が指定事務所登録機関を指定したときは、原則として、当該指定事務所登録機関、に届け出なければならない」という内容でした。変更届の期限は、管理建築士が2週間以内、それ以外の所属建築士が3月以内です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "houki.q23.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「建築士事務所の開設者は、設計等の業務に関し生じた損害を賠償するために必要な金額を担保するための保険契約の締結その他の措置を講ずるよう努めなければならない」という内容でした。損害賠償のための保険契約等の措置は、事務所開設者の努力義務です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "houki.q23.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "仕事を受ける建築士と、事務所の開設者に求められる手続を区別します。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "建築士事務所の開設者は、設計受託契約又は工事監理受託契約を締結する場合、あらかじめ、建築主に対して、報酬の額や契約の解除に関する事項等の重要事項について、所定の方法により管理建築士や当該事務所に所属する建築士に説明させる必要がある。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "houki.q23.c10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "建築士事務所の開設者は、当該事務所に所属する建築士に変更があった場合、管理建築士については2 週間以内に、それ以外の建築士については3月以内に、都道府県知事(都道府県知事が指定事務所登録機関を指定したときは、原則として、当該指定事務所登録機関)に届け出なければならない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "houki.q23.c11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "建築士事務所を開設しようとする者は、設計等の業務範囲が複数の都道府県にわたる場合、業務を行おうとする全ての地域について都道府県知事(都道府県知事が指定事務所登録機関を指定したときは、原則として、当該指定事務所登録機関)の登録を受ける必要がある。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "houki.q23.c09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "建築士事務所の開設者は、設計等の業務に関し生じた損害を賠償するために必要な金額を担保するための保険契約の締結その他の措置を講ずるよう努めなければならない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "houki.q23.c12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "houki.q23.c09",
+        "houki.q23.c13"
+      ],
+      "kind": "table",
+      "title": "建築士事務所の登録",
+      "rows": [
+        [
+          "判断のポイント",
+          "建築士法第23条は、建築士事務所の所在地の都道府県知事の登録を求めています"
+        ],
+        [
+          "適用条件",
+          "事務所を増やさずに他都道府県の案件を扱う場合、業務範囲の各都道府県で登録する制度ではありません"
+        ]
+      ]
+    }
+  ]
+}

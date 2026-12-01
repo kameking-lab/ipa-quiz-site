@@ -1,0 +1,245 @@
+{
+  "question_id": "kenchikushi1-2021-annual-houki-q8",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2021-1st-gakka3.pdf",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2021-1st-gokakukijun.pdf",
+    "law_reference_date": "2021-01-01"
+  },
+  "original": {
+    "prompt": "各階を物品販売業を営む店舗の用途に供する地上4階建ての建築物(各階の床面積が 500 m²)の避難階段に関する次の記述のうち、建築基準法に適合しないものはどれか。ただし、避難階は1階とし、屋上広場はないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "屋外に設ける避難階段を、その階段に通ずる出入口以外の開口部から2.5 mの距離に設けた。"
+      },
+      {
+        "label_official": "2",
+        "text": "屋内に設ける避難階段の部分には、排煙設備を設けなかった。"
+      },
+      {
+        "label_official": "3",
+        "text": "3階における避難階段の幅の合計を3.0 mとした。"
+      },
+      {
+        "label_official": "4",
+        "text": "各階から1階に通ずる二つの直通階段を設け、そのうちの一つを、有効な防腐措置を講じた準耐火構造の屋外階段とした。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "建築基準法上、店舗の直通階段について、適合しないものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "houki.q8.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。店舗の直通階段。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "houki.q8.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "各階を物品販売業を営む店舗の用途に供する地上4階建ての建築物、各階の床面積が500平方メートル、の避難階段に関する次の記述のうち、建築基準法に適合しないものはどれか。ただし、避難階は1階とし、屋上広場はないものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "houki.q8.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。屋外に設ける避難階段を、その階段に通ずる出入口以外の開口部から2.5メートルの距離に設けた。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "houki.q8.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。屋内に設ける避難階段の部分には、排煙設備を設けなかった。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "houki.q8.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。3階における避難階段の幅の合計を3.0メートルとした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "houki.q8.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。各階から1階に通ずる二つの直通階段を設け、そのうちの一つを、有効な防腐措置を講じた準耐火構造の屋外階段とした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "houki.q8.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築基準法上、店舗の直通階段について、適合しないものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "houki.q8.c08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。各階から1階に通ずる二つの直通階段を設け、そのうちの一つを、有効な防腐措置を講じた準耐火構造の屋外階段とした。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "houki.q8.c09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「各階から1階に通ずる二つの直通階段を設け、そのうちの一つを、有効な防腐措置を講じた準耐火構造の屋外階段とした」という内容でした。3階以上の階に売場を設ける店舗の直通階段は、2以上を避難階段又は特別避難階段にします。単に準耐火構造で防腐措置を施した屋外階段にしても、売場の階段の要件を満たしません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "houki.q8.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「屋外に設ける避難階段を、その階段に通ずる出入口以外の開口部から2.5メートルの距離に設けた」という内容でした。屋外避難階段の他の開口部との離隔は原則2メートル以上です。2.5メートルはこれを満たします。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "houki.q8.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「屋内に設ける避難階段の部分には、排煙設備を設けなかった」という内容でした。階段の部分は、施行令第126条の2が定める排煙設備の設置を要しない部分に当たります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "houki.q8.c12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「3階における避難階段の幅の合計を3.0メートルとした」という内容でした。最も大きい売場の床面積500平方メートルに対し、100平方メートル当たり60センチメートルを取ると、合計3.0メートルです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "houki.q8.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "3階以上に売場を置く店舗では、直通階段の数と防火性能を確認します。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "屋外に設ける避難階段を、その階段に通ずる出入口以外の開口部から2.5 mの距離に設けた。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "houki.q8.c10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "屋内に設ける避難階段の部分には、排煙設備を設けなかった。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "houki.q8.c11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "3階における避難階段の幅の合計を3.0 mとした。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "houki.q8.c12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "各階から1階に通ずる二つの直通階段を設け、そのうちの一つを、有効な防腐措置を講じた準耐火構造の屋外階段とした。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "houki.q8.c09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m²",
+      "meaning": "数値の単位",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": "m",
+      "meaning": "数値の単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "cm",
+      "meaning": "数値の単位",
+      "reading": "センチメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "houki.q8.c09",
+        "houki.q8.c13"
+      ],
+      "kind": "table",
+      "title": "店舗の直通階段",
+      "rows": [
+        [
+          "判断のポイント",
+          "3階以上の階に売場を設ける店舗の直通階段は、2以上を避難階段又は特別避難階段にします"
+        ],
+        [
+          "適用条件",
+          "単に準耐火構造で防腐措置を施した屋外階段にしても、売場の階段の要件を満たしません"
+        ]
+      ]
+    }
+  ]
+}

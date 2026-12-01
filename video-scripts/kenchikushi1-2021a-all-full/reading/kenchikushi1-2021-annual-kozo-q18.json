@@ -1,0 +1,235 @@
+{
+  "question_id": "kenchikushi1-2021-annual-kozo-q18",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2021-1st-gakka4_5.pdf#page=12",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2021-1st-gokakukijun.pdf",
+    "law_reference_date": "2021-01-01"
+  },
+  "original": {
+    "prompt": "鉄骨構造の耐震計算に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "「ルート1 - 1 」で計算する場合、層間変形角、剛性率、偏心率について確認する必要はない。"
+      },
+      {
+        "label_official": "2",
+        "text": "「ルート1 - 2 」で計算する場合、梁は、保有耐力横補剛を行う必要はない。"
+      },
+      {
+        "label_official": "3",
+        "text": "「ルート2 」で計算する場合、地階を除き水平力を負担する筋かいの水平力分担率に応じて、地震時の応力を割り増して許容応力度計算を行う必要がある。"
+      },
+      {
+        "label_official": "4",
+        "text": "「ルート3 」で計算する場合、構造特性係数DSの算定において、柱梁接合部パネルの耐力を考慮する必要はない。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "鉄骨梁の横座屈について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "kozo.q18.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。鉄骨梁の横座屈。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "kozo.q18.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "鉄骨構造の耐震計算に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "kozo.q18.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。「ルート1引く1 」で計算する場合、層間変形角、剛性率、偏心率について確認する必要はない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kozo.q18.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。「ルート1引く2 」で計算する場合、梁は、保有耐力横補剛を行う必要はない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kozo.q18.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。「ルート2 」で計算する場合、地階を除き水平力を負担する筋かいの水平力分担率に応じて、地震時の応力を割り増して許容応力度計算を行う必要がある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kozo.q18.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。「ルート3 」で計算する場合、構造特性係数ディーエスの算定において、柱梁接合部パネルの耐力を考慮する必要はない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kozo.q18.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "鉄骨梁の横座屈について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "kozo.q18.c08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。「ルート1引く2 」で計算する場合、梁は、保有耐力横補剛を行う必要はない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kozo.q18.c09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「「ルート1引く2 」で計算する場合、梁は、保有耐力横補剛を行う必要はない」という内容でした。試験時の鉄骨造のルート1引く2では、地震時に梁端が塑性化した後も横座屈による急な耐力低下が生じないように、梁に保有耐力横補剛を行う。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kozo.q18.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「「ルート1引く1 」で計算する場合、層間変形角、剛性率、偏心率について確認する必要はない」という内容でした。ルート1引く1は所定の規模や仕様を前提とする許容応力度計算で、ここに挙げた層間変形角、剛性率、偏心率の確認を求めない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kozo.q18.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「「ルート2 」で計算する場合、地階を除き水平力を負担する筋かいの水平力分担率に応じて、地震時の応力を割り増して許容応力度計算を行う必要がある」という内容でした。ルート2で筋かいを用いるときは、地階を除き、筋かいが負担する水平力の割合に応じて地震時の応力を割り増す。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kozo.q18.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「「ルート3 」で計算する場合、構造特性係数ディーエスの算定において、柱梁接合部パネルの耐力を考慮する必要はない」という内容でした。この評価で構造特性係数ディーエスの部材種別を決める際は、柱、梁、筋かいを区分する。パネルの耐力の検討とは別。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kozo.q18.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "地震時にたわんだ梁が横へ倒れないよう、横から支えて耐力を保ちます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "「ルート1 - 1 」で計算する場合、層間変形角、剛性率、偏心率について確認する必要はない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kozo.q18.c10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "「ルート1 - 2 」で計算する場合、梁は、保有耐力横補剛を行う必要はない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "kozo.q18.c09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "「ルート2 」で計算する場合、地階を除き水平力を負担する筋かいの水平力分担率に応じて、地震時の応力を割り増して許容応力度計算を行う必要がある。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kozo.q18.c11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "「ルート3 」で計算する場合、構造特性係数DSの算定において、柱梁接合部パネルの耐力を考慮する必要はない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kozo.q18.c12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": " - ",
+      "meaning": "差",
+      "reading": "引く"
+    },
+    {
+      "literal": "DS",
+      "meaning": "英字・略号",
+      "reading": "ディーエス"
+    },
+    {
+      "literal": "-",
+      "meaning": "差",
+      "reading": "引く"
+    },
+    {
+      "literal": "・",
+      "meaning": "式または区切りの記号",
+      "reading": "、"
+    },
+    {
+      "literal": "Ds",
+      "meaning": "英字・略号",
+      "reading": "ディーエス"
+    }
+  ]
+}

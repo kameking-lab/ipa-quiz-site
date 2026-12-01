@@ -1,0 +1,215 @@
+{
+  "question_id": "kenchikushi1-2021-annual-kankyo-setsubi-q14",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2021-1st-gakka1_2-r.pdf#page=17",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2021-1st-gokakukijun.pdf",
+    "law_reference_date": "2021-01-01"
+  },
+  "original": {
+    "prompt": "給排水衛生設備に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "排水を再利用した雑用水については、便器洗浄水や修景用水の他に、清掃用水や冷却塔補給水にも使用した。"
+      },
+      {
+        "label_official": "2",
+        "text": "給水設備において、上水系統と別系統にした雑用水系統の受水槽については、雑用水用ポンプを設置した給排水衛生設備機械室の直下にある鉄筋コンクリート造の床下ピットを利用した。"
+      },
+      {
+        "label_official": "3",
+        "text": "雨水を便器洗浄水等で再利用した排水が下水道料金の対象となる地域において、雨水使用量を計測する量水計を設置した。"
+      },
+      {
+        "label_official": "4",
+        "text": "飲食施設を設けない中小規模の事務所ビルの給水設計において、使用水量の比率を、飲料水30％、雑用水70％とした。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "給排水衛生設備の水質について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "kankyo-setsubi.q14.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。給排水衛生設備の水質。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "kankyo-setsubi.q14.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "給排水衛生設備に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "kankyo-setsubi.q14.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。排水を再利用した雑用水については、便器洗浄水や修景用水の他に、清掃用水や冷却塔補給水にも使用した。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kankyo-setsubi.q14.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。給水設備において、上水系統と別系統にした雑用水系統の受水槽については、雑用水用ポンプを設置した給排水衛生設備機械室の直下にある鉄筋コンクリート造の床下ピットを利用した。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kankyo-setsubi.q14.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。雨水を便器洗浄水等で再利用した排水が下水道料金の対象となる地域において、雨水使用量を計測する量水計を設置した。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kankyo-setsubi.q14.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。飲食施設を設けない中小規模の事務所ビルの給水設計において、使用水量の比率を、飲料水30パーセント、雑用水70パーセントとした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kankyo-setsubi.q14.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "給排水衛生設備の水質について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "kankyo-setsubi.q14.c08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。排水を再利用した雑用水については、便器洗浄水や修景用水の他に、清掃用水や冷却塔補給水にも使用した。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kankyo-setsubi.q14.c09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「排水を再利用した雑用水については、便器洗浄水や修景用水の他に、清掃用水や冷却塔補給水にも使用した」という内容でした。再生した排水を利用するには用途ごとに水質を確認する。冷却塔の補給水には水道の水質基準に適合する水が必要なので、雑用水という扱いのまま他の用途と同列に使用できない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kankyo-setsubi.q14.c10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「給水設備において、上水系統と別系統にした雑用水系統の受水槽については、雑用水用ポンプを設置した給排水衛生設備機械室の直下にある鉄筋コンクリート造の床下ピットを利用した」という内容でした。上水系統と切り離した雑用水の受水槽では、上水の受水槽と同じ扱いで床下ピットの使用を一律に排除しない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kankyo-setsubi.q14.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「雨水を便器洗浄水等で再利用した排水が下水道料金の対象となる地域において、雨水使用量を計測する量水計を設置した」という内容でした。雨水利用による下水排出が料金の対象なら、上水使用量だけでは把握できないので、雨水の使用を量水計で測る。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kankyo-setsubi.q14.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「飲食施設を設けない中小規模の事務所ビルの給水設計において、使用水量の比率を、飲料水30パーセント、雑用水70パーセントとした」という内容でした。飲食施設を持たない事務所では便器洗浄などの比率が大きく、飲用水に対し雑用水を多めに見込む計画が可能である。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kankyo-setsubi.q14.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "再生した水は、使う場所で求められる水質を満たしているか確認します。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "排水を再利用した雑用水については、便器洗浄水や修景用水の他に、清掃用水や冷却塔補給水にも使用した。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "kankyo-setsubi.q14.c09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "給水設備において、上水系統と別系統にした雑用水系統の受水槽については、雑用水用ポンプを設置した給排水衛生設備機械室の直下にある鉄筋コンクリート造の床下ピットを利用した。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kankyo-setsubi.q14.c10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "雨水を便器洗浄水等で再利用した排水が下水道料金の対象となる地域において、雨水使用量を計測する量水計を設置した。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kankyo-setsubi.q14.c11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "飲食施設を設けない中小規模の事務所ビルの給水設計において、使用水量の比率を、飲料水30％、雑用水70％とした。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kankyo-setsubi.q14.c12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "数値の単位",
+      "reading": "パーセント"
+    }
+  ]
+}

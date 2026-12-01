@@ -1,0 +1,300 @@
+{
+  "question_id": "kenchikushi1-2021-annual-kozo-q2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2021-1st-gakka4_5.pdf#page=3",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2021-1st-gokakukijun.pdf",
+    "law_reference_date": "2021-01-01"
+  },
+  "original": {
+    "prompt": "図のような梁A、梁B及び梁Cにそれぞれ荷重Pが作用している場合、梁A、梁B及び梁Cにおける応力、たわみ等の大きさの比（梁A：梁B：梁C）として、最も不適当なものは、次のうちどれか。ただし、全ての梁は同一断面で、全長にわたって等質等断面の弾性部材とし、自重は無視する。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "鉛直方向の支点反力 1：1：1"
+      },
+      {
+        "label_official": "2",
+        "text": "最大曲げモーメント 2：1：2"
+      },
+      {
+        "label_official": "3",
+        "text": "最大せん断力 1：1：1"
+      },
+      {
+        "label_official": "4",
+        "text": "荷重点のたわみ 2：1：2"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "梁の支持方法とたわみについて、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "kozo.q2.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。梁の支持方法とたわみ。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "kozo.q2.c02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "kozo.q2.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図のような梁エー、梁ビー及び梁シーにそれぞれ荷重ピーが作用している場合、梁エー、梁ビー及び梁シーにおける応力、たわみ等の大きさの比、梁エー。梁ビー。梁シー、として、最も不適当なものは、次のうちどれか。ただし、全ての梁は同一断面で、全長にわたって等質等断面の弾性部材とし、自重は無視する。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "kozo.q2.c04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "どの梁も長さはエルの2倍で、中央に下向きの荷重ピーです。エーは両端の支点で支える単純梁、ビーは両端が固定された梁、シーは両端が固定され、中央は曲げを伝えないヒンジでつながります。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "kozo.q2.c05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。鉛直方向の支点反力1。1。1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kozo.q2.c06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。最大曲げモーメント2。1。2。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kozo.q2.c07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。最大せん断力1。1。1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kozo.q2.c08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。荷重点のたわみ2。1。2。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kozo.q2.c09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "梁の支持方法とたわみについて、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "kozo.q2.c10",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。荷重点のたわみ2。1。2。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kozo.q2.c11",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「荷重点のたわみ2。1。2」という内容でした。エーの中央たわみは、荷重と全長の3乗を掛けて、曲げ剛性の48倍で割った値です。ビーでは分母が192倍なので、エーの4分の1です。シーは左右それぞれ、長さエルの片持ち梁にピーの半分が作用します。それぞれの先端たわみを求めるとエーに等しいため、たわみの比は4対1対4です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kozo.q2.c12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「鉛直方向の支点反力1。1。1」という内容でした。荷重位置と支持条件が左右対称なので、いずれの鉛直反力もピー、2。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kozo.q2.c13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「最大曲げモーメント2。1。2」という内容でした。最大曲げモーメントの大きさは梁エーと梁シーがピーℓ、2、梁ビーがピーℓ、4。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kozo.q2.c14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「最大せん断力1。1。1」という内容でした。左半分と右半分が荷重を等分し、最大せん断力の大きさはいずれもピー、2。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kozo.q2.c15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "長さと荷重が同じでも、梁の端の動きをどれだけ止めるかでたわみは変わります。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "鉛直方向の支点反力 1：1：1",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kozo.q2.c12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "最大曲げモーメント 2：1：2",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kozo.q2.c13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "最大せん断力 1：1：1",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kozo.q2.c14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "荷重点のたわみ 2：1：2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "kozo.q2.c11"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "英字・略号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字・略号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字・略号",
+      "reading": "シー"
+    },
+    {
+      "literal": "P",
+      "meaning": "英字・略号",
+      "reading": "ピー"
+    },
+    {
+      "literal": ":",
+      "meaning": "式または区切りの記号",
+      "reading": "。"
+    },
+    {
+      "literal": "/",
+      "meaning": "式または区切りの記号",
+      "reading": "、"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "どの梁も長さはエルの2倍で、中央に下向きの荷重ピーです。エーは両端の支点で支える単純梁、ビーは両端が固定された梁、シーは両端が固定され、中央は曲げを伝えないヒンジでつながります。"
+    }
+  ],
+  "imageUrls": [
+    "/images/kenchikushi1/2021-iv-v/iv-02.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "kozo.q2.c11",
+      "kind": "calc",
+      "title": "梁の支持方法とたわみ",
+      "rows": [
+        [
+          "梁A",
+          "中央たわみ P(2ℓ)³/(48EI)"
+        ],
+        [
+          "梁B",
+          "P(2ℓ)³/(192EI)"
+        ],
+        [
+          "梁C",
+          "(P/2)ℓ³/(3EI)"
+        ],
+        [
+          "たわみ比",
+          "4：1：4"
+        ]
+      ],
+      "pinned_numbers": [
+        "梁長2ℓ",
+        "集中力P",
+        "4：1：4"
+      ],
+      "progressive": true
+    }
+  ]
+}

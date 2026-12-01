@@ -1,0 +1,228 @@
+{
+  "question_id": "kenchikushi1-2021-annual-houki-q1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2021-1st-gakka3.pdf",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2021-1st-gokakukijun.pdf",
+    "law_reference_date": "2021-01-01"
+  },
+  "original": {
+    "prompt": "次の記述のうち、建築基準法上、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "土地に定着する観覧のための工作物は、屋根を有しないものであっても、「建築物」に該当する。"
+      },
+      {
+        "label_official": "2",
+        "text": "幼保連携型認定こども園は、「特殊建築物」に該当する。"
+      },
+      {
+        "label_official": "3",
+        "text": "鉄筋コンクリート造、地上3階建ての共同住宅における2階の床及びこれを支持するはりに鉄筋を配置する工事の工程は、「特定工程」に該当する。"
+      },
+      {
+        "label_official": "4",
+        "text": "火災により温度が急激に上昇した場合に自動的に閉鎖する防火戸は、「建築設備」に該当する。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "建築基準法上、建築物等の定義について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "houki.q1.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。建築物等の定義。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "houki.q1.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述のうち、建築基準法上、誤っているものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "houki.q1.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。土地に定着する観覧のための工作物は、屋根を有しないものであっても、「建築物」に該当する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "houki.q1.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。幼保連携型認定こども園は、「特殊建築物」に該当する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "houki.q1.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。鉄筋コンクリート造、地上3階建ての共同住宅における2階の床及びこれを支持するはりに鉄筋を配置する工事の工程は、「特定工程」に該当する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "houki.q1.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。火災により温度が急激に上昇した場合に自動的に閉鎖する防火戸は、「建築設備」に該当する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "houki.q1.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築基準法上、建築物等の定義について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "houki.q1.c08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。火災により温度が急激に上昇した場合に自動的に閉鎖する防火戸は、「建築設備」に該当する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "houki.q1.c09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「火災により温度が急激に上昇した場合に自動的に閉鎖する防火戸は、「建築設備」に該当する」という内容でした。建築基準法第2条第3号の建築設備には電気、給排水、昇降機などが含まれます。温度上昇で閉じる防火戸の区分は、開口部に設ける防火設備です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "houki.q1.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「土地に定着する観覧のための工作物は、屋根を有しないものであっても、「建築物」に該当する」という内容でした。観覧のための工作物は、屋根と柱などを備えるものとは別に、第2条第1号の定義に挙げられています。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "houki.q1.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「幼保連携型認定こども園は、「特殊建築物」に該当する」という内容でした。幼保連携型認定こども園は学校と児童福祉施設の性格を持ち、特殊建築物に含まれます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "houki.q1.c12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「鉄筋コンクリート造、地上3階建ての共同住宅における2階の床及びこれを支持するはりに鉄筋を配置する工事の工程は、「特定工程」に該当する」という内容でした。地上3階以上の共同住宅では、2階の床とそれを支えるはりへの配筋が中間検査の特定工程です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "houki.q1.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "設備の分類は、その機器を設ける場所と、法令で定められた働きで確認します。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "土地に定着する観覧のための工作物は、屋根を有しないものであっても、「建築物」に該当する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "houki.q1.c10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "幼保連携型認定こども園は、「特殊建築物」に該当する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "houki.q1.c11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "鉄筋コンクリート造、地上3階建ての共同住宅における2階の床及びこれを支持するはりに鉄筋を配置する工事の工程は、「特定工程」に該当する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "houki.q1.c12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "火災により温度が急激に上昇した場合に自動的に閉鎖する防火戸は、「建築設備」に該当する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "houki.q1.c09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "houki.q1.c09",
+        "houki.q1.c13"
+      ],
+      "kind": "table",
+      "title": "建築物等の定義",
+      "rows": [
+        [
+          "判断のポイント",
+          "建築基準法第2条第3号の建築設備には電気、給排水、昇降機などが含まれます"
+        ],
+        [
+          "適用条件",
+          "温度上昇で閉じる防火戸の区分は、開口部に設ける防火設備です"
+        ]
+      ]
+    }
+  ]
+}

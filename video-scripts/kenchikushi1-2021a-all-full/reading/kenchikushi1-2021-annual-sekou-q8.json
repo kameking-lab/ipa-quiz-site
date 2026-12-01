@@ -1,0 +1,293 @@
+{
+  "question_id": "kenchikushi1-2021-annual-sekou-q8",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2021-1st-gakka4_5.pdf#page=21",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2021-1st-gokakukijun.pdf",
+    "law_reference_date": "2021-01-01"
+  },
+  "original": {
+    "prompt": "図に示す鉄筋工事に関する寸法について、最も不適当なものは、次のうちどれか。ただし、鉄筋はSD345、コンクリートの設計基準強度は24 N/mm²とし、コンクリートの粗骨材の最大寸法は20 mmとする。また、設計図書には特記がないものとし、図に記載のない鉄筋は適切に配筋されているものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "鉄筋（D19）のあき"
+      },
+      {
+        "label_official": "2",
+        "text": "地上の耐力壁の鉄筋（D13）の継手長さ"
+      },
+      {
+        "label_official": "3",
+        "text": "大梁の下端筋（D32）の柱内折曲げ定着の投影定着長さ"
+      },
+      {
+        "label_official": "4",
+        "text": "鉄筋（D25）のガス圧接継手の位置"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "鉄筋工事の重ね継手について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "sekou.q8.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。鉄筋工事の重ね継手。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "sekou.q8.c02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "sekou.q8.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図に示す鉄筋工事に関する寸法について、最も不適当なものは、次のうちどれか。ただし、鉄筋はエスディー345、コンクリートの設計基準強度は24ニュートン毎平方ミリメートルとし、コンクリートの粗骨材の最大寸法は20ミリメートルとする。また、設計図書には特記がないものとし、図に記載のない鉄筋は適切に配筋されているものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "sekou.q8.c04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "4つの配筋図です。1番はディー19の鉄筋を並べ、そのあきは30ミリメートルです。2番は壁の縦筋の重ね長さが500ミリメートルです。3番はディー32の大梁下端筋を柱内で上に折り曲げ、その水平の投影定着長さを示します。4番はディー25の並んだガス圧接継手を互い違いに配置します。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "sekou.q8.c05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。鉄筋、ディー19、のあき。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "sekou.q8.c06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。地上の耐力壁の鉄筋、ディー13、の継手長さ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "sekou.q8.c07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。大梁の下端筋、ディー32、の柱内折曲げ定着の投影定着長さ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "sekou.q8.c08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。鉄筋、ディー25、のガス圧接継手の位置。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "sekou.q8.c09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "鉄筋工事の重ね継手について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "sekou.q8.c10",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。地上の耐力壁の鉄筋、ディー13、の継手長さ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "sekou.q8.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「地上の耐力壁の鉄筋、ディー13、の継手長さ」という内容でした。設問の条件では、地上の耐力壁のディー13の重ね継手には、鉄筋の径の40倍が必要です。この規格でディー13の公称径は12.7ミリメートルなので、40倍は508ミリメートルです。図の500ミリメートルはそれより短く、必要な長さを満たしません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "sekou.q8.c12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「鉄筋、ディー19、のあき」という内容でした。鉄筋のあきはリブ間で測る。ディー19と最大粗骨材寸法20ミリメートルの条件で30ミリメートルは必要なあきを満たす。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "sekou.q8.c13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「大梁の下端筋、ディー32、の柱内折曲げ定着の投影定着長さ」という内容でした。ディー32の下端筋は柱内に折り曲げ、図の650ミリメートルの投影定着長さを確保している。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "sekou.q8.c14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「鉄筋、ディー25、のガス圧接継手の位置」という内容でした。隣り合う鉄筋のガス圧接継手をずらし、継手部が一断面に集中しないようにしている。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "sekou.q8.c15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "必要な重ねの長さを、鉄筋の径と設計条件から計算します。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "鉄筋（D19）のあき",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "sekou.q8.c12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "地上の耐力壁の鉄筋（D13）の継手長さ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "sekou.q8.c11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "大梁の下端筋（D32）の柱内折曲げ定着の投影定着長さ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "sekou.q8.c13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "鉄筋（D25）のガス圧接継手の位置",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "sekou.q8.c14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "N/mm²",
+      "meaning": "数値の単位",
+      "reading": "ニュートン毎平方ミリメートル"
+    },
+    {
+      "literal": "mm",
+      "meaning": "数値の単位",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "SD",
+      "meaning": "英字・略号",
+      "reading": "エスディー"
+    },
+    {
+      "literal": "D",
+      "meaning": "英字・略号",
+      "reading": "ディー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "4つの配筋図です。1番はディー19の鉄筋を並べ、そのあきは30ミリメートルです。2番は壁の縦筋の重ね長さが500ミリメートルです。3番はディー32の大梁下端筋を柱内で上に折り曲げ、その水平の投影定着長さを示します。4番はディー25の並んだガス圧接継手を互い違いに配置します。"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/sekou-8.webp"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "sekou.q8.c11",
+      "kind": "calc",
+      "title": "鉄筋工事の重ね継手",
+      "rows": [
+        [
+          "鉄筋",
+          "D13"
+        ],
+        [
+          "重ね長さの条件",
+          "40d"
+        ],
+        [
+          "D13の公称直径",
+          "12.7 mm"
+        ],
+        [
+          "必要な長さ",
+          "40×12.7＝508 mm、図は500 mm"
+        ]
+      ],
+      "pinned_numbers": [
+        "D13",
+        "40d",
+        "図の500 mm"
+      ],
+      "progressive": true
+    }
+  ]
+}

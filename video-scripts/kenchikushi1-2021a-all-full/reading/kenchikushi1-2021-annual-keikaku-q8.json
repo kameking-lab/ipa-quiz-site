@@ -1,0 +1,236 @@
+{
+  "question_id": "kenchikushi1-2021-annual-keikaku-q8",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2021-1st-gakka1_2-r.pdf#page=5",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2021-1st-gokakukijun.pdf",
+    "law_reference_date": "2021-01-01"
+  },
+  "original": {
+    "prompt": "建築物の各部の高さに関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "百貨店のトイレ・洗面所の計画において、乳幼児用おむつ交換台の高さを、50 cmとした。"
+      },
+      {
+        "label_official": "2",
+        "text": "庁舎の車椅子使用者用トイレの計画において、ドアを開閉するための押しボタンスイッチの高さを、110 cmとした。"
+      },
+      {
+        "label_official": "3",
+        "text": "ホテルのフロントカウンターの計画において、一般用の高さを100 cmとし、車椅子使用者用の高さを70 cmとした。"
+      },
+      {
+        "label_official": "4",
+        "text": "事務所ビルの事務室の計画において、椅子に座ったときの視界を遮るためのパーティションの高さを、120 cmとした。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "建築物の各部の高さについて、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "keikaku.q8.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。建築物の各部の高さ。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "keikaku.q8.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築物の各部の高さに関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "keikaku.q8.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。百貨店のトイレ、洗面所の計画において、乳幼児用おむつ交換台の高さを、50センチメートルとした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "keikaku.q8.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。庁舎の車椅子使用者用トイレの計画において、ドアを開閉するための押しボタンスイッチの高さを、110センチメートルとした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "keikaku.q8.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ホテルのフロントカウンターの計画において、一般用の高さを100センチメートルとし、車椅子使用者用の高さを70センチメートルとした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "keikaku.q8.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。事務所ビルの事務室の計画において、椅子に座ったときの視界を遮るためのパーティションの高さを、120センチメートルとした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "keikaku.q8.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築物の各部の高さについて、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "keikaku.q8.c08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。百貨店のトイレ、洗面所の計画において、乳幼児用おむつ交換台の高さを、50センチメートルとした。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "keikaku.q8.c09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「百貨店のトイレ、洗面所の計画において、乳幼児用おむつ交換台の高さを、50センチメートルとした」という内容でした。おむつ交換台は、乳幼児を支える大人が無理のない姿勢で作業できる高さにする。50センチメートルの台では立った姿勢から深くかがむことになり、百貨店のトイレでの一般的な計画としては低すぎる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "keikaku.q8.c10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「庁舎の車椅子使用者用トイレの計画において、ドアを開閉するための押しボタンスイッチの高さを、110センチメートルとした」という内容でした。車椅子に座った位置から手を伸ばして操作できるよう、ボタンを床上110センチメートルに設置する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "keikaku.q8.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「ホテルのフロントカウンターの計画において、一般用の高さを100センチメートルとし、車椅子使用者用の高さを70センチメートルとした」という内容でした。車椅子用の部分を70センチメートルに下げると、立位用の100センチメートルのカウンターより座ったまま利用しやすい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "keikaku.q8.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「事務所ビルの事務室の計画において、椅子に座ったときの視界を遮るためのパーティションの高さを、120センチメートルとした」という内容でした。着座した人の目の高さに合わせて、正面の視線を遮れる高さのパーティションを用いる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "keikaku.q8.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "使う人の姿勢と手を伸ばす高さを考えて、設備の高さを決めます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "百貨店のトイレ・洗面所の計画において、乳幼児用おむつ交換台の高さを、50 cmとした。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "keikaku.q8.c09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "庁舎の車椅子使用者用トイレの計画において、ドアを開閉するための押しボタンスイッチの高さを、110 cmとした。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "keikaku.q8.c10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ホテルのフロントカウンターの計画において、一般用の高さを100 cmとし、車椅子使用者用の高さを70 cmとした。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "keikaku.q8.c11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "事務所ビルの事務室の計画において、椅子に座ったときの視界を遮るためのパーティションの高さを、120 cmとした。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "keikaku.q8.c12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "cm",
+      "meaning": "数値の単位",
+      "reading": "センチメートル"
+    },
+    {
+      "literal": "・",
+      "meaning": "式または区切りの記号",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "keikaku.q8.c09",
+        "keikaku.q8.c13"
+      ],
+      "kind": "table",
+      "title": "建築物の各部の高さ",
+      "rows": [
+        [
+          "判断のポイント",
+          "おむつ交換台は、乳幼児を支える大人が無理のない姿勢で作業できる高さにする"
+        ]
+      ]
+    }
+  ]
+}

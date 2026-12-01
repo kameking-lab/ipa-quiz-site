@@ -1,0 +1,241 @@
+{
+  "question_id": "kenchikushi1-2021-annual-houki-q21",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2021-1st-gakka3.pdf",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2021-1st-gokakukijun.pdf",
+    "law_reference_date": "2021-01-01"
+  },
+  "original": {
+    "prompt": "次の記述のうち、建築基準法上、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "木造、延べ面積1,200 m²の事務所は、その外壁及び軒裏で延焼のおそれのある部分を防火構造としなければならない。"
+      },
+      {
+        "label_official": "2",
+        "text": "「構造耐力上主要な部分に使用する木材の品質は、節、腐れ、繊維の傾斜、丸身等による耐力上の欠点がないものでなければならない。」とする規定は、「耐久性等関係規定」に該当する。"
+      },
+      {
+        "label_official": "3",
+        "text": "一級建築士の設計に係る木造、延べ面積120 m²、高さ9 m、地上2階建ての一戸建て住宅においては、建築物の建築に関する確認の特例により、建築基準法令の規定の一部が審査から除外される場合であっても、当該規定は遵守されなければならない。"
+      },
+      {
+        "label_official": "4",
+        "text": "木造、地上2階建ての一戸建て住宅において、土台の過半について行う修繕は、「大規模の修繕」に該当する。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "建築基準法の手続について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "houki.q21.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。建築基準法の手続。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "houki.q21.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述のうち、建築基準法上、誤っているものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "houki.q21.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。木造、延べ面積1200平方メートルの事務所は、その外壁及び軒裏で延焼のおそれのある部分を防火構造としなければならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "houki.q21.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。「構造耐力上主要な部分に使用する木材の品質は、節、腐れ、繊維の傾斜、丸身等による耐力上の欠点がないものでなければならない。」とする規定は、「耐久性等関係規定」に該当する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "houki.q21.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。一級建築士の設計に係る木造、延べ面積120平方メートル、高さ9メートル、地上2階建ての一戸建て住宅においては、建築物の建築に関する確認の特例により、建築基準法令の規定の一部が審査から除外される場合であっても、当該規定は遵守されなければならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "houki.q21.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。木造、地上2階建ての一戸建て住宅において、土台の過半について行う修繕は、「大規模の修繕」に該当する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "houki.q21.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築基準法の手続について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "houki.q21.c08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。木造、地上2階建ての一戸建て住宅において、土台の過半について行う修繕は、「大規模の修繕」に該当する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "houki.q21.c09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「木造、地上2階建ての一戸建て住宅において、土台の過半について行う修繕は、「大規模の修繕」に該当する」という内容でした。大規模の修繕は、主要構造部の一種以上について行う過半の修繕です。法第2条第5号の主要構造部の定義に土台は含まれないため、土台だけの過半を修繕してもこの定義には当たりません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "houki.q21.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「木造、延べ面積1200平方メートルの事務所は、その外壁及び軒裏で延焼のおそれのある部分を防火構造としなければならない」という内容でした。木造で延べ面積が1000平方メートルを超えるため、法第25条の外壁、軒裏に関する防火構造の規定が適用されます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "houki.q21.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「「構造耐力上主要な部分に使用する木材の品質は、節、腐れ、繊維の傾斜、丸身等による耐力上の欠点がないものでなければならない。」とする規定は、「耐久性等関係規定」に該当する」という内容でした。施行令第41条の木材の品質は、同令第36条で耐久性等関係規定に挙げられています。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "houki.q21.c12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「一級建築士の設計に係る木造、延べ面積120平方メートル、高さ9メートル、地上2階建ての一戸建て住宅においては、建築物の建築に関する確認の特例により、建築基準法令の規定の一部が審査から除外される場合であっても、当該規定は遵守されなければならない」という内容でした。建築確認で一部の審査が省略されても、建築基準法令への適合義務は残ります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "houki.q21.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "手続ごとに、何をいつ誰が行うかを整理します。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "木造、延べ面積1,200 m²の事務所は、その外壁及び軒裏で延焼のおそれのある部分を防火構造としなければならない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "houki.q21.c10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "「構造耐力上主要な部分に使用する木材の品質は、節、腐れ、繊維の傾斜、丸身等による耐力上の欠点がないものでなければならない。」とする規定は、「耐久性等関係規定」に該当する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "houki.q21.c11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "一級建築士の設計に係る木造、延べ面積120 m²、高さ9 m、地上2階建ての一戸建て住宅においては、建築物の建築に関する確認の特例により、建築基準法令の規定の一部が審査から除外される場合であっても、当該規定は遵守されなければならない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "houki.q21.c12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "木造、地上2階建ての一戸建て住宅において、土台の過半について行う修繕は、「大規模の修繕」に該当する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "houki.q21.c09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m²",
+      "meaning": "数値の単位",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": "m",
+      "meaning": "数値の単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "・",
+      "meaning": "式または区切りの記号",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "houki.q21.c09",
+        "houki.q21.c13"
+      ],
+      "kind": "table",
+      "title": "建築基準法の手続",
+      "rows": [
+        [
+          "判断のポイント",
+          "大規模の修繕は、主要構造部の一種以上について行う過半の修繕です"
+        ]
+      ]
+    }
+  ]
+}

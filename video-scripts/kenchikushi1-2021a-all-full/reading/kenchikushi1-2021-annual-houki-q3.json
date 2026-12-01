@@ -1,0 +1,245 @@
+{
+  "question_id": "kenchikushi1-2021-annual-houki-q3",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2021-1st-gakka3.pdf",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2021-1st-gokakukijun.pdf",
+    "law_reference_date": "2021-01-01"
+  },
+  "original": {
+    "prompt": "準防火地域内における次の行為のうち、建築基準法上、確認済証の交付を受ける必要がないものはどれか。ただし、建築等に関する確認済証の交付を受ける必要がない区域の指定はないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "鉄骨造、延べ面積100 m²、平家建ての一戸建ての住宅における、床面積8 m²の増築"
+      },
+      {
+        "label_official": "2",
+        "text": "木造、高さ8 m、地上2階建ての飲食店で、その用途に供する部分の床面積の合計が300 m²のものにおける、屋根の過半の模様替"
+      },
+      {
+        "label_official": "3",
+        "text": "第一種住居地域内にある鉄筋コンクリート造、延べ面積2,000 m²、地上2階建ての水泳場の、体育館への用途の変更(大規模の修繕又は大規模の模様替を伴わないもの)"
+      },
+      {
+        "label_official": "4",
+        "text": "鉄筋コンクリート造、延べ面積300 m²、地上3階建ての事務所内における、エレベーターの設置"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "建築基準法上、用途変更と建築確認について、当てはまるものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "houki.q3.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。用途変更と建築確認。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "houki.q3.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "準防火地域内における次の行為のうち、建築基準法上、確認済証の交付を受ける必要がないものはどれか。ただし、建築等に関する確認済証の交付を受ける必要がない区域の指定はないものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "houki.q3.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。鉄骨造、延べ面積100平方メートル、平家建ての一戸建ての住宅における、床面積8平方メートルの増築。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "houki.q3.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。木造、高さ8メートル、地上2階建ての飲食店で、その用途に供する部分の床面積の合計が300平方メートルのものにおける、屋根の過半の模様替。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "houki.q3.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。第一種住居地域内にある鉄筋コンクリート造、延べ面積2000平方メートル、地上2階建ての水泳場の、体育館への用途の変更、大規模の修繕又は大規模の模様替を伴わないもの。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "houki.q3.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。鉄筋コンクリート造、延べ面積300平方メートル、地上3階建ての事務所内における、エレベーターの設置。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "houki.q3.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築基準法上、用途変更と建築確認について、当てはまるものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "houki.q3.c08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。第一種住居地域内にある鉄筋コンクリート造、延べ面積2000平方メートル、地上2階建ての水泳場の、体育館への用途の変更、大規模の修繕又は大規模の模様替を伴わないもの。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "houki.q3.c09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「第一種住居地域内にある鉄筋コンクリート造、延べ面積2000平方メートル、地上2階建ての水泳場の、体育館への用途の変更、大規模の修繕又は大規模の模様替を伴わないもの」という内容でした。第一種住居地域では、水泳場と体育館は施行令第137条の18が定める類似用途の同じ組です。大規模修繕や模様替を伴わない設問の用途変更には、法第87条第1項による確認手続が不要です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "houki.q3.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「鉄骨造、延べ面積100平方メートル、平家建ての一戸建ての住宅における、床面積8平方メートルの増築」という内容でした。防火地域、準防火地域では、10平方メートル以内の増築等を確認不要とする法第6条第2項の例外は適用されません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "houki.q3.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「木造、高さ8メートル、地上2階建ての飲食店で、その用途に供する部分の床面積の合計が300平方メートルのものにおける、屋根の過半の模様替」という内容でした。用途に供する面積が200平方メートルを超える飲食店で、屋根の過半の模様替は主要構造部についての大規模の模様替に当たります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "houki.q3.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「鉄筋コンクリート造、延べ面積300平方メートル、地上3階建ての事務所内における、エレベーターの設置」という内容でした。法第87条の4は、確認の対象となる建築物に所定の昇降機を設置するときに確認の規定を準用します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "houki.q3.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "用途変更の確認手続では、変更前後が法の類似用途に当たるかを確認します。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "鉄骨造、延べ面積100 m²、平家建ての一戸建ての住宅における、床面積8 m²の増築",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "houki.q3.c10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "木造、高さ8 m、地上2階建ての飲食店で、その用途に供する部分の床面積の合計が300 m²のものにおける、屋根の過半の模様替",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "houki.q3.c11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "第一種住居地域内にある鉄筋コンクリート造、延べ面積2,000 m²、地上2階建ての水泳場の、体育館への用途の変更(大規模の修繕又は大規模の模様替を伴わないもの)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "houki.q3.c09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "鉄筋コンクリート造、延べ面積300 m²、地上3階建ての事務所内における、エレベーターの設置",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "houki.q3.c12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m²",
+      "meaning": "数値の単位",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": "m",
+      "meaning": "数値の単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "・",
+      "meaning": "式または区切りの記号",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "houki.q3.c09",
+        "houki.q3.c13"
+      ],
+      "kind": "table",
+      "title": "用途変更と建築確認",
+      "rows": [
+        [
+          "判断のポイント",
+          "第一種住居地域では、水泳場と体育館は施行令第137条の18が定める類似用途の同じ組です"
+        ],
+        [
+          "適用条件",
+          "大規模修繕や模様替を伴わない設問の用途変更には、法第87条第1項による確認手続が不要です"
+        ]
+      ]
+    }
+  ]
+}
