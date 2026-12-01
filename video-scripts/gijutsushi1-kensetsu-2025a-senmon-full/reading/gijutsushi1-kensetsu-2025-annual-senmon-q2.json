@@ -178,11 +178,21 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は水平応力を154としていました。鉛直全応力308を半分にすると、水圧まで半分にしてしまいます。",
+      "say": "3番は縦を308、横を154とした組合せです。縦の308は水圧を含んだ値です。この値に係数を掛けると、水圧まで半分になります。",
       "transform_codes": [
         "format"
       ],
       "choice_label": "3"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は縦を148、横を154とした組合せです。縦は有効応力なので合っています。横は土だけの力を半分にし、水が押す分を足して234になります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "5"
     },
     {
       "id": "s15",
@@ -241,9 +251,9 @@
       "verdict": "incorrect",
       "judgement_span": "154 kN/m²",
       "error_span": "154 kN/m²",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "s10"
+        "s14"
       ]
     }
   ],
