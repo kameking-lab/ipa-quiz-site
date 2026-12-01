@@ -1,0 +1,220 @@
+{
+  "question_id": "ahaki-anma-2026-annual-pm-q129",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://ahaki.or.jp/wordpress/wp-content/uploads/mondai_34_anma_pm.pdf",
+    "answer_url": "https://ahaki.or.jp/examination/data/seito_34_a.html",
+    "question_path": "data/questions/ahaki/ahaki-anma-2026.json"
+  },
+  "original": {
+    "prompt": "次の症例の八綱病証で最も適切なのはどれか。\n「55 歳の男性。主訴は頭痛。職場の人間関係がうまくいかず、イライラすることが多い。ストレスを感じると強い頭痛を自覚。眩暈、目赤、口苦があり、脈は弦数を認める。」",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "表虚証"
+      },
+      {
+        "label_official": "2",
+        "text": "表実証"
+      },
+      {
+        "label_official": "3",
+        "text": "裏虚証"
+      },
+      {
+        "label_official": "4",
+        "text": "裏実証"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "次の症例の八綱病証で最も適切なのはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問129。症例の八綱病証。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の症例の八綱病証で最も適切なのはどれか。55歳の男性。主訴は頭痛。職場の人間関係がうまくいかず、イライラすることが多い。ストレスを感じると強い頭痛を自覚。眩暈、目赤、口苦があり、脈は弦数を認める。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、表虚証。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、表実証。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、裏虚証。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、裏実証。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "次の症例の八綱病証で最も適切なのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。裏実証です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "ストレスやイライラで悪化する強い頭痛、眩暈、目赤、口苦、弦数の脈は、体の内部、裏、に熱や気の亢進がある状態を示します。正気の不足を示す所見はなく、邪が盛んな実の状態です。このため八綱では裏実証と判断します。表証に特徴的な悪寒、発熱などの記載はありません。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。表虚証は、体表の症状に正気の不足が加わった状態です。この症例にはそのような所見がなく、症状も体表ではなく内部の亢進を示すため、誤りです。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。表実証は、体表に邪があり実を示す状態です。症例は眩暈、目赤、口苦、弦数脈など内部の熱や亢進を示す所見が中心で、表の所見が示されていないため、誤りです。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。裏虚証は、内部の臓腑の機能低下や不足を示す状態です。症例は強い頭痛、目赤、口苦、数脈など亢進した所見が中心で、虚を示す所見がないため、誤りです。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "ストレスやイライラで悪化する強い頭痛、眩暈、目赤、口苦、弦数の脈は、体の内部、裏、に熱や気の亢進がある状態を示します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "表虚証",
+      "error_span": "表虚証",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "表実証",
+      "error_span": "表実証",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "裏虚証",
+      "error_span": "裏虚証",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "裏実証",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-9"
+      ]
+    }
+  ]
+}

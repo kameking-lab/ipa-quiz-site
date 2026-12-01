@@ -1,0 +1,240 @@
+{
+  "question_id": "ahaki-anma-2026-annual-pm-q141",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://ahaki.or.jp/wordpress/wp-content/uploads/mondai_34_anma_pm.pdf",
+    "answer_url": "https://ahaki.or.jp/examination/data/seito_34_a.html",
+    "question_path": "data/questions/ahaki/ahaki-anma-2026.json"
+  },
+  "original": {
+    "prompt": "次の症例について、問題141、142 の問いに答えよ。\n「38 歳の男性。肥満体型。猛暑日が続き熱中症予防のため多飲していた。最近、全身倦怠感が強く近医を受診した。HbA1c 10 ％、膵島関連自己抗体は陰性であった。」\n\n合併する症状として最も適切なのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "発 熱"
+      },
+      {
+        "label_official": "2",
+        "text": "口 渇"
+      },
+      {
+        "label_official": "3",
+        "text": "下 痢"
+      },
+      {
+        "label_official": "4",
+        "text": "冷 汗"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "合併する症状として最も適切なのはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問141。共通症例の合併症状。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の症例について、問題141、142の問いに答えよ。38歳の男性。肥満体型。猛暑日が続き熱中症予防のため多飲していた。最近、全身倦怠感が強く近医を受診した。エイチビーエー1シー10パーセント、膵島関連自己抗体は陰性であった。合併する症状として最も適切なのはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、発熱。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、口渇。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、下痢。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、冷汗。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "合併する症状として最も適切なのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。口渇です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "症例は肥満体型で、エイチビーエー1シー10パーセントと高値、慢性的な高血糖、を示し、膵島関連自己抗体は陰性です。この条件からは、自己免疫性の1型ではなく、肥満に関連する糖尿病が想定されます。血糖が高い状態では、尿中にブドウ糖が排出されて浸透圧利尿が起こり、尿量が増えて体の水分が失われます。そのため、口渇と多飲、多尿が代表的な症状になります。症例の多飲もこの流れと合っています。したがって、合併する症状として最も適切なのは口渇です。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。発熱は高血糖から直接生じる典型的な症状ではありません。感染症などを合併すれば起こりえますが、症例にそのような条件はありません。誤りです。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。下痢は糖尿病の典型的な症状ではありません。自律神経障害で下痢や便秘が出ることはありますが、症例の条件から最も適切とはいえません。誤りです。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。冷汗は主に低血糖のときに交感神経の興奮で出る症状です。エイチビーエー1シー10パーセントの高血糖状態を示す症例には合いません。誤りです。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "症例は肥満体型で、エイチビーエー1シー10パーセントと高値、慢性的な高血糖、を示し、膵島関連自己抗体は陰性です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "発 熱",
+      "error_span": "発 熱",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "口 渇",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-9"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "下 痢",
+      "error_span": "下 痢",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "冷 汗",
+      "error_span": "冷 汗",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "測定単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "HbA",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "エイチビーエー"
+    },
+    {
+      "literal": "c",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "シー"
+    }
+  ]
+}
