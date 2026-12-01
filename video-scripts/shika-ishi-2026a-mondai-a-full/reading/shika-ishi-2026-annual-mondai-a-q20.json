@@ -162,7 +162,7 @@
       "id": "q20-10-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解はエー。バリンです。",
+      "say": "正解はエー。食事から取る必要があるバリンです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -173,7 +173,7 @@
       "id": "q20-11-reason",
       "role": "reason",
       "source_ref": "data.explanation",
-      "say": "バリンは分枝鎖アミノ酸で、ヒトが必要量を体内合成できない必須アミノ酸です。",
+      "say": "アミノ酸は、体のたんぱく質を作る材料です。エーのバリンは、体が必要な量を作れないため、食べ物から取る必須アミノ酸です。",
       "transform_codes": [
         "oral_syntax",
         "oral_reference",
@@ -184,7 +184,7 @@
       "id": "q20-12-reason",
       "role": "reason",
       "source_ref": "data.choiceExplanations[イ]",
-      "say": "ビーについて。グリシンは体内合成できる非必須アミノ酸です。",
+      "say": "ビーのグリシンは、体内で作れるアミノ酸です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -196,7 +196,7 @@
       "id": "q20-13-reason",
       "role": "reason",
       "source_ref": "data.choiceExplanations[ウ]",
-      "say": "シーについて。チロシンは通常フェニルアラニンから合成できるため、通常の分類では必須ではありません。",
+      "say": "シーのチロシンは、通常は別のアミノ酸のフェニルアラニンを材料にして体内で作れます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -208,7 +208,7 @@
       "id": "q20-14-reason",
       "role": "reason",
       "source_ref": "data.choiceExplanations[エ]",
-      "say": "ディーについて。グルタミン酸は体内合成できる。",
+      "say": "ディーのグルタミン酸は、体の中で合成できます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -220,7 +220,7 @@
       "id": "q20-15-reason",
       "role": "reason",
       "source_ref": "data.choiceExplanations[オ]",
-      "say": "イーについて。アスパラギン酸は体内合成できる。",
+      "say": "イーのアスパラギン酸も、人の体の中で作ることができます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -232,7 +232,7 @@
       "id": "q20-16-summary",
       "role": "summary",
       "source_ref": "summary",
-      "say": "バリンは食事からの摂取が必要な必須アミノ酸です。",
+      "say": "必須アミノ酸とは、体で十分に作れず、食事から取る必要のあるアミノ酸です。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -252,7 +252,7 @@
       "verdict": "incorrect",
       "judgement_span": "グリシン",
       "error_span": "グリシン",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "q20-12-reason"
     },
     {
@@ -268,7 +268,7 @@
       "verdict": "incorrect",
       "judgement_span": "グルタミン酸",
       "error_span": "グルタミン酸",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "q20-14-reason"
     },
     {
@@ -276,7 +276,7 @@
       "verdict": "incorrect",
       "judgement_span": "アスパラギン酸",
       "error_span": "アスパラギン酸",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "q20-15-reason"
     }
   ],
@@ -316,6 +316,23 @@
     {
       "claim": "解説および肢別判定の原データ",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/shika-ishi/latest-two.json#shika-ishi-2026-annual-mondai-a-q20（explanation, choiceExplanations）"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q20-11-reason",
+      "kind": "compare",
+      "title": "アミノ酸を体で作れるか",
+      "rows": [
+        [
+          "食事から取る必要がある",
+          "バリン"
+        ],
+        [
+          "通常は体で作れる",
+          "グリシン、チロシン、グルタミン酸、アスパラギン酸"
+        ]
+      ]
     }
   ]
 }

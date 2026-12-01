@@ -162,7 +162,7 @@
       "id": "q11-10-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解はエー。胸部です。",
+      "say": "正解はエー。体の前側の胸部に付けます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -173,7 +173,7 @@
       "id": "q11-11-reason",
       "role": "reason",
       "source_ref": "data.explanation",
-      "say": "男性の個人線量計は通常、体幹部の被ばくを代表する胸部に装着する。女性では腹部が基準となる点と区別する。",
+      "say": "個人線量計は、一人ひとりが受けた放射線の量を記録する装置です。エーは胸でした。男性の放射線診療従事者は、胴体の被ばくを測る基本の位置として、胸に付けます。",
       "transform_codes": [
         "oral_syntax",
         "oral_reference",
@@ -184,7 +184,7 @@
       "id": "q11-12-reason",
       "role": "reason",
       "source_ref": "data.choiceExplanations[イ]",
-      "say": "ビーについて。頸部は甲状腺など局所線量の追加測定位置で、男性の基本装着位置ではありません。",
+      "say": "ビーは首でした。首は、部位ごとの線量を調べるときに、追加で測ることがあります。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -196,7 +196,7 @@
       "id": "q11-13-reason",
       "role": "reason",
       "source_ref": "data.choiceExplanations[ウ]",
-      "say": "シーについて。肩部は標準の装着部位ではありません。",
+      "say": "シーは肩でしたが、肩はこの条件での基本の装着場所に当たりません。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -208,7 +208,7 @@
       "id": "q11-14-reason",
       "role": "reason",
       "source_ref": "data.choiceExplanations[エ]",
-      "say": "ディーについて。腹部は女性の基本装着位置として扱われる。",
+      "say": "ディーは腹部でした。規則では、女性は原則として腹部を基本の装着部位としますが、適用上の例外があります。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -220,7 +220,7 @@
       "id": "q11-15-reason",
       "role": "reason",
       "source_ref": "data.choiceExplanations[オ]",
-      "say": "イーについて。腰部は標準の装着部位ではありません。",
+      "say": "イーは腰でしたが、この設問の男性では胸に装着します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -232,7 +232,7 @@
       "id": "q11-16-summary",
       "role": "summary",
       "source_ref": "summary",
-      "say": "男性の基本の線量計装着部位は胸部です。",
+      "say": "男性の個人線量計は、胴体を代表する胸が基本の装着場所です。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -260,7 +260,7 @@
       "verdict": "incorrect",
       "judgement_span": "肩　部",
       "error_span": "肩　部",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "q11-13-reason"
     },
     {
@@ -276,7 +276,7 @@
       "verdict": "incorrect",
       "judgement_span": "腰　部",
       "error_span": "腰　部",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "q11-15-reason"
     }
   ],
@@ -316,6 +316,27 @@
     {
       "claim": "解説および肢別判定の原データ",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/shika-ishi/latest-two.json#shika-ishi-2026-annual-mondai-a-q11（explanation, choiceExplanations）"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q11-11-reason",
+      "kind": "table",
+      "title": "個人線量計を付ける位置",
+      "rows": [
+        [
+          "男性の基本部位",
+          "胸部"
+        ],
+        [
+          "女性の原則",
+          "腹部。ただし法令上の例外あり"
+        ],
+        [
+          "追加の測定",
+          "必要に応じて首など"
+        ]
+      ]
     }
   ]
 }

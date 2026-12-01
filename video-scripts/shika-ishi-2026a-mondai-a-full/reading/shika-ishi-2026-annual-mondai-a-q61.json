@@ -163,7 +163,7 @@
       "id": "q61-10-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解はビーとシーとイー。皮膚、水晶体、妊娠中の女性腹部です。",
+      "say": "正解はビーとシーとイー。皮膚、目の水晶体、妊娠中の女性の腹部です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -174,7 +174,7 @@
       "id": "q61-11-reason",
       "role": "reason",
       "source_ref": "data.explanation",
-      "say": "放射線診療従事者の等価線量限度は、組織反応を防ぐため皮膚と水晶体などに定められ、妊娠中の女性の腹部についても別途の限度がある。",
+      "say": "等価線量とは、放射線の種類による影響の違いも考えた、部位ごとの線量です。ビーは皮膚で、放射線による皮膚への影響を抑えるために限度があります。シーは水晶体で、目の中で光を集めるレンズです。イーの妊娠中の女性の腹部にも、個別の限度が設けられています。",
       "transform_codes": [
         "oral_syntax",
         "oral_reference",
@@ -185,7 +185,7 @@
       "id": "q61-12-reason",
       "role": "reason",
       "source_ref": "data.choiceExplanations[ア]",
-      "say": "エーについて。脳について個別の等価線量限度は設定されていない。",
+      "say": "エーは脳でしたが、脳だけに対する等価線量の限度はこの規定にはありません。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -197,7 +197,7 @@
       "id": "q61-13-reason",
       "role": "reason",
       "source_ref": "data.choiceExplanations[エ]",
-      "say": "ディーについて。唾液腺には本問の個別等価線量限度はない。",
+      "say": "ディーは唾液腺でしたが、唾液腺単独の等価線量の限度は設けられていません。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -209,7 +209,7 @@
       "id": "q61-14-summary",
       "role": "summary",
       "source_ref": "summary",
-      "say": "等価線量限度は、対象となる組織や部位を区別します。",
+      "say": "職業上の被ばくでは、皮膚、水晶体、妊娠中の女性の腹部に、それぞれの線量限度があります。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -221,7 +221,7 @@
       "verdict": "incorrect",
       "judgement_span": "脳",
       "error_span": "脳",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "q61-12-reason"
     },
     {
@@ -245,7 +245,7 @@
       "verdict": "incorrect",
       "judgement_span": "唾液腺",
       "error_span": "唾液腺",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "q61-13-reason"
     },
     {
@@ -297,6 +297,27 @@
     {
       "claim": "皮膚、水晶体、妊娠中腹部の等価線量限度",
       "source": "https://www.mhlw.go.jp/web/t_doc?dataId=00tc6819&dataType=1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q61-11-reason",
+      "kind": "table",
+      "title": "等価線量限度を定める部位",
+      "rows": [
+        [
+          "皮膚",
+          "体の表面"
+        ],
+        [
+          "水晶体",
+          "目の中のレンズ"
+        ],
+        [
+          "妊娠中の女性の腹部",
+          "個別の限度"
+        ]
+      ]
     }
   ]
 }

@@ -162,7 +162,7 @@
       "id": "q21-10-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解はシー。嚥下造影検査です。",
+      "say": "正解はシー。飲み込む動きを撮影する嚥下造影検査です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -173,7 +173,7 @@
       "id": "q21-11-reason",
       "role": "reason",
       "source_ref": "data.explanation",
-      "say": "嚥下造影検査は造影剤を含む食塊が口腔から咽頭・食道へ進む様子を連続撮影し、咽頭期の誤嚥時点を確認できる。",
+      "say": "誤嚥とは、飲食物などが食道の方へ行かず、気管に入ることです。シーは嚥下造影検査でした。エックス線で見える材料を混ぜて飲み込み、のどを通る動きを連続で撮ります。いつ気管に入ったかまで確認できます。",
       "transform_codes": [
         "oral_syntax",
         "oral_reference",
@@ -184,7 +184,7 @@
       "id": "q21-12-reason",
       "role": "reason",
       "source_ref": "data.choiceExplanations[ア]",
-      "say": "エーについて。イート テンは自覚症状の質問票で、誤嚥を直接描出しない。",
+      "say": "エーのイートテンは、自分で感じる飲み込みの困り事を聞く質問票です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -196,7 +196,7 @@
       "id": "q21-13-reason",
       "role": "reason",
       "source_ref": "data.choiceExplanations[イ]",
-      "say": "ビーについて。咳テストは気道防御反射の評価で、咽頭期の誤嚥時点を見られない。",
+      "say": "ビーの咳テストは、気道を守るための咳が出るかを調べます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -208,7 +208,7 @@
       "id": "q21-14-reason",
       "role": "reason",
       "source_ref": "data.choiceExplanations[エ]",
-      "say": "ディーについて。嚥下内視鏡検査では咽頭・喉頭を観察するが、嚥下瞬間にはホワイトアウトがあり、誤嚥が起こる正確な時相を造影検査ほど直接確認できない。",
+      "say": "ディーの嚥下内視鏡検査は、細いカメラでのどを観察する方法です。飲み込む瞬間には、のどが閉まってカメラに白く見え、入り込む時点を観察しにくくなります。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -220,7 +220,7 @@
       "id": "q21-15-reason",
       "role": "reason",
       "source_ref": "data.choiceExplanations[オ]",
-      "say": "イーについて。高解像度マノメトリは咽頭・食道内圧を測定し、誤嚥を画像で検出しない。",
+      "say": "イーの高解像度マノメトリ検査は、のどや食道がどの程度の圧力で動くかを調べます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -232,7 +232,7 @@
       "id": "q21-16-summary",
       "role": "summary",
       "source_ref": "summary",
-      "say": "誤嚥の時相を確認する検査は嚥下造影です。",
+      "say": "気管に入る瞬間を知るには、飲み込む動きを連続で撮影する造影検査を選びます。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -244,7 +244,7 @@
       "verdict": "incorrect",
       "judgement_span": "EAT-10",
       "error_span": "EAT-10",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "q21-12-reason"
     },
     {
@@ -252,7 +252,7 @@
       "verdict": "incorrect",
       "judgement_span": "咳テスト",
       "error_span": "咳テスト",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "q21-13-reason"
     },
     {
@@ -276,7 +276,7 @@
       "verdict": "incorrect",
       "judgement_span": "高解像度マノメトリ検査",
       "error_span": "高解像度マノメトリ検査",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "q21-15-reason"
     }
   ],
@@ -323,5 +323,26 @@
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/shika-ishi/latest-two.json#shika-ishi-2026-annual-mondai-a-q21（explanation, choiceExplanations）"
     }
   ],
-  "trap_type": "誤嚥の検出と嚥下瞬間の時相の区別"
+  "trap_type": "誤嚥の検出と嚥下瞬間の時相の区別",
+  "visuals": [
+    {
+      "after_segment": "q21-11-reason",
+      "kind": "compare",
+      "title": "飲み込む瞬間の調べ方",
+      "rows": [
+        [
+          "嚥下造影検査",
+          "飲食物の動きを連続撮影"
+        ],
+        [
+          "嚥下内視鏡検査",
+          "飲み込む瞬間は視野が白くなる"
+        ],
+        [
+          "マノメトリ",
+          "のどや食道の圧を測る"
+        ]
+      ]
+    }
+  ]
 }

@@ -163,7 +163,7 @@
       "id": "q67-10-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解はイー。えん下困難者用食品です。",
+      "say": "正解はイー。飲み込みが難しい人に向けた、えん下困難者用食品です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -174,7 +174,7 @@
       "id": "q67-11-reason",
       "role": "reason",
       "source_ref": "data.explanation",
-      "say": "特別用途食品には、許可基準に適合したえん下困難者用食品が含まれる。栄養機能食品や機能性表示食品とは法的位置づけが異なります。",
+      "say": "特別用途食品は、特定の人に合う食品として、所定の基準で表示を許可されたものです。イーはえん下困難者用食品でした。飲み込むことが難しい人に使えるよう、硬さやまとまりやすさなどが考慮されています。",
       "transform_codes": [
         "oral_syntax",
         "oral_reference",
@@ -185,7 +185,7 @@
       "id": "q67-12-reason",
       "role": "reason",
       "source_ref": "data.choiceExplanations[ア]",
-      "say": "エーについて。経腸栄養剤という一般名称のみでは特別用途食品の区分を示さない。",
+      "say": "エーの経腸栄養剤は、消化管を通して栄養を取るための製剤を指す言葉で、それだけで法の特別用途食品に当たるとはいえません。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -197,7 +197,7 @@
       "id": "q67-13-reason",
       "role": "reason",
       "source_ref": "data.choiceExplanations[イ]",
-      "say": "ビーについて。栄養機能食品は保健機能食品の一分類です。",
+      "say": "ビーの栄養機能食品は、不足しがちな栄養成分を補うことを表示する、保健機能食品の一種です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -209,7 +209,7 @@
       "id": "q67-14-reason",
       "role": "reason",
       "source_ref": "data.choiceExplanations[ウ]",
-      "say": "シーについて。栄養補助食品はこの法令上の特別用途食品区分ではありません。",
+      "say": "シーの栄養補助食品は栄養を補う食品の一般的な呼び方で、特別用途食品の法的な区分にはなっていません。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -221,7 +221,7 @@
       "id": "q67-15-reason",
       "role": "reason",
       "source_ref": "data.choiceExplanations[エ]",
-      "say": "ディーについて。機能性表示食品は事業者の届出による別制度です。",
+      "say": "ディーの機能性表示食品は、事業者が機能性の根拠などを届け出る別の仕組みです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -233,7 +233,7 @@
       "id": "q67-16-summary",
       "role": "summary",
       "source_ref": "summary",
-      "say": "えん下困難者用食品は、特別用途食品に含まれます。",
+      "say": "飲み込みが難しい人に向け、基準に従って表示を許可された食品は、特別用途食品に含まれます。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -245,7 +245,7 @@
       "verdict": "incorrect",
       "judgement_span": "経腸栄養剤",
       "error_span": "経腸栄養剤",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "q67-12-reason"
     },
     {
@@ -253,7 +253,7 @@
       "verdict": "incorrect",
       "judgement_span": "栄養機能食品",
       "error_span": "栄養機能食品",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "q67-13-reason"
     },
     {
@@ -261,7 +261,7 @@
       "verdict": "incorrect",
       "judgement_span": "栄養補助食品",
       "error_span": "栄養補助食品",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "q67-14-reason"
     },
     {
@@ -269,7 +269,7 @@
       "verdict": "incorrect",
       "judgement_span": "機能性表示食品",
       "error_span": "機能性表示食品",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "q67-15-reason"
     },
     {
@@ -321,6 +321,23 @@
     {
       "claim": "えん下困難者用食品の制度上の区分",
       "source": "https://www.caa.go.jp/policies/policy/food_labeling/foods_for_special_dietary_uses"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q67-11-reason",
+      "kind": "compare",
+      "title": "食品表示の制度を見分ける",
+      "rows": [
+        [
+          "えん下困難者用食品",
+          "特別用途食品。基準により表示を許可"
+        ],
+        [
+          "機能性表示食品",
+          "事業者が機能性の根拠などを届け出る"
+        ]
+      ]
     }
   ]
 }

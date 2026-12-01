@@ -162,7 +162,7 @@
       "id": "q84-10-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解はイー。感染病巣への好中球の遊走です。",
+      "say": "正解はイー。感染した場所へ好中球を集める働きです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -173,7 +173,7 @@
       "id": "q84-11-reason",
       "role": "reason",
       "source_ref": "data.explanation",
-      "say": "ティーエイチ17細胞が産生するアイエル17は炎症局所でケモカイン等を誘導し、好中球の遊走・動員に関わる。",
+      "say": "好中球は、感染した場所で細菌などに対応する白血球です。イーは、この好中球が感染部位に移動するという記述でした。ティーエイチ17細胞がアイエル17という合図を出すと、現場で好中球を呼び寄せる物質が作られます。",
       "transform_codes": [
         "oral_syntax",
         "oral_reference",
@@ -184,7 +184,7 @@
       "id": "q84-12-reason",
       "role": "reason",
       "source_ref": "data.choiceExplanations[ア]",
-      "say": "エーについて。アイエル4は主にティーエイチ2系のサイトカインです。",
+      "say": "エーのアイエル4は、主にティーエイチ2細胞が出す合図です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -196,7 +196,7 @@
       "id": "q84-13-reason",
       "role": "reason",
       "source_ref": "data.choiceExplanations[イ]",
-      "say": "ビーについて。アイエフエヌ ガンマは主にティーエイチ1系の代表的サイトカインです。",
+      "say": "ビーのインターフェロン ガンマは、ティーエイチ1細胞の代表的な合図です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -208,7 +208,7 @@
       "id": "q84-14-reason",
       "role": "reason",
       "source_ref": "data.choiceExplanations[ウ]",
-      "say": "シーについて。過剰な免疫応答の抑制は制御性ティー細胞の代表的機能です。",
+      "say": "シーは免疫が働きすぎるのを抑えることでした。これは主に、制御性ティー細胞の役割です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -220,7 +220,7 @@
       "id": "q84-15-reason",
       "role": "reason",
       "source_ref": "data.choiceExplanations[エ]",
-      "say": "ディーについて。ビー細胞のアイジーイー産生誘導はティーエイチ2系のアイエル4などが関わる。",
+      "say": "ディーは、ビー細胞にアイジーイーという抗体を作らせることでした。この働きにはティーエイチ2細胞の出すアイエル4などが関わります。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -232,7 +232,7 @@
       "id": "q84-16-summary",
       "role": "summary",
       "source_ref": "summary",
-      "say": "ティーエイチ17細胞は、好中球の動員に関わります。",
+      "say": "ティーエイチ17細胞は、アイエル17を介して好中球を感染した場所へ呼び寄せます。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -244,7 +244,7 @@
       "verdict": "incorrect",
       "judgement_span": "IL-4 の産生",
       "error_span": "IL-4 の産生",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "q84-12-reason"
     },
     {
@@ -252,7 +252,7 @@
       "verdict": "incorrect",
       "judgement_span": "IFN-γ の産生",
       "error_span": "IFN-γ の産生",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "q84-13-reason"
     },
     {
@@ -260,7 +260,7 @@
       "verdict": "incorrect",
       "judgement_span": "過剰な免疫応答の抑制",
       "error_span": "過剰な免疫応答の抑制",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "q84-14-reason"
     },
     {
@@ -341,6 +341,31 @@
     {
       "claim": "解説および肢別判定の原データ",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/shika-ishi/latest-two.json#shika-ishi-2026-annual-mondai-a-q84（explanation, choiceExplanations）"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q84-11-reason",
+      "kind": "table",
+      "title": "T細胞の主な働き",
+      "rows": [
+        [
+          "Th17",
+          "IL-17を介して好中球を呼ぶ"
+        ],
+        [
+          "Th1",
+          "インターフェロンγを出す"
+        ],
+        [
+          "Th2",
+          "IL-4などでIgE産生に関わる"
+        ],
+        [
+          "制御性T細胞",
+          "過剰な免疫応答を抑える"
+        ]
+      ]
     }
   ]
 }

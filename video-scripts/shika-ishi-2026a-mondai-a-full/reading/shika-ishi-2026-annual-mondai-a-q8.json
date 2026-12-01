@@ -162,7 +162,7 @@
       "id": "q8-10-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解はイー。グルコース溶出量です。",
+      "say": "正解はイー。試験用グミから出たグルコースの量です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -173,7 +173,7 @@
       "id": "q8-11-reason",
       "role": "reason",
       "source_ref": "data.explanation",
-      "say": "咀嚼した試験用グミから溶出するグルコース量は、咀嚼による粉砕能力を定量化する指標です。",
+      "say": "咀嚼とは、食べ物をかんで細かくすることです。イーは、かんだグミから出たグルコースの量でした。グルコースはブドウ糖です。グミが細かくなるほど表面が増え、ブドウ糖が出やすくなります。",
       "transform_codes": [
         "oral_syntax",
         "oral_reference",
@@ -184,7 +184,7 @@
       "id": "q8-12-reason",
       "role": "reason",
       "source_ref": "data.choiceExplanations[ア]",
-      "say": "エーについて。舌圧は舌の筋力を評価し、咀嚼能力そのものの評価値ではありません。",
+      "say": "エーの舌圧は、舌で押す力の測定です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -196,7 +196,7 @@
       "id": "q8-13-reason",
       "role": "reason",
       "source_ref": "data.choiceExplanations[イ]",
-      "say": "ビーについて。咬合圧は咬む力の評価で、食塊を細かくする咀嚼能力とは異なる項目です。",
+      "say": "ビーの咬合圧は、上下の歯をかみ合わせるときの力を調べます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -208,7 +208,7 @@
       "id": "q8-14-reason",
       "role": "reason",
       "source_ref": "data.choiceExplanations[ウ]",
-      "say": "シーについて。イート テンは嚥下障害を自覚症状から評価する質問票です。",
+      "say": "シーのイートテンは、飲み込みにくさなどを自分で答える質問票です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -220,7 +220,7 @@
       "id": "q8-15-reason",
       "role": "reason",
       "source_ref": "data.choiceExplanations[エ]",
-      "say": "ディーについて。残存歯数は口腔状態を示すが、実際に食品を咀嚼できる程度の直接測定ではありません。",
+      "say": "ディーの残存歯数は、口に残っている歯の本数です。同じ本数でも、食品を細かくできる程度は異なります。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -232,7 +232,7 @@
       "id": "q8-16-summary",
       "role": "summary",
       "source_ref": "summary",
-      "say": "咀嚼能力は、実際に試験食品を咀嚼した結果で評価します。",
+      "say": "かむ力や歯の本数に加えて、実際に食品をどれだけ細かくできるかをグミで測ります。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -244,7 +244,7 @@
       "verdict": "incorrect",
       "judgement_span": "舌　圧",
       "error_span": "舌　圧",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "q8-12-reason"
     },
     {
@@ -252,7 +252,7 @@
       "verdict": "incorrect",
       "judgement_span": "咬合圧",
       "error_span": "咬合圧",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "q8-13-reason"
     },
     {
@@ -260,7 +260,7 @@
       "verdict": "incorrect",
       "judgement_span": "EAT-10",
       "error_span": "EAT-10",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "q8-14-reason"
     },
     {
@@ -321,6 +321,27 @@
     {
       "claim": "解説および肢別判定の原データ",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/shika-ishi/latest-two.json#shika-ishi-2026-annual-mondai-a-q8（explanation, choiceExplanations）"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q8-11-reason",
+      "kind": "table",
+      "title": "口の機能を測る指標",
+      "rows": [
+        [
+          "咀嚼能力",
+          "グミから出たブドウ糖量"
+        ],
+        [
+          "舌圧・咬合圧",
+          "舌で押す力・かみ合わせる力"
+        ],
+        [
+          "EAT-10",
+          "飲み込みの自覚症状"
+        ]
+      ]
     }
   ]
 }

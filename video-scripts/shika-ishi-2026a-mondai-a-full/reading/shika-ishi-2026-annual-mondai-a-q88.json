@@ -180,7 +180,7 @@
       "id": "q88-11-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解はエー。ファロー 四徴症です。",
+      "say": "正解はエー。ファロー四徴症です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -191,7 +191,7 @@
       "id": "q88-12-reason",
       "role": "reason",
       "source_ref": "data.explanation",
-      "say": "ファロー四徴症では右室流出路狭窄と心室中隔欠損などによる右左短絡から低酸素血症・チアノーゼを生じる。",
+      "say": "チアノーゼは、血液の酸素が少なくなり、唇などが青紫に見える状態です。エーのファロー四徴症では、肺へ向かう血液の通り道が狭く、心臓の左右の部屋の間に穴があります。右側の酸素の少ない血液が左側へ流れ込み、肺で酸素を受け取らないまま体に流れます。",
       "transform_codes": [
         "oral_syntax",
         "oral_reference",
@@ -202,7 +202,7 @@
       "id": "q88-13-reason",
       "role": "reason",
       "source_ref": "data.choiceExplanations[イ]",
-      "say": "ビーについて。動脈管開存症は一般に左から右への短絡が主体で、乳児期の典型的なチアノーゼ性疾患ではありません。",
+      "say": "ビーの動脈管開存症では、生まれた後も肺動脈と大動脈をつなぐ管が残ります。一般には、左から右へ流れます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -214,7 +214,7 @@
       "id": "q88-14-reason",
       "role": "reason",
       "source_ref": "data.choiceExplanations[ウ]",
-      "say": "シーについて。肥大型心筋症は心筋疾患であり、設問のチアノーゼ性先天性心奇形とは異なります。",
+      "say": "シーの肥大型心筋症は心臓の筋肉が厚くなる病気で、この設問のような酸素の少ない血液の流れ込みは特徴ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -226,7 +226,7 @@
       "id": "q88-15-reason",
       "role": "reason",
       "source_ref": "data.choiceExplanations[エ]",
-      "say": "ディーについて。心室中隔欠損症は通常左から右への短絡で、初期からのチアノーゼは典型でない。",
+      "say": "ディーの心室中隔欠損症は、心室の間に穴が開く病気です。通常は左から右へ流れ、初めから青紫に見えるとは限りません。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -238,7 +238,7 @@
       "id": "q88-16-reason",
       "role": "reason",
       "source_ref": "data.choiceExplanations[オ]",
-      "say": "イーについて。心房中隔欠損症も通常左から右への短絡で、早期チアノーゼは典型でない。",
+      "say": "イーの心房中隔欠損症でも、通常は心臓の左側から右側へ血液が流れます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -250,7 +250,7 @@
       "id": "q88-17-reason",
       "role": "reason",
       "source_ref": "data.choiceExplanations[カ]",
-      "say": "エフについて。大動脈弁狭窄症は左室流出路の狭窄であり、代表的な右左短絡性チアノーゼ疾患ではありません。",
+      "say": "エフの大動脈弁狭窄症は、心臓から全身へ血液が出る弁が狭い病気です。ここで問う右から左への流れが典型ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -262,7 +262,7 @@
       "id": "q88-18-summary",
       "role": "summary",
       "source_ref": "summary",
-      "say": "乳児のチアノーゼでは、右から左への短絡を考えます。",
+      "say": "ファロー四徴症では、酸素の少ない血液が心臓の右から左へ流れ込み、唇などが青紫に見えることがあります。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -299,7 +299,7 @@
       "verdict": "incorrect",
       "judgement_span": "肥大型心筋症",
       "error_span": "肥大型心筋症",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "q88-14-reason"
     },
     {
@@ -315,7 +315,7 @@
       "verdict": "incorrect",
       "judgement_span": "心房中隔欠損症",
       "error_span": "心房中隔欠損症",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "q88-16-reason"
     },
     {
@@ -373,6 +373,27 @@
     {
       "claim": "解説および肢別判定の原データ",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/shika-ishi/latest-two.json#shika-ishi-2026-annual-mondai-a-q88（explanation, choiceExplanations）"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q88-12-reason",
+      "kind": "steps",
+      "title": "ファロー四徴症でチアノーゼが出る理由",
+      "rows": [
+        [
+          "肺への道",
+          "狭く、血液が流れにくい"
+        ],
+        [
+          "心室の間",
+          "酸素の少ない血液が右から左へ混ざる"
+        ],
+        [
+          "全身へ",
+          "酸素が少ない血液が流れる"
+        ]
+      ]
     }
   ]
 }

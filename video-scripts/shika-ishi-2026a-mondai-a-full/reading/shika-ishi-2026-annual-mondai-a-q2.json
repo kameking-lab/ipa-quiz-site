@@ -162,7 +162,7 @@
       "id": "q2-10-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解はビー。帯状疱疹です。",
+      "say": "正解はビー。神経節に潜んだウイルスが再び活動して起こる、帯状疱疹です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -173,7 +173,7 @@
       "id": "q2-11-reason",
       "role": "reason",
       "source_ref": "data.explanation",
-      "say": "帯状疱疹の原因である水痘・帯状疱疹ウイルスは初感染後に知覚神経節に潜伏し、再活性化で帯状疱疹を生じる。",
+      "say": "神経節とは、神経細胞の本体が集まる所です。ビーの帯状疱疹は、水ぼうそうと同じウイルスが原因です。最初の感染が治ったあとも、ウイルスは一部の神経節に残ります。再び活動すると、帯状疱疹を起こすことがあります。",
       "transform_codes": [
         "oral_syntax",
         "oral_reference",
@@ -184,7 +184,7 @@
       "id": "q2-12-reason",
       "role": "reason",
       "source_ref": "data.choiceExplanations[ア]",
-      "say": "エーについて。風疹ウイルスは本問で問われる神経節潜伏感染をしない。",
+      "say": "エーの風疹は発疹を起こす感染症ですが、このように神経節に残って同じ病気の原因になる型ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -196,7 +196,7 @@
       "id": "q2-13-reason",
       "role": "reason",
       "source_ref": "data.choiceExplanations[ウ]",
-      "say": "シーについて。手足口病の主な病原体はエンテロウイルスで、神経節への潜伏を特徴としない。",
+      "say": "シーの手足口病は、主に手や足、口に水ぶくれが出る感染症です。神経節にウイルスが残ることが特徴の病気ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -208,7 +208,7 @@
       "id": "q2-14-reason",
       "role": "reason",
       "source_ref": "data.choiceExplanations[エ]",
-      "say": "ディーについて。ヘルパンギーナも主にエンテロウイルス感染であり、神経節潜伏を特徴としない。",
+      "say": "ディーのヘルパンギーナは、主に発熱とのどの水ぶくれがみられる感染症です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -220,7 +220,7 @@
       "id": "q2-15-reason",
       "role": "reason",
       "source_ref": "data.choiceExplanations[オ]",
-      "say": "イーについて。流行性耳下腺炎のムンプスウイルスは神経節潜伏・再活性化型ではありません。",
+      "say": "イーの流行性耳下腺炎は、おたふくかぜです。耳の下が腫れる病気で、神経節での潜伏は特徴ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -232,7 +232,7 @@
       "id": "q2-16-summary",
       "role": "summary",
       "source_ref": "summary",
-      "say": "神経節への潜伏と再活性化は、帯状疱疹の手掛かりです。",
+      "say": "水ぼうそうのウイルスが神経節に残り、再び活動して帯状疱疹を起こします。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -244,7 +244,7 @@
       "verdict": "incorrect",
       "judgement_span": "風　疹",
       "error_span": "風　疹",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "q2-12-reason"
     },
     {
@@ -268,7 +268,7 @@
       "verdict": "incorrect",
       "judgement_span": "ヘルパンギーナ",
       "error_span": "ヘルパンギーナ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "q2-14-reason"
     },
     {
@@ -316,6 +316,27 @@
     {
       "claim": "解説および肢別判定の原データ",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/shika-ishi/latest-two.json#shika-ishi-2026-annual-mondai-a-q2（explanation, choiceExplanations）"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q2-11-reason",
+      "kind": "timeline",
+      "title": "水ぼうそうから帯状疱疹まで",
+      "rows": [
+        [
+          "最初の感染",
+          "水ぼうそう"
+        ],
+        [
+          "潜伏",
+          "神経節にウイルスが残る"
+        ],
+        [
+          "再活性化",
+          "帯状疱疹が起こる"
+        ]
+      ]
     }
   ]
 }

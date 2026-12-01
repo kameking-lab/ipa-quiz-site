@@ -188,7 +188,7 @@
       "id": "q43-12-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解はイー。予防療法です。",
+      "say": "正解はイー。抜歯に伴う感染の予防療法です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -199,7 +199,7 @@
       "id": "q43-13-reason",
       "role": "reason",
       "source_ref": "data.explanation",
-      "say": "心臓手術予定児の抜歯前アモキシシリン投与は、処置に伴う感染性心内膜炎などの発症を予防する目的です。",
+      "say": "歯を抜く処置では、口の細菌が一時的に血液に入ることがあります。この子には心臓の手術が予定されています。イーは、処置の前に抗菌薬を使って、心臓の内側に細菌が感染する病気などを防ぐ、という目的に当たります。",
       "transform_codes": [
         "oral_syntax",
         "oral_reference",
@@ -210,7 +210,7 @@
       "id": "q43-14-reason",
       "role": "reason",
       "source_ref": "data.choiceExplanations[ア]",
-      "say": "エーについて。原因療法は既にある疾患の原因を除く治療で、術前の感染予防投与とは異なります。",
+      "say": "エーの原因療法は、すでに起きた病気の原因に対処する治療です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -222,7 +222,7 @@
       "id": "q43-15-reason",
       "role": "reason",
       "source_ref": "data.choiceExplanations[イ]",
-      "say": "ビーについて。再生療法は失われた組織の再生を目指す治療です。",
+      "say": "ビーの再生療法は、失われた組織を元に近い状態に作り直す治療です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -234,7 +234,7 @@
       "id": "q43-16-reason",
       "role": "reason",
       "source_ref": "data.choiceExplanations[ウ]",
-      "say": "シーについて。対症療法は現れた症状を緩和する治療です。",
+      "say": "シーの対症療法は、痛みなど、すでに出ている症状を和らげる治療です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -246,7 +246,7 @@
       "id": "q43-17-reason",
       "role": "reason",
       "source_ref": "data.choiceExplanations[エ]",
-      "say": "ディーについて。補充療法は不足する物質を補う治療です。",
+      "say": "ディーの補充療法は、体に足りない成分を補う治療です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -258,7 +258,7 @@
       "id": "q43-18-summary",
       "role": "summary",
       "source_ref": "summary",
-      "say": "発症を防ぐための投薬は予防療法です。",
+      "say": "この投与は、抜歯によって起こり得る感染を前もって防ぐために行います。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -270,7 +270,7 @@
       "verdict": "incorrect",
       "judgement_span": "原因療法",
       "error_span": "原因療法",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "q43-14-reason"
     },
     {
@@ -278,7 +278,7 @@
       "verdict": "incorrect",
       "judgement_span": "再生療法",
       "error_span": "再生療法",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "q43-15-reason"
     },
     {
@@ -286,7 +286,7 @@
       "verdict": "incorrect",
       "judgement_span": "対症療法",
       "error_span": "対症療法",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "q43-16-reason"
     },
     {
@@ -294,7 +294,7 @@
       "verdict": "incorrect",
       "judgement_span": "補充療法",
       "error_span": "補充療法",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "q43-17-reason"
     },
     {
@@ -342,6 +342,27 @@
     {
       "claim": "解説および肢別判定の原データ",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/shika-ishi/latest-two.json#shika-ishi-2026-annual-mondai-a-q43（explanation, choiceExplanations）"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q43-13-reason",
+      "kind": "steps",
+      "title": "治療の目的を見分ける",
+      "rows": [
+        [
+          "処置の前に薬を使う",
+          "抗菌薬を投与"
+        ],
+        [
+          "この症例の目的",
+          "これから起こる感染を防ぐ"
+        ],
+        [
+          "分類",
+          "予防療法"
+        ]
+      ]
     }
   ]
 }

@@ -163,7 +163,7 @@
       "id": "q51-10-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解はビー。保健所です。",
+      "say": "正解はビー。地域の保健所です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -174,7 +174,7 @@
       "id": "q51-11-reason",
       "role": "reason",
       "source_ref": "data.explanation",
-      "say": "保健所は地域保健の専門機関として健康危機への対応や関係機関の調整を担い、地域の健康危機管理の拠点となる。",
+      "say": "健康危機管理とは、感染症の集団発生などから、地域の人の健康を守る対応です。ビーは保健所でした。情報を集め、どのように対応するかを地域の関係機関と調整する役割を持ちます。",
       "transform_codes": [
         "oral_syntax",
         "oral_reference",
@@ -185,7 +185,7 @@
       "id": "q51-12-reason",
       "role": "reason",
       "source_ref": "data.choiceExplanations[ア]",
-      "say": "エーについて。検疫所は港湾・空港等での検疫を担い、地域全体の健康危機管理の拠点ではありません。",
+      "say": "エーの検疫所は、空港や港で、感染症などが国の中に入るのを防ぐ役割を持ちます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -197,7 +197,7 @@
       "id": "q51-13-reason",
       "role": "reason",
       "source_ref": "data.choiceExplanations[ウ]",
-      "say": "シーについて。特定機能病院は高度医療の提供を担う医療機関です。",
+      "say": "シーの特定機能病院は、高度な医療を提供する病院です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -209,7 +209,7 @@
       "id": "q51-14-reason",
       "role": "reason",
       "source_ref": "data.choiceExplanations[エ]",
-      "say": "ディーについて。医療安全支援センターは医療安全に関する相談等を扱う。",
+      "say": "ディーの医療安全支援センターは、医療の安全についての相談を受ける場所です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -221,7 +221,7 @@
       "id": "q51-15-reason",
       "role": "reason",
       "source_ref": "data.choiceExplanations[オ]",
-      "say": "イーについて。地域包括支援センターは高齢者の包括的支援を担う。",
+      "say": "イーの地域包括支援センターは、介護や福祉など、高齢者の暮らしを支える相談窓口です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -233,7 +233,7 @@
       "id": "q51-16-summary",
       "role": "summary",
       "source_ref": "summary",
-      "say": "地域の健康危機管理の拠点は保健所です。",
+      "say": "地域内の健康危機では、保健所が地域の情報と対応をつなぎます。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -245,7 +245,7 @@
       "verdict": "incorrect",
       "judgement_span": "検疫所",
       "error_span": "検疫所",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "q51-12-reason"
     },
     {
@@ -261,7 +261,7 @@
       "verdict": "incorrect",
       "judgement_span": "特定機能病院",
       "error_span": "特定機能病院",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "q51-13-reason"
     },
     {
@@ -269,7 +269,7 @@
       "verdict": "incorrect",
       "judgement_span": "医療安全支援センター",
       "error_span": "医療安全支援センター",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "q51-14-reason"
     },
     {
@@ -277,7 +277,7 @@
       "verdict": "incorrect",
       "judgement_span": "地域包括支援センター",
       "error_span": "地域包括支援センター",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "q51-15-reason"
     }
   ],
@@ -321,6 +321,23 @@
     {
       "claim": "地域の健康危機管理の拠点としての保健所",
       "source": "https://www.mhlw.go.jp/web/t_doc?dataId=78303300&dataType=0&pageNo=1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q51-11-reason",
+      "kind": "table",
+      "title": "地域で健康危機が起きたとき",
+      "rows": [
+        [
+          "拠点",
+          "保健所"
+        ],
+        [
+          "主な役割",
+          "情報の把握、関係機関との調整"
+        ]
+      ]
     }
   ]
 }

@@ -163,7 +163,7 @@
       "id": "q36-10-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解はイー。23 価肺炎球菌ワクチンです。",
+      "say": "正解はイー。試験時点で65歳が対象となる、23価肺炎球菌ワクチンです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -174,7 +174,7 @@
       "id": "q36-11-reason",
       "role": "reason",
       "source_ref": "data.explanation",
-      "say": "この設問は試験実施時点の制度で判断します。65歳の者を対象とする定期接種として、23価肺炎球菌ワクチンを選びます。",
+      "say": "定期接種は、予防接種法に基づいて対象年齢などが決まる接種です。イーは23価肺炎球菌ワクチンでした。23価とは、肺炎球菌の23種類を対象にするという意味です。出題時点の制度では、65歳の定期接種に用いられました。",
       "transform_codes": [
         "oral_syntax",
         "oral_reference",
@@ -185,7 +185,7 @@
       "id": "q36-12-reason",
       "role": "reason",
       "source_ref": "data.choiceExplanations[ア]",
-      "say": "エーについて。麻疹の定期接種は主に小児期の対象です。",
+      "say": "エーの麻疹ワクチンの定期接種は、通常、子どもの時期に行います。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -197,7 +197,7 @@
       "id": "q36-13-reason",
       "role": "reason",
       "source_ref": "data.choiceExplanations[イ]",
-      "say": "ビーについて。ビーシージーの定期接種は乳児が対象です。",
+      "say": "ビーのビーシージーは、結核を予防する目的で、定期接種は主に赤ちゃんが対象です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -209,7 +209,7 @@
       "id": "q36-14-reason",
       "role": "reason",
       "source_ref": "data.choiceExplanations[ウ]",
-      "say": "シーについて。ビー型肝炎ワクチンの定期接種は乳児が対象です。",
+      "say": "シーのビー型肝炎ワクチンの定期接種も、主に赤ちゃんが対象です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -221,7 +221,7 @@
       "id": "q36-15-reason",
       "role": "reason",
       "source_ref": "data.choiceExplanations[エ]",
-      "say": "ディーについて。日本脳炎ワクチンは小児期を中心とする定期接種です。",
+      "say": "ディーの日本脳炎ワクチンは、子どもの時期を中心に定期接種を行います。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -233,7 +233,7 @@
       "id": "q36-16-summary",
       "role": "summary",
       "source_ref": "summary",
-      "say": "制度の問題は、出題当時の条件で正答を確認します。",
+      "say": "この試験では、出題時点に65歳が受ける定期接種として、23価肺炎球菌ワクチンを選びます。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -245,7 +245,7 @@
       "verdict": "incorrect",
       "judgement_span": "麻疹ワクチン",
       "error_span": "麻疹ワクチン",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "q36-12-reason"
     },
     {
@@ -253,7 +253,7 @@
       "verdict": "incorrect",
       "judgement_span": "BCG ワクチン",
       "error_span": "BCG ワクチン",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "q36-13-reason"
     },
     {
@@ -261,7 +261,7 @@
       "verdict": "incorrect",
       "judgement_span": "B 型肝炎ワクチン",
       "error_span": "B 型肝炎ワクチン",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "q36-14-reason"
     },
     {
@@ -269,7 +269,7 @@
       "verdict": "incorrect",
       "judgement_span": "日本脳炎ワクチン",
       "error_span": "日本脳炎ワクチン",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "q36-15-reason"
     },
     {
@@ -328,5 +328,26 @@
       "source": "https://www.mhlw.go.jp/web/t_doc?dataId=00tc8498&dataType=1&pageNo=1"
     }
   ],
-  "trap_type": "出題時点と現在の制度の混同"
+  "trap_type": "出題時点と現在の制度の混同",
+  "visuals": [
+    {
+      "after_segment": "q36-11-reason",
+      "kind": "table",
+      "title": "出題時点の定期接種の対象",
+      "rows": [
+        [
+          "65歳",
+          "23価肺炎球菌ワクチン"
+        ],
+        [
+          "乳児期",
+          "BCG、B型肝炎"
+        ],
+        [
+          "小児期",
+          "麻疹、日本脳炎"
+        ]
+      ]
+    }
+  ]
 }
