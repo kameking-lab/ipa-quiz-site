@@ -1,0 +1,281 @@
+{
+  "question_id": "rinsho-kogishi-2025-annual-pm-q15",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaame.or.jp/ce/pdf/39pm.pdf",
+    "answer_url": "https://www.jaame.or.jp/ce/pdf/39ans.pdf",
+    "question_path": "data/questions/rinsho-kogishi/pm01-24-ready.json"
+  },
+  "original": {
+    "prompt": "71 歳女性。入院中に中心静脈カテーテルを一時的に留置されていた。退院1 週間後から微熱が続いている。身体所見では心雑音を聴取した。心エコー図では僧帽弁に可動性のある直径10 mm の塊（疣贅）を認め、血液培養で黄色ブドウ球菌が検出された。\n最も考えられる疾患はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "リウマチ熱"
+      },
+      {
+        "label_official": "2",
+        "text": "特発性心筋炎"
+      },
+      {
+        "label_official": "3",
+        "text": "収縮性心膜炎"
+      },
+      {
+        "label_official": "4",
+        "text": "感染性心内膜炎"
+      },
+      {
+        "label_official": "5",
+        "text": "顕微鏡的多発血管炎"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "最も考えられる疾患はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。発熱と心雑音の症例。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "71歳女性。入院中に中心静脈カテーテルを一時的に留置されていた。退院1週間後から微熱が続いている。身体所見では心雑音を聴取した。心エコー図では僧帽弁に可動性のある直径10ミリメートルの塊、疣贅、を認め、血液培養で黄色ブドウ球菌が検出された。最も考えられる疾患はどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、リウマチ熱。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、特発性心筋炎。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、収縮性心膜炎。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、感染性心内膜炎。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、顕微鏡的多発血管炎。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "最も考えられる疾患はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。感染性心内膜炎です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "中心静脈カテーテル留置歴があり、微熱が続き、新たな心雑音があります。心エコーで僧帽弁に可動性の疣贅を認め、血液培養で黄色ブドウ球菌が検出されています。これらは感染性心内膜炎に典型的な所見です。カテーテル関連の菌血症が弁に感染したと考えられ、正解は4です。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。リウマチ熱はエー群溶連菌感染後の自己免疫反応で、小児に多い疾患です。血液培養で菌は検出されず、疣贅の菌血症所見とも合いません。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。特発性心筋炎は心筋の炎症で、心不全や不整脈が主体です。弁の疣贅や血液培養陽性は説明できません。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。収縮性心膜炎は心膜の肥厚と石灰化による拡張障害で、右心不全が主体です。弁の疣贅や菌血症は説明できません。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番。顕微鏡的多発血管炎は小血管のエーエヌシーエー関連血管炎で、腎、肺病変が主体です。菌血症や弁の疣贅は説明できません。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "中心静脈カテーテル留置歴があり、微熱が続き、新たな心雑音があります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "リウマチ熱",
+      "error_span": "リウマチ熱",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "特発性心筋炎",
+      "error_span": "特発性心筋炎",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "収縮性心膜炎",
+      "error_span": "収縮性心膜炎",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "感染性心内膜炎",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "顕微鏡的多発血管炎",
+      "error_span": "顕微鏡的多発血管炎",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-14"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mm",
+      "meaning": "測定単位",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "A",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "エー"
+    },
+    {
+      "literal": "ANCA",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "エーエヌシーエー"
+    }
+  ]
+}

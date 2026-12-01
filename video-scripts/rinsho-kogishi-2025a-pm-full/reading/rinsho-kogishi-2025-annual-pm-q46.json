@@ -1,0 +1,269 @@
+{
+  "question_id": "rinsho-kogishi-2025-annual-pm-q46",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaame.or.jp/ce/pdf/39pm.pdf",
+    "answer_url": "https://www.jaame.or.jp/ce/pdf/39ans.pdf",
+    "question_path": "data/questions/rinsho-kogishi/2025-annual-pm-qf10.json"
+  },
+  "original": {
+    "prompt": "図1の平行平板キャパシタの静電容量をCₐとする。図2のように平板と同じ面積で間隙dの1/4の厚みの導体板を挿入したとき、このキャパシタの静電容量Cᵦはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "(1/4)Ca"
+      },
+      {
+        "label_official": "2",
+        "text": "(1/2)Ca"
+      },
+      {
+        "label_official": "3",
+        "text": "(3/4)Ca"
+      },
+      {
+        "label_official": "4",
+        "text": "(4/3)Ca"
+      },
+      {
+        "label_official": "5",
+        "text": "3Ca"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "導体板を挿入した平行平板キャパシタの静電容量はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問46。平行平板キャパシタ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図1の平行平板キャパシタの静電容量をシー、添字エーとする。図2のように平板と同じ面積で間隙ディーの4分の1の厚みの導体板を挿入したとき、このキャパシタの静電容量シー、添字ビーはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-4",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "図1は極板の間隔がディーの平行平板キャパシタです。図2はその極板間に、極板と同じ面積の導体板を入れています。導体板の厚さはディーの4分の1です。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、4分の1かけるシー、添字エー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、2分の1かけるシー、添字エー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、4分の3かけるシー、添字エー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、3分の4かけるシー、添字エー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、3かけるシー、添字エー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "導体板を挿入した平行平板キャパシタの静電容量はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-11",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。3分の4かけるシー、添字エーです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "導体板の内部の電界はゼロです。電界のあるすき間の合計は、ディーから厚さの4分の1を引いた、ディーの4分の3です。静電容量は間隔に反比例するので、元の静電容量の3分の4になります。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "板を入れる位置によらず、両側に残ったすき間の合計を使います。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "(1/4)Ca",
+      "error_span": "(1/4)Ca",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "(1/2)Ca",
+      "error_span": "(1/2)Ca",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "(3/4)Ca",
+      "error_span": "(3/4)Ca",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "(4/3)Ca",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "3Ca",
+      "error_span": "3Ca",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Cₐ",
+      "meaning": "添字",
+      "reading": "シー、添字エー"
+    },
+    {
+      "literal": "Cᵦ",
+      "meaning": "添字",
+      "reading": "シー、添字ビー"
+    },
+    {
+      "literal": "1/4",
+      "meaning": "分子と分母を持つ分数",
+      "reading": "4分の1"
+    },
+    {
+      "literal": "d",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "ディー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "導体板の内部の電界はゼロです。電界のあるすき間の合計は、ディーから厚さの4分の1を引いた、ディーの4分の3です。静電容量は間隔に反比例するので、元の静電容量の3分の4になります。",
+      "source": "https://www.jaame.or.jp/ce/past-test.html"
+    }
+  ]
+}

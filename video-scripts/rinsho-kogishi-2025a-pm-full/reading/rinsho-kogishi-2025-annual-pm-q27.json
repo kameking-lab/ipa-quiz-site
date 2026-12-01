@@ -1,0 +1,272 @@
+{
+  "question_id": "rinsho-kogishi-2025-annual-pm-q27",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaame.or.jp/ce/pdf/39pm.pdf",
+    "answer_url": "https://www.jaame.or.jp/ce/pdf/39ans.pdf",
+    "question_path": "data/questions/rinsho-kogishi/2025-annual-pm-qf10.json"
+  },
+  "original": {
+    "prompt": "生体磁気計測について誤っているのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "心磁図は心臓の電気活動に伴う電流によって発生する磁界を計測する。"
+      },
+      {
+        "label_official": "2",
+        "text": "脳磁図の測定ではセンサを頭皮に密着させる必要がある。"
+      },
+      {
+        "label_official": "3",
+        "text": "SQUID 磁束計はジョセフソン効果を利用している。"
+      },
+      {
+        "label_official": "4",
+        "text": "心臓周辺の組織の透磁率はほぼ一様とみなせる。"
+      },
+      {
+        "label_official": "5",
+        "text": "SQUID 磁束計は冷却する必要がある。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "生体磁気計測について誤っているのはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問27。生体磁気計測。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "生体磁気計測について誤っているのはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、心磁図は心臓の電気活動に伴う電流によって発生する磁界を計測する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、脳磁図の測定ではセンサを頭皮に密着させる必要がある。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、エスキューユーアイディー磁束計はジョセフソン効果を利用している。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、心臓周辺の組織の透磁率はほぼ一様とみなせる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、エスキューユーアイディー磁束計は冷却する必要がある。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "生体磁気計測について誤っているのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。脳磁図の測定ではセンサを頭皮に密着させる必要がある。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "生体磁気計測は非接触で測定できる。エスキューユーアイディー磁束計は液体ヘリウムなどで冷却した容器、デュワー、内にあり、頭皮に密着させる必要はない。密着させる必要があるとした2が誤りで。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。心磁図は心筋の活動電流がつくる微弱な磁界を計測する。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。エスキューユーアイディーは超伝導体のジョセフソン接合を利用した高感度の磁束計である。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。生体組織の透磁率はほぼ真空と同じで一様とみなせるため、磁界は組織による歪みをほとんど受けない。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番。エスキューユーアイディーは超伝導状態で動作するため、液体ヘリウムなどによる冷却が必要である。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "生体磁気計測は非接触で測定できる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "心磁図は心臓の電気活動に伴う電流によって発生する磁界を計測する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "脳磁図の測定ではセンサを頭皮に密着させる必要がある。",
+      "error_span": "脳磁図の測定ではセンサを頭皮に密着させる必要がある。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "SQUID 磁束計はジョセフソン効果を利用している。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "心臓周辺の組織の透磁率はほぼ一様とみなせる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "SQUID 磁束計は冷却する必要がある。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-14"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "SQUID",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "エスキューユーアイディー"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "生体磁気計測は非接触で測定できる。SQUID磁束計は液体ヘリウムなどで冷却した容器(デュワー)内にあり、頭皮に密着させる必要はない。「密着させる必要がある」とした2が誤りで、",
+      "source": "https://www.jaame.or.jp/ce/past-test.html"
+    }
+  ]
+}

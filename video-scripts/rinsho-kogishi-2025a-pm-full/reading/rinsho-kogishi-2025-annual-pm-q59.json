@@ -1,0 +1,334 @@
+{
+  "question_id": "rinsho-kogishi-2025-annual-pm-q59",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaame.or.jp/ce/pdf/39pm.pdf",
+    "answer_url": "https://www.jaame.or.jp/ce/pdf/39ans.pdf",
+    "question_path": "data/questions/rinsho-kogishi/2025-annual-pm-qf10.json"
+  },
+  "original": {
+    "prompt": "図のフローチャートで入力値a、b、cに対して得られる値はどれか。\nただし、a、b、cはそれぞれ異なる整数値とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "合計値"
+      },
+      {
+        "label_official": "2",
+        "text": "平均値"
+      },
+      {
+        "label_official": "3",
+        "text": "最小値"
+      },
+      {
+        "label_official": "4",
+        "text": "中央値"
+      },
+      {
+        "label_official": "5",
+        "text": "最大値"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "図のフローチャートで入力値エー、ビー、シーに対して得られる値はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問59。フローチャート。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図のフローチャートで入力値エー、ビー、シーに対して得られる値はどれか。ただし、エー、ビー、シーはそれぞれ異なる整数値とする。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-4",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "エー、ビー、シーを入力し、エックスにエーを入れます。ビーがエックスより小さいときだけエックスをビーに替え、次にシーがエックスより小さいときだけエックスをシーに替えます。最後にエックスを出力します。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、合計値。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、平均値。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、最小値。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、中央値。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、最大値。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "図のフローチャートで入力値エー、ビー、シーに対して得られる値はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-11",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。最小値です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "まずエックスにエーを代入します。ビーがエックスより小さければエックスをビーに更新します。次に、シーがエックスより小さければエックスをシーに更新します。その結果、エックスはエー、ビー、シーのうち最も小さい値になります。したがって最小値です。例えばエーイコール5、ビーイコール3、シーイコール4では、エックスイコール5、次に、3、次に、3、シーイコール4はエックスイコール3より小さくない、となり、最小値の3が出力されます。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。加算の処理が含まれていません。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。加算と除算の処理が含まれていません。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。中央値を求めるには、大小関係をさらに判定する必要があります。この流れでは求められません。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-16",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番。最大値を求めるなら、比較はエックスより小さい、左の値がビーのように大きい方を残す向きになります。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-17",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "まずエックスにエーを代入します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "合計値",
+      "error_span": "合計値",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "平均値",
+      "error_span": "平均値",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-14"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "最小値",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "中央値",
+      "error_span": "中央値",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-15"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "最大値",
+      "error_span": "最大値",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-16"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "a",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "シー"
+    },
+    {
+      "literal": "→",
+      "meaning": "順序・変化の矢印",
+      "reading": "、次に、"
+    },
+    {
+      "literal": "=",
+      "meaning": "等号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "X",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "エックス"
+    },
+    {
+      "literal": "<",
+      "meaning": "不等号",
+      "reading": "より小さい、左の値が"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "まずXにaを代入します。bがXより小さければXをbに更新します。次に、cがXより小さければXをcに更新します。その結果、Xはa、b、cのうち最も小さい値になります。したがって最小値です。例えばa=5、b=3、c=4では、X=5 → 3 → 3（c=4はX=3より小さくない）となり、最小値の3が出力されます。",
+      "source": "https://www.jaame.or.jp/ce/past-test.html"
+    }
+  ]
+}

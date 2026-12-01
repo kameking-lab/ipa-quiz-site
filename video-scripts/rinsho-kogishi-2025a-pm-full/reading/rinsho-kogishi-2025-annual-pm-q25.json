@@ -1,0 +1,242 @@
+{
+  "question_id": "rinsho-kogishi-2025-annual-pm-q25",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaame.or.jp/ce/pdf/39pm.pdf",
+    "answer_url": "https://www.jaame.or.jp/ce/pdf/39ans.pdf",
+    "question_path": "data/questions/rinsho-kogishi/source-clean-followup.json"
+  },
+  "original": {
+    "prompt": "不規則雑音に埋もれた信号を225 回の加算回数で同期加算平均処理した。\n正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "信号成分は15 倍になる。"
+      },
+      {
+        "label_official": "2",
+        "text": "信号成分は1/15 倍になる。"
+      },
+      {
+        "label_official": "3",
+        "text": "雑音成分は1/225 倍になる。"
+      },
+      {
+        "label_official": "4",
+        "text": "S/N は15 倍になる。"
+      },
+      {
+        "label_official": "5",
+        "text": "S/N は225 倍になる。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "225回の同期加算平均をしたとき、正しいのはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問25。同期加算平均。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "不規則雑音に埋もれた信号を225回の加算回数で同期加算平均処理した。正しいのはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、信号成分は15倍になる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、信号成分は15分の1倍になる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、雑音成分は225分の1倍になる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、エス割るエヌは15倍になる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、エス割るエヌは225倍になる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "225回の同期加算平均をしたとき、正しいのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。エス割るエヌは15倍になる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "信号は毎回同じ波形なので、平均しても大きさが変わりません。互いに無相関な雑音の振幅は、加算回数の平方根で割った大きさになります。225の平方根は15なので、雑音は15分の1になり、信号と雑音の比は15倍になります。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-11",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "同期加算平均の改善倍率は、回数そのものではなく回数の平方根です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "信号成分は15 倍になる。",
+      "error_span": "信号成分は15 倍になる。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "信号成分は1/15 倍になる。",
+      "error_span": "信号成分は1/15 倍になる。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "雑音成分は1/225 倍になる。",
+      "error_span": "雑音成分は1/225 倍になる。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "S/N は15 倍になる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "S/N は225 倍になる。",
+      "error_span": "S/N は225 倍になる。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-10"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1/15",
+      "meaning": "分子と分母を持つ分数",
+      "reading": "15分の1"
+    },
+    {
+      "literal": "1/225",
+      "meaning": "分子と分母を持つ分数",
+      "reading": "225分の1"
+    },
+    {
+      "literal": "/",
+      "meaning": "商",
+      "reading": "割る"
+    },
+    {
+      "literal": "S",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "エス"
+    },
+    {
+      "literal": "N",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "エヌ"
+    }
+  ]
+}

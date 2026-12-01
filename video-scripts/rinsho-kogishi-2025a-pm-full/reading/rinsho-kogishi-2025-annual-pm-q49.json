@@ -1,0 +1,259 @@
+{
+  "question_id": "rinsho-kogishi-2025-annual-pm-q49",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaame.or.jp/ce/pdf/39pm.pdf",
+    "answer_url": "https://www.jaame.or.jp/ce/pdf/39ans.pdf",
+    "question_path": "data/questions/rinsho-kogishi/2025-annual-pm-qf10.json"
+  },
+  "original": {
+    "prompt": "図1の回路に図2の矩形パルスを入力する。可変抵抗Rの抵抗値を大、小の2通りとしたときの出力波形V_outはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "波形1"
+      },
+      {
+        "label_official": "2",
+        "text": "波形2"
+      },
+      {
+        "label_official": "3",
+        "text": "波形3"
+      },
+      {
+        "label_official": "4",
+        "text": "波形4"
+      },
+      {
+        "label_official": "5",
+        "text": "波形5"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "可変抵抗が大きいときと小さいときの出力波形の組合せはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問49。矩形パルスと出力波形。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図1の回路に図2の矩形パルスを入力する。可変抵抗アールの抵抗値を大、小の2通りとしたときの出力波形ブイ、添字オーユーティーはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-4",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "可変抵抗アールが直列で、その先からキャパシタシーが戻り線につながっています。出力はキャパシタの両端です。入力は一定時間だけ電圧が上がる矩形パルスで、選択肢は抵抗の大、小それぞれの時間変化を表します。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、抵抗が大きいと速く立ち上がり高くなり、パルスの後も速く減衰する。小さいと遅く立ち上がり低くなり、後もゆっくり減衰する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、抵抗が大きいと遅く立ち上がり低くなり、パルスの後もゆっくり減衰する。小さいと速く立ち上がり高くなり、後も速く減衰する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、抵抗が大きいと速く立ち上がり高くなり、パルスの後はゆっくり減衰する。小さいと遅く立ち上がり低くなり、後は速く減衰する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、抵抗が大きいと遅く立ち上がり低くなり、パルスの後は速く減衰する。小さいと速く立ち上がり高くなり、後はゆっくり減衰する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、抵抗が大きいと遅く立ち上がり低くなり、パルスの終わりに負へ跳んでゆっくりゼロへ戻る。小さいと速く立ち上がり高くなり、終わりにより深く負へ跳んで速くゼロへ戻る。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "可変抵抗が大きいときと小さいときの出力波形の組合せはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-11",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。抵抗が大きいと、立ち上がりも減衰も遅い波形です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "この回路では、抵抗アールと静電容量シーの積が時定数です。抵抗が大きいほど充電と放電が遅くなります。そのため、同じ長さのパルスでは、抵抗が大きい方が低い電圧までしか上がらず、パルスの後もゆっくりゼロに戻ります。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "立ち上がりと減衰の両方で、抵抗が大きい方が変化に時間を要します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "波形1",
+      "error_span": "波形1",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "波形2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "波形3",
+      "error_span": "波形3",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "波形4",
+      "error_span": "波形4",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "波形5",
+      "error_span": "波形5",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "V_out",
+      "meaning": "添字",
+      "reading": "ブイ、添字オーユーティー"
+    },
+    {
+      "literal": "R",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "アール"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "この回路では、抵抗アールと静電容量シーの積が時定数です。抵抗が大きいほど充電と放電が遅くなります。そのため、同じ長さのパルスでは、抵抗が大きい方が低い電圧までしか上がらず、パルスの後もゆっくりゼロに戻ります。",
+      "source": "https://www.jaame.or.jp/ce/past-test.html"
+    }
+  ]
+}
