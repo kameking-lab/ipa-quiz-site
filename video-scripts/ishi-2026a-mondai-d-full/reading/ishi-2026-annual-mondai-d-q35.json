@@ -1,0 +1,262 @@
+{
+  "question_id": "ishi-2026-annual-mondai-d-q35",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01d_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "35 歳の女性。全身性エリテマトーデス〈SLE〉を発症したが、ほぼ同時期にループス腎炎を併発したため入院し、グルココルチコイドによる治療が開始された。入院前から頭痛や気分の落ち込みの訴えがあったが、入院3 日目から、日付や病室を間違えるようになり不安のため頻回にナースコールをするようになった。既往歴に統合失調症があり、10 年くらい前からリスペリドン2 mg/日を服用している。脳波検査で全般性徐波がみられる。頭部単純MRI 及び脳脊髄液検査では異常を認めない。最も考えられるのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "うつ病"
+      },
+      {
+        "label_official": "b",
+        "text": "パニック症"
+      },
+      {
+        "label_official": "c",
+        "text": "症状性精神障害"
+      },
+      {
+        "label_official": "d",
+        "text": "遅発性ジスキネジア"
+      },
+      {
+        "label_official": "e",
+        "text": "統合失調症の症状再燃"
+      }
+    ],
+    "answer_official_label": "c"
+  },
+  "ask": {
+    "text": "最も考えられるのはどれか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問35。基礎疾患治療中の精神症状。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "35歳の女性。全身性エリテマトーデス、エスエルイーを発症したが、ほぼ同時期にループス腎炎を併発したため入院し、グルココルチコイドによる治療が開始された。入院前から頭痛や気分の落ち込みの訴えがあったが、入院3日目から、日付や病室を間違えるようになり不安のため頻回にナースコールをするようになった。既往歴に統合失調症があり、10年くらい前からリスペリドン2ミリグラム、日を服用している。脳波検査で全般性徐波がみられる。頭部単純エムアールアイ及び脳脊髄液検査では異常を認めない。最も考えられるのはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー、うつ病。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー、パニック症。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー、症状性精神障害。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー、遅発性ジスキネジア。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー、統合失調症の症状再燃。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "最も考えられるのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[c]",
+      "say": "正解はシー。症状性精神障害です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[c]",
+      "say": "身体疾患の発症、治療中に精神症状が急に出現し、脳波に全般性徐波がある。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "エーについて、気分症状だけで脳波所見と急な行動変化を説明しにくい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[b]",
+      "say": "ビーについて、反復するパニック発作が経過の中心ではない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[d]",
+      "say": "ディーについて、抗精神病薬による不随意運動が主な症状となります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[e]",
+      "say": "イーについて、統合失調症の既往はあるが、新しい身体疾患と全般性徐波を重視する。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "既存の精神疾患だけに帰さず身体要因を検討する。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "うつ病",
+      "error_span": "うつ病",
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "パニック症",
+      "error_span": "パニック症",
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "correct",
+      "judgement_span": "症状性精神障害",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "遅発性ジスキネジア",
+      "error_span": "遅発性ジスキネジア",
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "incorrect",
+      "judgement_span": "統合失調症の症状再燃",
+      "error_span": "統合失調症の症状再燃",
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "2 mg",
+      "meaning": "数値と単位",
+      "reading": "2ミリグラム"
+    },
+    {
+      "literal": "/",
+      "meaning": "併記の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "SLE",
+      "meaning": "文字、略号または型番",
+      "reading": "エスエルイー"
+    },
+    {
+      "literal": "MRI",
+      "meaning": "文字、略号または型番",
+      "reading": "エムアールアイ"
+    },
+    {
+      "literal": "〈",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": "〉",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    }
+  ]
+}

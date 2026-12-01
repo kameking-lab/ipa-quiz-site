@@ -1,0 +1,303 @@
+{
+  "question_id": "ishi-2026-annual-mondai-d-q51",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01d_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "75 歳の男性。鼻部の皮疹を主訴に来院した。約2 年前から鼻根部に小さな皮疹が出現したが医療機関を受診しなかった。徐々に増大し、中心部が少し凹み、縁が堤防状に盛り上がってきた。時々、かさぶたが付着し、剝がれるとわずかに出血することがあったが、痛みや痒みはない。鼻根部に長径20 mm の結節を認める。頸部リンパ節の腫大はない。鼻部の皮疹の写真（別冊No. 21Ａ）とダーモスコピー像（別冊No. 21Ｂ）とを別に示す。診断はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "悪性黒色腫"
+      },
+      {
+        "label_official": "b",
+        "text": "基底細胞癌"
+      },
+      {
+        "label_official": "c",
+        "text": "日光角化症"
+      },
+      {
+        "label_official": "d",
+        "text": "有棘細胞癌"
+      },
+      {
+        "label_official": "e",
+        "text": "脂漏性角化症"
+      }
+    ],
+    "answer_official_label": "b"
+  },
+  "ask": {
+    "text": "診断はどれか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問51。鼻部で増大する皮疹。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": []
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "75歳の男性。鼻部の皮疹を主訴に来院した。約2年前から鼻根部に小さな皮疹が出現したが医療機関を受診しなかった。徐々に増大し、中心部が少し凹み、縁が堤防状に盛り上がってきた。時々、かさぶたが付着し、剝がれるとわずかに出血することがあったが、痛みや痒みはない。鼻根部に長径20ミリメートルの結節を認める。頸部リンパ節の腫大はない。鼻部の皮疹の写真、別冊第21図エー、とダーモスコピー像、別冊第21図ビー、とを別に示す。診断はどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "鼻の付け根に、不整に盛り上がった黒っぽい縁と、中央の赤くへこんだ部分を持つ病変があります。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "s05",
+      "role": "figure_overview",
+      "source_ref": "figure-2",
+      "say": "ダーモスコピーでは、赤みのある面に枝分かれした血管が見え、周囲に濃い青黒色の色素のまとまりが複数あります。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー、悪性黒色腫。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー、基底細胞癌。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー、日光角化症。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー、有棘細胞癌。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s10",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー、脂漏性角化症。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "診断はどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s12",
+      "role": "reveal",
+      "source_ref": "choices[b]",
+      "say": "正解はビー。基底細胞癌です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[b]",
+      "say": "鼻根部に時間をかけて大きくなった結節があり、痂皮と出血を伴う。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "エーについて、本問で問うのは色だけでなく、鼻の結節と拡大像の所見の組合せです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[c]",
+      "say": "シーについて、この症例では表面の角化だけでなく長径20ミリメートルの結節が形成されている。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s16",
+      "role": "reason",
+      "source_ref": "choices[d]",
+      "say": "ディーについて、ダーモスコピーを含めると、設問の所見に合うのは基底細胞癌です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s17",
+      "role": "reason",
+      "source_ref": "choices[e]",
+      "say": "イーについて、痂皮が剝がれて出血を繰り返す経過と拡大像を重視する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s18",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "皮疹とダーモスコピーを合わせて基底細胞癌と判断する。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "悪性黒色腫",
+      "error_span": "悪性黒色腫",
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "correct",
+      "judgement_span": "基底細胞癌",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "日光角化症",
+      "error_span": "日光角化症",
+      "reason_mode": "brief",
+      "covered_by": "s15"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "有棘細胞癌",
+      "error_span": "有棘細胞癌",
+      "reason_mode": "brief",
+      "covered_by": "s16"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "incorrect",
+      "judgement_span": "脂漏性角化症",
+      "error_span": "脂漏性角化症",
+      "reason_mode": "brief",
+      "covered_by": "s17"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "No. 21",
+      "meaning": "別冊の図番号",
+      "reading": "第21図"
+    },
+    {
+      "literal": "20 mm",
+      "meaning": "数値と単位",
+      "reading": "20ミリメートル"
+    },
+    {
+      "literal": "A",
+      "meaning": "文字、略号または型番",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "文字、略号または型番",
+      "reading": "ビー"
+    },
+    {
+      "literal": "(",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "image_url": "/questions/ishi/2026-d-fig21a.webp"
+    },
+    {
+      "id": "figure-2",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "image_url": "/questions/ishi/2026-d-fig21b.webp"
+    }
+  ]
+}

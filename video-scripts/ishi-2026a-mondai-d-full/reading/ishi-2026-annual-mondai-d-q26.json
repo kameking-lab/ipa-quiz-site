@@ -1,0 +1,230 @@
+{
+  "question_id": "ishi-2026-annual-mondai-d-q26",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01d_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "54 歳の男性。飲み込みづらさを主訴に来院した。2 か月前から、夕方に左のまぶたが下がり、物が二重に見えるようになった。1 か月前から水分の飲み込みに違和感があったため受診した。診察時、左眼瞼下垂と右方視時の複視を認めた。エドロホニウムの投与により、これらの所見が一時的に改善した。この患者に合併する可能性が高いのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "胸腺腫"
+      },
+      {
+        "label_official": "b",
+        "text": "胸膜中皮腫"
+      },
+      {
+        "label_official": "c",
+        "text": "小細胞肺癌"
+      },
+      {
+        "label_official": "d",
+        "text": "成熟奇形腫"
+      },
+      {
+        "label_official": "e",
+        "text": "悪性リンパ腫"
+      }
+    ],
+    "answer_official_label": "a"
+  },
+  "ask": {
+    "text": "夕方の眼瞼下垂と嚥下困難がある患者で、合併する可能性が高いのはどれか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問26。夕方に増悪する眼瞼下垂。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "54歳の男性。飲み込みづらさを主訴に来院した。2か月前から、夕方に左のまぶたが下がり、物が二重に見えるようになった。1か月前から水分の飲み込みに違和感があったため受診した。診察時、左眼瞼下垂と右方視時の複視を認めた。エドロホニウムの投与により、これらの所見が一時的に改善した。この患者に合併する可能性が高いのはどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー、胸腺腫。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー、胸膜中皮腫。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー、小細胞肺癌。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー、成熟奇形腫。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー、悪性リンパ腫。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "夕方の眼瞼下垂と嚥下困難がある患者で、合併する可能性が高いのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[a]",
+      "say": "正解はエー。胸腺腫です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "夕方に強くなる眼瞼下垂や複視、エドロホニウムでの一時的改善から重症筋無力症を考える。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[b]",
+      "say": "ビーについて、胸膜の腫瘍で、診察所見との典型的な組合せは胸腺腫です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[c]",
+      "say": "シーについて、小細胞肺癌と関係する別の神経筋接合部疾患と区別する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[d]",
+      "say": "ディーについて、縦隔腫瘍の一つだが、設問の神経筋症状に典型的な合併ではない。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[e]",
+      "say": "イーについて、眼筋の易疲労性とエドロホニウムへの反応から胸腺腫を優先する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "関連の深い腫瘍は胸腺腫です。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "correct",
+      "judgement_span": "胸腺腫",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "胸膜中皮腫",
+      "error_span": "胸膜中皮腫",
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "小細胞肺癌",
+      "error_span": "小細胞肺癌",
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "成熟奇形腫",
+      "error_span": "成熟奇形腫",
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "incorrect",
+      "judgement_span": "悪性リンパ腫",
+      "error_span": "悪性リンパ腫",
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    }
+  ]
+}

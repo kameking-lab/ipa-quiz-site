@@ -1,0 +1,283 @@
+{
+  "question_id": "ishi-2026-annual-mondai-d-q9",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01d_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "von Recklinghausen 病患者の皮膚の写真（別冊No. 1）を別に示す。写真にみられる皮膚所見はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "ケロイド"
+      },
+      {
+        "label_official": "b",
+        "text": "葉状白斑"
+      },
+      {
+        "label_official": "c",
+        "text": "血管線維腫"
+      },
+      {
+        "label_official": "d",
+        "text": "神経線維腫"
+      },
+      {
+        "label_official": "e",
+        "text": "café au lait 斑"
+      }
+    ],
+    "answer_official_label": "d"
+  },
+  "ask": {
+    "text": "フォンレックリングハウゼン病の患者で、前腕から手にかけてみられる皮膚所見はどれか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。皮膚結節の所見。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": []
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "フォンレックリングハウゼン病患者の皮膚の写真、別冊第1図、を別に示す。写真にみられる皮膚所見はどれか。",
+      "transform_codes": [
+        "format",
+        "label"
+      ]
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "前腕から手にかけての皮膚の写真です。皮膚から盛り上がった丸い粒状の結節が多数あり、大きさはさまざまです。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー、ケロイド。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー、葉状白斑。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー、血管線維腫。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー、神経線維腫。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー、カフェオレ斑。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "フォンレックリングハウゼン病の患者で、前腕から手にかけてみられる皮膚所見はどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s11",
+      "role": "reveal",
+      "source_ref": "choices[d]",
+      "say": "正解はディー。神経線維腫です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[d]",
+      "say": "前腕から手にかけての病変は、皮膚表面から隆起した多数の柔らかそうな結節です。フォンレックリングハウゼン病の所見のうち、形がこの写真に合うのは神経線維腫です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "エーについて、瘢痕が盛り上がった形とは異なる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[b]",
+      "say": "ビーについて、白く色が抜けた平坦な斑ではない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[c]",
+      "say": "シーについて、写真は顔面に限局する小丘疹の分布ではない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s16",
+      "role": "reason",
+      "source_ref": "choices[e]",
+      "say": "イーについて、カフェオレ斑は色素斑で、写真で目立つ多数の隆起とは区別する。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "カフェオレ斑は色素斑で、結節のような盛り上がりはありません。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "ケロイド",
+      "error_span": "ケロイド",
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "葉状白斑",
+      "error_span": "葉状白斑",
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "血管線維腫",
+      "error_span": "血管線維腫",
+      "reason_mode": "brief",
+      "covered_by": "s15"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "correct",
+      "judgement_span": "神経線維腫",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "incorrect",
+      "judgement_span": "café au lait 斑",
+      "error_span": "café au lait 斑",
+      "reason_mode": "brief",
+      "covered_by": "s16"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "No. 1",
+      "meaning": "別冊の図番号",
+      "reading": "第1図"
+    },
+    {
+      "literal": "von Recklinghausen",
+      "meaning": "用語または略号",
+      "reading": "フォンレックリングハウゼン"
+    },
+    {
+      "literal": "(",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": "café au lait",
+      "meaning": "用語または略号",
+      "reading": "カフェオレ"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "image_url": "/questions/ishi/2026-d-fig1.webp"
+    }
+  ]
+}

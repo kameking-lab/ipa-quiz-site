@@ -1,0 +1,259 @@
+{
+  "question_id": "ishi-2026-annual-mondai-d-q47",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01d_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "83 歳の男性。腹痛を主訴に来院した。昨日昼過ぎから腹部膨満感が出現し、次第に腹部全体が痛みはじめ、今朝には激しい痛みとなったため受診した。意識は清明。体温37.8 ℃。脈拍140/分、整。血圧110/74 mmHg。眼瞼結膜に貧血を認めない。腹部全体に筋性防御を認める。腹部超音波検査で、腸管の拡張を認めた。腹部造影CT で上腸間膜動脈閉塞症の診断となり、緊急手術が行われた。腸管の壊死は、空腸・回腸の広範囲にわたり、回盲弁から10 cm 口側まで及んでいた。この壊死部分を切除し、血流の確認できた腸管同士を吻合した。この患者に予想される合併症で考えにくいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "下 痢"
+      },
+      {
+        "label_official": "b",
+        "text": "脱 水"
+      },
+      {
+        "label_official": "c",
+        "text": "肝障害"
+      },
+      {
+        "label_official": "d",
+        "text": "腎結石"
+      },
+      {
+        "label_official": "e",
+        "text": "甲状腺機能低下"
+      }
+    ],
+    "answer_official_label": "e"
+  },
+  "ask": {
+    "text": "広い範囲の小腸の切除後に予想される合併症として、考えにくいのはどれか。一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問47。小腸切除後の合併症。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "83歳の男性。腹痛を主訴に来院した。昨日昼過ぎから腹部膨満感が出現し、次第に腹部全体が痛みはじめ、今朝には激しい痛みとなったため受診した。意識は清明。体温37.8度。脈拍140毎分、整。血圧上が110、下が74ミリメートル水銀柱。眼瞼結膜に貧血を認めない。腹部全体に筋性防御を認める。腹部超音波検査で、腸管の拡張を認めた。腹部造影シーティーで上腸間膜動脈閉塞症の診断となり、緊急手術が行われた。腸管の壊死は、空腸、回腸の広範囲にわたり、回盲弁から10センチメートル口側まで及んでいた。この壊死部分を切除し、血流の確認できた腸管同士を吻合した。この患者に予想される合併症で考えにくいのはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー、下痢。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー、脱水。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー、肝障害。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー、腎結石。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー、甲状腺機能低下。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "広い範囲の小腸の切除後に予想される合併症として、考えにくいのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[e]",
+      "say": "正解はイー。甲状腺機能低下です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[e]",
+      "say": "広範な小腸切除後は水分や栄養素の吸収に影響が出る。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "エーについて、水分の吸収面積が減ると下痢が生じる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[b]",
+      "say": "ビーについて、消化管からの水分喪失で脱水を起こしうる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[c]",
+      "say": "シーについて、短腸に伴う長期の栄養管理では肝障害も問題になりうる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[d]",
+      "say": "ディーについて、腸管での吸収の変化に伴う結石が起こりうる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "直接結び付きにくいものとして甲状腺機能低下を選ぶ。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "下 痢",
+      "error_span": "下 痢",
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "脱 水",
+      "error_span": "脱 水",
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "肝障害",
+      "error_span": "肝障害",
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "腎結石",
+      "error_span": "腎結石",
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "correct",
+      "judgement_span": "甲状腺機能低下",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "110/74 mmHg",
+      "meaning": "血圧の収縮期と拡張期",
+      "reading": "上が110、下が74ミリメートル水銀柱"
+    },
+    {
+      "literal": "37.8  °C",
+      "meaning": "数値と単位",
+      "reading": "37.8度"
+    },
+    {
+      "literal": "140/分",
+      "meaning": "数値と単位",
+      "reading": "140毎分"
+    },
+    {
+      "literal": "10 cm",
+      "meaning": "数値と単位",
+      "reading": "10センチメートル"
+    },
+    {
+      "literal": "CT",
+      "meaning": "文字、略号または型番",
+      "reading": "シーティー"
+    }
+  ]
+}

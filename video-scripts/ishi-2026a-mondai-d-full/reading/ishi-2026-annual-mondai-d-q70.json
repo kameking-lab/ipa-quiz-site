@@ -1,0 +1,327 @@
+{
+  "question_id": "ishi-2026-annual-mondai-d-q70",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01d_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "27 歳の初妊婦（1 妊0 産）。妊娠26 週、耐糖能の評価を目的に来院した。妊娠24週時に随時血糖が120 mg/dL であった。身長156 cm、体重64 kg（妊娠前体重58 kg）。75 g 経口ブドウ糖負荷試験〈OGTT〉を施行し、負荷前値90 mg/dL、1 時間値184 mg/dL、2 時間値148 mg/dL であった。適切な対応はどれか。2 つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "運動を勧める。"
+      },
+      {
+        "label_official": "b",
+        "text": "減量を指導する。"
+      },
+      {
+        "label_official": "c",
+        "text": "直ちにインスリン療法を導入する。"
+      },
+      {
+        "label_official": "d",
+        "text": "分娩6 週間後に耐糖能を再評価する。"
+      },
+      {
+        "label_official": "e",
+        "text": "非妊婦と同じ摂取エネルギー量を指導する。"
+      }
+    ],
+    "answer_official_label": [
+      "a",
+      "d"
+    ]
+  },
+  "ask": {
+    "text": "適切な対応はどれか。二つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問70。妊娠中の耐糖能評価。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "27歳の初妊婦、1妊0産。妊娠26週、耐糖能の評価を目的に来院した。妊娠24週時に随時血糖が120ミリグラム毎デシリットルであった。身長156センチメートル、体重64キログラム、妊娠前体重58キログラム。75グラム経口ブドウ糖負荷試験、オージーティーティーを施行し、負荷前値90ミリグラム毎デシリットル、1時間値184ミリグラム毎デシリットル、2時間値148ミリグラム毎デシリットルであった。適切な対応はどれか。2つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー、運動を勧める。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー、減量を指導する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー、直ちにインスリン療法を導入する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー、分娩6週間後に耐糖能を再評価する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー、非妊婦と同じ摂取エネルギー量を指導する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "適切な対応はどれか。二つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[a]",
+      "say": "正解はエー。運動を勧めるです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[d]",
+      "say": "正解はディー。分娩6週間後に耐糖能を再評価する、という選択肢です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "75グラム負荷試験で1時間値が高い。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "妊娠経過に合わせた運動は血糖管理の一つです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[d]",
+      "say": "産後6週に耐糖能を再評価し、異常が残るかを確認する。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[b]",
+      "say": "ビーについて、妊娠中に減量自体を目標とする指導ではない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[c]",
+      "say": "シーについて、負荷試験の結果だけで直ちにインスリン導入とはしない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s16",
+      "role": "reason",
+      "source_ref": "choices[e]",
+      "say": "イーについて、妊娠中のエネルギー需要を考慮する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "妊娠中の生活指導と、妊娠による代謝変化が落ち着く産後の再評価を組み合わせる。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "correct",
+      "judgement_span": "運動を勧める。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "減量を指導する。",
+      "error_span": "減量を指導する。",
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "直ちにインスリン療法を導入する。",
+      "error_span": "直ちにインスリン療法を導入する。",
+      "reason_mode": "brief",
+      "covered_by": "s15"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "correct",
+      "judgement_span": "分娩6 週間後に耐糖能を再評価する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "incorrect",
+      "judgement_span": "非妊婦と同じ摂取エネルギー量を指導する。",
+      "error_span": "非妊婦と同じ摂取エネルギー量を指導する。",
+      "reason_mode": "brief",
+      "covered_by": "s16"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "120 mg/dL",
+      "meaning": "数値と単位",
+      "reading": "120ミリグラム毎デシリットル"
+    },
+    {
+      "literal": "156 cm",
+      "meaning": "数値と単位",
+      "reading": "156センチメートル"
+    },
+    {
+      "literal": "64 kg",
+      "meaning": "数値と単位",
+      "reading": "64キログラム"
+    },
+    {
+      "literal": "58 kg",
+      "meaning": "数値と単位",
+      "reading": "58キログラム"
+    },
+    {
+      "literal": "75 g",
+      "meaning": "数値と単位",
+      "reading": "75グラム"
+    },
+    {
+      "literal": "90 mg/dL",
+      "meaning": "数値と単位",
+      "reading": "90ミリグラム毎デシリットル"
+    },
+    {
+      "literal": "184 mg/dL",
+      "meaning": "数値と単位",
+      "reading": "184ミリグラム毎デシリットル"
+    },
+    {
+      "literal": "148 mg/dL",
+      "meaning": "数値と単位",
+      "reading": "148ミリグラム毎デシリットル"
+    },
+    {
+      "literal": "OGTT",
+      "meaning": "文字、略号または型番",
+      "reading": "オージーティーティー"
+    },
+    {
+      "literal": "(",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": "〈",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": "〉",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    }
+  ]
+}

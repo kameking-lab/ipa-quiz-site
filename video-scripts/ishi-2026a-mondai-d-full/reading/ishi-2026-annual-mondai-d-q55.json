@@ -1,0 +1,279 @@
+{
+  "question_id": "ishi-2026-annual-mondai-d-q55",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01d_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "31 歳の男性。咽頭痛と発熱を主訴に来院した。2 日前からの咽頭痛と38 ℃台の発熱がある。鼻汁、咳嗽および呼吸困難はない。食事は摂れている。生来健康。ペット飼育歴はない。薬剤アレルギー歴もない。意識は清明。身長170 cm、体重65 kg。体温38.1 ℃。脈拍92/分、整。血圧116/76 mmHg。呼吸数18/分。口蓋扁桃の発赤・腫脹と白苔の付着を認める。前頸部リンパ節の腫大と圧痛を認める。心音と呼吸音とに異常を認めない。腹部で肝・脾を触知しない。5 日前に7 歳の息子がA 群β 溶連菌による咽頭炎と診断された。最も適切な治療薬はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "キノロン系薬"
+      },
+      {
+        "label_official": "b",
+        "text": "抗ウイルス薬"
+      },
+      {
+        "label_official": "c",
+        "text": "ペニシリン系薬"
+      },
+      {
+        "label_official": "d",
+        "text": "マクロライド系薬"
+      },
+      {
+        "label_official": "e",
+        "text": "第3 世代セファロスポリン系薬"
+      }
+    ],
+    "answer_official_label": "c"
+  },
+  "ask": {
+    "text": "最も適切な治療薬はどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問55。発熱を伴う咽頭痛。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "31歳の男性。咽頭痛と発熱を主訴に来院した。2日前からの咽頭痛と38度台の発熱がある。鼻汁、咳嗽および呼吸困難はない。食事は摂れている。生来健康。ペット飼育歴はない。薬剤アレルギー歴もない。意識は清明。身長170センチメートル、体重65キログラム。体温38.1度。脈拍92毎分、整。血圧上が116、下が76ミリメートル水銀柱。呼吸数18毎分。口蓋扁桃の発赤、腫脹と白苔の付着を認める。前頸部リンパ節の腫大と圧痛を認める。心音と呼吸音とに異常を認めない。腹部で肝、脾を触知しない。5日前に7歳の息子がエー群ベータ溶連菌による咽頭炎と診断された。最も適切な治療薬はどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー、キノロン系薬。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー、抗ウイルス薬。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー、ペニシリン系薬。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー、マクロライド系薬。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー、第3世代セファロスポリン系薬。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "最も適切な治療薬はどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[c]",
+      "say": "正解はシー。ペニシリン系薬です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[c]",
+      "say": "発熱、扁桃白苔、前頸部リンパ節の圧痛に加え、同居の子どもにエー群溶連菌感染があった。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "エーについて、本問で想定する溶連菌に対する第一選択ではない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[b]",
+      "say": "ビーについて、抗ウイルス薬の対象となる病原体を疑う所見ではない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[d]",
+      "say": "ディーについて、この症例ではペニシリン系を避ける条件が示されていない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[e]",
+      "say": "イーについて、本問の初期治療で広い抗菌スペクトラムを選ぶ根拠に乏しい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "選択肢ではペニシリン系薬を選ぶ。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "キノロン系薬",
+      "error_span": "キノロン系薬",
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "抗ウイルス薬",
+      "error_span": "抗ウイルス薬",
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "correct",
+      "judgement_span": "ペニシリン系薬",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "マクロライド系薬",
+      "error_span": "マクロライド系薬",
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "incorrect",
+      "judgement_span": "第3 世代セファロスポリン系薬",
+      "error_span": "第3 世代セファロスポリン系薬",
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "116/76 mmHg",
+      "meaning": "血圧の収縮期と拡張期",
+      "reading": "上が116、下が76ミリメートル水銀柱"
+    },
+    {
+      "literal": "38  °C",
+      "meaning": "数値と単位",
+      "reading": "38度"
+    },
+    {
+      "literal": "170 cm",
+      "meaning": "数値と単位",
+      "reading": "170センチメートル"
+    },
+    {
+      "literal": "65 kg",
+      "meaning": "数値と単位",
+      "reading": "65キログラム"
+    },
+    {
+      "literal": "38.1  °C",
+      "meaning": "数値と単位",
+      "reading": "38.1度"
+    },
+    {
+      "literal": "92/分",
+      "meaning": "数値と単位",
+      "reading": "92毎分"
+    },
+    {
+      "literal": "18/分",
+      "meaning": "数値と単位",
+      "reading": "18毎分"
+    },
+    {
+      "literal": "β",
+      "meaning": "ギリシャ文字または単位",
+      "reading": "ベータ"
+    },
+    {
+      "literal": "A",
+      "meaning": "文字、略号または型番",
+      "reading": "エー"
+    }
+  ]
+}

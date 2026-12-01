@@ -1,0 +1,295 @@
+{
+  "question_id": "ishi-2026-annual-mondai-d-q30",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01d_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "32 歳の女性（0 妊0 産）。自宅近くの診療所で子宮頸がん検診を受けたところ、細胞診の異常を指摘されたため受診した。自覚症状はない。コルポスコピーで子宮頸部に異常所見があったため、狙い組織診を実施した。子宮頸部組織のH-E 染色標本（別冊No. 9）を別に示す。後日実施した骨盤部造影MRI 及び胸腹部造影CT では異常を認めなかった。適切な治療はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "放射線治療"
+      },
+      {
+        "label_official": "b",
+        "text": "広汎子宮全摘出術"
+      },
+      {
+        "label_official": "c",
+        "text": "子宮頸部円錐切除術"
+      },
+      {
+        "label_official": "d",
+        "text": "殺細胞性薬による治療"
+      },
+      {
+        "label_official": "e",
+        "text": "分子標的薬による治療"
+      }
+    ],
+    "answer_official_label": "c"
+  },
+  "ask": {
+    "text": "適切な治療はどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問30。子宮頸部病変への対応。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": []
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "32歳の女性、0妊0産。自宅近くの診療所で子宮頸がん検診を受けたところ、細胞診の異常を指摘されたため受診した。自覚症状はない。コルポスコピーで子宮頸部に異常所見があったため、狙い組織診を実施した。子宮頸部組織のエイチとイー染色標本、別冊第9図、を別に示す。後日実施した骨盤部造影エムアールアイ及び胸腹部造影シーティーでは異常を認めなかった。適切な治療はどれか。",
+      "transform_codes": [
+        "format",
+        "label"
+      ]
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "子宮頸部組織の染色像です。表面を覆う上皮の厚い範囲に、核が大きく形の不ぞろいな細胞が目立ちます。上皮とその下の組織との境界がみえます。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー、放射線治療。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー、広汎子宮全摘出術。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー、子宮頸部円錐切除術。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー、殺細胞性薬による治療。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー、分子標的薬による治療。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "適切な治療はどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s11",
+      "role": "reveal",
+      "source_ref": "choices[c]",
+      "say": "正解はシー。子宮頸部円錐切除術です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[c]",
+      "say": "組織所見と、画像で病変の広がりが示されていないことを合わせて読む。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "エーについて、本問の所見では局所の切除と評価を先に考える。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[b]",
+      "say": "ビーについて、まず病変の範囲を確かめる段階で、広範な切除を選ぶ条件はない。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[d]",
+      "say": "ディーについて、画像で広がりがない今回の初期治療には当たらない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s16",
+      "role": "reason",
+      "source_ref": "choices[e]",
+      "say": "イーについて、薬物による全身治療を選ぶ根拠は示されていない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "子宮頸部を円錐状に切除し、病変全体と浸潤範囲を評価する。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "放射線治療",
+      "error_span": "放射線治療",
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "広汎子宮全摘出術",
+      "error_span": "広汎子宮全摘出術",
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "correct",
+      "judgement_span": "子宮頸部円錐切除術",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "殺細胞性薬による治療",
+      "error_span": "殺細胞性薬による治療",
+      "reason_mode": "brief",
+      "covered_by": "s15"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "incorrect",
+      "judgement_span": "分子標的薬による治療",
+      "error_span": "分子標的薬による治療",
+      "reason_mode": "brief",
+      "covered_by": "s16"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "No. 9",
+      "meaning": "別冊の図番号",
+      "reading": "第9図"
+    },
+    {
+      "literal": "-",
+      "meaning": "記号で結ばれた関係",
+      "reading": "と"
+    },
+    {
+      "literal": "H",
+      "meaning": "文字、略号または型番",
+      "reading": "エイチ"
+    },
+    {
+      "literal": "E",
+      "meaning": "文字、略号または型番",
+      "reading": "イー"
+    },
+    {
+      "literal": "MRI",
+      "meaning": "文字、略号または型番",
+      "reading": "エムアールアイ"
+    },
+    {
+      "literal": "CT",
+      "meaning": "文字、略号または型番",
+      "reading": "シーティー"
+    },
+    {
+      "literal": "(",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "image_url": "/questions/ishi/2026-d-fig9.webp"
+    }
+  ]
+}
