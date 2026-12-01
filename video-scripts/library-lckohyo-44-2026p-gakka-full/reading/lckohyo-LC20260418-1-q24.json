@@ -122,7 +122,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。半価層エイチ、単位はセンチメートル、は、線減弱係数ミュー、単位は毎センチメートルに反比例するという記述です。",
+      "say": "正解は1番。線減弱係数が大きいほど、半価層は小さくなります。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "単色の細い線束が物質を通るとき、初めの強度に、自然対数の底をマイナスの線減弱係数かける厚さで累乗した値を掛けます。半価層ではこの係数が2分の1なので、半価層は2の自然対数を線減弱係数で割った値となり、線減弱係数に反比例します。",
+      "say": "1番は、同じ距離で強さがよく減る材料ほど、半分にするのに薄くて済むという説明です。半価層では、通り抜けた強さが、初めの半分になります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -140,7 +140,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、線減弱係数は物質だけでなく、ガンマ線のエネルギーにも依存します。",
+      "say": "2番は、線減弱係数を物質だけで決まるとしています。入るガンマ線のエネルギーも関わります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -148,7 +148,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、入射する線量率だけが高くなっても、透過する割合は変わりません。",
+      "say": "3番は、最初の線量率だけを上げたときの説明です。材料と線質が同じなら、通り抜ける割合は変わりません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -156,7 +156,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、同じエネルギーなら、通常は鉛の半価層がアルミニウムより小さくなります。",
+      "say": "4番は鉛とアルミニウムの半価層の比較です。同じエネルギーでは一般に、鉛の方が薄くて済みます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -164,7 +164,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、十分の一価層は10の自然対数を線減弱係数で割った値なので、選択肢の比は分子と分母が逆です。",
+      "say": "5番は、10分の1価層と半価層の比です。10分の1まで減らす方が、半分にするより厚い材料を要します。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -172,7 +172,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "細い線束の半価層は、線減弱係数が大きいほど小さくなります。",
+      "say": "半価層は、入ってくる強さそのものではなく、材料と線の性質で決まります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -215,7 +215,7 @@
       "verdict": "incorrect",
       "judgement_span": "１/10価層Ｈ(cm)と半価層ｈ(cm)との間には、次の関係がある。\nloge２\nＨ ＝\nｈ\nloge10",
       "error_span": "１/10価層Ｈ(cm)と半価層ｈ(cm)との間には、次の関係がある。\nloge２\nＨ ＝\nｈ\nloge10",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     }
   ],
@@ -234,6 +234,23 @@
       "literal": "logₑ",
       "meaning": "自然対数",
       "reading": "自然対数"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "線減弱係数と必要な厚さ",
+      "rows": [
+        [
+          "線減弱係数が大きい",
+          "同じ厚さでよく弱まる"
+        ],
+        [
+          "半価層",
+          "強度を半分にする厚さは小さくなる"
+        ]
+      ]
     }
   ]
 }
