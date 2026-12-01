@@ -1,0 +1,219 @@
+{
+  "question_id": "jidosha-2026-first-2-gasoline-q37",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_2g.pdf#page=13",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_kai.pdf"
+  },
+  "original": {
+    "prompt": "「道路運送車両の保安基準」及び「道路運送車両の保安基準の細目を定める告示」に照らし、後退灯の基準に関する記述として、不適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "照射光線は、他の交通を妨げないものであること。"
+      },
+      {
+        "label_official": "2",
+        "text": "昼間にその後方30mの距離から点灯を確認できるものであること。"
+      },
+      {
+        "label_official": "3",
+        "text": "灯光の色は、白色であること。"
+      },
+      {
+        "label_official": "4",
+        "text": "灯器が損傷し又はレンズ面が著しく汚損しているものでないこと。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "道路運送車両の保安基準及び道路運送車両の保安基準の細目を定める告示で、後退灯の不適切なものを一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問37。後退灯の基準。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "道路運送車両の保安基準、及び、道路運送車両の保安基準の細目を定める告示、に照らし、後退灯の基準に関する記述として、不適切なものは次のうちどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。照射光線は、他の交通を妨げないものであること。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。昼間にその後方30メートルの距離から点灯を確認できるものであること。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。灯光の色は、白色であること。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。灯器が損傷し又はレンズ面が著しく汚損しているものでないこと。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "道路運送車両の保安基準及び道路運送車両の保安基準の細目を定める告示で、後退灯の不適切なものを一つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-2",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。昼間にその後方30メートルの距離から点灯を確認できるものであること。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "後退灯は昼間に後方100メートルから点灯を確認できる必要があります。30メートルとする2番が不適切。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。他の交通を妨げる光線は認められない。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。後退灯の灯光は白色。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。損傷や著しい汚損のない灯器が必要です。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "後退灯は昼間に後方100メートルから点灯を確認できる必要があります。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "照射光線は、他の交通を妨げないものであること。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "30m",
+      "error_span": "30m",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "灯光の色は、白色であること。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-3"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "灯器が損傷し又はレンズ面が著しく汚損しているものでないこと。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-4"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m",
+      "meaning": "数量の単位",
+      "reading": "メートル"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "道路運送車両の保安基準における後退灯の基準の判定根拠",
+      "source": "https://laws.e-gov.go.jp/law/326M50000800067"
+    },
+    {
+      "claim": "道路運送車両の保安基準の細目を定める告示における後退灯の基準の判定根拠",
+      "source": "https://www.mlit.go.jp/jidosha/jidosha_fr7_000007.html"
+    }
+  ]
+}
