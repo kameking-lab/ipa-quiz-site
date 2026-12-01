@@ -1,0 +1,859 @@
+{
+  "question_id": "denken2-2026-primary-theory-q06",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.shiken.or.jp/chief/upload/20260830_ch_second_q01.pdf",
+    "answer_url": "https://www.shiken.or.jp/chief/upload/20260830_ch_second_a01.pdf",
+    "question_data_path": "data/questions/denken2/native-2026-theory-machine.json"
+  },
+  "original": {
+    "prompt": "次の文章は，電気回路の過渡現象に関する記述である。文中の空欄に当てはまる最も適切なものを解答群の中から選べ。",
+    "conditions": [
+      "直流電圧Eの電圧源，抵抗値Rの二つの抵抗，静電容量Cのコンデンサ，インダクタンスLのコイル，スイッチS1，S2で構成された回路があり，図に示すように，回路はS1:閉，S2:開の状態で定常状態にある。",
+      "時刻t=0においてS2を閉じ，その後，t=t0においてS1を開いた。0≦t<t0においてコンデンサに流れる電流iC(t)は ［1］ ，コイルに流れる電流iL(t)は ［2］ と表される。",
+      "t≧t0において，iL(t)とコンデンサの上側電極における電荷q(t)とは ［3］ の関係があることから，iL(t)を求めるための回路方程式は ［4］ となる。",
+      "t0が十分に大きい場合，S1を開いてから十分な時間が経過する間に二つの抵抗で消費されるエネルギーは ［5］ と表される。",
+      "（図：電圧源E，スイッチS1（t=t0で開），節点A。節点Aから下へ抵抗Rとコンデンサ（上側電極の電荷q(t)）の直列枝，およびスイッチS2（t=0で閉）を介して抵抗Rとコイルの直列枝（電流iL(t)は下向き）が並列に接続されている。）"
+    ],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "(E/R)(1 − e^{−t/(CR)})"
+      },
+      {
+        "label_official": "ロ",
+        "text": "iL(t) = dq(t)/dt"
+      },
+      {
+        "label_official": "ハ",
+        "text": "L diL(t)/dt + q(t)/C = 0"
+      },
+      {
+        "label_official": "ニ",
+        "text": "(E/R) e^{−(R/L)t}"
+      },
+      {
+        "label_official": "ホ",
+        "text": "(E/R)(1 − e^{−(R/L)t})"
+      },
+      {
+        "label_official": "ヘ",
+        "text": "iL(t) = (1/C) dq(t)/dt"
+      },
+      {
+        "label_official": "ト",
+        "text": "0"
+      },
+      {
+        "label_official": "チ",
+        "text": "iL(t) = −dq(t)/dt"
+      },
+      {
+        "label_official": "リ",
+        "text": "(1/2)CE² + (1/2)L(E/R)²"
+      },
+      {
+        "label_official": "ヌ",
+        "text": "(E/R) e^{−t/(CR)}"
+      },
+      {
+        "label_official": "ル",
+        "text": "(E/L) e^{−(R/L)t}"
+      },
+      {
+        "label_official": "ヲ",
+        "text": "(1/2)CE²"
+      },
+      {
+        "label_official": "ワ",
+        "text": "(1/2)CE² − (1/2)L(E/R)²"
+      },
+      {
+        "label_official": "カ",
+        "text": "2R iL(t) + L diL(t)/dt + q(t)/C = 0"
+      },
+      {
+        "label_official": "ヨ",
+        "text": "2R iL(t) + L diL(t)/dt − q(t)/C = 0"
+      }
+    ],
+    "answer_official_label": {
+      "空欄1": "ト",
+      "空欄2": "ホ",
+      "空欄3": "チ",
+      "空欄4": "ヨ",
+      "空欄5": "リ"
+    },
+    "answer_slots": [
+      {
+        "slot_label": "空欄1",
+        "answer_official_label": "ト"
+      },
+      {
+        "slot_label": "空欄2",
+        "answer_official_label": "ホ"
+      },
+      {
+        "slot_label": "空欄3",
+        "answer_official_label": "チ"
+      },
+      {
+        "slot_label": "空欄4",
+        "answer_official_label": "ヨ"
+      },
+      {
+        "slot_label": "空欄5",
+        "answer_official_label": "リ"
+      }
+    ]
+  },
+  "ask": {
+    "text": "回路の過渡現象について、各空欄に当てはまる最も適切なものを一つずつ選べ。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問6。回路の過渡現象。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": null,
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の文章は、電気回路の過渡現象に関する記述である。文中の空欄に当てはまる最も適切なものを解答群の中から選べ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "直流電圧イーの電圧源、抵抗値アールの二つの抵抗、静電容量シーのコンデンサ、インダクタンスエルのコイル、スイッチエス1、エス2で構成された回路があり、図に示すように、回路はエス1、閉、エス2、開の状態で定常状態にある。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "時刻ティーイコール0においてエス2を閉じ、その後、ティーイコールティー0においてエス1を開いた。0以下ティー小なりティー0においてコンデンサに流れる電流アイシー、ティー、は空欄1 、コイルに流れる電流アイエル、ティー、は空欄2 と表される。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "ティー以上ティー0において、アイエル、ティー、とコンデンサの上側電極における電荷キュー、ティー、とは空欄3 の関係があることから、アイエル、ティー、を求めるための回路方程式は空欄4 となる。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s07",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "ティー0が十分に大きい場合、エス1を開いてから十分な時間が経過する間に二つの抵抗で消費されるエネルギーは空欄5 と表される。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "かっこ、図、電圧源イー、スイッチエス1かっこ、ティーイコールティー0で開、かっこ閉じ、節点エー。節点エーから下へ抵抗アールとコンデンサかっこ、上側電極の電荷キュー、ティー、かっこ閉じの直列枝、およびスイッチエス2かっこ、ティーイコール0で閉、かっこ閉じを介して抵抗アールとコイルの直列枝かっこ、電流アイエル、ティー、は下向き、かっこ閉じが並列に接続されている。かっこ閉じ。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "左に直流電圧源イー。上辺にスイッチエス1かっこ、ティーイコールティー0で開、かっこ閉じがあり、その先が節点エー。節点エーから下向きに抵抗アールとコンデンサかっこ、上側電極の電荷キュー、ティー、かっこ閉じの直列枝が下辺へつながる。節点エーの右にスイッチエス2かっこ、ティーイコール0で閉、かっこ閉じがあり、その先に抵抗アールとコイルの直列枝が下向きにつながる。コイル枝には下向きの電流アイエル、ティー、が示されている。",
+      "transform_codes": [
+        "figure",
+        "formula",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。かっこ、イー割るアール、かっこ閉じかっこ、1 マイナスイーの、かっこ、マイナスティー割るかっこ、シーアール、かっこ閉じ、かっこ閉じ、乗、かっこ閉じ。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s11",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。アイエルかっこ、ティー、かっこ閉じイコールディーキューかっこ、ティー、かっこ閉じ割るディーティー。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s12",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。エルディーアイエルかっこ、ティー、かっこ閉じ割るディーティー プラスキューかっこ、ティー、かっこ閉じ割るシー イコール 0。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s13",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。かっこ、イー割るアール、かっこ閉じイーの、かっこ、マイナスかっこ、アール割るエル、かっこ閉じティー、かっこ閉じ、乗。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s14",
+      "role": "choice",
+      "source_ref": "choices[ホ]",
+      "say": "ホ。かっこ、イー割るアール、かっこ閉じかっこ、1 マイナスイーの、かっこ、マイナスかっこ、アール割るエル、かっこ閉じティー、かっこ閉じ、乗、かっこ閉じ。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "ホ"
+    },
+    {
+      "id": "s15",
+      "role": "choice",
+      "source_ref": "choices[ヘ]",
+      "say": "ヘ。アイエルかっこ、ティー、かっこ閉じイコールかっこ、1割るシー、かっこ閉じディーキューかっこ、ティー、かっこ閉じ割るディーティー。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "ヘ"
+    },
+    {
+      "id": "s16",
+      "role": "choice",
+      "source_ref": "choices[ト]",
+      "say": "ト。0。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ト"
+    },
+    {
+      "id": "s17",
+      "role": "choice",
+      "source_ref": "choices[チ]",
+      "say": "チ。アイエルかっこ、ティー、かっこ閉じイコールマイナスディーキューかっこ、ティー、かっこ閉じ割るディーティー。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "チ"
+    },
+    {
+      "id": "s18",
+      "role": "choice",
+      "source_ref": "choices[リ]",
+      "say": "リ。かっこ、1割る2、かっこ閉じシーイーの2乗プラスかっこ、1割る2、かっこ閉じエルかっこ、イー割るアール、かっこ閉じの2乗。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "リ"
+    },
+    {
+      "id": "s19",
+      "role": "choice",
+      "source_ref": "choices[ヌ]",
+      "say": "ヌ。かっこ、イー割るアール、かっこ閉じイーの、かっこ、マイナスティー割るかっこ、シーアール、かっこ閉じ、かっこ閉じ、乗。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "ヌ"
+    },
+    {
+      "id": "s20",
+      "role": "choice",
+      "source_ref": "choices[ル]",
+      "say": "ル。かっこ、イー割るエル、かっこ閉じイーの、かっこ、マイナスかっこ、アール割るエル、かっこ閉じティー、かっこ閉じ、乗。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "ル"
+    },
+    {
+      "id": "s21",
+      "role": "choice",
+      "source_ref": "choices[ヲ]",
+      "say": "ヲ。かっこ、1割る2、かっこ閉じシーイーの2乗。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "ヲ"
+    },
+    {
+      "id": "s22",
+      "role": "choice",
+      "source_ref": "choices[ワ]",
+      "say": "ワ。かっこ、1割る2、かっこ閉じシーイーの2乗マイナスかっこ、1割る2、かっこ閉じエルかっこ、イー割るアール、かっこ閉じの2乗。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "ワ"
+    },
+    {
+      "id": "s23",
+      "role": "choice",
+      "source_ref": "choices[カ]",
+      "say": "カ。2アールアイエルかっこ、ティー、かっこ閉じプラスエルディーアイエルかっこ、ティー、かっこ閉じ割るディーティー プラスキューかっこ、ティー、かっこ閉じ割るシー イコール 0。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "カ"
+    },
+    {
+      "id": "s24",
+      "role": "choice",
+      "source_ref": "choices[ヨ]",
+      "say": "ヨ。2アールアイエルかっこ、ティー、かっこ閉じプラスエルディーアイエルかっこ、ティー、かっこ閉じ割るディーティー マイナスキューかっこ、ティー、かっこ閉じ割るシー イコール 0。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "ヨ"
+    },
+    {
+      "id": "s25",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "回路の過渡現象について、各空欄に当てはまる最も適切なものを一つずつ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s26",
+      "role": "reveal",
+      "source_ref": null,
+      "say": "正解は、空欄1はト、0。空欄2はホ、かっこ、イー割るアール、かっこ閉じかっこ、1 マイナスイーの、かっこ、マイナスかっこ、アール割るエル、かっこ閉じティー、かっこ閉じ、乗、かっこ閉じ。空欄3はチ、アイエルかっこ、ティー、かっこ閉じイコールマイナスディーキューかっこ、ティー、かっこ閉じ割るディーティー。空欄4はヨ、2アールアイエルかっこ、ティー、かっこ閉じプラスエルディーアイエルかっこ、ティー、かっこ閉じ割るディーティー マイナスキューかっこ、ティー、かっこ閉じ割るシー イコール 0。空欄5はリ、かっこ、1割る2、かっこ閉じシーイーの2乗プラスかっこ、1割る2、かっこ閉じエルかっこ、イー割るアール、かっこ閉じの2乗です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s27",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "空欄1。エス2を閉じる前は定常状態なのでコンデンサはイーまで充電済みで、電荷はキューイコールシーイーです。エス2を閉じても節点エーは電圧源に直結されて電位イーのままです。アールからシー枝の両端電圧はイーマイナスイーイコール0 で変化しないため、コンデンサ電流は流れずアイシー、ティー、イコール0 です。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label"
+      ],
+      "choice_label": "ト"
+    },
+    {
+      "id": "s28",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "空欄2。0以下ティー小なりティー0ではアールからエル枝に電圧源イーが直接加わり、初期電流0の一次のアールエル回路になります。電流は時定数エル割るアールでイー割るアールに近づきます。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label"
+      ],
+      "choice_label": "ホ"
+    },
+    {
+      "id": "s29",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "空欄3。ティー以上ティー0ではエス1が開いて電源が切り離され、アールからシー枝とアールからエル枝が閉回路になります。図のアイエルは下向きです。この電流は下側の導線からコンデンサの下側電極に流れ込み、上側電極からは同じ量が出ていくので、上側電極の電荷は減少します。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label"
+      ],
+      "choice_label": "チ"
+    },
+    {
+      "id": "s30",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "空欄4。閉回路では、コンデンサの上側電極の電位キュー割るシー が起電力の役割をします。この電位が二つの抵抗とコイルでの電圧降下の和に等しくなります。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "ヨ"
+    },
+    {
+      "id": "s31",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "空欄5。ティー0が十分に大きいので、エス1を開く直前にはアールからシー枝の電流が0に戻っています。コンデンサの電圧はイー、コイル電流はイー割るアールで定常状態になっています。エス1を開いた後は電源がなく、最終的に両方とも0になります。蓄えられていたエネルギーは、電流が流れる二つの抵抗ですべて熱になります。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label"
+      ],
+      "choice_label": "リ"
+    },
+    {
+      "id": "s32",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "切替時刻の直前と直後で、コンデンサの電荷やコイルの電流の連続性を確認しましょう。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "(E/R)(1 − e^{−t/(CR)})",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s27",
+        "s28",
+        "s29",
+        "s30",
+        "s31"
+      ]
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "iL(t) = dq(t)/dt",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s27",
+        "s28",
+        "s29",
+        "s30",
+        "s31"
+      ]
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "L diL(t)/dt + q(t)/C = 0",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s27",
+        "s28",
+        "s29",
+        "s30",
+        "s31"
+      ]
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "(E/R) e^{−(R/L)t}",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s27",
+        "s28",
+        "s29",
+        "s30",
+        "s31"
+      ]
+    },
+    {
+      "choice_label": "ホ",
+      "verdict": "correct",
+      "judgement_span": "(E/R)(1 − e^{−(R/L)t})",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s28"
+      ]
+    },
+    {
+      "choice_label": "ヘ",
+      "verdict": "incorrect",
+      "judgement_span": "iL(t) = (1/C) dq(t)/dt",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s27",
+        "s28",
+        "s29",
+        "s30",
+        "s31"
+      ]
+    },
+    {
+      "choice_label": "ト",
+      "verdict": "correct",
+      "judgement_span": "0",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s27"
+      ]
+    },
+    {
+      "choice_label": "チ",
+      "verdict": "correct",
+      "judgement_span": "iL(t) = −dq(t)/dt",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s29"
+      ]
+    },
+    {
+      "choice_label": "リ",
+      "verdict": "correct",
+      "judgement_span": "(1/2)CE² + (1/2)L(E/R)²",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s31"
+      ]
+    },
+    {
+      "choice_label": "ヌ",
+      "verdict": "incorrect",
+      "judgement_span": "(E/R) e^{−t/(CR)}",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s27",
+        "s28",
+        "s29",
+        "s30",
+        "s31"
+      ]
+    },
+    {
+      "choice_label": "ル",
+      "verdict": "incorrect",
+      "judgement_span": "(E/L) e^{−(R/L)t}",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s27",
+        "s28",
+        "s29",
+        "s30",
+        "s31"
+      ]
+    },
+    {
+      "choice_label": "ヲ",
+      "verdict": "incorrect",
+      "judgement_span": "(1/2)CE²",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s27",
+        "s28",
+        "s29",
+        "s30",
+        "s31"
+      ]
+    },
+    {
+      "choice_label": "ワ",
+      "verdict": "incorrect",
+      "judgement_span": "(1/2)CE² − (1/2)L(E/R)²",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s27",
+        "s28",
+        "s29",
+        "s30",
+        "s31"
+      ]
+    },
+    {
+      "choice_label": "カ",
+      "verdict": "incorrect",
+      "judgement_span": "2R iL(t) + L diL(t)/dt + q(t)/C = 0",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s27",
+        "s28",
+        "s29",
+        "s30",
+        "s31"
+      ]
+    },
+    {
+      "choice_label": "ヨ",
+      "verdict": "correct",
+      "judgement_span": "2R iL(t) + L diL(t)/dt − q(t)/C = 0",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s30"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(1割る2)",
+      "meaning": "式の範囲",
+      "reading": "かっこ、1割る2、かっこ閉じ"
+    },
+    {
+      "literal": "(1割るシー)",
+      "meaning": "式の範囲",
+      "reading": "かっこ、1割るシー、かっこ閉じ"
+    },
+    {
+      "literal": "(アール割るエル)",
+      "meaning": "式の範囲",
+      "reading": "かっこ、アール割るエル、かっこ閉じ"
+    },
+    {
+      "literal": "(イー割るアール)",
+      "meaning": "式の範囲",
+      "reading": "かっこ、イー割るアール、かっこ閉じ"
+    },
+    {
+      "literal": "(イー割るエル)",
+      "meaning": "式の範囲",
+      "reading": "かっこ、イー割るエル、かっこ閉じ"
+    },
+    {
+      "literal": "(シーアール)",
+      "meaning": "式の範囲",
+      "reading": "かっこ、シーアール、かっこ閉じ"
+    },
+    {
+      "literal": "(ティーイコール0で閉)",
+      "meaning": "式の範囲",
+      "reading": "かっこ、ティーイコール0で閉、かっこ閉じ"
+    },
+    {
+      "literal": "(ティーイコールティー0で開)",
+      "meaning": "式の範囲",
+      "reading": "かっこ、ティーイコールティー0で開、かっこ閉じ"
+    },
+    {
+      "literal": "+",
+      "meaning": "式・表記の記号",
+      "reading": "プラス"
+    },
+    {
+      "literal": "/",
+      "meaning": "式・表記の記号",
+      "reading": "割る"
+    },
+    {
+      "literal": "<",
+      "meaning": "式・表記の記号",
+      "reading": "小なり"
+    },
+    {
+      "literal": "=",
+      "meaning": "式・表記の記号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字・変数",
+      "reading": "エー"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字・変数",
+      "reading": "シー"
+    },
+    {
+      "literal": "CE",
+      "meaning": "英字・変数",
+      "reading": "シーイー"
+    },
+    {
+      "literal": "CR",
+      "meaning": "英字・変数",
+      "reading": "シーアール"
+    },
+    {
+      "literal": "E",
+      "meaning": "英字・変数",
+      "reading": "イー"
+    },
+    {
+      "literal": "L",
+      "meaning": "英字・変数",
+      "reading": "エル"
+    },
+    {
+      "literal": "R",
+      "meaning": "英字・変数",
+      "reading": "アール"
+    },
+    {
+      "literal": "RL",
+      "meaning": "英字・変数",
+      "reading": "アールエル"
+    },
+    {
+      "literal": "S",
+      "meaning": "英字・変数",
+      "reading": "エス"
+    },
+    {
+      "literal": "^{}",
+      "meaning": "指数の範囲",
+      "reading": "の、かっこ、−(R/L)t、かっこ閉じ、乗"
+    },
+    {
+      "literal": "diL",
+      "meaning": "英字・変数",
+      "reading": "ディーアイエル"
+    },
+    {
+      "literal": "dq",
+      "meaning": "英字・変数",
+      "reading": "ディーキュー"
+    },
+    {
+      "literal": "dt",
+      "meaning": "英字・変数",
+      "reading": "ディーティー"
+    },
+    {
+      "literal": "e",
+      "meaning": "英字・変数",
+      "reading": "イー"
+    },
+    {
+      "literal": "iC",
+      "meaning": "英字・変数",
+      "reading": "アイシー"
+    },
+    {
+      "literal": "iL",
+      "meaning": "英字・変数",
+      "reading": "アイエル"
+    },
+    {
+      "literal": "q",
+      "meaning": "英字・変数",
+      "reading": "キュー"
+    },
+    {
+      "literal": "t",
+      "meaning": "英字・変数",
+      "reading": "ティー"
+    },
+    {
+      "literal": "²",
+      "meaning": "指数",
+      "reading": "の2乗"
+    },
+    {
+      "literal": "–",
+      "meaning": "式・表記の記号",
+      "reading": "から"
+    },
+    {
+      "literal": "−",
+      "meaning": "式・表記の記号",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "≦",
+      "meaning": "式・表記の記号",
+      "reading": "以下"
+    },
+    {
+      "literal": "≧",
+      "meaning": "式・表記の記号",
+      "reading": "以上"
+    },
+    {
+      "literal": "［1］",
+      "meaning": "空欄のラベル",
+      "reading": "空欄1"
+    },
+    {
+      "literal": "［2］",
+      "meaning": "空欄のラベル",
+      "reading": "空欄2"
+    },
+    {
+      "literal": "［3］",
+      "meaning": "空欄のラベル",
+      "reading": "空欄3"
+    },
+    {
+      "literal": "［4］",
+      "meaning": "空欄のラベル",
+      "reading": "空欄4"
+    },
+    {
+      "literal": "［5］",
+      "meaning": "空欄のラベル",
+      "reading": "空欄5"
+    }
+  ]
+}

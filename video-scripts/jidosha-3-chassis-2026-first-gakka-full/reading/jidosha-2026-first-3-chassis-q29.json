@@ -1,0 +1,234 @@
+{
+  "question_id": "jidosha-2026-first-3-chassis-q29",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_3c.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_kai.pdf",
+    "question_data_path": "data/questions/automotive/reviewed.json"
+  },
+  "original": {
+    "prompt": "「道路運送車両の保安基準」に照らし、自動車の軸重に関する基準として、適切なものは次のうちどれか。ただし、牽引自動車のうち告示で定めるものは除く。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "5 tを超えてはならない。"
+      },
+      {
+        "label_official": "2",
+        "text": "10 tを超えてはならない。"
+      },
+      {
+        "label_official": "3",
+        "text": "15 tを超えてはならない。"
+      },
+      {
+        "label_official": "4",
+        "text": "20 tを超えてはならない。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "道路運送車両の保安基準に照らし、軸重の基準として適切なものを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問29。自動車の軸重。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "道路運送車両の保安基準、に照らし、自動車の軸重に関する基準として、適切なものは次のうちどれか。ただし、牽引自動車のうち告示で定めるものは除く。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。5トンを超えてはならない。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。10トンを超えてはならない。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。15トンを超えてはならない。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。20トンを超えてはならない。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "道路運送車両の保安基準に照らし、軸重の基準として適切なものを一つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": null,
+      "say": "正解は2番。設問の条件では、軸重は10トンを超えてはいけません。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の10トンは、1本の車軸を通じて地面へかかる重さの上限です。軸重は車全体の重さとは区別します。告示で定めるけん引自動車を除いたこの設問では、10トンを超えてはいけません。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の5トンは、問題で問う軸重の上限10トンより小さいです。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の15トンは、1本の軸についての上限10トンを超えます。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の20トンは、1本の軸の上限としては10トンの2倍です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "条件に該当する自動車では、1本の車軸にかかる軸重を10トン以下にします。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "5 tを超えてはならない",
+      "error_span": "5 tを超えてはならない",
+      "reason_mode": "brief",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "10 tを超えてはならない",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s09"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "15 tを超えてはならない",
+      "error_span": "15 tを超えてはならない",
+      "reason_mode": "brief",
+      "covered_by": [
+        "s11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "20 tを超えてはならない",
+      "error_span": "20 tを超えてはならない",
+      "reason_mode": "brief",
+      "covered_by": [
+        "s12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "t",
+      "meaning": "単位",
+      "reading": "トン"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "table",
+      "title": "軸重の上限",
+      "rows": [
+        [
+          "測る単位",
+          "車軸1本ごと"
+        ],
+        [
+          "設問の基準",
+          "10 tを超えない"
+        ]
+      ],
+      "caption": "告示で定めるけん引自動車は除く"
+    }
+  ]
+}

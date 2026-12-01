@@ -1,0 +1,209 @@
+{
+  "question_id": "sekou-kenchiku2-2026-late-gakka-q43",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.fcip-shiken.jp/pdf/r08_2kg_mondai.pdf",
+    "answer_url": "https://www.fcip-shiken.jp/pdf/r08_2kg_mondai.pdf#page=27",
+    "law_reference_date": "2026-01-01",
+    "question_data_path": "data/questions/sekou-kenchiku2/2026-late.json"
+  },
+  "original": {
+    "prompt": "用語の定義に関する記述として，「建築基準法」上，誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "学校の用途に供する建築物は，特殊建築物である。"
+      },
+      {
+        "label_official": "2",
+        "text": "住宅の浴室は，居室ではない。"
+      },
+      {
+        "label_official": "3",
+        "text": "建築物に設ける昇降機は，建築設備である。"
+      },
+      {
+        "label_official": "4",
+        "text": "地下駐車場に設ける倉庫は，建築物ではない。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "建築基準法上、用語の定義について誤っているものを一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問43。建築基準法の用語。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "用語の定義に関する記述として、建築基準法、上、誤っているものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。学校の用途に供する建築物は、特殊建築物である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。住宅の浴室は、居室ではない。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。建築物に設ける昇降機は、建築設備である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。地下駐車場に設ける倉庫は、建築物ではない。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築基準法上、用語の定義について誤っているものを一つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": null,
+      "say": "正解は4番です。地下駐車場の中に設ける倉庫も建築物に含まれます。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の「地下駐車場に設ける倉庫は建築物ではない」は誤りです。建築基準法の定義には、地下や高架の工作物の中に設ける倉庫なども入ります。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の「学校は特殊建築物」は正しいです。学校は、法律がこの区分の対象として挙げる用途です。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の「住宅の浴室は居室ではない」も正しいです。居室とは、居住や仕事などのため続けて使う部屋です。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の「建物の昇降機は建築設備」も正しいです。昇降機とは、エレベーターなど人や荷物を上下に運ぶ設備です。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "法律の用語は、地下か地上かだけでなく用途も含めて判断します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "特殊建築物である",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "浴室は，居室ではない",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "昇降機は，建築設備",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "建築物ではない",
+      "error_span": "建築物ではない",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s09"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "建築基準法に基づく判定",
+      "source": "https://laws.e-gov.go.jp/law/325AC0000000201?occasion_date=20260101"
+    }
+  ],
+  "visuals": []
+}

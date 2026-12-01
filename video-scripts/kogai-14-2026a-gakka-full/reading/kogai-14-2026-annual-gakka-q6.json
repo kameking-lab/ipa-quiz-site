@@ -1,0 +1,340 @@
+{
+  "question_id": "kogai-14-2026-annual-gakka-q6",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R08_14.pdf",
+    "answer_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "ダイオキシン類に関する記述として，誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ダイオキシン類は，PCDDs，PCDFs 及びDL-PCBs の総称であり，我が国ではダイオキシン類対策特別措置法によって定義されている一群の有機塩素系化学物質を指す。"
+      },
+      {
+        "label_official": "2",
+        "text": "PCDDs は，2 個のベンゼン環が2 個の酸素により結合した構造である。"
+      },
+      {
+        "label_official": "3",
+        "text": "PCDFs は，2 個のベンゼン環が1 個の酸素により結合した構造である。"
+      },
+      {
+        "label_official": "4",
+        "text": "PCBs は，ビフェニルの構造を有する。その骨格の炭素に結合している水素は12 個あり，一部または全部が塩素で置換されている。"
+      },
+      {
+        "label_official": "5",
+        "text": "DL-PCBs は，PCBs のうち，塩素の置換位置によって，2 個のベンゼン環が共平面構造をもつ化合物である。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "ダイオキシン類について、誤っている記述はどれですか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問六。ダイオキシン類の構造。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ダイオキシン類に関する記述として、誤っているものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番、ダイオキシン類は、ピーシーディーディーズ、ピーシーディーエフズ、及びディーエル、ピーシービーズ、の総称であり、我が国ではダイオキシン類対策特別措置法によって定義されている一群の有機塩素系化学物質を指す。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番、ピーシーディーディーズ、は、二、個のベンゼン環が二、個の酸素により結合した構造である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番、ピーシーディーエフズ、は、二、個のベンゼン環が一、個の酸素により結合した構造である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番、ピーシービーズ、は、ビフェニルの構造を有する。その骨格の炭素に結合している水素は十二、個あり、一部または全部が塩素で置換されている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "五番、ディーエル、ピーシービーズ、は、ピーシービーズ、のうち、塩素の置換位置によって、二、個のベンゼン環が共平面構造をもつ化合物である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ダイオキシン類について、誤っている記述はどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は四番。ビフェニルの骨格で、炭素に結合した水素が十二個あるという記述です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "ビフェニルは、炭素六個ずつのベンゼン環がつながった骨格です。四番は、そこに水素が十二個あるとしています。環同士がつながるところで水素が一つずつ減るため、炭素が十二個、水素は十個です。塩素はこの水素と入れ替わります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "一番はダイオキシン類の分類の説明です。法令では、ダイオキシン、ジベンゾフラン、ダイオキシン様ピー・シー・ビーの各グループを合わせて扱います。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "二番はピー・シー・ディー・ディーの骨格です。二つの環をつなぐ部分に酸素が二個あります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "三番はピー・シー・ディー・エフの骨格です。二つの環の間に入る酸素は一個です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "五番はダイオキシン様ピー・シー・ビーについてです。塩素が付く場所によって、二つの環がほぼ同じ平面に並ぶ構造になります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ビフェニルは炭素が十二個、水素が十個で、塩素が置き換えるのは水素です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "PCDDs，PCDFs 及びDL-PCBs",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "2 個の酸素",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "1 個の酸素",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "水素は12 個",
+      "error_span": "水素は12 個",
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "共平面構造",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "DL-PCBs",
+      "meaning": "原文の記号・式・書面参照",
+      "reading": "ディーエル、ピーシービーズ"
+    },
+    {
+      "literal": "PCDDs",
+      "meaning": "原文の記号・式・書面参照",
+      "reading": "ピーシーディーディーズ"
+    },
+    {
+      "literal": "PCDFs",
+      "meaning": "原文の記号・式・書面参照",
+      "reading": "ピーシーディーエフズ"
+    },
+    {
+      "literal": "PCBs",
+      "meaning": "原文の記号・式・書面参照",
+      "reading": "ピーシービーズ"
+    },
+    {
+      "literal": "C₁₂H₁₀",
+      "meaning": "原文の記号・式・書面参照",
+      "reading": "炭素十二個と水素十個"
+    },
+    {
+      "literal": "PCB",
+      "meaning": "略号・化学式・変数",
+      "reading": "ピーシービー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-10",
+        "reason-12",
+        "reason-13",
+        "reason-14"
+      ],
+      "kind": "compare",
+      "title": "ダイオキシン類の骨格",
+      "rows": [
+        [
+          "ビフェニル",
+          "炭素12個、水素10個"
+        ],
+        [
+          "PCDDs",
+          "環をつなぐ酸素2個"
+        ],
+        [
+          "PCDFs",
+          "環をつなぐ酸素1個"
+        ],
+        [
+          "DL-PCBs",
+          "塩素の位置が環の並び方に影響"
+        ]
+      ],
+      "caption": "環をつなぐ酸素と置換される水素を区別",
+      "active": {
+        "reason-10": 0,
+        "reason-12": 1,
+        "reason-13": 2,
+        "reason-14": 3
+      }
+    }
+  ]
+}

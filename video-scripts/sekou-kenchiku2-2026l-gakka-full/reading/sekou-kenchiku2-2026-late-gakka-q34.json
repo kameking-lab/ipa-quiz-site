@@ -1,0 +1,240 @@
+{
+  "question_id": "sekou-kenchiku2-2026-late-gakka-q34",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.fcip-shiken.jp/pdf/r08_2kg_mondai.pdf",
+    "answer_url": "https://www.fcip-shiken.jp/pdf/r08_2kg_mondai.pdf#page=27",
+    "question_data_path": "data/questions/sekou-kenchiku2/2026-late.json"
+  },
+  "original": {
+    "prompt": "コンクリートの品質管理のための試験に関する記述として，最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "スランプは，スランプコーンを引き上げた後のコンクリートの中央部における下がり量を測定値とした。"
+      },
+      {
+        "label_official": "2",
+        "text": "スランプフローは，スランプコーンを引き上げた後のコンクリートの広がりが最大と思われる直径の値を測定値とした。"
+      },
+      {
+        "label_official": "3",
+        "text": "1回の圧縮強度試験は，コンクリート打込み日ごと，打込み工区ごと，かつ，150m³以下にほぼ均等に分割した単位ごとに行った。"
+      },
+      {
+        "label_official": "4",
+        "text": "圧縮強度試験に用いる供試体は，粗骨材の最大寸法が 20mm であったため，直径が 100mm で高さが 200mm の円柱形とした。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "コンクリートの品質試験について、最も不適当なものを一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問34。コンクリートの品質試験。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "コンクリートの品質管理のための試験に関する記述として、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。スランプは、スランプコーンを引き上げた後のコンクリートの中央部における下がり量を測定値とした。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。スランプフローは、スランプコーンを引き上げた後のコンクリートの広がりが最大と思われる直径の値を測定値とした。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。1回の圧縮強度試験は、コンクリート打込み日ごと、打込み工区ごと、かつ、150立方メートル以下にほぼ均等に分割した単位ごとに行った。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。圧縮強度試験に用いる供試体は、粗骨材の最大寸法が 20ミリメートルであったため、直径が 100ミリメートルで高さが 200ミリメートルの円柱形とした。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "コンクリートの品質試験について、最も不適当なものを一つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": null,
+      "say": "正解は2番です。スランプフローは直角方向の直径も使います。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の「広がりの最大の直径だけを測定値とする」は誤りです。広がった形は正円とは限りません。最大の径と、それに直角の径を測り、2つの平均を取ります。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の「スランプは中央の下がった量」は妥当です。型を上に抜いた直後、コンクリートの高さがどれだけ下がったかを測ります。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の「打込み日、工区、150立方メートル以下の単位ごとに試験」は妥当です。分けて試験し、打ち込みごとの強度を確かめます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の「最大20ミリの骨材で、直径100ミリ、高さ200ミリの円柱」は妥当です。圧縮試験に使う試料の寸法に合います。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "スランプは下がった高さ、スランプフローは平らに広がった直径の平均です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "中央部における下がり量",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "広がりが最大と思われる直径の値を測定値",
+      "error_span": "広がりが最大と思われる直径の値を測定値",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s09"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "150m³以下にほぼ均等に分割",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "直径が 100mm で高さが 200mm",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mm",
+      "meaning": "単位",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "m³",
+      "meaning": "単位",
+      "reading": "立方メートル"
+    },
+    {
+      "literal": "・",
+      "meaning": "式・表記の記号",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "打ったばかりのコンクリート",
+      "rows": [
+        [
+          "スランプ",
+          "中央の下がり量"
+        ],
+        [
+          "スランプフロー",
+          "最大径と直角方向の径の平均"
+        ]
+      ],
+      "caption": "広がりは2方向で測る"
+    }
+  ]
+}

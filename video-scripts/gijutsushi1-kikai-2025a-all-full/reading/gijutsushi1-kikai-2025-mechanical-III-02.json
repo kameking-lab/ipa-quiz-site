@@ -1,0 +1,341 @@
+{
+  "question_id": "gijutsushi1-kikai-2025-mechanical-III-02",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.engineer.or.jp/c_topics/011/attached/attach_11457_3.pdf",
+    "answer_url": "https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf"
+  },
+  "original": {
+    "prompt": "下図に示すように、剛体床上に鉛直に立てられた長さ h の2本の棒（棒1、棒2）があり、その上に剛体板が水平に置かれている。剛体壁から棒1と棒2の中心軸までの距離はそれぞれ a、b であり、剛体板は点Aで剛体壁とピン結合されている。点Aから距離 L の点Bに鉛直荷重 P を作用させたとき、棒1に発生する応力 σ₁ と棒2に発生する応力 σ₂ の組合せとして、最も適切なものはどれか。ただし、棒1と棒2の断面積はそれぞれ A₁、A₂、縦弾性係数はそれぞれ E₁、E₂ とする。なお、剛体板と棒の自重は無視してよいものとする。",
+    "conditions": [
+      "公式問番号：Ⅲ－2。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "σ₁＝−E₁LP/(A₁E₁a＋A₂E₂a)、σ₂＝−E₂LP/(A₁E₁b＋A₂E₂b)"
+      },
+      {
+        "label_official": "2",
+        "text": "σ₁＝−E₁LP/(A₁E₁b＋A₂E₂b)、σ₂＝−E₂LP/(A₁E₁a＋A₂E₂a)"
+      },
+      {
+        "label_official": "3",
+        "text": "σ₁＝−E₁aLP/(A₁E₁a²＋A₂E₂b²)、σ₂＝−E₂bLP/(A₁E₁a²＋A₂E₂b²)"
+      },
+      {
+        "label_official": "4",
+        "text": "σ₁＝−E₁LP/(A₁E₁a＋A₂E₂b)、σ₂＝−E₂LP/(A₁E₁a＋A₂E₂b)"
+      },
+      {
+        "label_official": "5",
+        "text": "σ₁＝−A₁E₁aLP/(A₁A₂E₁a²＋A₂²E₂b²)、σ₂＝−A₂E₂bLP/(A₁²E₁a²＋A₁A₂E₂b²)"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "ピンで支えた剛体板に荷重を加えたとき、二本の棒の応力の最も適切な組合せはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問三の二。剛体板を支える二本の棒。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-3",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "点エーで壁にピン支持された水平な剛体板を、二本の棒が下から支えます。点エーから距離エルの点ビーに、下向きに荷重ピーがかかります。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "公式問番号、三の二。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-5",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "剛体の床の上に長さエイチの二本の棒、一と二が鉛直に立っており、その上に剛体板が水平にあります。剛体壁から二本の棒の中心軸までは、順に小文字のエー、小文字のビーです。剛体板は点エーで剛体壁とピン結合され、点エーから長さエルの点ビーに鉛直荷重ピーが加わります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-6",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "棒一と棒二に発生する応力、シグマの添字一と二の組合せとして最も適切なものはどれか。断面積をそれぞれエーの添字一と二、縦弾性係数をイーの添字一と二とします。剛体板と棒の自重は無視します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番、シグマの添字一は、マイナス、イーの添字一と、大文字のエルと、ピーの積を、大文字のエーの添字一と、イーの添字一と、小文字のエーの積と、大文字のエーの添字二と、イーの添字二と、小文字のエーの積の和で割った値。シグマの添字二は、マイナス、イーの添字二と、大文字のエルと、ピーの積を、大文字のエーの添字一と、イーの添字一と、小文字のビーの積と、大文字のエーの添字二と、イーの添字二と、小文字のビーの積の和で割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番、シグマの添字一は、マイナス、イーの添字一と、大文字のエルと、ピーの積を、大文字のエーの添字一と、イーの添字一と、小文字のビーの積と、大文字のエーの添字二と、イーの添字二と、小文字のビーの積の和で割った値。シグマの添字二は、マイナス、イーの添字二と、大文字のエルと、ピーの積を、大文字のエーの添字一と、イーの添字一と、小文字のエーの積と、大文字のエーの添字二と、イーの添字二と、小文字のエーの積の和で割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番、シグマの添字一は、マイナス、イーの添字一と、小文字のエーと、大文字のエルと、ピーの積を、大文字のエーの添字一と、イーの添字一と、小文字のエーの二乗の積と、大文字のエーの添字二と、イーの添字二と、小文字のビーの二乗の積の和で割った値。シグマの添字二は、マイナス、イーの添字二と、小文字のビーと、大文字のエルと、ピーの積を、大文字のエーの添字一と、イーの添字一と、小文字のエーの二乗の積と、大文字のエーの添字二と、イーの添字二と、小文字のビーの二乗の積の和で割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-10",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番、シグマの添字一は、マイナス、イーの添字一と、大文字のエルと、ピーの積を、大文字のエーの添字一と、イーの添字一と、小文字のエーの積と、大文字のエーの添字二と、イーの添字二と、小文字のビーの積の和で割った値。シグマの添字二は、マイナス、イーの添字二と、大文字のエルと、ピーの積を、大文字のエーの添字一と、イーの添字一と、小文字のエーの積と、大文字のエーの添字二と、イーの添字二と、小文字のビーの積の和で割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-11",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "五番、シグマの添字一は、マイナス、大文字のエーの添字一と、イーの添字一と、小文字のエーと、大文字のエルと、ピーの積を、大文字のエーの添字一と、大文字のエーの添字二と、イーの添字一と、小文字のエーの二乗の積と、大文字のエーの添字二の二乗と、イーの添字二と、小文字のビーの二乗の積の和で割った値。シグマの添字二は、マイナス、大文字のエーの添字二と、イーの添字二と、小文字のビーと、大文字のエルと、ピーの積を、大文字のエーの添字一の二乗と、イーの添字一と、小文字のエーの二乗の積と、大文字のエーの添字一と、大文字のエーの添字二と、イーの添字二と、小文字のビーの二乗の積の和で割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-12",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ピンで支えた剛体板に荷重を加えたとき、二本の棒の応力の最も適切な組合せはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-13",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。板が支点の周りに少し回ると、支点から遠いところほど下へ大きく動きます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番では分子にそれぞれの距離、分母に距離の2乗が入ります。板が小さな角度で回ると、棒の縮みは距離のエー、ビーにその角度を掛けた値です。棒の長さエイチで割り、縦弾性係数を掛けて圧縮応力を求めます。さらに断面積で力に直し、回転を支える効果を出すために再び距離を掛けるので、分母には距離の2乗が現れます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "距離は、棒の縮みを出すときと、反力の回転への効き方を出すときの2度使います。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "A₁E₁a＋A₂E₂a",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-14"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "A₁E₁b＋A₂E₂b",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-14"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "A₁E₁a²＋A₂E₂b²",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "A₁E₁a＋A₂E₂b",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "A₁A₂E₁a²＋A₂²E₂b²",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Ⅲ",
+      "meaning": "ローマ数字",
+      "reading": "三"
+    },
+    {
+      "literal": ":",
+      "meaning": "区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "-",
+      "meaning": "識別番号・結合",
+      "reading": "の"
+    },
+    {
+      "literal": "σ₁＝−E₁LP/(A₁E₁a＋A₂E₂a)、σ₂＝−E₂LP/(A₁E₁b＋A₂E₂b)",
+      "meaning": "選択肢の式",
+      "reading": "シグマの添字一は、マイナス、イーの添字一と、大文字のエルと、ピーの積を、大文字のエーの添字一と、イーの添字一と、小文字のエーの積と、大文字のエーの添字二と、イーの添字二と、小文字のエーの積の和で割った値。シグマの添字二は、マイナス、イーの添字二と、大文字のエルと、ピーの積を、大文字のエーの添字一と、イーの添字一と、小文字のビーの積と、大文字のエーの添字二と、イーの添字二と、小文字のビーの積の和で割った値"
+    },
+    {
+      "literal": "σ₁＝−E₁LP/(A₁E₁b＋A₂E₂b)、σ₂＝−E₂LP/(A₁E₁a＋A₂E₂a)",
+      "meaning": "選択肢の式",
+      "reading": "シグマの添字一は、マイナス、イーの添字一と、大文字のエルと、ピーの積を、大文字のエーの添字一と、イーの添字一と、小文字のビーの積と、大文字のエーの添字二と、イーの添字二と、小文字のビーの積の和で割った値。シグマの添字二は、マイナス、イーの添字二と、大文字のエルと、ピーの積を、大文字のエーの添字一と、イーの添字一と、小文字のエーの積と、大文字のエーの添字二と、イーの添字二と、小文字のエーの積の和で割った値"
+    },
+    {
+      "literal": "σ₁＝−E₁aLP/(A₁E₁a²＋A₂E₂b²)、σ₂＝−E₂bLP/(A₁E₁a²＋A₂E₂b²)",
+      "meaning": "選択肢の式",
+      "reading": "シグマの添字一は、マイナス、イーの添字一と、小文字のエーと、大文字のエルと、ピーの積を、大文字のエーの添字一と、イーの添字一と、小文字のエーの二乗の積と、大文字のエーの添字二と、イーの添字二と、小文字のビーの二乗の積の和で割った値。シグマの添字二は、マイナス、イーの添字二と、小文字のビーと、大文字のエルと、ピーの積を、大文字のエーの添字一と、イーの添字一と、小文字のエーの二乗の積と、大文字のエーの添字二と、イーの添字二と、小文字のビーの二乗の積の和で割った値"
+    },
+    {
+      "literal": "σ₁＝−E₁LP/(A₁E₁a＋A₂E₂b)、σ₂＝−E₂LP/(A₁E₁a＋A₂E₂b)",
+      "meaning": "選択肢の式",
+      "reading": "シグマの添字一は、マイナス、イーの添字一と、大文字のエルと、ピーの積を、大文字のエーの添字一と、イーの添字一と、小文字のエーの積と、大文字のエーの添字二と、イーの添字二と、小文字のビーの積の和で割った値。シグマの添字二は、マイナス、イーの添字二と、大文字のエルと、ピーの積を、大文字のエーの添字一と、イーの添字一と、小文字のエーの積と、大文字のエーの添字二と、イーの添字二と、小文字のビーの積の和で割った値"
+    },
+    {
+      "literal": "σ₁＝−A₁E₁aLP/(A₁A₂E₁a²＋A₂²E₂b²)、σ₂＝−A₂E₂bLP/(A₁²E₁a²＋A₁A₂E₂b²)",
+      "meaning": "選択肢の式",
+      "reading": "シグマの添字一は、マイナス、大文字のエーの添字一と、イーの添字一と、小文字のエーと、大文字のエルと、ピーの積を、大文字のエーの添字一と、大文字のエーの添字二と、イーの添字一と、小文字のエーの二乗の積と、大文字のエーの添字二の二乗と、イーの添字二と、小文字のビーの二乗の積の和で割った値。シグマの添字二は、マイナス、大文字のエーの添字二と、イーの添字二と、小文字のビーと、大文字のエルと、ピーの積を、大文字のエーの添字一の二乗と、イーの添字一と、小文字のエーの二乗の積と、大文字のエーの添字一と、大文字のエーの添字二と、イーの添字二と、小文字のビーの二乗の積の和で割った値"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "source_url": "/images/questions/batch1/3b6b4288bcc7dc25fc69c2db564501362ba93f104b7aa601d9cc3842c5048b33.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "calc",
+      "title": "剛体板を支える2本の棒",
+      "rows": [
+        [
+          "棒の縮み",
+          "aθ、bθ"
+        ],
+        [
+          "応力",
+          "−E₁aθ/h、−E₂bθ/h"
+        ],
+        [
+          "支点のつり合い",
+          "PL = (A₁E₁a²＋A₂E₂b²)θ/h"
+        ],
+        [
+          "代入",
+          "σ₁ = −E₁aPL/D、σ₂ = −E₂bPL/D　D = A₁E₁a²＋A₂E₂b²"
+        ]
+      ],
+      "caption": "小さな回転角θを仮定、圧縮応力は負",
+      "pinned_numbers": [
+        "棒の長さh",
+        "距離a・b",
+        "荷重P",
+        "腕L"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/batch1/3b6b4288bcc7dc25fc69c2db564501362ba93f104b7aa601d9cc3842c5048b33.png"
+  ]
+}

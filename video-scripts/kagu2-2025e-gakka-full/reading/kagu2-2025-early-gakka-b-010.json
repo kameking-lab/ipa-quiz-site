@@ -1,0 +1,224 @@
+{
+  "question_id": "kagu2-2025-early-gakka-b-010",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B51-%E5%AE%B6%E5%85%B7%E8%A3%BD%E4%BD%9C%EF%BC%88%E5%AE%B6%E5%85%B7%E6%89%8B%E5%8A%A0%E5%B7%A5%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=5",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B51-%E5%AE%B6%E5%85%B7%E8%A3%BD%E4%BD%9C%EF%BC%88%E5%AE%B6%E5%85%B7%E6%89%8B%E5%8A%A0%E5%B7%A5%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "家具用金物の用途に関する記述として、適切でないものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "丁番類は、開き戸や折りたたみ戸の吊元に使用する。"
+      },
+      {
+        "label_official": "ロ",
+        "text": "引き手類は、引き出しや引き戸の手掛けに使用する。"
+      },
+      {
+        "label_official": "ハ",
+        "text": "錠(鍵)類は、他人が自由に開けては困る引き出しや扉に使用する。"
+      },
+      {
+        "label_official": "ニ",
+        "text": "ねじこみ式の棚受けだぼは、固定棚の接合に使用する。"
+      }
+    ],
+    "answer_official_label": "ニ"
+  },
+  "ask": {
+    "text": "家具用金物の用途に関する記述として、適切でないものはどれか。1つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問35。家具用金物の用途。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "択一法の問10。家具用金物の用途に関する記述として、適切でないものはどれか。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。丁番類は、開き戸や折りたたみ戸の吊元に使用する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。引き手類は、引き出しや引き戸の手掛けに使用する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。錠、鍵、類は、他人が自由に開けては困る引き出しや扉に使用する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。ねじこみ式の棚受けだぼは、固定棚の接合に使用する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "家具用金物の用途に関する記述として、適切でないものはどれか。1つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解はニです。ねじこみ式の棚受けだぼを固定棚の接合に使うという記述が不適切です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "answer_official_label",
+      "say": "ニは、ねじこみ式の棚受けだぼを固定棚の接合に使うという記述です。棚受けだぼは側板に取り付け、棚板を下から受ける小さな部品です。その上に棚板を載せて支えるので、棚と側板を固定する接合金物とは役割が違います。",
+      "transform_codes": [],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イの丁番は、扉が回る側を本体につなぎます。開き戸や折りたたみ戸が回転する支点になります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロの引き手は、指を掛けて引く部品です。引き出しや引き戸を操作するのに使います。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハの錠は、鍵などで扉や引き出しを閉じたままにする部品です。他人に勝手に開けられないようにします。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "answer_official_label",
+      "say": "棚受けだぼは棚を下から支え、丁番、引き手、錠はそれぞれ扉の動きや操作を助けます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "開き戸や折りたたみ戸の吊元",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "correct",
+      "judgement_span": "引き出しや引き戸の手掛け",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "correct",
+      "judgement_span": "自由に開けては困る引き出しや扉",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "固定棚の接合",
+      "error_span": "固定棚の接合",
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "term_list",
+      "title": "家具用金物の役割",
+      "rows": [
+        [
+          "丁番",
+          "戸を回転させる支点"
+        ],
+        [
+          "引き手",
+          "指で動かすための手掛け"
+        ],
+        [
+          "錠",
+          "勝手に開かないようにする"
+        ],
+        [
+          "棚受けだぼ",
+          "棚板を下から支える"
+        ]
+      ]
+    }
+  ]
+}

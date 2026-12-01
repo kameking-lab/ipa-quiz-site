@@ -1,0 +1,240 @@
+{
+  "question_id": "shika-ishi-2026-annual-mondai-d-q10",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-02d_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-02seitou.pdf"
+  },
+  "original": {
+    "prompt": "システマティックレビューについて正しいのはどれか。1 つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "観察研究は対象外である。"
+      },
+      {
+        "label_official": "b",
+        "text": "診療ガイドラインに使用される。"
+      },
+      {
+        "label_official": "c",
+        "text": "論文を無作為抽出して評価する。"
+      },
+      {
+        "label_official": "d",
+        "text": "倫理審査委員会の事前承認が必須である。"
+      },
+      {
+        "label_official": "e",
+        "text": "国際的な品質マネジメントシステムの基準である。"
+      }
+    ],
+    "answer_official_label": "b"
+  },
+  "ask": {
+    "text": "システマティックレビューについて正しいのはどれか。1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。システマティックレビュー。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "システマティックレビューについて正しいのはどれか。1つ選べ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー。観察研究は対象外である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー。診療ガイドラインに使用される。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー。論文を無作為抽出して評価する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー。倫理審査委員会の事前承認が必須である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー。国際的な品質マネジメントシステムの基準である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "システマティックレビューについて正しいのはどれか。1つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解はビー。診療ガイドラインに使用される。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "answer_official_label",
+      "say": "システマティックレビューは明示した問いと選択基準に従い既存研究を網羅的に収集、評価する。診療ガイドラインのエビデンス整理に用いられる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "エー。観察研究も研究課題と採用基準に応じて対象になる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[c]",
+      "say": "シー。論文は無作為抽出せず、事前に決めた検索式と適格基準で選別する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[d]",
+      "say": "ディー。既存文献のレビューに研究参加者への介入はなく、倫理審査の事前承認が一律必須ではない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[e]",
+      "say": "イー。品質マネジメントシステムの国際基準はアイエスオー9001などであり、レビューの定義ではない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "answer_official_label",
+      "say": "診療ガイドラインのエビデンス整理に用いられる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "観察研究は対象外である",
+      "error_span": "観察研究は対象外である",
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "correct",
+      "judgement_span": "診療ガイドラインに使用される",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "論文を無作為抽出して評価する",
+      "error_span": "論文を無作為抽出して評価する",
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "倫理審査委員会の事前承認が必須である",
+      "error_span": "倫理審査委員会の事前承認が必須である",
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "incorrect",
+      "judgement_span": "国際的な品質マネジメントシステムの基準である",
+      "error_span": "国際的な品質マネジメントシステムの基準である",
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ISO",
+      "meaning": "英字の読み",
+      "reading": "アイエスオー"
+    }
+  ]
+}

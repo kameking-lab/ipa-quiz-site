@@ -1,0 +1,813 @@
+{
+  "question_id": "denken2-2026-primary-machine-q02",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.shiken.or.jp/chief/upload/20260830_ch_second_q03.pdf",
+    "answer_url": "https://www.shiken.or.jp/chief/upload/20260830_ch_second_a01.pdf",
+    "question_data_path": "data/questions/denken2/native-2026-theory-machine.json"
+  },
+  "original": {
+    "prompt": "次の文章は，三相誘導電動機の星形結線の一相分簡易等価回路定数を求める試験法に関する記述である。文中の［　］に当てはまる最も適切なものを解答群の中から選べ。",
+    "conditions": [
+      "抵抗測定試験では，固定子の端子間の抵抗値を測定する。端子間の抵抗の平均値を R [Ω]，基準巻線温度を T [℃]，測定時の周囲温度を t [℃]とすると，基準巻線温度における一相分の固定子抵抗 R1 [Ω]は ［1］ となる。",
+      "無負荷試験では，回転子に負荷を接続しない状態で，定格電圧を印加した場合の端子間電圧 V [V]，相電流 I [A]，三相電力 P [W]を測定する。機械損が無視できる場合，一相分の励磁回路のコンダクタンス g0 [S]は ［2］ ，サセプタンス b0 [S]は ［3］ と求まる。",
+      "拘束試験では，回転子を拘束して回転できないようにし，相電流が定格値となるよう電圧を印加した場合の端子間電圧 V，相電流 I，三相電力 P を測定する。このとき，すべり s は ［4］ であり，励磁電流を無視すると，固定子側に換算した一相分の回転子抵抗 R2′ [Ω]は ［5］ となる。また，一相分の合成漏れリアクタンス X [Ω]は合成インピーダンス √((R1+R2′)²+X²) から算出できる。なお，巻線温度は基準巻線温度 T に達しているものとする。"
+    ],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "3P/I² − R1"
+      },
+      {
+        "label_official": "ロ",
+        "text": "(1/2)·(234.5+T)/(234.5+t)·R"
+      },
+      {
+        "label_official": "ハ",
+        "text": "s = −1"
+      },
+      {
+        "label_official": "ニ",
+        "text": "s = 1"
+      },
+      {
+        "label_official": "ホ",
+        "text": "√( (√3·I/V)² + g0² )"
+      },
+      {
+        "label_official": "ヘ",
+        "text": "(1/2)·(234.5+t)/(234.5+T)·R"
+      },
+      {
+        "label_official": "ト",
+        "text": "√( (I/V)² − g0² )"
+      },
+      {
+        "label_official": "チ",
+        "text": "P/V²"
+      },
+      {
+        "label_official": "リ",
+        "text": "s = 0"
+      },
+      {
+        "label_official": "ヌ",
+        "text": "P/(3V²)"
+      },
+      {
+        "label_official": "ル",
+        "text": "(234.5+t)/(234.5+T)·R"
+      },
+      {
+        "label_official": "ヲ",
+        "text": "√( (√3·I/V)² − g0² )"
+      },
+      {
+        "label_official": "ワ",
+        "text": "P/I² − R1"
+      },
+      {
+        "label_official": "カ",
+        "text": "P/(3I²) − R1"
+      },
+      {
+        "label_official": "ヨ",
+        "text": "3P/V²"
+      }
+    ],
+    "answer_official_label": {
+      "空欄1": "ロ",
+      "空欄2": "チ",
+      "空欄3": "ヲ",
+      "空欄4": "ニ",
+      "空欄5": "カ"
+    },
+    "answer_slots": [
+      {
+        "slot_label": "空欄1",
+        "answer_official_label": "ロ"
+      },
+      {
+        "slot_label": "空欄2",
+        "answer_official_label": "チ"
+      },
+      {
+        "slot_label": "空欄3",
+        "answer_official_label": "ヲ"
+      },
+      {
+        "slot_label": "空欄4",
+        "answer_official_label": "ニ"
+      },
+      {
+        "slot_label": "空欄5",
+        "answer_official_label": "カ"
+      }
+    ]
+  },
+  "ask": {
+    "text": "三相誘導電動機の試験について、各空欄に当てはまる最も適切なものを一つずつ選べ。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問2。三相誘導電動機の試験。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の文章は、三相誘導電動機の星形結線の一相分簡易等価回路定数を求める試験法に関する記述である。文中の空欄に当てはまる最も適切なものを解答群の中から選べ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "抵抗測定試験では、固定子の端子間の抵抗値を測定する。端子間の抵抗の平均値をアール 、単位はオーム、基準巻線温度をティー 、単位は度、測定時の周囲温度をティー 、単位は度、とすると、基準巻線温度における一相分の固定子抵抗アール1オームは空欄1 となる。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "無負荷試験では、回転子に負荷を接続しない状態で、定格電圧を印加した場合の端子間電圧ブイ 、単位はボルト、相電流アイ 、単位はアンペア、三相電力ピー 、単位はワット、を測定する。機械損が無視できる場合、一相分の励磁回路のコンダクタンスジー0 空欄エスは空欄2 、サセプタンスビー0 空欄エスは空欄3 と求まる。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "拘束試験では、回転子を拘束して回転できないようにし、相電流が定格値となるよう電圧を印加した場合の端子間電圧ブイ、相電流アイ、三相電力ピー を測定する。このとき、すべりエスは空欄4 であり、励磁電流を無視すると、固定子側に換算した一相分の回転子抵抗アール2プライム 、単位はオーム、は空欄5 となる。また、一相分の合成漏れリアクタンスエックス 、単位はオーム、は合成インピーダンス平方根かっこ、かっこ、アール1プラスアール2プライム、かっこ閉じの2乗プラスエックスの2乗、かっこ閉じから算出できる。なお、巻線温度は基準巻線温度ティー に達しているものとする。",
+      "transform_codes": [
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。3ピー割るアイの2乗マイナスアール、添字1。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。かっこ、1割る2、かっこ閉じかけるかっこ、234.5プラスティー、かっこ閉じ割るかっこ、234.5プラスティー、かっこ閉じかけるアール。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。エスイコールマイナス1。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。エスイコール 1。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s10",
+      "role": "choice",
+      "source_ref": "choices[ホ]",
+      "say": "ホ。平方根かっこ、かっこ、平方根3かけるアイ割るブイ、かっこ閉じの2乗プラスジー、添字0、の2乗 、かっこ閉じ。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "ホ"
+    },
+    {
+      "id": "s11",
+      "role": "choice",
+      "source_ref": "choices[ヘ]",
+      "say": "ヘ。かっこ、1割る2、かっこ閉じかけるかっこ、234.5プラスティー、かっこ閉じ割るかっこ、234.5プラスティー、かっこ閉じかけるアール。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "ヘ"
+    },
+    {
+      "id": "s12",
+      "role": "choice",
+      "source_ref": "choices[ト]",
+      "say": "ト。平方根かっこ、かっこ、アイ割るブイ、かっこ閉じの2乗マイナスジー、添字0、の2乗 、かっこ閉じ。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "ト"
+    },
+    {
+      "id": "s13",
+      "role": "choice",
+      "source_ref": "choices[チ]",
+      "say": "チ。ピー割るブイの2乗。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "チ"
+    },
+    {
+      "id": "s14",
+      "role": "choice",
+      "source_ref": "choices[リ]",
+      "say": "リ。エスイコール 0。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "リ"
+    },
+    {
+      "id": "s15",
+      "role": "choice",
+      "source_ref": "choices[ヌ]",
+      "say": "ヌ。ピー割るかっこ、3ブイの2乗、かっこ閉じ。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "ヌ"
+    },
+    {
+      "id": "s16",
+      "role": "choice",
+      "source_ref": "choices[ル]",
+      "say": "ル。かっこ、234.5プラスティー、かっこ閉じ割るかっこ、234.5プラスティー、かっこ閉じかけるアール。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "ル"
+    },
+    {
+      "id": "s17",
+      "role": "choice",
+      "source_ref": "choices[ヲ]",
+      "say": "ヲ。平方根かっこ、かっこ、平方根3かけるアイ割るブイ、かっこ閉じの2乗マイナスジー、添字0、の2乗 、かっこ閉じ。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "ヲ"
+    },
+    {
+      "id": "s18",
+      "role": "choice",
+      "source_ref": "choices[ワ]",
+      "say": "ワ。ピー割るアイの2乗マイナスアール、添字1。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "ワ"
+    },
+    {
+      "id": "s19",
+      "role": "choice",
+      "source_ref": "choices[カ]",
+      "say": "カ。ピー割るかっこ、3アイの2乗、かっこ閉じマイナスアール、添字1。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "カ"
+    },
+    {
+      "id": "s20",
+      "role": "choice",
+      "source_ref": "choices[ヨ]",
+      "say": "ヨ。3ピー割るブイの2乗。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "ヨ"
+    },
+    {
+      "id": "s21",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "三相誘導電動機の試験について、各空欄に当てはまる最も適切なものを一つずつ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s22",
+      "role": "reveal",
+      "source_ref": null,
+      "say": "正解は、空欄1はロ、かっこ、1割る2、かっこ閉じかけるかっこ、234.5プラスティー、かっこ閉じ割るかっこ、234.5プラスティー、かっこ閉じかけるアール。空欄2はチ、ピー割るブイの2乗。空欄3はヲ、平方根かっこ、かっこ、平方根3かけるアイ割るブイ、かっこ閉じの2乗マイナスジー、添字0、の2乗 、かっこ閉じ。空欄4はニ、エスイコール 1。空欄5はカ、ピー割るかっこ、3アイの2乗、かっこ閉じマイナスアール、添字1です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s23",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "空欄1。星形結線では端子間に2相分の巻線が直列に入るため、端子間抵抗の平均値アールは一相分の2倍です。測定時の温度ティー 、単位は度、の一相分抵抗アール割る2 を、基準巻線温度ティー 、単位は度、の値に換算します。銅線の抵抗はかっこ、234.5プラス温度、かっこ閉じに比例するので、換算にはかっこ、234.5プラスティー、かっこ閉じ割るかっこ、234.5プラスティー、かっこ閉じを掛けます。",
+      "transform_codes": [
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s24",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "空欄2。機械損を無視した無負荷試験では、入力電力ピー は励磁コンダクタンスジー0 で消費される鉄損とみなせます。一相分の電圧は線間電圧ブイの 1割る平方根3 倍です。三相分の電力ピー は一相分の3倍です。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "チ"
+    },
+    {
+      "id": "s25",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "空欄3。励磁アドミタンスワイ0 は相電流を相電圧で割った値で、ワイ0の2乗イコールジー0の2乗プラスビー0の2乗の関係があります。ビー0 はこの式から求めます。相電圧がブイ割る平方根3 であることに注意してください。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "ヲ"
+    },
+    {
+      "id": "s26",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "空欄4。拘束試験では回転子を拘束して回転させないため、回転子速度は 0 です。すべりはエスイコールかっこ、エヌエスマイナスエヌ、かっこ閉じ割るエヌエスで、エヌイコール 0 ならエスイコール 1 になります。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s27",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "空欄5。励磁電流を無視すると、拘束試験の入力電力は一相分の合成抵抗アール1 プラスアール2プライムでの銅損の三相分に等しくなります。そこから固定子抵抗アール1 を引けばアール2プライムが得られます。相電流アイは一相分の電流なので、そのまま使います。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "カ"
+    },
+    {
+      "id": "s28",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "無負荷試験と拘束試験では、等価回路の異なる定数を求めます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "3P/I² − R1",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s23",
+        "s24",
+        "s25",
+        "s26",
+        "s27"
+      ]
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "correct",
+      "judgement_span": "(1/2)·(234.5+T)/(234.5+t)·R",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s23"
+      ]
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "s = −1",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s23",
+        "s24",
+        "s25",
+        "s26",
+        "s27"
+      ]
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "correct",
+      "judgement_span": "s = 1",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s26"
+      ]
+    },
+    {
+      "choice_label": "ホ",
+      "verdict": "incorrect",
+      "judgement_span": "√( (√3·I/V)² + g0² )",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s23",
+        "s24",
+        "s25",
+        "s26",
+        "s27"
+      ]
+    },
+    {
+      "choice_label": "ヘ",
+      "verdict": "incorrect",
+      "judgement_span": "(1/2)·(234.5+t)/(234.5+T)·R",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s23",
+        "s24",
+        "s25",
+        "s26",
+        "s27"
+      ]
+    },
+    {
+      "choice_label": "ト",
+      "verdict": "incorrect",
+      "judgement_span": "√( (I/V)² − g0² )",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s23",
+        "s24",
+        "s25",
+        "s26",
+        "s27"
+      ]
+    },
+    {
+      "choice_label": "チ",
+      "verdict": "correct",
+      "judgement_span": "P/V²",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s24"
+      ]
+    },
+    {
+      "choice_label": "リ",
+      "verdict": "incorrect",
+      "judgement_span": "s = 0",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s23",
+        "s24",
+        "s25",
+        "s26",
+        "s27"
+      ]
+    },
+    {
+      "choice_label": "ヌ",
+      "verdict": "incorrect",
+      "judgement_span": "P/(3V²)",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s23",
+        "s24",
+        "s25",
+        "s26",
+        "s27"
+      ]
+    },
+    {
+      "choice_label": "ル",
+      "verdict": "incorrect",
+      "judgement_span": "(234.5+t)/(234.5+T)·R",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s23",
+        "s24",
+        "s25",
+        "s26",
+        "s27"
+      ]
+    },
+    {
+      "choice_label": "ヲ",
+      "verdict": "correct",
+      "judgement_span": "√( (√3·I/V)² − g0² )",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s25"
+      ]
+    },
+    {
+      "choice_label": "ワ",
+      "verdict": "incorrect",
+      "judgement_span": "P/I² − R1",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s23",
+        "s24",
+        "s25",
+        "s26",
+        "s27"
+      ]
+    },
+    {
+      "choice_label": "カ",
+      "verdict": "correct",
+      "judgement_span": "P/(3I²) − R1",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s27"
+      ]
+    },
+    {
+      "choice_label": "ヨ",
+      "verdict": "incorrect",
+      "judgement_span": "3P/V²",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s23",
+        "s24",
+        "s25",
+        "s26",
+        "s27"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "'",
+      "meaning": "プライム",
+      "reading": "プライム"
+    },
+    {
+      "literal": "(1割る2)",
+      "meaning": "式の範囲",
+      "reading": "かっこ、1割る2、かっこ閉じ"
+    },
+    {
+      "literal": "(234.5プラスティー)",
+      "meaning": "式の範囲",
+      "reading": "かっこ、234.5プラスティー、かっこ閉じ"
+    },
+    {
+      "literal": "(234.5プラス温度)",
+      "meaning": "式の範囲",
+      "reading": "かっこ、234.5プラス温度、かっこ閉じ"
+    },
+    {
+      "literal": "(3アイの2乗)",
+      "meaning": "式の範囲",
+      "reading": "かっこ、3アイの2乗、かっこ閉じ"
+    },
+    {
+      "literal": "(3ブイの2乗)",
+      "meaning": "式の範囲",
+      "reading": "かっこ、3ブイの2乗、かっこ閉じ"
+    },
+    {
+      "literal": "(アイ割るブイ)",
+      "meaning": "式の範囲",
+      "reading": "かっこ、アイ割るブイ、かっこ閉じ"
+    },
+    {
+      "literal": "(アール1プラスアール2プライム)",
+      "meaning": "式の範囲",
+      "reading": "かっこ、アール1プラスアール2プライム、かっこ閉じ"
+    },
+    {
+      "literal": "(エヌエス マイナス エヌ)",
+      "meaning": "式の範囲",
+      "reading": "かっこ、エヌエス マイナス エヌ、かっこ閉じ"
+    },
+    {
+      "literal": "(平方根3かけるアイ割るブイ)",
+      "meaning": "式の範囲",
+      "reading": "かっこ、平方根3かけるアイ割るブイ、かっこ閉じ"
+    },
+    {
+      "literal": "+",
+      "meaning": "式・表記の記号",
+      "reading": "プラス"
+    },
+    {
+      "literal": "/",
+      "meaning": "式・表記の記号",
+      "reading": "割る"
+    },
+    {
+      "literal": "=",
+      "meaning": "式・表記の記号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "A",
+      "meaning": "単位",
+      "reading": "、単位はアンペア、"
+    },
+    {
+      "literal": "I",
+      "meaning": "英字・変数",
+      "reading": "アイ"
+    },
+    {
+      "literal": "N",
+      "meaning": "英字・変数",
+      "reading": "エヌ"
+    },
+    {
+      "literal": "Ns",
+      "meaning": "英字・変数",
+      "reading": "エヌエス"
+    },
+    {
+      "literal": "P",
+      "meaning": "英字・変数",
+      "reading": "ピー"
+    },
+    {
+      "literal": "R",
+      "meaning": "英字・変数",
+      "reading": "アール"
+    },
+    {
+      "literal": "T",
+      "meaning": "英字・変数",
+      "reading": "ティー"
+    },
+    {
+      "literal": "V",
+      "meaning": "英字・変数",
+      "reading": "ブイ"
+    },
+    {
+      "literal": "W",
+      "meaning": "単位",
+      "reading": "、単位はワット、"
+    },
+    {
+      "literal": "X",
+      "meaning": "英字・変数",
+      "reading": "エックス"
+    },
+    {
+      "literal": "[S]",
+      "meaning": "空欄のラベル",
+      "reading": "空欄エス"
+    },
+    {
+      "literal": "b",
+      "meaning": "英字・変数",
+      "reading": "ビー"
+    },
+    {
+      "literal": "g",
+      "meaning": "英字・変数",
+      "reading": "ジー"
+    },
+    {
+      "literal": "s",
+      "meaning": "英字・変数",
+      "reading": "エス"
+    },
+    {
+      "literal": "t",
+      "meaning": "英字・変数",
+      "reading": "ティー"
+    },
+    {
+      "literal": "y",
+      "meaning": "英字・変数",
+      "reading": "ワイ"
+    },
+    {
+      "literal": "²",
+      "meaning": "指数",
+      "reading": "の2乗"
+    },
+    {
+      "literal": "·",
+      "meaning": "式・表記の記号",
+      "reading": "かける"
+    },
+    {
+      "literal": "Ω",
+      "meaning": "単位",
+      "reading": "、単位はオーム、"
+    },
+    {
+      "literal": "℃",
+      "meaning": "単位",
+      "reading": "、単位は度、"
+    },
+    {
+      "literal": "−",
+      "meaning": "式・表記の記号",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "√",
+      "meaning": "式・表記の記号",
+      "reading": "平方根"
+    },
+    {
+      "literal": "［1］",
+      "meaning": "空欄のラベル",
+      "reading": "空欄1"
+    },
+    {
+      "literal": "［2］",
+      "meaning": "空欄のラベル",
+      "reading": "空欄2"
+    },
+    {
+      "literal": "［3］",
+      "meaning": "空欄のラベル",
+      "reading": "空欄3"
+    },
+    {
+      "literal": "［4］",
+      "meaning": "空欄のラベル",
+      "reading": "空欄4"
+    },
+    {
+      "literal": "［5］",
+      "meaning": "空欄のラベル",
+      "reading": "空欄5"
+    },
+    {
+      "literal": "［　］",
+      "meaning": "空欄",
+      "reading": "空欄"
+    }
+  ]
+}

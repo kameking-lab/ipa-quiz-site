@@ -1,0 +1,354 @@
+{
+  "question_id": "jidosha-2025-second-1-small-written-q15",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2025/20260322_1k_0.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2025/20260322_kai.pdf",
+    "question_data_path": "data/questions/automotive/reviewed.json"
+  },
+  "original": {
+    "prompt": "パージ・コントロール・ソレノイド・バルブなどに用いられている図1の駆動信号電圧特性をもつ図2のプランジャ式ソレノイド・バルブ回路に関する記述として、適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "駆動条件時、V3が0Vの場合は、駆動信号線の短絡（地絡）、ソレノイド・バルブの短絡（地絡）、駆動アース線の断線、エンジンECUの不良が考えられる。"
+      },
+      {
+        "label_official": "2",
+        "text": "IG・ONの駆動停止条件時、V1に12Vが発生せず、V3に作動診断信号電圧（5V安定化電源電圧）が発生する場合は、駆動信号線の断線、ソレノイド・バルブの断線、駆動アース線の断線が考えられる。"
+      },
+      {
+        "label_official": "3",
+        "text": "駆動条件時、V2に12Vが発生するにも関わらずソレノイド・バルブが作動しない場合は、ソレノイド・バルブの断線、駆動アース線の断線が考えられるが、ソレノイド・バルブの接触抵抗などの増大は考えられない。"
+      },
+      {
+        "label_official": "4",
+        "text": "駆動条件時、V4が0Vよりも高い場合は、ソレノイド・バルブの断線が考えられるが、ソレノイド・バルブのアース系統の異常（断線、接触抵抗などの増大）は考えられない。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "ソレノイドバルブの駆動について、適切なものを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問15。ソレノイドバルブの駆動。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": null,
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "パージ、コントロール、ソレノイド、バルブなどに用いられている図1の駆動信号電圧特性をもつ図2のプランジャ式ソレノイド、バルブ回路に関する記述として、適切なものは次のうちどれか。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "図1は測定点ブイ1の駆動電圧で、イグニッションがオンで駆動停止のときは12ボルト、駆動条件では0ボルトです。図2のブイ1は電源と駆動信号線の間、ブイ2はバルブの両端、ブイ3は駆動信号線の対地電圧、ブイ4は駆動アース線の対地電圧です。",
+      "transform_codes": [
+        "figure",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。駆動条件時、ブイ3が0ボルトの場合は、駆動信号線の短絡、地絡、ソレノイド、バルブの短絡、地絡、駆動アース線の断線、エンジンイーシーユーの不良が考えられる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。アイジー、オンの駆動停止条件時、ブイ1に12ボルトが発生せず、ブイ3に作動診断信号電圧、5ボルト安定化電源電圧、が発生する場合は、駆動信号線の断線、ソレノイド、バルブの断線、駆動アース線の断線が考えられる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。駆動条件時、ブイ2に12ボルトが発生するにも関わらずソレノイド、バルブが作動しない場合は、ソレノイド、バルブの断線、駆動アース線の断線が考えられるが、ソレノイド、バルブの接触抵抗などの増大は考えられない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。駆動条件時、ブイ4が0ボルトよりも高い場合は、ソレノイド、バルブの断線が考えられるが、ソレノイド、バルブのアース系統の異常、断線、接触抵抗などの増大、は考えられない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ソレノイドバルブの駆動について、適切なものを一つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": null,
+      "say": "正解は2番です。停止条件でブイ3が5ボルトなら、駆動側の断線が候補です。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の「ブイ1に12ボルトが出ず、ブイ3が5ボルトなら負荷側の断線を疑う」が妥当です。電源は12ボルト、診断に使う安定した電源は5ボルトです。負荷側の道が切れると、出力点には診断用の5ボルトが現れます。ブイ1は電源と出力点の差なので、12から5を引いた約7ボルトです。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の「駆動中のブイ3がゼロならアース線の断線も候補」は違います。戻りの道が切れれば、その側の電圧が上がる場合があります。",
+      "transform_codes": [
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の「接触抵抗が増えることは考えられない」は誤りです。電圧が示されても、必要な電流が流れないと弁は動けません。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の「ブイ4がゼロを超えてもアース側の異常は考えられない」は違います。戻り側の抵抗が増すと、そこに電圧が生じます。",
+      "transform_codes": [
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "診断用の5ボルトと、駆動用の12ボルトを分け、測る点の差を調べます。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "V3が0Vの場合",
+      "error_span": "V3が0Vの場合",
+      "reason_mode": "brief",
+      "covered_by": [
+        "s12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "駆動信号線の断線、ソレノイド・バルブの断線、駆動アース線の断線",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "接触抵抗などの増大は考えられない",
+      "error_span": "接触抵抗などの増大は考えられない",
+      "reason_mode": "brief",
+      "covered_by": [
+        "s13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "アース系統の異常（断線、接触抵抗などの増大）は考えられない",
+      "error_span": "アース系統の異常（断線、接触抵抗などの増大）は考えられない",
+      "reason_mode": "brief",
+      "covered_by": [
+        "s14"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "=",
+      "meaning": "式・表記の記号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "ECU",
+      "meaning": "英字・変数",
+      "reading": "イーシーユー"
+    },
+    {
+      "literal": "IG",
+      "meaning": "英字・変数",
+      "reading": "アイジー"
+    },
+    {
+      "literal": "ON",
+      "meaning": "略号",
+      "reading": "オン"
+    },
+    {
+      "literal": "V",
+      "meaning": "単位",
+      "reading": "ボルト"
+    },
+    {
+      "literal": "V1",
+      "meaning": "略号",
+      "reading": "ブイ1"
+    },
+    {
+      "literal": "V2",
+      "meaning": "略号",
+      "reading": "ブイ2"
+    },
+    {
+      "literal": "V3",
+      "meaning": "略号",
+      "reading": "ブイ3"
+    },
+    {
+      "literal": "V4",
+      "meaning": "略号",
+      "reading": "ブイ4"
+    },
+    {
+      "literal": "−",
+      "meaning": "番号の区切り",
+      "reading": "の"
+    },
+    {
+      "literal": "・",
+      "meaning": "式・表記の記号",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "calc",
+      "title": "駆動停止中に負荷側が断線",
+      "rows": [
+        [
+          "出力点 V3",
+          "診断用の約5 V"
+        ],
+        [
+          "端子間 V1",
+          "12 − 5 ≈ 7 V"
+        ],
+        [
+          "候補",
+          "駆動信号線・コイル・駆動アース線の断線"
+        ]
+      ],
+      "caption": "12 V電源の消失を意味しない",
+      "progressive": true,
+      "pinned_numbers": [
+        "IGオン・駆動停止",
+        "駆動電源12 V",
+        "診断電源5 V"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/refs/heads/cx/rev34-20261201/video-scripts/jidosha-1-small-written-2025s-gakka-full/figures/q15.png"
+  ],
+  "figure_regions": [
+    [
+      0.005,
+      0.345,
+      0.45,
+      0.998
+    ],
+    [
+      0.48,
+      0.005,
+      0.996,
+      0.94
+    ]
+  ]
+}

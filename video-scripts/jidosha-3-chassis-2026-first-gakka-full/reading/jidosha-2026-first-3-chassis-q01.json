@@ -1,0 +1,274 @@
+{
+  "question_id": "jidosha-2026-first-3-chassis-q01",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_3c.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_kai.pdf",
+    "question_data_path": "data/questions/automotive/reviewed.json"
+  },
+  "original": {
+    "prompt": "図に示すクラッチ・ディスクのAの部品名称として、適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "クラッチ・フェーシング"
+      },
+      {
+        "label_official": "2",
+        "text": "クラッチ・プレート"
+      },
+      {
+        "label_official": "3",
+        "text": "クッション・プレート"
+      },
+      {
+        "label_official": "4",
+        "text": "フリクション・プレート"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "クラッチディスクについて、適切なものを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問1。クラッチディスク。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": null,
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図に示すクラッチ、ディスクのエーの部品名称として、適切なものは次のうちどれか。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "クラッチディスクを軸方向に分解した図です。エーは、中央の金属板を両側から挟むドーナツ形の二枚の部品を指しています。",
+      "transform_codes": [
+        "figure",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。クラッチ、フェーシング。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。クラッチ、プレート。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。クッション、プレート。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。フリクション、プレート。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "クラッチディスクについて、適切なものを一つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": null,
+      "say": "正解は1番。ディスクの両面に付くクラッチ・フェーシングです。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番のクラッチ・フェーシングは、ディスクの両面に付く輪状の摩擦材です。エンジン側の回転する面に押し付けられると、こすれ合う力で回転を変速機へ伝えます。エーが指す、外周に近い輪がこの部品です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番のクラッチ・プレートは板状の部品の呼び名で、指されている輪状の摩擦材とは役割が違います。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番のクッション・プレートは、摩擦材を支え、つながるときの衝撃を和らげる板です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番のフリクション・プレートは、湿式の多板クラッチなどで使う板の名称です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "クラッチ・フェーシングは、回転を摩擦で伝えるため、ディスクの両面に付く材料です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "クラッチ・フェーシング",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "クラッチ・プレート",
+      "error_span": "クラッチ・プレート",
+      "reason_mode": "brief",
+      "covered_by": [
+        "s12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "クッション・プレート",
+      "error_span": "クッション・プレート",
+      "reason_mode": "brief",
+      "covered_by": [
+        "s13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "フリクション・プレート",
+      "error_span": "フリクション・プレート",
+      "reason_mode": "brief",
+      "covered_by": [
+        "s14"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "英字・変数",
+      "reading": "エー"
+    },
+    {
+      "literal": "・",
+      "meaning": "式・表記の記号",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "table",
+      "title": "クラッチディスクの摩擦材",
+      "rows": [
+        [
+          "位置",
+          "ディスク両面の外周側"
+        ],
+        [
+          "形",
+          "輪状"
+        ],
+        [
+          "働き",
+          "摩擦で回転を伝える"
+        ]
+      ],
+      "caption": "Aはクラッチ・フェーシング"
+    }
+  ],
+  "imageUrls": [
+    "https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/refs/heads/cx/rev34-20261201/video-scripts/jidosha-3-chassis-2026-first-gakka-full/figures/q01.png"
+  ]
+}

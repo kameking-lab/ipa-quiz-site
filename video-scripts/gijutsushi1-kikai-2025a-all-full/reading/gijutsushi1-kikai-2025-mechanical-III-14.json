@@ -1,0 +1,317 @@
+{
+  "question_id": "gijutsushi1-kikai-2025-mechanical-III-14",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.engineer.or.jp/c_topics/011/attached/attach_11457_3.pdf",
+    "answer_url": "https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf"
+  },
+  "original": {
+    "prompt": "次の伝達関数で表される制御系の入力信号を単位ステップ関数 u(t) としたとき、出力信号 f(t) として、最も適切なものはどれか。ただし、eは自然対数の底とする。\nF(s)＝6/(s²＋5s＋6)",
+    "conditions": [
+      "参考：ラプラス変換表 δ(t)↔1、u(t)↔1/s、e^(at)↔1/(s−a)、sinωt↔ω/(s²＋ω²)、cosωt↔s/(s²＋ω²)、e^(at)g(t)↔G(s−a)"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "6e^((5/2)t)sin(t/2)"
+      },
+      {
+        "label_official": "2",
+        "text": "6(e^(−2t)−e^(−3t))"
+      },
+      {
+        "label_official": "3",
+        "text": "−3e^(−2t)＋9e^(−3t)"
+      },
+      {
+        "label_official": "4",
+        "text": "1＋6(e^(−2t)−e^(−3t))"
+      },
+      {
+        "label_official": "5",
+        "text": "1−3e^(−2t)＋2e^(−3t)"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "この伝達関数に単位ステップを入れたときの出力として、最も適切なものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問三の十四。ステップ入力に対する出力。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の伝達関数で表す制御系に、単位ステップ関数ユーを入力したとき、出力信号エフとして最も適切なものはどれか。イーは自然対数の底とします。伝達関数は、六を、エスの二乗に五エスと六を足した値で割ったものです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "参考のラプラス変換表を読みます。デルタ関数は一に対応します。単位ステップ関数は、エス分の一に対応します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エーとティーの積を指数とするイーのべきは、一をエス引くエーで割った値に対応します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-5",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "オメガとティーの積のサインは、オメガを、エスの二乗とオメガの二乗の和で割った値に対応します。オメガとティーの積のコサインは、同じ和でエスを割った値に対応します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-6",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エーとティーの積を指数とするイーのべきに、時間の関数、小文字のジーを掛けた値は、エスからエーを引いたものを引数とする大文字のジーに対応します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番、六と、イーの、五を、二で割った値と、ティーの積を指数とするべきと、ティーを、二で割った値のサインの積。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番、六と、イーの、マイナス、二と、ティーの積を指数とするべきから、イーの、マイナス、三と、ティーの積を指数とするべきを引いた値の積。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番、マイナス、三と、イーの、マイナス、二と、ティーの積を指数とするべきの積と、九と、イーの、マイナス、三と、ティーの積を指数とするべきの積の和。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-10",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番、一と、六と、イーの、マイナス、二と、ティーの積を指数とするべきから、イーの、マイナス、三と、ティーの積を指数とするべきを引いた値の積の和。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-11",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "五番、一から、三と、イーの、マイナス、二と、ティーの積を指数とするべきの積を引いた値と、二と、イーの、マイナス、三と、ティーの積を指数とするべきの積の和。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-12",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この伝達関数に単位ステップを入れたときの出力として、最も適切なものはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-13",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。単位ステップは、時刻ゼロから入力が1になり、そのまま続く信号です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番では一定の1から、イーのマイナス2ティー乗の3倍を引き、イーのマイナス3ティー乗の2倍を足します。ステップの変換は1割るエスです。これを伝達関数に掛けると、分母はエス、エス足す2、エス足す3の積です。3つの分数に分け、変換表を逆に使うと、1と2つの減衰する項になります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "時刻ゼロで1引く3足す2はゼロです。時間が十分たつと指数関数の項が消え、1になります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "sin(t/2)",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-14"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "6(e^(−2t)−e^(−3t))",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-14"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "9e^(−3t)",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "1＋6",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "1−3e^(−2t)＋2e^(−3t)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "6e^((5/2)t)sin(t/2)",
+      "meaning": "選択肢の式",
+      "reading": "六と、イーの、五を、二で割った値と、ティーの積を指数とするべきと、ティーを、二で割った値のサインの積"
+    },
+    {
+      "literal": "6(e^(−2t)−e^(−3t))",
+      "meaning": "選択肢の式",
+      "reading": "六と、イーの、マイナス、二と、ティーの積を指数とするべきから、イーの、マイナス、三と、ティーの積を指数とするべきを引いた値の積"
+    },
+    {
+      "literal": "−3e^(−2t)＋9e^(−3t)",
+      "meaning": "選択肢の式",
+      "reading": "マイナス、三と、イーの、マイナス、二と、ティーの積を指数とするべきの積と、九と、イーの、マイナス、三と、ティーの積を指数とするべきの積の和"
+    },
+    {
+      "literal": "1＋6(e^(−2t)−e^(−3t))",
+      "meaning": "選択肢の式",
+      "reading": "一と、六と、イーの、マイナス、二と、ティーの積を指数とするべきから、イーの、マイナス、三と、ティーの積を指数とするべきを引いた値の積の和"
+    },
+    {
+      "literal": "1−3e^(−2t)＋2e^(−3t)",
+      "meaning": "選択肢の式",
+      "reading": "一から、三と、イーの、マイナス、二と、ティーの積を指数とするべきの積を引いた値と、二と、イーの、マイナス、三と、ティーの積を指数とするべきの積の和"
+    },
+    {
+      "literal": "次の伝達関数で表される制御系の入力信号を単位ステップ関数 u(t) としたとき、出力信号 f(t) として、最も適切なものはどれか。ただし、eは自然対数の底とする。\nF(s)＝6/(s²＋5s＋6)\n参考：ラプラス変換表 δ(t)↔1、u(t)↔1/s、e^(at)↔1/(s−a)、sinωt↔ω/(s²＋ω²)、cosωt↔s/(s²＋ω²)、e^(at)g(t)↔G(s−a)",
+      "meaning": "設問の式・変数・条件",
+      "reading": "次の伝達関数で表す制御系に、単位ステップ関数ユーを入力したとき、出力信号エフとして最も適切なものはどれか。イーは自然対数の底とします。伝達関数は、六を、エスの二乗に五エスと六を足した値で割ったものです。\n参考のラプラス変換表を読みます。デルタ関数は一に対応します。単位ステップ関数は、エス分の一に対応します。\nエーとティーの積を指数とするイーのべきは、一をエス引くエーで割った値に対応します。\nオメガとティーの積のサインは、オメガを、エスの二乗とオメガの二乗の和で割った値に対応します。オメガとティーの積のコサインは、同じ和でエスを割った値に対応します。\nエーとティーの積を指数とするイーのべきに、時間の関数、小文字のジーを掛けた値は、エスからエーを引いたものを引数とする大文字のジーに対応します。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "calc",
+      "title": "単位ステップへの出力を求める",
+      "rows": [
+        [
+          "出力の変換",
+          "6/[s(s＋2)(s＋3)]"
+        ],
+        [
+          "部分分数",
+          "1/s − 3/(s＋2) ＋ 2/(s＋3)"
+        ],
+        [
+          "逆変換",
+          "f(t) = 1 − 3e⁻²ᵗ ＋ 2e⁻³ᵗ"
+        ],
+        [
+          "検算",
+          "f(0) = 0、十分時間がたつと1"
+        ]
+      ],
+      "caption": "変換表で各分数を時間の式へ戻す",
+      "pinned_numbers": [
+        "入力1/s",
+        "伝達関数6/(s²＋5s＋6)"
+      ],
+      "progressive": true
+    }
+  ]
+}

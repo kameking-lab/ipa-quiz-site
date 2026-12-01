@@ -1,0 +1,325 @@
+{
+  "question_id": "jidosha-2025-second-1-small-written-q35",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2025/20260322_1k_0.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2025/20260322_kai.pdf",
+    "question_data_path": "data/questions/automotive/reviewed.json"
+  },
+  "original": {
+    "prompt": "エンジン警告灯が点灯している自動車における、図1の信号電圧波形を示す図2のISCV回路のアイドル回転速度時の故障診断に関する記述として、不適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "端子②の電圧波形が12V一定の場合、信号線の断線は考えられないが、コネクタⒶの端子①と端子②間の接触抵抗の増大、エンジンECUの不良は考えられる。"
+      },
+      {
+        "label_official": "2",
+        "text": "端子②の電圧波形が12V一定の場合、信号線の短絡（地絡）は考えられないが、ISCVの電源線の断線、アース線の断線は考えられる。"
+      },
+      {
+        "label_official": "3",
+        "text": "端子②の電圧波形が0V一定で、コネクタⒶを外しても0V一定で変化がない場合、ISCVの電源線の断線、信号線の短絡（地絡）、ISCVの不良が考えられる。"
+      },
+      {
+        "label_official": "4",
+        "text": "端子②の電圧波形が0V一定で、コネクタⒶを外すと12V一定に変化した場合、信号線の短絡（地絡）、ISCVの不良は考えられないが、エンジンECUの不良は考えられる。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "アイドル回転制御の波形について、不適切なものを一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問35。アイドル回転制御の波形。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": null,
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エンジン警告灯が点灯している自動車における、図1の信号電圧波形を示す図2のアイエスシーブイ回路のアイドル回転速度時の故障診断に関する記述として、不適切なものは次のうちどれか。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "図1はアイドル時に端子2とボデーの間で測った正常波形で、信号は0ボルトと12ボルトを往復します。図2ではエンジンイーシーユー側のコネクタエーの2番端子から、アイエスシーブイ側のコネクタビーの5番端子へ信号線が伸び、アイエスシーブイ側には別に電源線とアース線があります。",
+      "transform_codes": [
+        "figure",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。端子2番、の電圧波形が12ボルト一定の場合、信号線の断線は考えられないが、コネクタエーの端子1番、と端子2番、間の接触抵抗の増大、エンジンイーシーユーの不良は考えられる。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。端子2番、の電圧波形が12ボルト一定の場合、信号線の短絡、地絡、は考えられないが、アイエスシーブイの電源線の断線、アース線の断線は考えられる。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。端子2番、の電圧波形が0ボルト一定で、コネクタエーを外しても0ボルト一定で変化がない場合、アイエスシーブイの電源線の断線、信号線の短絡、地絡、アイエスシーブイの不良が考えられる。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。端子2番、の電圧波形が0ボルト一定で、コネクタエーを外すと12ボルト一定に変化した場合、信号線の短絡、地絡、アイエスシーブイの不良は考えられないが、エンジンイーシーユーの不良は考えられる。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "アイドル回転制御の波形について、不適切なものを一つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": null,
+      "say": "正解は2番です。端子2が12ボルトで一定なら、弁の電源線の断線とは合いません。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の「端子2が12ボルトでも電源線の断線が考えられる」は誤りです。端子2まで12ボルトが届くには、弁の側から電源がつながっている必要があります。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の「12ボルトのままならコネクタの抵抗増大や制御装置を疑う」は妥当です。制御装置が電圧を下げようとしても、その経路が十分に働きません。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の「制御装置を外してもゼロのまま」は、弁側に原因が残ると考えられます。給電の断線、配線の地絡、弁内部が候補です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の「外したら12ボルトに戻る」なら、つないだ制御装置の側が端子を低く引いていたと考えます。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "コネクタを外す前後で電圧を比べ、電源が来る側と電圧を下げる側を区別します。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "端子①と端子②間の接触抵抗の増大",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ISCVの電源線の断線",
+      "error_span": "ISCVの電源線の断線",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "コネクタⒶを外しても0V一定",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "コネクタⒶを外すと12V一定に変化",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s14"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "英字・変数",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字・変数",
+      "reading": "ビー"
+    },
+    {
+      "literal": "ECU",
+      "meaning": "英字・変数",
+      "reading": "イーシーユー"
+    },
+    {
+      "literal": "ISCV",
+      "meaning": "英字・変数",
+      "reading": "アイエスシーブイ"
+    },
+    {
+      "literal": "V",
+      "meaning": "単位",
+      "reading": "ボルト"
+    },
+    {
+      "literal": "①",
+      "meaning": "記述の番号",
+      "reading": "1番、"
+    },
+    {
+      "literal": "②",
+      "meaning": "記述の番号",
+      "reading": "2番、"
+    },
+    {
+      "literal": "・",
+      "meaning": "式・表記の記号",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "table",
+      "title": "ISCVの端子2の読み方",
+      "rows": [
+        [
+          "12 Vで固定",
+          "弁側から給電されている"
+        ],
+        [
+          "切離し後も0 V",
+          "弁・電源・信号線を確認"
+        ],
+        [
+          "切離し後12 V",
+          "ECU側の引き下げを疑う"
+        ]
+      ],
+      "caption": "切り離しによる変化で原因を分ける"
+    }
+  ],
+  "imageUrls": [
+    "https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/refs/heads/cx/rev34-20261201/video-scripts/jidosha-1-small-written-2025s-gakka-full/figures/q35.png"
+  ],
+  "figure_regions": [
+    [
+      0.125,
+      0.005,
+      0.9,
+      0.47
+    ],
+    [
+      0.005,
+      0.5,
+      0.997,
+      0.997
+    ]
+  ]
+}

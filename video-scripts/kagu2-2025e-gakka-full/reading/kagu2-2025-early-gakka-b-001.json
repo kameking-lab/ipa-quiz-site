@@ -1,0 +1,224 @@
+{
+  "question_id": "kagu2-2025-early-gakka-b-001",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B51-%E5%AE%B6%E5%85%B7%E8%A3%BD%E4%BD%9C%EF%BC%88%E5%AE%B6%E5%85%B7%E6%89%8B%E5%8A%A0%E5%B7%A5%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=4",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B51-%E5%AE%B6%E5%85%B7%E8%A3%BD%E4%BD%9C%EF%BC%88%E5%AE%B6%E5%85%B7%E6%89%8B%E5%8A%A0%E5%B7%A5%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "椅子に関する記述として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "事務用椅子は、座面が前方に傾けてある。"
+      },
+      {
+        "label_official": "ロ",
+        "text": "休息用椅子は、座が硬い材料で作られている。"
+      },
+      {
+        "label_official": "ハ",
+        "text": "事務用椅子の座面の高さは、一般に、床から50cmとする。"
+      },
+      {
+        "label_official": "ニ",
+        "text": "休息用椅子は、軽作業用椅子よりも背もたれの傾きを大きくする。"
+      }
+    ],
+    "answer_official_label": "ニ"
+  },
+  "ask": {
+    "text": "椅子に関する記述として、適切なものはどれか。1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問26。椅子の構造と用途。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "択一法の問1。椅子に関する記述として、適切なものはどれか。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。事務用椅子は、座面が前方に傾けてある。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。休息用椅子は、座が硬い材料で作られている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。事務用椅子の座面の高さは、一般に、床から50センチメートルとする。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。休息用椅子は、軽作業用椅子よりも背もたれの傾きを大きくする。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "椅子に関する記述として、適切なものはどれか。1つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解はニです。休息用の椅子は、軽作業用より背もたれの傾きを大きくします。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "answer_official_label",
+      "say": "ニは、休むための椅子の背もたれを、軽作業用より後ろに傾けるという記述です。軽い作業では体を起こして手を動かします。休息するときは上半身を背もたれに預けられると楽です。その姿勢の違いが背もたれの角度に現れます。",
+      "transform_codes": [],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、事務用の座面を前へ傾けてあるとしています。事務用の座面の角度は作業姿勢などに応じて決めるので、前傾で統一されません。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロは、休息用は座を硬い材料で作るとしています。体を支えてくつろげるよう、柔らかいクッションなどを用いるものもあります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハは事務用の座面高を一般に50センチメートルとしています。座面は足が床に届くよう体格や調整範囲に合わせるので、この値を一般の高さとするのは適切ではありません。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "answer_official_label",
+      "say": "手を動かす椅子では体を起こし、休む椅子では背中を預ける姿勢を考えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "座面が前方に傾けてある",
+      "error_span": "座面が前方に傾けてある",
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "硬い材料",
+      "error_span": "硬い材料",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "床から50cm",
+      "error_span": "床から50cm",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "correct",
+      "judgement_span": "背もたれの傾きを大きく",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "cm",
+      "meaning": "数値の単位",
+      "reading": "センチメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "椅子を使う姿勢",
+      "rows": [
+        [
+          "軽作業",
+          "身体を起こして手を動かす"
+        ],
+        [
+          "休息",
+          "背もたれを後ろに傾けて身体を預ける"
+        ]
+      ]
+    }
+  ]
+}

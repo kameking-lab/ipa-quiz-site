@@ -1,0 +1,238 @@
+{
+  "question_id": "jidosha-2026-first-3-chassis-q19",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_3c.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_kai.pdf",
+    "question_data_path": "data/questions/automotive/reviewed.json"
+  },
+  "original": {
+    "prompt": "冷房装置（クーラ）のエキスパンション・バルブの働きに関する記述として、適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "冷媒を低温・高圧のガスにする。"
+      },
+      {
+        "label_official": "2",
+        "text": "冷媒を高温・高圧のガスにする。"
+      },
+      {
+        "label_official": "3",
+        "text": "冷媒を低温・低圧の霧状にする。"
+      },
+      {
+        "label_official": "4",
+        "text": "冷媒を高温・高圧の液体にする。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "冷房装置の膨張弁について、適切なものを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問19。冷房装置の膨張弁。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "冷房装置、クーラ、のエキスパンション、バルブの働きに関する記述として、適切なものは次のうちどれか。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。冷媒を低温、高圧のガスにする。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。冷媒を高温、高圧のガスにする。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。冷媒を低温、低圧の霧状にする。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。冷媒を高温、高圧の液体にする。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "冷房装置の膨張弁について、適切なものを一つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": null,
+      "say": "正解は3番。膨張弁で冷媒を低温・低圧の霧状にします。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、膨張弁の後の冷媒が低温で低圧の霧になる、という記述です。冷媒は熱を運ぶ液体や気体です。高い圧力の液が狭い弁を通ると、圧力が下がります。一部が気体になり、細かな液が混じる冷たい霧状になります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の低温という向きは合いますが、膨張弁で下がるのは温度と圧力の両方です。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の高温・高圧のガスは、冷媒を圧縮するコンプレッサの出口側の状態です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の高圧の液体は、圧縮後のガスを冷やすコンデンサの出口側で得ます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "冷媒は、膨張弁で圧力が下がって低温の霧状になります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "低温・高圧のガス",
+      "error_span": "低温・高圧のガス",
+      "reason_mode": "brief",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "高温・高圧のガス",
+      "error_span": "高温・高圧のガス",
+      "reason_mode": "brief",
+      "covered_by": [
+        "s11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "低温・低圧の霧状",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s09"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "高温・高圧の液体",
+      "error_span": "高温・高圧の液体",
+      "reason_mode": "brief",
+      "covered_by": [
+        "s12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "式・表記の記号",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "timeline",
+      "title": "冷房装置の冷媒の変化",
+      "rows": [
+        [
+          "圧縮機",
+          "高温高圧の気体"
+        ],
+        [
+          "コンデンサ",
+          "放熱して高圧の液になる"
+        ],
+        [
+          "膨張弁",
+          "圧力を下げて低温の霧になる"
+        ]
+      ],
+      "caption": "冷媒の圧力を下げるのが膨張弁"
+    }
+  ]
+}

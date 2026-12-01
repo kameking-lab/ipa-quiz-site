@@ -1,0 +1,230 @@
+{
+  "question_id": "sekou-kenchiku2-2026-late-gakka-q45",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.fcip-shiken.jp/pdf/r08_2kg_mondai.pdf",
+    "answer_url": "https://www.fcip-shiken.jp/pdf/r08_2kg_mondai.pdf#page=27",
+    "law_reference_date": "2026-01-01",
+    "question_data_path": "data/questions/sekou-kenchiku2/2026-late.json"
+  },
+  "original": {
+    "prompt": "建設業の許可に関する記述として，「建設業法」上，誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "建築工事業で一般建設業の許可を受けている者が，建築工事業で特定建設業の許可を受けた場合，一般建設業の許可は効力を失う。"
+      },
+      {
+        "label_official": "2",
+        "text": "建築工事業で特定建設業の許可を受けている者は，土木工事業で一般建設業の許可を受けることができる。"
+      },
+      {
+        "label_official": "3",
+        "text": "建設業を営もうとするすべての者は，建設業の許可を受けなければならない。"
+      },
+      {
+        "label_official": "4",
+        "text": "建設業者は，許可を受けた建設業に係る建設工事を請け負う場合においては，当該建設工事に附帯する他の建設業に係る建設工事を請け負うことができる。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "建設業法上、建設業の許可について誤っているものを一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問45。建設業の許可。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建設業の許可に関する記述として、建設業法、上、誤っているものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。建築工事業で一般建設業の許可を受けている者が、建築工事業で特定建設業の許可を受けた場合、一般建設業の許可は効力を失う。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。建築工事業で特定建設業の許可を受けている者は、土木工事業で一般建設業の許可を受けることができる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。建設業を営もうとするすべての者は、建設業の許可を受けなければならない。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。建設業者は、許可を受けた建設業に係る建設工事を請け負う場合においては、当該建設工事に附帯する他の建設業に係る建設工事を請け負うことができる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建設業法上、建設業の許可について誤っているものを一つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": null,
+      "say": "正解は3番です。軽微な工事だけを請け負う場合には許可の例外があります。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の「建設業を営むすべての者に許可が必要」は誤りです。法令で軽微とされる工事だけを請け負う人や会社は、許可を受けなくても営業できます。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の「特定の許可を得ると一般の許可が効力を失う」は、同じ建築工事業について正しいです。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の「建築工事業は特定、土木工事業は一般」も可能です。許可は工事の業種ごとに扱います。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の「許可された工事に附帯する他業種の工事も請け負える」も正しいです。附帯する工事とは、本体工事に付随する工事です。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "許可の要否、業種、特定と一般の区分を順に見ます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "一般建設業の許可は効力を失う",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "土木工事業で一般建設業の許可",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "すべての者は，建設業の許可を受けなければならない",
+      "error_span": "すべての者は，建設業の許可を受けなければならない",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s09"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "附帯する他の建設業に係る建設工事",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s12"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "建設業法に基づく判定",
+      "source": "https://laws.e-gov.go.jp/law/324AC0000000100?occasion_date=20260101"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "table",
+      "title": "建設業の許可",
+      "rows": [
+        [
+          "軽微な工事のみ",
+          "許可の例外"
+        ],
+        [
+          "同じ業種で特定を取得",
+          "その業種の一般は失効"
+        ],
+        [
+          "別の業種",
+          "別に許可を取得できる"
+        ]
+      ],
+      "caption": "許可は業種ごと"
+    }
+  ]
+}

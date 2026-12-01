@@ -1,0 +1,330 @@
+{
+  "question_id": "radio21-maritime-comm4-2026-08-kogaku-a06",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kakomon-ai.jp/exam-library/nichimu/maritime4/2026-08/kaijyo-tu-4-kogaku.pdf",
+    "answer_url": "https://www.kakomon-ai.jp/exam-library/nichimu/maritime4/2026-08/kaijyo-tu-4-kogaku-kaito.pdf",
+    "question_data_path": "data/questions/maritime4/two-sittings.json"
+  },
+  "original": {
+    "prompt": "周波数3〔kHz〕の変調信号で150〔MHz〕の搬送波を変調指数2で周波数変調（FM）したときの最大周波数偏移の値として、正しいものを番号から選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "3〔kHz〕"
+      },
+      {
+        "label_official": "2",
+        "text": "4〔kHz〕"
+      },
+      {
+        "label_official": "3",
+        "text": "6〔kHz〕"
+      },
+      {
+        "label_official": "4",
+        "text": "8〔kHz〕"
+      },
+      {
+        "label_official": "5",
+        "text": "10〔kHz〕"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "最大周波数偏移として正しい値を一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問11。周波数変調。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "周波数3キロヘルツの変調信号で150メガヘルツの搬送波を変調指数2で周波数変調、エフエム、したときの最大周波数偏移の値として、正しいものを番号から選べ。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。3キロヘルツ。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。4キロヘルツ。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。6キロヘルツ。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。8キロヘルツ。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。10キロヘルツ。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "最大周波数偏移として正しい値を一つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": null,
+      "say": "正解は3番、6キロヘルツです。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の「6キロヘルツ」を求めます。条件は搬送波150メガヘルツ、変調信号3キロヘルツ、変調指数2です。最大周波数偏移は、搬送波の中心から最もずれた幅です。変調指数は、最大のずれを変調信号の周波数で割った値です。逆に計算し、3キロヘルツに2をかけて6キロヘルツです。",
+      "transform_codes": [
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の「3キロヘルツ」は音などで変調するときの信号の周波数です。最大のずれはその2倍です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の「4キロヘルツ」なら変調指数は4割る3です。条件の2にはなりません。",
+      "transform_codes": [
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の「8キロヘルツ」なら、3キロヘルツの2倍を超えます。",
+      "transform_codes": [
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の「10キロヘルツ」も、3キロヘルツの2倍である6より大きすぎます。",
+      "transform_codes": [
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "搬送波は中心の周波数です。最大のずれは変調信号の周波数に指数をかけて出します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "3〔kHz〕",
+      "error_span": "3〔kHz〕",
+      "reason_mode": "brief",
+      "covered_by": [
+        "s11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "4〔kHz〕",
+      "error_span": "4〔kHz〕",
+      "reason_mode": "brief",
+      "covered_by": [
+        "s12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "6〔kHz〕",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "8〔kHz〕",
+      "error_span": "8〔kHz〕",
+      "reason_mode": "brief",
+      "covered_by": [
+        "s13"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "10〔kHz〕",
+      "error_span": "10〔kHz〕",
+      "reason_mode": "brief",
+      "covered_by": [
+        "s14"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "/",
+      "meaning": "式・表記の記号",
+      "reading": "割る"
+    },
+    {
+      "literal": "=",
+      "meaning": "式・表記の記号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "FM",
+      "meaning": "英字・変数",
+      "reading": "エフエム"
+    },
+    {
+      "literal": "MHz",
+      "meaning": "単位",
+      "reading": "メガヘルツ"
+    },
+    {
+      "literal": "f",
+      "meaning": "英字・変数",
+      "reading": "エフ"
+    },
+    {
+      "literal": "fm",
+      "meaning": "英字・変数",
+      "reading": "エフエム"
+    },
+    {
+      "literal": "kHz",
+      "meaning": "単位",
+      "reading": "キロヘルツ"
+    },
+    {
+      "literal": "×",
+      "meaning": "式・表記の記号",
+      "reading": "かける"
+    },
+    {
+      "literal": "Δ",
+      "meaning": "式の記号",
+      "reading": "デルタ"
+    },
+    {
+      "literal": "β",
+      "meaning": "式の記号",
+      "reading": "ベータ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "calc",
+      "title": "FMの最大周波数偏移",
+      "rows": [
+        [
+          "変調指数",
+          "β = Δf ÷ fₘ"
+        ],
+        [
+          "式を変形",
+          "Δf = β × fₘ"
+        ],
+        [
+          "代入",
+          "2 × 3 kHz = 6 kHz"
+        ]
+      ],
+      "caption": "中心の150 MHzは偏移の計算に使わない",
+      "progressive": true,
+      "pinned_numbers": [
+        "搬送波 150 MHz",
+        "変調信号 fₘ = 3 kHz",
+        "変調指数 β = 2"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,244 @@
+{
+  "question_id": "tatami1-2025-early-gakka-b-014",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B67-%E7%95%B3%E8%A3%BD%E4%BD%9C%EF%BC%88%E7%95%B3%E8%A3%BD%E4%BD%9C%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=6",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B67-%E7%95%B3%E8%A3%BD%E4%BD%9C%EF%BC%88%E7%95%B3%E8%A3%BD%E4%BD%9C%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "文中の（ ）内に当てはまる数値として、適切なものはどれか。\n板入れ畳の場合、平刺し縫いの最後（手先）の針の位置は、框端から（ ）のところが適切である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "3分（約9mm）"
+      },
+      {
+        "label_official": "ロ",
+        "text": "4分（約12mm）"
+      },
+      {
+        "label_official": "ハ",
+        "text": "5分（約15mm）"
+      },
+      {
+        "label_official": "ニ",
+        "text": "6分（約18mm）"
+      }
+    ],
+    "answer_official_label": "ニ"
+  },
+  "ask": {
+    "text": "文中の空欄内に当てはまる数値として、適切なものはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問39。平刺しの最後の針位置。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "文中の空欄内に当てはまる数値として、適切なものはどれか。板入れ畳の場合、平刺し縫いの最後、手先、の針の位置は、框端から空欄のところが適切である。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。3分、約9ミリメートル。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。4分、約12ミリメートル。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。5分、約15ミリメートル。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。6分、約18ミリメートル。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "文中の空欄内に当てはまる数値として、適切なものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[ニ]",
+      "say": "正解はニ。板入れ畳の平刺しの最後の針は、框端から6分です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニの6分、約18ミリメートルが、板入れ畳の最後の針の位置です。框は畳の短い辺です。平刺しの長い縫い目は短い辺の端まで延ばさず、框端から6分あけたところで終えます。",
+      "transform_codes": [],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イの3分は約9ミリメートルで、框端からの距離が必要な6分の半分です。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハの5分は約15ミリメートルで、最後の針が適切な6分の位置より1分だけ端に近くなります。",
+      "transform_codes": [],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "12-summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "最後の針は、板入れ畳の短い辺の端を起点に6分取ります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "3分（約9mm）",
+      "error_span": "3分（約9mm）",
+      "reason_mode": "brief",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "4分（約12mm）",
+      "error_span": "4分（約12mm）",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "5分（約15mm）",
+      "error_span": "5分（約15mm）",
+      "reason_mode": "brief",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "correct",
+      "judgement_span": "6分（約18mm）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "09-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "（ ）",
+      "meaning": "空欄",
+      "reading": "空欄"
+    },
+    {
+      "literal": "（手先）",
+      "meaning": "括弧内の注記",
+      "reading": "、手先、"
+    },
+    {
+      "literal": "イ",
+      "meaning": "公式選択肢のラベル",
+      "reading": "イ"
+    },
+    {
+      "literal": "mm",
+      "meaning": "単位",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "（約9ミリメートル）",
+      "meaning": "括弧内の注記",
+      "reading": "、約9ミリメートル、"
+    },
+    {
+      "literal": "ロ",
+      "meaning": "公式選択肢のラベル",
+      "reading": "ロ"
+    },
+    {
+      "literal": "（約12ミリメートル）",
+      "meaning": "括弧内の注記",
+      "reading": "、約12ミリメートル、"
+    },
+    {
+      "literal": "ハ",
+      "meaning": "公式選択肢のラベル",
+      "reading": "ハ"
+    },
+    {
+      "literal": "（約15ミリメートル）",
+      "meaning": "括弧内の注記",
+      "reading": "、約15ミリメートル、"
+    },
+    {
+      "literal": "ニ",
+      "meaning": "公式選択肢のラベル",
+      "reading": "ニ"
+    },
+    {
+      "literal": "（約18ミリメートル）",
+      "meaning": "括弧内の注記",
+      "reading": "、約18ミリメートル、"
+    }
+  ],
+  "visuals": []
+}

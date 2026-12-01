@@ -1,0 +1,226 @@
+{
+  "question_id": "jidosha-2026-first-3-chassis-q14",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_3c.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_kai.pdf",
+    "question_data_path": "data/questions/automotive/reviewed.json"
+  },
+  "original": {
+    "prompt": "ドラム式油圧ブレーキに関する記述として、不適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ブレーキ・ドラムは、一般に鋳鉄製が用いられる。"
+      },
+      {
+        "label_official": "2",
+        "text": "自己倍力作用とは、制動時にシューがドラムに食い込もうとして制動力が増大する作用である。"
+      },
+      {
+        "label_official": "3",
+        "text": "リーディング・トレーリング・シュー式では、前進、後退時とも、ほぼ等しい制動力が得られる。"
+      },
+      {
+        "label_official": "4",
+        "text": "フェード現象とは、過熱によりブレーキ液の一部が気泡になって、ブレーキの効きが悪くなる現象をいう。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "ドラム式油圧ブレーキについて、不適切なものを一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問14。ドラム式油圧ブレーキ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ドラム式油圧ブレーキに関する記述として、不適切なものは次のうちどれか。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ブレーキ、ドラムは、一般に鋳鉄製が用いられる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。自己倍力作用とは、制動時にシューがドラムに食い込もうとして制動力が増大する作用である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。リーディング、トレーリング、シュー式では、前進、後退時とも、ほぼ等しい制動力が得られる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。フェード現象とは、過熱によりブレーキ液の一部が気泡になって、ブレーキの効きが悪くなる現象をいう。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ドラム式油圧ブレーキについて、不適切なものを一つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": null,
+      "say": "正解は4番。ブレーキ液の気泡による効きの低下は、ベーパ・ロックです。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、熱でブレーキ液に気泡ができる現象をフェードとしています。気泡は押すと縮むので、ペダルの力が伝わりにくくなります。これがベーパ・ロックです。フェードは、熱くなった摩擦材が滑りやすくなり、効きが落ちる現象です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番のドラムはシューが接触する円筒の部品で、一般に鋳鉄を使います。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の自己倍力は、回るドラムがシューを引き込む向きに力をかけ、制動を強める働きです。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は回る向きが逆になると効くシューの役割が交代するので、両方向でほぼ同じ制動力になります。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "フェードは摩擦材の効きの低下、ベーパ・ロックは液の気泡による力の伝わりにくさです。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "一般に鋳鉄製",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "シューがドラムに食い込もうとして制動力が増大",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "前進、後退時とも、ほぼ等しい制動力",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ブレーキ液の一部が気泡になって",
+      "error_span": "ブレーキ液の一部が気泡になって",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s09"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "式・表記の記号",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "熱でブレーキが効きにくくなる理由",
+      "rows": [
+        [
+          "フェード",
+          "摩擦材が熱くなり摩擦が下がる"
+        ],
+        [
+          "ベーパ・ロック",
+          "液の気泡が縮み力が伝わりにくい"
+        ]
+      ],
+      "caption": "どこが過熱したかで区別"
+    }
+  ]
+}

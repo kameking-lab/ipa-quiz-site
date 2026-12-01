@@ -1,0 +1,284 @@
+{
+  "question_id": "jidosha-2025-second-1-small-written-q39",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2025/20260322_1k_0.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2025/20260322_kai.pdf",
+    "question_data_path": "data/questions/automotive/reviewed.json"
+  },
+  "original": {
+    "prompt": "図のヘッドライト回路において、ヒューズ②を外した状態でライティングスイッチ（SW）をヘッドライトON、ディマスイッチをHIにした場合の左右ヘッドライト（HI、LOバルブ）の点灯状況に関する記述として、適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "左LO：ぼんやり点灯／左HI：ぼんやり点灯／右LO：ぼんやり点灯／右HI：点灯"
+      },
+      {
+        "label_official": "2",
+        "text": "左LO：消灯／左HI：消灯／右LO：ぼんやり点灯／右HI：点灯"
+      },
+      {
+        "label_official": "3",
+        "text": "左LO：ぼんやり点灯／左HI：ぼんやり点灯／右LO：消灯／右HI：ぼんやり点灯"
+      },
+      {
+        "label_official": "4",
+        "text": "左LO：点灯／左HI：点灯／右LO：点灯／右HI：ぼんやり点灯"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "ヘッドライトの点灯回路について、適切なものを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問39。ヘッドライトの点灯回路。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": null,
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図のヘッドライト回路において、ヒューズ2番、を外した状態でライティングスイッチ、エスダブリュー、をヘッドライトオン、ディマスイッチをハイにした場合の左右ヘッドライト、ハイ、ローバルブ、の点灯状況に関する記述として、適切なものは次のうちどれか。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "左右それぞれのヘッドライトにはハイとローのバルブがあり、同じ側の二つは給電端子を共有します。左側にはヒューズ2、右側にはヒューズ3から給電され、左右のハイ同士、ロー同士はそれぞれディマスイッチにつながります。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。左ローはぼんやり点灯、左ハイはぼんやり点灯、右ローはぼんやり点灯、右ハイは点灯。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。左ローは消灯、左ハイは消灯、右ローはぼんやり点灯、右ハイは点灯。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。左ローはぼんやり点灯、左ハイはぼんやり点灯、右ローは消灯、右ハイはぼんやり点灯。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。左ローは点灯、左ハイは点灯、右ローは点灯、右ハイはぼんやり点灯。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ヘッドライトの点灯回路について、適切なものを一つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": null,
+      "say": "正解は1番です。右のハイは普通に点灯し、残り3本はぼんやり光ります。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の「右ハイだけ普通に点灯し、残りはぼんやり点灯」が妥当です。ヒューズ2を外したので、左側への通常の給電はありません。右ハイには、電源からアースへ進む通常の道があります。別の道では、右ロー、左ロー、左ハイの電球を順に通ります。電圧が複数の電球に分かれるため、ぼんやり光ります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の「左はハイもローも消える」は違います。右ローを通った小さい電流が左側にも流れます。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の「右ローは消え、右ハイがぼんやり」は逆です。右ハイは通常どおり給電され、右ローには回り込む電流が流れます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の「左の2本が普通に点灯」は違います。ヒューズを外した左側には、回り込む小さい電流だけが流れます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "普通に光る道と、複数の電球を通って弱く光る道を別々にたどります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "左LO：ぼんやり点灯／左HI：ぼんやり点灯／右LO：ぼんやり点灯／右HI：点灯",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "左LO：消灯／左HI：消灯",
+      "error_span": "左LO：消灯／左HI：消灯",
+      "reason_mode": "brief",
+      "covered_by": [
+        "s12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "右LO：消灯／右HI：ぼんやり点灯",
+      "error_span": "右LO：消灯／右HI：ぼんやり点灯",
+      "reason_mode": "brief",
+      "covered_by": [
+        "s13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "左LO：点灯／左HI：点灯",
+      "error_span": "左LO：点灯／左HI：点灯",
+      "reason_mode": "brief",
+      "covered_by": [
+        "s14"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "/",
+      "meaning": "式・表記の記号",
+      "reading": "割る"
+    },
+    {
+      "literal": "HI",
+      "meaning": "略号",
+      "reading": "ハイ"
+    },
+    {
+      "literal": "LO",
+      "meaning": "略号",
+      "reading": "ロー"
+    },
+    {
+      "literal": "ON",
+      "meaning": "略号",
+      "reading": "オン"
+    },
+    {
+      "literal": "SW",
+      "meaning": "英字・変数",
+      "reading": "エスダブリュー"
+    },
+    {
+      "literal": "②",
+      "meaning": "記述の番号",
+      "reading": "2番、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "compare",
+      "title": "ヒューズ2を外してハイにしたとき",
+      "rows": [
+        [
+          "通常の経路",
+          "右HIが点灯"
+        ],
+        [
+          "電球を3本通る経路",
+          "右LO・左LO・左HIがぼんやり点灯"
+        ]
+      ],
+      "caption": "ヒューズ以外の閉じた経路を探す"
+    }
+  ],
+  "imageUrls": [
+    "https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/refs/heads/cx/rev34-20261201/video-scripts/jidosha-1-small-written-2025s-gakka-full/figures/q39.png"
+  ]
+}

@@ -1,0 +1,252 @@
+{
+  "question_id": "jidosha-2025-second-electrical-q20",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2025/20260322_el.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2025/20260322_kai.pdf",
+    "question_data_path": "data/questions/automotive/reviewed.json"
+  },
+  "original": {
+    "prompt": "外部診断器による故障診断に関する記述として、不適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ダイアグノーシスコードは、ISO、SAEの規格に準拠した表示となっており、全世界の車両の異常系統が基本的に統一されている。"
+      },
+      {
+        "label_official": "2",
+        "text": "車載の警告灯の点滅によるダイアグノーシスコードが2桁表示程度であったものが、4桁表示に変更されたことで、従来より異常箇所の絞り込みが容易になっている。"
+      },
+      {
+        "label_official": "3",
+        "text": "外部診断器により、ECUで記憶しているフリーズフレームデータを読み取ることで、異常検出時の車両状態を推測することができるので、再現テストを効率よく行うことができる。"
+      },
+      {
+        "label_official": "4",
+        "text": "外部診断器でコード消去を行った場合は、ダイアグノーシスコード、フリーズフレームデータ、学習値が消去される。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "外部診断器について、不適切なものを一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問20。外部診断器。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "外部診断器による故障診断に関する記述として、不適切なものは次のうちどれか。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ダイアグノーシスコードは、アイエスオー、エスエーイーの規格に準拠した表示となっており、全世界の車両の異常系統が基本的に統一されている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。車載の警告灯の点滅によるダイアグノーシスコードが2桁表示程度であったものが、4桁表示に変更されたことで、従来より異常箇所の絞り込みが容易になっている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。外部診断器により、イーシーユーで記憶しているフリーズフレームデータを読み取ることで、異常検出時の車両状態を推測することができるので、再現テストを効率よく行うことができる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。外部診断器でコード消去を行った場合は、ダイアグノーシスコード、フリーズフレームデータ、学習値が消去される。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "外部診断器について、不適切なものを一つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": null,
+      "say": "正解は4番。故障コードを消すと学習値まで消えるという説明が不適切です。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、外部の診断器で故障コードと記録を消す操作に、学習値の消去も含めています。学習値は、制御装置が運転に合わせて覚えた補正値です。故障記録と用途が違うため、学習値を消すには別の機能や手順を使う場合があります。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の共通化された故障コードでは、規格に基づく番号で異常の系統を識別できます。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、番号でより細かい区分を表せるようになり、異常箇所を絞り込みやすくなった説明です。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番のフリーズフレームは、異常を検出したときの車の状態を写し取った記録で、再現試験の条件を考える手がかりです。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "故障コードや異常時の記録と、制御装置が学習した補正値は、別の種類のデータです。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "ISO、SAEの規格に準拠",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "4桁表示に変更",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "フリーズフレームデータを読み取る",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "フリーズフレームデータ、学習値が消去される",
+      "error_span": "フリーズフレームデータ、学習値が消去される",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s09"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "DTC",
+      "meaning": "英字・変数",
+      "reading": "ディーティーシー"
+    },
+    {
+      "literal": "ECU",
+      "meaning": "英字・変数",
+      "reading": "イーシーユー"
+    },
+    {
+      "literal": "ISO",
+      "meaning": "英字・変数",
+      "reading": "アイエスオー"
+    },
+    {
+      "literal": "SAE",
+      "meaning": "英字・変数",
+      "reading": "エスエーイー"
+    },
+    {
+      "literal": "・",
+      "meaning": "式・表記の記号",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "table",
+      "title": "外部診断器で扱うデータ",
+      "rows": [
+        [
+          "故障コード",
+          "異常の系統を表す"
+        ],
+        [
+          "フリーズフレーム",
+          "検出時の車両状態"
+        ],
+        [
+          "学習値",
+          "運転に合わせて記憶した補正値"
+        ]
+      ],
+      "caption": "学習値の消去には別手順の場合がある"
+    }
+  ]
+}

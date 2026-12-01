@@ -1,0 +1,333 @@
+{
+  "question_id": "jidosha-2025-second-electrical-q30",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2025/20260322_el.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2025/20260322_kai.pdf",
+    "question_data_path": "data/questions/automotive/reviewed.json"
+  },
+  "original": {
+    "prompt": "図に示すワイパ回路において、Aの箇所が断線した場合の作動に関して、不適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ウォッシャモータが作動しない。"
+      },
+      {
+        "label_official": "2",
+        "text": "ウォッシャ連動でワイパが作動しない。"
+      },
+      {
+        "label_official": "3",
+        "text": "Loポジションでは、ワイパが低速で作動する。"
+      },
+      {
+        "label_official": "4",
+        "text": "INTポジションでは、ワイパが間欠で作動する。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "ワイパとウォッシャ回路について、不適切なものを一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問30。ワイパとウォッシャ回路。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": null,
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図に示すワイパ回路において、エーの箇所が断線した場合の作動に関して、不適切なものは次のうちどれか。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "ウォッシャモータとワイパモータは12ボルト電源につながります。エーはウォッシャモータとスイッチを結ぶ線から分岐し、ワイパリレーの5番端子に入る線です。",
+      "transform_codes": [
+        "figure",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "figure_overview",
+      "source_ref": "figure2",
+      "say": "ウォッシャスイッチはオンのときに端子ダブリューとアース端子イーが導通し、オフのときは導通しません。ワイパスイッチはオフで端子エスとプラス1、間欠ではイーと間欠及びエスとプラス1、低速ではプラス1とプラスビー、高速ではプラス2とプラスビーが導通します。",
+      "transform_codes": [
+        "figure",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ウォッシャモータが作動しない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ウォッシャ連動でワイパが作動しない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ローポジションでは、ワイパが低速で作動する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。間欠ポジションでは、ワイパが間欠で作動する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ワイパとウォッシャ回路について、不適切なものを一つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s11",
+      "role": "reveal",
+      "source_ref": null,
+      "say": "正解は1番。エーが断線しても、ウォッシャモータ自体は作動します。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、エーが切れると洗浄液を出すモータが止まるとしています。エーはウォッシャの操作をワイパの制御回路へ知らせる枝です。モータに電気を流す線は、この枝の手前で別に通っています。そのため液を出すモータは動きます。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の連動ワイパは、ウォッシャ操作の信号がエーから届かないので作動しません。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番のローは、スイッチでワイパの低速側に電気を送る別の経路です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の間欠作動は、ワイパのスイッチによる指令で、エーのウォッシャ信号とは別です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "エーで失われるのは液を出したという連動信号で、モータへ電気を送る回路は残ります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ウォッシャモータが作動しない",
+      "error_span": "ウォッシャモータが作動しない",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "ウォッシャ連動でワイパが作動しない",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s13"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "Loポジションでは、ワイパが低速",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s14"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "INTポジションでは、ワイパが間欠",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s15"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    },
+    {
+      "id": "figure2",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": ""
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "英字・変数",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字・変数",
+      "reading": "ビー"
+    },
+    {
+      "literal": "E",
+      "meaning": "英字・変数",
+      "reading": "イー"
+    },
+    {
+      "literal": "IC",
+      "meaning": "英字・変数",
+      "reading": "アイシー"
+    },
+    {
+      "literal": "INT",
+      "meaning": "略号",
+      "reading": "間欠"
+    },
+    {
+      "literal": "Lo",
+      "meaning": "略号",
+      "reading": "ロー"
+    },
+    {
+      "literal": "S",
+      "meaning": "英字・変数",
+      "reading": "エス"
+    },
+    {
+      "literal": "W",
+      "meaning": "英字・変数",
+      "reading": "ダブリュー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s12",
+      "kind": "compare",
+      "title": "Aの断線で止まる働き",
+      "rows": [
+        [
+          "ウォッシャモータ",
+          "別の通電経路で作動"
+        ],
+        [
+          "ウォッシャ連動ワイパ",
+          "信号が届かず作動しない"
+        ],
+        [
+          "Lo・INT",
+          "スイッチの別系統で作動"
+        ]
+      ],
+      "caption": "モータ電源と連動信号を区別"
+    }
+  ],
+  "imageUrls": [
+    "https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/refs/heads/cx/rev34-20261201/video-scripts/jidosha-electrical-2025s-gakka-full/figures/q30.png"
+  ],
+  "figure_regions": [
+    [
+      0.01,
+      0.01,
+      0.64,
+      0.99
+    ],
+    [
+      0.49,
+      0.04,
+      0.99,
+      0.995
+    ]
+  ]
+}

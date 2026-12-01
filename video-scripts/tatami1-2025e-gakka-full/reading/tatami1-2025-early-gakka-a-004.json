@@ -1,0 +1,169 @@
+{
+  "question_id": "tatami1-2025-early-gakka-a-004",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B67-%E7%95%B3%E8%A3%BD%E4%BD%9C%EF%BC%88%E7%95%B3%E8%A3%BD%E4%BD%9C%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B67-%E7%95%B3%E8%A3%BD%E4%BD%9C%EF%BC%88%E7%95%B3%E8%A3%BD%E4%BD%9C%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "日本産業規格（JIS）によれば、ポリスチレンフォームサンドイッチ稲わら畳床の性能における局部圧縮量は、5mm以下とされている。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "日本産業規格に照らし、記述は正しいですか、誤っていますか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問4。畳床の局部圧縮量。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "日本産業規格、ジス、によれば、ポリスチレンフォームサンドイッチ稲わら畳床の性能における局部圧縮量は、5ミリメートル以下とされている。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "05-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "日本産業規格に照らし、記述は正しいですか、誤っていますか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "06-reveal",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる。この畳床の局部圧縮量は5ミリメートル以下です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "07-reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "局部圧縮量を5ミリメートル以下とする記述が合っています。対象は、稲わらの間に発泡材を挟んだ畳床です。局部圧縮量は、狭い部分を押したときにどれだけ沈むかを表します。畳床全体の曲がりを調べる、たわみ量とは測り方が違います。",
+      "transform_codes": [],
+      "choice_label": "○"
+    },
+    {
+      "id": "08-summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "5ミリメートル以下は、この畳床の部分的な沈み込みに対する基準です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "局部圧縮量は、5mm以下",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "07-reason"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "日本産業規格（JIS）によれば、ポリスチレンフォームサンドイッチ稲わら畳床の性能における局部圧縮量は、5mm以下とされている。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "07-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mm",
+      "meaning": "単位",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "（JIS）",
+      "meaning": "括弧内の注記",
+      "reading": "、JIS、"
+    },
+    {
+      "literal": "JIS",
+      "meaning": "英字の読み",
+      "reading": "ジス"
+    },
+    {
+      "literal": "○",
+      "meaning": "公式選択肢のラベル",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "公式選択肢のラベル",
+      "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "07-reason",
+      "kind": "compare",
+      "title": "畳床の変形を測る項目",
+      "rows": [
+        [
+          "局部圧縮量",
+          "狭い範囲のへこみ・5 mm以下"
+        ],
+        [
+          "たわみ量",
+          "荷重を受けた畳床の曲がり"
+        ]
+      ],
+      "caption": "5 mm以下は局部圧縮量の基準"
+    }
+  ]
+}

@@ -1,0 +1,227 @@
+{
+  "question_id": "jidosha-2026-first-3-chassis-q07",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_3c.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_kai.pdf",
+    "question_data_path": "data/questions/automotive/reviewed.json"
+  },
+  "original": {
+    "prompt": "FR車に用いられているファイナル・ギヤに関する記述として、不適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ドライブ・ピニオンには、ヘリカル・ギヤが用いられている。"
+      },
+      {
+        "label_official": "2",
+        "text": "リング・ギヤの歯数をドライブ・ピニオンの歯数で除した値を終減速比（最終減速比）という。"
+      },
+      {
+        "label_official": "3",
+        "text": "ドライブ・ピニオンのプレロードの調整方法には、塑性スペーサを用いているものもある。"
+      },
+      {
+        "label_official": "4",
+        "text": "ドライブ・ピニオンとリング・ギヤのバックラッシュは、ダイヤル・ゲージを用いて測定する。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "ファイナルギヤについて、不適切なものを一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問7。ファイナルギヤ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エフアール車に用いられているファイナル、ギヤに関する記述として、不適切なものは次のうちどれか。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ドライブ、ピニオンには、ヘリカル、ギヤが用いられている。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。リング、ギヤの歯数をドライブ、ピニオンの歯数で除した値を終減速比、最終減速比、という。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ドライブ、ピニオンのプレロードの調整方法には、塑性スペーサを用いているものもある。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ドライブ、ピニオンとリング、ギヤのバックラッシュは、ダイヤル、ゲージを用いて測定する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ファイナルギヤについて、不適切なものを一つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": null,
+      "say": "正解は1番。エフアール車のドライブ・ピニオンをヘリカル・ギヤとした点が不適切です。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、後輪を駆動する車の最終減速機にヘリカル・ギヤを使うとしています。ヘリカルは、並行な軸で使う斜めの歯の歯車です。ここでは進行方向に沿った軸から後輪の軸へ、向きを変えて回転を伝えます。ハイポイド・ギヤなどを使います。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の終減速比は、受ける側のリング・ギヤの歯数を、力を入れる小歯車の歯数で割ります。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の塑性スペーサは、つぶした量で、軸受にあらかじめ加える力を調整する部品です。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番のバックラッシュは歯がかみ合う間の小さなすき間で、細かな動きを読むダイヤル・ゲージで測ります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "最終減速機では、軸の向きを変える歯車と、歯数で決まる減速比を区別します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ドライブ・ピニオンには、ヘリカル・ギヤ",
+      "error_span": "ドライブ・ピニオンには、ヘリカル・ギヤ",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s09"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "リング・ギヤの歯数をドライブ・ピニオンの歯数で除した値",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "塑性スペーサを用いている",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "バックラッシュは、ダイヤル・ゲージ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "/",
+      "meaning": "式・表記の記号",
+      "reading": "割る"
+    },
+    {
+      "literal": "FR",
+      "meaning": "英字・変数",
+      "reading": "エフアール"
+    },
+    {
+      "literal": "・",
+      "meaning": "式・表記の記号",
+      "reading": "、"
+    }
+  ],
+  "visuals": []
+}

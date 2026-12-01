@@ -1,0 +1,273 @@
+{
+  "question_id": "jidosha-2025-second-1-small-written-q17",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2025/20260322_1k_0.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2025/20260322_kai.pdf",
+    "question_data_path": "data/questions/automotive/reviewed.json"
+  },
+  "original": {
+    "prompt": "SRSエア・バッグ・システムに関して述べた（イ）から（ハ）の文章の正誤の組み合わせとして、適切なものは(1)から(4)のうちどれか。（イ）システムの点検には、最小レンジの通電電流値が100mA以下のデジタル・サーキット・テスタを使用する必要があり、誤って通電電流値が100mAを超えるテスタを使用すると、回路の故障又はエア・バッグ暴発の原因となる。（ロ）シート・ベルトが急激に繰り出されるような前面衝突時では、ELRのロック機構が作動し、ロッキング・ベースがフレーム・ギヤにかみ込むため、ロッキング・ベースと一体のトーション・バーとボビンがロックする。（ハ）前面衝突により発生した衝撃力は、車体の構造部材を伝わり、SRS・ECUに入力され、その衝撃力は、SRS・ECU内のGセンサによって電気信号に変換される。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "（イ）正、（ロ）誤、（ハ）正"
+      },
+      {
+        "label_official": "2",
+        "text": "（イ）正、（ロ）正、（ハ）誤"
+      },
+      {
+        "label_official": "3",
+        "text": "（イ）誤、（ロ）正、（ハ）誤"
+      },
+      {
+        "label_official": "4",
+        "text": "（イ）誤、（ロ）誤、（ハ）正"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "エアバッグの点検について、正誤の組合せとして適切なものを一つ選べ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問17。エアバッグの点検。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エスアールエスエア、バッグ、システムに関して述べたイ、からハ、の文章の正誤の組み合わせとして、適切なものは、1、から、4、のうちどれか。イ、システムの点検には、最小レンジの通電電流値が100ミリアンペア以下のデジタル、サーキット、テスタを使用する必要があり、誤って通電電流値が100ミリアンペアを超えるテスタを使用すると、回路の故障又はエア、バッグ暴発の原因となる。ロ、シート、ベルトが急激に繰り出されるような前面衝突時では、イーエルアールのロック機構が作動し、ロッキング、ベースがフレーム、ギヤにかみ込むため、ロッキング、ベースと一体のトーション、バーとボビンがロックする。ハ、前面衝突により発生した衝撃力は、車体の構造部材を伝わり、エスアールエス、イーシーユーに入力され、その衝撃力は、エスアールエス、イーシーユー内のジーセンサによって電気信号に変換される。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。イは正しい、ロは誤っている、ハは正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。イは正しい、ロは正しい、ハは誤っている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。イは誤っている、ロは正しい、ハは誤っている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。イは誤っている、ロは誤っている、ハは正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エアバッグの点検について、正誤の組合せとして適切なものを一つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": null,
+      "say": "正解は4番です。イとロは誤りで、ハは正しいです。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "イの「テスタの通電電流は100ミリアンペア以下」は誤りです。教本で問われる指定点検の値は10ミリアンペア以下です。ロの「ロック後はボビンも止まる」はこの説明では誤りです。ねじれる棒が力を受け、ベルトを少し出して荷重を抑えます。ハの「ジーセンサで衝撃を電気信号に変える」は正しいです。急に速度が落ちることをセンサが読みます。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の「イが正」は違います。指定点検で使う計器は、最小レンジの通電電流がもっと小さいものです。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の「ロが正、ハが誤」は逆です。棒がねじれて荷重を制限でき、ジーセンサは減速度を電気信号にします。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の「ロが正、ハが誤」も違います。ベルトの巻取り部分が完全に止まるとは限らず、ハは衝突を検出する仕組みです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ベルトで加わる力を抑える仕組みと、衝突を電気で検出する仕組みを区別します。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "（イ）正、（ロ）誤、（ハ）正",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "（ロ）正、（ハ）誤",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "（ロ）正、（ハ）誤",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "（イ）誤、（ロ）誤、（ハ）正",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s09"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ECU",
+      "meaning": "英字・変数",
+      "reading": "イーシーユー"
+    },
+    {
+      "literal": "ELR",
+      "meaning": "英字・変数",
+      "reading": "イーエルアール"
+    },
+    {
+      "literal": "G",
+      "meaning": "英字・変数",
+      "reading": "ジー"
+    },
+    {
+      "literal": "SRS",
+      "meaning": "英字・変数",
+      "reading": "エスアールエス"
+    },
+    {
+      "literal": "mA",
+      "meaning": "単位",
+      "reading": "ミリアンペア"
+    },
+    {
+      "literal": "・",
+      "meaning": "式・表記の記号",
+      "reading": "、"
+    },
+    {
+      "literal": "（イ）",
+      "meaning": "記述のラベル",
+      "reading": "イ。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "table",
+      "title": "衝突時の保護装置",
+      "rows": [
+        [
+          "イ",
+          "指定点検のテスタは10 mA以下"
+        ],
+        [
+          "ロ",
+          "棒がねじれ、ベルトの荷重を抑える"
+        ],
+        [
+          "ハ",
+          "Gセンサが衝突時の減速度を検出"
+        ]
+      ],
+      "caption": "イとロが誤り"
+    }
+  ]
+}

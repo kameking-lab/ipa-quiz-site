@@ -1,0 +1,280 @@
+{
+  "question_id": "kogai-taiki-gairon-2026-annual-gakka-q8",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R08_02.pdf#page=6",
+    "answer_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "法令で定められている有害物質と発生源・発生施設の組合せとして、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "カドミウム及びその化合物：亜鉛製錬（焼結炉、焙焼炉、溶解炉）"
+      },
+      {
+        "label_official": "2",
+        "text": "塩素及び塩化水素：塩素化炭化水素の製造・処理工程"
+      },
+      {
+        "label_official": "3",
+        "text": "ふっ素、ふっ化水素及びふっ化けい素：りん酸肥料製造工程（焼成炉、溶解炉）"
+      },
+      {
+        "label_official": "4",
+        "text": "鉛及びその化合物：ソーダガラス溶解炉"
+      },
+      {
+        "label_official": "5",
+        "text": "窒素酸化物（NOₓ）：肥料、爆薬、薬品の製造工程"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "法令で定められている有害物質と発生源、発生施設の組合せで、誤っているものはどれですか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問八。有害物質と発生施設。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "法令で定められている有害物質と発生源、発生施設の組合せとして、誤っているものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番、カドミウム及びその化合物、亜鉛製錬、焼結炉、焙焼炉、溶解炉。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番、塩素及び塩化水素、塩素化炭化水素の製造、処理工程。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番、ふっ素、ふっ化水素及びふっ化けい素、りん酸肥料製造工程、焼成炉、溶解炉。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番、鉛及びその化合物、ソーダガラス溶解炉。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "五番、窒素酸化物、エヌオーエックス、肥料、爆薬、薬品の製造工程。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "法令で定められている有害物質と発生源、発生施設の組合せで、誤っているものはどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は四番。鉛及びその化合物と、ソーダガラス溶解炉の組み合わせです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "有害物質は、物質の名前と、それを出す工程を組にして確認します。四番は鉛の発生施設としてソーダガラス溶解炉を挙げています。ソーダガラスを溶かす炉という説明だけでは、鉛の化合物を扱う工程に当たりません。この組み合わせが誤りです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "一番はカドミウムと亜鉛製錬、つまり亜鉛を取り出す工程の組み合わせです。その焼結炉や焙焼炉、溶解炉が対象です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "二番は塩素や塩化水素が、塩素を含む炭化水素をつくったり処理したりする工程に対応する、という説明です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "三番は、ふっ素やその化合物と、りん酸肥料の製造工程を結び付けており、合っています。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "五番の窒素酸化物は、肥料や薬品などの製造工程からも出る物質として扱われます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "炉という設備名だけで決めず、何を原料にして何をつくる工程かを見ましょう。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "亜鉛製錬",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "塩素化炭化水素の製造・処理工程",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "りん酸肥料製造工程",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "ソーダガラス溶解炉",
+      "error_span": "ソーダガラス溶解炉",
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "肥料、爆薬、薬品の製造工程",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "中点",
+      "reading": "、"
+    },
+    {
+      "literal": ":",
+      "meaning": "区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "NOₓ",
+      "meaning": "原文の記号・式・書面参照",
+      "reading": "エヌオーエックス"
+    }
+  ]
+}

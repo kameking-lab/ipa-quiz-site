@@ -1,0 +1,309 @@
+{
+  "question_id": "jidosha-2025-second-1-small-written-q07",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2025/20260322_1k_0.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2025/20260322_kai.pdf",
+    "question_data_path": "data/questions/automotive/reviewed.json"
+  },
+  "original": {
+    "prompt": "図に示す圧力検知式の論理信号センサを用いた装置の回路において、マイコンの異常検知範囲を示したものとして、適切なものは(1)から(4)のうちどれか。ただし、この論理信号センサの状態を別のセンサで監視・認識する機能はもたないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "IGスイッチON時・作動中とも0～5Vの全範囲が異常検知不可能範囲"
+      },
+      {
+        "label_official": "2",
+        "text": "IGスイッチON時・作動中とも、下限値未満と上限値超が異常検知可能範囲で、その間が異常検知不可能範囲"
+      },
+      {
+        "label_official": "3",
+        "text": "IGスイッチON時は閾値以上が異常検知不可能範囲で、作動中は閾値以上が異常検知可能範囲"
+      },
+      {
+        "label_official": "4",
+        "text": "IGスイッチON時・作動中とも、下限値未満が異常検知可能範囲で、その上の電圧域が異常検知不可能範囲"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "論理信号センサの異常検知について、適切なものを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問7。論理信号センサの異常検知。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": null,
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図に示す圧力検知式の論理信号センサを用いた装置の回路において、マイコンの異常検知範囲を示したものとして、適切なものは、1、から、4、のうちどれか。ただし、この論理信号センサの状態を別のセンサで監視、認識する機能はもたないものとする。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "イーシーユー内の5ボルト電源からプルアップ抵抗を経由して信号線につながる回路です。圧力を検知するセンサは信号線と信号アース線の間につながります。各選択肢の縦軸は0から5ボルト、横軸はイグニッションスイッチをオンにした時点と作動中です。",
+      "transform_codes": [
+        "figure",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。イグニッションスイッチをオンにした時点も作動中も、0ボルトから5ボルトまで全域で異常を検知できない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。オンの時点も作動中も、下限値から上限値の範囲では検知できず、その上下の電圧域で検知できる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。オンの時点は0ボルトから閾値まで検知でき、閾値から5ボルトまでは検知できない。作動中は全域で検知できる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。オンの時点も作動中も、0ボルトから下限値の範囲で検知でき、その上から5ボルトまでは検知できない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "論理信号センサの異常検知について、適切なものを一つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": null,
+      "say": "正解は1番です。この装置は電圧だけでは、0から5ボルトの範囲の異常を見分けられません。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の「オン時も作動中も、0から5ボルトの範囲で検知できない」が適切です。論理信号は、条件によって低い電圧か高い電圧を出します。故障で片方の電圧に固定されても、正常な状態と同じ値になることがあります。この装置には状態を確かめる別の信号がありません。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の「上下の境目を超えたら異常」は、連続した値を出すセンサなら使える場合があります。ここでは低い値と高い値がどちらも正常となり得ます。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の「作動中は高い側を異常と判定」は違います。作動中の状態を確かめる別の情報がないため、高い電圧が正常か判定できません。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の「低い側なら異常と判定」も違います。正常に低い状態と、故障で低いままの状態を区別できません。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "同じ電圧が正常でも故障でも出るなら、もう一つの情報がないと見分けられません。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "0～5Vの全範囲が異常検知不可能範囲",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "下限値未満と上限値超が異常検知可能範囲",
+      "error_span": "下限値未満と上限値超が異常検知可能範囲",
+      "reason_mode": "brief",
+      "covered_by": [
+        "s12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "作動中は閾値以上が異常検知可能範囲",
+      "error_span": "作動中は閾値以上が異常検知可能範囲",
+      "reason_mode": "brief",
+      "covered_by": [
+        "s13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "下限値未満が異常検知可能範囲",
+      "error_span": "下限値未満が異常検知可能範囲",
+      "reason_mode": "brief",
+      "covered_by": [
+        "s14"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ECU",
+      "meaning": "英字・変数",
+      "reading": "イーシーユー"
+    },
+    {
+      "literal": "IG",
+      "meaning": "英字・変数",
+      "reading": "アイジー"
+    },
+    {
+      "literal": "ON",
+      "meaning": "略号",
+      "reading": "オン"
+    },
+    {
+      "literal": "V",
+      "meaning": "単位",
+      "reading": "ボルト"
+    },
+    {
+      "literal": "・",
+      "meaning": "式・表記の記号",
+      "reading": "、"
+    },
+    {
+      "literal": "～",
+      "meaning": "範囲の区切り",
+      "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "compare",
+      "title": "論理信号だけで分かること",
+      "rows": [
+        [
+          "低い出力",
+          "正常な低出力と故障時の固定値が重なる"
+        ],
+        [
+          "高い出力",
+          "正常な高出力と故障時の固定値が重なる"
+        ]
+      ],
+      "caption": "状態を確かめる別のセンサはない"
+    }
+  ],
+  "imageUrls": [
+    "https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/refs/heads/cx/rev34-20261201/video-scripts/jidosha-1-small-written-2025s-gakka-full/figures/q07.png"
+  ],
+  "figure_regions": [
+    [
+      0.23,
+      0.005,
+      0.77,
+      0.421
+    ],
+    [
+      0.005,
+      0.44,
+      0.995,
+      0.705
+    ],
+    [
+      0.005,
+      0.74,
+      0.995,
+      0.995
+    ]
+  ],
+  "figure_focus": {
+    "1": 1,
+    "2": 1,
+    "3": 2,
+    "4": 2
+  }
+}

@@ -1,0 +1,216 @@
+{
+  "question_id": "jidosha-2026-first-3-chassis-q03",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_3c.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_kai.pdf",
+    "question_data_path": "data/questions/automotive/reviewed.json"
+  },
+  "original": {
+    "prompt": "自動車の性能及び諸元に関する記述として、適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "加速抵抗は、運転者の運転技術（操作）による差は発生しない。"
+      },
+      {
+        "label_official": "2",
+        "text": "走行抵抗は、車速が増すごとに大きくなるが、勾配の大きさは影響しない。"
+      },
+      {
+        "label_official": "3",
+        "text": "自動車総質量とは、空車状態の自動車に乗車定員の人員が乗車したときの質量をいう。"
+      },
+      {
+        "label_official": "4",
+        "text": "空車状態とは、燃料、潤滑油、冷却水などを全量搭載し、運行に必要な装備をした状態をいう。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "自動車の性能と諸元について、適切なものを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問3。自動車の性能と諸元。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "自動車の性能及び諸元に関する記述として、適切なものは次のうちどれか。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。加速抵抗は、運転者の運転技術、操作、による差は発生しない。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。走行抵抗は、車速が増すごとに大きくなるが、勾配の大きさは影響しない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。自動車総質量とは、空車状態の自動車に乗車定員の人員が乗車したときの質量をいう。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。空車状態とは、燃料、潤滑油、冷却水などを全量搭載し、運行に必要な装備をした状態をいう。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "自動車の性能と諸元について、適切なものを一つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": null,
+      "say": "正解は4番。空車状態は、走るのに必要な液類と装備をそろえた状態です。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、燃料や油、冷却水を規定の全量載せ、装備も整えた空車の説明です。空車でも、走るために必要なものは車に含めます。そこへ乗員や荷物を加える前の状態です。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の加速抵抗は速さを変えるときに必要になる力で、急に加速するかゆっくり加速するかで変わります。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は坂の勾配を除いていますが、上り坂が急なほど重力に逆らって進む力が必要です。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は乗車定員の分だけを空車に加えています。自動車総質量には、さらに最大積載量、つまり積んでよい荷物の最大の質量も加えます。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "空車の質量と、自動車総質量に加わる乗員や荷物の質量を区別します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "運転者の運転技術（操作）による差は発生しない",
+      "error_span": "運転者の運転技術（操作）による差は発生しない",
+      "reason_mode": "brief",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "勾配の大きさは影響しない",
+      "error_span": "勾配の大きさは影響しない",
+      "reason_mode": "brief",
+      "covered_by": [
+        "s11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "乗車定員の人員が乗車したときの質量",
+      "error_span": "乗車定員の人員が乗車したときの質量",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "燃料、潤滑油、冷却水などを全量搭載",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s09"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "空車と自動車総質量",
+      "rows": [
+        [
+          "空車",
+          "燃料などと走行装備を含む"
+        ],
+        [
+          "自動車総質量",
+          "空車に乗車定員と最大積載量を加える"
+        ]
+      ],
+      "caption": "空車でも走行に必要な液類は搭載"
+    }
+  ]
+}

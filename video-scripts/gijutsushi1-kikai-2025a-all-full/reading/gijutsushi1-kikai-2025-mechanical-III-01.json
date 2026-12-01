@@ -1,0 +1,326 @@
+{
+  "question_id": "gijutsushi1-kikai-2025-mechanical-III-01",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.engineer.or.jp/c_topics/011/attached/attach_11457_3.pdf",
+    "answer_url": "https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf"
+  },
+  "original": {
+    "prompt": "下図に示すように、直径 d の丸棒の上端を天井に固定して鉛直につり下げるとき、自重によって丸棒が破断しない長さ l の条件として、最も適切なものはどれか。ただし、丸棒の密度を ρ、重力加速度を g とし、丸棒は引張応力が引張強さ σ_B に達したときに破断するものとする。",
+    "conditions": [
+      "公式問番号：Ⅲ－1。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "l＜4σ_B/(πd²ρg)"
+      },
+      {
+        "label_official": "2",
+        "text": "l＜σ_B/(πd²ρg)"
+      },
+      {
+        "label_official": "3",
+        "text": "l＜4σ_B/(ρg)"
+      },
+      {
+        "label_official": "4",
+        "text": "l＜σ_B/(ρg)"
+      },
+      {
+        "label_official": "5",
+        "text": "l＜σ_B/(4ρg)"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "鉛直につり下げた丸棒が自重で破断しない長さの条件として、最も適切なものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問三の一。自重で引っ張られる丸棒。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-3",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "天井に上端を固定した丸棒が鉛直につり下がっています。棒の直径はディー、長さはエルです。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "公式問番号、三の一。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-5",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "直径ディーの丸棒の上端を天井に固定して鉛直につり下げます。自重によって破断しない長さ、小文字のエルの条件として、最も適切なものはどれか。ただし、丸棒の密度をロー、重力加速度をジーとし、引張応力が引張強さ、シグマの添字ビーに達すると破断します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番、小文字のエルは、次の値より小さい。四と、シグマの添字ビーの積を、パイと、ディーの二乗と、ローと、ジーの積で割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番、小文字のエルは、次の値より小さい。シグマの添字ビーを、パイと、ディーの二乗と、ローと、ジーの積で割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番、小文字のエルは、次の値より小さい。四と、シグマの添字ビーの積を、ローと、ジーの積で割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番、小文字のエルは、次の値より小さい。シグマの添字ビーを、ローと、ジーの積で割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-10",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "五番、小文字のエルは、次の値より小さい。シグマの添字ビーを、四と、ローと、ジーの積で割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "鉛直につり下げた丸棒が自重で破断しない長さの条件として、最も適切なものはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-12",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。つり下げた棒の上端には、その下の棒全体の重さがかかります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "長さの上限は、引張強さを密度と重力加速度で割った値です。直径から決まる断面積に長さを掛けると体積です。それに密度と重力加速度を掛けて重さを出します。応力は重さを断面積で割るので、断面積が消えます。この応力が引張強さに達する前の長さにします。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "太い棒ほど重くなりますが、支える面積も増えます。自重だけなら、この2つが打ち消し合います。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "πd²ρg",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "πd²ρg",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "4σ_B",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "l＜σ_B/(ρg)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "4ρg",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Ⅲ",
+      "meaning": "ローマ数字",
+      "reading": "三"
+    },
+    {
+      "literal": ":",
+      "meaning": "区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "-",
+      "meaning": "識別番号・結合",
+      "reading": "の"
+    },
+    {
+      "literal": "l＜4σ_B/(πd²ρg)",
+      "meaning": "選択肢の式",
+      "reading": "小文字のエルは、次の値より小さい。四と、シグマの添字ビーの積を、パイと、ディーの二乗と、ローと、ジーの積で割った値"
+    },
+    {
+      "literal": "l＜σ_B/(πd²ρg)",
+      "meaning": "選択肢の式",
+      "reading": "小文字のエルは、次の値より小さい。シグマの添字ビーを、パイと、ディーの二乗と、ローと、ジーの積で割った値"
+    },
+    {
+      "literal": "l＜4σ_B/(ρg)",
+      "meaning": "選択肢の式",
+      "reading": "小文字のエルは、次の値より小さい。四と、シグマの添字ビーの積を、ローと、ジーの積で割った値"
+    },
+    {
+      "literal": "l＜σ_B/(ρg)",
+      "meaning": "選択肢の式",
+      "reading": "小文字のエルは、次の値より小さい。シグマの添字ビーを、ローと、ジーの積で割った値"
+    },
+    {
+      "literal": "l＜σ_B/(4ρg)",
+      "meaning": "選択肢の式",
+      "reading": "小文字のエルは、次の値より小さい。シグマの添字ビーを、四と、ローと、ジーの積で割った値"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "source_url": "/images/questions/batch1/8a324198a7eafb6d339848443e7af2dfee6e5bbdc80abe98ac9e227e9f9b61f9.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "calc",
+      "title": "丸棒が自重で壊れない長さ",
+      "rows": [
+        [
+          "棒の重さ",
+          "ρ × 断面積 × l × g"
+        ],
+        [
+          "上端の応力",
+          "重さ ÷ 断面積 = ρgl"
+        ],
+        [
+          "破断しない条件",
+          "ρgl ＜ σᵦ → l ＜ σᵦ/(ρg)"
+        ]
+      ],
+      "caption": "上端が棒全体の重さを支える",
+      "pinned_numbers": [
+        "密度ρ",
+        "重力加速度g",
+        "引張強さσᵦ",
+        "長さl"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/batch1/8a324198a7eafb6d339848443e7af2dfee6e5bbdc80abe98ac9e227e9f9b61f9.png"
+  ]
+}

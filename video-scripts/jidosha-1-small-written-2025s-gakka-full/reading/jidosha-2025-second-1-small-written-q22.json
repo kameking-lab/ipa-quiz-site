@@ -1,0 +1,298 @@
+{
+  "question_id": "jidosha-2025-second-1-small-written-q22",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2025/20260322_1k_0.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2025/20260322_kai.pdf",
+    "question_data_path": "data/questions/automotive/reviewed.json"
+  },
+  "original": {
+    "prompt": "前進4段のロックアップ機構付き電子制御式ATのフェイルセーフ機能に関する記述として、適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "AT・ECUは、1レンジから2レンジへのシフト時に2レンジ信号が入力されず無信号となる場合、1レンジ信号を入力信号とみなすが、実際の変速は、マニュアル・バルブとの関係から2₁となる。"
+      },
+      {
+        "label_official": "2",
+        "text": "スロットル・ポジション・センサに異常が発生すると、AT・ECUは、スロットル・バルブ・スイッチのアイドル接点とフル接点のON・OFFによりスロットル開度を検知しており、ライン・プレッシャを常に最高圧としている。"
+      },
+      {
+        "label_official": "3",
+        "text": "走行中、シフト・ソレノイド・バルブAとシフト・ソレノイド・バルブBの両方に異常が発生した場合は、Dレンジでは3速固定に、2レンジと1レンジでは2速固定となるよう制御される。"
+      },
+      {
+        "label_official": "4",
+        "text": "AT・ECUは、ライン・プレッシャ・ソレノイド・バルブに異常が発生した場合、ライン・プレッシャ・ソレノイド・バルブをOFF（ライン・プレッシャ最大）にし、Dレンジでは4速（オーバドライブ）への変速禁止を行う。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "電子制御変速機のフェイルセーフについて、適切なものを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問22。電子制御変速機のフェイルセーフ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "前進4段のロックアップ機構付き電子制御式エーティーのフェイルセーフ機能に関する記述として、適切なものは次のうちどれか。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーティー、イーシーユーは、1レンジから2レンジへのシフト時に2レンジ信号が入力されず無信号となる場合、1レンジ信号を入力信号とみなすが、実際の変速は、マニュアル、バルブとの関係から21となる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。スロットル、ポジション、センサに異常が発生すると、エーティー、イーシーユーは、スロットル、バルブ、スイッチのアイドル接点とフル接点のオン、オフによりスロットル開度を検知しており、ライン、プレッシャを常に最高圧としている。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。走行中、シフト、ソレノイド、バルブエーとシフト、ソレノイド、バルブビーの両方に異常が発生した場合は、ディーレンジでは3速固定に、2レンジと1レンジでは2速固定となるよう制御される。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エーティー、イーシーユーは、ライン、プレッシャ、ソレノイド、バルブに異常が発生した場合、ライン、プレッシャ、ソレノイド、バルブをオフ、ライン、プレッシャ最大、にし、ディーレンジでは4速、オーバドライブ、への変速禁止を行う。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "電子制御変速機のフェイルセーフについて、適切なものを一つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": null,
+      "say": "正解は1番です。代用する電気信号と、実際に選ばれる変速段が異なるケースです。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の「2レンジが無信号なら1レンジ信号とみなす」が正しいです。一方、動かしたレバーにつながるマニュアルバルブは、2レンジの位置にあります。実際に油が通る道も変速に関わるため、設問の表記では2の下付き1になります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の「スロットル位置が異常なら常に最高圧」は誤りです。ほかの接点で開き具合をいくつかの段階に分けて読み、それに応じて制御します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の「両方の弁が故障すると2レンジも2速固定」は違います。この機種の2レンジはディーレンジと同じ3速固定です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の「ライン圧は最大で、4速への変速は禁止」は違います。圧力は最大になりますが、この故障でも4速への変速は行われます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "故障時に、制御装置が信号をどう代用し、油の流れや変速段がどうなるかを分けます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "1レンジ信号を入力信号とみなす",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s09"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ライン・プレッシャを常に最高圧",
+      "error_span": "ライン・プレッシャを常に最高圧",
+      "reason_mode": "brief",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "2レンジと1レンジでは2速固定",
+      "error_span": "2レンジと1レンジでは2速固定",
+      "reason_mode": "brief",
+      "covered_by": [
+        "s11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "4速（オーバドライブ）への変速禁止",
+      "error_span": "4速（オーバドライブ）への変速禁止",
+      "reason_mode": "brief",
+      "covered_by": [
+        "s12"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "電子制御変速機のフェイルセーフの解説に関係する規定・資料",
+      "source": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2019/20200322_1k.pdf#page=12"
+    },
+    {
+      "claim": "電子制御変速機のフェイルセーフの解説に関係する規定・資料",
+      "source": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2019/20200322_ka2.pdf"
+    },
+    {
+      "claim": "電子制御変速機のフェイルセーフの解説に関係する規定・資料",
+      "source": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2022/20230326_1k.pdf#page=15"
+    },
+    {
+      "claim": "電子制御変速機のフェイルセーフの解説に関係する規定・資料",
+      "source": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2022/20230326_ka1.pdf"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "英字・変数",
+      "reading": "エー"
+    },
+    {
+      "literal": "AT",
+      "meaning": "英字・変数",
+      "reading": "エーティー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字・変数",
+      "reading": "ビー"
+    },
+    {
+      "literal": "D",
+      "meaning": "英字・変数",
+      "reading": "ディー"
+    },
+    {
+      "literal": "ECU",
+      "meaning": "英字・変数",
+      "reading": "イーシーユー"
+    },
+    {
+      "literal": "OFF",
+      "meaning": "略号",
+      "reading": "オフ"
+    },
+    {
+      "literal": "ON",
+      "meaning": "略号",
+      "reading": "オン"
+    },
+    {
+      "literal": "・",
+      "meaning": "式・表記の記号",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "2レンジ信号が入らないとき",
+      "rows": [
+        [
+          "AT ECUの認識",
+          "1レンジ信号として扱う"
+        ],
+        [
+          "実際の油路",
+          "レバーに連動するマニュアルバルブで決まる"
+        ],
+        [
+          "変速",
+          "設問の表記は2₁"
+        ]
+      ],
+      "caption": "電気信号と実際の油の道は別"
+    }
+  ]
+}

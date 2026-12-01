@@ -1,0 +1,312 @@
+{
+  "question_id": "gijutsushi1-kikai-2025-mechanical-III-23",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.engineer.or.jp/c_topics/011/attached/attach_11457_3.pdf",
+    "answer_url": "https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf"
+  },
+  "original": {
+    "prompt": "次の式のうち、マクスウェルの熱力学的関係式として、最も適切なものはどれか。p、T、v、sはそれぞれ圧力、温度、比体積、比エントロピーを表している。",
+    "conditions": [
+      "公式問番号：Ⅲ－23。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "(∂p/∂T)_v＝(∂v/∂s)_T"
+      },
+      {
+        "label_official": "2",
+        "text": "(∂T/∂v)_s＝(∂v/∂s)_p"
+      },
+      {
+        "label_official": "3",
+        "text": "(∂T/∂v)_s＝(∂s/∂v)_p"
+      },
+      {
+        "label_official": "4",
+        "text": "(∂p/∂T)_v＝−(∂v/∂s)_T"
+      },
+      {
+        "label_official": "5",
+        "text": "(∂T/∂p)_s＝(∂v/∂s)_p"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "マクスウェルの熱力学的関係式として、最も適切な式はどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問三の二十三。マクスウェルの熱力学関係式。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "公式問番号、三の二十三。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の式のうち、マクスウェルの熱力学的関係式として、最も適切なものはどれか。ピー、ティー、ブイ、エスはそれぞれ圧力、温度、比体積、比エントロピーを表している。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番、ブイを一定に保ち、ピーを大文字のティーで偏微分した値は、大文字のティーを一定に保ち、ブイをエスで偏微分した値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番、エスを一定に保ち、大文字のティーをブイで偏微分した値は、ピーを一定に保ち、ブイをエスで偏微分した値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番、エスを一定に保ち、大文字のティーをブイで偏微分した値は、ピーを一定に保ち、エスをブイで偏微分した値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番、ブイを一定に保ち、ピーを大文字のティーで偏微分した値は、マイナス、大文字のティーを一定に保ち、ブイをエスで偏微分した値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "五番、エスを一定に保ち、大文字のティーをピーで偏微分した値は、ピーを一定に保ち、ブイをエスで偏微分した値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-9",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "マクスウェルの熱力学的関係式として、最も適切な式はどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-10",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。2種類の変数から決まる量では、条件がそろえば、2回の微分の順序を交換できます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、温度を圧力で変えた割合と、比体積を比エントロピーで変えた割合を結びます。比エンタルピーの式では、比エントロピーを変えるときの係数が温度、圧力を変えるときの係数が比体積です。どちらの順に微分しても同じなので、2つの割合が等しくなります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "比エンタルピーを比エントロピーと圧力の両方で微分します。問題では、どちらを固定して微分するかが決め手です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "(∂v/∂s)_T",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "(∂T/∂v)_s",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "(∂s/∂v)_p",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "−(∂v/∂s)_T",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "(∂T/∂p)_s＝(∂v/∂s)_p",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Ⅲ",
+      "meaning": "ローマ数字",
+      "reading": "三"
+    },
+    {
+      "literal": ":",
+      "meaning": "区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "-",
+      "meaning": "識別番号・結合",
+      "reading": "の"
+    },
+    {
+      "literal": "p",
+      "meaning": "英字の変数・ラベル・略号",
+      "reading": "ピー"
+    },
+    {
+      "literal": "T",
+      "meaning": "英字の変数・ラベル・略号",
+      "reading": "ティー"
+    },
+    {
+      "literal": "v",
+      "meaning": "英字の変数・ラベル・略号",
+      "reading": "ブイ"
+    },
+    {
+      "literal": "s",
+      "meaning": "英字の変数・ラベル・略号",
+      "reading": "エス"
+    },
+    {
+      "literal": "(∂p/∂T)_v＝(∂v/∂s)_T",
+      "meaning": "選択肢の式",
+      "reading": "ブイを一定に保ち、ピーを大文字のティーで偏微分した値は、大文字のティーを一定に保ち、ブイをエスで偏微分した値"
+    },
+    {
+      "literal": "(∂T/∂v)_s＝(∂v/∂s)_p",
+      "meaning": "選択肢の式",
+      "reading": "エスを一定に保ち、大文字のティーをブイで偏微分した値は、ピーを一定に保ち、ブイをエスで偏微分した値"
+    },
+    {
+      "literal": "(∂T/∂v)_s＝(∂s/∂v)_p",
+      "meaning": "選択肢の式",
+      "reading": "エスを一定に保ち、大文字のティーをブイで偏微分した値は、ピーを一定に保ち、エスをブイで偏微分した値"
+    },
+    {
+      "literal": "(∂p/∂T)_v＝−(∂v/∂s)_T",
+      "meaning": "選択肢の式",
+      "reading": "ブイを一定に保ち、ピーを大文字のティーで偏微分した値は、マイナス、大文字のティーを一定に保ち、ブイをエスで偏微分した値"
+    },
+    {
+      "literal": "(∂T/∂p)_s＝(∂v/∂s)_p",
+      "meaning": "選択肢の式",
+      "reading": "エスを一定に保ち、大文字のティーをピーで偏微分した値は、ピーを一定に保ち、ブイをエスで偏微分した値"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "steps",
+      "title": "比エンタルピーから関係式を出す",
+      "rows": [
+        [
+          "微小な変化",
+          "dh = T ds ＋ v dp"
+        ],
+        [
+          "sで微分",
+          "T、その後pで微分 → (∂T/∂p)ₛ"
+        ],
+        [
+          "pで微分",
+          "v、その後sで微分 → (∂v/∂s)ₚ"
+        ],
+        [
+          "順序を交換",
+          "両方が等しい"
+        ]
+      ],
+      "caption": "変数は比エントロピーsと圧力p"
+    }
+  ]
+}

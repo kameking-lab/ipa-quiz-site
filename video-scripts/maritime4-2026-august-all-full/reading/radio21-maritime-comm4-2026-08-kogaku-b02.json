@@ -1,0 +1,780 @@
+{
+  "question_id": "radio21-maritime-comm4-2026-08-kogaku-b02",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kakomon-ai.jp/exam-library/nichimu/maritime4/2026-08/kaijyo-tu-4-kogaku.pdf",
+    "answer_url": "https://www.kakomon-ai.jp/exam-library/nichimu/maritime4/2026-08/kaijyo-tu-4-kogaku-kaito.pdf",
+    "question_data_path": "data/questions/maritime4/two-sittings.json"
+  },
+  "original": {
+    "prompt": "次の記述は、図に示す理想的な演算増幅器（AOP）を用いた増幅回路について述べたものである。空欄に入れるべき字句を番号から選べ。ただし、入力電圧をVᵢ、出力電圧をVₒとする。",
+    "conditions": [
+      "(1) Iₐは、Iₐ＝［ア］〔A〕である。",
+      "(2) Vₐᵦ＝0〔V〕であるから、Vᵢ＝［イ］〔V〕である。",
+      "(3) I₁とI₂の関係は、［ウ］である。",
+      "(4) (3)より、Vₒの大きさは、絶対値Vₒ＝［エ］〔V〕である。",
+      "(5) したがって、電圧増幅度A、つまりVₒをVᵢで割った値の絶対値、は、A＝［オ］である。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Vᵢ/R₁"
+      },
+      {
+        "label_official": "2",
+        "text": "2I₁R₁"
+      },
+      {
+        "label_official": "3",
+        "text": "I₁＝I₂"
+      },
+      {
+        "label_official": "4",
+        "text": "I₁R₂"
+      },
+      {
+        "label_official": "5",
+        "text": "R₁/R₂"
+      },
+      {
+        "label_official": "6",
+        "text": "0（零）"
+      },
+      {
+        "label_official": "7",
+        "text": "I₁R₁"
+      },
+      {
+        "label_official": "8",
+        "text": "I₁＝2I₂"
+      },
+      {
+        "label_official": "9",
+        "text": "2I₁R₂"
+      },
+      {
+        "label_official": "10",
+        "text": "R₂/R₁"
+      }
+    ],
+    "answer_official_label": {
+      "ア": "6",
+      "イ": "7",
+      "ウ": "3",
+      "エ": "4",
+      "オ": "10"
+    },
+    "answer_slots": [
+      {
+        "slot_label": "ア",
+        "answer_official_label": "6"
+      },
+      {
+        "slot_label": "イ",
+        "answer_official_label": "7"
+      },
+      {
+        "slot_label": "ウ",
+        "answer_official_label": "3"
+      },
+      {
+        "slot_label": "エ",
+        "answer_official_label": "4"
+      },
+      {
+        "slot_label": "オ",
+        "answer_official_label": "10"
+      }
+    ]
+  },
+  "ask": {
+    "text": "演算増幅器の回路の各空欄に入る式または値を一つずつ選べ。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問4。演算増幅器の回路。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": null,
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述は、図に示す理想的な演算増幅器、エーオーピー、を用いた増幅回路について述べたものである。空欄に入れるべき字句を番号から選べ。ただし、入力電圧をブイ、添字アイ、出力電圧をブイ、添字オー、とする。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "1番。アイ、添字エー、は、アイ、添字エー、イコール空欄ア、単位はアンペア、である。",
+      "transform_codes": [
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "2番。ブイ、添字エー、ベータイコール0ボルトであるから、ブイ、添字アイ、イコール空欄イ、単位はボルト、である。",
+      "transform_codes": [
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "3番。アイ、添字1、とアイ、添字2、の関係は、空欄ウである。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s07",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "4番。3、より、ブイ、添字オー、の大きさは、絶対値ブイ、添字オー、イコール空欄エ、単位はボルト、である。",
+      "transform_codes": [
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "5番。したがって、電圧増幅度エー、つまりブイ、添字オー、をブイ、添字アイ、で割った値の絶対値、は、エーイコール空欄オである。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "演算増幅器の反転入力が端子エー、非反転入力が端子ビーです。抵抗アール、添字1、は入力から端子エー、抵抗アール、添字2、は端子エーから出力につながります。ブイ、添字エー、ベータは端子エーとビーの間の電圧、アイ、添字エー、は増幅器に流れる電流、アイ、添字1、とアイ、添字2、はアール、添字1、とアール、添字2、に流れる電流です。抵抗の単位はオーム、電圧はボルト、電流はアンペアです。",
+      "transform_codes": [
+        "figure",
+        "formula",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ブイ、添字アイ、割るアール、添字1。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。2アイ、添字1、アール、添字1。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。アイ、添字1、イコールアイ、添字2。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。アイ、添字1、アール、添字2。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。アール、添字1、割るアール、添字2。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "choice",
+      "source_ref": "choices[6]",
+      "say": "6番。0、零。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "6"
+    },
+    {
+      "id": "s16",
+      "role": "choice",
+      "source_ref": "choices[7]",
+      "say": "7番。アイ、添字1、アール、添字1。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "7"
+    },
+    {
+      "id": "s17",
+      "role": "choice",
+      "source_ref": "choices[8]",
+      "say": "8番。アイ、添字1、イコール2アイ、添字2。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "8"
+    },
+    {
+      "id": "s18",
+      "role": "choice",
+      "source_ref": "choices[9]",
+      "say": "9番。2アイ、添字1、アール、添字2。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "9"
+    },
+    {
+      "id": "s19",
+      "role": "choice",
+      "source_ref": "choices[10]",
+      "say": "10番。アール、添字2、割るアール、添字1。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "10"
+    },
+    {
+      "id": "s20",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "演算増幅器の回路の各空欄に入る式または値を一つずつ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s21",
+      "role": "reveal",
+      "source_ref": null,
+      "say": "正解は、アは6番、イは7番、ウは3番、エは4番、オは10番です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s22",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "アの「入力端子に流れるアイエー」は6番、ゼロです。理想の演算増幅器では、入力に電流が入らないとします。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "6"
+    },
+    {
+      "id": "s23",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "イの「入力電圧ブイアイ」は、7番のアイ1かけるアール1です。2つの入力端子は同じ電圧で、図のビーは0ボルトです。エーも0ボルトなので、ブイアイはすべてアール1にかかります。",
+      "transform_codes": [
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "7"
+    },
+    {
+      "id": "s24",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "ウの「アイ1とアイ2の関係」は、3番の「等しい」です。入力端子に電流が入らず、アール1から来た電流はすべてアール2へ流れます。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s25",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "エの「出力電圧の大きさ」は、4番のアイ1かけるアール2です。エーは0ボルトなので、帰還抵抗アール2にかかる電圧の大きさです。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s26",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "オの「増幅度の大きさ」は、10番のアール2割るアール1です。出力の大きさを入力の大きさで割ると、共通のアイ1は消えます。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "10"
+    },
+    {
+      "id": "s27",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "入力端子に電流が入らないので、同じ電流が2つの抵抗を通ります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "Vᵢ/R₁",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s22",
+        "s23",
+        "s24",
+        "s25",
+        "s26"
+      ],
+      "slot_judgements": []
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "2I₁R₁",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s22",
+        "s23",
+        "s24",
+        "s25",
+        "s26"
+      ],
+      "slot_judgements": []
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "I₁＝I₂",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s24"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "ウ",
+          "judgement_span": "I₁＝I₂",
+          "covered_by": [
+            "s24"
+          ]
+        }
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "I₁R₂",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s25"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "エ",
+          "judgement_span": "I₁R₂",
+          "covered_by": [
+            "s25"
+          ]
+        }
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "R₁/R₂",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s22",
+        "s23",
+        "s24",
+        "s25",
+        "s26"
+      ],
+      "slot_judgements": []
+    },
+    {
+      "choice_label": "6",
+      "verdict": "correct",
+      "judgement_span": "0（零）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s22"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "ア",
+          "judgement_span": "0（零）",
+          "covered_by": [
+            "s22"
+          ]
+        }
+      ]
+    },
+    {
+      "choice_label": "7",
+      "verdict": "correct",
+      "judgement_span": "I₁R₁",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s23"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "イ",
+          "judgement_span": "I₁R₁",
+          "covered_by": [
+            "s23"
+          ]
+        }
+      ]
+    },
+    {
+      "choice_label": "8",
+      "verdict": "incorrect",
+      "judgement_span": "I₁＝2I₂",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s22",
+        "s23",
+        "s24",
+        "s25",
+        "s26"
+      ],
+      "slot_judgements": []
+    },
+    {
+      "choice_label": "9",
+      "verdict": "incorrect",
+      "judgement_span": "2I₁R₂",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s22",
+        "s23",
+        "s24",
+        "s25",
+        "s26"
+      ],
+      "slot_judgements": []
+    },
+    {
+      "choice_label": "10",
+      "verdict": "correct",
+      "judgement_span": "R₂/R₁",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s26"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "オ",
+          "judgement_span": "R₂/R₁",
+          "covered_by": [
+            "s26"
+          ]
+        }
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(1)",
+      "meaning": "記述のラベル",
+      "reading": "1番。"
+    },
+    {
+      "literal": "(2)",
+      "meaning": "記述のラベル",
+      "reading": "2番。"
+    },
+    {
+      "literal": "(3)",
+      "meaning": "記述のラベル",
+      "reading": "3番。"
+    },
+    {
+      "literal": "(4)",
+      "meaning": "記述のラベル",
+      "reading": "4番。"
+    },
+    {
+      "literal": "(5)",
+      "meaning": "記述のラベル",
+      "reading": "5番。"
+    },
+    {
+      "literal": "(アイ1アール1)",
+      "meaning": "式の範囲",
+      "reading": "かっこ、アイ1アール1、かっこ閉じ"
+    },
+    {
+      "literal": "/",
+      "meaning": "式・表記の記号",
+      "reading": "割る"
+    },
+    {
+      "literal": "=",
+      "meaning": "式・表記の記号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字・変数",
+      "reading": "エー"
+    },
+    {
+      "literal": "AOP",
+      "meaning": "英字・変数",
+      "reading": "エーオーピー"
+    },
+    {
+      "literal": "I",
+      "meaning": "英字・変数",
+      "reading": "アイ"
+    },
+    {
+      "literal": "R",
+      "meaning": "英字・変数",
+      "reading": "アール"
+    },
+    {
+      "literal": "V",
+      "meaning": "単位",
+      "reading": "ボルト"
+    },
+    {
+      "literal": "Vi",
+      "meaning": "英字・変数",
+      "reading": "ブイアイ"
+    },
+    {
+      "literal": "Vo",
+      "meaning": "英字・変数",
+      "reading": "ブイオー"
+    },
+    {
+      "literal": "a",
+      "meaning": "英字・変数",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "英字・変数",
+      "reading": "ビー"
+    },
+    {
+      "literal": "β",
+      "meaning": "式の記号",
+      "reading": "ベータ"
+    },
+    {
+      "literal": "ᵢ",
+      "meaning": "添字",
+      "reading": "、添字アイ、"
+    },
+    {
+      "literal": "₁",
+      "meaning": "添字",
+      "reading": "、添字1、"
+    },
+    {
+      "literal": "₂",
+      "meaning": "添字",
+      "reading": "、添字2、"
+    },
+    {
+      "literal": "ₐ",
+      "meaning": "添字",
+      "reading": "、添字エー、"
+    },
+    {
+      "literal": "ₒ",
+      "meaning": "添字",
+      "reading": "、添字オー、"
+    },
+    {
+      "literal": "［ア］",
+      "meaning": "空欄のラベル",
+      "reading": "空欄ア"
+    },
+    {
+      "literal": "［イ］",
+      "meaning": "空欄のラベル",
+      "reading": "空欄イ"
+    },
+    {
+      "literal": "［ウ］",
+      "meaning": "空欄のラベル",
+      "reading": "空欄ウ"
+    },
+    {
+      "literal": "［エ］",
+      "meaning": "空欄のラベル",
+      "reading": "空欄エ"
+    },
+    {
+      "literal": "［オ］",
+      "meaning": "空欄のラベル",
+      "reading": "空欄オ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s23",
+      "kind": "calc",
+      "title": "入力電圧を出す",
+      "rows": [
+        [
+          "端子b",
+          "0 V"
+        ],
+        [
+          "入力の端子間",
+          "Vₐᵦ = 0 V → aも0 V"
+        ],
+        [
+          "入力電圧",
+          "Vᵢ = I₁ × R₁"
+        ]
+      ],
+      "caption": "端子aの電圧からR₁の両端を読む",
+      "progressive": true,
+      "pinned_numbers": [
+        "理想の演算増幅器",
+        "Vₐᵦ = 0 V",
+        "Iₐ = 0 A",
+        "入力抵抗 R₁ [Ω]"
+      ]
+    },
+    {
+      "after_segment": "s26",
+      "kind": "calc",
+      "title": "反転増幅回路の増幅度",
+      "rows": [
+        [
+          "入力の大きさ",
+          "I₁R₁"
+        ],
+        [
+          "出力の大きさ",
+          "I₂R₂ = I₁R₂"
+        ],
+        [
+          "増幅度",
+          "I₁R₂ ÷ I₁R₁ = R₂/R₁"
+        ]
+      ],
+      "caption": "設問は電圧比の絶対値",
+      "progressive": true,
+      "pinned_numbers": [
+        "I₁ = I₂",
+        "入力側抵抗 R₁ [Ω]",
+        "帰還抵抗 R₂ [Ω]"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/refs/heads/cx/rev34-20261201/video-scripts/maritime4-2026-august-all-full/figures/kogaku-b02.png"
+  ],
+  "figure_regions": [
+    [
+      0.01,
+      0.02,
+      0.87,
+      0.68
+    ],
+    [
+      0.01,
+      0.66,
+      0.99,
+      0.99
+    ]
+  ]
+}

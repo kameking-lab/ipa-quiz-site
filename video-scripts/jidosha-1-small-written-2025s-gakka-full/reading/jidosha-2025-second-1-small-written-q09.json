@@ -1,0 +1,278 @@
+{
+  "question_id": "jidosha-2025-second-1-small-written-q09",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2025/20260322_1k_0.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2025/20260322_kai.pdf",
+    "question_data_path": "data/questions/automotive/reviewed.json"
+  },
+  "original": {
+    "prompt": "オシロスコープの基本知識に関する記述として、不適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "オシロスコープでいう感度とは、表示画面において、1目盛り当たりを表示するのに必要な電圧をいう。掃引とは、画面の左から右に輝線（波形）を描くことをいう。掃引時間とは、表示画面において、1目盛りを波形が移動する時間をいう。同期とは、表示画面が静止するように掃引を制御することをいう。"
+      },
+      {
+        "label_official": "2",
+        "text": "RUN（ラン）とは、波形データを表示する場合、画面に新しいデータを次から次に表示し、その前のデータを送りながら、連続的に波形を表示するモードをいう。"
+      },
+      {
+        "label_official": "3",
+        "text": "掃引モードのAUTO（オート）とは、自動掃引のことで、同期レベルが外れているときや、無信号時でも掃引して、アース（0V）が確認できるモードであり、入力信号周波数が50Hz以下では同期が不可である。"
+      },
+      {
+        "label_official": "4",
+        "text": "SCRL（スクロール）とは、波形データの一部を表示する場合に表示部分を移動して表示することで、FINE（ファイン）とは、水平位置を微少移動することである。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "オシロスコープの基本設定について、不適切なものを一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問9。オシロスコープの基本設定。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "オシロスコープの基本知識に関する記述として、不適切なものは次のうちどれか。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。オシロスコープでいう感度とは、表示画面において、1目盛り当たりを表示するのに必要な電圧をいう。掃引とは、画面の左から右に輝線、波形、を描くことをいう。掃引時間とは、表示画面において、1目盛りを波形が移動する時間をいう。同期とは、表示画面が静止するように掃引を制御することをいう。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。アールユーエヌ、ラン、とは、波形データを表示する場合、画面に新しいデータを次から次に表示し、その前のデータを送りながら、連続的に波形を表示するモードをいう。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。掃引モードのエーユーティーオー、オート、とは、自動掃引のことで、同期レベルが外れているときや、無信号時でも掃引して、アース、0ボルト、が確認できるモードであり、入力信号周波数が50ヘルツ以下では同期が不可である。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エスシーアールエル、スクロール、とは、波形データの一部を表示する場合に表示部分を移動して表示することで、エフアイエヌイー、ファイン、とは、水平位置を微少移動することである。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "オシロスコープの基本設定について、不適切なものを一つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": null,
+      "say": "正解は2番です。波形を送るように表示する説明は、ロール表示です。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の「前のデータを送りながら新しい波形を続けて表示」は、ロール表示の説明です。ランは測定とデータの取り込みを進める状態です。波形の見せ方とは別です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の「感度は1目盛りあたりの電圧」などの説明は妥当です。時間は横、電圧は縦です。同期すると、波形が見やすいよう掃引の開始位置がそろいます。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の「オートなら信号がなくても掃引」は妥当です。この設問の機器では50ヘルツ以下で同期できない条件です。機器によって低い周波数での動きは変わります。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の「スクロールで表示部分を移動し、ファインで水平位置を微調整」も妥当です。測った波形の表示位置を調整します。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "データを取り込むかどうかと、取り込んだ波形をどう表示するかを分けます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "1目盛り当たりを表示するのに必要な電圧",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "連続的に波形を表示するモード",
+      "error_span": "連続的に波形を表示するモード",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s09"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "無信号時でも掃引",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "水平位置を微少移動",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "AUTO",
+      "meaning": "英字・変数",
+      "reading": "エーユーティーオー"
+    },
+    {
+      "literal": "FINE",
+      "meaning": "英字・変数",
+      "reading": "エフアイエヌイー"
+    },
+    {
+      "literal": "Hz",
+      "meaning": "単位",
+      "reading": "ヘルツ"
+    },
+    {
+      "literal": "ROLL",
+      "meaning": "英字・変数",
+      "reading": "アールオーエルエル"
+    },
+    {
+      "literal": "RUN",
+      "meaning": "英字・変数",
+      "reading": "アールユーエヌ"
+    },
+    {
+      "literal": "SCRL",
+      "meaning": "英字・変数",
+      "reading": "エスシーアールエル"
+    },
+    {
+      "literal": "V",
+      "meaning": "単位",
+      "reading": "ボルト"
+    },
+    {
+      "literal": "・",
+      "meaning": "式・表記の記号",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "オシロスコープの操作",
+      "rows": [
+        [
+          "RUN",
+          "測定・取り込みを進める"
+        ],
+        [
+          "ROLL",
+          "新しいデータを連続表示"
+        ],
+        [
+          "SCRL",
+          "表示部分を移動"
+        ],
+        [
+          "FINE",
+          "水平位置を微調整"
+        ]
+      ],
+      "caption": "取り込みと表示は別"
+    }
+  ]
+}

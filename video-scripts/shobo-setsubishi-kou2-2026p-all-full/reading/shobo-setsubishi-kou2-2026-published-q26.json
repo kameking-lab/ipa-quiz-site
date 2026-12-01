@@ -1,0 +1,235 @@
+{
+  "question_id": "shobo-setsubishi-kou2-2026-published-q26",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.shoubo-shiken.or.jp/pdf_files/shoubou_kou.pdf#page=11",
+    "answer_url": "https://www.shoubo-shiken.or.jp/pdf_files/shoubou_kou.pdf#page=25",
+    "law_reference_date": null
+  },
+  "original": {
+    "prompt": "泡消火設備に用いる高圧で受電する非常電源専用受電設備を室内に設置する場合、消防法令に定められているものは次のうちどれか。ただし、キュービクル式以外の受電設備の場合とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "不燃材料で造られた壁、柱、床及び天井で区画され、火災発生のおそれの少ない場所であれば、どこでも設置できる。"
+      },
+      {
+        "label_official": "2",
+        "text": "不燃材料で造られた壁、柱、床及び天井で区画されていれば、ポンプ機械室に設置できる。"
+      },
+      {
+        "label_official": "3",
+        "text": "不燃材料で造られた壁、柱、床及び天井で区画されていれば、換気設備室に設置できる。"
+      },
+      {
+        "label_official": "4",
+        "text": "不燃材料で造られた壁、柱、床及び天井で区画され、開口部に防火戸が設けられている専用の室ならば設置できる。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "消防法令上、非常電源専用受電設備について、該当するものを一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問26。非常電源専用受電設備。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "泡消火設備に用いる高圧で受電する非常電源専用受電設備を室内に設置する場合、消防法令に定められているものは次のうちどれか。ただし、キュービクル式以外の受電設備の場合とする。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。不燃材料で造られた壁、柱、床及び天井で区画され、火災発生のおそれの少ない場所であれば、どこでも設置できる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。不燃材料で造られた壁、柱、床及び天井で区画されていれば、ポンプ機械室に設置できる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。不燃材料で造られた壁、柱、床及び天井で区画されていれば、換気設備室に設置できる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。不燃材料で造られた壁、柱、床及び天井で区画され、開口部に防火戸が設けられている専用の室ならば設置できる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "消防法令上、非常電源専用受電設備について、該当するものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は四番。燃えない材料で区画し、開口部に防火戸のある専用室です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "非常電源は、火災が起きても消火設備に電気を供給するための設備です。四番のように、箱形のキュービクル式でない高圧受電設備を室内に置くなら、他の用途と分けた専用室にします。周りを不燃材料で区画し、出入り口などの開口部には防火戸を設けます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "一番は燃えない区画で火災の可能性が低ければ、どこでもよいとしています。専用室と防火戸の条件があります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "二番はポンプ機械室との兼用です。不燃の区画だけでは受電設備の専用室になりません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "三番は換気設備室との兼用です。換気設備と共用する室は、燃えにくく囲むだけでは専用室の要件を満たしません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "この高圧受電設備の室には、専用であること、不燃の区画、防火戸の三つが求められます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "どこでも設置できる",
+      "error_span": "どこでも設置できる",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ポンプ機械室に設置できる",
+      "error_span": "ポンプ機械室に設置できる",
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "換気設備室に設置できる",
+      "error_span": "換気設備室に設置できる",
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "開口部に防火戸が設けられている専用の室",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-4",
+      "kind": "table",
+      "title": "非常電源用高圧受電設備の専用室",
+      "rows": [
+        [
+          "室の用途",
+          "受電設備の専用室"
+        ],
+        [
+          "区画",
+          "壁・柱・床・天井を不燃材料で造る"
+        ],
+        [
+          "開口部",
+          "防火戸を設ける"
+        ]
+      ],
+      "caption": "屋内のキュービクル式以外の場合"
+    }
+  ]
+}

@@ -1,0 +1,319 @@
+{
+  "question_id": "jidosha-2026-first-3-chassis-q21",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_3c.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_kai.pdf",
+    "question_data_path": "data/questions/automotive/reviewed.json"
+  },
+  "original": {
+    "prompt": "図のようにかみ合ったギヤA、B、C、DのギヤAをトルク300 N・mで回転させたときのギヤDのトルクとして、適切なものは次のうちどれか。ただし、伝達による損失はないものとし、ギヤBとギヤCは同一の軸に固定されている。なお、図中の（　）内の数値はギヤの歯数を示す。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "57 N・m"
+      },
+      {
+        "label_official": "2",
+        "text": "357 N・m"
+      },
+      {
+        "label_official": "3",
+        "text": "630 N・m"
+      },
+      {
+        "label_official": "4",
+        "text": "1,575 N・m"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "ギヤとトルクについて、適切なものを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問21。ギヤとトルク。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": null,
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図のようにかみ合ったギヤエー、ビー、シー、ディーのギヤエーをトルク300 ニュートンメートルで回転させたときのギヤディーのトルクとして、適切なものは次のうちどれか。ただし、伝達による損失はないものとし、ギヤビーとギヤシーは同一の軸に固定されている。なお、図中の空欄内の数値はギヤの歯数を示す。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "ギヤの歯数はエーが20、ビーが60、シーが24、ディーが42です。エーとビーがかみ合い、ビーと同軸のシーがディーとかみ合っています。",
+      "transform_codes": [
+        "figure",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。57 ニュートンメートル。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。357 ニュートンメートル。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。630 ニュートンメートル。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。1575 ニュートンメートル。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ギヤとトルクについて、適切なものを一つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": null,
+      "say": "正解は4番。歯車ディーのトルクは1575ニュートンメートルです。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の1575ニュートンメートルは、2段の歯数比を掛けて求めます。エーは20歯、ビーは60歯です。シーは24歯、ディーは42歯です。入力は300ニュートンメートルです。1段目は60割る20で3倍、ビーは900です。ビーとシーは同じ軸なので、シーも900です。2段目で42を24で割った1点75倍を掛けると1575です。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の57は2段とも歯数比を逆にしたときの値で、大きい歯車で回す力が増える関係に合いません。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の357は、1段目で300が900になり、2段目でも増える条件に合いません。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の630はビーの900より小さく、シーからより歯数の多いディーを回すときの値になりません。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "各段で受ける歯車の歯数を入力側の歯数で割り、トルクに順に掛けます。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "57 N・m",
+      "error_span": "57 N・m",
+      "reason_mode": "brief",
+      "covered_by": [
+        "s12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "357 N・m",
+      "error_span": "357 N・m",
+      "reason_mode": "brief",
+      "covered_by": [
+        "s13"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "630 N・m",
+      "error_span": "630 N・m",
+      "reason_mode": "brief",
+      "covered_by": [
+        "s14"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "1,575 N・m",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s11"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "/",
+      "meaning": "式・表記の記号",
+      "reading": "割る"
+    },
+    {
+      "literal": "=",
+      "meaning": "式・表記の記号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字・変数",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字・変数",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字・変数",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "英字・変数",
+      "reading": "ディー"
+    },
+    {
+      "literal": "N",
+      "meaning": "単位",
+      "reading": "ニュートン"
+    },
+    {
+      "literal": "m",
+      "meaning": "英字・変数",
+      "reading": "エム"
+    },
+    {
+      "literal": "×",
+      "meaning": "式・表記の記号",
+      "reading": "かける"
+    },
+    {
+      "literal": "・",
+      "meaning": "式・表記の記号",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "calc",
+      "title": "2段の歯車で増えるトルク",
+      "rows": [
+        [
+          "1段目",
+          "300 × 60 ÷ 20 = 900 N·m"
+        ],
+        [
+          "同じ軸",
+          "BからCへ900 N·m"
+        ],
+        [
+          "2段目",
+          "900 × 42 ÷ 24 = 1,575 N·m"
+        ]
+      ],
+      "caption": "歯数の多い歯車へ回転を伝えるとトルクが増える",
+      "progressive": true,
+      "pinned_numbers": [
+        "300 N·m（Aの入力）",
+        "A 20歯・B 60歯",
+        "C 24歯・D 42歯",
+        "伝達損失なし"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/refs/heads/cx/rev34-20261201/video-scripts/jidosha-3-chassis-2026-first-gakka-full/figures/q21.png"
+  ]
+}

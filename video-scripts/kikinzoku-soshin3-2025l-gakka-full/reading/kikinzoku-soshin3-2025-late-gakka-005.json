@@ -1,0 +1,154 @@
+{
+  "question_id": "kikinzoku-soshin3-2025-late-gakka-005",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-2-D26-%E8%B2%B4%E9%87%91%E5%B1%9E%E8%A3%85%E8%BA%AB%E5%85%B7%E8%A3%BD%E4%BD%9C%EF%BC%88%E8%B2%B4%E9%87%91%E5%B1%9E%E8%A3%85%E8%BA%AB%E5%85%B7%E8%A3%BD%E4%BD%9C%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-2-D26-%E8%B2%B4%E9%87%91%E5%B1%9E%E8%A3%85%E8%BA%AB%E5%85%B7%E8%A3%BD%E4%BD%9C%EF%BC%88%E8%B2%B4%E9%87%91%E5%B1%9E%E8%A3%85%E8%BA%AB%E5%85%B7%E8%A3%BD%E4%BD%9C%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "けがきコンパスは、尖った一方を用いて、けがき作業にも使用されるコンパスである。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "記述は正しいですか、誤っていますか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問5。けがきコンパス。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "けがきコンパスは、尖った一方を用いて、けがき作業にも使用されるコンパスである。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "05-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "記述は正しいですか、誤っていますか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "06-reveal",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる。尖った脚で材料に印を付けるけがきコンパスです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "07-reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "尖った脚でけがきをする、という記述が合っています。けがきとは、切ったり削ったりする位置を材料に示すことです。コンパスの一方を支点にして、もう一方の尖った脚を動かすと円弧の印を付けられます。",
+      "transform_codes": [],
+      "choice_label": "○"
+    },
+    {
+      "id": "08-summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "けがきコンパスの跡は、あとで加工する位置を示す目印になります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "尖った一方を用いて、けがき作業にも使用される",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "07-reason"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "けがきコンパスは、尖った一方を用いて、けがき作業にも使用されるコンパスである。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "07-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "公式選択肢のラベル",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "公式選択肢のラベル",
+      "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "07-reason",
+      "kind": "steps",
+      "title": "円弧をけがく",
+      "rows": [
+        [
+          "支点",
+          "片方の脚の位置を決める"
+        ],
+        [
+          "印",
+          "もう片方を動かして円弧を描く"
+        ]
+      ],
+      "caption": "けがきは材料に付ける加工の目印"
+    }
+  ]
+}

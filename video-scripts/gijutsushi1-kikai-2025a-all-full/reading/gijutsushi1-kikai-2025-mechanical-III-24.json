@@ -1,0 +1,298 @@
+{
+  "question_id": "gijutsushi1-kikai-2025-mechanical-III-24",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.engineer.or.jp/c_topics/011/attached/attach_11457_3.pdf",
+    "answer_url": "https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf"
+  },
+  "original": {
+    "prompt": "一定の圧力0.20 MPaのもと、質量1.0 kgの飽和水に1400 kJの熱を加えて湿り蒸気とした。このとき、湿り蒸気の乾き度として、最も近い値はどれか。ただし、圧力0.20 MPaにおける飽和水、飽和水蒸気の比エンタルピーをそれぞれ505 kJ/kg、2706 kJ/kgとする。",
+    "conditions": [
+      "公式問番号：Ⅲ－24。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "0.44"
+      },
+      {
+        "label_official": "2",
+        "text": "0.64"
+      },
+      {
+        "label_official": "3",
+        "text": "0.71"
+      },
+      {
+        "label_official": "4",
+        "text": "0.76"
+      },
+      {
+        "label_official": "5",
+        "text": "0.84"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "一定圧力で飽和水に熱を加えたとき、湿り蒸気の乾き度に最も近い値はどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問三の二十四。湿り蒸気の乾き度。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "公式問番号、三の二十四。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "一定の圧力ゼロ点二ゼロ、メガパスカルのもと、質量一点ゼロ、キログラムの飽和水に千四百、キロジュールの熱を加えて湿り蒸気とした。このとき、湿り蒸気の乾き度として、最も近い値はどれか。ただし、圧力ゼロ点二ゼロ、メガパスカルにおける飽和水、飽和水蒸気の比エンタルピーをそれぞれ五百五、キロジュール毎キログラム、二千七百六、キロジュール毎キログラムとする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番、ゼロ点四四。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番、ゼロ点六四。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番、ゼロ点七一。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番、ゼロ点七六。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "五番、ゼロ点八四。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-9",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "一定圧力で飽和水に熱を加えたとき、湿り蒸気の乾き度に最も近い値はどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-10",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番、乾き度は約0点64です。乾き度は、水と蒸気が混ざった中で蒸気が占める質量の割合です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "0点64を出します。圧力0点20メガパスカルで、1キログラムの飽和水に1400キロジュールを加えます。この圧力の水をすべて蒸気にするには、1キログラム当たり2706から505を引いた2201キロジュールが必要です。加えた1400を2201で割ると約0点64です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary-12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "最初から沸騰する寸前の水なので、加えた熱を全量の蒸発に要る熱と比べます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "0.44",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "0.64",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "0.71",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "0.76",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "0.84",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-11"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Ⅲ",
+      "meaning": "ローマ数字",
+      "reading": "三"
+    },
+    {
+      "literal": ":",
+      "meaning": "区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "-",
+      "meaning": "識別番号・結合",
+      "reading": "の"
+    },
+    {
+      "literal": "kJ/kg",
+      "meaning": "原文の記号・式・書面参照",
+      "reading": "キロジュール毎キログラム"
+    },
+    {
+      "literal": "MPa",
+      "meaning": "原文の記号・式・書面参照",
+      "reading": "メガパスカル"
+    },
+    {
+      "literal": "kJ",
+      "meaning": "原文の記号・式・書面参照",
+      "reading": "キロジュール"
+    },
+    {
+      "literal": "kg",
+      "meaning": "原文の記号・式・書面参照",
+      "reading": "キログラム"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "calc",
+      "title": "湿り蒸気の中の蒸気の割合",
+      "rows": [
+        [
+          "加えた熱を1 kg当たりへ",
+          "1400 kJ/kg"
+        ],
+        [
+          "全部を蒸発させる熱",
+          "2706 − 505 = 2201 kJ/kg"
+        ],
+        [
+          "乾き度",
+          "1400 ÷ 2201 ≈ 0.64"
+        ]
+      ],
+      "caption": "圧力一定で飽和水から始める",
+      "pinned_numbers": [
+        "0.20 MPa",
+        "1.0 kg",
+        "加熱1400 kJ",
+        "505 kJ/kg",
+        "2706 kJ/kg"
+      ],
+      "progressive": true
+    }
+  ]
+}

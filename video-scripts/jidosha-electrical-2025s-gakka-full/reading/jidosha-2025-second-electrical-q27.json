@@ -1,0 +1,247 @@
+{
+  "question_id": "jidosha-2025-second-electrical-q27",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2025/20260322_el.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2025/20260322_kai.pdf",
+    "question_data_path": "data/questions/automotive/reviewed.json"
+  },
+  "original": {
+    "prompt": "電気装置や配線の保護に関する記述として、適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ヒュージブルリンクは、バッテリに近い位置にあり、ヒューズやサーキットブレーカとは直列接続されることが多い。"
+      },
+      {
+        "label_official": "2",
+        "text": "ヒューズ（定格電圧32V以下、定格電流30A以下）は、その定格電流の110％の電流が流れたとき、瞬時に溶断する。"
+      },
+      {
+        "label_official": "3",
+        "text": "サーキットブレーカは、電気回路に過大な電流が流れたときに可溶片が溶断する。"
+      },
+      {
+        "label_official": "4",
+        "text": "ヒューズの端子には、亜鉛合金のメッキが施されている。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "電気装置と配線の保護について、適切なものを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問27。電気装置と配線の保護。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "電気装置や配線の保護に関する記述として、適切なものは次のうちどれか。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ヒュージブルリンクは、バッテリに近い位置にあり、ヒューズやサーキットブレーカとは直列接続されることが多い。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ヒューズ、定格電圧32ボルト以下、定格電流30アンペア以下、は、その定格電流の110パーセントの電流が流れたとき、瞬時に溶断する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。サーキットブレーカは、電気回路に過大な電流が流れたときに可溶片が溶断する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ヒューズの端子には、亜鉛合金のメッキが施されている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "電気装置と配線の保護について、適切なものを一つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": null,
+      "say": "正解は1番。ヒュージブルリンクは、バッテリの近くで電源幹線を保護します。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、バッテリの近くにヒュージブルリンクを入れる構成です。電気を分配する太い線に電流が流れ過ぎると、この部品が切れて配線を守ります。個々の回路のヒューズなどとは、電流が順に通るようにつながります。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は定格の110パーセントで瞬時に切れるとしていますが、切れるまでの時間は電流の大きさなどで変わります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番のサーキットブレーカは、熱などで接点を開く保護装置です。溶けて切れる説明はヒューズに当たります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番はめっきの材料を亜鉛合金としています。端子の母材と、表面に施すすずなどのめっきは区別します。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "バッテリに近いヒュージブルリンクは、枝に分かれる前の大元の配線を守ります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "バッテリに近い位置にあり、ヒューズやサーキットブレーカとは直列接続",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s09"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "定格電流の110％の電流が流れたとき、瞬時に溶断",
+      "error_span": "定格電流の110％の電流が流れたとき、瞬時に溶断",
+      "reason_mode": "brief",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "可溶片が溶断する",
+      "error_span": "可溶片が溶断する",
+      "reason_mode": "brief",
+      "covered_by": [
+        "s11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "亜鉛合金のメッキ",
+      "error_span": "亜鉛合金のメッキ",
+      "reason_mode": "brief",
+      "covered_by": [
+        "s12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "式・表記の記号",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "A",
+      "meaning": "単位",
+      "reading": "アンペア"
+    },
+    {
+      "literal": "V",
+      "meaning": "単位",
+      "reading": "ボルト"
+    },
+    {
+      "literal": "・",
+      "meaning": "式・表記の記号",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "table",
+      "title": "車の配線を保護する部品",
+      "rows": [
+        [
+          "ヒュージブルリンク",
+          "バッテリ近くで電源幹線を保護"
+        ],
+        [
+          "ヒューズ",
+          "溶けて回路を切る"
+        ],
+        [
+          "ブレーカ",
+          "接点を開いて回路を切る"
+        ]
+      ],
+      "caption": "保護する範囲と切れ方が違う"
+    }
+  ]
+}

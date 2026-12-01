@@ -1,0 +1,270 @@
+{
+  "question_id": "khk-hanbai-2026-annual-gas-technology-q4",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8JY.pdf",
+    "answer_url": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf",
+    "question_data_path": "data/questions/khk-hanbai/2026.json"
+  },
+  "original": {
+    "prompt": "標準状態において、体積 1.0 m³ の窒素と体積 7.0 m³ の二酸化炭素を混合すると、この混合気体の平均分子量はおよそいくらか。理想気体として計算せよ。",
+    "conditions": [
+      "問題中において特に記述のない場合、圧力は絶対圧力で表す。「標準状態」は温度0 ℃、圧力0.1013 MPa（絶対圧力）の状態を表す。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "30"
+      },
+      {
+        "label_official": "2",
+        "text": "33"
+      },
+      {
+        "label_official": "3",
+        "text": "36"
+      },
+      {
+        "label_official": "4",
+        "text": "39"
+      },
+      {
+        "label_official": "5",
+        "text": "42"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "標準状態で混合した気体の平均分子量はおよそいくらか。一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問4。混合気体の平均分子量。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "標準状態において、体積 1.0立方メートルの窒素と体積 7.0立方メートルの二酸化炭素を混合すると、この混合気体の平均分子量はおよそいくらか。理想気体として計算せよ。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "問題中において特に記述のない場合、圧力は絶対圧力で表す。標準状態、は温度0度、圧力0.1013メガパスカル、絶対圧力、の状態を表す。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。30。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。33。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。36。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。39。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。42。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "標準状態で混合した気体の平均分子量はおよそいくらか。一つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": null,
+      "say": "正解は5番、42です。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の「42」は、気体の量で重みを付けた平均です。同じ温度と圧力では、体積比と分子の個数の比は同じです。窒素は体積1に分子量28をかけます。二酸化炭素は体積7に分子量44をかけて308です。28と308を足し、全体の体積8で割ると42です。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "s12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "分子の数が多い二酸化炭素の44に近い平均になります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "30",
+      "error_span": "30",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "33",
+      "error_span": "33",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "36",
+      "error_span": "36",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "39",
+      "error_span": "39",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s11"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "42",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s11"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "混合気体の平均分子量の解説に関係する規定・資料",
+      "source": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8JY.pdf"
+    },
+    {
+      "claim": "混合気体の平均分子量の解説に関係する規定・資料",
+      "source": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+    },
+    {
+      "claim": "混合気体の平均分子量の解説に関係する規定・資料",
+      "source": "https://www.khk.or.jp/Portals/0/khk/hpg/accident/2019/shichoukaku_hosoku2.pdf"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "MPa",
+      "meaning": "単位",
+      "reading": "メガパスカル"
+    },
+    {
+      "literal": "m³",
+      "meaning": "単位",
+      "reading": "立方メートル"
+    },
+    {
+      "literal": "℃",
+      "meaning": "単位",
+      "reading": "度"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "calc",
+      "title": "体積比で平均を取る",
+      "rows": [
+        [
+          "窒素",
+          "1.0 × 28 = 28"
+        ],
+        [
+          "二酸化炭素",
+          "7.0 × 44 = 308"
+        ],
+        [
+          "加重平均",
+          "(28 ＋ 308) ÷ 8.0 = 42"
+        ]
+      ],
+      "caption": "体積比は1対7",
+      "progressive": true,
+      "pinned_numbers": [
+        "窒素 1.0 m³",
+        "二酸化炭素 7.0 m³",
+        "分子量 28・44",
+        "0 ℃",
+        "0.1013 MPa"
+      ]
+    }
+  ]
+}

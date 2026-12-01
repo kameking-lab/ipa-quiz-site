@@ -1,0 +1,296 @@
+{
+  "question_id": "gijutsushi1-kikai-2025-mechanical-III-33",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.engineer.or.jp/c_topics/011/attached/attach_11457_3.pdf",
+    "answer_url": "https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf"
+  },
+  "original": {
+    "prompt": "動力0.60 kWの軸流ファンが壁に取り付けられ、室内の空気を室外に排出している。空気の排出口は直径0.3 mの円形である。排出口から秒速22 mで噴き出しているものとし、空気の密度を1.23 kg/m³とする。室内は広く、流入する空気の速さは0とみなせる。またファンの上流側と下流側は大気圧とする。このファンの効率として、最も近い値はどれか。",
+    "conditions": [
+      "公式問番号：Ⅲ－33。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "0.03"
+      },
+      {
+        "label_official": "2",
+        "text": "0.04"
+      },
+      {
+        "label_official": "3",
+        "text": "0.07"
+      },
+      {
+        "label_official": "4",
+        "text": "0.77"
+      },
+      {
+        "label_official": "5",
+        "text": "1.00"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "圧力差がないとき、この軸流ファンの効率として最も近い値はどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問三の三十三。軸流ファンの効率。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "公式問番号、三の三十三。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "動力ゼロ点六ゼロ、キロワットの軸流ファンが壁に取り付けられ、室内の空気を室外に排出している。空気の排出口は直径ゼロ点三メートルの円形である。排出口から秒速二十二メートルで噴き出しているものとし、空気の密度を一点二三、キログラム毎立方メートルとする。室内は広く、流入する空気の速さはゼロとみなせる。またファンの上流側と下流側は大気圧とする。このファンの効率として、最も近い値はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番、ゼロ点ゼロ三。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番、ゼロ点ゼロ四。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番、ゼロ点ゼロ七。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番、ゼロ点七七。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "五番、一点ゼロゼロ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-9",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "圧力差がないとき、この軸流ファンの効率として最も近い値はどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-10",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番、効率は約0点77です。送風機に入れた動力のうち、空気を速くすることに使われた割合を求めます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "出口の直径0点3メートル、速さは毎秒22メートルです。円の面積に速さと密度1点23を掛けると、1秒に出る空気の重さが出ます。圧力は入口も出口も大気圧、入口の速さはほぼゼロなので、出口の運動エネルギーだけを数えます。毎秒では約463ワットです。入力の600ワットで割ると0点77です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "この条件では圧力の上昇ではなく、出口で増えた運動エネルギーを有効動力にします。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "0.03",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "0.04",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "0.07",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "0.77",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "1.00",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-11"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Ⅲ",
+      "meaning": "ローマ数字",
+      "reading": "三"
+    },
+    {
+      "literal": ":",
+      "meaning": "区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "-",
+      "meaning": "識別番号・結合",
+      "reading": "の"
+    },
+    {
+      "literal": "kg/m³",
+      "meaning": "原文の記号・式・書面参照",
+      "reading": "キログラム毎立方メートル"
+    },
+    {
+      "literal": "kW",
+      "meaning": "原文の記号・式・書面参照",
+      "reading": "キロワット"
+    },
+    {
+      "literal": "m",
+      "meaning": "単位",
+      "reading": "メートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "calc",
+      "title": "軸流ファンが空気に渡す動力",
+      "rows": [
+        [
+          "出口面積",
+          "π × 0.30²/4 ≈ 0.0707 m²"
+        ],
+        [
+          "毎秒の空気の質量",
+          "1.23 × 0.0707 × 22 ≈ 1.91 kg/s"
+        ],
+        [
+          "有効動力",
+          "1.91 × 22²/2 ≈ 463 W"
+        ],
+        [
+          "効率",
+          "463 ÷ 600 ≈ 0.77"
+        ]
+      ],
+      "caption": "入口と出口の圧力は同じ、入口速度は0",
+      "pinned_numbers": [
+        "入力0.60 kW",
+        "d = 0.30 m",
+        "U = 22 m/s",
+        "ρ = 1.23 kg/m³"
+      ],
+      "progressive": true
+    }
+  ]
+}

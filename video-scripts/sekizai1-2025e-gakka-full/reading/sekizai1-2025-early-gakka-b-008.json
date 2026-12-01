@@ -1,0 +1,255 @@
+{
+  "question_id": "sekizai1-2025-early-gakka-b-008",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B60-%E7%9F%B3%E6%9D%90%E6%96%BD%E5%B7%A5%EF%BC%88%E7%9F%B3%E5%BC%B5%E3%82%8A%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=5",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B60-%E7%9F%B3%E6%9D%90%E6%96%BD%E5%B7%A5%EF%BC%88%E7%9F%B3%E5%BC%B5%E3%82%8A%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "日本産業規格（JIS）によれば、石材の物理的性質による分類において、硬石に区分される圧縮強さとして、正しいものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "4903N/cm²（500kgf/cm²）以上"
+      },
+      {
+        "label_official": "ロ",
+        "text": "1471N/cm²（150kgf/cm²）以上、4903N/cm²（500kgf/cm²）未満"
+      },
+      {
+        "label_official": "ハ",
+        "text": "981N/cm²（100kgf/cm²）以上、1471N/cm²（150kgf/cm²）未満"
+      },
+      {
+        "label_official": "ニ",
+        "text": "981N/cm²（100kgf/cm²）未満"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "日本産業規格によれば、硬石の圧縮強さとして正しいものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問33。硬石の圧縮強さ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "日本産業規格、ジス、によれば、石材の物理的性質による分類において、硬石に区分される圧縮強さとして、正しいものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。4903ニュートン毎平方センチメートル、500キログラム重毎平方センチメートル、以上。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。1471ニュートン毎平方センチメートル、150キログラム重毎平方センチメートル、以上、4903ニュートン毎平方センチメートル、500キログラム重毎平方センチメートル、未満。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。981ニュートン毎平方センチメートル、100キログラム重毎平方センチメートル、以上、1471ニュートン毎平方センチメートル、150キログラム重毎平方センチメートル、未満。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。981ニュートン毎平方センチメートル、100キログラム重毎平方センチメートル、未満。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "日本産業規格によれば、硬石の圧縮強さとして正しいものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。硬石の圧縮強さは4903ニュートン毎平方センチメートル以上です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イの4903ニュートン毎平方センチメートル以上が硬石の範囲です。圧縮強さは、石を押して壊れるときに、面積あたりでどれだけの力に耐えたかです。日本産業規格の区分では、4903ちょうども硬石に含めます。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "10-summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "硬石の下限は、4903ニュートン毎平方センチメートルで、その値を含みます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "4903N/cm²（500kgf/cm²）以上",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "1471N/cm²（150kgf/cm²）以上、4903N/cm²（500kgf/cm²）未満",
+      "error_span": "1471N/cm²（150kgf/cm²）以上、4903N/cm²（500kgf/cm²）未満",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "981N/cm²（100kgf/cm²）以上、1471N/cm²（150kgf/cm²）未満",
+      "error_span": "981N/cm²（100kgf/cm²）以上、1471N/cm²（150kgf/cm²）未満",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "981N/cm²（100kgf/cm²）未満",
+      "error_span": "981N/cm²（100kgf/cm²）未満",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "09-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "（JIS）",
+      "meaning": "括弧内の注記",
+      "reading": "、JIS、"
+    },
+    {
+      "literal": "JIS",
+      "meaning": "英字の読み",
+      "reading": "ジス"
+    },
+    {
+      "literal": "イ",
+      "meaning": "公式選択肢のラベル",
+      "reading": "イ"
+    },
+    {
+      "literal": "kgf/cm²",
+      "meaning": "単位",
+      "reading": "キログラム重毎平方センチメートル"
+    },
+    {
+      "literal": "N/cm²",
+      "meaning": "単位",
+      "reading": "ニュートン毎平方センチメートル"
+    },
+    {
+      "literal": "（500キログラム重毎平方センチメートル）",
+      "meaning": "括弧内の注記",
+      "reading": "、500キログラム重毎平方センチメートル、"
+    },
+    {
+      "literal": "ロ",
+      "meaning": "公式選択肢のラベル",
+      "reading": "ロ"
+    },
+    {
+      "literal": "（150キログラム重毎平方センチメートル）",
+      "meaning": "括弧内の注記",
+      "reading": "、150キログラム重毎平方センチメートル、"
+    },
+    {
+      "literal": "ハ",
+      "meaning": "公式選択肢のラベル",
+      "reading": "ハ"
+    },
+    {
+      "literal": "（100キログラム重毎平方センチメートル）",
+      "meaning": "括弧内の注記",
+      "reading": "、100キログラム重毎平方センチメートル、"
+    },
+    {
+      "literal": "ニ",
+      "meaning": "公式選択肢のラベル",
+      "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "table",
+      "title": "圧縮強さによる石材の区分",
+      "rows": [
+        [
+          "硬石",
+          "4,903 N/cm²以上"
+        ],
+        [
+          "準硬石",
+          "981 N/cm²以上4,903 N/cm²未満"
+        ],
+        [
+          "軟石",
+          "981 N/cm²未満"
+        ]
+      ],
+      "caption": "4,903 N/cm²ちょうどは硬石"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "JIS A 5003の圧縮強さによる区分",
+      "source": "https://kikakurui.com/a5/A5003-1995-01.html"
+    }
+  ]
+}

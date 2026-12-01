@@ -1,0 +1,163 @@
+{
+  "question_id": "kojo-bankin2-2025-early-gakka-a-005",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B26-%E5%B7%A5%E5%A0%B4%E6%9D%BF%E9%87%91%EF%BC%88%E6%9B%B2%E3%81%92%E6%9D%BF%E9%87%91%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B26-%E5%B7%A5%E5%A0%B4%E6%9D%BF%E9%87%91%EF%BC%88%E6%9B%B2%E3%81%92%E6%9D%BF%E9%87%91%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "シャーリングマシンでは、2m×1mの板材から、980mm×300mmの板2枚と600mm×390mmの板5枚を、板取りすることができる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "2メートルかける1メートルの板から、指定の寸法の板を2枚と5枚取ることができますか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。シャーリングの板取り。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "真偽法の問5。シャーリングマシンでは、縦2メートル、横1メートルの板材から、980ミリメートルかける300ミリメートルの板2枚と、600ミリメートルかける390ミリメートルの板5枚を、板取りすることができる。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "s05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "2メートルかける1メートルの板から、指定の寸法の板を2枚と5枚取ることができますか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解はまるです。長さ2メートル、幅1メートルの板から、指定の7枚を切り出せます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "s07",
+      "role": "reason",
+      "source_ref": "answer_official_label",
+      "say": "元の板は2000ミリメートルかける1000ミリメートルです。必要なのは980かける300が2枚、600かける390が5枚です。まず幅300の帯を切ります。980を2つ並べても1960なので、長さ2000に収まります。残りの幅は700です。そこから幅600を取り、長さの方向に390を5つ並べます。1950なので、こちらも長さ2000に収まります。",
+      "transform_codes": [],
+      "choice_label": "○"
+    },
+    {
+      "id": "s08",
+      "role": "summary",
+      "source_ref": "answer_official_label",
+      "say": "長い辺に並べる寸法をそれぞれ決め、幅300と600の2つの帯で取り分けます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "板取りすることができる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s07"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "板取りすることができる",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s07"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "真偽を示す印",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "真偽を示す印",
+      "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "calc",
+      "title": "2本の帯で切り分ける",
+      "rows": [
+        [
+          "幅を確認",
+          "300 ＋ 600 ＝ 900 mm ≦ 1,000 mm"
+        ],
+        [
+          "幅300 mmの帯",
+          "980 × 2 ＝ 1,960 mm ≦ 2,000 mm"
+        ],
+        [
+          "幅600 mmの帯",
+          "390 × 5 ＝ 1,950 mm ≦ 2,000 mm"
+        ]
+      ],
+      "pinned_numbers": [
+        "元の板 2,000 × 1,000 mm",
+        "980 × 300 mm を2枚",
+        "600 × 390 mm を5枚"
+      ],
+      "progressive": true
+    }
+  ]
+}

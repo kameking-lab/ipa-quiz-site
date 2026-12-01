@@ -1,0 +1,330 @@
+{
+  "question_id": "gijutsushi1-kikai-2025-mechanical-III-06",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.engineer.or.jp/c_topics/011/attached/attach_11457_3.pdf",
+    "answer_url": "https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf"
+  },
+  "original": {
+    "prompt": "下図に示すように、壁面に片方の端を固定された中実丸棒に、壁面から距離 l₁ にトルク T₁ が、自由端（壁面からの距離 l₁＋l₂）にトルク T₂ が同じ向きに作用するとき、自由端におけるねじれ角として、最も適切なものはどれか。ただし、丸棒の直径は d、横弾性係数は G とする。",
+    "conditions": [
+      "公式問番号：Ⅲ－6。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "16(l₁T₁＋l₂T₂)/(πGd⁴)"
+      },
+      {
+        "label_official": "2",
+        "text": "32(l₁T₁＋l₂T₂)/(πGd⁴)"
+      },
+      {
+        "label_official": "3",
+        "text": "64(l₁T₁＋l₂T₂)/(πGd⁴)"
+      },
+      {
+        "label_official": "4",
+        "text": "32{l₁(T₁＋T₂)＋l₂T₂}/(πGd⁴)"
+      },
+      {
+        "label_official": "5",
+        "text": "64{l₁(T₁＋T₂)＋l₂T₂}/(πGd⁴)"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "同じ向きの二つのトルクを受ける中実丸棒の自由端のねじれ角として、最も適切なものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問三の六。中実丸棒のねじれ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-3",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "丸棒の左端が壁に固定され、壁からエルの添字一の位置と、さらにエルの添字二だけ離れた自由端に、同じ向きのトルクがかかります。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "公式問番号、三の六。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-5",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "壁面に一端を固定した中実丸棒に、壁面からエルの添字一の位置にトルク、ティーの添字一、自由端にティーの添字二が、同じ向きに作用します。自由端の位置はエルの添字一とエルの添字二の和です。自由端のねじれ角として、最も適切なものはどれか。丸棒の直径をディー、横弾性係数をジーとします。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番、十六と、エルの添字一と、ティーの添字一の積と、エルの添字二と、ティーの添字二の積の和の積を、パイと、ジーと、ディーの四乗の積で割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番、三十二と、エルの添字一と、ティーの添字一の積と、エルの添字二と、ティーの添字二の積の和の積を、パイと、ジーと、ディーの四乗の積で割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番、六十四と、エルの添字一と、ティーの添字一の積と、エルの添字二と、ティーの添字二の積の和の積を、パイと、ジーと、ディーの四乗の積で割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番、三十二と、エルの添字一と、ティーの添字一と、ティーの添字二の和の積と、エルの添字二と、ティーの添字二の積の和の積を、パイと、ジーと、ディーの四乗の積で割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-10",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "五番、六十四と、エルの添字一と、ティーの添字一と、ティーの添字二の和の積と、エルの添字二と、ティーの添字二の積の和の積を、パイと、ジーと、ディーの四乗の積で割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "同じ向きの二つのトルクを受ける中実丸棒の自由端のねじれ角として、最も適切なものはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-12",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。自由端までのねじれは、途中のトルクを境に軸を2区間に分け、角度を足して求めます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "壁から最初の点までは、同じ向きのティー1とティー2を両方支えます。その先はティー2だけです。各区間でそのトルクと長さを掛け、横弾性係数ジーと断面二次極モーメントで割ります。中実円では後者が、円周率と直径の4乗の積を32で割った値なので、答えの分子には32が掛かります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "壁に近い区間では2つのトルクを足し、自由端に近い区間では先端のトルクだけを使います。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "16(",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "l₁T₁＋l₂T₂",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "64(",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "32{l₁(T₁＋T₂)＋l₂T₂}/(πGd⁴)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "64{",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Ⅲ",
+      "meaning": "ローマ数字",
+      "reading": "三"
+    },
+    {
+      "literal": ":",
+      "meaning": "区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "-",
+      "meaning": "識別番号・結合",
+      "reading": "の"
+    },
+    {
+      "literal": "16(l₁T₁＋l₂T₂)/(πGd⁴)",
+      "meaning": "選択肢の式",
+      "reading": "十六と、エルの添字一と、ティーの添字一の積と、エルの添字二と、ティーの添字二の積の和の積を、パイと、ジーと、ディーの四乗の積で割った値"
+    },
+    {
+      "literal": "32(l₁T₁＋l₂T₂)/(πGd⁴)",
+      "meaning": "選択肢の式",
+      "reading": "三十二と、エルの添字一と、ティーの添字一の積と、エルの添字二と、ティーの添字二の積の和の積を、パイと、ジーと、ディーの四乗の積で割った値"
+    },
+    {
+      "literal": "64(l₁T₁＋l₂T₂)/(πGd⁴)",
+      "meaning": "選択肢の式",
+      "reading": "六十四と、エルの添字一と、ティーの添字一の積と、エルの添字二と、ティーの添字二の積の和の積を、パイと、ジーと、ディーの四乗の積で割った値"
+    },
+    {
+      "literal": "32{l₁(T₁＋T₂)＋l₂T₂}/(πGd⁴)",
+      "meaning": "選択肢の式",
+      "reading": "三十二と、エルの添字一と、ティーの添字一と、ティーの添字二の和の積と、エルの添字二と、ティーの添字二の積の和の積を、パイと、ジーと、ディーの四乗の積で割った値"
+    },
+    {
+      "literal": "64{l₁(T₁＋T₂)＋l₂T₂}/(πGd⁴)",
+      "meaning": "選択肢の式",
+      "reading": "六十四と、エルの添字一と、ティーの添字一と、ティーの添字二の和の積と、エルの添字二と、ティーの添字二の積の和の積を、パイと、ジーと、ディーの四乗の積で割った値"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "source_url": "/images/questions/batch1/485bf28c23673ed2e2b0c8ea0f0da1b50475df962b51b13fc030f17f7069ad34.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "calc",
+      "title": "軸を2区間に分けてねじれ角を求める",
+      "rows": [
+        [
+          "壁側の区間",
+          "θ₁ = l₁(T₁＋T₂)/(GJ)"
+        ],
+        [
+          "先端側の区間",
+          "θ₂ = l₂T₂/(GJ)"
+        ],
+        [
+          "断面の値",
+          "J = πd⁴/32"
+        ],
+        [
+          "自由端のねじれ",
+          "θ₁＋θ₂"
+        ]
+      ],
+      "caption": "同じ向きのトルク、中実丸棒",
+      "pinned_numbers": [
+        "区間l₁・l₂",
+        "トルクT₁・T₂",
+        "直径d",
+        "横弾性係数G"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/batch1/485bf28c23673ed2e2b0c8ea0f0da1b50475df962b51b13fc030f17f7069ad34.png"
+  ]
+}

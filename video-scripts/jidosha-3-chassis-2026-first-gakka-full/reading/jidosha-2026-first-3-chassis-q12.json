@@ -1,0 +1,235 @@
+{
+  "question_id": "jidosha-2026-first-3-chassis-q12",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_3c.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_kai.pdf",
+    "question_data_path": "data/questions/automotive/reviewed.json"
+  },
+  "original": {
+    "prompt": "ホイール・アライメントに関する記述として、適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "スラスト角は、小さくなると車両の直進性が保たれなくなる。"
+      },
+      {
+        "label_official": "2",
+        "text": "キング・ピン傾角がゼロの場合は、路面からの衝撃がステアリング・ホイールへ伝わりにくくなる。"
+      },
+      {
+        "label_official": "3",
+        "text": "独立懸架式の乗用車は、旋回性能を向上させるため、マイナス・キャンバが多く採用されている。"
+      },
+      {
+        "label_official": "4",
+        "text": "キャスタには、車両の直進性の向上の効果はあるが、ステアリング・ホイールの戻りを良くする効果はない。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "ホイールアライメントについて、適切なものを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問12。ホイールアライメント。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ホイール、アライメントに関する記述として、適切なものは次のうちどれか。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。スラスト角は、小さくなると車両の直進性が保たれなくなる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。キング、ピン傾角がゼロの場合は、路面からの衝撃がステアリング、ホイールへ伝わりにくくなる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。独立懸架式の乗用車は、旋回性能を向上させるため、マイナス、キャンバが多く採用されている。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。キャスタには、車両の直進性の向上の効果はあるが、ステアリング、ホイールの戻りを良くする効果はない。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ホイールアライメントについて、適切なものを一つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": null,
+      "say": "正解は3番。独立懸架式の乗用車では、旋回性能のためにマイナス・キャンバが多く採用されます。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番のマイナス・キャンバは、車の正面から見て車輪の上端が内側に傾く向きです。旋回中は車体が傾き、外側の車輪に力がかかります。そのとき接地面を保ちやすいよう、あらかじめこの向きを選ぶことがあります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番のスラスト角は後輪が進もうとする向きのずれです。一般にずれが大きいほど直進しにくくなります。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は操舵の中心軸に傾きがない場合を挙げていますが、傾角を設けて路面からの衝撃などの影響を抑えます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番のキャスタは横から見た操舵の軸の傾きです。直進時の安定に加え、ハンドルが戻る働きがあります。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "マイナス・キャンバは正面から見た車輪上端の内向きの傾きです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "スラスト角は、小さくなると車両の直進性が保たれなくなる",
+      "error_span": "スラスト角は、小さくなると車両の直進性が保たれなくなる",
+      "reason_mode": "brief",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "キング・ピン傾角がゼロの場合",
+      "error_span": "キング・ピン傾角がゼロの場合",
+      "reason_mode": "brief",
+      "covered_by": [
+        "s11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "旋回性能を向上させるため、マイナス・キャンバ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s09"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ステアリング・ホイールの戻りを良くする効果はない",
+      "error_span": "ステアリング・ホイールの戻りを良くする効果はない",
+      "reason_mode": "brief",
+      "covered_by": [
+        "s12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "式・表記の記号",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "table",
+      "title": "旋回に関わるキャンバ",
+      "rows": [
+        [
+          "見る向き",
+          "車の正面"
+        ],
+        [
+          "マイナス",
+          "車輪の上端が内側"
+        ],
+        [
+          "旋回中",
+          "外側の車輪の接地を保ちやすくする"
+        ]
+      ],
+      "caption": "車輪と路面の当たり方を整える"
+    }
+  ]
+}

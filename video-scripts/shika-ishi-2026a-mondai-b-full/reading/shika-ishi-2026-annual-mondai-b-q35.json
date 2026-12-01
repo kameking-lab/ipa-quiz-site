@@ -1,0 +1,290 @@
+{
+  "question_id": "shika-ishi-2026-annual-mondai-b-q35",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-02b_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-02seitou.pdf"
+  },
+  "original": {
+    "prompt": "歯の動揺度検査でMiller の判定基準の1 度はどれか。1 つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "フレミタスの有無"
+      },
+      {
+        "label_official": "b",
+        "text": "歯軸方向の動揺範囲"
+      },
+      {
+        "label_official": "c",
+        "text": "近遠心方向の動揺"
+      },
+      {
+        "label_official": "d",
+        "text": "唇舌方向の0.2 mm 未満の動揺"
+      },
+      {
+        "label_official": "e",
+        "text": "唇舌方向の0.2～1.0 mm の動揺"
+      }
+    ],
+    "answer_official_label": "e"
+  },
+  "ask": {
+    "text": "歯の動揺度検査でミラーの判定基準の1度はどれか。1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問35。歯の動揺度。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "歯の動揺度検査でミラーの判定基準の1度はどれか。1つ選べ。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー。フレミタスの有無。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー。歯軸方向の動揺範囲。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー。近遠心方向の動揺。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー。唇舌方向の0.2ミリメートル未満の動揺。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー。唇舌方向の0.2から1.0ミリメートルの動揺。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "歯の動揺度検査でミラーの判定基準の1度はどれか。1つ選べ。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "イーの、唇側と舌側の方向に、零点二から一点零ミリメートル動く状態です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "answer_official_label",
+      "say": "イーは、歯を唇側や舌側に動かしたとき、零点二から一点零ミリメートル動くという条件です。方向と幅の両方がそろい、ミラーの判定では一度です。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "エーのフレミタスは、歯をかみ合わせたときに感じる歯の振動です。動いた距離の判定とは違います。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[b]",
+      "say": "ビーの歯軸方向の動揺は、歯が根の向きに沿って上下に動くことです。この動きがあると、より高度の動揺に当たります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[c]",
+      "say": "シーの近遠心方向は、歯列に沿う隣の歯の方向です。動く方向だけでは、一度とする幅の条件は分かりません。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[d]",
+      "say": "ディーは、唇側と舌側に動く幅が零点二ミリメートル未満です。一度の下限に達せず、生理的な範囲に当たります。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "answer_official_label",
+      "say": "歯が動く方向に加え、何ミリメートル動くかで分類します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "フレミタスの有無",
+      "error_span": "フレミタスの有無",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "歯軸方向の動揺範囲",
+      "error_span": "歯軸方向の動揺範囲",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "近遠心方向の動揺",
+      "error_span": "近遠心方向の動揺",
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "唇舌方向の0.2 mm 未満の動揺",
+      "error_span": "唇舌方向の0.2 mm 未満の動揺",
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "correct",
+      "judgement_span": "唇舌方向の0.2～1.0 mm の動揺",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Miller",
+      "meaning": "判定基準の人名",
+      "reading": "ミラー"
+    },
+    {
+      "literal": " mm",
+      "meaning": "数値の単位",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "~",
+      "meaning": "数値範囲",
+      "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "ミラーの動揺度1度",
+      "rows": [
+        [
+          "唇舌方向に0.2〜1.0 mm",
+          "1度に該当"
+        ],
+        [
+          "唇舌方向に0.2 mm未満",
+          "生理的な範囲"
+        ],
+        [
+          "軸に沿う上下の動き",
+          "より高度の動揺"
+        ]
+      ],
+      "pinned_numbers": [
+        "動揺度1度は唇舌方向に0.2〜1.0 mm"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,196 @@
+{
+  "question_id": "tekko2-2025-early-gakka-a-005",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B22-%E9%89%84%E5%B7%A5%EF%BC%88%E8%A3%BD%E7%BC%B6%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B22-%E9%89%84%E5%B7%A5%EF%BC%88%E8%A3%BD%E7%BC%B6%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "ガス切断作業では、切断速度が速くなるほどドラグの距離は長くなる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "記述は正しいですか、誤っていますか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問5。ガス切断のドラグ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "02-figure_notice",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ガス切断作業では、切断速度が速くなるほどドラグの距離は長くなる。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "04-figure_overview",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "ガス切断を横から見た図です。切断は右向きに進み、切断酸素の流れによる切断線は下へ行くほど進行方向の後ろへ曲がっています。板の下端で、垂直線から切断線まで水平に測った距離がドラグです。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "記述は正しいですか、誤っていますか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる。ガス切断が速くなると、ドラグの距離は長くなります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "切断の移動が速いほどドラグが長い、という記述が合っています。ドラグは、鋼板の上側と下側で切れた位置がどれだけずれているかです。下側まで切断が進む間に、工具は前へ進みます。同じ時間に遠くへ進むほど、下側の遅れが長くなります。",
+      "transform_codes": [],
+      "choice_label": "○"
+    },
+    {
+      "id": "10-summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "ドラグは、板の上と下で切れた位置の進行方向のずれです。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "切断速度が速くなるほどドラグの距離は長くなる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "ガス切断作業では、切断速度が速くなるほどドラグの距離は長くなる。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "09-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "公式選択肢のラベル",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "公式選択肢のラベル",
+      "reading": "ばつ"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "figure_marks",
+      "title": "ガス切断のドラグ",
+      "rows": [
+        [
+          "上側",
+          "工具の近くで切断が進む"
+        ],
+        [
+          "下側",
+          "進行に対して遅れる"
+        ]
+      ],
+      "caption": "下側のずれの距離がドラグ",
+      "marks": [
+        {
+          "box": [
+            0.38,
+            0.84,
+            0.53,
+            0.97
+          ]
+        }
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/tekko2/2025-early/a-005.png"
+  ]
+}

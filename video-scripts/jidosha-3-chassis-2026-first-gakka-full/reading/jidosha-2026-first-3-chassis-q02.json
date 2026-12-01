@@ -1,0 +1,232 @@
+{
+  "question_id": "jidosha-2026-first-3-chassis-q02",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_3c.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_kai.pdf",
+    "question_data_path": "data/questions/automotive/reviewed.json"
+  },
+  "original": {
+    "prompt": "ダイヤフラム・スプリング式クラッチに関する記述として、不適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "クラッチ・カバーは、エンジンのクランクシャフトとともに回転している。"
+      },
+      {
+        "label_official": "2",
+        "text": "レリーズ・ベアリングには、アンギュラ式のボール・ベアリングが用いられている。"
+      },
+      {
+        "label_official": "3",
+        "text": "クラッチ・ディスクは、一般に単板式より複板式のほうが、伝達トルク容量を大きくできる。"
+      },
+      {
+        "label_official": "4",
+        "text": "クラッチ・フェーシングは、適切な摩擦係数をもち、かつ、温度に対する摩擦係数の変化が大きいものが要求される。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "ダイヤフラムスプリング式クラッチについて、不適切なものを一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問2。ダイヤフラムスプリング式クラッチ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ダイヤフラム、スプリング式クラッチに関する記述として、不適切なものは次のうちどれか。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。クラッチ、カバーは、エンジンのクランクシャフトとともに回転している。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。レリーズ、ベアリングには、アンギュラ式のボール、ベアリングが用いられている。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。クラッチ、ディスクは、一般に単板式より複板式のほうが、伝達トルク容量を大きくできる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。クラッチ、フェーシングは、適切な摩擦係数をもち、かつ、温度に対する摩擦係数の変化が大きいものが要求される。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ダイヤフラムスプリング式クラッチについて、不適切なものを一つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": null,
+      "say": "正解は4番。摩擦係数は温度によって大きく変わる方がよい、とした点が不適切です。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、クラッチの摩擦材は温度が変わると摩擦が大きく変わる方がよい、としています。摩擦係数は、物同士が滑りにくい度合いです。熱くなって滑りやすさが変わると、回す力が安定して伝わりません。そのため温度が変わっても摩擦が安定する材料を使います。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番のカバーは、エンジンから回転を受けるフライホイールに固定され、クランクシャフトと一緒に回ります。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番のアンギュラ式は、回転する軸を支えながら、クラッチを切る方向の押す力も受けられます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は板の枚数の比較です。複板式は摩擦する面を増やせるので、より大きな回す力を伝えられます。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "クラッチで力を安定して伝えるため、摩擦材は温度による摩擦係数の変化を小さくします。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "クランクシャフトとともに回転",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "アンギュラ式のボール・ベアリング",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "単板式より複板式のほうが、伝達トルク容量を大きくできる",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "温度に対する摩擦係数の変化が大きい",
+      "error_span": "温度に対する摩擦係数の変化が大きい",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s09"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "式・表記の記号",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "steps",
+      "title": "温度で摩擦が大きく変わると",
+      "rows": [
+        [
+          "運転中",
+          "摩擦材が温まる"
+        ],
+        [
+          "摩擦の変化",
+          "滑りやすさが変わる"
+        ],
+        [
+          "結果",
+          "伝えられる回転力が安定しない"
+        ]
+      ],
+      "caption": "温度が変わっても摩擦が安定する材を選ぶ"
+    }
+  ]
+}
