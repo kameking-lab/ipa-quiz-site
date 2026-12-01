@@ -149,7 +149,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。1点0アンペアです。",
+      "say": "正解は3番。中央の5オームの抵抗には、1.0アンペアが下向きに流れます。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -160,7 +160,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "左右の枝は対称で、それぞれ2分のアイを供給する。片側の電源と中央の抵抗を一周すると10イコール10、2分のアイ、プラス5アイなのでアイイコール1点0アンペアです。",
+      "say": "3番は1.0アンペアです。条件は、左右にそれぞれ10ボルトの電源と10オームの抵抗があり、中央の抵抗は5オームです。中央の電流をアイとすると、左右から半分ずつ流れ込みます。片側の10オームの電圧は10かけるアイの半分、つまり5アイです。中央の5オームでも5アイです。片側の電源が出す10ボルトがこの2つにかかります。10アイが10に等しいので、アイは1.0アンペアです。",
       "transform_codes": [
         "format",
         "formula",
@@ -174,7 +174,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。0点50アンペアは左右の10オームの枝それぞれから中央に向かう電流です。中央は両方から電流を受けるので、その2倍になる。",
+      "say": "1番は0.50アンペアです。これは左右の枝を片方だけ流れる値で、中央には同じ値が両方から流れ込みます。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -185,7 +185,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。中央を流れる電流を求めるとき、左右の電源を直列に足すことはできません。同じ10ボルトで内部に10オームを持つ二つの枝を並列に合わせると、等価な抵抗は5オームになる。",
+      "say": "2番は0.67アンペアです。左右の枝は並列で、同じ10ボルトの電源が電流を半分ずつ供給するため、中央の1.0アンペアになります。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -196,7 +196,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。アイイコール1点3アンペアなら中央の電圧は6点5ボルトとなります。左右から0点35アンペアずつしか流れ込まず、中央の電流と一致しない。",
+      "say": "4番の1.3アンペアなら中央に6.5ボルトかかります。各側に残る3.5ボルトでは0.35アンペアずつしか流れず、合計が足りません。",
       "transform_codes": [
         "format",
         "formula",
@@ -210,7 +210,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。2点0アンペアなら中央の抵抗だけで10ボルトの電圧降下が生じる。左右の10オームの抵抗に電流を流すにはそれらの電圧降下も必要なので、この値ではつり合わない。",
+      "say": "5番の2.0アンペアなら中央だけで10ボルト必要です。それでは左右の10オームに電流を流すための電圧が残りません。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -221,7 +221,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "左右の枝は対称で、それぞれ2分のアイを供給する。",
+      "say": "左右の枝が同じなら、どちらも同じ電流を中央へ送ります。片側の電源から中央まで1周して、各抵抗にかかる電圧を足します。",
       "transform_codes": [
         "formula",
         "label",
@@ -236,7 +236,7 @@
       "verdict": "incorrect",
       "judgement_span": "0.50 A",
       "error_span": "0.50 A",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -244,14 +244,14 @@
       "verdict": "incorrect",
       "judgement_span": "0.67 A",
       "error_span": "0.67 A",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
       "judgement_span": "1.0 A",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -260,7 +260,7 @@
       "verdict": "incorrect",
       "judgement_span": "1.3 A",
       "error_span": "1.3 A",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -268,7 +268,7 @@
       "verdict": "incorrect",
       "judgement_span": "2.0 A",
       "error_span": "2.0 A",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -319,6 +319,38 @@
       "literal": "V",
       "meaning": "単位",
       "reading": "ボルト"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "対称な回路で中央の電流を求める",
+      "rows": [
+        [
+          "左右から流れ込む電流",
+          "片側は I/2"
+        ],
+        [
+          "片側の10 Ωと中央の5 Ω",
+          "電圧の合計 = 10 × (I/2) + 5I"
+        ],
+        [
+          "電源の電圧と等しい",
+          "10 = 5I + 5I = 10I"
+        ],
+        [
+          "中央の電流",
+          "I = 1.0 A"
+        ]
+      ],
+      "caption": "片側の電源と2つの抵抗で1周する",
+      "pinned_numbers": [
+        "左右の電源　各10 V",
+        "左右の抵抗　各10 Ω",
+        "中央の抵抗　5 Ω"
+      ],
+      "progressive": true
     }
   ]
 }

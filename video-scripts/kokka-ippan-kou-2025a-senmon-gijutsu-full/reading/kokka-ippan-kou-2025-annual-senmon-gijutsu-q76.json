@@ -154,7 +154,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。直接基礎、杭基礎、ケーソン基礎です。",
+      "say": "正解は5番。浅い地盤に載るアが直接、細長い部材で支えるイが杭、箱状のウがケーソン基礎です。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "浅い支持地盤に載せるアは直接基礎、杭の先端や周面で支持するイは杭基礎です。水中などに箱状の構造体を設けるウはケーソン基礎です。",
+      "say": "5番は直接基礎、杭基礎、ケーソン基礎です。アは、浅いところに丈夫な地盤があり、広い底面を直接載せます。イは、長い杭を地中に入れ、先端の丈夫な地盤や、杭の周りとの摩擦で支えます。ウは、箱などの大きな構造体を地中に設けるケーソン基礎です。水中に橋の土台などを作るときにも使います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。杭が深い支持層に達するイは杭基礎です。浅い位置の地盤に荷重を直接伝えるアは直接基礎です。",
+      "say": "1番は浅い地盤に載るアをケーソン、箱状のウを直接基礎としています。広い底面で浅い地盤に伝えるアが直接基礎です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。アには地表に近い支持地盤があり、フーチングが直接載る。イは細長い部材で深部に荷重を伝える杭基礎です。",
+      "say": "2番のイは直接基礎です。イは地中深くに細長い部材を入れて支えるので、杭基礎です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -197,7 +197,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。ウがケーソン基礎である点は妥当です。基礎を浅い支持地盤に載せるアと、杭を使うイの名称が逆です。",
+      "say": "3番はアが杭基礎、イが直接基礎です。アは浅い地盤に直接載せ、イは深くに杭を入れます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -208,7 +208,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。アは直接基礎です。細長い杭が複数あるイは杭基礎で、水中と地下構造物に使われるウがケーソン基礎となります。",
+      "say": "4番は箱状のケーソンをイ、杭をウとしています。細長い部材がイ、箱などの大きな構造体がウです。",
       "transform_codes": [
         "format",
         "label",
@@ -220,7 +220,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "浅い支持地盤に載せるアは直接基礎、杭の先端や周面で支持するイは杭基礎です。",
+      "say": "構造物の重さをどこへ、どう伝えるかで基礎が決まります。浅い地盤が使えるか、深くまで部材を入れるかを見分けます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -234,7 +234,7 @@
       "verdict": "incorrect",
       "judgement_span": "ケーソン基礎、杭基礎、直接基礎",
       "error_span": "ケーソン基礎、杭基礎、直接基礎",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -242,7 +242,7 @@
       "verdict": "incorrect",
       "judgement_span": "ケーソン基礎、直接基礎、杭基礎",
       "error_span": "ケーソン基礎、直接基礎、杭基礎",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -250,7 +250,7 @@
       "verdict": "incorrect",
       "judgement_span": "杭基礎、直接基礎、ケーソン基礎",
       "error_span": "杭基礎、直接基礎、ケーソン基礎",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -258,14 +258,14 @@
       "verdict": "incorrect",
       "judgement_span": "直接基礎、ケーソン基礎、杭基礎",
       "error_span": "直接基礎、ケーソン基礎、杭基礎",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
       "judgement_span": "直接基礎、杭基礎、ケーソン基礎",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     }
@@ -302,6 +302,28 @@
       "literal": "・",
       "meaning": "音声での表記",
       "reading": "と"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "地盤へ荷重を伝える3つの基礎",
+      "rows": [
+        [
+          "直接基礎",
+          "浅い支持地盤に広い底を直接載せる"
+        ],
+        [
+          "杭基礎",
+          "先端の地盤や杭の周りとの摩擦で支える"
+        ],
+        [
+          "ケーソン基礎",
+          "箱などの大きな構造体を深く設ける"
+        ]
+      ],
+      "caption": "水中の構造物にもケーソン基礎を用いる"
     }
   ]
 }

@@ -143,7 +143,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。外丸削り、端面削り、主運動、送り運動です。",
+      "say": "正解は1番。図1が外丸削り、図2が端面削りで、回転が主運動、刃物の移動が送り運動です。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "図1は工作物の軸と平行に刃を進めて外周を削り、図2は半径方向に進めて端面を削る。両図とも工作物の回転が主運動、バイトを進める動きが送り運動です。",
+      "say": "1番は外丸削り、端面削り、主運動、送り運動です。図1では、材料の軸と平行にバイトという刃物を送ります。削られるのは円柱の外側ですから、外丸削りです。図2では刃物を円の端面に沿って、外周から中心へ送るので端面削りです。どちらも、切削の速さを生む材料の回転が主運動です。刃物を次の場所に動かすのが送り運動です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -164,7 +164,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。二つの加工法は妥当です。アの回転が切削の主運動で、イのバイトの移動が送り運動なので、名称の対応が逆です。",
+      "say": "2番は外丸削りと端面削りですが、アを送り、イを主運動としています。アの材料の回転が切削を生む主運動です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。図1は外丸削りです。工作物の回転を送り運動としている点が誤りです。",
+      "say": "3番は外丸削り、正面削り、送り運動、主運動です。少なくとも運動の呼び方が逆です。刃物を少しずつ進めるイが送りです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。アとイの運動名は妥当です。外周を仕上げる図1が外丸削り、端面に刃を送る図2が端面削りです。",
+      "say": "4番は、図1が端面削りで図2が外丸削りです。図1では刃物を軸に平行に動かすので、加工されるのは外周です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -197,7 +197,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。回転とバイトの移動の名称は妥当です。図1の加工面は円柱の端面ではなく外周面なので外丸削りに当たります。",
+      "say": "5番は図1を端面削りとしています。図1は円柱の端ではなく、外側の丸い面を軸に沿って削ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -208,7 +208,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "図1は工作物の軸と平行に刃を進めて外周を削り、図2は半径方向に進めて端面を削る。",
+      "say": "旋削では材料を回して、刃物を少しずつ動かします。刃物を軸に平行に送ると外周が、端面に沿って送ると端が削れます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -221,7 +221,7 @@
       "choice_label": "1",
       "verdict": "correct",
       "judgement_span": "外丸削り、端面削り、主運動、送り運動",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -230,7 +230,7 @@
       "verdict": "incorrect",
       "judgement_span": "外丸削り、端面削り、送り運動、主運動",
       "error_span": "外丸削り、端面削り、送り運動、主運動",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -238,7 +238,7 @@
       "verdict": "incorrect",
       "judgement_span": "外丸削り、正面削り、送り運動、主運動",
       "error_span": "外丸削り、正面削り、送り運動、主運動",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -246,7 +246,7 @@
       "verdict": "incorrect",
       "judgement_span": "端面削り、外丸削り、主運動、送り運動",
       "error_span": "端面削り、外丸削り、主運動、送り運動",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -254,7 +254,7 @@
       "verdict": "incorrect",
       "judgement_span": "端面削り、正面削り、主運動、送り運動",
       "error_span": "端面削り、正面削り、主運動、送り運動",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -285,6 +285,32 @@
       "literal": "㋑",
       "meaning": "記述または空欄のラベル",
       "reading": "イ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "旋削で削る場所と2つの運動",
+      "rows": [
+        [
+          "図1の外丸削り",
+          "刃物を軸と平行に送り、円柱の外周を削る"
+        ],
+        [
+          "図2の端面削り",
+          "刃物を端面に沿って送り、円柱の端を削る"
+        ],
+        [
+          "アの主運動",
+          "工作物を回して切削速度を生む"
+        ],
+        [
+          "イの送り運動",
+          "刃物を次の切削位置に進める"
+        ]
+      ],
+      "caption": "削る面は刃物を送る向きで見分ける"
     }
   ]
 }

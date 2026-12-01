@@ -124,7 +124,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。セメントペースト、モルタル、コンクリートです。",
+      "say": "正解は3番。水でセメントペースト、砂を足すとモルタル、石も足すとコンクリートです。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "水とセメントを混ぜるとセメントペーストになる。細骨材を加えたものがモルタルで、さらに粗骨材を加えたものがコンクリートです。",
+      "say": "3番は、セメントペースト、モルタル、コンクリートです。最初はセメントに水を混ぜた、のりのようなセメントペーストです。これに砂を混ぜるとモルタルになります。さらに、砂より粒の大きい砂利などを混ぜると、コンクリートになります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。コンクリートには粗骨材が含まれる。セメントと水だけの段階ではセメントペーストです。",
+      "say": "1番は水とセメントだけをコンクリートとしています。コンクリートには砂と石が入り、最初はセメントペーストです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。セメントと水からセメントペーストを作る点は妥当です。砂を加えるとモルタルであり、さらに粗骨材が加わるとコンクリートになる。",
+      "say": "2番は砂を加えた段階をコンクリートとしています。砂までならモルタルです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -164,7 +164,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。モルタルは細骨材を加えた段階です。骨材を加える前のものがセメントペーストなので、最後の項目には当たらない。",
+      "say": "4番は最初をモルタル、最後をセメントペーストとしています。骨材を入れる前がセメントペーストです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -174,7 +174,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。コンクリートに粗骨材が入る点は妥当です。水とセメントだけのセメントペーストが先で、砂入りのモルタルが後になる。",
+      "say": "5番はモルタルの後にセメントペーストが来ます。水とセメントを混ぜた後で、砂を足してモルタルにします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -184,7 +184,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "水とセメントを混ぜるとセメントペーストになる。",
+      "say": "細骨材は砂、粗骨材は砂利などの石です。何を足した段階かで材料の名前が変わります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -197,7 +197,7 @@
       "verdict": "incorrect",
       "judgement_span": "コンクリート、セメントペースト、モルタル",
       "error_span": "コンクリート、セメントペースト、モルタル",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -205,14 +205,14 @@
       "verdict": "incorrect",
       "judgement_span": "セメントペースト、コンクリート、モルタル",
       "error_span": "セメントペースト、コンクリート、モルタル",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
       "judgement_span": "セメントペースト、モルタル、コンクリート",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -221,7 +221,7 @@
       "verdict": "incorrect",
       "judgement_span": "モルタル、コンクリート、セメントペースト",
       "error_span": "モルタル、コンクリート、セメントペースト",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -229,7 +229,7 @@
       "verdict": "incorrect",
       "judgement_span": "モルタル、セメントペースト、コンクリート",
       "error_span": "モルタル、セメントペースト、コンクリート",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -273,6 +273,28 @@
       "literal": "㋒",
       "meaning": "記述または空欄のラベル",
       "reading": "ウ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "混ぜる材料で名前が変わる",
+      "rows": [
+        [
+          "セメント ＋ 水",
+          "セメントペースト"
+        ],
+        [
+          "セメントペースト ＋ 砂",
+          "モルタル"
+        ],
+        [
+          "モルタル ＋ 石",
+          "コンクリート"
+        ]
+      ],
+      "caption": "砂は細骨材、石は粗骨材"
     }
   ]
 }

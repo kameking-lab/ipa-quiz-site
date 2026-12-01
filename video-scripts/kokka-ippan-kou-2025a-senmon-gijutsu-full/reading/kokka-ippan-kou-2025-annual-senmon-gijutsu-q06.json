@@ -125,7 +125,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。1です。",
+      "say": "正解は1番。谷の底に当たるエックスが2で、元の関数の値は1です。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "エフプライムかっこエックス、かっこ閉じイコール6かっこエックスマイナス1、かっこ閉じかけるかっこエックスマイナス2、かっこ閉じはエックスイコール2の前後で負から正に変わる。エックスイコール2で極小となり、エフかっこ2、かっこ閉じイコール1です。",
+      "say": "1番は極小値1です。条件の関数は、2エックスの3乗、引く9エックスの2乗、足す12エックス、引く3です。微分して傾きを出すと、6エックスの2乗、引く18エックス、足す12です。因数に分けると6かける、エックス引く1とエックス引く2の積です。エックスが2の前は負、後は正なので、そこで谷になります。元の式に2を代入します。16から36を引き、24を足して3を引くと1です。",
       "transform_codes": [
         "format",
         "formula",
@@ -148,7 +148,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。2は極小となるエックス座標です。極小値はそのエックスを元の関数に代入した値です。",
+      "say": "2番の2は、極小になる位置のエックスです。求める極小値は、その位置で元の式がいくつになるかなので1です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。極小の条件を満たす位置はエックスイコール2です。そこでは16マイナス36プラス24マイナス3イコール1となり、3ではありません。",
+      "say": "3番の3では、元の式に2を入れた計算と合いません。16引く36足す24引く3で1です。",
       "transform_codes": [
         "format",
         "formula",
@@ -172,7 +172,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。エックスイコール1では導関数が正から負に変化するので、そのときのエフかっこ1、かっこ閉じイコール2は極大値です。極小値はもう一つの停留点で求める。",
+      "say": "4番の4を選ぶ前に、傾きの変わり方で谷を確かめます。エックスが1では正から負に変わるので山、2では負から正に変わるので谷です。",
       "transform_codes": [
         "format",
         "formula",
@@ -185,7 +185,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。定数項も含めてエフかっこ2、かっこ閉じを計算すると1になる。導関数が0となる位置と、そこでの関数値は区別する。",
+      "say": "5番の5は谷の高さではありません。谷の位置の2を、定数項のマイナス3も含めて元の式に入れると1です。",
       "transform_codes": [
         "formula",
         "label",
@@ -197,7 +197,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "エフプライムかっこエックス、かっこ閉じイコール6かっこエックスマイナス1、かっこ閉じかけるかっこエックスマイナス2、かっこ閉じはエックスイコール2の前後で負から正に変わる。",
+      "say": "極小は傾きが負から正に変わる所です。その位置のエックスを元の式に代入すると、谷の底の高さが分かります。",
       "transform_codes": [
         "format",
         "formula",
@@ -212,7 +212,7 @@
       "choice_label": "1",
       "verdict": "correct",
       "judgement_span": "1",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -221,7 +221,7 @@
       "verdict": "incorrect",
       "judgement_span": "2",
       "error_span": "2",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -229,7 +229,7 @@
       "verdict": "incorrect",
       "judgement_span": "3",
       "error_span": "3",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -237,7 +237,7 @@
       "verdict": "incorrect",
       "judgement_span": "4",
       "error_span": "4",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -245,7 +245,7 @@
       "verdict": "incorrect",
       "judgement_span": "5",
       "error_span": "5",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -329,6 +329,39 @@
       "literal": "(1)",
       "meaning": "関数の引数または演算の範囲",
       "reading": "かっこ1、かっこ閉じ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "傾きから極小値を求める",
+      "rows": [
+        [
+          "微分",
+          "f′(x) = 6x² − 18x + 12 = 6(x − 1)(x − 2)"
+        ],
+        [
+          "傾きの符号",
+          "x < 1で正、1 < x < 2で負、x > 2で正"
+        ],
+        [
+          "谷になる位置",
+          "x = 2"
+        ],
+        [
+          "谷の高さ",
+          "f(2) = 16 − 36 + 24 − 3 = 1"
+        ]
+      ],
+      "caption": "極小となる位置と極小値は異なる",
+      "pinned_numbers": [
+        "3次の係数　2",
+        "2次の係数　−9",
+        "1次の係数　12",
+        "定数項　−3"
+      ],
+      "progressive": true
     }
   ]
 }

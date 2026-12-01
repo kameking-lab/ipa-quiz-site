@@ -125,7 +125,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。ウです。",
+      "say": "正解は5番。東日本で50ヘルツ、西日本で60ヘルツというウだけが正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "日本の商用電源は東日本の50ヘルツと西日本の60ヘルツに分かれている。直流送電も行われ、交流送電では損失を減らすため高電圧を使う。",
+      "say": "5番はウです。ウは、家庭などに送られる交流が東日本では50ヘルツ、西日本では60ヘルツの地域に分かれるという説明です。ヘルツは1秒間に波が繰り返す回数です。アは国内に直流送電がないとしていますが、海底ケーブルで地域を結ぶ設備などに使われます。イは送電時に電圧を下げるとしています。同じ電力を送るなら、電圧を上げて電流を小さくする方が発熱で失う電力を抑えられます。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。日本の送電には直流方式も使われている。海底ケーブルを通る連系設備などが例です。",
+      "say": "1番は、国内で直流送電を一切行っていないというアです。地域の電力系統を結ぶ海底ケーブルなどで直流が使われます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -156,7 +156,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。直流を用いる連系設備があるのでアは誤りです。送電時には電圧を上げると電流が小さくなり、線路での損失を抑えられるのでイも誤りです。",
+      "say": "2番は、直流送電がないというアと、発電所で電圧を下げるというイです。国内で直流が使われる例があり、交流の長距離送電では電圧を上げます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -167,7 +167,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。同じ電力なら高い電圧ほど流す電流を小さくでき、抵抗での損失が減る。送電側で昇圧し、需要地では利用に合わせて降圧する。",
+      "say": "3番は、送電時は低い電圧の方が効率がよいというイです。同じ電力なら高い電圧の方が電流を小さくでき、送電線の発熱を抑えられます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -177,7 +177,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。商用周波数のウは正しい。イは送電側と需要地側での電圧の変換方向を逆にしている。",
+      "say": "4番はイとウです。東が50ヘルツ、西が60ヘルツというウは正しいです。イは送電の前と利用場所の近くで電圧を変える向きが逆です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -188,7 +188,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "日本の商用電源は東日本の50ヘルツと西日本の60ヘルツに分かれている。",
+      "say": "長距離の交流送電では、電圧を上げて電流を小さくし、送電線の発熱による損失を抑えます。商用電源の周波数には東西で違いがあります。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -202,7 +202,7 @@
       "verdict": "incorrect",
       "judgement_span": "㋐",
       "error_span": "㋐",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -210,7 +210,7 @@
       "verdict": "incorrect",
       "judgement_span": "㋐、㋑",
       "error_span": "㋐、㋑",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -218,7 +218,7 @@
       "verdict": "incorrect",
       "judgement_span": "㋑",
       "error_span": "㋑",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -226,14 +226,14 @@
       "verdict": "incorrect",
       "judgement_span": "㋑、㋒",
       "error_span": "㋑、㋒",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
       "judgement_span": "㋒",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     }
@@ -273,6 +273,32 @@
       "literal": "㋒",
       "meaning": "記述または空欄のラベル",
       "reading": "ウ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "日本の送配電と商用周波数",
+      "rows": [
+        [
+          "商用周波数",
+          "東日本は50 Hz、西日本は60 Hz"
+        ],
+        [
+          "交流を遠くへ送る",
+          "送電側で電圧を上げ、電流を減らして損失を抑える"
+        ],
+        [
+          "電力を使う場所の近く",
+          "利用に合う電圧に下げる"
+        ],
+        [
+          "直流送電",
+          "国内でも一部の連系設備などで利用"
+        ]
+      ],
+      "caption": "電圧は送電用と利用用で変える"
     }
   ]
 }

@@ -148,7 +148,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。2点70メートルです。",
+      "say": "正解は4番。傾いた部分と平らな部分を合わせた平均の天井高は2.70メートルです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -159,7 +159,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "断面積は傾斜部分が4かける2分のかっこ1点5プラス3、かっこ閉じイコール9平方メートル、水平部分が6かける3イコール18平方メートルです。奥行きが一定なので、断面積27平方メートルを幅10メートルで割り2点70メートルになる。",
+      "say": "4番は2.70メートルです。条件は、東西10メートル、南北7メートルです。西側の4メートルで天井が1.5から3メートルまで直線的に上がり、残り6メートルは3メートルです。傾く部分は台形で、高さの平均は1.5足す3を2で割った2.25です。横の4を掛けて9平方メートルです。平らな部分は6かける3で18です。合わせて27平方メートルです。南北の奥行き7は体積と床面積で共通なので消えます。27を東西10で割って2.70です。",
       "transform_codes": [
         "format",
         "formula",
@@ -172,7 +172,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。2点25メートルは天井が傾く4メートルの区間だけの平均高さです。天井が3メートルで一定の残り6メートルも考慮する。",
+      "say": "1番の2.25メートルは、高さが変わる西側4メートルだけの平均です。高さ3メートルの残り6メートルも計算に入れます。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -183,7 +183,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。傾斜部と水平部を、各区間の長さで重み付けする必要があります。断面積を出して長さ10メートルで割れば2点40メートルより高い。",
+      "say": "2番の2.40メートルでは、全体の断面積が24平方メートルになります。左右を合わせた面積は27です。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -194,7 +194,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。傾斜部は幅4メートルで平均高さ2点25メートル、水平部は幅6メートルで高さ3メートルです。両部分をこの幅で重み付けして平均する。",
+      "say": "3番の2.55メートルは、幅が4メートルと6メートルだという条件を使って計算した値になりません。高さにそれぞれの幅を掛けて、全体の幅で割ります。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -205,7 +205,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。全幅が高さ3メートルなら断面積は30平方メートルです。傾斜により三角形分の3平方メートルが減るため、断面積27平方メートルで計算する必要があります。",
+      "say": "5番の2.85メートルでは、西側の天井の傾きで減る体積を少なく見積もっています。断面は最大30平方メートルから、傾きの三角形3平方メートルを引いた27です。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -216,7 +216,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "断面積は傾斜部分が4かける2分のかっこ1点5プラス3、かっこ閉じイコール9平方メートル、水平部分が6かける3イコール18平方メートルです。",
+      "say": "高さの平均は、部屋の体積を床面積で割ると求まります。奥行きが一定なら、断面の面積を真横の長さで割るだけで同じ値になります。",
       "transform_codes": [
         "format",
         "formula",
@@ -232,7 +232,7 @@
       "verdict": "incorrect",
       "judgement_span": "2.25 m",
       "error_span": "2.25 m",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -240,7 +240,7 @@
       "verdict": "incorrect",
       "judgement_span": "2.40 m",
       "error_span": "2.40 m",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -248,14 +248,14 @@
       "verdict": "incorrect",
       "judgement_span": "2.55 m",
       "error_span": "2.55 m",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
       "judgement_span": "2.70 m",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -264,7 +264,7 @@
       "verdict": "incorrect",
       "judgement_span": "2.85 m",
       "error_span": "2.85 m",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -315,6 +315,39 @@
       "literal": "+",
       "meaning": "演算・関係の記号",
       "reading": "プラス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "傾斜のある部屋の平均天井高さ",
+      "rows": [
+        [
+          "西側4 mの台形",
+          "4 × (1.5 + 3) / 2 = 9 m²"
+        ],
+        [
+          "東側6 mの長方形",
+          "6 × 3 = 18 m²"
+        ],
+        [
+          "全断面積",
+          "9 + 18 = 27 m²"
+        ],
+        [
+          "平均天井高さ",
+          "27 / 10 = 2.70 m"
+        ]
+      ],
+      "caption": "南北の奥行き7 mは体積と床面積で共通",
+      "pinned_numbers": [
+        "東西の幅　10 m",
+        "南北の奥行き　7 m",
+        "西側4 m　高さ1.5 m → 3 m",
+        "東側6 m　高さ3 m"
+      ],
+      "progressive": true
     }
   ]
 }

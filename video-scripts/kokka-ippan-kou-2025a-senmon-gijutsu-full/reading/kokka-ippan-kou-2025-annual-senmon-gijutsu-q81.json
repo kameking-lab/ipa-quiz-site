@@ -156,7 +156,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。6分の5キロニュートン、1キロニュートンです。",
+      "say": "正解は5番。エーの鉛直反力は6分の5キロニュートンで、水平反力は1キロニュートンです。",
       "transform_codes": [
         "formula",
         "label",
@@ -168,7 +168,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "水平方向は1キロニュートンの分布荷重の合力を左向きの反力で打ち消す。右支点まわりで2かける2マイナス1かける1点5マイナス3ブイ添字エーイコール0よりブイ添字エーイコール6分の5キロニュートンです。",
+      "say": "5番は鉛直が6分の5、水平が1キロニュートンです。条件は、右向きに1メートルあたり1キロニュートンが高さ1メートル分にかかり、下向きの力が2キロニュートンです。右向きの合力は1キロニュートンで、床から1.5メートルの高さにかかります。エーが左へ1キロニュートンで押し返します。右の支点を中心にすると、下向きの2は左2メートルで反時計回りに4です。水平の1は高さ1.5メートルで時計回りに1.5です。差は2.5です。エーは右の支点から3メートルなので、2.5を3で割り、6分の5キロニュートンです。",
       "transform_codes": [
         "format",
         "formula",
@@ -182,7 +182,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。右支点は水平方向の力を受けない。左上に1キロニュートンの水平合力があるので、エーの水平反力を0にはできません。",
+      "say": "1番は鉛直が3分の4で水平が0です。右向きの力が1キロニュートンあるので、エーの水平反力は0ではつり合いません。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -194,7 +194,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。水平に分布する荷重の合力は、1キロニュートン毎メートルを1メートルにわたって加えた1キロニュートンです。2分の1キロニュートンでは水平力がつり合わない。",
+      "say": "2番は水平反力を2分の1としています。荷重が働く高さの中央を使いますが、力の大きさは1メートル分すべて足します。",
       "transform_codes": [
         "formula",
         "number_unit",
@@ -206,7 +206,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。水平の反力は妥当です。鉛直の反力を求めるモーメントの式には、高さ1点5メートルに作用する水平合力による回転も入れる。",
+      "say": "3番は水平が1で鉛直が3分の4です。鉛直を求めるとき、右向きの力も高さ1.5メートルで回す効果を持つため計算に入れます。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -217,7 +217,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。鉛直反力は妥当です。水平荷重の合力の作用点は区間の中央だが、合力の大きさは全区間の荷重を足した1キロニュートンです。",
+      "say": "4番は鉛直が6分の5で水平が2分の1です。鉛直は合いますが、合力は1に1を掛けて1キロニュートンです。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -228,7 +228,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "水平方向は1キロニュートンの分布荷重の合力を左向きの反力で打ち消す。",
+      "say": "支点が構造物を押し返す力を反力といいます。水平の力がつり合う式と、支点を中心とした回転がつり合う式を別に立てます。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -242,7 +242,7 @@
       "verdict": "incorrect",
       "judgement_span": "4/3 kN、0 kN",
       "error_span": "4/3 kN、0 kN",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -250,7 +250,7 @@
       "verdict": "incorrect",
       "judgement_span": "4/3 kN、1/2 kN",
       "error_span": "4/3 kN、1/2 kN",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -258,7 +258,7 @@
       "verdict": "incorrect",
       "judgement_span": "4/3 kN、1 kN",
       "error_span": "4/3 kN、1 kN",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -266,14 +266,14 @@
       "verdict": "incorrect",
       "judgement_span": "5/6 kN、1/2 kN",
       "error_span": "5/6 kN、1/2 kN",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
       "judgement_span": "5/6 kN、1 kN",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     }
@@ -350,6 +350,39 @@
       "literal": "m",
       "meaning": "単位",
       "reading": "メートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "点Aの水平反力と鉛直反力",
+      "rows": [
+        [
+          "右向きの合力と水平反力",
+          "1 kN/m × 1 m = 1 kN → Aは左へ1 kN"
+        ],
+        [
+          "右支点を中心に下向き荷重",
+          "2 × 2 = 4 kN·m（反時計回り）"
+        ],
+        [
+          "水平合力による回転",
+          "1 × 1.5 = 1.5 kN·m（時計回り）"
+        ],
+        [
+          "鉛直反力",
+          "(4 − 1.5) / 3 = 5/6 kN（上向き）"
+        ]
+      ],
+      "caption": "水平の荷重も、支点より高い位置から回転を生む",
+      "pinned_numbers": [
+        "左右支点の距離　3 m",
+        "右支点から下向き荷重まで　2 m",
+        "下向き荷重　2 kN",
+        "右向き荷重　1 kN/m、高さ1 mに分布"
+      ],
+      "progressive": true
     }
   ]
 }

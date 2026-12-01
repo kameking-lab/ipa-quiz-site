@@ -150,7 +150,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。100メガパスカルです。",
+      "say": "正解は5番。1つの円形の断面に3万ニュートンがかかり、平均せん断応力は100メガパスカルです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -161,7 +161,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "一面でせん断される円断面の面積は3かける10の2乗イコール300平方ミリメートルです。荷重30000ニュートンを割ると100ニュートン毎平方ミリメートル、すなわち100メガパスカルとなります。",
+      "say": "5番は100メガパスカルです。条件は、丸棒の直径が20ミリメートル、引張荷重が30キロニュートン、円周率を3とすることです。丸棒がずれる面は、部材の境目の1面です。半径は10ミリメートルなので、断面積は3かける10の2乗で、300平方ミリメートルです。30キロニュートンを3万ニュートンに直します。3万を300で割ると、1平方ミリメートルあたり100ニュートンです。これは100メガパスカルです。",
       "transform_codes": [
         "format",
         "formula",
@@ -174,7 +174,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。せん断面は一面で、その面積は半径10ミリメートルを使って300平方ミリメートルとなります。30キロニュートンの荷重をこの小さい面積で割ると10メガパスカルより大きくなる。",
+      "say": "1番は10メガパスカルです。3万ニュートンを300平方ミリメートルで割るので、桁が1つ多い100です。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -185,7 +185,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。円の面積を求めるのは直径ではなく半径を使う。30000ニュートンを実際の断面積300平方ミリメートルで割って求める。",
+      "say": "2番は20メガパスカルです。円の断面積には直径20ではなく半径10を使います。面積を求めてから力を割ります。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -196,7 +196,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。30キロニュートンを単位だけ変えて30メガパスカルとはできません。応力は荷重を丸棒のせん断断面積で割った値です。",
+      "say": "3番は30メガパスカルです。荷重の30キロニュートンと、単位面積あたりの応力は別なので、そのまま30にはなりません。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -207,7 +207,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。図では二枚の部材の境界で丸棒が一面せん断を受ける。30000ニュートンを受ける面積は300平方ミリメートルであり、応力は60メガパスカルにはならない。",
+      "say": "4番は60メガパスカルです。丸棒を切るような力が働くのは部材の境目の1面です。その300平方ミリメートルで3万ニュートンを割ります。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -218,7 +218,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "一面でせん断される円断面の面積は3かける10の2乗イコール300平方ミリメートルです。",
+      "say": "せん断は、接した2つの部品が反対にずれて、つないだ材料を切ろうとする作用です。力を、その作用を受ける断面の面積で割ります。",
       "transform_codes": [
         "format",
         "formula",
@@ -234,7 +234,7 @@
       "verdict": "incorrect",
       "judgement_span": "10 MPa",
       "error_span": "10 MPa",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -242,7 +242,7 @@
       "verdict": "incorrect",
       "judgement_span": "20 MPa",
       "error_span": "20 MPa",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -250,7 +250,7 @@
       "verdict": "incorrect",
       "judgement_span": "30 MPa",
       "error_span": "30 MPa",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -258,14 +258,14 @@
       "verdict": "incorrect",
       "judgement_span": "60 MPa",
       "error_span": "60 MPa",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
       "judgement_span": "100 MPa",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     }
@@ -342,6 +342,39 @@
       "literal": "×",
       "meaning": "演算・関係の記号",
       "reading": "かける"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "丸棒の平均せん断応力",
+      "rows": [
+        [
+          "半径",
+          "20 / 2 = 10 mm"
+        ],
+        [
+          "せん断面1つの面積",
+          "3 × 10² = 300 mm²"
+        ],
+        [
+          "荷重を面積で割る",
+          "30,000 / 300 = 100 N/mm²"
+        ],
+        [
+          "単位を換算",
+          "100 N/mm² = 100 MPa"
+        ]
+      ],
+      "caption": "継手の部材の境目にせん断面が1つある",
+      "pinned_numbers": [
+        "丸棒の直径　20 mm",
+        "引張荷重　30 kN = 30,000 N",
+        "円周率　3",
+        "1 MPa = 1 N/mm²"
+      ],
+      "progressive": true
     }
   ]
 }

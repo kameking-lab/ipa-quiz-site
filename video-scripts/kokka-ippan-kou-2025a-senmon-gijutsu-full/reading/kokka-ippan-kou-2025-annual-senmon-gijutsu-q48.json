@@ -149,7 +149,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。12点70ミリメートルです。",
+      "say": "正解は4番。本尺の12ミリメートルと副尺の0.70ミリメートルを足し、12.70ミリメートルです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -160,7 +160,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "副尺のゼロのすぐ左にある本尺の目盛は12ミリメートルです。本尺と一致する副尺の目盛が0点70ミリメートルなので、加えて12点70ミリメートルとなります。",
+      "say": "4番は12.70ミリメートルです。条件は、副尺の読み取り単位が0.05ミリメートルで、丸棒の直径を求めることです。副尺とは、細かい端数を読むための動く目盛です。副尺の0は本尺の12を過ぎ、13には届きません。まず12ミリメートルです。次に本尺とぴったり重なる副尺の線を探すと、7と書かれた線です。副尺の7は0.70ミリメートルなので、12に足して12.70になります。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。副尺と本尺の一致線だけを見ても、整数部分は求められない。副尺のゼロが本尺12ミリメートルの目盛を超えている。",
+      "say": "1番は7.40ミリメートルです。副尺にある7は整数部分ではありません。整数は副尺の0を本尺に当てて12と読みます。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -182,7 +182,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。本尺は副尺のゼロのすぐ左を読む。図では11ミリメートルではなく12ミリメートルを通過している。",
+      "say": "2番は11.40ミリメートルです。副尺の0は本尺の11だけでなく12も通り過ぎています。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -193,7 +193,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。本尺の12ミリメートルは妥当です。副尺で本尺と一致する目盛は0点40ミリメートルでなく0点70ミリメートルを示す。",
+      "say": "3番は12.40ミリメートルです。整数の12は合っています。ぴったり重なる副尺の線は4でなく7なので、0.70を足します。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -204,7 +204,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。本尺の整数部分は一致線の位置ではなく、副尺のゼロの位置から読む。40ミリメートル台ではなく12ミリメートル台です。",
+      "say": "5番は40.70ミリメートルです。副尺は本尺の40付近で線が重なりますが、その位置は本尺の読みの基準ではありません。基準は副尺の0です。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -215,7 +215,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "副尺のゼロのすぐ左にある本尺の目盛は12ミリメートルです。",
+      "say": "ノギスはまず、副尺の0が本尺のどこを過ぎたかを読みます。次に本尺と線が重なる副尺の目盛で、小数部分を読みます。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -229,7 +229,7 @@
       "verdict": "incorrect",
       "judgement_span": "7.40 mm",
       "error_span": "7.40 mm",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -237,7 +237,7 @@
       "verdict": "incorrect",
       "judgement_span": "11.40 mm",
       "error_span": "11.40 mm",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -245,14 +245,14 @@
       "verdict": "incorrect",
       "judgement_span": "12.40 mm",
       "error_span": "12.40 mm",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
       "judgement_span": "12.70 mm",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -261,7 +261,7 @@
       "verdict": "incorrect",
       "judgement_span": "40.70 mm",
       "error_span": "40.70 mm",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -282,6 +282,33 @@
       "literal": "mm",
       "meaning": "単位",
       "reading": "ミリメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "ノギスの本尺と副尺を足す",
+      "rows": [
+        [
+          "副尺0のすぐ左にある本尺",
+          "12 mm"
+        ],
+        [
+          "本尺と重なる副尺の線",
+          "7と書かれた線 → 0.70 mm"
+        ],
+        [
+          "丸棒の直径",
+          "12 + 0.70 = 12.70 mm"
+        ]
+      ],
+      "caption": "本尺の整数部分は、線が重なる位置からは読まない",
+      "pinned_numbers": [
+        "最小読取り　0.05 mm",
+        "副尺0の位置　本尺の12 mmを通過"
+      ],
+      "progressive": true
     }
   ]
 }

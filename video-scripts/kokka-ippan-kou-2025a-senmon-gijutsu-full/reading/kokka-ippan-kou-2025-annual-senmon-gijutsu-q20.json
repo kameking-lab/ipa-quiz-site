@@ -161,7 +161,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。ワイをノットで反転してからエックスとともにオアに入れ、出力をゼットとする回路です。",
+      "say": "正解は5番。ワイを反転した値と、エックスのどちらかが1なら、出力は1です。",
       "transform_codes": [
         "label"
       ],
@@ -171,7 +171,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "左上でエーイコール¬、エックス∨ワイ、左下でビーイコール¬エックス∧ワイを得る。最終出力エー∨¬、エー∨ビー、はビーが0のときだけ1になり、エックス∨¬ワイと等しい。",
+      "say": "5番は、ワイを反転してからエックスとオアを取る回路です。オアは、入力のどちらかが1なら1になります。条件の回路で、エックスとワイが両方0の場合は最初の信号が1です。この信号がそのまま最後のオアにも入るので、出力は1です。残る3通りでは最初の信号が0です。2番目の信号は、エックスが0でワイが1の場合だけ1です。最後ではそれを反転した値が出るので、出力が0になるのはその場合だけです。ワイを反転してエックスとオアを取る5番も、同じ場合だけ0です。",
       "transform_codes": [
         "format",
         "formula",
@@ -184,7 +184,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。アンド回路は、0、0、を入力すると0を出力するが、設問の回路はこの入力で1を出力する。",
+      "say": "1番はエックスとワイのアンドです。入力が両方0ならアンドは0ですが、問題の回路では最初の信号が1なので出力は1です。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -196,7 +196,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。オア回路は、0、1、を入力すると1になる。設問の回路では下側のアンドの結果が1になるため、最終出力は0です。",
+      "say": "2番はエックスとワイのオアです。エックスが0でワイが1ならオアの出力は1ですが、問題の回路の出力は0です。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -208,7 +208,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。ナンド回路は、1、1、で0を出力する。設問の回路は、1、1、で最終段直前のノットが1を出すため、最終出力も1です。",
+      "say": "3番はアンドの結果を反転するナンドです。入力が両方1ならナンドは0になりますが、問題の回路は1です。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -220,7 +220,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。この回路の出力は¬エックス∧ワイです。設問の出力は、例えば、0、1、で0になるため、同じではありません。",
+      "say": "4番はエックスを反転し、ワイとのアンドを取ります。エックスが0でワイが1なら4番は1です。問題の回路はその入力で0です。",
       "transform_codes": [
         "format",
         "label",
@@ -232,7 +232,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "左上でエーイコール¬、エックス∨ワイ、左下でビーイコール¬エックス∧ワイを得る。",
+      "say": "回路が同じかどうかは、入力が0か1の4通りすべてで出力を比べれば判断できます。途中の2つの信号を記録すると、出力を追いやすくなります。",
       "transform_codes": [
         "format",
         "formula",
@@ -256,7 +256,7 @@
       "verdict": "incorrect",
       "judgement_span": "図2の回路",
       "error_span": "図2の回路",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -264,7 +264,7 @@
       "verdict": "incorrect",
       "judgement_span": "図3の回路",
       "error_span": "図3の回路",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -272,14 +272,14 @@
       "verdict": "incorrect",
       "judgement_span": "図4の回路",
       "error_span": "図4の回路",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
       "judgement_span": "図5の回路",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     }
@@ -396,6 +396,32 @@
       "literal": "(1, 1)",
       "meaning": "補足の区切り",
       "reading": "、1, 1、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "入力4通りを元の回路と5番で比べる",
+      "rows": [
+        [
+          "X = 0、Y = 0",
+          "元の回路 1 ／ 5番 1"
+        ],
+        [
+          "X = 0、Y = 1",
+          "元の回路 0 ／ 5番 0"
+        ],
+        [
+          "X = 1、Y = 0",
+          "元の回路 1 ／ 5番 1"
+        ],
+        [
+          "X = 1、Y = 1",
+          "元の回路 1 ／ 5番 1"
+        ]
+      ],
+      "caption": "回路の出力が0になるのはXが0、Yが1の場合だけ"
     }
   ]
 }

@@ -124,7 +124,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。0点67です。",
+      "say": "正解は3番。すき間60立方センチメートルを、土の粒90立方センチメートルで割り、約0.67です。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "乾燥で減った質量60グラムは間げきを満たしていた水なので、間げき体積は60立方センチメートルとなります。土粒子体積は150マイナス60イコール90立方センチメートルであり、間げき比は90分の60約イコール0点67です。",
+      "say": "3番は0.67です。条件は、試料の体積が150立方センチメートル、乾燥前が300グラム、乾燥後が240グラムです。水の密度は1立方センチメートルあたり1グラムで、すき間は水でいっぱいでした。失った水は300引く240で60グラムなので、すき間は60立方センチメートルです。全体の150から60を引くと、土の粒は90立方センチメートルです。すき間の60を粒の90で割って、約0.67です。",
       "transform_codes": [
         "format",
         "formula",
@@ -147,7 +147,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。240分の60イコール0点25は、水の質量を土粒子の質量で割った含水比です。間げき比は質量ではなく体積の比で求める。",
+      "say": "1番の0.25は、水の60グラムを土の240グラムで割った含水比です。間げき比には、体積を使います。",
       "transform_codes": [
         "format",
         "formula",
@@ -159,7 +159,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。間げきの体積は60立方センチメートル、土粒子の体積は90立方センチメートルです。それらの比は0点33にはならない。",
+      "say": "2番は0.33です。すき間の60を、試料全体ではなく粒の90で割ると、値は約3分の2になります。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。間げき比の分子は間げき体積であり、この飽和試料では水の体積に等しい。60立方センチメートルは90立方センチメートルより小さいため、比が1を超えることはありません。",
+      "say": "4番は1.25です。すき間が60で粒が90なので、この試料では比は1より小さいです。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -181,7 +181,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。1点50は土粒子体積90立方センチメートルを間げき体積60立方センチメートルで割った値です。定義では分子と分母が逆になる。",
+      "say": "5番の1.50は、粒の90をすき間の60で割った値です。間げき比はすき間を分子にするので逆です。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -192,7 +192,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "乾燥で減った質量60グラムは間げきを満たしていた水なので、間げき体積は60立方センチメートルとなります。",
+      "say": "間げき比は、土のすき間の体積を粒だけの体積で割った値です。水で満たされていたすき間は、取り除いた水の量から求められます。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "0.25",
       "error_span": "0.25",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -214,14 +214,14 @@
       "verdict": "incorrect",
       "judgement_span": "0.33",
       "error_span": "0.33",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
       "judgement_span": "0.67",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -230,7 +230,7 @@
       "verdict": "incorrect",
       "judgement_span": "1.25",
       "error_span": "1.25",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -238,7 +238,7 @@
       "verdict": "incorrect",
       "judgement_span": "1.50",
       "error_span": "1.50",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -282,6 +282,38 @@
       "literal": "60/240",
       "meaning": "分数",
       "reading": "240分の60"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "乾燥で失った水から間げき比を求める",
+      "rows": [
+        [
+          "失った水の質量",
+          "300 − 240 = 60 g"
+        ],
+        [
+          "間げきの体積",
+          "60 / 1.0 = 60 cm³"
+        ],
+        [
+          "土粒子の体積",
+          "150 − 60 = 90 cm³"
+        ],
+        [
+          "間げき比",
+          "60 / 90 ≒ 0.67"
+        ]
+      ],
+      "caption": "全体の体積ではなく土粒子の体積で割る",
+      "pinned_numbers": [
+        "全体の体積　150 cm³",
+        "乾燥前・後の質量　300 g、240 g",
+        "水の密度　1.0 g/cm³"
+      ],
+      "progressive": true
     }
   ]
 }

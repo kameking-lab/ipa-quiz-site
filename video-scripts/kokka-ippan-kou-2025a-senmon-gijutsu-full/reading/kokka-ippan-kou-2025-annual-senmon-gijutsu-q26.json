@@ -124,7 +124,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。イです。",
+      "say": "正解は4番。エヌ形では、電気を運ぶ粒のうち電子が多いというイだけが正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "エヌ形の多数キャリヤは電子であり、イが正しい。価電子3個の不純物を入れたシリコンはピー形となり、バイポーラトランジスタには電子と正孔が関与する。",
+      "say": "4番はイだけです。イは、エヌ形で電気を主に運ぶのが電子だという記述です。シリコンに外側の電子が5個ある原子を混ぜると、結合に使わない電子が余るため、エヌ形では動ける電子が多くなります。アのように外側の電子が3個なら、電子が欠けた正孔ができ、ピー形です。ウのバイポーラトランジスタには、電子と正孔の両方が関わります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -145,7 +145,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。価電子が3個の不純物をシリコンに加えると正孔ができます。得られるのはピー形です。",
+      "say": "1番は、外側の電子が3個の原子を混ぜるとエヌ形になるというアです。シリコンの4個に1個足りず、正孔が増えてピー形になります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。エヌ形の多数キャリヤが電子である点は正しい。アは、価電子3個の不純物がもたらすピー形とエヌ形を取り違えている。",
+      "say": "2番はアとイです。エヌ形に電子が多いというイは正しいです。外側に電子3個の原子を混ぜるアは、ピー形です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -167,7 +167,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。価電子3個の不純物はアクセプタとして働くのでアは誤りです。バイポーラトランジスタの動作には電子と正孔の両方が関わるため、ウも誤りです。",
+      "say": "3番はアと、トランジスタに片方の電荷しか関わらないというウです。アはピー形であり、バイポーラには電子と正孔の両方が関わります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -178,7 +178,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。多数キャリヤについてのイは正しい。ウは電子と正孔のどちらか一方だけとする点がバイポーラの性質と合わない。",
+      "say": "5番はイとウです。エヌ形では電子が主に運びますが、バイポーラトランジスタでは電子だけか正孔だけに限りません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -189,7 +189,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "エヌ形の多数キャリヤは電子であり、イが正しい。",
+      "say": "シリコンは結合に4個の外側の電子を使います。混ぜる原子の電子が1個余るとエヌ形、不足する穴が生じるとピー形です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -203,7 +203,7 @@
       "verdict": "incorrect",
       "judgement_span": "㋐",
       "error_span": "㋐",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -211,7 +211,7 @@
       "verdict": "incorrect",
       "judgement_span": "㋐、㋑",
       "error_span": "㋐、㋑",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -219,14 +219,14 @@
       "verdict": "incorrect",
       "judgement_span": "㋐、㋒",
       "error_span": "㋐、㋒",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
       "judgement_span": "㋑",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -235,7 +235,7 @@
       "verdict": "incorrect",
       "judgement_span": "㋑、㋒",
       "error_span": "㋑、㋒",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -279,6 +279,32 @@
       "literal": "p",
       "meaning": "英字または変数の読み",
       "reading": "ピー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "半導体の電気を運ぶ粒",
+      "rows": [
+        [
+          "シリコン",
+          "結合に価電子4個を使う"
+        ],
+        [
+          "n形",
+          "価電子5個の原子で電子が余る"
+        ],
+        [
+          "p形",
+          "価電子3個の原子で正孔が生じる"
+        ],
+        [
+          "バイポーラトランジスタ",
+          "電子と正孔の両方が動作に関わる"
+        ]
+      ],
+      "caption": "正孔は電子が欠け、正の電荷のように動く場所"
     }
   ]
 }

@@ -124,7 +124,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。イ、エです。",
+      "say": "正解は4番。屋内消火栓のイと、泡で燃える液体を覆うエです。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "屋内消火栓は屋内のホースやノズルを使って放水する設備です。泡消火設備は可燃性液体の表面を覆って空気との接触を断つので、格納庫や駐車場などで用いられる。",
+      "say": "4番はイとエです。イの屋内消火栓は、建物内の箱からホースやノズルを出して放水する設備です。学校などで使われます。エの泡消火は、可燃性液体の表面を泡で覆う設備です。空気との接触を断つので、燃料がある格納庫などで使われます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。スプリンクラーには火災時に自動で散水する方式があり、百貨店でも設置される。二酸化炭素による消火は主に酸素濃度を下げる作用によるため、人がいる場所で安全とはいえない。",
+      "say": "1番は、人が散水栓を操作するとするアと、二酸化炭素消火は在室者にも安全とするウです。スプリンクラーには自動散水があり、二酸化炭素は人にも危険です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。泡で可燃性液体の表面を覆うエは妥当です。スプリンクラーは人が散水栓を操作することを前提とする設備ではありません。",
+      "say": "2番はアとエです。泡で液体を覆う説明は合います。スプリンクラーは人の操作だけで働く仕組みではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。屋内消火栓の仕組みを述べたイは妥当です。二酸化炭素は消火のために空気中の酸素濃度を下げるので、在室者に危険があります。",
+      "say": "3番はイとウです。屋内消火栓は合っています。二酸化炭素を放出すると人も呼吸できなくなる危険があり、在室者に安全という説明は誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。泡消火設備のエは妥当です。二酸化炭素の放射は在室者に窒息などの危険をもたらすため、ウの安全性の説明が誤りです。",
+      "say": "5番はウとエです。燃える液体を泡で覆うエは合います。二酸化炭素の消火作用は、主に周囲の酸素濃度を下げることで、水蒸気との反応による冷却という説明は違います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "屋内消火栓は屋内のホースやノズルを使って放水する設備です。",
+      "say": "消火設備は、誰が作動させ、何で火を消すかが違います。屋内消火栓は人が放水し、泡消火は燃える液体の表面を覆います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -200,7 +200,7 @@
       "verdict": "incorrect",
       "judgement_span": "㋐、㋒",
       "error_span": "㋐、㋒",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -208,7 +208,7 @@
       "verdict": "incorrect",
       "judgement_span": "㋐、㋓",
       "error_span": "㋐、㋓",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -216,14 +216,14 @@
       "verdict": "incorrect",
       "judgement_span": "㋑、㋒",
       "error_span": "㋑、㋒",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
       "judgement_span": "㋑、㋓",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -232,7 +232,7 @@
       "verdict": "incorrect",
       "judgement_span": "㋒、㋓",
       "error_span": "㋒、㋓",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -286,6 +286,32 @@
       "literal": "㋑",
       "meaning": "記述または空欄のラベル",
       "reading": "イ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "消火設備の仕組みと違い",
+      "rows": [
+        [
+          "屋内消火栓",
+          "ホースやノズルを取り出して放水"
+        ],
+        [
+          "泡消火設備",
+          "可燃性液体を泡で覆って空気を遮る"
+        ],
+        [
+          "スプリンクラー",
+          "火災時に自動で散水する方式がある"
+        ],
+        [
+          "二酸化炭素消火設備",
+          "酸素濃度を下げる。在室者にも危険"
+        ]
+      ],
+      "caption": "格納庫や駐車場などで泡消火設備が使われる"
     }
   ]
 }

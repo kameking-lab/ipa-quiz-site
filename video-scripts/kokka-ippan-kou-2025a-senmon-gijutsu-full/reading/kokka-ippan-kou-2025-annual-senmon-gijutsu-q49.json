@@ -153,7 +153,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。0点5ニュートンメートルです。",
+      "say": "正解は3番。反時計回りを正にすると、合計はプラス0.5ニュートンメートルです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -164,7 +164,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エーは反時計まわりに3点0かける1点5イコール4点5ニュートンメートル、ビーは時計まわりに2点0かける2点0イコール4点0ニュートンメートルです。符号を付けて加えると0点5ニュートンメートルとなります。",
+      "say": "3番は、正の0.5ニュートンメートルです。条件は、オーの1.5メートル上のエーで左へ3.0ニュートン、オーの2.0メートル右のビーで下へ2.0ニュートンです。上を左に押すエーは反時計回りなので正です。3.0かける1.5で4.5になります。右を下に押すビーは時計回りなので負です。2.0かける2.0で大きさは4.0です。4.5から4.0を引いて、正の0.5ニュートンメートルです。",
       "transform_codes": [
         "format",
         "formula",
@@ -178,7 +178,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。モーメントの腕は力の作用線への垂直距離です。エーの左向きの力は正で4点5ニュートンメートルとなり、マイナス3点0ニュートンメートルにはならない。",
+      "say": "1番はマイナス3.0です。エーの3.0は力であり、回す効果には中心からの1.5メートルを掛けます。向きも正です。",
       "transform_codes": [
         "formula",
         "label",
@@ -191,7 +191,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。エーの力が生じる反時計まわりのモーメントの方が、ビーの時計まわりのモーメントより大きい。合計の符号は正になる。",
+      "say": "2番はマイナス0.5です。大きさは合っていますが、反時計回りの4.5が時計回りの4.0より大きいので正です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -202,7 +202,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。エーとビーの力は逆向きの回転を生むため、4点5ニュートンメートルから4点0ニュートンメートルを引く。3点0ニュートンメートルはこの差に一致しない。",
+      "say": "4番はプラス3.0です。左右の力そのものを使うのではなく、距離を掛けた4.5と4.0の差を求めます。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -214,7 +214,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。8点5ニュートンメートルは二つの大きさを足した値です。一方は時計まわりなので負として扱う。",
+      "say": "5番の8.5は大きさを足した値です。回す向きは逆なので、ビーの4.0には負の符号を付けます。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -225,7 +225,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "エーは反時計まわりに3点0かける1点5イコール4点5ニュートンメートル、ビーは時計まわりに2点0かける2点0イコール4点0ニュートンメートルです。",
+      "say": "力のモーメントは、物を回す効果です。力と、中心から力の作用線までの垂直距離を掛け、回す向きに符号を付けます。",
       "transform_codes": [
         "format",
         "formula",
@@ -242,7 +242,7 @@
       "verdict": "incorrect",
       "judgement_span": "−3.0 N·m",
       "error_span": "−3.0 N·m",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -250,14 +250,14 @@
       "verdict": "incorrect",
       "judgement_span": "−0.5 N·m",
       "error_span": "−0.5 N·m",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
       "judgement_span": "0.5 N·m",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -266,7 +266,7 @@
       "verdict": "incorrect",
       "judgement_span": "3.0 N·m",
       "error_span": "3.0 N·m",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -274,7 +274,7 @@
       "verdict": "incorrect",
       "judgement_span": "8.5 N·m",
       "error_span": "8.5 N·m",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -330,6 +330,33 @@
       "literal": "×",
       "meaning": "演算・関係の記号",
       "reading": "かける"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "点Oを中心に回す効果を足す",
+      "rows": [
+        [
+          "点Aの反時計回り",
+          "+(3.0 × 1.5) = +4.5 N·m"
+        ],
+        [
+          "点Bの時計回り",
+          "−(2.0 × 2.0) = −4.0 N·m"
+        ],
+        [
+          "合計",
+          "+4.5 − 4.0 = +0.5 N·m"
+        ]
+      ],
+      "caption": "反時計回りが正。向きが逆なら大きさを引く",
+      "pinned_numbers": [
+        "A　上へ1.5 mの位置で左へ3.0 N",
+        "B　右へ2.0 mの位置で下へ2.0 N"
+      ],
+      "progressive": true
     }
   ]
 }

@@ -126,7 +126,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。アルミニウム、マグネシウム、チタンです。",
+      "say": "正解は1番。アはアルミニウム、イはマグネシウム、ウはチタンです。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "密度約2点7かける10の3乗キログラム毎立方メートルで面心立方格子なのがアルミニウムです。さらに軽い約1点74かける10の3乗キログラム毎立方メートルはマグネシウムで、高融点と不動態皮膜が特徴なのがチタンです。",
+      "say": "1番は、アルミニウム、マグネシウム、チタンです。アの密度は1立方メートルあたり2700キログラムで、薄く伸ばしやすく、熱や電気を通しやすいアルミニウムです。イの1740キログラムはさらに軽く、常温では伸ばしにくいマグネシウムです。ウは密度が4510キログラムで、溶ける温度は1668度です。表面の酸化膜で腐食しにくいチタンに当たります。",
       "transform_codes": [
         "formula",
         "number_unit",
@@ -148,7 +148,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。アのアルミニウムは妥当です。チタンの密度は約4点51かける10の3乗キログラム毎立方メートルであり、イの1点74かける10の3乗キログラム毎立方メートルに当たるのはマグネシウムです。",
+      "say": "2番は、アルミニウム、チタン、マグネシウムです。最も軽いイの1740はチタンでなくマグネシウムです。",
       "transform_codes": [
         "formula",
         "label",
@@ -161,7 +161,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。ウのチタンは妥当です。アの面心立方格子で密度約2点7かける10の3乗キログラム毎立方メートルという性質はアルミニウムのものです。",
+      "say": "3番は、マグネシウム、アルミニウム、チタンです。チタンは合っています。アの2700と伸ばしやすさはアルミニウムの特徴です。",
       "transform_codes": [
         "formula",
         "label",
@@ -174,7 +174,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。アルミニウムはチタンより低い温度で溶けるので、1668度を特徴とするウには当たらない。イの材料はマグネシウムです。",
+      "say": "4番は、マグネシウム、チタン、アルミニウムです。溶ける温度が1668度と高く、酸化膜で腐食しにくいウはチタンです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -186,7 +186,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。イは妥当です。チタンはアルミニウムより密度と融点が高く、アとウの対応が逆になっている。",
+      "say": "5番は、チタン、マグネシウム、アルミニウムです。イは合っています。アの2700はアルミニウムで、ウの4510はチタンです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -197,7 +197,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "密度約2点7かける10の3乗キログラム毎立方メートルで面心立方格子なのがアルミニウムです。",
+      "say": "密度は同じ体積あたりの重さを比べる目安です。3つの金属では、軽さと融点、表面の酸化皮膜も見分ける手掛かりになります。",
       "transform_codes": [
         "formula",
         "number_unit",
@@ -211,7 +211,7 @@
       "choice_label": "1",
       "verdict": "correct",
       "judgement_span": "アルミニウム、マグネシウム、チタン",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -220,7 +220,7 @@
       "verdict": "incorrect",
       "judgement_span": "アルミニウム、チタン、マグネシウム",
       "error_span": "アルミニウム、チタン、マグネシウム",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -228,7 +228,7 @@
       "verdict": "incorrect",
       "judgement_span": "マグネシウム、アルミニウム、チタン",
       "error_span": "マグネシウム、アルミニウム、チタン",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -236,7 +236,7 @@
       "verdict": "incorrect",
       "judgement_span": "マグネシウム、チタン、アルミニウム",
       "error_span": "マグネシウム、チタン、アルミニウム",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -244,7 +244,7 @@
       "verdict": "incorrect",
       "judgement_span": "チタン、マグネシウム、アルミニウム",
       "error_span": "チタン、マグネシウム、アルミニウム",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -313,6 +313,28 @@
       "literal": "㋒",
       "meaning": "記述または空欄のラベル",
       "reading": "ウ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "3つの非鉄金属を密度と性質で見分ける",
+      "rows": [
+        [
+          "アルミニウム",
+          "2,700 kg/m³。伸ばしやすく熱や電気を通しやすい"
+        ],
+        [
+          "マグネシウム",
+          "1,740 kg/m³。3つの中で最も軽い"
+        ],
+        [
+          "チタン",
+          "4,510 kg/m³。融点1,668 ℃で酸化皮膜が腐食を防ぐ"
+        ]
+      ],
+      "caption": "密度が小さいほど、同じ体積では軽い"
     }
   ]
 }

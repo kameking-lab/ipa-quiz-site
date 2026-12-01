@@ -144,7 +144,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。比例、弾性、降伏です。",
+      "say": "正解は4番。エーが比例限度、ビーが弾性限度、シーからディーが降伏です。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "直線関係が保たれる限界が比例限度です。除荷後に原形へ戻る限界が弾性限度で、伸びが進むシーからディーの現象は降伏です。",
+      "say": "4番は比例、弾性、降伏です。応力は断面積あたりにかかる力で、ひずみはもとの長さに対する伸びの割合です。エーまではグラフが直線で、力の割合を増やすと伸びの割合も同じ比で増えるので比例限度です。ビーまでは荷重を除くと元に戻るので、弾性限度です。シーからディーでは力を増やさなくても伸びます。これが降伏です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。エーまでは応力とひずみが比例するので、エーは比例限度です。ビーは原形回復の限界で、シーからディーにかけて起きる現象は破断ではありません。",
+      "say": "1番は弾性、降伏、破断です。エーは直線関係の終わりの比例限度で、シーからディーでは伸びが続き、試験片は切れていません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。シーからディーにかけての現象は降伏です。エーは比例限度、ビーは弾性限度なので、最初の二つが逆です。",
+      "say": "2番は弾性、比例、降伏です。降伏は合います。グラフの直線が終わるエーが比例の限界で、元に戻るビーが弾性の限界です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。エーの比例限度は妥当です。ビーは弾性限度であり、シーからディーにかけて試験片が破断するわけではありません。",
+      "say": "3番は比例、降伏、破断です。エーの比例は合います。ビーでは力を除くと元に戻り、シーからディーでは切れずに伸びが進みます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。エーとビーの用語は妥当です。シーからディーで伸びが大きくなる段階は降伏であり、試験片が切れる破断とは異なる。",
+      "say": "5番は比例、弾性、破断です。先の2つは合います。破断は試験片が切れることです。力を増やさず伸びる現象は降伏です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "直線関係が保たれる限界が比例限度です。",
+      "say": "応力とひずみが比例する限界と、力を抜けば元に戻る限界は別です。力を増やさなくても伸びが進むのが降伏です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -222,7 +222,7 @@
       "verdict": "incorrect",
       "judgement_span": "弾性、降伏、破断",
       "error_span": "弾性、降伏、破断",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -230,7 +230,7 @@
       "verdict": "incorrect",
       "judgement_span": "弾性、比例、降伏",
       "error_span": "弾性、比例、降伏",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -238,14 +238,14 @@
       "verdict": "incorrect",
       "judgement_span": "比例、降伏、破断",
       "error_span": "比例、降伏、破断",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
       "judgement_span": "比例、弾性、降伏",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -254,7 +254,7 @@
       "verdict": "incorrect",
       "judgement_span": "比例、弾性、破断",
       "error_span": "比例、弾性、破断",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -340,6 +340,28 @@
       "literal": "㋒",
       "meaning": "記述または空欄のラベル",
       "reading": "ウ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "term_list",
+      "title": "引張試験で見分ける3つの用語",
+      "rows": [
+        [
+          "点Aの比例限度",
+          "応力とひずみが比例する限界"
+        ],
+        [
+          "点Bの弾性限度",
+          "力を除くと元に戻る限界"
+        ],
+        [
+          "点CからDの降伏",
+          "力を増やさなくても伸びが進む"
+        ]
+      ],
+      "caption": "降伏した段階で試験片が切れるわけではない"
     }
   ]
 }

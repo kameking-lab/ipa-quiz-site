@@ -125,7 +125,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。イ、ウです。",
+      "say": "正解は4番。ペアごとに同じ秘密の鍵を持つイと、一般に処理が速いウです。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "共通鍵を通信する二者の組ごとに用意するなら、鍵はエヌ人から2人を選ぶ組合せの分だけ必要になる。共通鍵暗号は一般に公開鍵暗号より計算負荷が小さい。",
+      "say": "4番はイとウです。イでは、エヌ人の中で通信する2人の組ごとに1個の鍵を共有します。条件は、1人にエヌ引く1人の相手がいることです。全員について掛け算すると、同じ組をお互いの側から2回数えます。そこでエヌにエヌ引く1を掛け、2で割ります。ウの、処理が一般に速いという特徴も共通鍵です。暗号化と元へ戻す処理に同じ鍵を使います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。ペアごとに鍵を共有するイは妥当です。暗号化と復号で異なる鍵を用いるアは公開鍵暗号の特徴です。",
+      "say": "1番はアとイです。ペアごとに鍵を持つイは正しいです。違う鍵で暗号化と復号をするアは公開鍵方式です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。処理が一般に速いというウは共通鍵暗号の特徴です。アは暗号化と復号に同じ秘密の鍵を使う共通鍵暗号には当てはまらない。",
+      "say": "2番はアとウです。一般に処理が速いウは共通鍵の特徴です。暗号化と復号では異なる鍵ではなく、同じ鍵を使います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。異なる鍵を用いることも、代表例がアール、エス、エーであることも、公開鍵暗号の特徴です。",
+      "say": "3番はアとエです。暗号化と復号に異なる鍵を使うアも、アールエスエーの説明であるエも、公開鍵方式に当てはまります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -179,7 +179,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。処理速度についてのウは妥当です。アール、エス、エーは公開鍵と秘密鍵を用いる方式であるためエは含まれない。",
+      "say": "5番はウとエです。ウの速さは共通鍵の特徴ですが、アールエスエーは公開鍵と秘密鍵が異なる方式です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -190,7 +190,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "共通鍵を通信する二者の組ごとに用意するなら、鍵はエヌ人から2人を選ぶ組合せの分だけ必要になる。",
+      "say": "共通鍵は、通信する2人が同じ鍵を使う方式です。鍵を共有する相手の組が増えると、必要になる鍵も増えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -204,7 +204,7 @@
       "verdict": "incorrect",
       "judgement_span": "㋐、㋑",
       "error_span": "㋐、㋑",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -212,7 +212,7 @@
       "verdict": "incorrect",
       "judgement_span": "㋐、㋒",
       "error_span": "㋐、㋒",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -227,7 +227,7 @@
       "choice_label": "4",
       "verdict": "correct",
       "judgement_span": "㋑、㋒",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -236,7 +236,7 @@
       "verdict": "incorrect",
       "judgement_span": "㋒、㋓",
       "error_span": "㋒、㋓",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -310,6 +310,37 @@
       "literal": "㋒",
       "meaning": "記述または空欄のラベル",
       "reading": "ウ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "ペアに必要な鍵の個数と方式の違い",
+      "rows": [
+        [
+          "相手の数",
+          "1人につき n − 1人"
+        ],
+        [
+          "全員から相手を数える",
+          "n(n − 1) 通り。各ペアを2回ずつ数える"
+        ],
+        [
+          "ペアの数",
+          "n(n − 1)/2 個の鍵"
+        ],
+        [
+          "処理と方式",
+          "共通鍵は同じ鍵を使い、一般に処理が速い"
+        ]
+      ],
+      "caption": "RSAは公開鍵方式",
+      "pinned_numbers": [
+        "通信する人数　n人",
+        "必要な鍵　1ペアにつき1個"
+      ],
+      "progressive": true
     }
   ]
 }

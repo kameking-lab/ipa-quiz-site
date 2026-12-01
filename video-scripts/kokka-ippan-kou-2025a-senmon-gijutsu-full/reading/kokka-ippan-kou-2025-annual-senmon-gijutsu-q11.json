@@ -126,7 +126,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。東向きに20、西向きに20です。",
+      "say": "正解は3番。地面からは東へ時速20キロ、自動車からは西へ時速20キロに見えます。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "東を正にとれば、ボールの対地速度はマイナス80プラス100イコール20キロメートル毎時です。そこから自動車の速度40キロメートル毎時を引くとマイナス20キロメートル毎時、すなわち西向き20キロメートル毎時となります。",
+      "say": "3番は地面から東へ20、自動車から西へ20です。条件は、トラックが西へ時速80キロ、荷台からボールが東へ時速100キロ、自動車が東へ時速40キロです。東を正にすると、トラックの速度はマイナス80です。それに、荷台から見たボールの100を足すと20です。地面からは東へ時速20キロです。自動車は東へ40で進むので、20から40を引きます。マイナス20は西へ時速20キロを表します。",
       "transform_codes": [
         "format",
         "formula",
@@ -149,7 +149,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。地面から見るとボールは東向きに20キロメートル毎時で進む。東向きに40キロメートル毎時で動く自動車から見ると、ボールは西向きに動くように見える。",
+      "say": "1番は両方とも東へ20です。自動車がボールを追い越すので、自動車からは後ろ、つまり西へ動いて見えます。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。地面からのボールの速度20キロメートル毎時と自動車の速度40キロメートル毎時は等しくない。よって自動車に対する相対速度は0にならない。",
+      "say": "2番は地面から東へ20、自動車からは0です。自動車とボールの対地速度は40と20で違うので、止まって見えません。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。ボールがトラックに対して東へ進む速さは、トラックの西向きの速さより大きい。地面から見た進行方向も東になる。",
+      "say": "4番は地面から西へ20、自動車から東へ20です。荷台からの東向き100がトラックの西向き80を上回るので、ボールは地面から東向きに見えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -181,7 +181,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。自動車から西向きに見える点は合っている。地面からは100マイナス80イコール20キロメートル毎時の東向きに見える。",
+      "say": "5番は両方とも西へ20です。自動車からは西ですが、地面からは100とマイナス80を合わせた東へ20です。",
       "transform_codes": [
         "format",
         "formula",
@@ -194,7 +194,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "東を正にとれば、ボールの対地速度はマイナス80プラス100イコール20キロメートル毎時です。",
+      "say": "動いている車から見た速度は、地面から見た対象の速度から、地面から見た車の速度を引きます。向きを符号で表すと計算できます。",
       "transform_codes": [
         "format",
         "formula",
@@ -210,7 +210,7 @@
       "verdict": "incorrect",
       "judgement_span": "東向きに20、東向きに20",
       "error_span": "東向きに20、東向きに20",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -218,14 +218,14 @@
       "verdict": "incorrect",
       "judgement_span": "東向きに20、0",
       "error_span": "東向きに20、0",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
       "judgement_span": "東向きに20、西向きに20",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -234,7 +234,7 @@
       "verdict": "incorrect",
       "judgement_span": "西向きに20、東向きに20",
       "error_span": "西向きに20、東向きに20",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -242,7 +242,7 @@
       "verdict": "incorrect",
       "judgement_span": "西向きに20、西向きに20",
       "error_span": "西向きに20、西向きに20",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -306,6 +306,30 @@
       "literal": "−",
       "meaning": "演算・関係の記号",
       "reading": "マイナス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "東を正にして相対速度を求める",
+      "rows": [
+        [
+          "地面から見たボール",
+          "−80 + 100 = +20 km/h（東）"
+        ],
+        [
+          "自動車から見たボール",
+          "+20 − 40 = −20 km/h（西）"
+        ]
+      ],
+      "caption": "観測する自動車の速度を引く",
+      "pinned_numbers": [
+        "トラック　西へ80 km/h",
+        "荷台からのボール　東へ100 km/h",
+        "自動車　東へ40 km/h"
+      ],
+      "progressive": true
     }
   ]
 }
