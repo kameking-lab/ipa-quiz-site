@@ -1,0 +1,222 @@
+{
+  "question_id": "nw-2022h-am2-q4",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_nw_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_nw_am2_ans.pdf"
+  },
+  "original": {
+    "question_number": 4,
+    "prompt": "スパニングツリープロトコルに関する記述のうち、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "OSI 基本参照モデルにおけるネットワーク層のプロトコルである。"
+      },
+      {
+        "label_official": "イ",
+        "text": "ブリッジ間に複数経路がある場合、同時にフレーム転送することを可能にするプロトコルである。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ブロードキャストフレームを、ブリッジ間で転送しない利点がある。"
+      },
+      {
+        "label_official": "エ",
+        "text": "ルートブリッジの決定には、ブリッジの優先順位と MACアドレスが使用される。"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "スパニングツリーについて適切なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q4.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。スパニングツリー。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "スパニングツリープロトコルに関する記述のうち、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。OSI 基本参照モデルにおけるネットワーク層のプロトコルである。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q4.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。ブリッジ間に複数経路がある場合、同時にフレーム転送することを可能にするプロトコルである。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q4.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。ブロードキャストフレームを、ブリッジ間で転送しない利点がある。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q4.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。ルートブリッジの決定には、ブリッジの優先順位と マックアドレスが使用される。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q4.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "スパニングツリーについて適切なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。ルートブリッジの決定には、ブリッジの優先順位と マックアドレスが使用される。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q4.09",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、ルートブリッジの決定には、ブリッジの優先順位と マックアドレスが使用される、という内容でした。正しいです。ルートブリッジはブリッジIDの比較で決まり、優先順位とマックアドレスを利用します。ルートを基準として木構造の経路を作り、レイヤ2のループを防ぎます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q4.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、OSI 基本参照モデルにおけるネットワーク層のプロトコルである、という内容でした。誤りです。スパニングツリーはブリッジやレイヤ2スイッチのループを防ぐデータリンク層の方式です。アイピーの宛先に基づいて経路を選ぶネットワーク層のプロトコルではありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q4.11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、ブリッジ間に複数経路がある場合、同時にフレーム転送することを可能にするプロトコルである、という内容でした。誤りです。冗長な経路があってもループしないよう、一部のポートで転送を止めます。複数の経路を全て同時に使ってフレームを転送可能にすることが目的ではありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q4.12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、ブロードキャストフレームを、ブリッジ間で転送しない利点がある、という内容でした。誤りです。ブロードキャストをブリッジ間で一律に止めるのではありません。ループのない転送経路を作ることにより、同じフレームが際限なく回り続ける問題を防ぎます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q4.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ルートブリッジは、ブリッジの優先順位とマックアドレスを組み合わせたブリッジIDが最も小さいものが選出されます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "OSI 基本参照モデルにおけるネットワーク層のプロトコルである。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q4.10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "ブリッジ間に複数経路がある場合、同時にフレーム転送することを可能にするプロトコルである。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q4.11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "ブロードキャストフレームを、ブリッジ間で転送しない利点がある。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q4.12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "selected": true,
+      "judgement_span": "ルートブリッジの決定には、ブリッジの優先順位と MACアドレスが使用される。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q4.09"
+    }
+  ]
+}

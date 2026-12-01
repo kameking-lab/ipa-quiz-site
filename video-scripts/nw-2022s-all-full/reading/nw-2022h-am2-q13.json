@@ -1,0 +1,222 @@
+{
+  "question_id": "nw-2022h-am2-q13",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_nw_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_nw_am2_ans.pdf"
+  },
+  "original": {
+    "question_number": 13,
+    "prompt": "IPv4のマルチキャストに関する記述のうち、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "全てのマルチキャストアドレスは、アドレスごとにあらかじめ用途が固定的に決められている。"
+      },
+      {
+        "label_official": "イ",
+        "text": "マルチキャストアドレスには、クラスDのアドレスが使用される。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "マルチキャストパケットは、TTL 値に関係なく IP マルチキャスト対応ルータによって中継される。"
+      },
+      {
+        "label_official": "エ",
+        "text": "マルチキャストパケットは、ネットワーク上の全てのホストによって受信され, IP よりも上位の層で、必要なデータか否かが判断される。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "IPv4マルチキャストについて適切なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q13.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。IPv4マルチキャスト。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アイピーブイ4のマルチキャストに関する記述のうち、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。全てのマルチキャストアドレスは、アドレスごとにあらかじめ用途が固定的に決められている。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q13.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。マルチキャストアドレスには、クラスDのアドレスが使用される。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q13.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。マルチキャストパケットは、ティーティーエル 値に関係なく アイピー マルチキャスト対応ルータによって中継される。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q13.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。マルチキャストパケットは、ネットワーク上の全てのホストによって受信され、アイピー よりも上位の層で、必要なデータか否かが判断される。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q13.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "IPv4マルチキャストについて適切なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。マルチキャストアドレスには、クラスDのアドレスが使用される。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q13.09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、マルチキャストアドレスには、クラスDのアドレスが使用される、という内容でした。正しいです。アイピーブイ4のマルチキャストでは従来のクラスDに当たる224.0.0.0割る4を使います。一台のホストでなく、参加している複数の受信者のグループを識別します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q13.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、全てのマルチキャストアドレスは、アドレスごとにあらかじめ用途が固定的に決められている、という内容でした。誤りです。用途が予約されているマルチキャストアドレスもありますが、全てが固定用途ではありません。利用の区分を無視して、各アドレスに用途が決まっていると断定する点が誤りです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q13.11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、マルチキャストパケットは、ティーティーエル 値に関係なく アイピー マルチキャスト対応ルータによって中継される、という内容でした。誤りです。マルチキャストでもティーティーエルでルータを越えて届く範囲を制限します。対応したルータならティーティーエルに関係なく転送するとする説明は、アイピーの転送制限を無視しています。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q13.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、マルチキャストパケットは、ネットワーク上の全てのホストによって受信され、アイピー よりも上位の層で、必要なデータか否かが判断される、という内容でした。誤りです。参加しているグループ宛てを受信する方式で、全ホストが上位層まで受信する前提ではありません。サブネット全体を宛先とするブロードキャストと区別します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q13.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "この範囲は224.0.0.0から239.255.255.255までです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "全てのマルチキャストアドレスは、アドレスごとにあらかじめ用途が固定的に決められている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q13.10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "selected": true,
+      "judgement_span": "マルチキャストアドレスには、クラスDのアドレスが使用される。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q13.09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "マルチキャストパケットは、TTL 値に関係なく IP マルチキャスト対応ルータによって中継される。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q13.11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "マルチキャストパケットは、ネットワーク上の全てのホストによって受信され, IP よりも上位の層で、必要なデータか否かが判断される。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q13.12"
+    }
+  ]
+}

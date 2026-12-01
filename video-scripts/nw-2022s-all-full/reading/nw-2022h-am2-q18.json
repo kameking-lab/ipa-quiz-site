@@ -1,0 +1,222 @@
+{
+  "question_id": "nw-2022h-am2-q18",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_nw_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_nw_am2_ans.pdf"
+  },
+  "original": {
+    "question_number": 18,
+    "prompt": "DNS サーバで管理されるネットワーク情報の中で、外部に公開する必要がない情報が攻撃者によって読み出されることを防止するための、プライマリ DNS サーバの設定はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "SOA レコードのシリアル番号を更新する。"
+      },
+      {
+        "label_official": "イ",
+        "text": "外部の DNS サーバにリソースレコードがキャッシュされる時間を短く設定する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ゾーン転送を許可する IP アドレスを限定する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "ラウンドロビンを設定する。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "DNSのゾーン転送について該当するものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q18.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。DNSのゾーン転送。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ディーエヌエス サーバで管理されるネットワーク情報の中で、外部に公開する必要がない情報が攻撃者によって読み出されることを防止するための、プライマリ ディーエヌエス サーバの設定はどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。SOA レコードのシリアル番号を更新する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q18.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。外部の ディーエヌエス サーバにリソースレコードがキャッシュされる時間を短く設定する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q18.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。ゾーン転送を許可する アイピー アドレスを限定する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q18.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。ラウンドロビンを設定する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q18.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "DNSのゾーン転送について該当するものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。ゾーン転送を許可する アイピー アドレスを限定する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q18.09",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、ゾーン転送を許可する アイピー アドレスを限定する、という内容でした。正しいです。ゾーン転送で多数のレコードを取得できるため、許可先を必要なセカンダリなどに限定します。第三者がまとめて情報を読み出し、内部構成を調べる機会を減らします。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q18.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、SOA レコードのシリアル番号を更新する、という内容でした。誤りです。SOAのシリアル番号はゾーンの更新を伝えるために使います。番号を変えても許可していない相手からのゾーン転送要求を拒否する制御にはならず、別の設定が必要です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q18.11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、外部の ディーエヌエス サーバにリソースレコードがキャッシュされる時間を短く設定する、という内容でした。誤りです。キャッシュ時間を短くしても、ゾーン転送を誰へ許可するかは変わりません。情報を保持する期間と、まとめて読み出す要求のアクセス制御は別の設定です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q18.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、ラウンドロビンを設定する、という内容でした。誤りです。ラウンドロビンは複数のアドレスを返してアクセスを分散する方法です。ゾーン転送の許可範囲を狭め、レコードをまとめて読み出されることを防ぐ機能ではありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q18.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ディーエヌエスサーバのゾーン転送を許可するアイピーアドレスを限定することは、プライマリディーエヌエスサーバのセキュリティ強化に有効です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "SOA レコードのシリアル番号を更新する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q18.10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "外部の DNS サーバにリソースレコードがキャッシュされる時間を短く設定する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q18.11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "selected": true,
+      "judgement_span": "ゾーン転送を許可する IP アドレスを限定する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q18.09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "ラウンドロビンを設定する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q18.12"
+    }
+  ]
+}

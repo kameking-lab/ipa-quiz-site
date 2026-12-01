@@ -1,0 +1,236 @@
+{
+  "question_id": "nw-2022h-am1-q19",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "question_number": 19,
+    "prompt": "ソフトウェア開発プロジェクトにおいて、表の全ての作業を完了させるために必要な期間は最短で何日間か。",
+    "conditions": [
+      "表の列は、作業、開始条件、所要日数です。要件定義は開始条件なしで30日。設計は要件定義が完了して20日。製造は設計が完了して25日。テストは製造が完了して15日。利用者マニュアル作成は設計が完了して20日。利用者教育はテストと利用者マニュアル作成が完了して10日です。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "80"
+      },
+      {
+        "label_official": "イ",
+        "text": "95"
+      },
+      {
+        "label_official": "ウ",
+        "text": "100"
+      },
+      {
+        "label_official": "エ",
+        "text": "120"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "全作業を完了する最短の日数を1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q19.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。プロジェクトの所要日数。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ソフトウェア開発プロジェクトにおいて、表の全ての作業を完了させるために必要な期間は最短で何日間か。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "表の列は、作業、開始条件、所要日数です。要件定義は開始条件なしで30日。設計は要件定義が完了して20日。製造は設計が完了して25日。テストは製造が完了して15日。利用者マニュアル作成は設計が完了して20日。利用者教育はテストと利用者マニュアル作成が完了して10日です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.04",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。80。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q19.05",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。95。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q19.06",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。100。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q19.07",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。120。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q19.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "全作業を完了する最短の日数を1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.09",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。100。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q19.10",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、100、という内容でした。条件は、要件定義30日、設計20日、製造25日、テスト15日です。マニュアルは20日、利用者教育は10日です。要件定義と設計で50日です。設計後は、製造からテストへ進む40日の作業と、マニュアル20日を並行して進められます。教育は両方がそろう90日目のあとです。10日を足して100日です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q19.11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "10日を足して100日です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "80",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q19.10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "95",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q19.10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "selected": true,
+      "judgement_span": "100",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q19.10"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "120",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q19.10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q19.10",
+      "kind": "calc",
+      "title": "プロジェクトの所要日数",
+      "rows": [
+        [
+          "要件定義と設計",
+          "30 ＋ 20 ＝ 50日"
+        ],
+        [
+          "設計後の並行作業",
+          "製造・テスト40日、マニュアル20日"
+        ],
+        [
+          "利用者教育を追加",
+          "50 ＋ 40 ＋ 10 ＝ 100日"
+        ]
+      ],
+      "pinned_numbers": [
+        "要件定義30日",
+        "設計20日",
+        "製造25日",
+        "テスト15日",
+        "マニュアル20日",
+        "利用者教育10日"
+      ],
+      "progressive": true
+    }
+  ]
+}

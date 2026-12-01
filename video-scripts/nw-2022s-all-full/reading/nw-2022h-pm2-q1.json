@@ -1,0 +1,2240 @@
+{
+  "question_id": "nw-2022h-pm2-q1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_nw_pm2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_nw_pm2_ans.pdf"
+  },
+  "original": {
+    "question_number": 1,
+    "prompt": "テレワーク環境の導入に関する次の記述を読んで，設問1〜5に答えよ。",
+    "conditions": [
+      "K 社は，東京に本社を構える中堅の製造業者である。東京の本社のほかに，大阪の支社，及び関東圏内のデータセンタがある。このたび K 社では，テレワーク環境を導入し，K 社社員が自宅などをテレワーク拠点として，個人所有の PC（以下，個人 PC という）を利用して業務を行う方針を立てた。また，業務の重要性から，ネットワークの冗長化を行うことにした。これらの要件に対応するために，情報システム部の P 主任が任命された。K 社の現行のネットワーク及び導入予定の機器を図1に示す。",
+      "〔現行のネットワーク構成〕",
+      "図1の概要を次に示す。",
+      "本社，支社，データセンタは M 社の広域イーサネットで接続されている。",
+      "サーバセグメントに設置された業務サーバに，社内の PC からアクセスして各種業務を行っている。",
+      "FW は，社内からインターネットへのアクセスのためにアドレス変換（NAPT）を行っている。",
+      "FW で DMZ を構成し，DMZ にはグローバル IP アドレスが割り当てられている。",
+      "DMZ 以外の社内の全てのセグメントは，プライベート IP アドレスが割り当てられている。",
+      "経路制御の方式は，OSPF が用いられている。",
+      "本社のネットワークアドレスには，172.16.1.0/24 を割り当てている。",
+      "支社のネットワークアドレスには，172.16.2.0/24 を割り当てている。",
+      "データセンタのネットワークアドレスには，172.17.0.0/16 を割り当てている。",
+      "〔テレワーク環境導入方針〕",
+      "P 主任は，テレワーク環境構築に当たって，導入方針を次のように定め，技術検討を進めることにした。",
+      "テレワーク拠点の個人 PC には業務上のデータを一切置かない運用とするために，仮想デスクトップ基盤（以下，VDI という）の技術を採用する。",
+      "データセンタのテレワークサーバセグメントに VDI サーバを導入する。VDI サーバでは，個人ごとの仮想化された PC（以下，仮想 PC という）を稼働させ，個人 PC から遠隔で仮想 PC を利用可能にする。",
+      "個人 PC には，仮想 PC の画面を操作するソフトウェア（以下，VDI クライアントという）を導入する。",
+      "仮想 PC から，業務サーバへアクセスして業務を行う。社内の PC からは直接業務サーバへアクセスできるので，社内の PC から仮想 PC は利用しない。",
+      "DMZ に SSL-VPN 装置を導入して，テレワーク拠点の個人 PC からデータセンタのテレワークサーバセグメントへのアクセスを実現する。",
+      "情報セキュリティの観点から，SSL-VPN アクセスのための認証は，個人ごとに事前に発行したクライアント証明書を用いて行う。",
+      "SSL-VPN 装置は，個人 PC からの接続時の認証に応じて適切な仮想 PC を特定する。そして，個人 PC からその仮想 PC への VDI の通信を中継する。このような機能をもつ SSL-VPN 装置を選定する。",
+      "テレワークを行う利用者は最大 200 人とする。",
+      "〔SSL-VPN 技術調査とテレワーク環境への適用〕",
+      "P 主任は，テレワーク拠点からインターネットを介した社内へのアクセスを想定して，SSL-VPN の技術について調査を行い，結果を次のようにまとめた。",
+      "SSL-VPN は，TLS プロトコルを利用した VPN 技術である。",
+      "TLS プロトコルは，HTTPS（HTTP over TLS）通信で用いられる暗号化プロトコルであり，インターネットのような公開ネットワーク上などで安全な通信を可能にする。",
+      "TLS プロトコルのセキュリティ機能は，暗号化，通信相手の認証，及び ［ ア ］ である。",
+      "SSL-VPN は，リバースプロキシ方式，ポートフォワーディング方式，［ イ ］ 方式の3方式がある。",
+      "リバースプロキシ方式の SSL-VPN は，インターネットからアクセスできない社内の Web アプリケーションへのアクセスを可能にする。",
+      "ポートフォワーディング方式の SSL-VPN は，社内のノードに対して TCP 又は UDP の任意の ［ ウ ］ へのアクセスを可能にする。",
+      "［ イ ］ 方式の SSL-VPN は，動的にポート番号が変わるアプリケーションプログラムでも社内のノードへのアクセスを可能にする。",
+      "リバースプロキシ方式以外の SSL-VPN を利用するためには，SSL-VPN 接続を開始するテレワーク拠点の PC に，SSL-VPN 接続を行うためのクライアントソフトウェアモジュール（以下，SSL-VPN クライアントという）が必要である。",
+      "TLS プロトコルは，複数のバージョンが存在するが，TLS1.3 は TLS1.2 よりも安全性が高められている。一例を挙げると，TLS1.3 では AEAD（Authenticated Encryption with Associated Data）暗号利用モードの利用が必須となっており，①セキュリティに関する二つの処理が同時に行われる。",
+      "TLS プロトコルで用いられる電子証明書の形式は，X.509 によって定められている。",
+      "認証局（以下，CA という）によって発行された電子証明書には，②証明対象を識別する情報，有効期限，［ エ ］ 鍵，シリアル番号，CA のデジタル署名といった情報が含まれる。",
+      "P 主任は，SSL-VPN の技術調査結果を踏まえ，テレワーク環境への適用を次のとおり定めた。",
+      "SSL-VPN クライアント，クライアント証明書，及び VDI クライアントを，あらかじめ個人 PC に導入する。",
+      "SSL-VPN 装置へのアクセスポートは，TCP の 443 番ポートとする。",
+      "SSL-VPN 装置で利用する TLS プロトコルのバージョンは，TLS1.3 を用い，それ以外のバージョンが使われないようにする。",
+      "仮想 PC へのアクセスのプロトコルは RDP とし，TCP の 3389 番ポートを利用する。",
+      "SSL-VPN 装置が RDP だけで利用されることを踏まえ，SSL-VPN の接続方式は ［ オ ］ 方式とする。",
+      "〔SSL-VPN クライアント認証方式の検討〕",
+      "P 主任は，個人 PC から SSL-VPN 装置に接続する際のクライアント認証の利用について整理した。",
+      "個人 PC から SSL-VPN 装置に接続を行う時に利用者のクライアント証明書が SSL-VPN 装置に送られ，③SSL-VPN 装置はクライアント証明書を基にして接続元の身元特定を行う。K 社においては，社員番号を利用者 ID としてクライアント証明書に含めることにする。",
+      "TLS プロトコルのネゴシエーション中に，④クライアント証明書が SSL-VPN 装置に送信され，SSL-VPN 装置で検証される。",
+      "⑤SSL-VPN 装置からサーバ証明書が個人 PC に送られ，個人 PC で検証される。",
+      "TLS プロトコルにおける鍵交換の方式には，クライアント側でランダムなプリマスタシークレットを生成して，サーバの RSA ［ エ ］ 鍵で暗号化してサーバに送付することで共通鍵の共有を実現する，RSA 鍵交換方式がある。また，Diffie-Hellman アルゴリズムを利用する鍵交換方式で，DH 公開鍵を静的に用いる方式もある。これらの方式は，⑥秘密鍵が漏えいしてしまったときに不正に復号されてしまう通信のデータの範囲が大きいという問題があり，TLS1.3 以降では利用できなくなっている。TLS1.3 で規定されている鍵交換方式は，［ カ ］，ECDHE，PSK の3方式である。",
+      "さらに P 主任は，クライアント証明書の発行に関して次のように検討した。",
+      "クライアント証明書の発行に必要な CA を自社で構築して運用するのは手間が掛かるので，セキュリティ会社である S 社が SaaS として提供する第三者認証局サービス（以下，CA サービスという）を利用する。",
+      "新しいクライアント証明書が必要なときは，利用者の公開鍵と秘密鍵を生成し，公開鍵から証明書署名要求（CSR）を作成して，CA サービスへ提出する。CA サービスは，クライアント証明書を発行してよいかどうかを K 社の管理者に確認するとともに，⑦CSR の署名を検証して，クライアント証明書を発行する。",
+      "クライアント証明書の失効が必要なときは，S 社の CA サービスによって証明書失効手続を行うことによって，CA の証明書失効リストが更新される。証明書失効リストは，失効した日時と⑧クライアント証明書を一意に示す情報のリストになっている。",
+      "〔テレワーク環境構成の検討〕",
+      "P 主任は，ネットワーク構築ベンダ Q 社の担当者に相談して，Q 社の製品を利用したテレワーク環境の構成を検討した。P 主任が考えたテレワーク環境を図2に示す。また，図2の主要な構成要素の説明を表1に示す。",
+      "SSL-VPN 装置の⑨ユーザテーブルは，SSL-VPN 接続時の処理に必要な情報が含まれるテーブルであり，仮想 PC の起動時に自動設定される。",
+      "SSL-VPN 装置の NAT テーブルは，SSL-VPN クライアントからの通信を適切な仮想 PC に振り向けるためのテーブルである。SSL-VPN 装置が SSL-VPN トンネルから VIP 宛てのパケットを受けると，適切な仮想 PC の IP アドレスに DNAT 処理して送る。この処理のために NAT テーブルがあり，SSL-VPN で認証処理中にエントリが作成される。",
+      "IP アドレスプールは，SSL-VPN クライアントに付与する IP アドレスのためのアドレスプールであり，172.16.3.1〜172.16.3.254 を設定する。",
+      "P 主任が考えた，図2のテレワーク環境の VDI クライアントから仮想 PC までの接続シーケンスを図3に示す。",
+      "図3の動作の概要を次に示す。",
+      "(1) 個人 PC で SSL-VPN クライアントと VDI クライアントを起動する。",
+      "(2) SSL-VPN クライアントは，SSL-VPN 装置に対するアクセスを開始する。",
+      "(3) SSL-VPN 装置は，クライアント証明書による認証を行う。",
+      "(4) SSL-VPN クライアントと SSL-VPN 装置間に，TLS セッションが確立される。この TLS セッションは SSL-VPN トンネルとして利用する。",
+      "(5) SSL-VPN 装置は，SSL-VPN クライアントに割り当てる IP アドレスを管理するための IP アドレスプールから IP アドレスを割り当て，SSL-VPN クライアントに通知する。この割り当てられた IP アドレスを，クライアント IP という。",
+      "(6) SSL-VPN 装置は，⑩ユーザテーブルを検索して得られる IP アドレスを用いて，NAT テーブルのエントリを作成する。",
+      "(7) SSL-VPN クライアントは，localhost:3389 の待ち受けを開始する。",
+      "(8) VDI クライアントは，localhost:3389 へ TCP 接続を行う。",
+      "(9) SSL-VPN クライアントは，SSL-VPN トンネルを通じて，VIP の 3389 番ポートへ向けての TCP 接続を開始する。",
+      "(10) SSL-VPN 装置は，VIP に届いた一連のパケットを DNAT 処理して仮想 PC に転送する。これによって，SSL-VPN クライアントと仮想 PC の間に TCP 接続が確立する（以下，この接続をリモート接続という）。",
+      "(11) SSL-VPN クライアントは，localhost:3389 とリモート接続の間のデータ中継を行う。",
+      "上記の (1)〜(11) によって，VDI クライアントから仮想 PC までの接続が確立し，個人 PC から仮想 PC のデスクトップ環境が利用可能になる。",
+      "〔ネットワーク冗長化の検討〕",
+      "次に P 主任は，次のようにネットワークの冗長化を考えた。P 主任が考えた新たな冗長化構成を図4に示す。",
+      "PC と業務サーバの間のネットワーク機器のうち，PC を収容する L2SW 以外の機器障害時に，PC から業務サーバの利用に影響がないようにする。",
+      "拠点間接続の冗長化のために，新たに N 社の広域イーサネットを契約する。その回線速度と接続トポロジは現行の M 社広域イーサネットと同等とする。",
+      "通常は，M 社と N 社の広域イーサネットの両方を利用する。",
+      "本社に L2SW13，L2SW14，L3SW12，支社に L2SW23，L2SW24，L3SW22，データセンタに L2SW32〜L2SW35，L3SW32 を新たに導入する。",
+      "業務サーバの NIC はチーミングを行う。",
+      "サーバセグメントに接続されている L3SW は VRRP によって冗長化を行う。",
+      "ネットワーク全体の経路制御はこれまでどおり，OSPF を利用し，OSPF エリアは全体でエリア0とする。",
+      "全ての L3SW で OSPF を動作させ，冗長経路の OSPF のコストを適切に設定することによって，⑪OSPF の Equal Cost Multi-path 機能（以下，ECMP という）が利用できると考え，図4に示すコスト設定を行うことにした。その場合，例えば⑫L3SW11 のルーティングテーブル上には，サーバセグメントへの同一コストの複数の経路が確認できる。",
+      "K 社で利用している L3SW のベンダに ECMP の経路選択の仕様を問い合わせたところ，次の仕様であることが分かった。",
+      "最大で四つの同一コストルートまでサポートする。",
+      "動作モードとして，パケットモードとフローモードがある。",
+      "パケットモードの場合，パケットごとにランダムに経路を選択し，フローモードの場合は，送信元 IP アドレスと宛先 IP アドレスからハッシュ値を計算して経路選択を行う。",
+      "P 主任は，K 社の社内の PC と業務サーバ間の通信における⑬通信品質への影響を考慮して，フローモードを選択することにした。また，フローモードでも⑭複数回線の利用率がほぼ均等になると判断した。",
+      "次に，P 主任は，サーバセグメントに接続されている L3SW の冗長化について，図5のように行うことにした。",
+      "図5において，L3SW31 と L3SW32 で VRRP を構成し，L3SW31 が VRRP マスタとなるように優先度を設定する。また，L3SW31 において，⑮図5中の a 又は b での障害をトラッキングするように VRRP の設定を行う。これによって，a 又は b のインタフェースでリンク障害が発生した場合でも，業務サーバから PC へのトラフィックの分散が損なわれないと考えた。",
+      "P 主任は，以上の技術項目の検討結果について情報システム部長に報告し，SSL-VPN 導入，N 社と S 社サービス利用及びネットワーク冗長化について承認された。",
+      "設問1。本文中の ［ ア ］ 〜 ［ カ ］ に入れる適切な字句を答えよ。",
+      "設問2(1)。本文中の下線①について，同時に行われる二つのセキュリティ処理を答えよ。",
+      "設問2(2)。本文中の下線②について，電子証明書において識別用情報を示すフィールドは何か。フィールド名を答えよ。",
+      "設問3(1)。本文中の下線③について，クライアント証明書で送信元の身元を一意に特定できる理由を，“秘密鍵”という用語を用いて 40 字以内で述べよ。",
+      "設問3(2)。本文中の下線④について，クライアント証明書の検証のために，あらかじめ SSL-VPN 装置にインストールしておくべき情報を答えよ。",
+      "設問3(3)。本文中の下線⑤について，検証によって低減できるリスクを，35 字以内で答えよ。",
+      "設問3(4)。本文中の下線⑥について，TLS1.3 で規定されている鍵交換方式に比べて，広く復号されてしまう通信の範囲に含まれるデータは何か。“秘密鍵”と“漏えい”という用語を用いて，25 字以内で答えよ。",
+      "設問3(5)。本文中の下線⑦について，利用者が CA サービスに CSR を提出するときに署名に用いる鍵は何か。また，CA サービスが CSR の署名の検証に用いる鍵は何か。本文中の用語を用いてそれぞれ答えよ。",
+      "設問3(6)。本文中の下線⑧について，証明書失効リストに含まれる，証明書を一意に識別することができる情報は何か。その名称を答えよ。",
+      "設問4(1)。本文中の下線⑨について，ユーザテーブルに含まれる情報を 40 字以内で答えよ。",
+      "設問4(2)。本文中の下線⑩について，検索のキーとなる情報はどこから得られるどの情報か。25 字以内で答えよ。また，SSL-VPN 装置は，その情報をどのタイミングで得るか。図3中の (Ⅰ)〜(Ⅹ) の記号で答えよ。",
+      "設問5(1)。本文中の下線⑪について，P 主任が ECMP の利用を前提にしたコスト設定を行う目的を，30 字以内で答えよ。",
+      "設問5(2)。本文中の下線⑫について，経路数とそのコストをそれぞれ答えよ。",
+      "設問5(3)。本文中の下線⑬について，フローモードの方が通信品質への影響が少ないと判断した理由を 35 字以内で述べよ。",
+      "設問5(4)。本文中の下線⑭について，利用率がほぼ均等になると判断した理由を L3SW の ECMP の経路選択の仕様に照らして，45 字以内で述べよ。",
+      "設問5(5)。本文中の下線⑮について，この設定による VRRP の動作を“優先度”という用語を用いて 40 字以内で述べよ。"
+    ],
+    "choices": [],
+    "answer_official_label": null,
+    "question_format": "descriptive",
+    "subquestions": [
+      {
+        "label": "設問1",
+        "prompt": "本文中の ［ ア ］ 〜 ［ カ ］ に入れる適切な字句を答えよ。"
+      },
+      {
+        "label": "設問2(1)",
+        "prompt": "本文中の下線①について，同時に行われる二つのセキュリティ処理を答えよ。"
+      },
+      {
+        "label": "設問2(2)",
+        "prompt": "本文中の下線②について，電子証明書において識別用情報を示すフィールドは何か。フィールド名を答えよ。"
+      },
+      {
+        "label": "設問3(1)",
+        "prompt": "本文中の下線③について，クライアント証明書で送信元の身元を一意に特定できる理由を，“秘密鍵”という用語を用いて 40 字以内で述べよ。"
+      },
+      {
+        "label": "設問3(2)",
+        "prompt": "本文中の下線④について，クライアント証明書の検証のために，あらかじめ SSL-VPN 装置にインストールしておくべき情報を答えよ。"
+      },
+      {
+        "label": "設問3(3)",
+        "prompt": "本文中の下線⑤について，検証によって低減できるリスクを，35 字以内で答えよ。"
+      },
+      {
+        "label": "設問3(4)",
+        "prompt": "本文中の下線⑥について，TLS1.3 で規定されている鍵交換方式に比べて，広く復号されてしまう通信の範囲に含まれるデータは何か。“秘密鍵”と“漏えい”という用語を用いて，25 字以内で答えよ。"
+      },
+      {
+        "label": "設問3(5)",
+        "prompt": "本文中の下線⑦について，利用者が CA サービスに CSR を提出するときに署名に用いる鍵は何か。また，CA サービスが CSR の署名の検証に用いる鍵は何か。本文中の用語を用いてそれぞれ答えよ。"
+      },
+      {
+        "label": "設問3(6)",
+        "prompt": "本文中の下線⑧について，証明書失効リストに含まれる，証明書を一意に識別することができる情報は何か。その名称を答えよ。"
+      },
+      {
+        "label": "設問4(1)",
+        "prompt": "本文中の下線⑨について，ユーザテーブルに含まれる情報を 40 字以内で答えよ。"
+      },
+      {
+        "label": "設問4(2)",
+        "prompt": "本文中の下線⑩について，検索のキーとなる情報はどこから得られるどの情報か。25 字以内で答えよ。また，SSL-VPN 装置は，その情報をどのタイミングで得るか。図3中の (Ⅰ)〜(Ⅹ) の記号で答えよ。"
+      },
+      {
+        "label": "設問5(1)",
+        "prompt": "本文中の下線⑪について，P 主任が ECMP の利用を前提にしたコスト設定を行う目的を，30 字以内で答えよ。"
+      },
+      {
+        "label": "設問5(2)",
+        "prompt": "本文中の下線⑫について，経路数とそのコストをそれぞれ答えよ。"
+      },
+      {
+        "label": "設問5(3)",
+        "prompt": "本文中の下線⑬について，フローモードの方が通信品質への影響が少ないと判断した理由を 35 字以内で述べよ。"
+      },
+      {
+        "label": "設問5(4)",
+        "prompt": "本文中の下線⑭について，利用率がほぼ均等になると判断した理由を L3SW の ECMP の経路選択の仕様に照らして，45 字以内で述べよ。"
+      },
+      {
+        "label": "設問5(5)",
+        "prompt": "本文中の下線⑮について，この設定による VRRP の動作を“優先度”という用語を用いて 40 字以内で述べよ。"
+      }
+    ],
+    "answer_example": "設問１  ア 改ざん検知\n       イ  L2 フォワーディング\n       ウ ポート\n       エ 公開\n       オ ポートフォワーディング\n       カ DHE\n 設問２(1) ① ・暗号化\n       ② ・メッセージ認証\n         (2) Subject\n 設問３(1) クライアント証明書の公開鍵に対する秘密鍵は本人しか保有していないから\n         (2) CA のルート証明書\n         (3) なりすまされたSSL-VPN 装置へ接続してしまうリスク\n         (4) 秘密鍵が漏えいする前に行われた通信のデータ\n         (5) 署名に用いる鍵    利用者の秘密鍵\n      署名の検証に用いる鍵 利用者の公開鍵\n         (6) シリアル番号\n 設問４(1) VDI 利用者の利用者ID とその利用者の仮想PC のIP アドレスの組\n         (2) 情報    クライアント証明書から得られる利用者ID 情報\n      タイミング Ⅷ\n 設問５(1) M 社とN 社の広域イーサネットの両方を利用すること\n         (2) 経路数  4\n      コスト  70\n         (3) フローモードはパケット到着順序の逆転が起こりにくいから\n         (4) 送信元IP アドレスと宛先IP アドレスから計算したハッシュ値が偏らないから\n         (5) インタフェースの障害を検知した時にL3SW31 のVRRP の優先度を下げる。",
+    "official_answer_examples": {
+      "設問1": [
+        {
+          "field": "ア",
+          "answer": "改ざん検知"
+        },
+        {
+          "field": "イ",
+          "answer": "L2フォワーディング"
+        },
+        {
+          "field": "ウ",
+          "answer": "ポート"
+        },
+        {
+          "field": "エ",
+          "answer": "公開"
+        },
+        {
+          "field": "オ",
+          "answer": "ポートフォワーディング"
+        },
+        {
+          "field": "カ",
+          "answer": "DHE"
+        }
+      ],
+      "設問2(1)": [
+        {
+          "field": "①",
+          "answer": "暗号化"
+        },
+        {
+          "field": "②",
+          "answer": "メッセージ認証"
+        }
+      ],
+      "設問2(2)": [
+        {
+          "field": "",
+          "answer": "Subject"
+        }
+      ],
+      "設問3(1)": [
+        {
+          "field": "",
+          "answer": "クライアント証明書の公開鍵に対する秘密鍵は本人しか保有していないから"
+        }
+      ],
+      "設問3(2)": [
+        {
+          "field": "",
+          "answer": "CAのルート証明書"
+        }
+      ],
+      "設問3(3)": [
+        {
+          "field": "",
+          "answer": "なりすまされたSSL-VPN装置へ接続してしまうリスク"
+        }
+      ],
+      "設問3(4)": [
+        {
+          "field": "",
+          "answer": "秘密鍵が漏えいする前に行われた通信のデータ"
+        }
+      ],
+      "設問3(5)": [
+        {
+          "field": "署名に用いる鍵",
+          "answer": "利用者の秘密鍵"
+        },
+        {
+          "field": "署名の検証に用いる鍵",
+          "answer": "利用者の公開鍵"
+        }
+      ],
+      "設問3(6)": [
+        {
+          "field": "",
+          "answer": "シリアル番号"
+        }
+      ],
+      "設問4(1)": [
+        {
+          "field": "",
+          "answer": "VDI利用者の利用者IDとその利用者の仮想PCのIPアドレスの組"
+        }
+      ],
+      "設問4(2)": [
+        {
+          "field": "情報",
+          "answer": "クライアント証明書から得られる利用者ID情報"
+        },
+        {
+          "field": "タイミング",
+          "answer": "Ⅷ"
+        }
+      ],
+      "設問5(1)": [
+        {
+          "field": "",
+          "answer": "M社とN社の広域イーサネットの両方を利用すること"
+        }
+      ],
+      "設問5(2)": [
+        {
+          "field": "経路数",
+          "answer": "4"
+        },
+        {
+          "field": "コスト",
+          "answer": "70"
+        }
+      ],
+      "設問5(3)": [
+        {
+          "field": "",
+          "answer": "フローモードはパケット到着順序の逆転が起こりにくいから"
+        }
+      ],
+      "設問5(4)": [
+        {
+          "field": "",
+          "answer": "送信元IPアドレスと宛先IPアドレスから計算したハッシュ値が偏らないから"
+        }
+      ],
+      "設問5(5)": [
+        {
+          "field": "",
+          "answer": "インタフェースの障害を検知した時にL3SW31のVRRPの優先度を下げる。"
+        }
+      ]
+    }
+  },
+  "ask": {
+    "text": "本文と図表の条件に沿って、各設問に答えてください。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "q1.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。テレワーク環境。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "テレワーク環境の導入に関する次の記述を読んで、設問1から5に答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ケー社は、東京に本社を構える中堅の製造業者である。東京の本社のほかに、大阪の支社、及び関東圏内のデータセンタがある。このたび ケー社では、テレワーク環境を導入し、ケー社社員が自宅などをテレワーク拠点として、個人所有の PC、以下、個人 PC という、を利用して業務を行う方針を立てた。また、業務の重要性から、ネットワークの冗長化を行うことにした。これらの要件に対応するために、情報システム部の ピー主任が任命された。ケー社の現行のネットワーク及び導入予定の機器を図1に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.05",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "図1 ケー社の現行のネットワーク及び導入予定の機器、抜粋、エム社広域イーサネットに、本社の エル3スイッチ11、支社の エル3スイッチ21、データセンタの エル3スイッチ31 がそれぞれ接続している。本社では エル3スイッチ11 の下に エル2スイッチ11 と エル2スイッチ12 があり、それぞれに複数の PC が接続している。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.06",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "支社では エル3スイッチ21 の下に エル2スイッチ21 と エル2スイッチ22 があり、それぞれに複数の PC が接続している。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.07",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "現行のネットワーク構成。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.08",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "図1の概要を次に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.09",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "本社、支社、データセンタは エム社の広域イーサネットで接続されている。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.10",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "サーバセグメントに設置された業務サーバに、社内の PC からアクセスして各種業務を行っている。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.11",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "エフダブリュー は、社内からインターネットへのアクセスのためにアドレス変換、エヌエーピーティー、を行っている。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.12",
+      "role": "condition",
+      "source_ref": "conditions[6]",
+      "say": "エフダブリュー で ディーエムゼット を構成し、ディーエムゼット にはグローバル アイピー アドレスが割り当てられている。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.13",
+      "role": "condition",
+      "source_ref": "conditions[7]",
+      "say": "ディーエムゼット 以外の社内の全てのセグメントは、プライベート アイピー アドレスが割り当てられている。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.14",
+      "role": "condition",
+      "source_ref": "conditions[8]",
+      "say": "経路制御の方式は、オーエスピーエフ が用いられている。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.15",
+      "role": "condition",
+      "source_ref": "conditions[9]",
+      "say": "本社のネットワークアドレスには、172ドット16ドット1ドット0、先頭24ビットがネットワーク部分 を割り当てている。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.16",
+      "role": "condition",
+      "source_ref": "conditions[10]",
+      "say": "支社のネットワークアドレスには、172ドット16ドット2ドット0、先頭24ビットがネットワーク部分 を割り当てている。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.17",
+      "role": "condition",
+      "source_ref": "conditions[11]",
+      "say": "データセンタのネットワークアドレスには、172ドット17ドット0ドット0、先頭16ビットがネットワーク部分 を割り当てている。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.18",
+      "role": "condition",
+      "source_ref": "conditions[12]",
+      "say": "テレワーク環境導入方針。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.19",
+      "role": "condition",
+      "source_ref": "conditions[13]",
+      "say": "ピー主任は、テレワーク環境構築に当たって、導入方針を次のように定め、技術検討を進めることにした。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.20",
+      "role": "condition",
+      "source_ref": "conditions[14]",
+      "say": "テレワーク拠点の個人 PC には業務上のデータを一切置かない運用とするために、仮想デスクトップ基盤、以下、ブイディーアイ という、の技術を採用する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.21",
+      "role": "condition",
+      "source_ref": "conditions[15]",
+      "say": "データセンタのテレワークサーバセグメントに ブイディーアイ サーバを導入する。ブイディーアイ サーバでは、個人ごとの仮想化された PC、以下、仮想 PC という、を稼働させ、個人 PC から遠隔で仮想 PC を利用可能にする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.22",
+      "role": "condition",
+      "source_ref": "conditions[16]",
+      "say": "個人 PC には、仮想 PC の画面を操作するソフトウェア、以下、ブイディーアイ クライアントという、を導入する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.23",
+      "role": "condition",
+      "source_ref": "conditions[17]",
+      "say": "仮想 PC から、業務サーバへアクセスして業務を行う。社内の PC からは直接業務サーバへアクセスできるので、社内の PC から仮想 PC は利用しない。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.24",
+      "role": "condition",
+      "source_ref": "conditions[18]",
+      "say": "ディーエムゼット に エスエスエル-ブイピーエヌ 装置を導入して、テレワーク拠点の個人 PC からデータセンタのテレワークサーバセグメントへのアクセスを実現する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.25",
+      "role": "condition",
+      "source_ref": "conditions[19]",
+      "say": "情報セキュリティの観点から、エスエスエル-ブイピーエヌ アクセスのための認証は、個人ごとに事前に発行したクライアント証明書を用いて行う。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.26",
+      "role": "condition",
+      "source_ref": "conditions[20]",
+      "say": "エスエスエル-ブイピーエヌ 装置は、個人 PC からの接続時の認証に応じて適切な仮想 PC を特定する。そして、個人 PC からその仮想 PC への ブイディーアイ の通信を中継する。このような機能をもつ エスエスエル-ブイピーエヌ 装置を選定する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.27",
+      "role": "condition",
+      "source_ref": "conditions[21]",
+      "say": "テレワークを行う利用者は最大 200 人とする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.28",
+      "role": "condition",
+      "source_ref": "conditions[22]",
+      "say": "エスエスエル-ブイピーエヌ 技術調査とテレワーク環境への適用。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.29",
+      "role": "condition",
+      "source_ref": "conditions[23]",
+      "say": "ピー主任は、テレワーク拠点からインターネットを介した社内へのアクセスを想定して、エスエスエル-ブイピーエヌ の技術について調査を行い、結果を次のようにまとめた。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.30",
+      "role": "condition",
+      "source_ref": "conditions[24]",
+      "say": "エスエスエル-ブイピーエヌ は、ティーエルエス プロトコルを利用した ブイピーエヌ 技術である。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.31",
+      "role": "condition",
+      "source_ref": "conditions[25]",
+      "say": "ティーエルエス プロトコルは、エイチティーティーピーエス、エイチティーティーピー over ティーエルエス、通信で用いられる暗号化プロトコルであり、インターネットのような公開ネットワーク上などで安全な通信を可能にする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.32",
+      "role": "condition",
+      "source_ref": "conditions[26]",
+      "say": "ティーエルエス プロトコルのセキュリティ機能は、暗号化、通信相手の認証、及び 空欄ア である。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.33",
+      "role": "condition",
+      "source_ref": "conditions[27]",
+      "say": "エスエスエル-ブイピーエヌ は、リバースプロキシ方式、ポートフォワーディング方式、空欄イ 方式の3方式がある。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.34",
+      "role": "condition",
+      "source_ref": "conditions[28]",
+      "say": "リバースプロキシ方式の エスエスエル-ブイピーエヌ は、インターネットからアクセスできない社内の ウェブ アプリケーションへのアクセスを可能にする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.35",
+      "role": "condition",
+      "source_ref": "conditions[29]",
+      "say": "ポートフォワーディング方式の エスエスエル-ブイピーエヌ は、社内のノードに対して ティーシーピー 又は ユーディーピー の任意の 空欄ウ へのアクセスを可能にする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.36",
+      "role": "condition",
+      "source_ref": "conditions[30]",
+      "say": "空欄イ 方式の エスエスエル-ブイピーエヌ は、動的にポート番号が変わるアプリケーションプログラムでも社内のノードへのアクセスを可能にする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.37",
+      "role": "condition",
+      "source_ref": "conditions[31]",
+      "say": "リバースプロキシ方式以外の エスエスエル-ブイピーエヌ を利用するためには、エスエスエル-ブイピーエヌ 接続を開始するテレワーク拠点の PC に、エスエスエル-ブイピーエヌ 接続を行うためのクライアントソフトウェアモジュール、以下、エスエスエル-ブイピーエヌ クライアントという、が必要である。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.38",
+      "role": "condition",
+      "source_ref": "conditions[32]",
+      "say": "ティーエルエス プロトコルは、複数のバージョンが存在するが、ティーエルエス1.3 は ティーエルエス1.2 よりも安全性が高められている。一例を挙げると、ティーエルエス1.3 では AEAD、Authenticated Encryption with Associated Data、暗号利用モードの利用が必須となっており、丸1、セキュリティに関する二つの処理が同時に行われる。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.39",
+      "role": "condition",
+      "source_ref": "conditions[33]",
+      "say": "ティーエルエス プロトコルで用いられる電子証明書の形式は、X.509 によって定められている。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.40",
+      "role": "condition",
+      "source_ref": "conditions[34]",
+      "say": "認証局、以下、CA という、によって発行された電子証明書には、丸2、証明対象を識別する情報、有効期限、空欄エ 鍵、シリアル番号、CA のデジタル署名といった情報が含まれる。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.41",
+      "role": "condition",
+      "source_ref": "conditions[35]",
+      "say": "ピー主任は、エスエスエル-ブイピーエヌ の技術調査結果を踏まえ、テレワーク環境への適用を次のとおり定めた。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.42",
+      "role": "condition",
+      "source_ref": "conditions[36]",
+      "say": "エスエスエル-ブイピーエヌ クライアント、クライアント証明書、及び ブイディーアイ クライアントを、あらかじめ個人 PC に導入する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.43",
+      "role": "condition",
+      "source_ref": "conditions[37]",
+      "say": "エスエスエル-ブイピーエヌ 装置へのアクセスポートは、ティーシーピー の 443 番ポートとする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.44",
+      "role": "condition",
+      "source_ref": "conditions[38]",
+      "say": "エスエスエル-ブイピーエヌ 装置で利用する ティーエルエス プロトコルのバージョンは、ティーエルエス1.3 を用い、それ以外のバージョンが使われないようにする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.45",
+      "role": "condition",
+      "source_ref": "conditions[39]",
+      "say": "仮想 PC へのアクセスのプロトコルは RDP とし、ティーシーピー の 3389 番ポートを利用する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.46",
+      "role": "condition",
+      "source_ref": "conditions[40]",
+      "say": "エスエスエル-ブイピーエヌ 装置が RDP だけで利用されることを踏まえ、エスエスエル-ブイピーエヌ の接続方式は 空欄オ 方式とする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.47",
+      "role": "condition",
+      "source_ref": "conditions[41]",
+      "say": "エスエスエル-ブイピーエヌ クライアント認証方式の検討。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.48",
+      "role": "condition",
+      "source_ref": "conditions[42]",
+      "say": "ピー主任は、個人 PC から エスエスエル-ブイピーエヌ 装置に接続する際のクライアント認証の利用について整理した。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.49",
+      "role": "condition",
+      "source_ref": "conditions[43]",
+      "say": "個人 PC から エスエスエル-ブイピーエヌ 装置に接続を行う時に利用者のクライアント証明書が エスエスエル-ブイピーエヌ 装置に送られ、丸3、エスエスエル-ブイピーエヌ 装置はクライアント証明書を基にして接続元の身元特定を行う。ケー社においては、社員番号を利用者 ID としてクライアント証明書に含めることにする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.50",
+      "role": "condition",
+      "source_ref": "conditions[44]",
+      "say": "ティーエルエス プロトコルのネゴシエーション中に、丸4、クライアント証明書が エスエスエル-ブイピーエヌ 装置に送信され、エスエスエル-ブイピーエヌ 装置で検証される。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.51",
+      "role": "condition",
+      "source_ref": "conditions[45]",
+      "say": "丸5、エスエスエル-ブイピーエヌ 装置からサーバ証明書が個人 PC に送られ、個人 PC で検証される。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.52",
+      "role": "condition",
+      "source_ref": "conditions[46]",
+      "say": "ティーエルエス プロトコルにおける鍵交換の方式には、クライアント側でランダムなプリマスタシークレットを生成して、サーバの RSA 空欄エ 鍵で暗号化してサーバに送付することで共通鍵の共有を実現する、RSA 鍵交換方式がある。また、DiffieハイフンHellman アルゴリズムを利用する鍵交換方式で、DH 公開鍵を静的に用いる方式もある。これらの方式は、丸6、秘密鍵が漏えいしてしまったときに不正に復号されてしまう通信のデータの範囲が大きいという問題があり、ティーエルエス1.3 以降では利用できなくなっている。ティーエルエス1.3 で規定されている鍵交換方式は、空欄カ、ECDHE、PSK の3方式である。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.53",
+      "role": "condition",
+      "source_ref": "conditions[47]",
+      "say": "さらに ピー主任は、クライアント証明書の発行に関して次のように検討した。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.54",
+      "role": "condition",
+      "source_ref": "conditions[48]",
+      "say": "クライアント証明書の発行に必要な CA を自社で構築して運用するのは手間が掛かるので、セキュリティ会社である エス社が サース として提供する第三者認証局サービス、以下、CA サービスという、を利用する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.55",
+      "role": "condition",
+      "source_ref": "conditions[49]",
+      "say": "新しいクライアント証明書が必要なときは、利用者の公開鍵と秘密鍵を生成し、公開鍵から証明書署名要求、CSR、を作成して、CA サービスへ提出する。CA サービスは、クライアント証明書を発行してよいかどうかを ケー社の管理者に確認するとともに、丸7、CSR の署名を検証して、クライアント証明書を発行する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.56",
+      "role": "condition",
+      "source_ref": "conditions[50]",
+      "say": "クライアント証明書の失効が必要なときは、エス社の CA サービスによって証明書失効手続を行うことによって、CA の証明書失効リストが更新される。証明書失効リストは、失効した日時と丸8、クライアント証明書を一意に示す情報のリストになっている。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.57",
+      "role": "condition",
+      "source_ref": "conditions[51]",
+      "say": "テレワーク環境構成の検討。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.58",
+      "role": "condition",
+      "source_ref": "conditions[52]",
+      "say": "ピー主任は、ネットワーク構築ベンダ キュー社の担当者に相談して、キュー社の製品を利用したテレワーク環境の構成を検討した。ピー主任が考えたテレワーク環境を図2に示す。また、図2の主要な構成要素の説明を表1に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.59",
+      "role": "figure_overview",
+      "source_ref": "figure2",
+      "say": "図2 ピー主任が考えたテレワーク環境。左に個人 PC があり、中に ブイディーアイ クライアント、エスエスエル-ブイピーエヌ クライアント、証明書ストア、クライアント証明書を格納、がある。エスエスエル-ブイピーエヌ クライアントと証明書ストアは両向きの矢印で結ばれている。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.60",
+      "role": "figure_overview",
+      "source_ref": "figure2",
+      "say": "ブイディーアイ クライアントから エスエスエル-ブイピーエヌ クライアントの待受けポート localhost、3389 へ矢印が出ている。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.61",
+      "role": "figure_overview",
+      "source_ref": "figure3",
+      "say": "表1 図2の主要な構成要素。名称と説明の表。仮想 PC、利用者の業務で利用するための仮想化された PC である。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.62",
+      "role": "figure_overview",
+      "source_ref": "figure3",
+      "say": "利用者ごとに仮想 PC があらかじめ割り当てられており、アイピー アドレスは静的に割り当てられている。それぞれの仮想 PC は RDP 接続を ティーシーピー の 3389 番ポートで待ち受けている。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.63",
+      "role": "figure_overview",
+      "source_ref": "figure3",
+      "say": "ブイディーアイ サーバ、仮想 PC を稼働させるためのサーバである。複数の ブイディーアイ サーバで、全利用者分の仮想 PC を収容する。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.64",
+      "role": "figure_overview",
+      "source_ref": "figure3",
+      "say": "システム立上げ時に全仮想 PC が起動される。ブイディーアイ サーバ内の仮想 PC は仮想 エル2スイッチ に接続される。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.65",
+      "role": "figure_overview",
+      "source_ref": "figure3",
+      "say": "仮想 エル2スイッチ は ブイディーアイ サーバの物理インタフェースを通じて エル2スイッチ39 に接続される。エル2スイッチ39、複数の ブイディーアイ サーバを収容する エル2スイッチ である。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.66",
+      "role": "figure_overview",
+      "source_ref": "figure3",
+      "say": "エスエスエル-ブイピーエヌ 装置、エスエスエル-ブイピーエヌ 接続要求を受けて エスエスエル-ブイピーエヌ トンネルの処理を行い、仮想 PC へ RDP 接続を中継する。この一連の処理を ブイピーエヌ 処理という。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.67",
+      "role": "figure_overview",
+      "source_ref": "figure3",
+      "say": "ブイピーエヌ 処理はユーザテーブルと ナット テーブルの二つのテーブルを利用する。DNAT 処理のための仮想的な宛先 アイピー アドレスである VIP が設定される。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.68",
+      "role": "figure_overview",
+      "source_ref": "figure3",
+      "say": "ブイディーアイ クライアント、個人 PC で、仮想 PC の画面を操作するクライアントソフトウェア。エスエスエル-ブイピーエヌ クライアント、エスエスエル-ブイピーエヌ を利用するために個人 PC にインストールされたソフトウェアモジュールである。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.69",
+      "role": "figure_overview",
+      "source_ref": "figure3",
+      "say": "証明書ストアに格納されたクライアント証明書を用いて処理を行う。ブイディーアイ クライアントから localhost の ティーシーピー の 3389 番ポートへの接続を受け付け、エスエスエル-ブイピーエヌ 装置にその通信を中継する。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.70",
+      "role": "condition",
+      "source_ref": "conditions[53]",
+      "say": "エスエスエル-ブイピーエヌ 装置の丸9、ユーザテーブルは、エスエスエル-ブイピーエヌ 接続時の処理に必要な情報が含まれるテーブルであり、仮想 PC の起動時に自動設定される。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.71",
+      "role": "condition",
+      "source_ref": "conditions[54]",
+      "say": "エスエスエル-ブイピーエヌ 装置の ナット テーブルは、エスエスエル-ブイピーエヌ クライアントからの通信を適切な仮想 PC に振り向けるためのテーブルである。エスエスエル-ブイピーエヌ 装置が エスエスエル-ブイピーエヌ トンネルから VIP 宛てのパケットを受けると、適切な仮想 PC の アイピー アドレスに DNAT 処理して送る。この処理のために ナット テーブルがあり、エスエスエル-ブイピーエヌ で認証処理中にエントリが作成される。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.72",
+      "role": "condition",
+      "source_ref": "conditions[55]",
+      "say": "アイピー アドレスプールは、エスエスエル-ブイピーエヌ クライアントに付与する アイピー アドレスのためのアドレスプールであり、172ドット16ドット3ドット1から172ドット16ドット3ドット254 を設定する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.73",
+      "role": "condition",
+      "source_ref": "conditions[56]",
+      "say": "ピー主任が考えた、図2のテレワーク環境の ブイディーアイ クライアントから仮想 PC までの接続シーケンスを図3に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.74",
+      "role": "figure_overview",
+      "source_ref": "figure4",
+      "say": "図3 ブイディーアイ クライアントから仮想 PC までの接続シーケンス、抜粋、登場するのは ブイディーアイ クライアント、エスエスエル-ブイピーエヌ クライアント、エスエスエル-ブイピーエヌ 装置、仮想 PC。ブイディーアイ クライアントと エスエスエル-ブイピーエヌ クライアントがそれぞれ起動する。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.75",
+      "role": "figure_overview",
+      "source_ref": "figure4",
+      "say": "エスエスエル-ブイピーエヌ クライアントと エスエスエル-ブイピーエヌ 装置の間で ティーシーピー 3ウェイハンドシェークを行う。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.76",
+      "role": "condition",
+      "source_ref": "conditions[57]",
+      "say": "図3の動作の概要を次に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.77",
+      "role": "condition",
+      "source_ref": "conditions[58]",
+      "say": "1番、個人 PC で エスエスエル-ブイピーエヌ クライアントと ブイディーアイ クライアントを起動する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.78",
+      "role": "condition",
+      "source_ref": "conditions[59]",
+      "say": "2番、エスエスエル-ブイピーエヌ クライアントは、エスエスエル-ブイピーエヌ 装置に対するアクセスを開始する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.79",
+      "role": "condition",
+      "source_ref": "conditions[60]",
+      "say": "3番、エスエスエル-ブイピーエヌ 装置は、クライアント証明書による認証を行う。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.80",
+      "role": "condition",
+      "source_ref": "conditions[61]",
+      "say": "4番、エスエスエル-ブイピーエヌ クライアントと エスエスエル-ブイピーエヌ 装置間に、ティーエルエス セッションが確立される。この ティーエルエス セッションは エスエスエル-ブイピーエヌ トンネルとして利用する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.81",
+      "role": "condition",
+      "source_ref": "conditions[62]",
+      "say": "5番、エスエスエル-ブイピーエヌ 装置は、エスエスエル-ブイピーエヌ クライアントに割り当てる アイピー アドレスを管理するための アイピー アドレスプールから アイピー アドレスを割り当て、エスエスエル-ブイピーエヌ クライアントに通知する。この割り当てられた アイピー アドレスを、クライアント アイピー という。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.82",
+      "role": "condition",
+      "source_ref": "conditions[63]",
+      "say": "6番、エスエスエル-ブイピーエヌ 装置は、丸10、ユーザテーブルを検索して得られる アイピー アドレスを用いて、ナット テーブルのエントリを作成する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.83",
+      "role": "condition",
+      "source_ref": "conditions[64]",
+      "say": "7番、エスエスエル-ブイピーエヌ クライアントは、localhost、3389 の待ち受けを開始する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.84",
+      "role": "condition",
+      "source_ref": "conditions[65]",
+      "say": "8番、ブイディーアイ クライアントは、localhost、3389 へ ティーシーピー 接続を行う。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.85",
+      "role": "condition",
+      "source_ref": "conditions[66]",
+      "say": "9番、エスエスエル-ブイピーエヌ クライアントは、エスエスエル-ブイピーエヌ トンネルを通じて、VIP の 3389 番ポートへ向けての ティーシーピー 接続を開始する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.86",
+      "role": "condition",
+      "source_ref": "conditions[67]",
+      "say": "10番、エスエスエル-ブイピーエヌ 装置は、VIP に届いた一連のパケットを DNAT 処理して仮想 PC に転送する。これによって、エスエスエル-ブイピーエヌ クライアントと仮想 PC の間に ティーシーピー 接続が確立する、以下、この接続をリモート接続という。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.87",
+      "role": "condition",
+      "source_ref": "conditions[68]",
+      "say": "11番、エスエスエル-ブイピーエヌ クライアントは、localhost、3389 とリモート接続の間のデータ中継を行う。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.88",
+      "role": "condition",
+      "source_ref": "conditions[69]",
+      "say": "上記の、1番、から、11番、によって、ブイディーアイ クライアントから仮想 PC までの接続が確立し、個人 PC から仮想 PC のデスクトップ環境が利用可能になる。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.89",
+      "role": "condition",
+      "source_ref": "conditions[70]",
+      "say": "ネットワーク冗長化の検討。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.90",
+      "role": "condition",
+      "source_ref": "conditions[71]",
+      "say": "次に ピー主任は、次のようにネットワークの冗長化を考えた。ピー主任が考えた新たな冗長化構成を図4に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.91",
+      "role": "condition",
+      "source_ref": "conditions[72]",
+      "say": "PC と業務サーバの間のネットワーク機器のうち、PC を収容する エル2スイッチ 以外の機器障害時に、PC から業務サーバの利用に影響がないようにする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.92",
+      "role": "condition",
+      "source_ref": "conditions[73]",
+      "say": "拠点間接続の冗長化のために、新たに エヌ社の広域イーサネットを契約する。その回線速度と接続トポロジは現行の エム社広域イーサネットと同等とする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.93",
+      "role": "condition",
+      "source_ref": "conditions[74]",
+      "say": "通常は、エム社と エヌ社の広域イーサネットの両方を利用する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.94",
+      "role": "condition",
+      "source_ref": "conditions[75]",
+      "say": "本社に エル2スイッチ13、エル2スイッチ14、エル3スイッチ12、支社に エル2スイッチ23、エル2スイッチ24、エル3スイッチ22、データセンタに エル2スイッチ32からエル2スイッチ35、エル3スイッチ32 を新たに導入する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.95",
+      "role": "condition",
+      "source_ref": "conditions[76]",
+      "say": "業務サーバの NIC はチーミングを行う。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.96",
+      "role": "condition",
+      "source_ref": "conditions[77]",
+      "say": "サーバセグメントに接続されている エル3スイッチ は ブイアールアールピー によって冗長化を行う。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.97",
+      "role": "condition",
+      "source_ref": "conditions[78]",
+      "say": "ネットワーク全体の経路制御はこれまでどおり、オーエスピーエフ を利用し、オーエスピーエフ エリアは全体でエリア0とする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.98",
+      "role": "figure_overview",
+      "source_ref": "figure5",
+      "say": "図4 ピー主任が考えた新たな冗長化構成、抜粋、エム社広域イーサネットに本社の エル2スイッチ13、支社の エル2スイッチ23、データセンタの エル2スイッチ34 が接続している。エヌ社広域イーサネットに本社の エル2スイッチ14、支社の エル2スイッチ24、データセンタの エル2スイッチ35 が接続している。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.99",
+      "role": "figure_overview",
+      "source_ref": "figure5",
+      "say": "本社、エル2スイッチ13 と エル2スイッチ14 はそれぞれ エル3スイッチ11 と エル3スイッチ12 の両方に接続し、エル3スイッチ11・エル3スイッチ12 の エル2スイッチ13・エル2スイッチ14 側のポートのコストはすべて 50。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.100",
+      "role": "condition",
+      "source_ref": "conditions[79]",
+      "say": "全ての エル3スイッチ で オーエスピーエフ を動作させ、冗長経路の オーエスピーエフ のコストを適切に設定することによって、丸11、オーエスピーエフ の Equal Cost Multiハイフンpath 機能、以下、イーシーエムピー という、が利用できると考え、図4に示すコスト設定を行うことにした。その場合、例えば丸12、エル3スイッチ11 のルーティングテーブル上には、サーバセグメントへの同一コストの複数の経路が確認できる。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.101",
+      "role": "condition",
+      "source_ref": "conditions[80]",
+      "say": "ケー社で利用している エル3スイッチ のベンダに イーシーエムピー の経路選択の仕様を問い合わせたところ、次の仕様であることが分かった。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.102",
+      "role": "condition",
+      "source_ref": "conditions[81]",
+      "say": "最大で四つの同一コストルートまでサポートする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.103",
+      "role": "condition",
+      "source_ref": "conditions[82]",
+      "say": "動作モードとして、パケットモードとフローモードがある。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.104",
+      "role": "condition",
+      "source_ref": "conditions[83]",
+      "say": "パケットモードの場合、パケットごとにランダムに経路を選択し、フローモードの場合は、送信元 アイピー アドレスと宛先 アイピー アドレスからハッシュ値を計算して経路選択を行う。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.105",
+      "role": "condition",
+      "source_ref": "conditions[84]",
+      "say": "ピー主任は、ケー社の社内の PC と業務サーバ間の通信における丸13、通信品質への影響を考慮して、フローモードを選択することにした。また、フローモードでも丸14、複数回線の利用率がほぼ均等になると判断した。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.106",
+      "role": "condition",
+      "source_ref": "conditions[85]",
+      "say": "次に、ピー主任は、サーバセグメントに接続されている エル3スイッチ の冗長化について、図5のように行うことにした。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.107",
+      "role": "figure_overview",
+      "source_ref": "figure6",
+      "say": "図5 サーバセグメントに接続されている エル3スイッチ の冗長化。エム社広域イーサネットに エル2スイッチ34、エヌ社広域イーサネットに エル2スイッチ35 が接続している。エル2スイッチ34 と エル2スイッチ35 はそれぞれ エル3スイッチ31 と エル3スイッチ32 の両方に接続している。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.108",
+      "role": "figure_overview",
+      "source_ref": "figure6",
+      "say": "エル3スイッチ31 の エル2スイッチ34 側のインタフェースが a、エル2スイッチ35 側のインタフェースが ビー である。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.109",
+      "role": "condition",
+      "source_ref": "conditions[86]",
+      "say": "図5において、エル3スイッチ31 と エル3スイッチ32 で ブイアールアールピー を構成し、エル3スイッチ31 が ブイアールアールピー マスタとなるように優先度を設定する。また、エル3スイッチ31 において、丸15、図5中の エー 又は ビー での障害をトラッキングするように ブイアールアールピー の設定を行う。これによって、a 又は ビー のインタフェースでリンク障害が発生した場合でも、業務サーバから PC へのトラフィックの分散が損なわれないと考えた。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.110",
+      "role": "condition",
+      "source_ref": "conditions[87]",
+      "say": "ピー主任は、以上の技術項目の検討結果について情報システム部長に報告し、エスエスエル-ブイピーエヌ 導入、エヌ社と エス社サービス利用及びネットワーク冗長化について承認された。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.111",
+      "role": "condition",
+      "source_ref": "conditions[88]",
+      "say": "設問1。本文中の 空欄ア から 空欄カ に入れる適切な字句を答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.112",
+      "role": "condition",
+      "source_ref": "conditions[89]",
+      "say": "設問2の1。本文中の下線丸1、について、同時に行われる二つのセキュリティ処理を答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.113",
+      "role": "condition",
+      "source_ref": "conditions[90]",
+      "say": "設問2の2。本文中の下線丸2、について、電子証明書において識別用情報を示すフィールドは何か。フィールド名を答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.114",
+      "role": "condition",
+      "source_ref": "conditions[91]",
+      "say": "設問3の1。本文中の下線丸3、について、クライアント証明書で送信元の身元を一意に特定できる理由を、秘密鍵という用語を用いて 40 字以内で述べよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.115",
+      "role": "condition",
+      "source_ref": "conditions[92]",
+      "say": "設問3の2。本文中の下線丸4、について、クライアント証明書の検証のために、あらかじめ エスエスエル-ブイピーエヌ 装置にインストールしておくべき情報を答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.116",
+      "role": "condition",
+      "source_ref": "conditions[93]",
+      "say": "設問3の3。本文中の下線丸5、について、検証によって低減できるリスクを、35 字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.117",
+      "role": "condition",
+      "source_ref": "conditions[94]",
+      "say": "設問3の4。本文中の下線丸6、について、ティーエルエス1.3 で規定されている鍵交換方式に比べて、広く復号されてしまう通信の範囲に含まれるデータは何か。秘密鍵と漏えいという用語を用いて、25 字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.118",
+      "role": "condition",
+      "source_ref": "conditions[95]",
+      "say": "設問3の5。本文中の下線丸7、について、利用者が CA サービスに CSR を提出するときに署名に用いる鍵は何か。また、CA サービスが CSR の署名の検証に用いる鍵は何か。本文中の用語を用いてそれぞれ答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.119",
+      "role": "condition",
+      "source_ref": "conditions[96]",
+      "say": "設問3の6。本文中の下線丸8、について、証明書失効リストに含まれる、証明書を一意に識別することができる情報は何か。その名称を答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.120",
+      "role": "condition",
+      "source_ref": "conditions[97]",
+      "say": "設問4の1。本文中の下線丸9、について、ユーザテーブルに含まれる情報を 40 字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.121",
+      "role": "condition",
+      "source_ref": "conditions[98]",
+      "say": "設問4の2。本文中の下線丸10、について、検索のキーとなる情報はどこから得られるどの情報か。25 字以内で答えよ。また、エスエスエル-ブイピーエヌ 装置は、その情報をどのタイミングで得るか。図3中の、I、から、X、の記号で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.122",
+      "role": "condition",
+      "source_ref": "conditions[99]",
+      "say": "設問5の1。本文中の下線丸11、について、ピー主任が イーシーエムピー の利用を前提にしたコスト設定を行う目的を、30 字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.123",
+      "role": "condition",
+      "source_ref": "conditions[100]",
+      "say": "設問5の2。本文中の下線丸12、について、経路数とそのコストをそれぞれ答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.124",
+      "role": "condition",
+      "source_ref": "conditions[101]",
+      "say": "設問5の3。本文中の下線丸13、について、フローモードの方が通信品質への影響が少ないと判断した理由を 35 字以内で述べよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.125",
+      "role": "condition",
+      "source_ref": "conditions[102]",
+      "say": "設問5の4。本文中の下線丸14、について、利用率がほぼ均等になると判断した理由を エル3スイッチ の イーシーエムピー の経路選択の仕様に照らして、45 字以内で述べよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.126",
+      "role": "condition",
+      "source_ref": "conditions[103]",
+      "say": "設問5の5。本文中の下線丸15、について、この設定による ブイアールアールピー の動作を優先度という用語を用いて 40 字以内で述べよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.127",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "本文と図表の条件に沿って、各設問に答えてください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.128",
+      "role": "reveal",
+      "source_ref": "conditions[88]",
+      "say": "設問1の解答例。空欄アは、改ざん検知。空欄イは、L2フォワーディング。空欄ウは、ポート。空欄エは、公開。空欄オは、ポートフォワーディング。空欄カは、DHE。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.129",
+      "role": "reason",
+      "source_ref": "conditions[88]",
+      "say": "設問1のポイントは、暗号化と接続方式です。暗号化は内容を読めなくする方法です。改ざん検知は内容が途中で変わったかを確かめる方法です。端末から社内へ接続するとき、どの層で何を中継するかで接続方式が変わります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.130",
+      "role": "reveal",
+      "source_ref": "conditions[89]",
+      "say": "設問2の1の解答例。丸1は、暗号化。丸2は、メッセージ認証。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.131",
+      "role": "reveal",
+      "source_ref": "conditions[90]",
+      "say": "設問2の2の解答例。Subject。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.132",
+      "role": "reason",
+      "source_ref": "conditions[89]",
+      "say": "設問2のポイントは、証明書の情報です。証明書は、公開鍵が誰のものかを第三者が確認した文書です。サブジェクトは、その文書で証明される本人や装置を指します。暗号で読めなくし、認証で送信元と改ざんの有無を確認します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.133",
+      "role": "reveal",
+      "source_ref": "conditions[91]",
+      "say": "設問3の1の解答例。クライアント証明書の公開鍵に対する秘密鍵は本人しか保有していないから。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.134",
+      "role": "reveal",
+      "source_ref": "conditions[92]",
+      "say": "設問3の2の解答例。CAのルート証明書。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.135",
+      "role": "reveal",
+      "source_ref": "conditions[93]",
+      "say": "設問3の3の解答例。なりすまされたエスエスエル-ブイピーエヌ装置へ接続してしまうリスク。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.136",
+      "role": "reveal",
+      "source_ref": "conditions[94]",
+      "say": "設問3の4の解答例。秘密鍵が漏えいする前に行われた通信のデータ。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.137",
+      "role": "reveal",
+      "source_ref": "conditions[95]",
+      "say": "設問3の5の解答例。署名に用いる鍵は、利用者の秘密鍵。署名の検証に用いる鍵は、利用者の公開鍵。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.138",
+      "role": "reveal",
+      "source_ref": "conditions[96]",
+      "say": "設問3の6の解答例。シリアル番号。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.139",
+      "role": "reason",
+      "source_ref": "conditions[91]",
+      "say": "設問3のポイントは、鍵の本人確認です。署名は本人だけが持つ秘密鍵で作ります。相手は公開鍵で確かめます。ルート証明書は信頼の出発点です。一時的な鍵を交換する方式では、後で長期の秘密鍵が漏れても、過去の通信をさかのぼって読まれにくくなります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.140",
+      "role": "reveal",
+      "source_ref": "conditions[97]",
+      "say": "設問4の1の解答例。ブイディーアイ利用者の利用者IDとその利用者の仮想PCのアイピーアドレスの組。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.141",
+      "role": "reveal",
+      "source_ref": "conditions[98]",
+      "say": "設問4の2の解答例。情報は、クライアント証明書から得られる利用者ID情報。タイミングは、VIII。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.142",
+      "role": "reason",
+      "source_ref": "conditions[97]",
+      "say": "設問4のポイントは、仮想パソコンの振り分けです。利用者のデータがある仮想パソコンを割り当てるには、利用者の識別番号と接続先の住所の組が必要です。証明書に由来する本人情報を使うことで、別人の仮想パソコンへの接続を防ぎます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.143",
+      "role": "reveal",
+      "source_ref": "conditions[99]",
+      "say": "設問5の1の解答例。エム社とN社の広域イーサネットの両方を利用すること。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.144",
+      "role": "reveal",
+      "source_ref": "conditions[100]",
+      "say": "設問5の2の解答例。経路数は、4。コストは、70。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.145",
+      "role": "reason",
+      "source_ref": "conditions[100]",
+      "say": "条件は広域回線がエム社とエヌ社の2系統、中継先のレイヤー3スイッチが2台です。回線と中継先の組は2掛ける2で4通りです。各経路のコストは、広域の区間50と、データセンタ側でサーバ区画へ入る区間20を足して70になります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.146",
+      "role": "reveal",
+      "source_ref": "conditions[101]",
+      "say": "設問5の3の解答例。フローモードはパケット到着順序の逆転が起こりにくいから。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.147",
+      "role": "reveal",
+      "source_ref": "conditions[102]",
+      "say": "設問5の4の解答例。送信元アイピーアドレスと宛先アイピーアドレスから計算したハッシュ値が偏らないから。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.148",
+      "role": "reveal",
+      "source_ref": "conditions[103]",
+      "say": "設問5の5の解答例。インタフェースの障害を検知した時にエル3スイッチ31のブイアールアールピーの優先度を下げる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.149",
+      "role": "reason",
+      "source_ref": "conditions[99]",
+      "say": "設問5のポイントは、冗長経路です。エヌ社とエム社の両方の回線を使います。経路の総コストをそろえると、複数経路へ分散できます。同じ通信のまとまりは同じ経路へ送ります。すると、途中で順番が逆転しにくくなります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.150",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "テレワークでは、本人を確認する仕組み、社内の作業環境に振り分ける仕組み、通信を続ける予備経路を組み合わせます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/ipa-plan5-qb9/nw-2022h-pm2/question-page-02.webp",
+    "https://www.kakomon-ai.jp/questions/ipa-plan5-qb9/nw-2022h-pm2/question-page-03.webp",
+    "https://www.kakomon-ai.jp/questions/ipa-plan5-qb9/nw-2022h-pm2/question-page-04.webp",
+    "https://www.kakomon-ai.jp/questions/ipa-plan5-qb9/nw-2022h-pm2/question-page-05.webp",
+    "https://www.kakomon-ai.jp/questions/ipa-plan5-qb9/nw-2022h-pm2/question-page-06.webp",
+    "https://www.kakomon-ai.jp/questions/ipa-plan5-qb9/nw-2022h-pm2/question-page-07.webp",
+    "https://www.kakomon-ai.jp/questions/ipa-plan5-qb9/nw-2022h-pm2/question-page-08.webp",
+    "https://www.kakomon-ai.jp/questions/ipa-plan5-qb9/nw-2022h-pm2/question-page-09.webp",
+    "https://www.kakomon-ai.jp/questions/ipa-plan5-qb9/nw-2022h-pm2/question-page-10.webp",
+    "https://www.kakomon-ai.jp/questions/ipa-plan5-qb9/nw-2022h-pm2/question-page-11.webp",
+    "https://www.kakomon-ai.jp/questions/ipa-plan5-qb9/nw-2022h-pm2/question-page-12.webp"
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "caption": "図1 K 社の現行のネットワーク及び導入予定の機器（抜粋）",
+      "source_note": "M 社広域イーサネットに，本社の L3SW11，支社の L3SW21，データセンタの L3SW31 がそれぞれ接続している。本社では L3SW11 の下に L2SW11 と L2SW12 があり，それぞれに複数の PC が接続している。支社では L3SW21 の下に L2SW21 と L2SW22 があり，それぞれに複数の PC が接続している。データセンタでは，L3SW31 にテレワークサーバセグメント（網掛け），サーバセグメントの L2SW31（複数の業務サーバが接続），及び FW が接続している。FW はインターネットと DMZ に接続し，DMZ には SSL-VPN 装置（網掛け）がある。インターネットの先にテレワーク拠点があり，個人 PC（網掛け）がある。凡例：FW：ファイアウォール，L2SW：レイヤ2スイッチ，L3SW：レイヤ3スイッチ，広域イーサネット：広域イーサネットサービス網，業務サーバ：業務アプリケーションサーバ，テレワークサーバセグメント：テレワークのための機器で構成するセグメント。注記 網掛け部分は，テレワーク環境として導入予定の機器を示す。"
+    },
+    {
+      "id": "figure2",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "caption": "図2 P 主任が考えたテレワーク環境",
+      "source_note": "左に個人 PC があり，中に VDI クライアント，SSL-VPN クライアント，証明書ストア（クライアント証明書を格納）がある。SSL-VPN クライアントと証明書ストアは両向きの矢印で結ばれている。VDI クライアントから SSL-VPN クライアントの待受けポート localhost:3389 へ矢印が出ている。SSL-VPN クライアントの中にはデータ中継（破線の枠）がある。SSL-VPN クライアントからインターネットを通る SSL-VPN トンネルを通って，SSL-VPN 装置の VPN 処理の中の DNAT 処理にある VIP へ矢印が出ている。VPN 処理にはユーザテーブル，IP アドレスプール，DNAT 処理の中に NAT テーブルがある。VIP からは FW と L3SW31 を経て，テレワークサーバセグメント（破線の枠）の L2SW39，仮想 L2SW を通って仮想 PC へ矢印が出ている。テレワークサーバセグメントには複数の VDI サーバがあり，各 VDI サーバの中に複数の仮想 PC と仮想 L2SW がある。VDI サーバの仮想 L2SW は L2SW39 に接続し，L2SW39 は L3SW31 に接続する。SSL-VPN 装置は FW に接続し，FW は L3SW31 に接続する。凡例：VIP：仮想 IP アドレス，DNAT：Destination NAT。注記1 localhost:3389 は，localhost の TCP の 3389 番待受けポートを示す。注記2 黒丸から矢印への線は，パケットの送信元と宛先を示す。注記3 白丸は，待受けポートを示す。"
+    },
+    {
+      "id": "figure3",
+      "kind": "table",
+      "audio_mode": "full",
+      "caption": "表1 図2の主要な構成要素",
+      "source_note": "名称と説明の表。仮想 PC：利用者の業務で利用するための仮想化された PC である。利用者ごとに仮想 PC があらかじめ割り当てられており，IP アドレスは静的に割り当てられている。それぞれの仮想 PC は RDP 接続を TCP の 3389 番ポートで待ち受けている。VDI サーバ：仮想 PC を稼働させるためのサーバである。複数の VDI サーバで，全利用者分の仮想 PC を収容する。システム立上げ時に全仮想 PC が起動される。VDI サーバ内の仮想 PC は仮想 L2SW に接続される。仮想 L2SW は VDI サーバの物理インタフェースを通じて L2SW39 に接続される。L2SW39：複数の VDI サーバを収容する L2SW である。SSL-VPN 装置：SSL-VPN 接続要求を受けて SSL-VPN トンネルの処理を行い，仮想 PC へ RDP 接続を中継する。この一連の処理を VPN 処理という。VPN 処理はユーザテーブルと NAT テーブルの二つのテーブルを利用する。DNAT 処理のための仮想的な宛先 IP アドレスである VIP が設定される。VDI クライアント：個人 PC で，仮想 PC の画面を操作するクライアントソフトウェア。SSL-VPN クライアント：SSL-VPN を利用するために個人 PC にインストールされたソフトウェアモジュールである。証明書ストアに格納されたクライアント証明書を用いて処理を行う。VDI クライアントから localhost の TCP の 3389 番ポートへの接続を受け付け，SSL-VPN 装置にその通信を中継する。"
+    },
+    {
+      "id": "figure4",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "caption": "図3 VDI クライアントから仮想 PC までの接続シーケンス（抜粋）",
+      "source_note": "登場するのは VDI クライアント，SSL-VPN クライアント，SSL-VPN 装置，仮想 PC。VDI クライアントと SSL-VPN クライアントがそれぞれ起動する。SSL-VPN クライアントと SSL-VPN 装置の間で TCP 3ウェイハンドシェークを行う。SSL-VPN クライアントから SSL-VPN 装置へ (Ⅰ) ClientHello。SSL-VPN 装置から SSL-VPN クライアントへ (Ⅱ) ServerHello，(Ⅲ) EncryptedExtensions，(Ⅳ) CertificateRequest，(Ⅴ) Certificate，(Ⅵ) CertificateVerify，(Ⅶ) Finished。SSL-VPN クライアントから SSL-VPN 装置へ (Ⅷ) Certificate，(Ⅸ) CertificateVerify，(Ⅹ) Finished。SSL-VPN クライアントと SSL-VPN 装置の間で SSL-VPN トンネル確立。SSL-VPN 装置から SSL-VPN クライアントへクライアント IP の通知。VDI クライアントから SSL-VPN クライアントへ TCP 接続。SSL-VPN クライアントから仮想 PC へ TCP 接続。VDI クライアントから仮想 PC への接続確立。"
+    },
+    {
+      "id": "figure5",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "caption": "図4 P 主任が考えた新たな冗長化構成（抜粋）",
+      "source_note": "M 社広域イーサネットに本社の L2SW13，支社の L2SW23，データセンタの L2SW34 が接続している。N 社広域イーサネットに本社の L2SW14，支社の L2SW24，データセンタの L2SW35 が接続している。本社：L2SW13 と L2SW14 はそれぞれ L3SW11 と L3SW12 の両方に接続し，L3SW11・L3SW12 の L2SW13・L2SW14 側のポートのコストはすべて 50。L3SW11 と L3SW12 はそれぞれ L2SW11 と L2SW12 の両方に接続し，そのポートのコストはすべて 20。L2SW11・L2SW12 には複数の PC が接続している。支社も同じ形で，L2SW23・L2SW24 が L3SW21・L3SW22 の両方に接続し（コスト 50），L3SW21・L3SW22 が L2SW21・L2SW22 の両方に接続する（コスト 20）。L2SW21・L2SW22 に複数の PC が接続している。データセンタ：L2SW34 と L2SW35 はそれぞれ L3SW31 と L3SW32 の両方に接続し，L3SW31・L3SW32 の L2SW34・L2SW35 側のポートのコストはすべて 50。L3SW31 と L3SW32 はそれぞれ L2SW33 に接続し（ポートのコストはどちらも 20），L2SW33 は FW に接続する。L3SW31 と L3SW32 はそれぞれテレワークサーバセグメントとサーバセグメントの両方に接続し，そのポートのコストはすべて 20。サーバセグメントでは L2SW31 と L2SW32 が相互に接続し，それぞれが業務サーバの両方に接続する（業務サーバは NIC が2本）。L3SW31 は L2SW31 に，L3SW32 は L2SW32 に接続している。FW はインターネットと DMZ（SSL-VPN 装置）に接続し，インターネットの先にテレワーク拠点の個人 PC がある。注記 図中の L3SW のポートの数値は，OSPF のコストを示す。"
+    },
+    {
+      "id": "figure6",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "caption": "図5 サーバセグメントに接続されている L3SW の冗長化",
+      "source_note": "M 社広域イーサネットに L2SW34，N 社広域イーサネットに L2SW35 が接続している。L2SW34 と L2SW35 はそれぞれ L3SW31 と L3SW32 の両方に接続している。L3SW31 の L2SW34 側のインタフェースが a，L2SW35 側のインタフェースが b である。L3SW31 と L3SW32 はサーバセグメントに接続し，業務サーバもサーバセグメントに接続している。L3SW31 と L3SW32 は VRRP グループ（破線の枠）を構成している。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q1.132",
+      "kind": "table",
+      "title": "証明書の情報",
+      "rows": [
+        [
+          "設問2",
+          "証明書の情報"
+        ],
+        [
+          "設問2(1)",
+          "暗号化、メッセージ認証"
+        ],
+        [
+          "設問2(2)",
+          "Subject"
+        ]
+      ]
+    },
+    {
+      "after_segment": "q1.139",
+      "kind": "table",
+      "title": "鍵の本人確認",
+      "rows": [
+        [
+          "設問3",
+          "鍵の本人確認"
+        ],
+        [
+          "設問3(2)",
+          "CAのルート証明書"
+        ],
+        [
+          "設問3(3)",
+          "なりすまされたSSL-VPN装置へ接続してしまうリスク"
+        ]
+      ]
+    },
+    {
+      "after_segment": "q1.142",
+      "kind": "table",
+      "title": "仮想パソコンの振り分け",
+      "rows": [
+        [
+          "設問4",
+          "仮想パソコンの振り分け"
+        ],
+        [
+          "設問4(2)",
+          "クライアント証明書から得られる利用者ID情報、Ⅷ"
+        ]
+      ]
+    },
+    {
+      "after_segment": "q1.145",
+      "kind": "calc",
+      "title": "冗長経路",
+      "rows": [
+        [
+          "経路数",
+          "回線2系統 × 接続先2台 ＝ 4経路"
+        ],
+        [
+          "各経路",
+          "50 ＋ 20 ＝ 70"
+        ]
+      ],
+      "pinned_numbers": [
+        "広域回線2系統",
+        "接続先L3SW 2台",
+        "経路のコスト50・20"
+      ],
+      "progressive": true
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "各小問の解答例・解答の要点と採点上の扱い",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_nw_pm2_ans.pdf"
+    }
+  ]
+}

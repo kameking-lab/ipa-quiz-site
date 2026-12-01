@@ -1,0 +1,1179 @@
+{
+  "question_id": "nw-2022h-pm1-q2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_nw_pm1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_nw_pm1_ans.pdf"
+  },
+  "original": {
+    "question_number": 2,
+    "prompt": "セキュアゲートウェイサービスの導入に関する次の記述を読んで，設問1〜3に答えよ。",
+    "conditions": [
+      "N 社は，国内に本社及び一つの営業所をもつ，中堅の機械部品メーカである。従業員は，N 社が配布する PC を本社又は営業所の LAN に接続して，本社のサーバ，及び SaaS として提供される P 社の営業支援サービスを利用して業務を行っている。",
+      "N 社は，クラウドサービスの利用を進め，従業員のテレワーク環境を整備することにした。N 社の情報システム部は，本社のオンプレミスのサーバから Q 社の PaaS への移行と，Q 社のセキュアゲートウェイサービス（以下，SGW サービスという）の導入を検討することになった。SGW サービスは，PC がインターネット上のサイトに接続する際に，送受信するパケットを本サービス経由とすることによって，ファイアウォール機能などの情報セキュリティ機能を提供する。",
+      "〔現行のネットワーク構成〕",
+      "N 社の現行のネットワーク構成を図1に示す。",
+      "N 社の現行システムの概要を次に示す。",
+      "本社及び営業所の LAN は，IPsec ルータを利用した IPsec VPN で接続している。",
+      "本社及び営業所の IPsec ルータは，IPsec VPN を確立したときに有効化される仮想インタフェース（以下，トンネル IF という）を利用して相互に接続する。",
+      "営業所の PC から P 社営業支援サービス宛てのパケットは，営業所の IPsec ルータ，本社の IPsec ルータ，L3SW，FW 及びインターネットを経由して P 社営業支援サービスに送信される。",
+      "FW は，パケットフィルタリングによるアクセス制御と，NAPT による IP アドレスの変換を行う。",
+      "P 社営業支援サービスでは，①特定の IP アドレスから送信されたパケットだけを許可するアクセス制御を設定して，本社の FW を経由しない経路からの接続を制限している。",
+      "本社及び営業所の IPsec ルータは，LAN 及びインターネットのそれぞれでデフォルトルートを使用するために，VRF（Virtual Routing and Forwarding）を利用して二つの ［a］ テーブルを保持し，経路情報を VRF の識別子（以下，VRF 識別子という）によって識別する。ネットワーク機器の VRF とインタフェース情報を表1に，ネットワーク機器に設定している VRF と経路情報を表2に示す。",
+      "N 社のネットワーク機器に設定している経路制御を，次に示す。",
+      "本社の FW，L3SW 及び IPsec ルータには，OSPF による経路制御を稼働させるための設定を行っている。",
+      "本社の FW には，OSPF にデフォルトルートを配布する設定を行っている。",
+      "②本社の IPsec ルータには，営業所の IPsec ルータと IPsec VPN を確立するために，静的なデフォルトルートを設定している。",
+      "本社及び営業所の IPsec ルータには，営業所の PC が通信するパケットを IPsec VPN を介して転送するために，トンネル IF をネクストホップとした静的経路を設定している。",
+      "本社の IPsec ルータには，OSPF に③静的経路を再配布する設定を行っている。",
+      "〔新規ネットワークの検討〕",
+      "Q 社の PaaS 及び SGW サービスの導入は，N 社の情報システム部の R 主任が担当することになった。R 主任が考えた新規ネットワーク構成と通信の流れを図2に示す。",
+      "R 主任が考えた新規ネットワーク構成の概要を次に示す。",
+      "本社のサーバ上で稼働するシステムを，Q 社 PaaS へ移行する。",
+      "Q 社 SGW サービスを利用するために，本社及び営業所に導入する新 IPsec ルータ，並びに TPC は，Q 社 SGW サービスの POP という接続点にトンネルモードの IPsec VPN を用いて接続する。",
+      "PC 及び TPC から P 社営業支援サービス宛てのパケットは，Q 社 SGW サービスの POP と FW 機能及びインターネットを経由して P 社営業支援サービスに送信される。",
+      "Q 社 SGW サービスの FW 機能は，パケットフィルタリングによるアクセス制御と，NAPT による IP アドレスの変換を行う。",
+      "R 主任は，POP との接続に利用する IPsec VPN について，検討した。",
+      "IPsec VPN には，IKE バージョン 2 と，ESP のプロトコルを用いる。新 IPsec ルータ及び TPC と POP は，IKE SA を確立するために必要な，暗号化アルゴリズム，疑似ランダム関数，完全性アルゴリズム及び Diffie-Hellman グループ番号を，ネゴシエーションして決定し，IKE SA を確立する。次に，新 IPsec ルータ及び TPC と POP は，認証及び Child SA を確立するために必要な情報を，IKE SA を介してネゴシエーションして決定し，Child SA を確立する。",
+      "新 IPsec ルータ及び TPC は，IPsec VPN を介して転送する必要があるパケットを，長さを調整する ESP トレーラを付加して ［e］ 化する。次に，新しい ［f］ ヘッダと， ［g］ SA を識別するための ESP ヘッダ及び ESP 認証データを付加して，POP 宛てに送信する。",
+      "R 主任は，IPsec VPN の構成に用いるパラメータについて，現行の設計と比較検討した。検討したパラメータのうち，鍵の生成に用いるアルゴリズムと ［h］ を定めている Diffie-Hellman グループ番号には，現行では 1 を用いているが，POP との接続では 1 よりも ［h］ の長い 14 を用いた方が良いと考えた。",
+      "〔接続テスト〕",
+      "Q 社の PaaS 及び SGW サービスの導入を検討するに当たって，Q 社からテスト環境を提供してもらい，本社，営業所及びテレワーク拠点から，Q 社 PaaS 及び P 社営業支援サービスを利用する接続テストを行うことになった。",
+      "R 主任は，接続テストを行う準備として，P 社営業支援サービスに設定しているアクセス制御を変更する必要があると考えた。P 社営業支援サービスへの接続を許可する IP アドレスには，Q 社 SGW サービスの FW 機能での NAPT のために，Q 社 SGW サービスから割当てを受けた固定のグローバル IP アドレスを設定する。R 主任は，Q 社 SGW サービスが N 社以外にも提供されていると考えて，④NAPT のために Q 社 SGW サービスから割当てを受けたグローバル IP アドレスのサービス仕様を，Q 社に確認した。",
+      "テスト環境を構築した R 主任は，Q 社 PaaS 及び⑤P 社営業支援サービスの応答時間の測定を確認項目の一つとして，接続テストを実施した。",
+      "R 主任は，N 社の幹部に接続テストの結果に問題がなかったことを報告し，Q 社の PaaS 及び SGW サービスの導入が承認された。",
+      "設問1(1)。本文中の下線①の IP アドレスを，表1中の IP アドレスで答えよ。",
+      "設問1(2)。本文中の ［a］ に入れる適切な字句を答えよ。",
+      "設問1(3)。表2中の ［b］ 〜 ［d］ に入れる適切な字句を，表2中の字句を用いて答えよ。",
+      "設問1(4)。“本社の IPsec ルータ”が，営業所の PC から P 社営業支援サービス宛てのパケットを転送するときに選択する経路は，表2中のどれか。VRF 識別子及び宛先ネットワークを答えよ。",
+      "設問1(5)。本文中の下線②について，デフォルトルート（宛先ネットワーク 0.0.0.0/0 の経路）が必要になる理由を，40 字以内で述べよ。",
+      "設問1(6)。本文中の下線③の宛先ネットワークを，表2中の字句を用いて答えよ。",
+      "設問2(1)。本文中の ［e］ 〜 ［h］ に入れる適切な字句を答えよ。",
+      "設問2(2)。POP との IPsec VPN を確立できない場合に，失敗しているネゴシエーションを特定するためには，何の状態を確認するべきか。本文中の字句を用いて二つ答えよ。",
+      "設問3(1)。本文中の下線④について，情報セキュリティの観点で R 主任が確認した内容を，20 字以内で答えよ。",
+      "設問3(2)。本文中の下線⑤について，P 社営業支援サービスの応答時間が，現行よりも長くなると考えられる要因を 30 字以内で答えよ。"
+    ],
+    "choices": [],
+    "answer_official_label": null,
+    "question_format": "descriptive",
+    "subquestions": [
+      {
+        "label": "設問1(1)",
+        "prompt": "本文中の下線①の IP アドレスを，表1中の IP アドレスで答えよ。"
+      },
+      {
+        "label": "設問1(2)",
+        "prompt": "本文中の ［a］ に入れる適切な字句を答えよ。"
+      },
+      {
+        "label": "設問1(3)",
+        "prompt": "表2中の ［b］ 〜 ［d］ に入れる適切な字句を，表2中の字句を用いて答えよ。"
+      },
+      {
+        "label": "設問1(4)",
+        "prompt": "“本社の IPsec ルータ”が，営業所の PC から P 社営業支援サービス宛てのパケットを転送するときに選択する経路は，表2中のどれか。VRF 識別子及び宛先ネットワークを答えよ。"
+      },
+      {
+        "label": "設問1(5)",
+        "prompt": "本文中の下線②について，デフォルトルート（宛先ネットワーク 0.0.0.0/0 の経路）が必要になる理由を，40 字以内で述べよ。"
+      },
+      {
+        "label": "設問1(6)",
+        "prompt": "本文中の下線③の宛先ネットワークを，表2中の字句を用いて答えよ。"
+      },
+      {
+        "label": "設問2(1)",
+        "prompt": "本文中の ［e］ 〜 ［h］ に入れる適切な字句を答えよ。"
+      },
+      {
+        "label": "設問2(2)",
+        "prompt": "POP との IPsec VPN を確立できない場合に，失敗しているネゴシエーションを特定するためには，何の状態を確認するべきか。本文中の字句を用いて二つ答えよ。"
+      },
+      {
+        "label": "設問3(1)",
+        "prompt": "本文中の下線④について，情報セキュリティの観点で R 主任が確認した内容を，20 字以内で答えよ。"
+      },
+      {
+        "label": "設問3(2)",
+        "prompt": "本文中の下線⑤について，P 社営業支援サービスの応答時間が，現行よりも長くなると考えられる要因を 30 字以内で答えよ。"
+      }
+    ],
+    "answer_example": "設問                解答例・解答の要点                 備考\n設問１(1)  a.b.c.d\n       (2)  a ルーティング\n       (3)  b 本社のL3SW\n             c 静的経路制御\n             d 静的経路制御\n       (4)     VRF 識別子     65000:2\n      宛先ネットワーク  0.0.0.0/0\n       (5) ISP が割り当てる営業所のIPsec ルータのIP アドレスが動的だから\n       (6) 172.17.1.0/24 又は 営業所のLAN\n設問２(1)  e 暗号\n             f  IP\n             g   Child\n             h 鍵長\n       (2) ① ・IKE SA\n      ②  ・Child SA\n設問３(1) N 社専用のIP アドレスであること\n       (2) Q 社SGW サービスの経由によって発生する遅延",
+    "official_answer_examples": {
+      "設問1(1)": [
+        {
+          "field": "",
+          "answer": "a.b.c.d"
+        }
+      ],
+      "設問1(2)": [
+        {
+          "field": "a",
+          "answer": "ルーティング"
+        }
+      ],
+      "設問1(3)": [
+        {
+          "field": "b",
+          "answer": "本社のL3SW"
+        },
+        {
+          "field": "c",
+          "answer": "静的経路制御"
+        },
+        {
+          "field": "d",
+          "answer": "静的経路制御"
+        }
+      ],
+      "設問1(4)": [
+        {
+          "field": "VRF識別子",
+          "answer": "65000:2"
+        },
+        {
+          "field": "宛先ネットワーク",
+          "answer": "0.0.0.0/0"
+        }
+      ],
+      "設問1(5)": [
+        {
+          "field": "",
+          "answer": "ISPが割り当てる営業所のIPsecルータのIPアドレスが動的だから"
+        }
+      ],
+      "設問1(6)": [
+        {
+          "field": "",
+          "answer": "172.17.1.0/24"
+        },
+        {
+          "field": "",
+          "answer": "営業所のLAN"
+        }
+      ],
+      "設問2(1)": [
+        {
+          "field": "e",
+          "answer": "暗号"
+        },
+        {
+          "field": "f",
+          "answer": "IP"
+        },
+        {
+          "field": "g",
+          "answer": "Child"
+        },
+        {
+          "field": "h",
+          "answer": "鍵長"
+        }
+      ],
+      "設問2(2)": [
+        {
+          "field": "①",
+          "answer": "IKE SA"
+        },
+        {
+          "field": "②",
+          "answer": "Child SA"
+        }
+      ],
+      "設問3(1)": [
+        {
+          "field": "",
+          "answer": "N社専用のIPアドレスであること"
+        }
+      ],
+      "設問3(2)": [
+        {
+          "field": "",
+          "answer": "Q社SGWサービスの経由によって発生する遅延"
+        }
+      ]
+    }
+  },
+  "ask": {
+    "text": "本文と図表の条件に沿って、各設問に答えてください。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "q2.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。セキュアゲートウェイ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "セキュアゲートウェイサービスの導入に関する次の記述を読んで、設問1から3に答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エヌ社は、国内に本社及び一つの営業所をもつ、中堅の機械部品メーカである。従業員は、エヌ社が配布する PC を本社又は営業所の ラン に接続して、本社のサーバ、及び サース として提供される ピー社の営業支援サービスを利用して業務を行っている。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.05",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "エヌ社は、クラウドサービスの利用を進め、従業員のテレワーク環境を整備することにした。エヌ社の情報システム部は、本社のオンプレミスのサーバから キュー社の パース への移行と、キュー社のセキュアゲートウェイサービス、以下、エスジーダブリュー サービスという、の導入を検討することになった。エスジーダブリュー サービスは、PC がインターネット上のサイトに接続する際に、送受信するパケットを本サービス経由とすることによって、ファイアウォール機能などの情報セキュリティ機能を提供する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q2.06",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "現行のネットワーク構成。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.07",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "エヌ社の現行のネットワーク構成を図1に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.08",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "図1 エヌ社の現行のネットワーク構成、抜粋、本社、営業所、クラウドを結ぶ構成図です。営業所と本社はアイピーセックのルータでつながり、本社側から社外のクラウドにもつながります。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.09",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "エヌ社の現行システムの概要を次に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.10",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "本社及び営業所の ラン は、アイピーセック ルータを利用した アイピーセック ブイピーエヌ で接続している。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.11",
+      "role": "condition",
+      "source_ref": "conditions[6]",
+      "say": "本社及び営業所の アイピーセック ルータは、アイピーセック ブイピーエヌ を確立したときに有効化される仮想インタフェース、以下、トンネル IF という、を利用して相互に接続する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.12",
+      "role": "condition",
+      "source_ref": "conditions[7]",
+      "say": "営業所の PC から ピー社営業支援サービス宛てのパケットは、営業所の アイピーセック ルータ、本社の アイピーセック ルータ、エル3スイッチ、エフダブリュー 及びインターネットを経由して ピー社営業支援サービスに送信される。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.13",
+      "role": "condition",
+      "source_ref": "conditions[8]",
+      "say": "エフダブリュー は、パケットフィルタリングによるアクセス制御と、エヌエーピーティー による アイピー アドレスの変換を行う。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.14",
+      "role": "condition",
+      "source_ref": "conditions[9]",
+      "say": "ピー社営業支援サービスでは、丸1、特定の アイピー アドレスから送信されたパケットだけを許可するアクセス制御を設定して、本社の エフダブリュー を経由しない経路からの接続を制限している。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.15",
+      "role": "condition",
+      "source_ref": "conditions[10]",
+      "say": "本社及び営業所の アイピーセック ルータは、ラン 及びインターネットのそれぞれでデフォルトルートを使用するために、ブイアールエフ、Virtual Routing and Forwarding、を利用して二つの 空欄エー テーブルを保持し、経路情報を ブイアールエフ の識別子、以下、ブイアールエフ 識別子という、によって識別する。ネットワーク機器の ブイアールエフ とインタフェース情報を表1に、ネットワーク機器に設定している ブイアールエフ と経路情報を表2に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q2.16",
+      "role": "figure_overview",
+      "source_ref": "figure2",
+      "say": "表1 ネットワーク機器の ブイアールエフ とインタフェース情報、抜粋、列は、拠点、機器名、ブイアールエフ 識別子、インタフェース、アイピー アドレス、サブネットマスク、接続先。本社 エフダブリュー、ブイアールエフ 識別子 マイナス、INTハイフンIF 注1、アイピー アドレス エードットビードットシードットディー 注3、サブネットマスク、省略、接続先 アイエスピー のルータ。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.17",
+      "role": "figure_overview",
+      "source_ref": "figure2",
+      "say": "ラン-IF 注2、172ドット16ドット0ドット1、255ドット255ドット255ドット0、エル3スイッチ。本社 アイピーセック ルータ、ブイアールエフ 識別子 65000、1 の INTハイフンIF 注1、エスドットティードットユードットブイ 注3、省略、アイエスピー のルータ。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.18",
+      "role": "figure_overview",
+      "source_ref": "figure2",
+      "say": "ブイアールエフ 識別子 65000、2 の ラン-IF 注2、172ドット17ドット0ドット1、255ドット255ドット255ドット0、エル3スイッチ。ブイアールエフ 識別子 65000、2 のトンネル IF、省略、省略、営業所の アイピーセック ルータ。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.19",
+      "role": "figure_overview",
+      "source_ref": "figure2",
+      "say": "営業所 アイピーセック ルータ、ブイアールエフ 識別子 65000、1 の INTハイフンIF 注1、ダブリュードットエックスドットワイドットゼット 注4、省略、アイエスピー のルータ。ブイアールエフ 識別子 65000、2 の ラン-IF 注2、172ドット17ドット1ドット1、255ドット255ドット255ドット0、エル2スイッチ。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.20",
+      "role": "figure_overview",
+      "source_ref": "figure2",
+      "say": "ブイアールエフ 識別子 65000、2 のトンネル IF、省略、省略、本社の アイピーセック ルータ。注1 INTハイフンIF は、インターネットに接続するインタフェースである。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.21",
+      "role": "figure_overview",
+      "source_ref": "figure2",
+      "say": "注2 ラン-IF は、本社又は営業所の ラン に接続するインタフェースである。注3 エードットビードットシードットディー 及び エスドットティードットユードットブイ は、固定のグローバル アイピー アドレスである。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.22",
+      "role": "figure_overview",
+      "source_ref": "figure2",
+      "say": "注4 ダブリュードットエックスドットワイドットゼット は、アイエスピー から割り当てられた動的なグローバル アイピー アドレスである。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.23",
+      "role": "figure_overview",
+      "source_ref": "figure3",
+      "say": "表2 ネットワーク機器に設定している ブイアールエフ と経路情報、抜粋、列は、拠点、機器名、ブイアールエフ 識別子、宛先ネットワーク、ネクストホップとなる装置又はインタフェース、経路制御方式。本社 エフダブリュー、ブイアールエフ 識別子 マイナス、宛先 0ドット0ドット0ドット0、先頭0ビットがネットワーク部分、ネクストホップ アイエスピー のルータ、静的経路制御。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.24",
+      "role": "figure_overview",
+      "source_ref": "figure3",
+      "say": "宛先 172ドット17ドット1ドット0、先頭24ビットがネットワーク部分、営業所の ラン、ネクストホップ 本社の エル3スイッチ、動的経路制御。本社 アイピーセック ルータ、ブイアールエフ 識別子 65000、1 は宛先 0ドット0ドット0ドット0、先頭0ビットがネットワーク部分、ネクストホップ アイエスピー のルータ、静的経路制御。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.25",
+      "role": "figure_overview",
+      "source_ref": "figure3",
+      "say": "ブイアールエフ 識別子 65000、2 は宛先 0ドット0ドット0ドット0、先頭0ビットがネットワーク部分、ネクストホップ 空欄ビー、動的経路制御。同じく 65000、2 の宛先 172ドット17ドット1ドット0、先頭24ビットがネットワーク部分、営業所の ラン、ネクストホップ トンネル IF、経路制御方式 空欄シー。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.26",
+      "role": "figure_overview",
+      "source_ref": "figure3",
+      "say": "営業所 アイピーセック ルータ、ブイアールエフ 識別子 65000、1 は宛先 0ドット0ドット0ドット0、先頭0ビットがネットワーク部分、ネクストホップ アイエスピー のルータ、静的経路制御。ブイアールエフ 識別子 65000、2 は宛先 0ドット0ドット0ドット0、先頭0ビットがネットワーク部分、ネクストホップ トンネル IF、経路制御方式 空欄ディー。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.27",
+      "role": "condition",
+      "source_ref": "conditions[11]",
+      "say": "エヌ社のネットワーク機器に設定している経路制御を、次に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.28",
+      "role": "condition",
+      "source_ref": "conditions[12]",
+      "say": "本社の エフダブリュー、エル3スイッチ 及び アイピーセック ルータには、オーエスピーエフ による経路制御を稼働させるための設定を行っている。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.29",
+      "role": "condition",
+      "source_ref": "conditions[13]",
+      "say": "本社の エフダブリュー には、オーエスピーエフ にデフォルトルートを配布する設定を行っている。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.30",
+      "role": "condition",
+      "source_ref": "conditions[14]",
+      "say": "丸2、本社の アイピーセック ルータには、営業所の アイピーセック ルータと アイピーセック ブイピーエヌ を確立するために、静的なデフォルトルートを設定している。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.31",
+      "role": "condition",
+      "source_ref": "conditions[15]",
+      "say": "本社及び営業所の アイピーセック ルータには、営業所の PC が通信するパケットを アイピーセック ブイピーエヌ を介して転送するために、トンネル IF をネクストホップとした静的経路を設定している。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.32",
+      "role": "condition",
+      "source_ref": "conditions[16]",
+      "say": "本社の アイピーセック ルータには、オーエスピーエフ に丸3、静的経路を再配布する設定を行っている。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.33",
+      "role": "condition",
+      "source_ref": "conditions[17]",
+      "say": "新規ネットワークの検討。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.34",
+      "role": "condition",
+      "source_ref": "conditions[18]",
+      "say": "キュー社の パース 及び エスジーダブリュー サービスの導入は、エヌ社の情報システム部の アール主任が担当することになった。アール主任が考えた新規ネットワーク構成と通信の流れを図2に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.35",
+      "role": "figure_overview",
+      "source_ref": "figure4",
+      "say": "図2 アール主任が考えた新規ネットワーク構成と通信の流れ、抜粋、本社からクラウドのセキュアゲートウェイへ暗号化の道を追加した構成図です。本社と営業所の通信は、目的ごとに経路を分けます。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.36",
+      "role": "condition",
+      "source_ref": "conditions[19]",
+      "say": "アール主任が考えた新規ネットワーク構成の概要を次に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.37",
+      "role": "condition",
+      "source_ref": "conditions[20]",
+      "say": "本社のサーバ上で稼働するシステムを、キュー社 パース へ移行する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.38",
+      "role": "condition",
+      "source_ref": "conditions[21]",
+      "say": "キュー社 エスジーダブリュー サービスを利用するために、本社及び営業所に導入する新 アイピーセック ルータ、並びに TPC は、キュー社 エスジーダブリュー サービスの ピーオーピー という接続点にトンネルモードの アイピーセック ブイピーエヌ を用いて接続する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.39",
+      "role": "condition",
+      "source_ref": "conditions[22]",
+      "say": "PC 及び TPC から ピー社営業支援サービス宛てのパケットは、キュー社 エスジーダブリュー サービスの ピーオーピー と エフダブリュー 機能及びインターネットを経由して ピー社営業支援サービスに送信される。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.40",
+      "role": "condition",
+      "source_ref": "conditions[23]",
+      "say": "キュー社 エスジーダブリュー サービスの エフダブリュー 機能は、パケットフィルタリングによるアクセス制御と、エヌエーピーティー による アイピー アドレスの変換を行う。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.41",
+      "role": "condition",
+      "source_ref": "conditions[24]",
+      "say": "アール主任は、ピーオーピー との接続に利用する アイピーセック ブイピーエヌ について、検討した。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.42",
+      "role": "condition",
+      "source_ref": "conditions[25]",
+      "say": "アイピーセック ブイピーエヌ には、アイケーイー バージョン 2 と、イーエスピー のプロトコルを用いる。新 アイピーセック ルータ及び TPC と ピーオーピー は、アイケーイー エスエー を確立するために必要な、暗号化アルゴリズム、疑似ランダム関数、完全性アルゴリズム及び DiffieハイフンHellman グループ番号を、ネゴシエーションして決定し、アイケーイー エスエー を確立する。次に、新 アイピーセック ルータ及び TPC と ピーオーピー は、認証及び Child エスエー を確立するために必要な情報を、アイケーイー エスエー を介してネゴシエーションして決定し、Child エスエー を確立する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q2.43",
+      "role": "condition",
+      "source_ref": "conditions[26]",
+      "say": "新 アイピーセック ルータ及び TPC は、アイピーセック ブイピーエヌ を介して転送する必要があるパケットを、長さを調整する イーエスピー トレーラを付加して 空欄イー 化する。次に、新しい 空欄エフ ヘッダと、空欄ジー エスエー を識別するための イーエスピー ヘッダ及び イーエスピー 認証データを付加して、ピーオーピー 宛てに送信する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q2.44",
+      "role": "condition",
+      "source_ref": "conditions[27]",
+      "say": "アール主任は、アイピーセック ブイピーエヌ の構成に用いるパラメータについて、現行の設計と比較検討した。検討したパラメータのうち、鍵の生成に用いるアルゴリズムと 空欄エイチ を定めている DiffieハイフンHellman グループ番号には、現行では 1 を用いているが、ピーオーピー との接続では 1 よりも 空欄エイチ の長い 14 を用いた方が良いと考えた。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q2.45",
+      "role": "condition",
+      "source_ref": "conditions[28]",
+      "say": "接続テスト。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.46",
+      "role": "condition",
+      "source_ref": "conditions[29]",
+      "say": "キュー社の パース 及び エスジーダブリュー サービスの導入を検討するに当たって、キュー社からテスト環境を提供してもらい、本社、営業所及びテレワーク拠点から、キュー社 パース 及び ピー社営業支援サービスを利用する接続テストを行うことになった。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.47",
+      "role": "condition",
+      "source_ref": "conditions[30]",
+      "say": "アール主任は、接続テストを行う準備として、ピー社営業支援サービスに設定しているアクセス制御を変更する必要があると考えた。ピー社営業支援サービスへの接続を許可する アイピー アドレスには、キュー社 エスジーダブリュー サービスの エフダブリュー 機能での エヌエーピーティー のために、キュー社 エスジーダブリュー サービスから割当てを受けた固定のグローバル アイピー アドレスを設定する。アール主任は、キュー社 エスジーダブリュー サービスが エヌ社以外にも提供されていると考えて、丸4、エヌエーピーティー のために キュー社 エスジーダブリュー サービスから割当てを受けたグローバル アイピー アドレスのサービス仕様を、キュー社に確認した。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q2.48",
+      "role": "condition",
+      "source_ref": "conditions[31]",
+      "say": "テスト環境を構築した アール主任は、キュー社 パース 及び丸5、ピー社営業支援サービスの応答時間の測定を確認項目の一つとして、接続テストを実施した。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.49",
+      "role": "condition",
+      "source_ref": "conditions[32]",
+      "say": "アール主任は、エヌ社の幹部に接続テストの結果に問題がなかったことを報告し、キュー社の パース 及び エスジーダブリュー サービスの導入が承認された。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.50",
+      "role": "condition",
+      "source_ref": "conditions[33]",
+      "say": "設問1の1。本文中の下線丸1、の アイピー アドレスを、表1中の アイピー アドレスで答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.51",
+      "role": "condition",
+      "source_ref": "conditions[34]",
+      "say": "設問1の2。本文中の 空欄エー に入れる適切な字句を答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.52",
+      "role": "condition",
+      "source_ref": "conditions[35]",
+      "say": "設問1の3。表2中の 空欄ビー から 空欄ディー に入れる適切な字句を、表2中の字句を用いて答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.53",
+      "role": "condition",
+      "source_ref": "conditions[36]",
+      "say": "設問1の4。本社の アイピーセック ルータが、営業所の PC から ピー社営業支援サービス宛てのパケットを転送するときに選択する経路は、表2中のどれか。ブイアールエフ 識別子及び宛先ネットワークを答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.54",
+      "role": "condition",
+      "source_ref": "conditions[37]",
+      "say": "設問1の5。本文中の下線丸2、について、デフォルトルート、宛先ネットワーク 0ドット0ドット0ドット0、先頭0ビットがネットワーク部分 の経路、が必要になる理由を、40 字以内で述べよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.55",
+      "role": "condition",
+      "source_ref": "conditions[38]",
+      "say": "設問1の6。本文中の下線丸3、の宛先ネットワークを、表2中の字句を用いて答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.56",
+      "role": "condition",
+      "source_ref": "conditions[39]",
+      "say": "設問2の1。本文中の 空欄イー から 空欄エイチ に入れる適切な字句を答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.57",
+      "role": "condition",
+      "source_ref": "conditions[40]",
+      "say": "設問2の2。ピーオーピー との アイピーセック ブイピーエヌ を確立できない場合に、失敗しているネゴシエーションを特定するためには、何の状態を確認するべきか。本文中の字句を用いて二つ答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.58",
+      "role": "condition",
+      "source_ref": "conditions[41]",
+      "say": "設問3の1。本文中の下線丸4、について、情報セキュリティの観点で アール主任が確認した内容を、20 字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.59",
+      "role": "condition",
+      "source_ref": "conditions[42]",
+      "say": "設問3の2。本文中の下線丸5、について、ピー社営業支援サービスの応答時間が、現行よりも長くなると考えられる要因を 30 字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.60",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "本文と図表の条件に沿って、各設問に答えてください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.61",
+      "role": "reveal",
+      "source_ref": "conditions[33]",
+      "say": "設問1の1の解答例。エードットビードットシードットディー。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.62",
+      "role": "reveal",
+      "source_ref": "conditions[34]",
+      "say": "設問1の2の解答例。空欄エーは、ルーティング。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.63",
+      "role": "reveal",
+      "source_ref": "conditions[35]",
+      "say": "設問1の3の解答例。空欄ビーは、本社のエル3スイッチ。空欄シーは、静的経路制御。空欄ディーは、静的経路制御。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.64",
+      "role": "reveal",
+      "source_ref": "conditions[36]",
+      "say": "設問1の4の解答例。ブイアールエフ識別子は、65000、2。宛先ネットワークは、0ドット0ドット0ドット0、先頭0ビットがネットワーク部分。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.65",
+      "role": "reveal",
+      "source_ref": "conditions[37]",
+      "say": "設問1の5の解答例。アイエスピーが割り当てる営業所のアイピーセックルータのアイピーアドレスが動的だから。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.66",
+      "role": "reveal",
+      "source_ref": "conditions[38]",
+      "say": "設問1の6の解答例。172ドット17ドット1ドット0、先頭24ビットがネットワーク部分。営業所のラン。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.67",
+      "role": "reason",
+      "source_ref": "conditions[33]",
+      "say": "設問1のポイントは、経路表と接続先です。ブイアールエフは、同じ機器の中で経路表を分ける機能です。どの経路表で宛先を引くかを先に決めます。支店の回線のアイピーアドレスは動的なので、本社から固定の相手として指定できません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.68",
+      "role": "reveal",
+      "source_ref": "conditions[39]",
+      "say": "設問2の1の解答例。空欄イーは、暗号。空欄エフは、アイピー。空欄ジーは、Child。空欄エイチは、鍵長。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.69",
+      "role": "reveal",
+      "source_ref": "conditions[40]",
+      "say": "設問2の2の解答例。丸1は、アイケーイー エスエー。丸2は、Child エスエー。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.70",
+      "role": "reason",
+      "source_ref": "conditions[39]",
+      "say": "設問2のポイントは、鍵交換とデータ通信です。アイケーイーは暗号の条件や鍵を決めるやり取りです。アイケーイーのエスエーはそのやり取りを守ります。チャイルドのエスエーは、そこで決めた条件で実際のデータ通信を守ります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.71",
+      "role": "reveal",
+      "source_ref": "conditions[41]",
+      "say": "設問3の1の解答例。エヌ社専用のアイピーアドレスであること。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.72",
+      "role": "reveal",
+      "source_ref": "conditions[42]",
+      "say": "設問3の2の解答例。キュー社エスジーダブリューサービスの経由によって発生する遅延。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.73",
+      "role": "reason",
+      "source_ref": "conditions[41]",
+      "say": "設問3のポイントは、専用の送信元です。クラウド側は接続元のアイピーアドレスを見て許可します。専用アドレスであれば、別の利用者と区別できます。ただし、通信を別のサービスへ回す分だけ、遅延が増えることがあります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.74",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "安全な接続を追加するときは、経路表の分離、鍵の役割、経由先による遅延を確かめます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/ipa-plan5-qb8/2022r04h_nw_pm1-p9.webp",
+    "https://www.kakomon-ai.jp/questions/ipa-plan5-qb8/2022r04h_nw_pm1-p10.webp",
+    "https://www.kakomon-ai.jp/questions/ipa-plan5-qb8/2022r04h_nw_pm1-p11.webp",
+    "https://www.kakomon-ai.jp/questions/ipa-plan5-qb8/2022r04h_nw_pm1-p12.webp",
+    "https://www.kakomon-ai.jp/questions/ipa-plan5-qb8/2022r04h_nw_pm1-p13.webp",
+    "https://www.kakomon-ai.jp/questions/ipa-plan5-qb8/2022r04h_nw_pm1-p14.webp",
+    "https://www.kakomon-ai.jp/questions/ipa-plan5-qb8/2022r04h_nw_pm1-errata.webp"
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "caption": "図1 N 社の現行のネットワーク構成（抜粋）",
+      "source_note": "上に P 社営業支援サービスがあり，インターネットに接続する。本社では，インターネットに FW が接続し，FW の下に L2SW と L3SW が接続する。L2SW にはサーバ（複数）が接続する。L3SW には L2SW と IPsec ルータが接続し，その L2SW には PC（複数）が接続する。本社の IPsec ルータと営業所の IPsec ルータの間は破線で結ばれている（インターネットを経由する IPsec VPN）。インターネットは本社の外を回って営業所の IPsec ルータにも接続している。営業所では IPsec ルータに L2SW が接続し，L2SW に PC（複数）が接続する。凡例：FW：ファイアウォール，L2SW：レイヤ2スイッチ，L3SW：レイヤ3スイッチ，IPsec ルータ：IPsec VPN ルータ"
+    },
+    {
+      "id": "figure2",
+      "kind": "table",
+      "audio_mode": "full",
+      "caption": "表1 ネットワーク機器の VRF とインタフェース情報（抜粋）",
+      "source_note": "列は，拠点，機器名，VRF 識別子，インタフェース，IP アドレス，サブネットマスク，接続先。本社 FW（VRF 識別子 −）：INT-IF 注1，IP アドレス a.b.c.d 注3，サブネットマスク（省略），接続先 ISP のルータ。LAN-IF 注2，172.16.0.1，255.255.255.0，L3SW。本社 IPsec ルータ：VRF 識別子 65000:1 の INT-IF 注1，s.t.u.v 注3，（省略），ISP のルータ。VRF 識別子 65000:2 の LAN-IF 注2，172.17.0.1，255.255.255.0，L3SW。VRF 識別子 65000:2 のトンネル IF，（省略），（省略），営業所の IPsec ルータ。営業所 IPsec ルータ：VRF 識別子 65000:1 の INT-IF 注1，w.x.y.z 注4，（省略），ISP のルータ。VRF 識別子 65000:2 の LAN-IF 注2，172.17.1.1，255.255.255.0，L2SW。VRF 識別子 65000:2 のトンネル IF，（省略），（省略），本社の IPsec ルータ。注1 INT-IF は，インターネットに接続するインタフェースである。注2 LAN-IF は，本社又は営業所の LAN に接続するインタフェースである。注3 a.b.c.d 及び s.t.u.v は，固定のグローバル IP アドレスである。注4 w.x.y.z は，ISP から割り当てられた動的なグローバル IP アドレスである。"
+    },
+    {
+      "id": "figure3",
+      "kind": "table",
+      "audio_mode": "full",
+      "caption": "表2 ネットワーク機器に設定している VRF と経路情報（抜粋）",
+      "source_note": "列は，拠点，機器名，VRF 識別子，宛先ネットワーク，ネクストホップとなる装置又はインタフェース，経路制御方式。本社 FW（VRF 識別子 −）：宛先 0.0.0.0/0，ネクストホップ ISP のルータ，静的経路制御。宛先 172.17.1.0/24（営業所の LAN），ネクストホップ 本社の L3SW，動的経路制御。本社 IPsec ルータ：VRF 識別子 65000:1 は宛先 0.0.0.0/0，ネクストホップ ISP のルータ，静的経路制御。VRF 識別子 65000:2 は宛先 0.0.0.0/0，ネクストホップ ［ b ］，動的経路制御。同じく 65000:2 の宛先 172.17.1.0/24（営業所の LAN），ネクストホップ トンネル IF，経路制御方式 ［ c ］。営業所 IPsec ルータ：VRF 識別子 65000:1 は宛先 0.0.0.0/0，ネクストホップ ISP のルータ，静的経路制御。VRF 識別子 65000:2 は宛先 0.0.0.0/0，ネクストホップ トンネル IF，経路制御方式 ［ d ］。"
+    },
+    {
+      "id": "figure4",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "caption": "図2 R 主任が考えた新規ネットワーク構成と通信の流れ（抜粋）",
+      "source_note": "上に Q 社 SGW サービス（中に POP と FW 機能），Q 社 PaaS，P 社営業支援サービスがある。Q 社 SGW サービスは Q 社 PaaS に直接接続する。下に本社（新 IPsec ルータ，PC），営業所（新 IPsec ルータ，PC），テレワーク拠点（TPC）がある。Q 社 SGW サービス，P 社営業支援サービス，本社・営業所の新 IPsec ルータ，テレワーク拠点は，それぞれ点線でインターネットに接続している。太い矢印の通信の流れ：本社の PC，営業所の PC，テレワーク拠点の TPC から出た線がインターネットを通って合流し，Q 社 SGW サービスの POP に入る。POP から FW 機能を経て，一方は Q 社 PaaS へ，もう一方はインターネットを経由して P 社営業支援サービスへ向かう。凡例：TPC：従業員がテレワーク拠点で利用する PC，POP：Point of Presence，太い矢印：PC 及び TPC から，Q 社 PaaS 及び P 社営業支援サービスを利用する際に発生する通信の流れ（原本の凡例は“P 社営業支援サービス”と書いているが，本文の“P 社営業支援サービス”を指す），点線：インターネットとの接続。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q2.67",
+      "kind": "table",
+      "title": "経路表と接続先",
+      "rows": [
+        [
+          "設問1",
+          "経路表と接続先"
+        ],
+        [
+          "設問1(1)",
+          "a.b.c.d"
+        ],
+        [
+          "設問1(2)",
+          "ルーティング"
+        ],
+        [
+          "設問1(3)",
+          "本社のL3SW、静的経路制御、静的経路制御"
+        ]
+      ]
+    },
+    {
+      "after_segment": "q2.70",
+      "kind": "table",
+      "title": "鍵交換とデータ通信",
+      "rows": [
+        [
+          "設問2",
+          "鍵交換とデータ通信"
+        ],
+        [
+          "設問2(1)",
+          "暗号、IP、Child、鍵長"
+        ],
+        [
+          "設問2(2)",
+          "IKE SA、Child SA"
+        ]
+      ]
+    },
+    {
+      "after_segment": "q2.73",
+      "kind": "table",
+      "title": "専用の送信元",
+      "rows": [
+        [
+          "設問3",
+          "専用の送信元"
+        ],
+        [
+          "設問3(1)",
+          "N社専用のIPアドレスであること"
+        ],
+        [
+          "設問3(2)",
+          "Q社SGWサービスの経由によって発生する遅延"
+        ]
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "各小問の解答例・解答の要点と採点上の扱い",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_nw_pm1_ans.pdf"
+    }
+  ]
+}

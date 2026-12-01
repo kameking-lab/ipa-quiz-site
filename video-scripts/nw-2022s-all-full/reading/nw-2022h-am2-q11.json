@@ -1,0 +1,258 @@
+{
+  "question_id": "nw-2022h-am2-q11",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_nw_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_nw_am2_ans.pdf"
+  },
+  "original": {
+    "question_number": 11,
+    "prompt": "IPv4 ネットワークにおいて、交換する経路情報の中にサブネットマスクが含まれていないダイナミックルーティングプロトコルはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "BGP-4"
+      },
+      {
+        "label_official": "イ",
+        "text": "OSPF"
+      },
+      {
+        "label_official": "ウ",
+        "text": "RIP-1"
+      },
+      {
+        "label_official": "エ",
+        "text": "RIP-2"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "サブネットマスクが含まれていない経路制御プロトコルを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q11.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。ルーティングとマスク。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アイピーブイ4 ネットワークにおいて、交換する経路情報の中にサブネットマスクが含まれていないダイナミックルーティングプロトコルはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。ビージーピー-4。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q11.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。オーエスピーエフ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q11.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。リップ-1。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q11.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。リップ-2。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q11.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "サブネットマスクが含まれていない経路制御プロトコルを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。リップ-1。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q11.09",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、リップ-1、という内容でした。正しいです。リップ-1の経路情報にはサブネットマスクが含まれず、アドレスのクラスなどを基に解釈します。そのため、可変長サブネットの経路情報を交換する用途には制約があります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q11.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、ビージーピー-4、という内容でした。誤りです。ビージーピー-4は経路をプレフィックスとして広告し、ネットワーク部の長さを含めます。クラスに依存しない経路表現を使うため、マスク相当の情報がない方式ではありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q11.11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、オーエスピーエフ、という内容でした。誤りです。オーエスピーエフは経路情報にネットワークマスクを含め、可変長サブネットに対応します。マスクを交換しないクラスフルなリップ-1と、扱える情報が異なります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q11.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、リップ-2、という内容でした。誤りです。リップ-2はリップ-1から拡張され、サブネットマスクを経路情報に含めます。マスクを通知しない旧版と、可変長の経路を扱える拡張版の違いを確認します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q11.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "そのため、ネットワークをクラス単位で管理する必要があり、異なるサブネットマスクを持つサブネットが存在する環境には対応できません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "selected": false,
+      "judgement_span": "BGP-4",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q11.10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "selected": false,
+      "judgement_span": "OSPF",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q11.11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "selected": true,
+      "judgement_span": "RIP-1",
+      "error_span": "RIP-1",
+      "reason_mode": "detailed",
+      "covered_by": "q11.09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "selected": false,
+      "judgement_span": "RIP-2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q11.12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q11.09",
+        "q11.10",
+        "q11.11",
+        "q11.12"
+      ],
+      "kind": "compare",
+      "title": "ルーティングとマスク",
+      "rows": [
+        [
+          "RIP-1",
+          "正しいです"
+        ],
+        [
+          "ビージーピー-4",
+          "誤りです"
+        ],
+        [
+          "オーエスピーエフ",
+          "誤りです"
+        ],
+        [
+          "リップ-2",
+          "誤りです"
+        ]
+      ],
+      "active": {
+        "q11.09": 0,
+        "q11.10": 1,
+        "q11.11": 2,
+        "q11.12": 3
+      }
+    }
+  ]
+}

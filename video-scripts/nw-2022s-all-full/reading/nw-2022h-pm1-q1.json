@@ -1,0 +1,1158 @@
+{
+  "question_id": "nw-2022h-pm1-q1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_nw_pm1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_nw_pm1_ans.pdf"
+  },
+  "original": {
+    "question_number": 1,
+    "prompt": "ネットワークの更改に関する次の記述を読んで，設問1〜3に答えよ。",
+    "conditions": [
+      "〔現状のネットワーク〕",
+      "A 社は，精密機械部品を製造する中小企業であり，敷地内に事務所と工場がある。事務所には電子メール（以下，メールという）送受信やビジネス資料作成などのための OA セグメントと，社外との通信を行う DMZ が設置されている。工場には工作機械やセンサを制御するための制御セグメントと，制御サーバと操作端末のアクセスログ（以下，ログデータという）や制御セグメントからの測定データを管理するための管理セグメントが設置されている。",
+      "センサや工作機械を制御するコントローラの通信は制御セグメントに閉じた設計としているので，事務所と工場の間は，ネットワークで接続されていない。また制御セグメントと管理セグメントの間には，制御サーバが設置されているがルーティングは行わない。",
+      "操作端末は，制御サーバを介してコントローラに対し設定値やコマンドを送出する。コントローラは，常に測定データを制御サーバに送信する。制御サーバは，収集した測定データを，1 日 1 回データヒストリアンに送る。データヒストリアンは，ログデータ及び測定データを蓄積する。",
+      "A 社ネットワークの構成を，図1に示す。",
+      "ログデータの転送は，イベント通知を転送する標準規格（RFC 5424）の ［a］ プロトコルを利用している。データヒストリアンに蓄積された測定データとログデータは，ファイル共有プロトコルで操作端末に共有され，社員が USB メモリを用いて OA セグメント内の PC に 1 週間に 1 回複製する。",
+      "制御サーバ，操作端末及びデータヒストリアンのソフトウェア更新は，必要の都度，OA セグメントの PC でインターネットからダウンロードしたソフトウェア更新ファイルを，USB メモリを用いて操作端末に複製した上で実施される。",
+      "A 社の社員は，PC でメールの閲覧やインターネットアクセスを行う。OA セグメントからインターネットへの通信は DMZ 経由としており，DMZ には社外とのメールを中継する外部メールサーバと，OA セグメントからインターネットへの Web 通信を中継するプロキシサーバがある。DMZ にはグローバル IP アドレスが，OA セグメントにはプライベート IP アドレスがそれぞれ用いられている。",
+      "社員のメールボックスをもつ内部メールサーバと，プロキシサーバは，ユーザ認証のために LDAP サーバを参照する。プロキシサーバのユーザ認証には，Base64 でエンコードする Basic 認証方式と，MD5 や SHA-256 でハッシュ化する ［b］ 認証方式があるが，A 社では後者の方式を採用している。また，プロキシサーバは，HTTP の ［c］ メソッドでトンネリング通信を提供し，トンネリング通信に利用する通信ポートを 443 に限定する。",
+      "〔ネットワークの更改方針〕",
+      "A 社では，USB メモリ紛失によるデータ漏えいの防止，測定データのリアルタイムの可視化，及び過去の測定データの蓄積のために，USB メモリの利用を廃止し，工場と事務所をネットワークで接続することにした。A 社技術部の B さんが指示された内容を次に示す。",
+      "(a) データヒストリアンにあるログデータを PC にファイル送信できるようにする。また PC にダウンロードしたソフトウェア更新ファイルを操作端末にファイル送信できるようにする。",
+      "(b) 測定データの統計処理を行い時系列グラフとして可視化するサーバと，長期間の測定データを加工せずそのまま蓄積するサーバを OA セグメントに設置する。",
+      "(c) セキュリティ維持のために，工場の制御セグメント及び管理セグメントと，事務所の OA セグメントとの間はルーティングを行わない。",
+      "B さんは，工場のネットワークを設計したベンダに実現方式を相談した。指示 (a) と (c) については，ファイル転送アプライアンス（以下，FTA という）がベンダから提案された。指示 (b) と (c) については，ネットワークパケットブローカ（以下，NPB という），可視化サーバ，キャプチャサーバがベンダから提案された。",
+      "B さんがベンダから提案を受けた，A 社ネットワークの構成を，図2に示す。",
+      "〔管理セグメントと OA セグメント間のファイルの受渡し〕",
+      "FTA は，分離された二つのネットワークでルーティングすることなくファイルの受渡しができるアプライアンスである。ファイルの送信者は，①FTA に Web ブラウザを使ってログインし，受信者を指定してファイルをアップロードする。ファイルの受信者は，FTA に Web ブラウザを使ってログインし，自身が受信者として指定されたファイルだけをダウンロードできる。",
+      "FTA の機能を使い，ファイルの受渡しの際に上長承認手続を必須にする。上長への承認依頼，受信者へのファイルアップロード通知は，FTA が自動的にメールを送信して通知する。承認は設定された上長だけが行うことができる。",
+      "B さんが検討した FTA の利用時の流れを，表1に示す。",
+      "②指示 (c) のとおり，FTA には静的経路や経路制御プロトコルの設定は行わない。",
+      "③FTA は，認証及び認可に必要な情報について，既存のサーバを参照する。",
+      "B さんは，ベンダから FTA を借りて想定どおりに動作をすることを確認した。",
+      "〔測定データの可視化〕",
+      "NPB は事前に入力ポート，出力ポートを設定し，入力したパケットを複数の出力ポートに複製する装置である。NPB ではフィルタリングを設定して，複製するパケットを絞り込むことができる。可視化サーバは複製されたパケット（以下，ミラーパケットという）を受信して統計処理を行い，時系列グラフによって可視化をすることができる。キャプチャサーバは大容量のストレージをもち，ミラーパケットをそのまま長期間保存することができ，必要時にファイルに書き出すことができる。",
+      "B さんは，NPB の動作の詳細についてベンダに確認した。B さんとベンダの会話を次に示す。",
+      "B さん：L2SW と NPB の転送方式は，何が違うのですか。",
+      "ベンダ：L2SW の転送方式では，受信したイーサネットフレームのヘッダにある送信元 MAC アドレスと L2SW の入力ポートを MAC アドレステーブルに追加します。フレームを転送するときは，宛先 MAC アドレスが MAC アドレステーブルに学習済みかどうかを確認した上で，学習済みの場合には学習されているポートに転送します。宛先 MAC アドレスが学習されていない場合は ［d］ します。",
+      "これに対して NPB の転送方式では，入力ポートと出力ポートの組合せを事前に定義して通信路を設定します。今回の A 社の構成では，一つの入力ポートに対して出力ポートを二つ設定し，パケットの複製を行っています。",
+      "NPB の入力は，L2SW からのミラーポートと接続する方法と，ネットワークタップと接続する方法の二つがあります。ネットワークタップは，既存の配線にインラインで接続し，パケットを NPB に複製する装置です。今回検討したネットワークタップを使う方法では，送信側，受信側，それぞれの配線でパケットを複製するので，NPB の入力ポートは 2 ポート必要です。④今回採用する方法では，想定トラフィック量が少ないので既存の L2SW のミラーポートを用います。NPB につながるケーブルは全て 1000BASE-SX です。",
+      "B さんは，ベンダへの確認結果を基に A 社における NPB による測定データの送信について整理した。その内容を次に示す。",
+      "可視化サーバとキャプチャサーバを OA セグメントに設置する。",
+      "コントローラは，更改前と同様に測定データを制御サーバに常時送信する。",
+      "⑤制御セグメントに設置されている L2SW の特定ポートにミラー設定を行い，L2SW の該当ポートの送信側，受信側，双方のパケットを複製して NPB に送信させる。",
+      "NPB は受信したミラーパケットを必要なパケットだけにフィルタリングした後に再度複製し，⑥可視化サーバとキャプチャサーバに送信する。",
+      "B さんは，FTA，NPB によるネットワーク接続方式を上司に説明し，承認を得た。",
+      "設問1。現状のネットワークについて答えよ。",
+      "設問1(1)。本文中の ［a］ 〜 ［c］ に入れる適切な字句を答えよ。",
+      "設問1(2)。外部からアクセスできるサーバを FW によって独立した DMZ に設置すると，OA セグメントに設置するのに比べて，どのようなセキュリティリスクが軽減されるか。40 字以内で答えよ。",
+      "設問2。新規ネットワークについて答えよ。",
+      "設問2(1)。本文中の下線①について，利用者の認証を既存のサーバで一元的に管理する場合，どのサーバから認証情報を取得するのが良いか。図2中の字句を用いて答えよ。",
+      "設問2(2)。本文中の下線②について，FTA にアクセスできるのはどのセグメントか。図2中の字句を用いて全て答えよ。",
+      "設問2(3)。本文中の下線③について，FTA において認証と認可はそれぞれ何をするために使われるか。違いが分かるようにそれぞれ 25 字以内で述べよ。",
+      "設問3。制御セグメントの異常検知について答えよ。",
+      "設問3(1)。本文中の ［d］ に入れる適切な字句を答えよ。",
+      "設問3(2)。本文中の下線④について，L2SW からミラーパケットで NPB にデータを入力する場合，ネットワークタップを用いて NPB にデータを入力する方式と比べて，性能面でどのような制約が生じるか。40 字以内で述べよ。",
+      "設問3(3)。本文中の下線⑤について，1 ポートだけからミラーパケットを取得する設定にする場合には，どの装置が接続されているポートからミラーパケットを取得するように設定する必要があるか。図2中の字句を用いて答えよ。",
+      "設問3(4)。本文中の下線⑥について，サーバでミラーパケットを受信するためにはサーバのインタフェースを何というモードに設定する必要があるか答えよ。また，このモードを設定することによって，設定しない場合と比べどのようなフレームを受信できるようになるか。30 字以内で答えよ。",
+      "設問3(5)。キャプチャサーバに流れるミラーパケットが平均 100k ビット／秒であるとき，1,000 日間のミラーパケットを保存するのに必要なディスク容量は何 G バイトになるか。ここで，1k ビット／秒は 103 ビット／秒，1G バイトは 109 バイトとする。ミラーパケットは無圧縮で保存するものとし，ミラーパケット以外のメタデータの大きさは無視するものとする。"
+    ],
+    "choices": [],
+    "answer_official_label": null,
+    "question_format": "descriptive",
+    "subquestions": [
+      {
+        "label": "設問1(1)",
+        "prompt": "本文中の ［a］ 〜 ［c］ に入れる適切な字句を答えよ。"
+      },
+      {
+        "label": "設問1(2)",
+        "prompt": "外部からアクセスできるサーバを FW によって独立した DMZ に設置すると，OA セグメントに設置するのに比べて，どのようなセキュリティリスクが軽減されるか。40 字以内で答えよ。"
+      },
+      {
+        "label": "設問2(1)",
+        "prompt": "本文中の下線①について，利用者の認証を既存のサーバで一元的に管理する場合，どのサーバから認証情報を取得するのが良いか。図2中の字句を用いて答えよ。"
+      },
+      {
+        "label": "設問2(2)",
+        "prompt": "本文中の下線②について，FTA にアクセスできるのはどのセグメントか。図2中の字句を用いて全て答えよ。"
+      },
+      {
+        "label": "設問2(3)",
+        "prompt": "本文中の下線③について，FTA において認証と認可はそれぞれ何をするために使われるか。違いが分かるようにそれぞれ 25 字以内で述べよ。"
+      },
+      {
+        "label": "設問3(1)",
+        "prompt": "本文中の ［d］ に入れる適切な字句を答えよ。"
+      },
+      {
+        "label": "設問3(2)",
+        "prompt": "本文中の下線④について，L2SW からミラーパケットで NPB にデータを入力する場合，ネットワークタップを用いて NPB にデータを入力する方式と比べて，性能面でどのような制約が生じるか。40 字以内で述べよ。"
+      },
+      {
+        "label": "設問3(3)",
+        "prompt": "本文中の下線⑤について，1 ポートだけからミラーパケットを取得する設定にする場合には，どの装置が接続されているポートからミラーパケットを取得するように設定する必要があるか。図2中の字句を用いて答えよ。"
+      },
+      {
+        "label": "設問3(4)",
+        "prompt": "本文中の下線⑥について，サーバでミラーパケットを受信するためにはサーバのインタフェースを何というモードに設定する必要があるか答えよ。また，このモードを設定することによって，設定しない場合と比べどのようなフレームを受信できるようになるか。30 字以内で答えよ。"
+      },
+      {
+        "label": "設問3(5)",
+        "prompt": "キャプチャサーバに流れるミラーパケットが平均 100k ビット／秒であるとき，1,000 日間のミラーパケットを保存するのに必要なディスク容量は何 G バイトになるか。ここで，1k ビット／秒は 103 ビット／秒，1G バイトは 109 バイトとする。ミラーパケットは無圧縮で保存するものとし，ミラーパケット以外のメタデータの大きさは無視するものとする。"
+      }
+    ],
+    "answer_example": "設問                解答例・解答の要点                 備考\n設問１(1)  a  Syslog\n             b ダイジェスト\n             c  CONNECT\n       (2) 社外からサーバに侵入されたときにOA セグメントの機器に侵入されるリスク\n設問２(1) LDAP サーバ\n       (2) 管理セグメント，OA セグメント\n       (3) 認証 FTA の利用者が本人であることを確認するため\n      認可 操作ごとに実行権限を有するかを確認するため\n設問３(1)  d フラッディング\n       (2) 送信側と受信側のトラフィックを合計1 G ビット／秒までしか取り込めない。\n       (3) 制御サーバ\n       (4) モード  プロミスキャス\n      フレーム 宛先MAC アドレスが自分のMAC アドレス以外のフレーム\n       (5) 1,080",
+    "official_answer_examples": {
+      "設問1(1)": [
+        {
+          "field": "a",
+          "answer": "Syslog"
+        },
+        {
+          "field": "b",
+          "answer": "ダイジェスト"
+        },
+        {
+          "field": "c",
+          "answer": "CONNECT"
+        }
+      ],
+      "設問1(2)": [
+        {
+          "field": "",
+          "answer": "社外からサーバに侵入されたときにOAセグメントの機器に侵入されるリスク"
+        }
+      ],
+      "設問2(1)": [
+        {
+          "field": "",
+          "answer": "LDAPサーバ"
+        }
+      ],
+      "設問2(2)": [
+        {
+          "field": "",
+          "answer": "管理セグメント，OAセグメント"
+        }
+      ],
+      "設問2(3)": [
+        {
+          "field": "認証",
+          "answer": "FTAの利用者が本人であることを確認するため"
+        },
+        {
+          "field": "認可",
+          "answer": "操作ごとに実行権限を有するかを確認するため"
+        }
+      ],
+      "設問3(1)": [
+        {
+          "field": "d",
+          "answer": "フラッディング"
+        }
+      ],
+      "設問3(2)": [
+        {
+          "field": "",
+          "answer": "送信側と受信側のトラフィックを合計1Gビット／秒までしか取り込めない。"
+        }
+      ],
+      "設問3(3)": [
+        {
+          "field": "",
+          "answer": "制御サーバ"
+        }
+      ],
+      "設問3(4)": [
+        {
+          "field": "モード",
+          "answer": "プロミスキャス"
+        },
+        {
+          "field": "フレーム",
+          "answer": "宛先MACアドレスが自分のMACアドレス以外のフレーム"
+        }
+      ],
+      "設問3(5)": [
+        {
+          "field": "",
+          "answer": "1,080"
+        }
+      ]
+    }
+  },
+  "ask": {
+    "text": "本文と図表の条件に沿って、各設問に答えてください。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "q1.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。工場ネットワークの更改。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ネットワークの更改に関する次の記述を読んで、設問1から3に答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "現状のネットワーク。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.05",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "エー社は、精密機械部品を製造する中小企業であり、敷地内に事務所と工場がある。事務所には電子メール、以下、メールという、送受信やビジネス資料作成などのための OA セグメントと、社外との通信を行う ディーエムゼット が設置されている。工場には工作機械やセンサを制御するための制御セグメントと、制御サーバと操作端末のアクセスログ、以下、ログデータという、や制御セグメントからの測定データを管理するための管理セグメントが設置されている。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.06",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "センサや工作機械を制御するコントローラの通信は制御セグメントに閉じた設計としているので、事務所と工場の間は、ネットワークで接続されていない。また制御セグメントと管理セグメントの間には、制御サーバが設置されているがルーティングは行わない。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.07",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "操作端末は、制御サーバを介してコントローラに対し設定値やコマンドを送出する。コントローラは、常に測定データを制御サーバに送信する。制御サーバは、収集した測定データを、1 日 1 回データヒストリアンに送る。データヒストリアンは、ログデータ及び測定データを蓄積する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.08",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "エー社ネットワークの構成を、図1に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.09",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "図1 エー社ネットワークの構成、抜粋、事務所と工場を別々に描いた構成図です。事務所に社外接続用の区画と事務用区画があります。工場には制御機器の区画と、制御サーバを介してつながる管理用の区画があります。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.10",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "ログデータの転送は、イベント通知を転送する標準規格、アールエフシー 5424、の 空欄エー プロトコルを利用している。データヒストリアンに蓄積された測定データとログデータは、ファイル共有プロトコルで操作端末に共有され、社員が USB メモリを用いて OA セグメント内の PC に 1 週間に 1 回複製する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.11",
+      "role": "condition",
+      "source_ref": "conditions[6]",
+      "say": "制御サーバ、操作端末及びデータヒストリアンのソフトウェア更新は、必要の都度、OA セグメントの PC でインターネットからダウンロードしたソフトウェア更新ファイルを、USB メモリを用いて操作端末に複製した上で実施される。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.12",
+      "role": "condition",
+      "source_ref": "conditions[7]",
+      "say": "エー社の社員は、PC でメールの閲覧やインターネットアクセスを行う。OA セグメントからインターネットへの通信は ディーエムゼット 経由としており、ディーエムゼット には社外とのメールを中継する外部メールサーバと、OA セグメントからインターネットへの ウェブ 通信を中継するプロキシサーバがある。ディーエムゼット にはグローバル アイピー アドレスが、OA セグメントにはプライベート アイピー アドレスがそれぞれ用いられている。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.13",
+      "role": "condition",
+      "source_ref": "conditions[8]",
+      "say": "社員のメールボックスをもつ内部メールサーバと、プロキシサーバは、ユーザ認証のために エルダップ サーバを参照する。プロキシサーバのユーザ認証には、Base64 でエンコードする Basic 認証方式と、MD5 や SHAハイフン256 でハッシュ化する 空欄ビー 認証方式があるが、エー社では後者の方式を採用している。また、プロキシサーバは、エイチティーティーピー の 空欄シー メソッドでトンネリング通信を提供し、トンネリング通信に利用する通信ポートを 443 に限定する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.14",
+      "role": "condition",
+      "source_ref": "conditions[9]",
+      "say": "ネットワークの更改方針。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.15",
+      "role": "condition",
+      "source_ref": "conditions[10]",
+      "say": "エー社では、USB メモリ紛失によるデータ漏えいの防止、測定データのリアルタイムの可視化、及び過去の測定データの蓄積のために、USB メモリの利用を廃止し、工場と事務所をネットワークで接続することにした。エー社技術部の ビーさんが指示された内容を次に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.16",
+      "role": "condition",
+      "source_ref": "conditions[11]",
+      "say": "a、データヒストリアンにあるログデータを PC にファイル送信できるようにする。また PC にダウンロードしたソフトウェア更新ファイルを操作端末にファイル送信できるようにする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.17",
+      "role": "condition",
+      "source_ref": "conditions[12]",
+      "say": "b、測定データの統計処理を行い時系列グラフとして可視化するサーバと、長期間の測定データを加工せずそのまま蓄積するサーバを OA セグメントに設置する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.18",
+      "role": "condition",
+      "source_ref": "conditions[13]",
+      "say": "c、セキュリティ維持のために、工場の制御セグメント及び管理セグメントと、事務所の OA セグメントとの間はルーティングを行わない。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.19",
+      "role": "condition",
+      "source_ref": "conditions[14]",
+      "say": "ビーさんは、工場のネットワークを設計したベンダに実現方式を相談した。指示、a、と、c、については、ファイル転送アプライアンス、以下、FTA という、がベンダから提案された。指示、b、と、c、については、ネットワークパケットブローカ、以下、NPB という、可視化サーバ、キャプチャサーバがベンダから提案された。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.20",
+      "role": "condition",
+      "source_ref": "conditions[15]",
+      "say": "ビーさんがベンダから提案を受けた、エー社ネットワークの構成を、図2に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.21",
+      "role": "figure_overview",
+      "source_ref": "figure2",
+      "say": "図2 ベンダが提案した エー社ネットワークの構成、抜粋、工場の管理用区画と事務所の区画の間にファイル転送用の装置を追加します。装置は両方の区画に接続し、ネットワークの転送は行いません。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.22",
+      "role": "condition",
+      "source_ref": "conditions[16]",
+      "say": "管理セグメントと OA セグメント間のファイルの受渡し。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.23",
+      "role": "condition",
+      "source_ref": "conditions[17]",
+      "say": "FTA は、分離された二つのネットワークでルーティングすることなくファイルの受渡しができるアプライアンスである。ファイルの送信者は、丸1、FTA に ウェブ ブラウザを使ってログインし、受信者を指定してファイルをアップロードする。ファイルの受信者は、FTA に ウェブ ブラウザを使ってログインし、自身が受信者として指定されたファイルだけをダウンロードできる。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.24",
+      "role": "condition",
+      "source_ref": "conditions[18]",
+      "say": "FTA の機能を使い、ファイルの受渡しの際に上長承認手続を必須にする。上長への承認依頼、受信者へのファイルアップロード通知は、FTA が自動的にメールを送信して通知する。承認は設定された上長だけが行うことができる。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.25",
+      "role": "condition",
+      "source_ref": "conditions[19]",
+      "say": "ビーさんが検討した FTA の利用時の流れを、表1に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.26",
+      "role": "figure_overview",
+      "source_ref": "figure3",
+      "say": "表1 FTA の利用時の流れ。列は、項番、概要、説明。項番1 アップロード、送信者は、FTA に エイチティーティーピーエス、エイチティーティーピー over ティーエルエス、でアクセスし、PC 又は操作端末から FTA にファイルをアップロードする。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.27",
+      "role": "figure_overview",
+      "source_ref": "figure3",
+      "say": "項番2 承認依頼、上長宛ての承認依頼メールが、FTA から内部メールサーバに自動送信される。項番3 承認、上長は、PC でメールを確認後、FTA に エイチティーティーピーエス でアクセスし、ファイルの中身を確認した上で承認する。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.28",
+      "role": "figure_overview",
+      "source_ref": "figure3",
+      "say": "項番4 ファイルアップロード通知、受信者宛てのファイルアップロード通知メールが、FTA から内部メールサーバに自動送信される。項番5 ダウンロード、受信者は、PC でメールを確認後、FTA に エイチティーティーピーエス でアクセスし、ファイルを PC 又は操作端末にダウンロードする。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.29",
+      "role": "condition",
+      "source_ref": "conditions[20]",
+      "say": "丸2、指示、c、のとおり、FTA には静的経路や経路制御プロトコルの設定は行わない。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.30",
+      "role": "condition",
+      "source_ref": "conditions[21]",
+      "say": "丸3、FTA は、認証及び認可に必要な情報について、既存のサーバを参照する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.31",
+      "role": "condition",
+      "source_ref": "conditions[22]",
+      "say": "ビーさんは、ベンダから FTA を借りて想定どおりに動作をすることを確認した。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.32",
+      "role": "condition",
+      "source_ref": "conditions[23]",
+      "say": "測定データの可視化。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.33",
+      "role": "condition",
+      "source_ref": "conditions[24]",
+      "say": "NPB は事前に入力ポート、出力ポートを設定し、入力したパケットを複数の出力ポートに複製する装置である。NPB ではフィルタリングを設定して、複製するパケットを絞り込むことができる。可視化サーバは複製されたパケット、以下、ミラーパケットという、を受信して統計処理を行い、時系列グラフによって可視化をすることができる。キャプチャサーバは大容量のストレージをもち、ミラーパケットをそのまま長期間保存することができ、必要時にファイルに書き出すことができる。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.34",
+      "role": "condition",
+      "source_ref": "conditions[25]",
+      "say": "ビーさんは、NPB の動作の詳細についてベンダに確認した。ビーさんとベンダの会話を次に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.35",
+      "role": "condition",
+      "source_ref": "conditions[26]",
+      "say": "ビーさん、エル2スイッチ と NPB の転送方式は、何が違うのですか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.36",
+      "role": "condition",
+      "source_ref": "conditions[27]",
+      "say": "ベンダ、エル2スイッチ の転送方式では、受信したイーサネットフレームのヘッダにある送信元 マック アドレスと エル2スイッチ の入力ポートを マック アドレステーブルに追加します。フレームを転送するときは、宛先 マック アドレスが マック アドレステーブルに学習済みかどうかを確認した上で、学習済みの場合には学習されているポートに転送します。宛先 マック アドレスが学習されていない場合は 空欄ディー します。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.37",
+      "role": "condition",
+      "source_ref": "conditions[28]",
+      "say": "これに対して NPB の転送方式では、入力ポートと出力ポートの組合せを事前に定義して通信路を設定します。今回の エー社の構成では、一つの入力ポートに対して出力ポートを二つ設定し、パケットの複製を行っています。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.38",
+      "role": "condition",
+      "source_ref": "conditions[29]",
+      "say": "NPB の入力は、エル2スイッチ からのミラーポートと接続する方法と、ネットワークタップと接続する方法の二つがあります。ネットワークタップは、既存の配線にインラインで接続し、パケットを NPB に複製する装置です。今回検討したネットワークタップを使う方法では、送信側、受信側、それぞれの配線でパケットを複製するので、NPB の入力ポートは 2 ポート必要です。丸4、今回採用する方法では、想定トラフィック量が少ないので既存の エル2スイッチ のミラーポートを用います。NPB につながるケーブルは全て 1000BASEハイフンSX です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.39",
+      "role": "condition",
+      "source_ref": "conditions[30]",
+      "say": "ビーさんは、ベンダへの確認結果を基に エー社における NPB による測定データの送信について整理した。その内容を次に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.40",
+      "role": "condition",
+      "source_ref": "conditions[31]",
+      "say": "可視化サーバとキャプチャサーバを OA セグメントに設置する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.41",
+      "role": "condition",
+      "source_ref": "conditions[32]",
+      "say": "コントローラは、更改前と同様に測定データを制御サーバに常時送信する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.42",
+      "role": "condition",
+      "source_ref": "conditions[33]",
+      "say": "丸5、制御セグメントに設置されている エル2スイッチ の特定ポートにミラー設定を行い、エル2スイッチ の該当ポートの送信側、受信側、双方のパケットを複製して NPB に送信させる。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.43",
+      "role": "condition",
+      "source_ref": "conditions[34]",
+      "say": "NPB は受信したミラーパケットを必要なパケットだけにフィルタリングした後に再度複製し、丸6、可視化サーバとキャプチャサーバに送信する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.44",
+      "role": "condition",
+      "source_ref": "conditions[35]",
+      "say": "ビーさんは、FTA、NPB によるネットワーク接続方式を上司に説明し、承認を得た。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.45",
+      "role": "condition",
+      "source_ref": "conditions[36]",
+      "say": "設問1。現状のネットワークについて答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.46",
+      "role": "condition",
+      "source_ref": "conditions[37]",
+      "say": "設問1の1。本文中の 空欄エー から 空欄シー に入れる適切な字句を答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.47",
+      "role": "condition",
+      "source_ref": "conditions[38]",
+      "say": "設問1の2。外部からアクセスできるサーバを エフダブリュー によって独立した ディーエムゼット に設置すると、OA セグメントに設置するのに比べて、どのようなセキュリティリスクが軽減されるか。40 字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.48",
+      "role": "condition",
+      "source_ref": "conditions[39]",
+      "say": "設問2。新規ネットワークについて答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.49",
+      "role": "condition",
+      "source_ref": "conditions[40]",
+      "say": "設問2の1。本文中の下線丸1、について、利用者の認証を既存のサーバで一元的に管理する場合、どのサーバから認証情報を取得するのが良いか。図2中の字句を用いて答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.50",
+      "role": "condition",
+      "source_ref": "conditions[41]",
+      "say": "設問2の2。本文中の下線丸2、について、FTA にアクセスできるのはどのセグメントか。図2中の字句を用いて全て答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.51",
+      "role": "condition",
+      "source_ref": "conditions[42]",
+      "say": "設問2の3。本文中の下線丸3、について、FTA において認証と認可はそれぞれ何をするために使われるか。違いが分かるようにそれぞれ 25 字以内で述べよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.52",
+      "role": "condition",
+      "source_ref": "conditions[43]",
+      "say": "設問3。制御セグメントの異常検知について答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.53",
+      "role": "condition",
+      "source_ref": "conditions[44]",
+      "say": "設問3の1。本文中の 空欄ディー に入れる適切な字句を答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.54",
+      "role": "condition",
+      "source_ref": "conditions[45]",
+      "say": "設問3の2。本文中の下線丸4、について、エル2スイッチ からミラーパケットで NPB にデータを入力する場合、ネットワークタップを用いて NPB にデータを入力する方式と比べて、性能面でどのような制約が生じるか。40 字以内で述べよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.55",
+      "role": "condition",
+      "source_ref": "conditions[46]",
+      "say": "設問3の3。本文中の下線丸5、について、1 ポートだけからミラーパケットを取得する設定にする場合には、どの装置が接続されているポートからミラーパケットを取得するように設定する必要があるか。図2中の字句を用いて答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.56",
+      "role": "condition",
+      "source_ref": "conditions[47]",
+      "say": "設問3の4。本文中の下線丸6、について、サーバでミラーパケットを受信するためにはサーバのインタフェースを何というモードに設定する必要があるか答えよ。また、このモードを設定することによって、設定しない場合と比べどのようなフレームを受信できるようになるか。30 字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.57",
+      "role": "condition",
+      "source_ref": "conditions[48]",
+      "say": "設問3の5。キャプチャサーバに流れるミラーパケットが平均 100キロビット毎秒であるとき、1、000 日間のミラーパケットを保存するのに必要なディスク容量は何 G バイトになるか。ここで、1キロビット毎秒は 103 ビット毎秒、1ギガバイトは 109 バイトとする。ミラーパケットは無圧縮で保存するものとし、ミラーパケット以外のメタデータの大きさは無視するものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.58",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "本文と図表の条件に沿って、各設問に答えてください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.59",
+      "role": "reveal",
+      "source_ref": "conditions[37]",
+      "say": "設問1の1の解答例。空欄エーは、シスログ。空欄ビーは、ダイジェスト。空欄シーは、CONNECT。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.60",
+      "role": "reveal",
+      "source_ref": "conditions[38]",
+      "say": "設問1の2の解答例。社外からサーバに侵入されたときにOAセグメントの機器に侵入されるリスク。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.61",
+      "role": "reason",
+      "source_ref": "conditions[37]",
+      "say": "設問1のポイントは、区画と中継です。シスログは、機器のログを別の機器へ送る共通の方法です。建物の入り口にあたるディーエムゼットには外部と接するサーバを置きます。そこから直接、事務所内へ入れる構成にすると、公開サーバが侵害されたときに被害が広がります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.62",
+      "role": "reveal",
+      "source_ref": "conditions[40]",
+      "say": "設問2の1の解答例。エルダップサーバ。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.63",
+      "role": "reveal",
+      "source_ref": "conditions[41]",
+      "say": "設問2の2の解答例。管理セグメント、OAセグメント。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.64",
+      "role": "reveal",
+      "source_ref": "conditions[42]",
+      "say": "設問2の3の解答例。認証は、FTAの利用者が本人であることを確認するため。認可は、操作ごとに実行権限を有するかを確認するため。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.65",
+      "role": "reason",
+      "source_ref": "conditions[40]",
+      "say": "設問2のポイントは、本人と権限です。エルダップは利用者の情報をまとめて照会する仕組みです。認証で本人かを確かめます。認可では、本人であっても、個々の操作を許可するかを確かめます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.66",
+      "role": "reveal",
+      "source_ref": "conditions[44]",
+      "say": "設問3の1の解答例。空欄ディーは、フラッディング。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.67",
+      "role": "reveal",
+      "source_ref": "conditions[45]",
+      "say": "設問3の2の解答例。送信側と受信側のトラフィックを合計1ギガビット毎秒までしか取り込めない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.68",
+      "role": "reveal",
+      "source_ref": "conditions[46]",
+      "say": "設問3の3の解答例。制御サーバ。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.69",
+      "role": "reveal",
+      "source_ref": "conditions[47]",
+      "say": "設問3の4の解答例。モードは、プロミスキャス。フレームは、宛先マックアドレスが自分のマックアドレス以外のフレーム。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.70",
+      "role": "reveal",
+      "source_ref": "conditions[48]",
+      "say": "設問3の5の解答例。1、080。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.71",
+      "role": "reason",
+      "source_ref": "conditions[48]",
+      "say": "条件は平均100キロビット毎秒、保存は1,000日、圧縮なしです。1,000日は8,640万秒です。1秒当たり10万ビットなので、秒数を掛けます。8ビットが1バイトなので8で割ります。10億バイトで1ギガバイトとすると、1,080ギガバイトです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.72",
+      "role": "reason",
+      "source_ref": "conditions[44]",
+      "say": "設問3のポイントは、パケットの観測です。ミラーは通信を複製して観測する機能です。送信と受信を同じ観測用の口へ集めるので、両方向の量を足して比べます。プロミスキャスモードでは、自分のマックアドレス宛て以外のフレームも取り込めます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.73",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "工場と事務所を連携させるときは、つながる経路と、利用者に許す操作を両方絞ります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/ipa-plan5-qb8/2022r04h_nw_pm1-p3.webp",
+    "https://www.kakomon-ai.jp/questions/ipa-plan5-qb8/2022r04h_nw_pm1-p4.webp",
+    "https://www.kakomon-ai.jp/questions/ipa-plan5-qb8/2022r04h_nw_pm1-p5.webp",
+    "https://www.kakomon-ai.jp/questions/ipa-plan5-qb8/2022r04h_nw_pm1-p6.webp",
+    "https://www.kakomon-ai.jp/questions/ipa-plan5-qb8/2022r04h_nw_pm1-p7.webp",
+    "https://www.kakomon-ai.jp/questions/ipa-plan5-qb8/2022r04h_nw_pm1-p8.webp"
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "caption": "図1 A 社ネットワークの構成（抜粋）",
+      "source_note": "左に工場，右に事務所の枠がある。工場の中には破線で囲んだ制御セグメントと管理セグメントがある。制御セグメントでは，センサ（複数）につながるコントローラと，工作機械（複数）につながるコントローラが，それぞれ L2SW に接続する。L2SW は制御サーバに接続し，制御サーバは管理セグメントの L2SW に接続する（制御サーバは両セグメントの境目に置かれている）。管理セグメントの L2SW には操作端末とデータヒストリアンが接続する。工場と事務所の間に接続は無い。事務所では，インターネットが FW に接続し，FW は DMZ の L2SW と OA セグメントの L2SW に接続する。DMZ の L2SW には外部メールサーバとプロキシサーバが接続する。OA セグメントの L2SW には内部メールサーバ，LDAP サーバ，PC（複数）が接続する。凡例：FW：ファイアウォール，L2SW：レイヤ2スイッチ，LDAP：Lightweight Directory Access Protocol"
+    },
+    {
+      "id": "figure2",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "caption": "図2 ベンダが提案した A 社ネットワークの構成（抜粋）",
+      "source_note": "図1の構成に，網掛けの機器が追加されている。工場の制御セグメントの L2SW に NPB（網掛け）が接続し，NPB は事務所の OA セグメントにある可視化サーバ（網掛け）とキャプチャサーバ（網掛け）にそれぞれ接続する。管理セグメントの L2SW に FTA（網掛け）が接続し，FTA は事務所の OA セグメントの L2SW に接続する。可視化サーバとキャプチャサーバは OA セグメントの L2SW にも接続する。その他の構成は図1と同じ（制御セグメント：センサ・工作機械・コントローラ・L2SW，制御サーバ，管理セグメント：操作端末・データヒストリアン・L2SW，事務所：インターネットに接続する FW，DMZ の L2SW・外部メールサーバ・プロキシサーバ，OA セグメントの L2SW・内部メールサーバ・LDAP サーバ・PC）。注記 網掛け部分は，ネットワーク更改によって追加される箇所を示す。"
+    },
+    {
+      "id": "figure3",
+      "kind": "table",
+      "audio_mode": "full",
+      "caption": "表1 FTA の利用時の流れ",
+      "source_note": "列は，項番，概要，説明。項番1 アップロード：送信者は，FTA に HTTPS（HTTP over TLS）でアクセスし，PC 又は操作端末から FTA にファイルをアップロードする。項番2 承認依頼：上長宛ての承認依頼メールが，FTA から内部メールサーバに自動送信される。項番3 承認：上長は，PC でメールを確認後，FTA に HTTPS でアクセスし，ファイルの中身を確認した上で承認する。項番4 ファイルアップロード通知：受信者宛てのファイルアップロード通知メールが，FTA から内部メールサーバに自動送信される。項番5 ダウンロード：受信者は，PC でメールを確認後，FTA に HTTPS でアクセスし，ファイルを PC 又は操作端末にダウンロードする。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q1.61",
+      "kind": "table",
+      "title": "区画と中継",
+      "rows": [
+        [
+          "設問1",
+          "区画と中継"
+        ],
+        [
+          "設問1(1)",
+          "Syslog、ダイジェスト、CONNECT"
+        ]
+      ]
+    },
+    {
+      "after_segment": "q1.65",
+      "kind": "table",
+      "title": "本人と権限",
+      "rows": [
+        [
+          "設問2",
+          "本人と権限"
+        ],
+        [
+          "設問2(1)",
+          "LDAPサーバ"
+        ],
+        [
+          "設問2(2)",
+          "管理セグメント，OAセグメント"
+        ]
+      ]
+    },
+    {
+      "after_segment": "q1.71",
+      "kind": "calc",
+      "title": "パケットの観測",
+      "rows": [
+        [
+          "時間",
+          "1,000 × 24 × 60 × 60 ＝ 86,400,000秒"
+        ],
+        [
+          "バイトに換算",
+          "100,000 × 86,400,000 ÷ 8"
+        ],
+        [
+          "容量",
+          "1.08 × 10¹²バイト ＝ 1,080 GB"
+        ]
+      ],
+      "pinned_numbers": [
+        "平均100 kビット/秒",
+        "1,000日",
+        "8ビット＝1バイト"
+      ],
+      "progressive": true
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "各小問の解答例・解答の要点と採点上の扱い",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_nw_pm1_ans.pdf"
+    }
+  ]
+}

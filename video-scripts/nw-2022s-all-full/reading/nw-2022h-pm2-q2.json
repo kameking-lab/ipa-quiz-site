@@ -1,0 +1,2058 @@
+{
+  "question_id": "nw-2022h-pm2-q2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_nw_pm2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_nw_pm2_ans.pdf"
+  },
+  "original": {
+    "question_number": 2,
+    "prompt": "仮想化技術の導入に関する次の記述を読んで，設問1〜5に答えよ。",
+    "conditions": [
+      "U 社は社員 3,000 人の総合商社である。U 社では多くの商材を取り扱っており，商材ごとに様々なアプリケーションシステム（以下，AP という）を構築している。AP は個別の物理サーバ（以下，AP サーバという）上で動作している。U 社の事業拡大に伴って AP の数が増えており，主管部署であるシステム開発部はサーバの台数を減らすなど運用改善をしたいと考えていた。そこで，システム開発部では，仮想化技術を用いてサーバの台数を減らすことにし，R さんを担当者として任命した。",
+      "現在の U 社ネットワーク構成を図1に示す。",
+      "現在の U 社ネットワーク構成の概要を次に示す。",
+      "DMZ，サーバセグメント，PC セグメントにはプライベート IP アドレスを付与している。",
+      "キャッシュ DNS サーバは，社員が利用する PC やサーバからの問合せを受け，ほかの DNS サーバへ問い合わせた結果，得られた情報を応答する。",
+      "コンテンツ DNS サーバは，PC やサーバのホスト名などを管理し，PC やサーバなどに関する情報を応答する。",
+      "プロキシサーバは，PC からインターネット向けの HTTP 通信及び HTTPS（HTTP over TLS）通信をそれぞれ中継する。",
+      "AP は，共用 DB サーバにデータを保管している。共用 DB サーバは，事業拡大に必要な容量と性能を確保している。",
+      "AP ごとに2台の AP サーバで冗長構成としている。",
+      "AP サーバ上で動作する多くの AP は，HTTP 通信を利用して PC からアクセスされる AP（以下，WebAP という）であるが，TCP/IP を使った独自のプロトコルを利用して PC からアクセスされる AP（以下，専用 AP という）もある。",
+      "監視サーバは，DMZ やサーバセグメントにあるサーバの監視を行っている。",
+      "〔サーバ仮想化技術を利用した AP の構成〕",
+      "R さんは，WebAP と専用 AP の2種類の AP について，サーバ仮想化技術の利用を検討した。サーバ仮想化技術では，物理サーバ上で複数の仮想的なサーバを動作させることができる。",
+      "R さんが考えたサーバ仮想化技術を利用した AP の構成を図2に示す。",
+      "ホストサーバでは，サーバ仮想化を実現するためのソフトウェアである ［ ア ］ が動作する。ホストサーバは仮想 SW をもち，NIC を経由して L2SW と接続する。",
+      "AP 仮想サーバは，ホストサーバ上で動作する仮想サーバとして構成する。AP 仮想サーバの仮想 NIC は仮想 SW と接続する。",
+      "一つの AP は2台の AP 仮想サーバで構成する。2台の AP 仮想サーバでは，冗長構成をとるために VRRP バージョン3を動作させる。サーバセグメントでは複数の AP が動作するので，VRRP の識別子として AP ごとに異なる ［ イ ］ を割り当てる。①可用性を確保するために，VRRP を構成する2台の AP 仮想サーバは，異なるホストサーバに収容するように設計する。",
+      "VRRP の規格では，最大 ［ ウ ］ 組の仮想ルータを構成することができる。また，②マスタとして動作している AP 仮想サーバが停止すると，バックアップとして動作している AP 仮想サーバがマスタに切り替わる。",
+      "一例として，AP 仮想サーバ（AP0a）と AP 仮想サーバ（AP0b）とで構成される，AP 名が AP0 の IP アドレス割当表を表1に示す。",
+      "AP ごとに，AP 仮想サーバの仮想 NIC で利用する二つの IP アドレスと VRRP 仮想ルータで利用する仮想 IP アドレスの計三つの IP アドレスの割当てと，一つの FQDN の割当てを行う。AP ごとに，コンテンツ DNS サーバにリソースレコードの一つである ［ エ ］ レコードとして VRRP で利用する仮想 IP アドレスを登録し，FQDN と IP アドレスの紐付けを定義する。PC にインストールされている Web ブラウザ及び専用クライアントソフトウェアは，DNS の ［ エ ］ レコードを参照して接続する AP の IP アドレスを決定する。",
+      "〔コンテナ仮想化技術を利用した WebAP の構成〕",
+      "次に，R さんはコンテナ仮想化技術の利用を検討した。WebAP と専用 AP に分け，まずは WebAP について利用を検討した。コンテナ仮想化技術では，ある OS 上で仮想的に分離された複数のアプリケーションプログラム実行環境を用意し，複数の AP を動作させることができる。",
+      "R さんが考えた，コンテナ仮想化技術を利用した WebAP（以下，WebAP コンテナという）の構成を図3に示す。",
+      "コンテナサーバでは，コンテナ仮想化技術を実現するためのソフトウェアが動作する。コンテナサーバは仮想ブリッジ，仮想ルータをもち，NIC を経由して L2SW と接続する。WebAP コンテナの仮想 NIC は仮想ブリッジと接続する。",
+      "WebAP コンテナは，仮想ルータの上で動作する NAPT 機能と TCP や UDP のポートフォワード機能を利用して，PC や共用 DB サーバなどといった外部のホストと通信する。コンテナサーバ内の仮想ブリッジセグメントには，新たに IP アドレスを付与する必要があるので，プライベート IP アドレスの未使用空間から割り当てる。また，③複数ある全ての仮想ブリッジセグメントには，同じ IP アドレスを割り当てる。",
+      "WebAP コンテナには，AP ごとに一つの FQDN を割り当て，コンテンツ DNS サーバに登録する。",
+      "WebAP コンテナでは，AP の可用性を確保するために，共用リバースプロキシを新たに構築して利用する。共用リバースプロキシは負荷分散機能をもつ HTTP リバースプロキシとして動作し，クライアントからの HTTP リクエストを受け，④ヘッダフィールド情報から WebAP を識別し，WebAP が動作する WebAP コンテナへ HTTP リクエストを振り分ける。振り分け先である WebAP コンテナは複数指定することができる。振り分け先を増やすことによって，WebAP の処理能力を向上させることができ，また，個々の WebAP コンテナの処理量を減らして負荷を軽減できる。",
+      "共用リバースプロキシ，コンテナサーバには，サーバセグメントの未使用のプライベート IP アドレスを割り当てる。共用リバースプロキシ，コンテナサーバの IP アドレス割当表を表2に，コンテナサーバ a で動作する仮想ブリッジセグメント a の IP アドレス割当表を表3に示す。",
+      "共用リバースプロキシは，振り分け先である WebAP コンテナが正常に稼働しているかどうかを確認するためにヘルスチェックを行う。ヘルスチェックの結果，正常な WebAP コンテナは振り分け先として利用され，異常がある WebAP コンテナは振り分け先から外される。振り分けルールの例を表4に示す。",
+      "PC が，表4中の AP0 と行う通信の例を次に示す。",
+      "(1) PC の Web ブラウザは，http://ap0.u-sha.com/へのアクセスを開始する。",
+      "(2) PC は DNS を参照して，ap0.u-sha.com の接続先 IP アドレスとして ［ オ ］ を取得する。",
+      "(3) PC は宛先 IP アドレスが ［ オ ］ ，宛先ポート番号が 80 番宛てへ通信を開始する。",
+      "(4) PC からのリクエストを受けた共用リバースプロキシは振り分けルールに従って振り分け先を決定する。",
+      "(5) 共用リバースプロキシは宛先 IP アドレスが 192.168.0.112，宛先ポート番号が ［ カ ］ 番宛てへ通信を開始する。",
+      "(6) 仮想ルータは宛先 IP アドレスが 192.168.0.112，宛先ポート番号が ［ カ ］ 番宛てへの通信について，⑤ポートフォワードの処理によって宛先 IP アドレスと宛先ポート番号を変換する。",
+      "(7) WebAP コンテナ AP0a はコンテンツ要求を受け付け，対応するコンテンツを応答する。",
+      "(8) 共用リバースプロキシはコンテンツ応答を受け，PC に対応するコンテンツを応答する。",
+      "(9) PC はコンテンツ応答を受ける。",
+      "WebAP コンテナである AP0a と AP1a に対する PC からの HTTP 接続要求パケットの例を図4に示す。",
+      "〔コンテナ仮想化技術を利用した専用 AP の構成〕",
+      "R さんは，専用 AP は TCP/IP を使った独自のプロトコルを利用するので，HTTP 通信を利用する WebAP と比較して，通信の仕方に不明な点が多いと感じた。そこで，コンテナ仮想化技術を導入した際の懸念点について上司の O 課長に相談した。次は，コンテナ仮想化技術を利用した専用 AP（以下，専用 AP コンテナという）に関する，R さんと O 課長の会話である。",
+      "R さん：専用 AP ですが，AP サーバ上で動作する専用 AP と同じように，専用 AP コンテナとして動作させることができたとしても，⑥PC や共用 DB サーバなどといった外部のホストとの通信の際に，仮想ルータのネットワーク機能を使用しても専用 AP が正常に動作することを確認する必要があると考えています。",
+      "O 課長：そうですね。専用 AP は AP ごとに通信の仕方が違う可能性があります。AP サーバと専用 AP コンテナの構成の違いによる影響を受けないことを確認する必要がありますね。それと，⑦同じポート番号を使用する専用 AP が幾つかあるので，これらの専用 AP に対応できる負荷分散機能をもつ製品が必要になります。",
+      "R さん：分かりました。",
+      "R さんは専用 AP で利用可能な負荷分散機能をもつ製品の調査をし，WebAP と併せて検討結果を取りまとめ，O 課長に報告した。",
+      "R さんが，サーバの台数を減らすなど運用改善のために検討したまとめを次に示す。",
+      "第一に，リソースの無駄が少ないことやアプリケーションプログラムの起動に要する時間を短くできる特長を生かすために，コンテナ仮想化技術の利用を進め，順次移行する。",
+      "第二に，コンテナ仮想化技術の利用が適さない AP については，サーバ仮想化技術の利用を進め，順次移行する。",
+      "第三に，移行が完了したら AP サーバは廃止する。",
+      "〔監視の検討〕",
+      "次に，R さんが考えた，監視サーバによる図3中の機器の監視方法を表5に示す。",
+      "監視サーバは3種類の監視を行うことができる。ping 監視は，監視サーバが監視対象の機器に対して ICMP のエコー要求を送信し，一定時間以内に ［ キ ］ を受信するかどうかで，IP パケットの到達性があるかどうかを確認する。TCP 接続監視では，監視サーバが監視対象の機器に対して SYN パケットを送信し，一定時間以内に ［ ク ］ パケットを受信するかどうかで，TCP で通信ができるかどうかを確認する。URL 接続監視では，監視サーバが監視対象の機器に対して HTTP ［ ケ ］ メソッドでリソースを要求し，一定時間以内にリソースを取得できるかどうかで HTTP サーバが正常稼働しているかどうかを確認する。ping 監視で WebAP コンテナの稼働状態を監視することはできない。⑧表5のように複数の監視を組み合わせることによって，監視サーバによる障害検知時に，監視対象の状態を推測することができる。",
+      "〔移行手順の検討〕",
+      "R さんは，コンテナ仮想化技術を利用した WebAP の移行手順を検討した。",
+      "2台の AP サーバで構成する AP0 を，WebAP コンテナ（AP0a）と WebAP コンテナ（AP0b）へ移行することを例として，WebAP の移行途中の構成を図5に，WebAP の移行手順を表6に示す。",
+      "R さんは表6の WebAP の移行手順を O 課長に報告した。次は，WebAP の移行手順に関する，O 課長と R さんの会話である。",
+      "O 課長：今回の移行は AP サーバと WebAP コンテナを並行稼働させて DNS レコードの書換えによって切り替えるのだね。",
+      "R さん：そうです。同じ動作をするので，DNS レコードの書換えが反映されるまでの並行稼働期間中，AP サーバと WebAP コンテナ，どちらにアクセスが行われても問題ありません。",
+      "O 課長：分かりました。並行稼働期間を短くするために DNS 切替えの事前準備は何があるかな。",
+      "R さん：はい。⑪あらかじめ，DNS の TTL を短くしておく方が良いですね。",
+      "O 課長：そうですね。移行手順に記載をお願いします。",
+      "R さん：分かりました。",
+      "O 課長：動作確認はどのようなことを行うか詳しく教えてください。",
+      "R さん：はい。WebAP コンテナ2台で構成する場合は，⑫次の3パターンそれぞれで AP の動作確認を行います。一つ目は，全ての WebAP コンテナが正常に動作している場合，二つ目は，2台のうち1台目だけ WebAP コンテナが停止している場合，最後は，2台目だけ WebAP コンテナが停止している場合です。また，障害検知の結果から，正しく監視登録されたことの確認も行います。",
+      "O 課長：分かりました。良さそうですね。",
+      "AP を，仮想化技術を利用したコンテナサーバやホストサーバに移行することによって期待どおりにサーバの台数を減らせる目途が立ち，システム開発部では仮想化技術の導入プロジェクトを開始した。",
+      "設問1(1)。本文中の ［ ア ］ 〜 ［ エ ］ に入れる適切な字句又は数値を答えよ。",
+      "設問1(2)。本文中の下線①について，2台の AP 仮想サーバを同じホストサーバに収容した場合に起きる問題を可用性確保の観点から 40 字以内で述べよ。",
+      "設問1(3)。本文中の下線②について，マスタが停止したとバックアップが判定する条件を 50 字以内で述べよ。",
+      "設問2(1)。本文中の下線③について，複数ある全ての仮想ブリッジセグメントで同じ IP アドレスを利用して問題ない理由を 40 字以内で述べよ。",
+      "設問2(2)。本文中の下線④について，共用リバースプロキシはどのヘッダフィールド情報から WebAP を識別するか。15 字以内で答えよ。",
+      "設問2(3)。本文中の ［ オ ］ に入れる適切な IP アドレス，及び ［ カ ］ に入れる適切なポート番号を答えよ。",
+      "設問2(4)。本文中の下線⑤について，変換後の宛先 IP アドレスと宛先ポート番号を答えよ。",
+      "設問3(1)。本文中の下線⑥について，専用 AP ごとに確認が必要な仮想ルータのネットワーク機能を二つ答えよ。",
+      "設問3(2)。本文中の下線⑦について，どのような仕組みが必要か。40 字以内で答えよ。",
+      "設問4(1)。本文中の ［ キ ］ 〜 ［ ケ ］ に入れる適切な字句を答えよ。",
+      "設問4(2)。本文中の下線⑧について，表5中の項番2，項番4，項番7で障害検知し，それ以外は正常の場合，どこに障害が発生していると考えられるか。表5中の字句を用いて障害箇所を答えよ。",
+      "設問4(3)。本文中の下線⑧について，表5中の項番4，項番7で障害検知し，それ以外は正常の場合，どこに障害が発生していると考えられるか。表5中の字句を用いて障害箇所を答えよ。",
+      "設問5(1)。表6中の下線⑨について，WebAP コンテナで動作する AP の動作確認を行うために必要になる，テスト用の PC の設定内容を，DNS 切替えに着目して 40 字以内で述べよ。",
+      "設問5(2)。表6中の下線⑩について，AP サーバ停止前に確認する内容を 40 字以内で述べよ。",
+      "設問5(3)。本文中の下線⑪について，TTL を短くすることによって何がどのように変化するか。40 字以内で述べよ。",
+      "設問5(4)。本文中の下線⑫について，3パターンそれぞれで AP の動作確認を行う目的を二つ挙げ，それぞれ 35 字以内で述べよ。"
+    ],
+    "choices": [],
+    "answer_official_label": null,
+    "question_format": "descriptive",
+    "subquestions": [
+      {
+        "label": "設問1(1)",
+        "prompt": "本文中の ［ ア ］ 〜 ［ エ ］ に入れる適切な字句又は数値を答えよ。"
+      },
+      {
+        "label": "設問1(2)",
+        "prompt": "本文中の下線①について，2台の AP 仮想サーバを同じホストサーバに収容した場合に起きる問題を可用性確保の観点から 40 字以内で述べよ。"
+      },
+      {
+        "label": "設問1(3)",
+        "prompt": "本文中の下線②について，マスタが停止したとバックアップが判定する条件を 50 字以内で述べよ。"
+      },
+      {
+        "label": "設問2(1)",
+        "prompt": "本文中の下線③について，複数ある全ての仮想ブリッジセグメントで同じ IP アドレスを利用して問題ない理由を 40 字以内で述べよ。"
+      },
+      {
+        "label": "設問2(2)",
+        "prompt": "本文中の下線④について，共用リバースプロキシはどのヘッダフィールド情報から WebAP を識別するか。15 字以内で答えよ。"
+      },
+      {
+        "label": "設問2(3)",
+        "prompt": "本文中の ［ オ ］ に入れる適切な IP アドレス，及び ［ カ ］ に入れる適切なポート番号を答えよ。"
+      },
+      {
+        "label": "設問2(4)",
+        "prompt": "本文中の下線⑤について，変換後の宛先 IP アドレスと宛先ポート番号を答えよ。"
+      },
+      {
+        "label": "設問3(1)",
+        "prompt": "本文中の下線⑥について，専用 AP ごとに確認が必要な仮想ルータのネットワーク機能を二つ答えよ。"
+      },
+      {
+        "label": "設問3(2)",
+        "prompt": "本文中の下線⑦について，どのような仕組みが必要か。40 字以内で答えよ。"
+      },
+      {
+        "label": "設問4(1)",
+        "prompt": "本文中の ［ キ ］ 〜 ［ ケ ］ に入れる適切な字句を答えよ。"
+      },
+      {
+        "label": "設問4(2)",
+        "prompt": "本文中の下線⑧について，表5中の項番2，項番4，項番7で障害検知し，それ以外は正常の場合，どこに障害が発生していると考えられるか。表5中の字句を用いて障害箇所を答えよ。"
+      },
+      {
+        "label": "設問4(3)",
+        "prompt": "本文中の下線⑧について，表5中の項番4，項番7で障害検知し，それ以外は正常の場合，どこに障害が発生していると考えられるか。表5中の字句を用いて障害箇所を答えよ。"
+      },
+      {
+        "label": "設問5(1)",
+        "prompt": "表6中の下線⑨について，WebAP コンテナで動作する AP の動作確認を行うために必要になる，テスト用の PC の設定内容を，DNS 切替えに着目して 40 字以内で述べよ。"
+      },
+      {
+        "label": "設問5(2)",
+        "prompt": "表6中の下線⑩について，AP サーバ停止前に確認する内容を 40 字以内で述べよ。"
+      },
+      {
+        "label": "設問5(3)",
+        "prompt": "本文中の下線⑪について，TTL を短くすることによって何がどのように変化するか。40 字以内で述べよ。"
+      },
+      {
+        "label": "設問5(4)",
+        "prompt": "本文中の下線⑫について，3パターンそれぞれで AP の動作確認を行う目的を二つ挙げ，それぞれ 35 字以内で述べよ。"
+      }
+    ],
+    "answer_example": "設問１(1) ア ハイパーバイザ\n       イ VRID\n       ウ  255\n       エ A\n         (2) ホストサーバが停止した場合，AP 仮想サーバが2 台とも停止する。\n         (3) バックアップが，VRRP アドバタイズメントを決められた時間内に受信しなく\n      なる。\n 設問２(1) 外部ではコンテナサーバに付与したIP アドレスが利用されることはないから\n         (2) ホストヘッダフィールド\n         (3) オ  192.168.0.98\n       カ  8000\n         (4) 宛先IP アドレス172.16.0.16\n       宛先ポート番号  80\n 設問３(1) ① ・NAPT 機能\n       ② ・ポートフォワード機能\n         (2) 複数のIP アドレスを設定し，IP アドレスごとに専用AP を識別する仕組み\n 設問４(1) キ エコー応答\n       ク SYN/ACK\n       ケ GET\n         (2) コンテナサーバa\n         (3) WebAP コンテナ（AP0a）\n 設問５(1) AP のFQDN とIP アドレスをPC のhosts ファイルに記載する。\n         (2) AP サーバに対するPC からのアクセスがなくなっていることを確認する。\n         (3) キャッシュDNS サーバのDNS キャッシュを保持する時間が短くなる。\n         (4) ① ・WebAP コンテナ2 台が正しく構築されたことを確認するため\n       ② ・共用リバースプロキシの設定が正しく行われたことを確認するため",
+    "official_answer_examples": {
+      "設問1(1)": [
+        {
+          "field": "ア",
+          "answer": "ハイパーバイザ"
+        },
+        {
+          "field": "イ",
+          "answer": "VRID"
+        },
+        {
+          "field": "ウ",
+          "answer": "255"
+        },
+        {
+          "field": "エ",
+          "answer": "A"
+        }
+      ],
+      "設問1(2)": [
+        {
+          "field": "",
+          "answer": "ホストサーバが停止した場合，AP仮想サーバが2台とも停止する。"
+        }
+      ],
+      "設問1(3)": [
+        {
+          "field": "",
+          "answer": "バックアップが，VRRPアドバタイズメントを決められた時間内に受信しなくなる。"
+        }
+      ],
+      "設問2(1)": [
+        {
+          "field": "",
+          "answer": "外部ではコンテナサーバに付与したIPアドレスが利用されることはないから"
+        }
+      ],
+      "設問2(2)": [
+        {
+          "field": "",
+          "answer": "ホストヘッダフィールド"
+        }
+      ],
+      "設問2(3)": [
+        {
+          "field": "オ",
+          "answer": "192.168.0.98"
+        },
+        {
+          "field": "カ",
+          "answer": "8000"
+        }
+      ],
+      "設問2(4)": [
+        {
+          "field": "宛先IPアドレス",
+          "answer": "172.16.0.16"
+        },
+        {
+          "field": "宛先ポート番号",
+          "answer": "80"
+        }
+      ],
+      "設問3(1)": [
+        {
+          "field": "①",
+          "answer": "NAPT機能"
+        },
+        {
+          "field": "②",
+          "answer": "ポートフォワード機能"
+        }
+      ],
+      "設問3(2)": [
+        {
+          "field": "",
+          "answer": "複数のIPアドレスを設定し，IPアドレスごとに専用APを識別する仕組み"
+        }
+      ],
+      "設問4(1)": [
+        {
+          "field": "キ",
+          "answer": "エコー応答"
+        },
+        {
+          "field": "ク",
+          "answer": "SYN/ACK"
+        },
+        {
+          "field": "ケ",
+          "answer": "GET"
+        }
+      ],
+      "設問4(2)": [
+        {
+          "field": "",
+          "answer": "コンテナサーバa"
+        }
+      ],
+      "設問4(3)": [
+        {
+          "field": "",
+          "answer": "WebAPコンテナ（AP0a）"
+        }
+      ],
+      "設問5(1)": [
+        {
+          "field": "",
+          "answer": "APのFQDNとIPアドレスをPCのhostsファイルに記載する。"
+        }
+      ],
+      "設問5(2)": [
+        {
+          "field": "",
+          "answer": "APサーバに対するPCからのアクセスがなくなっていることを確認する。"
+        }
+      ],
+      "設問5(3)": [
+        {
+          "field": "",
+          "answer": "キャッシュDNSサーバのDNSキャッシュを保持する時間が短くなる。"
+        }
+      ],
+      "設問5(4)": [
+        {
+          "field": "①",
+          "answer": "WebAPコンテナ2台が正しく構築されたことを確認するため"
+        },
+        {
+          "field": "②",
+          "answer": "共用リバースプロキシの設定が正しく行われたことを確認するため"
+        }
+      ]
+    }
+  },
+  "ask": {
+    "text": "本文と図表の条件に沿って、各設問に答えてください。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "q2.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。仮想サーバとコンテナ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "仮想化技術の導入に関する次の記述を読んで、設問1から5に答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ユー社は社員 3、000 人の総合商社である。ユー社では多くの商材を取り扱っており、商材ごとに様々なアプリケーションシステム、以下、AP という、を構築している。AP は個別の物理サーバ、以下、AP サーバという、上で動作している。ユー社の事業拡大に伴って AP の数が増えており、主管部署であるシステム開発部はサーバの台数を減らすなど運用改善をしたいと考えていた。そこで、システム開発部では、仮想化技術を用いてサーバの台数を減らすことにし、アールさんを担当者として任命した。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q2.05",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "現在の ユー社ネットワーク構成を図1に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.06",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "図1 現在の ユー社ネットワーク構成、抜粋、インターネットに ユー社のルータが接続し、ルータの下に エフダブリュー がある。エフダブリュー は ディーエムゼット の エル2スイッチ、PC セグメントの エル3スイッチ、サーバセグメントの エル2スイッチ に接続している。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.07",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "ディーエムゼット、破線の枠、では、エル2スイッチ にコンテンツ ディーエヌエス サーバ、キャッシュ ディーエヌエス サーバ、プロキシサーバが接続している。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.08",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "現在の ユー社ネットワーク構成の概要を次に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.09",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "ディーエムゼット、サーバセグメント、PC セグメントにはプライベート アイピー アドレスを付与している。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.10",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "キャッシュ ディーエヌエス サーバは、社員が利用する PC やサーバからの問合せを受け、ほかの ディーエヌエス サーバへ問い合わせた結果、得られた情報を応答する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.11",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "コンテンツ ディーエヌエス サーバは、PC やサーバのホスト名などを管理し、PC やサーバなどに関する情報を応答する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.12",
+      "role": "condition",
+      "source_ref": "conditions[6]",
+      "say": "プロキシサーバは、PC からインターネット向けの エイチティーティーピー 通信及び エイチティーティーピーエス、エイチティーティーピー over ティーエルエス、通信をそれぞれ中継する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.13",
+      "role": "condition",
+      "source_ref": "conditions[7]",
+      "say": "AP は、共用 DB サーバにデータを保管している。共用 DB サーバは、事業拡大に必要な容量と性能を確保している。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.14",
+      "role": "condition",
+      "source_ref": "conditions[8]",
+      "say": "AP ごとに2台の AP サーバで冗長構成としている。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.15",
+      "role": "condition",
+      "source_ref": "conditions[9]",
+      "say": "AP サーバ上で動作する多くの AP は、エイチティーティーピー 通信を利用して PC からアクセスされる AP、以下、WebAP という、であるが、ティーシーピー割るアイピー を使った独自のプロトコルを利用して PC からアクセスされる AP、以下、専用 AP という、もある。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.16",
+      "role": "condition",
+      "source_ref": "conditions[10]",
+      "say": "監視サーバは、ディーエムゼット やサーバセグメントにあるサーバの監視を行っている。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.17",
+      "role": "condition",
+      "source_ref": "conditions[11]",
+      "say": "サーバ仮想化技術を利用した AP の構成。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.18",
+      "role": "condition",
+      "source_ref": "conditions[12]",
+      "say": "アールさんは、WebAP と専用 AP の2種類の AP について、サーバ仮想化技術の利用を検討した。サーバ仮想化技術では、物理サーバ上で複数の仮想的なサーバを動作させることができる。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.19",
+      "role": "condition",
+      "source_ref": "conditions[13]",
+      "say": "アールさんが考えたサーバ仮想化技術を利用した AP の構成を図2に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.20",
+      "role": "figure_overview",
+      "source_ref": "figure2",
+      "say": "図2 サーバ仮想化技術を利用した AP の構成。サーバセグメント、破線の枠、の中で、共用 DB サーバが エル2スイッチ に接続している。エル2スイッチ にはホストサーバ エー とホストサーバ b、ほかにも複数、が、それぞれの NIC で接続している。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.21",
+      "role": "figure_overview",
+      "source_ref": "figure2",
+      "say": "各ホストサーバの中では、NIC に仮想 SW が接続し、仮想 SW に複数の AP 仮想サーバの仮想 NIC が接続している。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.22",
+      "role": "condition",
+      "source_ref": "conditions[14]",
+      "say": "ホストサーバでは、サーバ仮想化を実現するためのソフトウェアである 空欄ア が動作する。ホストサーバは仮想 SW をもち、NIC を経由して エル2スイッチ と接続する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.23",
+      "role": "condition",
+      "source_ref": "conditions[15]",
+      "say": "AP 仮想サーバは、ホストサーバ上で動作する仮想サーバとして構成する。AP 仮想サーバの仮想 NIC は仮想 SW と接続する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.24",
+      "role": "condition",
+      "source_ref": "conditions[16]",
+      "say": "一つの AP は2台の AP 仮想サーバで構成する。2台の AP 仮想サーバでは、冗長構成をとるために ブイアールアールピー バージョン3を動作させる。サーバセグメントでは複数の AP が動作するので、ブイアールアールピー の識別子として AP ごとに異なる 空欄イ を割り当てる。丸1、可用性を確保するために、ブイアールアールピー を構成する2台の AP 仮想サーバは、異なるホストサーバに収容するように設計する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q2.25",
+      "role": "condition",
+      "source_ref": "conditions[17]",
+      "say": "ブイアールアールピー の規格では、最大 空欄ウ 組の仮想ルータを構成することができる。また、丸2、マスタとして動作している AP 仮想サーバが停止すると、バックアップとして動作している AP 仮想サーバがマスタに切り替わる。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.26",
+      "role": "condition",
+      "source_ref": "conditions[18]",
+      "say": "一例として、AP 仮想サーバ、AP0a、と AP 仮想サーバ、AP0b、とで構成される、AP 名が AP0 の アイピー アドレス割当表を表1に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.27",
+      "role": "figure_overview",
+      "source_ref": "figure3",
+      "say": "表1 AP0 の アイピー アドレス割当表。割当対象と アイピー アドレスの表。AP0a と AP0b の ブイアールアールピー 仮想ルータ、192ドット168ドット0ドット16、先頭22ビットがネットワーク部分。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.28",
+      "role": "figure_overview",
+      "source_ref": "figure3",
+      "say": "AP0a の仮想 NIC、192ドット168ドット0ドット17、先頭22ビットがネットワーク部分。AP0b の仮想 NIC、192ドット168ドット0ドット18、先頭22ビットがネットワーク部分。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.29",
+      "role": "condition",
+      "source_ref": "conditions[19]",
+      "say": "AP ごとに、AP 仮想サーバの仮想 NIC で利用する二つの アイピー アドレスと ブイアールアールピー 仮想ルータで利用する仮想 アイピー アドレスの計三つの アイピー アドレスの割当てと、一つの エフキューディーエヌ の割当てを行う。AP ごとに、コンテンツ ディーエヌエス サーバにリソースレコードの一つである 空欄エ レコードとして ブイアールアールピー で利用する仮想 アイピー アドレスを登録し、エフキューディーエヌ と アイピー アドレスの紐付けを定義する。PC にインストールされている ウェブ ブラウザ及び専用クライアントソフトウェアは、ディーエヌエス の 空欄エ レコードを参照して接続する AP の アイピー アドレスを決定する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q2.30",
+      "role": "condition",
+      "source_ref": "conditions[20]",
+      "say": "コンテナ仮想化技術を利用した WebAP の構成。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.31",
+      "role": "condition",
+      "source_ref": "conditions[21]",
+      "say": "次に、アールさんはコンテナ仮想化技術の利用を検討した。WebAP と専用 AP に分け、まずは WebAP について利用を検討した。コンテナ仮想化技術では、ある OS 上で仮想的に分離された複数のアプリケーションプログラム実行環境を用意し、複数の AP を動作させることができる。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.32",
+      "role": "condition",
+      "source_ref": "conditions[22]",
+      "say": "アールさんが考えた、コンテナ仮想化技術を利用した WebAP、以下、WebAP コンテナという、の構成を図3に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.33",
+      "role": "figure_overview",
+      "source_ref": "figure4",
+      "say": "図3 WebAP コンテナの構成。サーバセグメント、破線の枠、の中で、共用リバースプロキシと共用 DB サーバが エル2スイッチ に接続している。エル2スイッチ にはコンテナサーバ エー とコンテナサーバ b、ほかにも複数、が、それぞれの NIC で接続している。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.34",
+      "role": "figure_overview",
+      "source_ref": "figure4",
+      "say": "各コンテナサーバの中では、NIC に仮想ルータが接続し、仮想ルータの下に仮想ブリッジがあり、仮想ブリッジに複数の WebAP コンテナの仮想 NIC が接続している。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.35",
+      "role": "condition",
+      "source_ref": "conditions[23]",
+      "say": "コンテナサーバでは、コンテナ仮想化技術を実現するためのソフトウェアが動作する。コンテナサーバは仮想ブリッジ、仮想ルータをもち、NIC を経由して エル2スイッチ と接続する。WebAP コンテナの仮想 NIC は仮想ブリッジと接続する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.36",
+      "role": "condition",
+      "source_ref": "conditions[24]",
+      "say": "WebAP コンテナは、仮想ルータの上で動作する エヌエーピーティー 機能と ティーシーピー や ユーディーピー のポートフォワード機能を利用して、PC や共用 DB サーバなどといった外部のホストと通信する。コンテナサーバ内の仮想ブリッジセグメントには、新たに アイピー アドレスを付与する必要があるので、プライベート アイピー アドレスの未使用空間から割り当てる。また、丸3、複数ある全ての仮想ブリッジセグメントには、同じ アイピー アドレスを割り当てる。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q2.37",
+      "role": "condition",
+      "source_ref": "conditions[25]",
+      "say": "WebAP コンテナには、AP ごとに一つの エフキューディーエヌ を割り当て、コンテンツ ディーエヌエス サーバに登録する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.38",
+      "role": "condition",
+      "source_ref": "conditions[26]",
+      "say": "WebAP コンテナでは、AP の可用性を確保するために、共用リバースプロキシを新たに構築して利用する。共用リバースプロキシは負荷分散機能をもつ エイチティーティーピー リバースプロキシとして動作し、クライアントからの エイチティーティーピー リクエストを受け、丸4、ヘッダフィールド情報から WebAP を識別し、WebAP が動作する WebAP コンテナへ エイチティーティーピー リクエストを振り分ける。振り分け先である WebAP コンテナは複数指定することができる。振り分け先を増やすことによって、WebAP の処理能力を向上させることができ、また、個々の WebAP コンテナの処理量を減らして負荷を軽減できる。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q2.39",
+      "role": "condition",
+      "source_ref": "conditions[27]",
+      "say": "共用リバースプロキシ、コンテナサーバには、サーバセグメントの未使用のプライベート アイピー アドレスを割り当てる。共用リバースプロキシ、コンテナサーバの アイピー アドレス割当表を表2に、コンテナサーバ エー で動作する仮想ブリッジセグメント エー の アイピー アドレス割当表を表3に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q2.40",
+      "role": "figure_overview",
+      "source_ref": "figure5",
+      "say": "表2 共用リバースプロキシ、コンテナサーバの アイピー アドレス割当表、抜粋、割当対象と アイピー アドレスの表。共用リバースプロキシ、192ドット168ドット0ドット98、先頭22ビットがネットワーク部分。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.41",
+      "role": "figure_overview",
+      "source_ref": "figure5",
+      "say": "コンテナサーバ a、192ドット168ドット0ドット112、先頭22ビットがネットワーク部分。コンテナサーバ b、192ドット168ドット0ドット113、先頭22ビットがネットワーク部分。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.42",
+      "role": "figure_overview",
+      "source_ref": "figure6",
+      "say": "表3 仮想ブリッジセグメント エー の アイピー アドレス割当表、抜粋、割当対象と アイピー アドレスの表。仮想ルータ、172ドット16ドット0ドット1、先頭24ビットがネットワーク部分。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.43",
+      "role": "figure_overview",
+      "source_ref": "figure6",
+      "say": "WebAP コンテナ、AP0a、172ドット16ドット0ドット16、先頭24ビットがネットワーク部分。WebAP コンテナ、AP1a、172ドット16ドット0ドット17、先頭24ビットがネットワーク部分。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.44",
+      "role": "condition",
+      "source_ref": "conditions[28]",
+      "say": "共用リバースプロキシは、振り分け先である WebAP コンテナが正常に稼働しているかどうかを確認するためにヘルスチェックを行う。ヘルスチェックの結果、正常な WebAP コンテナは振り分け先として利用され、異常がある WebAP コンテナは振り分け先から外される。振り分けルールの例を表4に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q2.45",
+      "role": "figure_overview",
+      "source_ref": "figure7",
+      "say": "表4 振り分けルールの例、抜粋、列は AP 名、設問のため省略、WebAP コンテナ名、振り分け先。AP0 の行、設問のため省略、の列は ap0ドットuハイフンshaドットcom、WebAP コンテナ AP0a の振り分け先は 192ドット168ドット0ドット112、8000、AP0b の振り分け先は 192ドット168ドット0ドット113、8000。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.46",
+      "role": "figure_overview",
+      "source_ref": "figure7",
+      "say": "AP1 の行、設問のため省略、の列は ap1ドットuハイフンshaドットcom、WebAP コンテナ AP1a の振り分け先は 192ドット168ドット0ドット112、8001、AP1b の振り分け先は 192ドット168ドット0ドット113、8001。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.47",
+      "role": "condition",
+      "source_ref": "conditions[29]",
+      "say": "PC が、表4中の AP0 と行う通信の例を次に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.48",
+      "role": "condition",
+      "source_ref": "conditions[30]",
+      "say": "1番、PC の ウェブ ブラウザは、エイチティーティーピー、コロン、スラッシュ2つ、ap0ドットuハイフンshaドットcom、スラッシュ、へのアクセスを開始する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.49",
+      "role": "condition",
+      "source_ref": "conditions[31]",
+      "say": "2番、PC は ディーエヌエス を参照して、ap0ドットuハイフンshaドットcom の接続先 アイピー アドレスとして 空欄オ を取得する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.50",
+      "role": "condition",
+      "source_ref": "conditions[32]",
+      "say": "3番、PC は宛先 アイピー アドレスが 空欄オ、宛先ポート番号が 80 番宛てへ通信を開始する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.51",
+      "role": "condition",
+      "source_ref": "conditions[33]",
+      "say": "4番、PC からのリクエストを受けた共用リバースプロキシは振り分けルールに従って振り分け先を決定する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.52",
+      "role": "condition",
+      "source_ref": "conditions[34]",
+      "say": "5番、共用リバースプロキシは宛先 アイピー アドレスが 192ドット168ドット0ドット112、宛先ポート番号が 空欄カ 番宛てへ通信を開始する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.53",
+      "role": "condition",
+      "source_ref": "conditions[35]",
+      "say": "6番、仮想ルータは宛先 アイピー アドレスが 192ドット168ドット0ドット112、宛先ポート番号が 空欄カ 番宛てへの通信について、丸5、ポートフォワードの処理によって宛先 アイピー アドレスと宛先ポート番号を変換する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.54",
+      "role": "condition",
+      "source_ref": "conditions[36]",
+      "say": "7番、WebAP コンテナ AP0a はコンテンツ要求を受け付け、対応するコンテンツを応答する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.55",
+      "role": "condition",
+      "source_ref": "conditions[37]",
+      "say": "8番、共用リバースプロキシはコンテンツ応答を受け、PC に対応するコンテンツを応答する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.56",
+      "role": "condition",
+      "source_ref": "conditions[38]",
+      "say": "9番、PC はコンテンツ応答を受ける。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.57",
+      "role": "condition",
+      "source_ref": "conditions[39]",
+      "say": "WebAP コンテナである AP0a と AP1a に対する PC からの エイチティーティーピー 接続要求パケットの例を図4に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.58",
+      "role": "figure_overview",
+      "source_ref": "figure8",
+      "say": "図4 AP0a と AP1a に対する PC からの エイチティーティーピー 接続要求パケットの例。左側の図、2台の PC から共用リバースプロキシへ矢印があり、その区間が、i、共用リバースプロキシから仮想ルータへの矢印の区間が、ii。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.59",
+      "role": "figure_overview",
+      "source_ref": "figure8",
+      "say": "仮想ルータから WebAP コンテナ、AP0a、と WebAP コンテナ、AP1a、への矢印の区間が、iii。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.60",
+      "role": "condition",
+      "source_ref": "conditions[40]",
+      "say": "コンテナ仮想化技術を利用した専用 AP の構成。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.61",
+      "role": "condition",
+      "source_ref": "conditions[41]",
+      "say": "アールさんは、専用 AP は ティーシーピー割るアイピー を使った独自のプロトコルを利用するので、エイチティーティーピー 通信を利用する WebAP と比較して、通信の仕方に不明な点が多いと感じた。そこで、コンテナ仮想化技術を導入した際の懸念点について上司の オー課長に相談した。次は、コンテナ仮想化技術を利用した専用 AP、以下、専用 AP コンテナという、に関する、アールさんと オー課長の会話である。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q2.62",
+      "role": "condition",
+      "source_ref": "conditions[42]",
+      "say": "アールさん、専用 AP ですが、AP サーバ上で動作する専用 AP と同じように、専用 AP コンテナとして動作させることができたとしても、丸6、PC や共用 DB サーバなどといった外部のホストとの通信の際に、仮想ルータのネットワーク機能を使用しても専用 AP が正常に動作することを確認する必要があると考えています。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q2.63",
+      "role": "condition",
+      "source_ref": "conditions[43]",
+      "say": "オー課長、そうですね。専用 AP は AP ごとに通信の仕方が違う可能性があります。AP サーバと専用 AP コンテナの構成の違いによる影響を受けないことを確認する必要がありますね。それと、丸7、同じポート番号を使用する専用 AP が幾つかあるので、これらの専用 AP に対応できる負荷分散機能をもつ製品が必要になります。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q2.64",
+      "role": "condition",
+      "source_ref": "conditions[44]",
+      "say": "アールさん、分かりました。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.65",
+      "role": "condition",
+      "source_ref": "conditions[45]",
+      "say": "アールさんは専用 AP で利用可能な負荷分散機能をもつ製品の調査をし、WebAP と併せて検討結果を取りまとめ、オー課長に報告した。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.66",
+      "role": "condition",
+      "source_ref": "conditions[46]",
+      "say": "アールさんが、サーバの台数を減らすなど運用改善のために検討したまとめを次に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.67",
+      "role": "condition",
+      "source_ref": "conditions[47]",
+      "say": "第一に、リソースの無駄が少ないことやアプリケーションプログラムの起動に要する時間を短くできる特長を生かすために、コンテナ仮想化技術の利用を進め、順次移行する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.68",
+      "role": "condition",
+      "source_ref": "conditions[48]",
+      "say": "第二に、コンテナ仮想化技術の利用が適さない AP については、サーバ仮想化技術の利用を進め、順次移行する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.69",
+      "role": "condition",
+      "source_ref": "conditions[49]",
+      "say": "第三に、移行が完了したら AP サーバは廃止する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.70",
+      "role": "condition",
+      "source_ref": "conditions[50]",
+      "say": "監視の検討。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.71",
+      "role": "condition",
+      "source_ref": "conditions[51]",
+      "say": "次に、アールさんが考えた、監視サーバによる図3中の機器の監視方法を表5に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.72",
+      "role": "figure_overview",
+      "source_ref": "figure9",
+      "say": "表5 図3中の機器の監視方法、抜粋、列は項番、監視種別、監視対象、設定値。ピング 監視、項番1 共用リバースプロキシ 192ドット168ドット0ドット98、項番2 コンテナサーバ エー 192ドット168ドット0ドット112、項番3 コンテナサーバ ビー 192ドット168ドット0ドット113。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.73",
+      "role": "figure_overview",
+      "source_ref": "figure9",
+      "say": "ティーシーピー 接続監視、項番4 WebAP コンテナ、AP0a、192ドット168ドット0ドット112、8000、項番5 WebAP コンテナ、AP0b、192ドット168ドット0ドット113、8000。ユーアールエル 接続監視、項番6 共用リバースプロキシ エイチティーティーピー、コロン、スラッシュ2つ、ap0ドットuハイフンshaドットcom、80、スラッシュ、indexドットhtml、項番7 WebAP コンテナ、AP0a、エイチティーティーピー、コロン、スラッシュ2つ、192ドット168ドット0ドット112、8000、スラッシュ、indexドットhtml、項番8 WebAP コンテナ、AP0b、エイチティーティーピー、コロン、スラッシュ2つ、192ドット168ドット0ドット113、8000、スラッシュ、indexドットhtml。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.74",
+      "role": "condition",
+      "source_ref": "conditions[52]",
+      "say": "監視サーバは3種類の監視を行うことができる。ピング 監視は、監視サーバが監視対象の機器に対して アイシーエムピー のエコー要求を送信し、一定時間以内に 空欄キ を受信するかどうかで、アイピー パケットの到達性があるかどうかを確認する。ティーシーピー 接続監視では、監視サーバが監視対象の機器に対して SYN パケットを送信し、一定時間以内に 空欄ク パケットを受信するかどうかで、ティーシーピー で通信ができるかどうかを確認する。ユーアールエル 接続監視では、監視サーバが監視対象の機器に対して エイチティーティーピー 空欄ケ メソッドでリソースを要求し、一定時間以内にリソースを取得できるかどうかで エイチティーティーピー サーバが正常稼働しているかどうかを確認する。ピング 監視で WebAP コンテナの稼働状態を監視することはできない。丸8、表5のように複数の監視を組み合わせることによって、監視サーバによる障害検知時に、監視対象の状態を推測することができる。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q2.75",
+      "role": "condition",
+      "source_ref": "conditions[53]",
+      "say": "移行手順の検討。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.76",
+      "role": "condition",
+      "source_ref": "conditions[54]",
+      "say": "アールさんは、コンテナ仮想化技術を利用した WebAP の移行手順を検討した。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.77",
+      "role": "condition",
+      "source_ref": "conditions[55]",
+      "say": "2台の AP サーバで構成する AP0 を、WebAP コンテナ、AP0a、と WebAP コンテナ、AP0b、へ移行することを例として、WebAP の移行途中の構成を図5に、WebAP の移行手順を表6に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.78",
+      "role": "figure_overview",
+      "source_ref": "figure10",
+      "say": "図5 WebAP の移行途中の構成、抜粋、共用リバースプロキシと共用 DB サーバが エル2スイッチ に接続している。エル2スイッチ には2台の AP サーバと、コンテナサーバ a、コンテナサーバ ビー の NIC が接続している。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.79",
+      "role": "figure_overview",
+      "source_ref": "figure10",
+      "say": "コンテナサーバ エー の中では、NIC、仮想ルータ、仮想ブリッジ、WebAP コンテナ、AP0a、の仮想 NIC の順に接続している。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.80",
+      "role": "figure_overview",
+      "source_ref": "figure11",
+      "say": "表6 WebAP の移行手順。列は項番、概要、内容。項番1 WebAP コンテナの構築、コンテナサーバ上に WebAP コンテナを構築する。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.81",
+      "role": "figure_overview",
+      "source_ref": "figure11",
+      "say": "項番2 共用リバースプロキシの設定、WebAP コンテナに合わせて振り分けルールの設定を行う。項番3 WebAP コンテナ監視登録、監視サーバに WebAP コンテナの監視を登録する。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.82",
+      "role": "figure_overview",
+      "source_ref": "figure11",
+      "say": "項番4 動作確認、丸9、テスト用の PC を用いて動作確認を行う。この内容に下線丸9、が付いている、項番5 ディーエヌエス 切替え、ディーエヌエス レコードを書き換え、AP サーバから WebAP コンテナへ切り替える。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.83",
+      "role": "figure_overview",
+      "source_ref": "figure11",
+      "say": "項番6 AP サーバ監視削除、監視サーバから AP サーバの監視を削除する。項番7 AP サーバの停止、丸10、停止して問題ないことを確認した後に AP サーバを停止する。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.84",
+      "role": "figure_overview",
+      "source_ref": "figure11",
+      "say": "この内容に下線丸10、が付いている。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.85",
+      "role": "condition",
+      "source_ref": "conditions[56]",
+      "say": "アールさんは表6の WebAP の移行手順を オー課長に報告した。次は、WebAP の移行手順に関する、オー課長と アールさんの会話である。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.86",
+      "role": "condition",
+      "source_ref": "conditions[57]",
+      "say": "オー課長、今回の移行は AP サーバと WebAP コンテナを並行稼働させて ディーエヌエス レコードの書換えによって切り替えるのだね。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.87",
+      "role": "condition",
+      "source_ref": "conditions[58]",
+      "say": "アールさん、そうです。同じ動作をするので、ディーエヌエス レコードの書換えが反映されるまでの並行稼働期間中、AP サーバと WebAP コンテナ、どちらにアクセスが行われても問題ありません。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.88",
+      "role": "condition",
+      "source_ref": "conditions[59]",
+      "say": "オー課長、分かりました。並行稼働期間を短くするために ディーエヌエス 切替えの事前準備は何があるかな。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.89",
+      "role": "condition",
+      "source_ref": "conditions[60]",
+      "say": "アールさん、はい。丸11、あらかじめ、ディーエヌエス の ティーティーエル を短くしておく方が良いですね。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.90",
+      "role": "condition",
+      "source_ref": "conditions[61]",
+      "say": "オー課長、そうですね。移行手順に記載をお願いします。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.91",
+      "role": "condition",
+      "source_ref": "conditions[62]",
+      "say": "アールさん、分かりました。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.92",
+      "role": "condition",
+      "source_ref": "conditions[63]",
+      "say": "オー課長、動作確認はどのようなことを行うか詳しく教えてください。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.93",
+      "role": "condition",
+      "source_ref": "conditions[64]",
+      "say": "アールさん、はい。WebAP コンテナ2台で構成する場合は、丸12、次の3パターンそれぞれで AP の動作確認を行います。一つ目は、全ての WebAP コンテナが正常に動作している場合、二つ目は、2台のうち1台目だけ WebAP コンテナが停止している場合、最後は、2台目だけ WebAP コンテナが停止している場合です。また、障害検知の結果から、正しく監視登録されたことの確認も行います。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q2.94",
+      "role": "condition",
+      "source_ref": "conditions[65]",
+      "say": "オー課長、分かりました。良さそうですね。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.95",
+      "role": "condition",
+      "source_ref": "conditions[66]",
+      "say": "AP を、仮想化技術を利用したコンテナサーバやホストサーバに移行することによって期待どおりにサーバの台数を減らせる目途が立ち、システム開発部では仮想化技術の導入プロジェクトを開始した。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.96",
+      "role": "condition",
+      "source_ref": "conditions[67]",
+      "say": "設問1の1。本文中の 空欄ア から 空欄エ に入れる適切な字句又は数値を答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.97",
+      "role": "condition",
+      "source_ref": "conditions[68]",
+      "say": "設問1の2。本文中の下線丸1、について、2台の AP 仮想サーバを同じホストサーバに収容した場合に起きる問題を可用性確保の観点から 40 字以内で述べよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.98",
+      "role": "condition",
+      "source_ref": "conditions[69]",
+      "say": "設問1の3。本文中の下線丸2、について、マスタが停止したとバックアップが判定する条件を 50 字以内で述べよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.99",
+      "role": "condition",
+      "source_ref": "conditions[70]",
+      "say": "設問2の1。本文中の下線丸3、について、複数ある全ての仮想ブリッジセグメントで同じ アイピー アドレスを利用して問題ない理由を 40 字以内で述べよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.100",
+      "role": "condition",
+      "source_ref": "conditions[71]",
+      "say": "設問2の2。本文中の下線丸4、について、共用リバースプロキシはどのヘッダフィールド情報から WebAP を識別するか。15 字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.101",
+      "role": "condition",
+      "source_ref": "conditions[72]",
+      "say": "設問2の3。本文中の 空欄オ に入れる適切な アイピー アドレス、及び 空欄カ に入れる適切なポート番号を答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.102",
+      "role": "condition",
+      "source_ref": "conditions[73]",
+      "say": "設問2の4。本文中の下線丸5、について、変換後の宛先 アイピー アドレスと宛先ポート番号を答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.103",
+      "role": "condition",
+      "source_ref": "conditions[74]",
+      "say": "設問3の1。本文中の下線丸6、について、専用 AP ごとに確認が必要な仮想ルータのネットワーク機能を二つ答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.104",
+      "role": "condition",
+      "source_ref": "conditions[75]",
+      "say": "設問3の2。本文中の下線丸7、について、どのような仕組みが必要か。40 字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.105",
+      "role": "condition",
+      "source_ref": "conditions[76]",
+      "say": "設問4の1。本文中の 空欄キ から 空欄ケ に入れる適切な字句を答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.106",
+      "role": "condition",
+      "source_ref": "conditions[77]",
+      "say": "設問4の2。本文中の下線丸8、について、表5中の項番2、項番4、項番7で障害検知し、それ以外は正常の場合、どこに障害が発生していると考えられるか。表5中の字句を用いて障害箇所を答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.107",
+      "role": "condition",
+      "source_ref": "conditions[78]",
+      "say": "設問4の3。本文中の下線丸8、について、表5中の項番4、項番7で障害検知し、それ以外は正常の場合、どこに障害が発生していると考えられるか。表5中の字句を用いて障害箇所を答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.108",
+      "role": "condition",
+      "source_ref": "conditions[79]",
+      "say": "設問5の1。表6中の下線丸9、について、WebAP コンテナで動作する AP の動作確認を行うために必要になる、テスト用の PC の設定内容を、ディーエヌエス 切替えに着目して 40 字以内で述べよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.109",
+      "role": "condition",
+      "source_ref": "conditions[80]",
+      "say": "設問5の2。表6中の下線丸10、について、AP サーバ停止前に確認する内容を 40 字以内で述べよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.110",
+      "role": "condition",
+      "source_ref": "conditions[81]",
+      "say": "設問5の3。本文中の下線丸11、について、ティーティーエル を短くすることによって何がどのように変化するか。40 字以内で述べよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.111",
+      "role": "condition",
+      "source_ref": "conditions[82]",
+      "say": "設問5の4。本文中の下線丸12、について、3パターンそれぞれで AP の動作確認を行う目的を二つ挙げ、それぞれ 35 字以内で述べよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.112",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "本文と図表の条件に沿って、各設問に答えてください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.113",
+      "role": "reveal",
+      "source_ref": "conditions[67]",
+      "say": "設問1の1の解答例。空欄アは、ハイパーバイザ。空欄イは、ブイアールアイディー。空欄ウは、255。空欄エは、エー。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.114",
+      "role": "reveal",
+      "source_ref": "conditions[68]",
+      "say": "設問1の2の解答例。ホストサーバが停止した場合、AP仮想サーバが2台とも停止する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.115",
+      "role": "reveal",
+      "source_ref": "conditions[69]",
+      "say": "設問1の3の解答例。バックアップが、ブイアールアールピーアドバタイズメントを決められた時間内に受信しなくなる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.116",
+      "role": "reason",
+      "source_ref": "conditions[67]",
+      "say": "設問1のポイントは、仮想化の故障範囲です。ハイパーバイザは、物理サーバの上に複数の仮想サーバを動かすソフトです。2台を同じ物理機に置くと、物理機が止まると両方が止まります。予備機は現用機の通知が来なくなったことから切替えを判断します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.117",
+      "role": "reveal",
+      "source_ref": "conditions[70]",
+      "say": "設問2の1の解答例。外部ではコンテナサーバに付与したアイピーアドレスが利用されることはないから。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.118",
+      "role": "reveal",
+      "source_ref": "conditions[71]",
+      "say": "設問2の2の解答例。ホストヘッダフィールド。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.119",
+      "role": "reveal",
+      "source_ref": "conditions[72]",
+      "say": "設問2の3の解答例。空欄オは、192ドット168ドット0ドット98。空欄カは、8000。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.120",
+      "role": "reveal",
+      "source_ref": "conditions[73]",
+      "say": "設問2の4の解答例。宛先アイピーアドレスは、172ドット16ドット0ドット16。宛先ポート番号は、80。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.121",
+      "role": "reason",
+      "source_ref": "conditions[70]",
+      "say": "設問2のポイントは、コンテナへの振り分けです。共用窓口の住所に接続しても、どのウェブアプリかはホストヘッダーで分かります。そこから振り分け先のコンテナとポートを選びます。外から見える住所と、中のコンテナに届いた時点の住所を分けて追います。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.122",
+      "role": "reveal",
+      "source_ref": "conditions[74]",
+      "say": "設問3の1の解答例。丸1は、エヌエーピーティー機能。丸2は、ポートフォワード機能。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.123",
+      "role": "reveal",
+      "source_ref": "conditions[75]",
+      "say": "設問3の2の解答例。複数のアイピーアドレスを設定し、アイピーアドレスごとに専用APを識別する仕組み。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.124",
+      "role": "reason",
+      "source_ref": "conditions[74]",
+      "say": "設問3のポイントは、専用アプリの宛先です。ナプトは住所とポート番号を書き換えます。ポートフォワードは転送先を指定します。専用アプリを、宛先アイピーアドレスごとに識別できる構成へ変えると、同じ窓口でも行き先を分けられます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.125",
+      "role": "reveal",
+      "source_ref": "conditions[76]",
+      "say": "設問4の1の解答例。空欄キは、エコー応答。空欄クは、シン、アック。空欄ケは、GET。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.126",
+      "role": "reveal",
+      "source_ref": "conditions[77]",
+      "say": "設問4の2の解答例。コンテナサーバa。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.127",
+      "role": "reveal",
+      "source_ref": "conditions[78]",
+      "say": "設問4の3の解答例。WebAPコンテナ、AP0a。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.128",
+      "role": "reason",
+      "source_ref": "conditions[76]",
+      "say": "設問4のポイントは、監視レベルです。ピングは相手の機器が応答するかを見ます。ティーシーピー接続は、ポートが応答するかを見ます。ゲットはウェブの中身を要求します。どこまで成功したかを比べると、サーバ本体の故障か、中のアプリの故障かを絞れます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.129",
+      "role": "reveal",
+      "source_ref": "conditions[79]",
+      "say": "設問5の1の解答例。APのエフキューディーエヌとアイピーアドレスをPCのhostsファイルに記載する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.130",
+      "role": "reveal",
+      "source_ref": "conditions[80]",
+      "say": "設問5の2の解答例。APサーバに対するPCからのアクセスがなくなっていることを確認する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.131",
+      "role": "reveal",
+      "source_ref": "conditions[81]",
+      "say": "設問5の3の解答例。キャッシュディーエヌエスサーバのディーエヌエスキャッシュを保持する時間が短くなる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.132",
+      "role": "reveal",
+      "source_ref": "conditions[82]",
+      "say": "設問5の4の解答例。丸1は、WebAPコンテナ2台が正しく構築されたことを確認するため。丸2は、共用リバースプロキシの設定が正しく行われたことを確認するため。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.133",
+      "role": "reason",
+      "source_ref": "conditions[79]",
+      "say": "設問5のポイントは、移行時の確認です。公開の接続先を変える前に、テスト端末だけの名前と住所の対応を書き換えて確認できます。切替え後も古い名前の結果が一時的に残るため、古いサーバへのアクセスがなくなってから停止します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.134",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "コンテナ移行では、名前が指す窓口と、その先のアプリを分けて確認し、切替え後まで監視します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/ipa-plan5-qb9/nw-2022h-pm2/question-page-13.webp",
+    "https://www.kakomon-ai.jp/questions/ipa-plan5-qb9/nw-2022h-pm2/question-page-14.webp",
+    "https://www.kakomon-ai.jp/questions/ipa-plan5-qb9/nw-2022h-pm2/question-page-15.webp",
+    "https://www.kakomon-ai.jp/questions/ipa-plan5-qb9/nw-2022h-pm2/question-page-16.webp",
+    "https://www.kakomon-ai.jp/questions/ipa-plan5-qb9/nw-2022h-pm2/question-page-17.webp",
+    "https://www.kakomon-ai.jp/questions/ipa-plan5-qb9/nw-2022h-pm2/question-page-18.webp",
+    "https://www.kakomon-ai.jp/questions/ipa-plan5-qb9/nw-2022h-pm2/question-page-19.webp",
+    "https://www.kakomon-ai.jp/questions/ipa-plan5-qb9/nw-2022h-pm2/question-page-20.webp",
+    "https://www.kakomon-ai.jp/questions/ipa-plan5-qb9/nw-2022h-pm2/question-page-21.webp",
+    "https://www.kakomon-ai.jp/questions/ipa-plan5-qb9/nw-2022h-pm2/question-page-22.webp",
+    "https://www.kakomon-ai.jp/questions/ipa-plan5-qb9/nw-2022h-pm2/question-page-23.webp",
+    "https://www.kakomon-ai.jp/questions/ipa-plan5-qb9/nw-2022h-pm2/question-page-24.webp"
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "caption": "図1 現在の U 社ネットワーク構成（抜粋）",
+      "source_note": "インターネットに U 社のルータが接続し，ルータの下に FW がある。FW は DMZ の L2SW，PC セグメントの L3SW，サーバセグメントの L2SW に接続している。DMZ（破線の枠）では，L2SW にコンテンツ DNS サーバ，キャッシュ DNS サーバ，プロキシサーバが接続している。PC セグメント（破線の枠）では，L3SW の下に複数の L2SW があり，それぞれに PC が接続している。サーバセグメント（破線の枠）では，L2SW に監視サーバ，共用 DB サーバ，複数の AP サーバが接続している。凡例：FW：ファイアウォール，L2SW：レイヤ2スイッチ，L3SW：レイヤ3スイッチ，DB：データベース。注記 ルータ，FW，L2SW，L3SW，コンテンツ DNS サーバ，キャッシュ DNS サーバ，プロキシサーバ，共用 DB サーバ，監視サーバは冗長構成であるが，図では省略している。"
+    },
+    {
+      "id": "figure2",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "caption": "図2 サーバ仮想化技術を利用した AP の構成",
+      "source_note": "サーバセグメント（破線の枠）の中で，共用 DB サーバが L2SW に接続している。L2SW にはホストサーバ a とホストサーバ b（ほかにも複数）が，それぞれの NIC で接続している。各ホストサーバの中では，NIC に仮想 SW が接続し，仮想 SW に複数の AP 仮想サーバの仮想 NIC が接続している。ホストサーバ a には AP 仮想サーバ（AP0a），AP 仮想サーバ（AP1a）などがあり，ホストサーバ b には AP 仮想サーバ（AP0b），AP 仮想サーバ（AP1b）などがある。凡例：AP 仮想サーバ：AP が動作する，仮想化技術を利用したサーバ，ホストサーバ：複数の AP 仮想サーバを収容する物理サーバ，仮想 SW：仮想 L2SW，NIC：ネットワークインタフェースカード。注記 （ ）内は AP 仮想サーバ名を示し，AP 名とその AP 仮想サーバが動作するホストサーバの識別子で構成する。一例として，AP0a は，AP 名が AP0 の AP が動作する，ホストサーバ a 上の AP 仮想サーバ名である。"
+    },
+    {
+      "id": "figure3",
+      "kind": "table",
+      "audio_mode": "full",
+      "caption": "表1 AP0 の IP アドレス割当表",
+      "source_note": "割当対象と IP アドレスの表。AP0a と AP0b の VRRP 仮想ルータ：192.168.0.16/22。AP0a の仮想 NIC：192.168.0.17/22。AP0b の仮想 NIC：192.168.0.18/22。"
+    },
+    {
+      "id": "figure4",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "caption": "図3 WebAP コンテナの構成",
+      "source_note": "サーバセグメント（破線の枠）の中で，共用リバースプロキシと共用 DB サーバが L2SW に接続している。L2SW にはコンテナサーバ a とコンテナサーバ b（ほかにも複数）が，それぞれの NIC で接続している。各コンテナサーバの中では，NIC に仮想ルータが接続し，仮想ルータの下に仮想ブリッジがあり，仮想ブリッジに複数の WebAP コンテナの仮想 NIC が接続している。仮想ルータはサーバセグメントの枠と仮想ブリッジセグメントの枠の両方にまたがっている。コンテナサーバ a の仮想ブリッジセグメント a には WebAP コンテナ（AP0a），WebAP コンテナ（AP1a）などがあり，コンテナサーバ b の仮想ブリッジセグメント b には WebAP コンテナ（AP0b），WebAP コンテナ（AP1b）などがある。注記1 共用リバースプロキシは冗長構成であるが，図では省略している。注記2 （ ）内は WebAP コンテナ名を示し，AP 名とその WebAP コンテナが動作するコンテナサーバの識別子で構成する。一例として，AP0a は，AP 名が AP0 の AP が動作する，コンテナサーバ a 上の WebAP コンテナ名である。"
+    },
+    {
+      "id": "figure5",
+      "kind": "table",
+      "audio_mode": "full",
+      "caption": "表2 共用リバースプロキシ，コンテナサーバの IP アドレス割当表（抜粋）",
+      "source_note": "割当対象と IP アドレスの表。共用リバースプロキシ：192.168.0.98/22。コンテナサーバ a：192.168.0.112/22。コンテナサーバ b：192.168.0.113/22。"
+    },
+    {
+      "id": "figure6",
+      "kind": "table",
+      "audio_mode": "full",
+      "caption": "表3 仮想ブリッジセグメント a の IP アドレス割当表（抜粋）",
+      "source_note": "割当対象と IP アドレスの表。仮想ルータ：172.16.0.1/24。WebAP コンテナ（AP0a）：172.16.0.16/24。WebAP コンテナ（AP1a）：172.16.0.17/24。"
+    },
+    {
+      "id": "figure7",
+      "kind": "table",
+      "audio_mode": "full",
+      "caption": "表4 振り分けルールの例（抜粋）",
+      "source_note": "列は AP 名，（設問のため省略），WebAP コンテナ名，振り分け先。AP0 の行：（設問のため省略）の列は ap0.u-sha.com，WebAP コンテナ AP0a の振り分け先は 192.168.0.112:8000，AP0b の振り分け先は 192.168.0.113:8000。AP1 の行：（設問のため省略）の列は ap1.u-sha.com，WebAP コンテナ AP1a の振り分け先は 192.168.0.112:8001，AP1b の振り分け先は 192.168.0.113:8001。"
+    },
+    {
+      "id": "figure8",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "caption": "図4 AP0a と AP1a に対する PC からの HTTP 接続要求パケットの例",
+      "source_note": "左側の図：2台の PC から共用リバースプロキシへ矢印があり，その区間が (ⅰ)。共用リバースプロキシから仮想ルータへの矢印の区間が (ⅱ)。仮想ルータから WebAP コンテナ（AP0a）と WebAP コンテナ（AP1a）への矢印の区間が (ⅲ)。注記 矢印は，通信の方向を示す。右側の表（列は送信元 IP アドレス，送信元ポート番号，宛先 IP アドレス，宛先ポート番号）。(ⅰ) の箇所で通信が確認できる HTTP 接続要求パケット：192.168.145.68，30472，192.168.0.98，80／192.168.145.154，31293，192.168.0.98，80。(ⅱ) の箇所で通信が確認できる HTTP 接続要求パケット：192.168.0.98，54382，192.168.0.112，8000／192.168.0.98，34953，192.168.0.112，8001。(ⅲ) の箇所で通信が確認できる HTTP 接続要求パケット：192.168.0.98，54382，172.16.0.16，80／192.168.0.98，34953，172.16.0.17，80。"
+    },
+    {
+      "id": "figure9",
+      "kind": "table",
+      "audio_mode": "full",
+      "caption": "表5 図3中の機器の監視方法（抜粋）",
+      "source_note": "列は項番，監視種別，監視対象，設定値。ping 監視：項番1 共用リバースプロキシ 192.168.0.98，項番2 コンテナサーバ a 192.168.0.112，項番3 コンテナサーバ b 192.168.0.113。TCP 接続監視：項番4 WebAP コンテナ（AP0a） 192.168.0.112:8000，項番5 WebAP コンテナ（AP0b） 192.168.0.113:8000。URL 接続監視：項番6 共用リバースプロキシ http://ap0.u-sha.com:80/index.html，項番7 WebAP コンテナ（AP0a） http://192.168.0.112:8000/index.html，項番8 WebAP コンテナ（AP0b） http://192.168.0.113:8000/index.html。"
+    },
+    {
+      "id": "figure10",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "caption": "図5 WebAP の移行途中の構成（抜粋）",
+      "source_note": "共用リバースプロキシと共用 DB サーバが L2SW に接続している。L2SW には2台の AP サーバと，コンテナサーバ a，コンテナサーバ b の NIC が接続している。コンテナサーバ a の中では，NIC，仮想ルータ，仮想ブリッジ，WebAP コンテナ（AP0a）の仮想 NIC の順に接続している。コンテナサーバ b の中も同じで，NIC，仮想ルータ，仮想ブリッジ，WebAP コンテナ（AP0b）の仮想 NIC の順に接続している。"
+    },
+    {
+      "id": "figure11",
+      "kind": "table",
+      "audio_mode": "full",
+      "caption": "表6 WebAP の移行手順",
+      "source_note": "列は項番，概要，内容。項番1 WebAP コンテナの構築：コンテナサーバ上に WebAP コンテナを構築する。項番2 共用リバースプロキシの設定：WebAP コンテナに合わせて振り分けルールの設定を行う。項番3 WebAP コンテナ監視登録：監視サーバに WebAP コンテナの監視を登録する。項番4 動作確認：⑨テスト用の PC を用いて動作確認を行う。（この内容に下線⑨が付いている）項番5 DNS 切替え：DNS レコードを書き換え，AP サーバから WebAP コンテナへ切り替える。項番6 AP サーバ監視削除：監視サーバから AP サーバの監視を削除する。項番7 AP サーバの停止：⑩停止して問題ないことを確認した後に AP サーバを停止する。（この内容に下線⑩が付いている）"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q2.116",
+      "kind": "table",
+      "title": "仮想化の故障範囲",
+      "rows": [
+        [
+          "設問1",
+          "仮想化の故障範囲"
+        ],
+        [
+          "設問1(1)",
+          "ハイパーバイザ、VRID、255、A"
+        ]
+      ]
+    },
+    {
+      "after_segment": "q2.121",
+      "kind": "table",
+      "title": "コンテナへの振り分け",
+      "rows": [
+        [
+          "設問2",
+          "コンテナへの振り分け"
+        ],
+        [
+          "設問2(2)",
+          "ホストヘッダフィールド"
+        ],
+        [
+          "設問2(3)",
+          "192.168.0.98、8000"
+        ]
+      ]
+    },
+    {
+      "after_segment": "q2.124",
+      "kind": "table",
+      "title": "専用アプリの宛先",
+      "rows": [
+        [
+          "設問3",
+          "専用アプリの宛先"
+        ],
+        [
+          "設問3(1)",
+          "NAPT機能、ポートフォワード機能"
+        ]
+      ]
+    },
+    {
+      "after_segment": "q2.128",
+      "kind": "table",
+      "title": "監視レベル",
+      "rows": [
+        [
+          "設問4",
+          "監視レベル"
+        ],
+        [
+          "設問4(1)",
+          "エコー応答、SYN/ACK、GET"
+        ],
+        [
+          "設問4(2)",
+          "コンテナサーバa"
+        ],
+        [
+          "設問4(3)",
+          "WebAPコンテナ（AP0a）"
+        ]
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "各小問の解答例・解答の要点と採点上の扱い",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_nw_pm2_ans.pdf"
+    }
+  ]
+}

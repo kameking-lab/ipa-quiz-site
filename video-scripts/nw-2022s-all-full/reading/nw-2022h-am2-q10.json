@@ -1,0 +1,288 @@
+{
+  "question_id": "nw-2022h-am2-q10",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_nw_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_nw_am2_ans.pdf"
+  },
+  "original": {
+    "question_number": 10,
+    "prompt": "IEEE 802.3のイーサネットパケットが図の構成のとき, IPv4 と IPv6によって異なるものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "SFDの値"
+      },
+      {
+        "label_official": "イ",
+        "text": "宛先 MACアドレスと送信元 MACアドレスの長さ"
+      },
+      {
+        "label_official": "ウ",
+        "text": "タイプの値"
+      },
+      {
+        "label_official": "エ",
+        "text": "データの最大長"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "イーサネットのタイプについて該当するものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q10.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。イーサネットのタイプ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アイ・トリプルイー 802.3のイーサネットパケットが図の構成のとき、アイピーブイ4 と アイピーブイ6によって異なるものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "フレームは、プリアンブル、エスエフディー、宛先マックアドレス、送信元マックアドレス、タイプ、データ、エフシーエスの順です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。エスエフディーの値。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q10.06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。宛先 マックアドレスと送信元 マックアドレスの長さ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q10.07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。タイプの値。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q10.08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。データの最大長。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q10.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "イーサネットのタイプについて該当するものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.10",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。タイプの値。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q10.11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、タイプの値、という内容でした。正しいです。Ethernetのタイプはデータ部分の上位プロトコルを示します。アイピーブイ4は0x0800、アイピーブイ6は0x86DDなので、この値を使って運ばれているアイピーの種類を区別できます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q10.12",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、エスエフディーの値、という内容でした。誤りです。エスエフディーはEthernetフレームの開始を示す情報です。上位のデータがアイピーブイ4かアイピーブイ6かで変わる識別子ではなく、どちらを運ぶかはタイプの値で判別します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q10.13",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、宛先 マックアドレスと送信元 マックアドレスの長さ、という内容でした。誤りです。アイピーブイ4とアイピーブイ6はアイピーアドレスの長さが違いますが、Ethernetのマックアドレスの長さは同じです。別の層にある二種類のアドレスを混同しないようにします。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q10.14",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、データの最大長、という内容でした。誤りです。基本フレームのデータ最大長はアイピーブイ4かアイピーブイ6かで変わりません。アイピーヘッダーの形式は違っても、Ethernet側の種類はタイプの値で判別するため、この選択肢は違います。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q10.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "アイピーブイ4とアイピーブイ6は異なるネットワーク層プロトコルであるため、イーサネットフレームのタイプフィールドの値もそれぞれ異なります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "SFDの値",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q10.12"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "宛先 MACアドレスと送信元 MACアドレスの長さ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q10.13"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "selected": true,
+      "judgement_span": "タイプの値",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q10.11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "データの最大長",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q10.14"
+    }
+  ],
+  "imageUrls": [
+    "video-scripts/nw-2022s-all-full/figures/am2-q10.webp"
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "video-scripts/nw-2022s-all-full/figures/am2-q10.webp"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q10.11",
+        "q10.12",
+        "q10.14"
+      ],
+      "kind": "compare",
+      "title": "イーサネットのタイプ",
+      "rows": [
+        [
+          "タイプの値",
+          "正しいです"
+        ],
+        [
+          "エスエフディーの値",
+          "誤りです"
+        ],
+        [
+          "データの最大長",
+          "誤りです"
+        ]
+      ],
+      "active": {
+        "q10.11": 0,
+        "q10.12": 1,
+        "q10.14": 2
+      }
+    }
+  ]
+}

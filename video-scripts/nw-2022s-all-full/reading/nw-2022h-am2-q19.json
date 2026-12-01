@@ -1,0 +1,222 @@
+{
+  "question_id": "nw-2022h-am2-q19",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_nw_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_nw_am2_ans.pdf"
+  },
+  "original": {
+    "question_number": 19,
+    "prompt": "VLAN 機能をもった1台のレイヤ3スイッチに40台のPCを接続している。スイッチのポートをグループ化して複数のセグメントに分けたとき、スイッチのポートをセグメントに分けない場合に比べて得られるセキュリティ上の効果の一つはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "スイッチが、PCから送出される ICMP パケットを同一セグメント内も含め、全て遮断するので、PC間のマルウェア感染のリスクを低減できる。"
+      },
+      {
+        "label_official": "イ",
+        "text": "スイッチが、PCからのブロードキャストパケットの到達範囲を制限するので、アドレス情報の不要な流出のリスクを低減できる。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "スイッチが、PCのMACアドレスから接続可否を判別するので、PCの不正接続のリスクを低減できる。"
+      },
+      {
+        "label_official": "エ",
+        "text": "スイッチが、物理ポートごとに、決まったIPアドレスをもつPCの接続だけを許可するので、PCの不正接続のリスクを低減できる。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "VLANによる端末の分離について該当するものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q19.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。VLANによる端末の分離。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ブイラン 機能をもった1台のレイヤ3スイッチに40台のPCを接続している。スイッチのポートをグループ化して複数のセグメントに分けたとき、スイッチのポートをセグメントに分けない場合に比べて得られるセキュリティ上の効果の一つはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。スイッチが、PCから送出される アイシーエムピー パケットを同一セグメント内も含め、全て遮断するので、PC間のマルウェア感染のリスクを低減できる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q19.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。スイッチが、PCからのブロードキャストパケットの到達範囲を制限するので、アドレス情報の不要な流出のリスクを低減できる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q19.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。スイッチが、PCのマックアドレスから接続可否を判別するので、PCの不正接続のリスクを低減できる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q19.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。スイッチが、物理ポートごとに、決まったアイピーアドレスをもつPCの接続だけを許可するので、PCの不正接続のリスクを低減できる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q19.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "VLANによる端末の分離について該当するものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。スイッチが、PCからのブロードキャストパケットの到達範囲を制限するので、アドレス情報の不要な流出のリスクを低減できる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q19.09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、スイッチが、PCからのブロードキャストパケットの到達範囲を制限するので、アドレス情報の不要な流出のリスクを低減できる、という内容でした。正しいです。ブイランごとにブロードキャストの到達範囲が分かれ、他のブイランへそのまま届かなくなります。アドレス情報などが不要な範囲まで伝わる機会を減らす効果があります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q19.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、スイッチが、PCから送出される アイシーエムピー パケットを同一セグメント内も含め、全て遮断するので、PC間のマルウェア感染のリスクを低減できる、という内容でした。誤りです。ブイランに分けただけではアイシーエムピーを全て遮断しません。同じブイラン内は通常通信でき、異なるブイラン間もレイヤ3転送や別のアクセス制御の設定によって決まります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q19.11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、スイッチが、PCのマックアドレスから接続可否を判別するので、PCの不正接続のリスクを低減できる、という内容でした。誤りです。ポートをブイランへ分けること自体はマックアドレスによる認証ではありません。アドレスから接続可否を判断するためには、そのための別の機能や設定が必要です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q19.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、スイッチが、物理ポートごとに、決まったアイピーアドレスをもつPCの接続だけを許可するので、PCの不正接続のリスクを低減できる、という内容でした。誤りです。ポートブイランの分割だけでは、特定のアイピーアドレスを持つPCだけを許可しません。アドレスと接続ポートを結び付けて制限する制御は、別の機能として扱います。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q19.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "これにより、本来不要な情報がブイラン外に流出するのを防ぎ、アドレス情報などの不要な流出リスクを低減できます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "スイッチが、PCから送出される ICMP パケットを同一セグメント内も含め、全て遮断するので、PC間のマルウェア感染のリスクを低減できる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q19.10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "selected": true,
+      "judgement_span": "スイッチが、PCからのブロードキャストパケットの到達範囲を制限するので、アドレス情報の不要な流出のリスクを低減できる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q19.09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "スイッチが、PCのMACアドレスから接続可否を判別するので、PCの不正接続のリスクを低減できる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q19.11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "スイッチが、物理ポートごとに、決まったIPアドレスをもつPCの接続だけを許可するので、PCの不正接続のリスクを低減できる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q19.12"
+    }
+  ]
+}

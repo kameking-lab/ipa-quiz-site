@@ -1,0 +1,222 @@
+{
+  "question_id": "nw-2022h-am1-q13",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "question_number": 13,
+    "prompt": "クライアント証明書で利用者を認証するリバースプロキシサーバを用いて、複数のWeb サーバにシングルサインオンを行うシステムがある。このシステムに関する記述のうち、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "クライアント証明書を利用者の PC に送信するのは、Web サーバではなく、リバースプロキシサーバである。"
+      },
+      {
+        "label_official": "イ",
+        "text": "クライアント証明書を利用者の PC に送信するのは、リバースプロキシサーバではなく, Webサーバである。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "利用者 IDなどの情報を Web サーバに送信するのは、リバースプロキシサーバではなく、利用者のPCである。"
+      },
+      {
+        "label_official": "エ",
+        "text": "利用者IDなどの情報を Web サーバに送信するのは、利用者のPCではなく、リバースプロキシサーバである。"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "シングルサインオンについて適切なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q13.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。シングルサインオン。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "クライアント証明書で利用者を認証するリバースプロキシサーバを用いて、複数のウェブ サーバにシングルサインオンを行うシステムがある。このシステムに関する記述のうち、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。クライアント証明書を利用者の PC に送信するのは、ウェブ サーバではなく、リバースプロキシサーバである。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q13.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。クライアント証明書を利用者の PC に送信するのは、リバースプロキシサーバではなく、ウェブサーバである。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q13.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。利用者 IDなどの情報を ウェブ サーバに送信するのは、リバースプロキシサーバではなく、利用者のPCである。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q13.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。利用者IDなどの情報を ウェブ サーバに送信するのは、利用者のPCではなく、リバースプロキシサーバである。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q13.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "シングルサインオンについて適切なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。利用者IDなどの情報を ウェブ サーバに送信するのは、利用者のPCではなく、リバースプロキシサーバである。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q13.09",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、利用者IDなどの情報を ウェブ サーバに送信するのは、利用者のPCではなく、リバースプロキシサーバである、という内容でした。リバースプロキシはウェブサーバの手前で利用者を受け付ける窓口です。ここで証明書を確かめ、その結果得た利用者の情報を、後ろのウェブサーバに伝えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q13.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、クライアント証明書を利用者の PC に送信するのは、ウェブ サーバではなく、リバースプロキシサーバである、という内容でした。クライアント証明書は利用者側が提示し、リバースプロキシがその検証を行います。認証の際にプロキシからPCへ利用者の証明書を送るという向きが違います。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q13.11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、クライアント証明書を利用者の PC に送信するのは、リバースプロキシサーバではなく、ウェブサーバである、という内容でした。利用者の証明書をウェブサーバからPCへ配るという仕組みではありません。ここではPCが証明書を提示し、前段のリバースプロキシが認証を引き受けます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q13.12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、利用者 IDなどの情報を ウェブ サーバに送信するのは、リバースプロキシサーバではなく、利用者のPCである、という内容でした。PCが各ウェブサーバへ直接利用者情報を渡して認証する構成ではありません。前段のプロキシが認証結果を扱い、必要な利用者情報を後段へ伝えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q13.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "利用者のPCが直接ウェブサーバに利用者情報を送信するわけではありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "クライアント証明書を利用者の PC に送信するのは、Web サーバではなく、リバースプロキシサーバである。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q13.10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "クライアント証明書を利用者の PC に送信するのは、リバースプロキシサーバではなく, Webサーバである。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q13.11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "利用者 IDなどの情報を Web サーバに送信するのは、リバースプロキシサーバではなく、利用者のPCである。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q13.12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "selected": true,
+      "judgement_span": "利用者IDなどの情報を Web サーバに送信するのは、利用者のPCではなく、リバースプロキシサーバである。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q13.09"
+    }
+  ]
+}

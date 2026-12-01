@@ -1,0 +1,258 @@
+{
+  "question_id": "nw-2022h-am2-q8",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_nw_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_nw_am2_ans.pdf"
+  },
+  "original": {
+    "question_number": 8,
+    "prompt": "SMTP (ESMTP を含む)のセッション開始を表すコマンドはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "DATA"
+      },
+      {
+        "label_official": "イ",
+        "text": "EHLO"
+      },
+      {
+        "label_official": "ウ",
+        "text": "MAIL"
+      },
+      {
+        "label_official": "エ",
+        "text": "RCPT"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "SMTPの開始コマンドについて該当するものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q8.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。SMTPの開始コマンド。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "SMTP、ESMTP を含む、のセッション開始を表すコマンドはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。DATA。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q8.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。EHLO。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q8.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。MAIL。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q8.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。RCPT。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q8.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "SMTPの開始コマンドについて該当するものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。EHLO。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q8.09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、EHLO、という内容でした。正しいです。EHLOはクライアントが自分を名乗り、サーバが提供する拡張機能も確認する挨拶です。メール送信元や宛先を指定する前に使うため、開始時のコマンドに該当します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q8.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、DATA、という内容でした。誤りです。DATAはメールの本文などを送る段階へ移るコマンドです。事前に挨拶と送信元・宛先の指定が必要であり、SMTPセッションの開始を表すものではありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q8.11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、MAIL、という内容でした。誤りです。MAILは一通のメール送信処理を始め、エンベロープの送信元を指定します。接続した直後の挨拶はEHLOまたはHELOなので、セッションの段階が異なります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q8.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、RCPT、という内容でした。誤りです。RCPTは配送先を指定するコマンドです。挨拶と送信元の指定より後で使い、複数の宛先があれば繰り返すこともあるため、セッション開始時の挨拶ではありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q8.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "これにより、クライアントは自身のホスト名を通知し、サーバがサポートする拡張SMTP機能のリストを受け取ることができます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "DATA",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q8.10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "selected": true,
+      "judgement_span": "EHLO",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q8.09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "MAIL",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q8.11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "RCPT",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q8.12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q8.09",
+        "q8.10",
+        "q8.11",
+        "q8.12"
+      ],
+      "kind": "compare",
+      "title": "SMTPの開始コマンド",
+      "rows": [
+        [
+          "EHLO",
+          "正しいです"
+        ],
+        [
+          "DATA",
+          "誤りです"
+        ],
+        [
+          "MAIL",
+          "誤りです"
+        ],
+        [
+          "RCPT",
+          "誤りです"
+        ]
+      ],
+      "active": {
+        "q8.09": 0,
+        "q8.10": 1,
+        "q8.11": 2,
+        "q8.12": 3
+      }
+    }
+  ]
+}

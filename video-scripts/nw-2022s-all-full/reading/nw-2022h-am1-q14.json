@@ -1,0 +1,223 @@
+{
+  "question_id": "nw-2022h-am1-q14",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "question_number": 14,
+    "prompt": "内部ネットワークのPCからインターネット上の Web サイトを参照するときに、DMZに設置した VDI (Virtual Desktop Infrastructure) サーバ上の Web ブラウザを利用すると、未知のマルウェアがPCにダウンロードされるのを防ぐというセキュリティ上の効果が期待できる。この効果を生み出す VDI サーバの動作の特徴はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "Web サイトからの受信データを受信処理した後,IPsec でカプセル化し、PC に送信する。"
+      },
+      {
+        "label_official": "イ",
+        "text": "Web サイトからの受信データを受信処理した後、実行ファイルを削除し,その他のデータをPCに送信する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "Web サイトからの受信データを受信処理した後,生成したデスクトップ画面の画像データだけをPCに送信する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "Web サイトからの受信データを受信処理した後、不正なコード列が検知されない場合だけPCに送信する。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "仮想デスクトップの通信について該当するものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q14.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。仮想デスクトップの通信。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "内部ネットワークのPCからインターネット上の ウェブ サイトを参照するときに、ディーエムゼットに設置した ブイディーアイ、Virtual Desktop Infrastructure、サーバ上の ウェブ ブラウザを利用すると、未知のマルウェアがPCにダウンロードされるのを防ぐというセキュリティ上の効果が期待できる。この効果を生み出す ブイディーアイ サーバの動作の特徴はどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q14.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。ウェブ サイトからの受信データを受信処理した後、アイピーセック でカプセル化し、PC に送信する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q14.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。ウェブ サイトからの受信データを受信処理した後、実行ファイルを削除し、その他のデータをPCに送信する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q14.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。ウェブ サイトからの受信データを受信処理した後、生成したデスクトップ画面の画像データだけをPCに送信する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q14.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。ウェブ サイトからの受信データを受信処理した後、不正なコード列が検知されない場合だけPCに送信する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q14.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "仮想デスクトップの通信について該当するものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。ウェブ サイトからの受信データを受信処理した後、生成したデスクトップ画面の画像データだけをPCに送信する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q14.09",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、ウェブ サイトからの受信データを受信処理した後、生成したデスクトップ画面の画像データだけをPCに送信する、という内容でした。ブラウザはブイディーアイサーバ上で動き、端末側にはその画面が送られます。ウェブからの実データを端末のブラウザで直接処理しないことが、分離の効果を生みます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q14.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、ウェブ サイトからの受信データを受信処理した後、アイピーセック でカプセル化し、PC に送信する、という内容でした。暗号化は通信途中の盗聴などを防ぎますが、受信データにマルウェアがあれば暗号化して運んでも危険は残ります。ブイディーアイの効果は実行場所の分離にあります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q14.11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、ウェブ サイトからの受信データを受信処理した後、実行ファイルを削除し、その他のデータをPCに送信する、という内容でした。ブイディーアイは一般に拡張子などで実行ファイルを消して残りを転送する機能ではありません。ウェブの受信と処理をサーバ上で行い、端末には画面を提示します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q14.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、ウェブ サイトからの受信データを受信処理した後、不正なコード列が検知されない場合だけPCに送信する、という内容でした。不正コードを見つけてから通すか判断するのは内容検査の考え方です。ブイディーアイの効果は、未知のコードを識別できたかによらず、処理をサーバ側へ分離する点です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q14.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "これにより、未知のマルウェアが利用者のPCにダウンロードされるのを防ぐセキュリティ効果が期待できます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "Web サイトからの受信データを受信処理した後,IPsec でカプセル化し、PC に送信する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q14.10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "Web サイトからの受信データを受信処理した後、実行ファイルを削除し,その他のデータをPCに送信する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q14.11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "selected": true,
+      "judgement_span": "Web サイトからの受信データを受信処理した後,生成したデスクトップ画面の画像データだけをPCに送信する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q14.09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "Web サイトからの受信データを受信処理した後、不正なコード列が検知されない場合だけPCに送信する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q14.12"
+    }
+  ]
+}

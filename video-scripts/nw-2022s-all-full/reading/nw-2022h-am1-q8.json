@@ -1,0 +1,253 @@
+{
+  "question_id": "nw-2022h-am1-q8",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "question_number": 8,
+    "prompt": "第1,第2,第3正規形とリレーションの特徴 a, b, c の組合せのうち、適切なものはどれか。",
+    "conditions": [
+      "a: どの非キー属性も,主キーの真部分集合に対して関数従属しない。",
+      "b: どの非キー属性も、主キーに推移的に関数従属しない。",
+      "c:繰返し属性が存在しない。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "第1正規形: a, 第2正規形: b, 第3正規形: c"
+      },
+      {
+        "label_official": "イ",
+        "text": "第1正規形: a, 第2正規形: c, 第3正規形: b"
+      },
+      {
+        "label_official": "ウ",
+        "text": "第1正規形: c, 第2正規形: a, 第3正規形: b"
+      },
+      {
+        "label_official": "エ",
+        "text": "第1正規形: c, 第2正規形: b, 第3正規形: a"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "リレーションの正規形について適切なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q8.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。リレーションの正規形。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "第1、第2、第3正規形とリレーションの特徴 a、b、シー の組合せのうち、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "a、どの非キー属性も、主キーの真部分集合に対して関数従属しない。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "b、どの非キー属性も、主キーに推移的に関数従属しない。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "c、繰返し属性が存在しない。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.06",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。第1正規形、a、第2正規形、b、第3正規形、シー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q8.07",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。第1正規形、a、第2正規形、c、第3正規形、ビー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q8.08",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。第1正規形、c、第2正規形、a、第3正規形、ビー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q8.09",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。第1正規形、c、第2正規形、b、第3正規形、エー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q8.10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "リレーションの正規形について適切なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.11",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。第1正規形、c、第2正規形、a、第3正規形、ビー。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q8.12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、第1正規形、c、第2正規形、a、第3正規形、ビー、という内容でした。第1正規形では、一つの項目に複数値が入るような繰返しを除き、各属性を単一の値として扱うためcに対応します。第2正規形は第1正規形を満たし、非キー属性が複合キーの一部だけに依存する部分関数従属を除いた状態でありaです。第3正規形ではさらに、非キー属性を介して別の非キー属性がキーに依存する推移的関数従属を除くのでbです。したがって第1・第2・第3の順にc・a・bとなるウが正解です。正規化を進めるほど前段階の条件も満たします。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q8.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "第1正規形では、一つの項目に複数値が入るような繰返しを除き、各属性を単一の値として扱うためcに対応します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "第1正規形: a, 第2正規形: b, 第3正規形: c",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q8.12"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "第1正規形: a, 第2正規形: c, 第3正規形: b",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q8.12"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "selected": true,
+      "judgement_span": "第1正規形: c, 第2正規形: a, 第3正規形: b",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q8.12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "第1正規形: c, 第2正規形: b, 第3正規形: a",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q8.12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q8.12",
+      "kind": "steps",
+      "title": "リレーションの正規形",
+      "rows": [
+        [
+          "第1正規形",
+          "各項目は1つの値"
+        ],
+        [
+          "第2正規形",
+          "複合キーの一部だけへの依存を除く"
+        ],
+        [
+          "第3正規形",
+          "非キー項目を介した依存を除く"
+        ]
+      ]
+    }
+  ]
+}

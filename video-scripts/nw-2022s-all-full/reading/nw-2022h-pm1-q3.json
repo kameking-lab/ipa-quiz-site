@@ -1,0 +1,1301 @@
+{
+  "question_id": "nw-2022h-pm1-q3",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_nw_pm1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_nw_pm1_ans.pdf"
+  },
+  "original": {
+    "question_number": 3,
+    "prompt": "シングルサインオンの導入に関する次の記述を読んで，設問1〜3に答えよ。",
+    "conditions": [
+      "Y 社は，医療機器販売会社であり，都内に本社を構えている。受発注業務システムのサーバ（以下，業務サーバという），営業活動支援システムのサーバ（以下，営業支援サーバという）など，複数のサーバを本社で運用している。",
+      "Y 社では，IT 活用の推進によって社員が利用するシステムが増加した結果，パスワードの使い回しが広がり，セキュリティリスクが増大した。また，サーバの運用を担当する情報システム部（以下，情シスという）では，アカウント情報の管理作業が増大したことから，アカウント情報管理の一元化が課題になった。",
+      "このような状況から，Y 社は，社内のシステムへのシングルサインオン（以下，SSO という）の導入を決定した。情シスの Z 課長は，SSO の導入検討を部下の X 主任に指示した。",
+      "〔ネットワーク構成及び機器の設定と利用形態〕",
+      "最初に，X 主任は，本社のネットワーク構成及び機器の設定と利用形態をまとめた。X 主任が作成した，本社のネットワーク構成を図1に示す。",
+      "現状の機器の設定と利用形態を次に示す。",
+      "(ⅰ) 社内 DNS サーバは，内部 LAN のゾーン情報を管理し，内部 LAN 以外のゾーンのホストの名前解決要求は，外部 DNS サーバに転送する。",
+      "(ⅱ) 外部 DNS サーバは，DMZ のゾーン情報の管理及びフルサービスリゾルバの機能をもっている。外部 DNS サーバは，社外からの再帰問合せ要求は受け付けない。一方，社内 DNS サーバ及び DMZ のサーバからの再帰問合せ要求は受け付け，再帰問合せ時には，送信元ポート番号のランダム化を行う。",
+      "(ⅲ) PC には，プロキシ設定でプロキシサーバの FQDN が登録されているが，(a)業務サーバ及び営業支援サーバへのアクセスは，プロキシサーバを経由せず Web ブラウザから直接行う。",
+      "(ⅳ) PC のスタブリゾルバは，社内 DNS サーバで名前解決を行う。",
+      "(ⅴ) PC，サーバセグメントと DMZ のサーバでは，マルウェア対策ソフトが稼働している。マルウェア定義ファイルの更新は，プロキシサーバ経由で行う。",
+      "(ⅵ) (b)PC には，L3SW で稼働する DHCP サーバから，PC の IP アドレス，サブネットマスク及びその他のネットワーク情報が付与される。",
+      "図1中の FW に設定されている通信を許可するルールを表1に示す。",
+      "次に，X 主任は，アカウント情報の一元管理を DS によって行い，DS の情報を利用して SSO を実現させることを考え，ケルベロス認証による SSO について検討した。",
+      "〔ケルベロス認証の概要と通信手順〕",
+      "X 主任が調査して理解した，ケルベロス認証の概要と通信手順を次に示す。",
+      "ケルベロス認証では，共通鍵暗号による認証及びデータの暗号化を行っている。",
+      "PC とサーバの鍵の管理及びチケットの発行を行う鍵配布センタ（以下，KDC という）が，DS から取得したアカウント情報を基に PC 又はサーバの認証を行う。",
+      "KDC が管理するドメインに所属する PC とサーバの鍵は，事前に生成して PC 又はサーバに登録するとともに，全ての PC とサーバの鍵を KDC にも登録しておく。",
+      "チケットには，PC の利用者の身分証明書に相当するチケット（以下，TGT という）と，PC の利用者がサーバでの認証を受けるためのチケット（以下，ST という）の 2 種類があり，これらのチケットを利用して SSO が実現できる。",
+      "PC の電源投入後に，利用者が ID，パスワード（以下，PW という）を入力して KDC でケルベロス認証を受けると，HTTP over TLS でアクセスする業務サーバや営業支援サーバにも，ケルベロス認証向けの API を利用すれば SSO が実現できる。",
+      "KDC は，導入予定の DS で稼働する。",
+      "X 主任は，内部 LAN に DS を導入したときの，SSO の動作をまとめた。PC の起動から営業支援サーバアクセスまでの通信手順を図2に示す。",
+      "図2中の，①〜⑧の動作の概要を次に示す。",
+      "① PC は，DS で稼働する KDC に ID，PW を提示して，認証を要求する。",
+      "② KDC は，ID，PW が正しい場合に TGT を発行し，PC の鍵で暗号化した TGT を PC に払い出す。PC は，TGT を保管する。",
+      "③ 省略",
+      "④ 省略",
+      "⑤ PC は，KDC に TGT を提示して，営業支援サーバのアクセスに必要な ST の発行を要求する。",
+      "⑥ KDC は，TGT を基に，PC の身元情報，セッション鍵などが含まれた ST を発行し，営業支援サーバの鍵で ST を暗号化する。さらに，KDC は，暗号化した ST にセッション鍵などを付加し，全体を PC の鍵で暗号化した情報を PC に払い出す。セッション鍵は，通信相手の正当性の検証などに利用される。",
+      "⑦ PC は，全体が暗号化された情報の中から ST を取り出し，ケルベロス認証向けの API を利用して，ST を営業支援サーバに提示する。",
+      "⑧ 営業支援サーバは，ST の内容を基に PC を認証するとともに，アクセス権限を PC に付与して，HTTP 応答を行う。",
+      "TGT と ST には，有効期限が設定されている。(c)PC とサーバ間で，有効期限が正しく判断できていない場合は，有効期限内でも，PC が提示した ST を，サーバが使用不可と判断する可能性があるので，PC とサーバでの対応が必要である。",
+      "〔SRV レコードの働きと設定内容〕",
+      "次に，X 主任は，ケルベロス認証を導入するときのネットワーク構成について検討した。ケルベロス認証導入時には，DNS のリソースレコードの一つである SRV レコードの利用が推奨されているので，SRV レコードについて調査した。",
+      "DNS サーバに SRV レコードが登録されていれば，サービス名を問い合わせることによって，当該サービスが稼働するホスト名などの情報が取得できる。",
+      "SRV レコードのフォーマットを図3に示す。",
+      "X 主任は，図1に示したように，内部 LAN に DS を 2 台導入して冗長化し，それぞれの DS でケルベロス認証を稼働させる構成を考えた。",
+      "図3中の，Service には，ケルベロス認証のサービス名である，kerberos を記述する。Priority は，同一サービスの SRV レコードが複数登録されている場合に，利用する SRV レコードを判別するための優先度を示す。Priority が同じ値の場合は，Weight で Target に記述するホストの使用比率を設定する。Port には，サービスを利用するときのポート番号を記述する。",
+      "X 主任は，2 台の DS でケルベロス認証を稼働させる場合の，SRV レコードの設定内容を検討した。",
+      "X 主任が作成した，ケルベロス認証向けの SRV レコードの内容を図4に示す。ここで，DS1 と DS2 は，本社に導入予定の DS のホスト名である。",
+      "X 主任は，調査・検討結果を基に SSO の導入構成案をまとめ，Z 課長に提出した。導入構成案が承認され，実施に移されることになった。",
+      "設問1(1)。本文中の下線(a)の動作を行うために，PC のプロキシ設定で登録すべき内容について，40 字以内で述べよ。",
+      "設問1(2)。本文中の下線(b)について，(ⅲ)〜(ⅴ)の実行を可能とするための，その他のネットワーク情報を二つ答えよ。",
+      "設問1(3)。表1中の ［ ア ］，［ ウ ］ 〜 ［ カ ］ に入れる字句を，図1又は表1中の字句を用いて答えよ。",
+      "設問1(4)。表1中の ［ イ ］ に入れるプロトコル／ポート番号を答えよ。",
+      "設問2(1)。攻撃者が図2中の②の通信を盗聴して通信データを取得しても，攻撃者は，⑦の通信を正しく行えないので，営業支援サーバを利用することはできない。⑦の通信を正しく行えない理由を，15 字以内で述べよ。",
+      "設問2(2)。図2中で，ケルベロス認証サービスのポート番号 88 が用いられる通信を，①〜⑧の中から全て選び記号で答えよ。",
+      "設問2(3)。本文中の下線(c)の問題を発生させないための，PC とサーバにおける対応策を，20 字以内で述べよ。",
+      "設問3(1)。ケルベロス認証を行う PC が，図4の SRV レコードを利用しない場合，PC に設定しなければならないサーバに関する情報を，25 字以内で答えよ。",
+      "設問3(2)。図4の SRV レコードが，PC のキャッシュに存在する時間は何分かを答えよ。",
+      "設問3(3)。図4の二つの SRV レコードの代わりに，図5の一つの SRV レコードを使った場合，DS1 と DS2 の負荷分散は DNS ラウンドロビンで行わせることになる。図4と同様の比率で DS1 と DS2 が使用されるようにする場合の，A レコードの設定内容を，50 字以内で述べよ。ここで，DS1 の IP アドレスを add1，DS2 の IP アドレスを add2 とする。"
+    ],
+    "choices": [],
+    "answer_official_label": null,
+    "question_format": "descriptive",
+    "subquestions": [
+      {
+        "label": "設問1(1)",
+        "prompt": "本文中の下線(a)の動作を行うために，PC のプロキシ設定で登録すべき内容について，40 字以内で述べよ。"
+      },
+      {
+        "label": "設問1(2)",
+        "prompt": "本文中の下線(b)について，(ⅲ)〜(ⅴ)の実行を可能とするための，その他のネットワーク情報を二つ答えよ。"
+      },
+      {
+        "label": "設問1(3)",
+        "prompt": "表1中の ［ ア ］，［ ウ ］ 〜 ［ カ ］ に入れる字句を，図1又は表1中の字句を用いて答えよ。"
+      },
+      {
+        "label": "設問1(4)",
+        "prompt": "表1中の ［ イ ］ に入れるプロトコル／ポート番号を答えよ。"
+      },
+      {
+        "label": "設問2(1)",
+        "prompt": "攻撃者が図2中の②の通信を盗聴して通信データを取得しても，攻撃者は，⑦の通信を正しく行えないので，営業支援サーバを利用することはできない。⑦の通信を正しく行えない理由を，15 字以内で述べよ。"
+      },
+      {
+        "label": "設問2(2)",
+        "prompt": "図2中で，ケルベロス認証サービスのポート番号 88 が用いられる通信を，①〜⑧の中から全て選び記号で答えよ。"
+      },
+      {
+        "label": "設問2(3)",
+        "prompt": "本文中の下線(c)の問題を発生させないための，PC とサーバにおける対応策を，20 字以内で述べよ。"
+      },
+      {
+        "label": "設問3(1)",
+        "prompt": "ケルベロス認証を行う PC が，図4の SRV レコードを利用しない場合，PC に設定しなければならないサーバに関する情報を，25 字以内で答えよ。"
+      },
+      {
+        "label": "設問3(2)",
+        "prompt": "図4の SRV レコードが，PC のキャッシュに存在する時間は何分かを答えよ。"
+      },
+      {
+        "label": "設問3(3)",
+        "prompt": "図4の二つの SRV レコードの代わりに，図5の一つの SRV レコードを使った場合，DS1 と DS2 の負荷分散は DNS ラウンドロビンで行わせることになる。図4と同様の比率で DS1 と DS2 が使用されるようにする場合の，A レコードの設定内容を，50 字以内で述べよ。ここで，DS1 の IP アドレスを add1，DS2 の IP アドレスを add2 とする。"
+      }
+    ],
+    "answer_example": "設問                解答例・解答の要点                 備考\n設問１(1) 業務サーバと営業支援サーバのFQDN を，プロキシ例外リストに登録する。\n       (2) ① ・社内DNS サーバのIP アドレス\n      ② ・デフォルトゲートウェイのIP アドレス\n       (3) ア 外部DNS サーバ\n      ウ 公開Web サーバ\n      エ プロキシサーバ\n      オ  any\n      カ 社内DNS サーバ\n       (4) イ  UDP/53\n設問２(1) ST を取り出せないから\n       (2) ①，②，⑤，⑥\n       (3) PC とサーバ間で時刻同期を行う。\n設問３(1) ケルベロス認証を行うサーバのFQDN\n       (2) 720\n       (3) ホスト名がDS に対して，add1 のA レコードを二つ，add2 のA レコードを一\n      つ記述する。",
+    "official_answer_examples": {
+      "設問1(1)": [
+        {
+          "field": "",
+          "answer": "業務サーバと営業支援サーバのFQDNを，プロキシ例外リストに登録する。"
+        }
+      ],
+      "設問1(2)": [
+        {
+          "field": "①",
+          "answer": "社内DNSサーバのIPアドレス"
+        },
+        {
+          "field": "②",
+          "answer": "デフォルトゲートウェイのIPアドレス"
+        }
+      ],
+      "設問1(3)": [
+        {
+          "field": "ア",
+          "answer": "外部DNSサーバ"
+        },
+        {
+          "field": "ウ",
+          "answer": "公開Webサーバ"
+        },
+        {
+          "field": "エ",
+          "answer": "プロキシサーバ"
+        },
+        {
+          "field": "オ",
+          "answer": "any"
+        },
+        {
+          "field": "カ",
+          "answer": "社内DNSサーバ"
+        }
+      ],
+      "設問1(4)": [
+        {
+          "field": "イ",
+          "answer": "UDP/53"
+        }
+      ],
+      "設問2(1)": [
+        {
+          "field": "",
+          "answer": "STを取り出せないから"
+        }
+      ],
+      "設問2(2)": [
+        {
+          "field": "",
+          "answer": "①，②，⑤，⑥"
+        }
+      ],
+      "設問2(3)": [
+        {
+          "field": "",
+          "answer": "PCとサーバ間で時刻同期を行う。"
+        }
+      ],
+      "設問3(1)": [
+        {
+          "field": "",
+          "answer": "ケルベロス認証を行うサーバのFQDN"
+        }
+      ],
+      "設問3(2)": [
+        {
+          "field": "",
+          "answer": "720"
+        }
+      ],
+      "設問3(3)": [
+        {
+          "field": "",
+          "answer": "ホスト名がDSに対して，add1のAレコードを二つ，add2のAレコードを一つ記述する。"
+        }
+      ]
+    }
+  },
+  "ask": {
+    "text": "本文と図表の条件に沿って、各設問に答えてください。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "q3.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。シングルサインオン。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "シングルサインオンの導入に関する次の記述を読んで、設問1から3に答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ワイ社は、医療機器販売会社であり、都内に本社を構えている。受発注業務システムのサーバ、以下、業務サーバという、営業活動支援システムのサーバ、以下、営業支援サーバという、など、複数のサーバを本社で運用している。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.05",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "ワイ社では、IT 活用の推進によって社員が利用するシステムが増加した結果、パスワードの使い回しが広がり、セキュリティリスクが増大した。また、サーバの運用を担当する情報システム部、以下、情シスという、では、アカウント情報の管理作業が増大したことから、アカウント情報管理の一元化が課題になった。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q3.06",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "このような状況から、ワイ社は、社内のシステムへのシングルサインオン、以下、エスエスオー という、の導入を決定した。情シスの ゼット課長は、エスエスオー の導入検討を部下の エックス主任に指示した。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.07",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "ネットワーク構成及び機器の設定と利用形態。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.08",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "最初に、エックス主任は、本社のネットワーク構成及び機器の設定と利用形態をまとめた。エックス主任が作成した、本社のネットワーク構成を図1に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.09",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "図1 本社のネットワーク構成、抜粋、インターネットに本社のルータが接続し、ルータは エフダブリュー に接続する。エフダブリュー は ディーエムゼット の エル2スイッチ と内部 ラン の エル3スイッチ に接続する。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.10",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "ディーエムゼット の エル2スイッチ には公開 ウェブ サーバ、プロキシサーバ、外部 ディーエヌエス サーバが接続する。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.11",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "現状の機器の設定と利用形態を次に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.12",
+      "role": "condition",
+      "source_ref": "conditions[6]",
+      "say": "i、社内 ディーエヌエス サーバは、内部 ラン のゾーン情報を管理し、内部 ラン 以外のゾーンのホストの名前解決要求は、外部 ディーエヌエス サーバに転送する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.13",
+      "role": "condition",
+      "source_ref": "conditions[7]",
+      "say": "ii、外部 ディーエヌエス サーバは、ディーエムゼット のゾーン情報の管理及びフルサービスリゾルバの機能をもっている。外部 ディーエヌエス サーバは、社外からの再帰問合せ要求は受け付けない。一方、社内 ディーエヌエス サーバ及び ディーエムゼット のサーバからの再帰問合せ要求は受け付け、再帰問合せ時には、送信元ポート番号のランダム化を行う。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q3.14",
+      "role": "condition",
+      "source_ref": "conditions[8]",
+      "say": "iii、PC には、プロキシ設定でプロキシサーバの エフキューディーエヌ が登録されているが、a、業務サーバ及び営業支援サーバへのアクセスは、プロキシサーバを経由せず ウェブ ブラウザから直接行う。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.15",
+      "role": "condition",
+      "source_ref": "conditions[9]",
+      "say": "iv、PC のスタブリゾルバは、社内 ディーエヌエス サーバで名前解決を行う。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.16",
+      "role": "condition",
+      "source_ref": "conditions[10]",
+      "say": "v、PC、サーバセグメントと ディーエムゼット のサーバでは、マルウェア対策ソフトが稼働している。マルウェア定義ファイルの更新は、プロキシサーバ経由で行う。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.17",
+      "role": "condition",
+      "source_ref": "conditions[11]",
+      "say": "vi、b、PC には、エル3スイッチ で稼働する ディーエイチシーピー サーバから、PC の アイピー アドレス、サブネットマスク及びその他のネットワーク情報が付与される。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.18",
+      "role": "condition",
+      "source_ref": "conditions[12]",
+      "say": "図1中の エフダブリュー に設定されている通信を許可するルールを表1に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.19",
+      "role": "figure_overview",
+      "source_ref": "figure2",
+      "say": "表1 エフダブリュー に設定されている通信を許可するルール。列は、項番、アクセス経路、送信元、宛先、プロトコル割るポート番号。アクセス経路インターネットから、次に、ディーエムゼット、項番1 送信元 any、宛先 空欄ア、ティーシーピー割る53、空欄イ。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.20",
+      "role": "figure_overview",
+      "source_ref": "figure2",
+      "say": "項番2 送信元 any、宛先 空欄ウ、ティーシーピー割る443。アクセス経路ディーエムゼットから、次に、インターネット、項番3 送信元 空欄ア、宛先 any、ティーシーピー割る53、空欄イ。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.21",
+      "role": "figure_overview",
+      "source_ref": "figure2",
+      "say": "項番4 送信元 空欄エ、宛先 空欄オ、ティーシーピー割る80、ティーシーピー割る443。アクセス経路内部 ランから、次に、ディーエムゼット、項番5 送信元 空欄カ、宛先 空欄ア、ティーシーピー割る53、空欄イ。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.22",
+      "role": "figure_overview",
+      "source_ref": "figure2",
+      "say": "項番6 送信元 サーバセグメント、宛先 プロキシサーバ、ティーシーピー割る8080 注1。項番7 送信元 PC セグメント、宛先 プロキシサーバ、ティーシーピー割る8080 注1。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.23",
+      "role": "figure_overview",
+      "source_ref": "figure2",
+      "say": "注記 エフダブリュー は、ステートフルパケットインスペクション機能をもつ。注1 ティーシーピー割る8080 は、代替 エイチティーティーピー のポートである。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.24",
+      "role": "condition",
+      "source_ref": "conditions[13]",
+      "say": "次に、エックス主任は、アカウント情報の一元管理を DS によって行い、DS の情報を利用して エスエスオー を実現させることを考え、ケルベロス認証による エスエスオー について検討した。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.25",
+      "role": "condition",
+      "source_ref": "conditions[14]",
+      "say": "ケルベロス認証の概要と通信手順。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.26",
+      "role": "condition",
+      "source_ref": "conditions[15]",
+      "say": "エックス主任が調査して理解した、ケルベロス認証の概要と通信手順を次に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.27",
+      "role": "condition",
+      "source_ref": "conditions[16]",
+      "say": "ケルベロス認証では、共通鍵暗号による認証及びデータの暗号化を行っている。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.28",
+      "role": "condition",
+      "source_ref": "conditions[17]",
+      "say": "PC とサーバの鍵の管理及びチケットの発行を行う鍵配布センタ、以下、KDC という、が、DS から取得したアカウント情報を基に PC 又はサーバの認証を行う。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.29",
+      "role": "condition",
+      "source_ref": "conditions[18]",
+      "say": "KDC が管理するドメインに所属する PC とサーバの鍵は、事前に生成して PC 又はサーバに登録するとともに、全ての PC とサーバの鍵を KDC にも登録しておく。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.30",
+      "role": "condition",
+      "source_ref": "conditions[19]",
+      "say": "チケットには、PC の利用者の身分証明書に相当するチケット、以下、TGT という、と、PC の利用者がサーバでの認証を受けるためのチケット、以下、ST という、の 2 種類があり、これらのチケットを利用して エスエスオー が実現できる。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.31",
+      "role": "condition",
+      "source_ref": "conditions[20]",
+      "say": "PC の電源投入後に、利用者が ID、パスワード、以下、PW という、を入力して KDC でケルベロス認証を受けると、エイチティーティーピー over ティーエルエス でアクセスする業務サーバや営業支援サーバにも、ケルベロス認証向けの API を利用すれば エスエスオー が実現できる。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q3.32",
+      "role": "condition",
+      "source_ref": "conditions[21]",
+      "say": "KDC は、導入予定の DS で稼働する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.33",
+      "role": "condition",
+      "source_ref": "conditions[22]",
+      "say": "エックス主任は、内部 ラン に DS を導入したときの、エスエスオー の動作をまとめた。PC の起動から営業支援サーバアクセスまでの通信手順を図2に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.34",
+      "role": "figure_overview",
+      "source_ref": "figure3",
+      "say": "図2 PC の起動から営業支援サーバアクセスまでの通信手順、抜粋、シーケンス図。登場するのは社員、PC、DS、中に KDC、営業支援サーバ。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.35",
+      "role": "figure_overview",
+      "source_ref": "figure3",
+      "say": "社員が PC にPC 起動ID、PW 入力を行う。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.36",
+      "role": "condition",
+      "source_ref": "conditions[23]",
+      "say": "図2中の、丸1、から丸8、の動作の概要を次に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.37",
+      "role": "condition",
+      "source_ref": "conditions[24]",
+      "say": "丸1、PC は、DS で稼働する KDC に ID、PW を提示して、認証を要求する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.38",
+      "role": "condition",
+      "source_ref": "conditions[25]",
+      "say": "丸2、KDC は、ID、PW が正しい場合に TGT を発行し、PC の鍵で暗号化した TGT を PC に払い出す。PC は、TGT を保管する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.39",
+      "role": "condition",
+      "source_ref": "conditions[26]",
+      "say": "丸3、省略。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.40",
+      "role": "condition",
+      "source_ref": "conditions[27]",
+      "say": "丸4、省略。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.41",
+      "role": "condition",
+      "source_ref": "conditions[28]",
+      "say": "丸5、PC は、KDC に TGT を提示して、営業支援サーバのアクセスに必要な ST の発行を要求する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.42",
+      "role": "condition",
+      "source_ref": "conditions[29]",
+      "say": "丸6、KDC は、TGT を基に、PC の身元情報、セッション鍵などが含まれた ST を発行し、営業支援サーバの鍵で ST を暗号化する。さらに、KDC は、暗号化した ST にセッション鍵などを付加し、全体を PC の鍵で暗号化した情報を PC に払い出す。セッション鍵は、通信相手の正当性の検証などに利用される。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q3.43",
+      "role": "condition",
+      "source_ref": "conditions[30]",
+      "say": "丸7、PC は、全体が暗号化された情報の中から ST を取り出し、ケルベロス認証向けの API を利用して、ST を営業支援サーバに提示する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.44",
+      "role": "condition",
+      "source_ref": "conditions[31]",
+      "say": "丸8、営業支援サーバは、ST の内容を基に PC を認証するとともに、アクセス権限を PC に付与して、エイチティーティーピー 応答を行う。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.45",
+      "role": "condition",
+      "source_ref": "conditions[32]",
+      "say": "TGT と ST には、有効期限が設定されている。c、PC とサーバ間で、有効期限が正しく判断できていない場合は、有効期限内でも、PC が提示した ST を、サーバが使用不可と判断する可能性があるので、PC とサーバでの対応が必要である。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.46",
+      "role": "condition",
+      "source_ref": "conditions[33]",
+      "say": "エスアールブイ レコードの働きと設定内容。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.47",
+      "role": "condition",
+      "source_ref": "conditions[34]",
+      "say": "次に、エックス主任は、ケルベロス認証を導入するときのネットワーク構成について検討した。ケルベロス認証導入時には、ディーエヌエス のリソースレコードの一つである エスアールブイ レコードの利用が推奨されているので、エスアールブイ レコードについて調査した。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.48",
+      "role": "condition",
+      "source_ref": "conditions[35]",
+      "say": "ディーエヌエス サーバに エスアールブイ レコードが登録されていれば、サービス名を問い合わせることによって、当該サービスが稼働するホスト名などの情報が取得できる。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.49",
+      "role": "condition",
+      "source_ref": "conditions[36]",
+      "say": "エスアールブイ レコードのフォーマットを図3に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.50",
+      "role": "figure_overview",
+      "source_ref": "figure4",
+      "say": "図3 エスアールブイ レコードのフォーマット。枠の中に 1 行でアンダースコアService.アンダースコアProto.Name ティーティーエル Class エスアールブイ Priority Weight Port Targetと書かれている。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.51",
+      "role": "condition",
+      "source_ref": "conditions[37]",
+      "say": "エックス主任は、図1に示したように、内部 ラン に DS を 2 台導入して冗長化し、それぞれの DS でケルベロス認証を稼働させる構成を考えた。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.52",
+      "role": "condition",
+      "source_ref": "conditions[38]",
+      "say": "図3中の、Service には、ケルベロス認証のサービス名である、kerberos を記述する。Priority は、同一サービスの エスアールブイ レコードが複数登録されている場合に、利用する エスアールブイ レコードを判別するための優先度を示す。Priority が同じ値の場合は、Weight で Target に記述するホストの使用比率を設定する。Port には、サービスを利用するときのポート番号を記述する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q3.53",
+      "role": "condition",
+      "source_ref": "conditions[39]",
+      "say": "エックス主任は、2 台の DS でケルベロス認証を稼働させる場合の、エスアールブイ レコードの設定内容を検討した。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.54",
+      "role": "condition",
+      "source_ref": "conditions[40]",
+      "say": "エックス主任が作成した、ケルベロス認証向けの エスアールブイ レコードの内容を図4に示す。ここで、DS1 と DS2 は、本社に導入予定の DS のホスト名である。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.55",
+      "role": "figure_overview",
+      "source_ref": "figure5",
+      "say": "図4 ケルベロス認証向けの エスアールブイ レコードの内容。列は、アンダースコアService.アンダースコアProto.Name、ティーティーエル、Class、エスアールブイ、Priority、Weight、Port、Target。1 行目、アンダースコアkerberos.アンダースコアtcpドットnaibulanドットyハイフンshaドットjp.、43200、IN、エスアールブイ、120、2、88、DS1.naibulanドットyハイフンshaドットjp.。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.56",
+      "role": "figure_overview",
+      "source_ref": "figure5",
+      "say": "2 行目、アンダースコアkerberos.アンダースコアtcpドットnaibulanドットyハイフンshaドットjp.、43200、IN、エスアールブイ、120、1、88、DS2.naibulanドットyハイフンshaドットjp.。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.57",
+      "role": "condition",
+      "source_ref": "conditions[41]",
+      "say": "エックス主任は、調査・検討結果を基に エスエスオー の導入構成案をまとめ、ゼット課長に提出した。導入構成案が承認され、実施に移されることになった。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.58",
+      "role": "condition",
+      "source_ref": "conditions[42]",
+      "say": "設問1の1。本文中の下線、a、の動作を行うために、PC のプロキシ設定で登録すべき内容について、40 字以内で述べよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.59",
+      "role": "condition",
+      "source_ref": "conditions[43]",
+      "say": "設問1の2。本文中の下線、b、について、iii、から、v、の実行を可能とするための、その他のネットワーク情報を二つ答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.60",
+      "role": "condition",
+      "source_ref": "conditions[44]",
+      "say": "設問1の3。表1中の 空欄ア、空欄ウ から 空欄カ に入れる字句を、図1又は表1中の字句を用いて答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.61",
+      "role": "condition",
+      "source_ref": "conditions[45]",
+      "say": "設問1の4。表1中の 空欄イ に入れるプロトコル割るポート番号を答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.62",
+      "role": "condition",
+      "source_ref": "conditions[46]",
+      "say": "設問2の1。攻撃者が図2中の丸2、の通信を盗聴して通信データを取得しても、攻撃者は、丸7、の通信を正しく行えないので、営業支援サーバを利用することはできない。丸7、の通信を正しく行えない理由を、15 字以内で述べよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.63",
+      "role": "condition",
+      "source_ref": "conditions[47]",
+      "say": "設問2の2。図2中で、ケルベロス認証サービスのポート番号 88 が用いられる通信を、丸1、から丸8、の中から全て選び記号で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.64",
+      "role": "condition",
+      "source_ref": "conditions[48]",
+      "say": "設問2の3。本文中の下線、c、の問題を発生させないための、PC とサーバにおける対応策を、20 字以内で述べよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.65",
+      "role": "condition",
+      "source_ref": "conditions[49]",
+      "say": "設問3の1。ケルベロス認証を行う PC が、図4の エスアールブイ レコードを利用しない場合、PC に設定しなければならないサーバに関する情報を、25 字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.66",
+      "role": "condition",
+      "source_ref": "conditions[50]",
+      "say": "設問3の2。図4の エスアールブイ レコードが、PC のキャッシュに存在する時間は何分かを答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.67",
+      "role": "figure_overview",
+      "source_ref": "figure6",
+      "say": "図5 変更後の エスアールブイ レコードの内容。設問3、3番、の中に示されている図。列は、アンダースコアService.アンダースコアProto.Name、ティーティーエル、Class、エスアールブイ、Priority、Weight、Port、Target。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.68",
+      "role": "figure_overview",
+      "source_ref": "figure6",
+      "say": "1 行だけ、アンダースコアkerberos.アンダースコアtcpドットnaibulanドットyハイフンshaドットjp.、43200、IN、エスアールブイ、120、1、88、DS.naibulanドットyハイフンshaドットjp.。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.69",
+      "role": "condition",
+      "source_ref": "conditions[51]",
+      "say": "設問3の3。図4の二つの エスアールブイ レコードの代わりに、図5の一つの エスアールブイ レコードを使った場合、DS1 と DS2 の負荷分散は ディーエヌエス ラウンドロビンで行わせることになる。図4と同様の比率で DS1 と DS2 が使用されるようにする場合の、A レコードの設定内容を、50 字以内で述べよ。ここで、DS1 の アイピー アドレスを add1、DS2 の アイピー アドレスを add2 とする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q3.70",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "本文と図表の条件に沿って、各設問に答えてください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.71",
+      "role": "reveal",
+      "source_ref": "conditions[42]",
+      "say": "設問1の1の解答例。業務サーバと営業支援サーバのエフキューディーエヌを、プロキシ例外リストに登録する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.72",
+      "role": "reveal",
+      "source_ref": "conditions[43]",
+      "say": "設問1の2の解答例。丸1は、社内ディーエヌエスサーバのアイピーアドレス。丸2は、デフォルトゲートウェイのアイピーアドレス。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.73",
+      "role": "reveal",
+      "source_ref": "conditions[44]",
+      "say": "設問1の3の解答例。空欄アは、外部ディーエヌエスサーバ。空欄ウは、公開ウェブサーバ。空欄エは、プロキシサーバ。空欄オは、any。空欄カは、社内ディーエヌエスサーバ。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.74",
+      "role": "reveal",
+      "source_ref": "conditions[45]",
+      "say": "設問1の4の解答例。空欄イは、ユーディーピー割る53。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.75",
+      "role": "reason",
+      "source_ref": "conditions[42]",
+      "say": "設問1のポイントは、社内の宛先です。エフキューディーエヌは、サーバの完全な名前です。社内向けの名前をプロキシの例外に入れると、社内サーバへ直接接続できます。外部公開用と社内用で、ファイアウォールに通す方向と相手を分けます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.76",
+      "role": "reveal",
+      "source_ref": "conditions[46]",
+      "say": "設問2の1の解答例。STを取り出せないから。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.77",
+      "role": "reveal",
+      "source_ref": "conditions[47]",
+      "say": "設問2の2の解答例。丸1、丸2、丸5、丸6。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.78",
+      "role": "reveal",
+      "source_ref": "conditions[48]",
+      "say": "設問2の3の解答例。PCとサーバ間で時刻同期を行う。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.79",
+      "role": "reason",
+      "source_ref": "conditions[46]",
+      "say": "設問2のポイントは、チケットと時刻です。ケルベロスでは、サービス用のチケットを取得してから提示します。通信を見ただけでは、暗号を解いて中のチケットを取り出せません。チケットには時刻に基づく有効性の確認があるため、端末とサーバの時計を合わせます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.80",
+      "role": "reveal",
+      "source_ref": "conditions[49]",
+      "say": "設問3の1の解答例。ケルベロス認証を行うサーバのエフキューディーエヌ。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.81",
+      "role": "reveal",
+      "source_ref": "conditions[50]",
+      "say": "設問3の2の解答例。720。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.82",
+      "role": "reason",
+      "source_ref": "conditions[50]",
+      "say": "条件は、エスアールブイレコードのティーティーエルが43,200秒です。これは結果を一時保存してよい時間です。1分は60秒なので割ると720分です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.83",
+      "role": "reveal",
+      "source_ref": "conditions[51]",
+      "say": "設問3の3の解答例。ホスト名がDSに対して、add1のAレコードを二つ、add2のAレコードを一つ記述する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.84",
+      "role": "reason",
+      "source_ref": "conditions[49]",
+      "say": "設問3のポイントは、サービスの名前と住所です。エスアールブイは、どのサーバがサービスを受け持つかを示します。エーレコードで、そのサーバ名をアイピーアドレスに引き直します。重みを2対1にするには、名前の候補の出現割合も2対1にします。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.85",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "サービスの場所を調べるディーエヌエスと、本人確認を一度にまとめる仕組みは別の役割です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/ipa-plan5-qb8/2022r04h_nw_pm1-p15.webp",
+    "https://www.kakomon-ai.jp/questions/ipa-plan5-qb8/2022r04h_nw_pm1-p16.webp",
+    "https://www.kakomon-ai.jp/questions/ipa-plan5-qb8/2022r04h_nw_pm1-p17.webp",
+    "https://www.kakomon-ai.jp/questions/ipa-plan5-qb8/2022r04h_nw_pm1-p18.webp",
+    "https://www.kakomon-ai.jp/questions/ipa-plan5-qb8/2022r04h_nw_pm1-p19.webp",
+    "https://www.kakomon-ai.jp/questions/ipa-plan5-qb8/2022r04h_nw_pm1-p20.webp"
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "caption": "図1 本社のネットワーク構成（抜粋）",
+      "source_note": "インターネットに本社のルータが接続し，ルータは FW に接続する。FW は DMZ の L2SW と内部 LAN の L3SW に接続する。DMZ の L2SW には公開 Web サーバ，プロキシサーバ，外部 DNS サーバが接続する。内部 LAN は PC セグメントとサーバセグメントに分かれる。L3SW の下に PC セグメントの L2SW が2台あり，それぞれに PC（複数）が接続する。L3SW はサーバセグメントの L2SW に接続し，その L2SW には DS1（網掛け），DS2（網掛け），業務サーバ，営業支援サーバ，社内 DNS サーバが接続する。凡例：FW：ファイアウォール，L2SW：レイヤ2スイッチ，L3SW：レイヤ3スイッチ，DS：ディレクトリサーバ。注記 網掛け部分は，アカウント情報の一元管理のために，今後導入予定の機器を示す。"
+    },
+    {
+      "id": "figure2",
+      "kind": "table",
+      "audio_mode": "full",
+      "caption": "表1 FW に設定されている通信を許可するルール",
+      "source_note": "列は，項番，アクセス経路，送信元，宛先，プロトコル／ポート番号。アクセス経路“インターネット→DMZ”：項番1 送信元 any，宛先 ［ ア ］，TCP/53，［ イ ］。項番2 送信元 any，宛先 ［ ウ ］，TCP/443。アクセス経路“DMZ→インターネット”：項番3 送信元 ［ ア ］，宛先 any，TCP/53，［ イ ］。項番4 送信元 ［ エ ］，宛先 ［ オ ］，TCP/80，TCP/443。アクセス経路“内部 LAN→DMZ”：項番5 送信元 ［ カ ］，宛先 ［ ア ］，TCP/53，［ イ ］。項番6 送信元 サーバセグメント，宛先 プロキシサーバ，TCP/8080 注1。項番7 送信元 PC セグメント，宛先 プロキシサーバ，TCP/8080 注1。注記 FW は，ステートフルパケットインスペクション機能をもつ。注1 TCP/8080 は，代替 HTTP のポートである。"
+    },
+    {
+      "id": "figure3",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "caption": "図2 PC の起動から営業支援サーバアクセスまでの通信手順（抜粋）",
+      "source_note": "シーケンス図。登場するのは社員，PC，DS（中に KDC），営業支援サーバ。社員が PC に“PC 起動”“ID，PW 入力”を行う。① PC→DS（KDC）：認証要求（ID，PW）。② DS（KDC）→PC：認証成功（TGT）。社員が PC に“Web ブラウザ起動”“営業支援サーバアクセス”を行う。③ PC→営業支援サーバ：HTTP 要求。④ 営業支援サーバ→PC：HTTP 応答（401，WWW-Authenticate:Negotiate）。⑤ PC→DS（KDC）：営業支援サーバ用の ST 要求（TGT）。⑥ DS（KDC）→PC：営業支援サーバ用の ST の払出し（ST）。⑦ PC→営業支援サーバ：HTTP 要求（ケルベロス認証向けの API を利用して ST 提示）。⑧ 営業支援サーバ→PC：HTTP 応答（200 OK，認証成功を応答）。その後，PC と営業支援サーバの間で HTTP 通信（双方向）。"
+    },
+    {
+      "id": "figure4",
+      "kind": "formula",
+      "audio_mode": "full",
+      "caption": "図3 SRV レコードのフォーマット",
+      "source_note": "枠の中に 1 行で“_Service._Proto.Name TTL Class SRV Priority Weight Port Target”と書かれている。"
+    },
+    {
+      "id": "figure5",
+      "kind": "formula",
+      "audio_mode": "full",
+      "caption": "図4 ケルベロス認証向けの SRV レコードの内容",
+      "source_note": "列は，_Service._Proto.Name，TTL，Class，SRV，Priority，Weight，Port，Target。1 行目：_kerberos._tcp.naibulan.y-sha.jp.，43200，IN，SRV，120，2，88，DS1.naibulan.y-sha.jp.。2 行目：_kerberos._tcp.naibulan.y-sha.jp.，43200，IN，SRV，120，1，88，DS2.naibulan.y-sha.jp.。"
+    },
+    {
+      "id": "figure6",
+      "kind": "formula",
+      "audio_mode": "full",
+      "caption": "図5 変更後の SRV レコードの内容",
+      "source_note": "設問3(3)の中に示されている図。列は，_Service._Proto.Name，TTL，Class，SRV，Priority，Weight，Port，Target。1 行だけ：_kerberos._tcp.naibulan.y-sha.jp.，43200，IN，SRV，120，1，88，DS.naibulan.y-sha.jp.。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q3.79",
+      "kind": "table",
+      "title": "チケットと時刻",
+      "rows": [
+        [
+          "設問2",
+          "チケットと時刻"
+        ],
+        [
+          "設問2(1)",
+          "STを取り出せないから"
+        ],
+        [
+          "設問2(2)",
+          "①，②，⑤，⑥"
+        ],
+        [
+          "設問2(3)",
+          "PCとサーバ間で時刻同期を行う。"
+        ]
+      ]
+    },
+    {
+      "after_segment": "q3.82",
+      "kind": "calc",
+      "title": "サービスの名前と住所",
+      "rows": [
+        [
+          "保存時間",
+          "TTL 43,200秒"
+        ],
+        [
+          "分へ換算",
+          "43,200 ÷ 60 ＝ 720分"
+        ]
+      ],
+      "pinned_numbers": [
+        "TTL 43,200秒",
+        "1分＝60秒"
+      ],
+      "progressive": true
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "各小問の解答例・解答の要点と採点上の扱い",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_nw_pm1_ans.pdf"
+    }
+  ]
+}
