@@ -1,0 +1,254 @@
+{
+  "question_id": "yakuzaishi-2026-annual-required-q70",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/content/001677927.pdf",
+    "answer_url": "https://www.mhlw.go.jp/content/001677933.pdf"
+  },
+  "original": {
+    "prompt": "ペムブロリズマブを投与する際に、コンパニオン診断薬によって検査する遺伝子変異あるいはタンパク質として正しいのはどれか。1つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "BRCA1/2遺伝子変異"
+      },
+      {
+        "label_official": "2",
+        "text": "EGFR遺伝子変異"
+      },
+      {
+        "label_official": "3",
+        "text": "KRAS/NRAS遺伝子変異"
+      },
+      {
+        "label_official": "4",
+        "text": "HER2タンパク質"
+      },
+      {
+        "label_official": "5",
+        "text": "PD-L1タンパク質"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "ペムブロリズマブの投与に際し、コンパニオン診断薬で検査する遺伝子変異やタンパク質はどれですか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問70。ペムブロリズマブと診断薬。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ペムブロリズマブを投与する際に、コンパニオン診断薬によって検査する遺伝子変異あるいはタンパク質として正しいのはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ビーアールシーエー1または2遺伝子変異。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。イージーエフアール遺伝子変異。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ケーラスまたはエヌラス遺伝子変異。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ハーツータンパク質。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ピーディーエル1タンパク質。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ペムブロリズマブの投与に際し、コンパニオン診断薬で検査する遺伝子変異やタンパク質はどれですか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。ピーディーエル1タンパク質です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "ペムブロリズマブは、ピーディー1に対する抗体です。非小細胞肺がんなど一部のがんでは、投与対象を選ぶために、ピーディーエル1タンパク質の発現をコンパニオン診断薬で調べます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について。ビーアールシーエー1または2遺伝子変異は、ピーエーアールピー阻害薬、オラパリブなど、の適応判定に関わります。ペムブロリズマブのコンパニオン診断の対象ではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番について。イージーエフアール遺伝子変異は、ゲフィチニブなどイージーエフアールチロシンキナーゼ阻害薬の適応判定に用いられます。ペムブロリズマブの対象ではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番について。ケーラスまたはエヌラス遺伝子変異は、大腸がんで抗イージーエフアール抗体薬、セツキシマブなど、の効果予測に用いられます。ペムブロリズマブの対象ではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番について。ハーツータンパク質は、トラスツズマブなど抗ハーツー薬の適応判定に用いられます。ペムブロリズマブの対象ではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "非小細胞肺がんなど一部のがんでは、投与対象を選ぶために、ピーディーエル1タンパク質の発現をコンパニオン診断薬で調べます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "BRCA1/2遺伝子変異",
+      "error_span": "BRCA1/2遺伝子変異",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "EGFR遺伝子変異",
+      "error_span": "EGFR遺伝子変異",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "KRAS/NRAS遺伝子変異",
+      "error_span": "KRAS/NRAS遺伝子変異",
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "HER2タンパク質",
+      "error_span": "HER2タンパク質",
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "PD-L1タンパク質",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    }
+  ]
+}

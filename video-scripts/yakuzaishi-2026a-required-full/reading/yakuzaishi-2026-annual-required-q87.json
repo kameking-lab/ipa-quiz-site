@@ -1,0 +1,246 @@
+{
+  "question_id": "yakuzaishi-2026-annual-required-q87",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/content/001677927.pdf",
+    "answer_url": "https://www.mhlw.go.jp/content/001677933.pdf"
+  },
+  "original": {
+    "prompt": "最初に広域スペクトラムを有する抗菌薬を投与し、血液培養検査と薬剤感受性試験の結果を確認後、より狭いスペクトラムの抗菌薬に変更する治療プロセスはどれか。1つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "エンピリック"
+      },
+      {
+        "label_official": "2",
+        "text": "ディフィニティブ"
+      },
+      {
+        "label_official": "3",
+        "text": "デ・エスカレーション"
+      },
+      {
+        "label_official": "4",
+        "text": "デブリードマン"
+      },
+      {
+        "label_official": "5",
+        "text": "テーパリング"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "培養と感受性試験の結果を確認して、広域からより狭域の抗菌薬に変更する治療プロセスはどれですか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問87。抗菌薬の変更。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "最初に広域スペクトラムを有する抗菌薬を投与し、血液培養検査と薬剤感受性試験の結果を確認後、より狭いスペクトラムの抗菌薬に変更する治療プロセスはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エンピリック。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ディフィニティブ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。デ・エスカレーション。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。デブリードマン。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。テーパリング。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "培養と感受性試験の結果を確認して、広域からより狭域の抗菌薬に変更する治療プロセスはどれですか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。デ・エスカレーションです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "広域抗菌薬で開始し、起因菌や感受性が判明した後に、より狭域の抗菌薬へ変更する方法をデ・エスカレーションといいます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について。エンピリック治療は、起因菌が判明する前に経験的に行う治療です。開始時点の治療を指し、結果確認後に狭域化する過程そのものではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番について。ディフィニティブ治療は、起因菌と感受性が判明した後に行う標的治療です。広域から狭域へ変更する過程を表す語ではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番について。デブリードマンは、壊死組織などを除去する外科的処置です。抗菌薬の選択に関する用語ではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番について。テーパリングは、薬を徐々に減量することです。ステロイドなどで使われ、抗菌薬のスペクトラムを狭める意味ではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "広域抗菌薬で開始し、起因菌や感受性が判明した後に、より狭域の抗菌薬へ変更する方法をデ・エスカレーションといいます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "エンピリック",
+      "error_span": "エンピリック",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ディフィニティブ",
+      "error_span": "ディフィニティブ",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "デ・エスカレーション",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "デブリードマン",
+      "error_span": "デブリードマン",
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "テーパリング",
+      "error_span": "テーパリング",
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    }
+  ]
+}
