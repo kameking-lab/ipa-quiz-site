@@ -1,0 +1,293 @@
+{
+  "question_id": "gas-kou-2025-basic-q3",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jia-page.or.jp/files/user/doc/exam/q_kou_R7.pdf",
+    "answer_url": "https://www.jia-page.or.jp/files/user/doc/exam/a_kou_R7.pdf",
+    "question_data_path": "data/questions/gas/kou/ready.json",
+    "official_pdf_page": 20
+  },
+  "original": {
+    "prompt": "圧力100kPaで1m³の空気を可逆的に断熱圧縮して0.95m³としたときの圧力(kPa)として最も近い値はどれか。ただし、空気の比熱比γは1.40とする。また、xの絶対値が1より十分小さいとき、(1＋x)ⁿ≒1＋nxで近似できるものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "95"
+      },
+      {
+        "label_official": "2",
+        "text": "100"
+      },
+      {
+        "label_official": "3",
+        "text": "105"
+      },
+      {
+        "label_official": "4",
+        "text": "107"
+      },
+      {
+        "label_official": "5",
+        "text": "110"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "空気の断熱圧縮について、最も近い値はどれか。一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "basic3.s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問3。空気の断熱圧縮。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "basic3.s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "圧力100キロパスカルで1立方メートルの空気を可逆的に断熱圧縮して0.95立方メートルとしたときの圧力、キロパスカル、として最も近い値はどれか。ただし、空気の比熱比ガンマは1.40とする。また、エックスの絶対値が1より十分小さいとき、1たすエックスの全体をエヌ乗すると、およそ、1たすエヌかけるエックスになりますで近似できるものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "basic3.s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。95キロパスカル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "basic3.s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。100キロパスカル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "basic3.s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。105キロパスカル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "basic3.s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。107キロパスカル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "basic3.s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。110キロパスカル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "basic3.s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "空気の断熱圧縮について、最も近い値はどれか。一つ選べ。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "basic3.s09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は、4番。選択肢は「107キロパスカル」です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "basic3.s10",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "断熱とは、外との熱の出入りがないことです。ゆっくり押し縮めると圧力と温度が上がります。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "basic3.s11",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件を確認します。最初の圧力は100キロパスカル。体積は1立方メートルから0.95立方メートルになり、比熱比は1.40です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "basic3.s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の選択肢は「107キロパスカル」でした。最初の体積を、圧縮後の体積で割ります。この比を1.40乗し、最初の圧力100に掛けます。結果は約107.45キロパスカルで、最も近いのは107です。",
+      "transform_codes": [
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "basic3.s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "可逆断熱圧縮では、圧力に体積の比の比熱比乗を掛けます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "95",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "basic3.s12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "100",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "basic3.s12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "105",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "basic3.s12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "107",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "basic3.s12"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "110",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "basic3.s12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "kPa",
+      "meaning": "出典中の略号・単位・演算",
+      "reading": "キロパスカル"
+    },
+    {
+      "literal": "m³",
+      "meaning": "出典中の略号・単位・演算",
+      "reading": "立方メートル"
+    },
+    {
+      "literal": "γ",
+      "meaning": "出典中の略号・単位・演算",
+      "reading": "ガンマ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "basic3.s11",
+        "basic3.s12"
+      ],
+      "kind": "calc",
+      "title": "空気の断熱圧縮",
+      "rows": [
+        [
+          "体積の比",
+          "1 ÷ 0.95"
+        ],
+        [
+          "圧縮後の圧力",
+          "100 × (1 ÷ 0.95)^1.40 ≈ 107.45 kPa"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "圧縮前",
+          "1 m³、100 kPa"
+        ],
+        [
+          "圧縮後の体積",
+          "0.95 m³"
+        ],
+        [
+          "空気の比熱比",
+          "1.40"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}
