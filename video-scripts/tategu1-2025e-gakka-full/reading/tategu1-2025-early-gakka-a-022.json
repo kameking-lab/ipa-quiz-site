@@ -98,7 +98,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。板そのものから出た突起を溝に入れる形で、別に作ったさねはありません。",
       "transform_codes": [
         "label"
       ],
@@ -108,7 +108,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "示された断面では、一方の板から削り出した突起が、もう一方の板の溝に入っています。雇いざねはぎでは、両方の板に溝を作り、別に用意したさねを入れます。",
+      "say": "片方の板に突起がある継ぎ方を、雇いざねはぎとする問題でした。さねは、板を横につなぐため、溝にはまる突起です。雇いざねはぎでは両方の板に溝を作り、別の細い部材を間に入れます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -118,7 +118,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "さねが板と一体か、別材かで板はぎの形式を見分けます。",
+      "say": "さねが片方の板と一体か、両方の溝に入る別の部材かが判断点です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -127,15 +127,15 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "次図の板はぎの方法は、雇いざねはぎである。",
-      "error_span": "次図の板はぎの方法は、雇いざねはぎである。",
+      "judgement_span": "雇いざねはぎ",
+      "error_span": "雇いざねはぎ",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "次図の板はぎの方法は、雇いざねはぎである。",
+      "judgement_span": "雇いざねはぎ",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -147,6 +147,23 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": null
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "板を継ぐさねの作り方",
+      "rows": [
+        [
+          "設問の継ぎ方",
+          "片方の板から突起を削り出す"
+        ],
+        [
+          "雇いざねはぎ",
+          "両方の溝に別のさねを入れる"
+        ]
+      ]
     }
   ]
 }

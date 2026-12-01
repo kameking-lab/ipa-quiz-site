@@ -105,7 +105,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。同じ断面積ならより線の許容電流が大きいとする記述です。",
+      "say": "正解はニ。同じ断面積ならより線の方が大きな電流を流せる、とする点が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "同じ断面積で、より線にするだけで許容電流が大きくなるとはいえません。",
+      "say": "ニは「同じ断面積なら単線より、より線の許容電流が大きい」でした。より線は細い線をより合わせた電線です。安全に流せる許容電流は、線の形だけでなく、絶縁材や設置状態にも左右されます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -125,7 +125,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。太い電線ほど、一般に大きい電流を流せます。",
+      "say": "イは「電線の断面積が大きいほど許容電流も大きい」でした。同じ条件なら太い線ほど抵抗が小さく、電流を流したときに熱を生じにくくなります。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。絶縁材などの種別に応じた温度の制限があります。",
+      "say": "ロは「コードの種類で許容温度が決まる」でした。電線を包む絶縁材は、種類によって熱に耐えられる範囲が違います。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。長い配線の抵抗による電圧降下を抑える考え方です。",
+      "say": "ハは「機械まで遠いと電圧が下がるので電線を太くする」でした。同じ材の線が長くなると抵抗が増えます。太くすると、途中で失われる電圧を抑えられます。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "許容電流と電圧降下を考えるときは、導体の断面積や配線の長さに着目します。",
+      "say": "電線を選ぶときは、流せる電流、熱の限度、途中で下がる電圧を確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -166,7 +166,7 @@
       "verdict": "incorrect",
       "judgement_span": "電線の断面積が大きくなるほど、許容電流が大きくなる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -188,10 +188,36 @@
     {
       "choice_label": "ニ",
       "verdict": "correct",
-      "judgement_span": "同じ断面積の電線では、単線よりもより線の方が許容電流が大きくなる。",
-      "error_span": "同じ断面積の電線では、単線よりもより線の方が許容電流が大きくなる。",
+      "judgement_span": "単線よりもより線の方が許容電流が大きくなる",
+      "error_span": "単線よりもより線の方が許容電流が大きくなる",
       "reason_mode": "detailed",
       "covered_by": "reason-main"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "table",
+      "title": "電線で確認する条件",
+      "rows": [
+        [
+          "許容電流",
+          "太さ・絶縁材・設置状態を考える"
+        ],
+        [
+          "許容温度",
+          "絶縁材などの種別で決まる"
+        ],
+        [
+          "電圧降下",
+          "長い線ほど増え、太い線で抑える"
+        ]
+      ]
     }
   ]
 }

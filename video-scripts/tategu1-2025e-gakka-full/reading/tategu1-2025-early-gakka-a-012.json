@@ -78,7 +78,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。脚立の脚と水平面の角度は、75度以下です。",
       "transform_codes": [
         "label"
       ],
@@ -88,7 +88,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "脚と水平面との角度は七十五度以下が要件です。八十度にしなければならないという記述は誤りで、折りたたみ式では角度を保つ金具等も必要です。",
+      "say": "脚と水平な床の角度を80度にする、という記述でした。労働安全衛生規則が定めるのは75度以下です。角度を測る相手は向かいの脚ではなく、水平な床です。折りたたみ式では角度を保つ金具なども必要です。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -99,7 +99,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "脚立の脚の角度は、水平面から測った上限で判断します。",
+      "say": "水平面から測った75度が、脚の角度の上限です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -108,15 +108,15 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "80°としなければならない",
-      "error_span": "80°としなければならない",
+      "judgement_span": "80°",
+      "error_span": "80°",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "労働安全衛生法関係法令によれば、脚立の脚と水平面との角度は、80°としなければならないとされている。",
+      "judgement_span": "80°",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -133,6 +133,27 @@
     {
       "claim": "脚立の脚と水平面の角度は75度以下。労働安全衛生規則第528条。",
       "source": "https://laws.e-gov.go.jp/law/347M50002000032"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "脚立の開き方の基準",
+      "rows": [
+        [
+          "測り方",
+          "脚と水平面の角度"
+        ],
+        [
+          "角度",
+          "75°以下"
+        ],
+        [
+          "折りたたみ式",
+          "角度を保つ金具など"
+        ]
+      ]
     }
   ]
 }

@@ -76,7 +76,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しいです。",
+      "say": "正解はまる。廻り縁は、天井と壁が出会う所に付ける横材です。",
       "transform_codes": [
         "label"
       ],
@@ -86,7 +86,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "天井と壁が接する境界を納める横材が廻り縁です。床と壁の境界に用いる材や、開口部の枠材と、それぞれ取り付ける位置を区別します。",
+      "say": "天井と壁の境目に付けるのが廻り縁、という記述でした。見切りは、仕上げの違う面が出会う所を納めることです。廻り縁は壁の上端を横に囲みます。壁の下端と床の境には、幅木を用います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -96,7 +96,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "廻り縁は天井と壁が出会う位置に取り付けます。",
+      "say": "壁の上の境目が廻り縁、下の境目が幅木です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -105,7 +105,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "廻り縁とは、天井と壁の見切りに取り付けられた横材のことをいう。",
+      "judgement_span": "天井と壁の見切り",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -113,10 +113,27 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "廻り縁とは、天井と壁の見切りに取り付けられた横材のことをいう。",
+      "judgement_span": "天井と壁の見切り",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-main"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "壁との境目に付ける部材",
+      "rows": [
+        [
+          "天井側",
+          "廻り縁"
+        ],
+        [
+          "床側",
+          "幅木"
+        ]
+      ]
     }
   ]
 }

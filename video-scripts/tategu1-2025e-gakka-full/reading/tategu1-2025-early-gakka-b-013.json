@@ -105,7 +105,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。一般に天然乾燥で含水率を十パーセント以下にするとする記述です。",
+      "say": "正解はニ。一般に天然乾燥で含水率10パーセント以下にする、が誤りです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -116,7 +116,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "天然乾燥では外気と平衡する含水率に制約されます。十パーセント以下を一般的な天然乾燥で得るという説明が誤りです。",
+      "say": "ニは「10パーセント以下なら一般に天然乾燥」でした。木の水分は、周囲の空気と釣り合うところに近づきます。自然の空気で希望の低い値まで下がるとは限りません。低い値に管理するには、人工乾燥で温度や湿度を調節します。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -127,7 +127,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。木材には方向によって収縮量が異なる性質があります。",
+      "say": "イは「柾目方向より板目方向が大きく縮む」でした。年輪に沿う方向と横切る方向では、同じ水分を失っても縮む割合が違います。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。使用環境になじませてから加工する考え方です。",
+      "say": "ロは「人工乾燥した木を加工前に外気に触れさせる」でした。乾燥直後の材を使用環境になじませることで、加工後の寸法の変化を抑えます。",
       "transform_codes": [
         "label"
       ],
@@ -147,7 +147,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。乾燥による木材の性質の変化として適切です。",
+      "say": "ハは「木材を乾燥させると強度が増す」でした。木の細胞の壁から水分が減る範囲では、一般に強度が増します。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "外気を使う乾燥では、周囲の温湿度が到達できる含水率を左右します。",
+      "say": "乾燥は強さと寸法の両方に影響し、最後の水分量は周囲の空気にも左右されます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -168,7 +168,7 @@
       "verdict": "incorrect",
       "judgement_span": "木材が乾燥して収縮する度合いは、柾目方向よりも板目方向の方が大きい。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -176,7 +176,7 @@
       "verdict": "incorrect",
       "judgement_span": "人工乾燥した木材を使用する場合は、加工する前に、ある程度外気に触れさせる必要がある。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -190,8 +190,8 @@
     {
       "choice_label": "ニ",
       "verdict": "correct",
-      "judgement_span": "含水率を10%以下にするには、一般に、天然乾燥を行う。",
-      "error_span": "含水率を10%以下にするには、一般に、天然乾燥を行う。",
+      "judgement_span": "一般に、天然乾燥を行う",
+      "error_span": "一般に、天然乾燥を行う",
       "reason_mode": "detailed",
       "covered_by": "reason-main"
     }
@@ -201,6 +201,32 @@
       "literal": "%",
       "meaning": "数量の単位",
       "reading": "パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "compare",
+      "title": "木を乾燥させる条件",
+      "rows": [
+        [
+          "天然乾燥",
+          "外気に応じた水分量に近づく"
+        ],
+        [
+          "人工乾燥",
+          "温度や湿度を管理する"
+        ],
+        [
+          "加工前",
+          "使用する環境になじませる"
+        ]
+      ]
     }
   ]
 }

@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。八十センチメートルです。",
+      "say": "正解はイ。木材加工機械の間に設ける通路は、幅80センチメートル以上です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -134,7 +134,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "労働安全衛生規則第五百四十三条により、機械間の通路の幅は八十センチメートル以上必要です。したがって、空欄に入る数は八十です。",
+      "say": "イの「80センチメートル」が入ります。ここで測るのは、機械の間を通る人のための、通路の幅です。労働安全衛生規則第543条は、その幅を80センチメートル以上と定めています。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -145,7 +145,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "機械の間の通路幅には、法令による下限があります。",
+      "say": "80センチメートルちょうども、規則上の「以上」に含まれます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -200,6 +200,23 @@
     {
       "claim": "機械間の通路幅は80センチメートル以上。労働安全衛生規則第543条。",
       "source": "https://laws.e-gov.go.jp/law/347M50002000032"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "機械と機械の間の通路",
+      "rows": [
+        [
+          "測る場所",
+          "人が通る通路"
+        ],
+        [
+          "最低の幅",
+          "80 cm以上"
+        ]
+      ]
     }
   ]
 }

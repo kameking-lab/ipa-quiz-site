@@ -104,7 +104,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。走行丸のこ盤です。",
+      "say": "正解はニ。刃が走って木を切るのは、走行丸のこ盤です。",
       "transform_codes": [
         "label"
       ],
@@ -114,7 +114,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "のこ刃側が走行して加工する機械が該当します。",
+      "say": "ニは「走行丸のこ盤」でした。作業中にのこ刃の側が移動しながら切ります。名前の「走行」は、刃が加工位置を進むことを表します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -124,7 +124,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。のこ刃の高さを調整する形式です。",
+      "say": "イは「昇降丸のこ盤」でした。昇降は、刃を上下させて高さを変えることです。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。刃の軸を傾けて切断角度を調整する形式です。",
+      "say": "ロは「軸傾斜丸のこ盤」でした。軸を傾けて、刃が木に入る角度を変えます。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。テーブルを傾ける形式です。",
+      "say": "ハは「テーブル傾斜丸のこ盤」でした。こちらは木を載せる台の方を傾けます。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "丸のこ盤の形式名は、移動や傾斜をする部分と対応します。",
+      "say": "機械名から、動くのが刃、軸、台のどれかを読み取ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -165,7 +165,7 @@
       "verdict": "incorrect",
       "judgement_span": "昇降丸のこ盤",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -173,7 +173,7 @@
       "verdict": "incorrect",
       "judgement_span": "軸傾斜丸のこ盤",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -181,7 +181,7 @@
       "verdict": "incorrect",
       "judgement_span": "テーブル傾斜丸のこ盤",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -191,6 +191,36 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "compare",
+      "title": "丸のこ盤で動く部分",
+      "rows": [
+        [
+          "走行",
+          "刃が移動しながら切る"
+        ],
+        [
+          "昇降",
+          "刃の高さを変える"
+        ],
+        [
+          "軸傾斜",
+          "刃の軸を傾ける"
+        ],
+        [
+          "テーブル傾斜",
+          "材料を載せる台を傾ける"
+        ]
+      ]
     }
   ]
 }

@@ -105,7 +105,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。反り台かんなと外丸かんなを同じ用途に使うとする記述です。",
+      "say": "正解はニ。反り台かんなと外丸かんなを同じ用途とする点が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "反り台かんなと外丸かんなは、台や刃の形と仕上げる曲面が異なります。同じ用途とはいえません。",
+      "say": "ニは「反り台かんなと外丸かんなは同じ用途」でした。曲面を削るには、かんなの台の曲がり方と刃の形を、削る面に合わせます。2種類のかんなでその形が異なるため、同じ用途とはいえません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -125,7 +125,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。台の木取りと使用面の関係についての適切な記述です。",
+      "say": "イは「平かんなの台は木表を下に使う」でした。木表はもとの幹で樹皮に近い側です。平かんなでは、木表を、材と接する下端にします。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。狭い溝やあり溝の側面を仕上げる工具です。",
+      "say": "ロは「ひぶくらかんなで狭い溝やあり溝の側面を削る」でした。あり溝には斜めに広がる側面があり、その面を削るために使い分けます。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。刃口を狭くすると、刃の直前の繊維を押さえて逆目を抑えられます。",
+      "say": "ハは「逆目を防ぐために刃口を狭くする」でした。逆目は繊維が刃の手前でめくれ上がる傷です。刃口が狭いと、繊維を近くで押さえられます。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "曲面を削るかんなは、仕上げたい面の凹凸に合うものを使います。",
+      "say": "仕上げたい面の形と、削るときの木の繊維の動きに合わせて使います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -166,7 +166,7 @@
       "verdict": "incorrect",
       "judgement_span": "平かんなの台は、木表が下端になるように使うとよい。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -174,7 +174,7 @@
       "verdict": "incorrect",
       "judgement_span": "ひぶくらかんな(ひふくらかんな)は、幅の狭い溝やあり溝の側面を削る場合に使用する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -188,10 +188,36 @@
     {
       "choice_label": "ニ",
       "verdict": "correct",
-      "judgement_span": "反り台かんなと外丸かんなは、同じ用途に使用される。",
-      "error_span": "反り台かんなと外丸かんなは、同じ用途に使用される。",
+      "judgement_span": "同じ用途に使用される",
+      "error_span": "同じ用途に使用される",
       "reason_mode": "detailed",
       "covered_by": "reason-main"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "table",
+      "title": "かんなの台・刃と使い方",
+      "rows": [
+        [
+          "平かんなの台",
+          "木表を下端にする"
+        ],
+        [
+          "ひぶくらかんな",
+          "狭い溝やあり溝の側面を削る"
+        ],
+        [
+          "狭い刃口",
+          "繊維がめくれ上がるのを抑える"
+        ]
+      ]
     }
   ]
 }

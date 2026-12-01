@@ -106,7 +106,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。はめ殺し欄間で柱と吊り束のかねばを見る方法です。",
+      "say": "正解はニ。固定する欄間を作る前には、柱や吊り束のかねばを確かめます。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "開口部の直角や傾きを確認して、欄間が合う形状に製作します。",
+      "say": "ニは「はめ殺し欄間では柱と吊り束のかねばを見る」でした。はめ殺しは動かないように取り付けることです。かねばは直角の具合を指します。枠の角度を測ると、できた欄間をすき間なく合わせやすくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -126,7 +126,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。枠の幅の違いや変形を確認するため、一か所だけの測定では不十分です。",
+      "say": "イは「開き戸の幅は1か所測ればよい」でした。枠が傾いていると測る高さで幅が違うため、複数の位置を確かめます。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -137,7 +137,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。戸どうしの重なりなどを考慮する必要があり、単純な等分では決まりません。",
+      "say": "ロは「引違い戸の各幅は内法を枚数で割る」でした。戸がすれ違う所で重なるので、単純に等分すると重なりが足りません。",
       "transform_codes": [
         "label"
       ],
@@ -147,7 +147,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。建具の納まりに必要な溝などの寸法も確認します。",
+      "say": "ハは「地袋と天袋は高さと幅だけを測る」でした。これらは部屋の上下にある収納です。戸を納める溝などの寸法も要ります。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "寸法に加え、枠の傾きや戸どうしの重なりも確認します。",
+      "say": "建具を測るときは、空いた幅と高さのほか、直角、戸の重なり、溝も確かめます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -168,7 +168,7 @@
       "verdict": "incorrect",
       "judgement_span": "出入り口に取り付ける開き戸の戸幅の寸法取りは、幅内法1か所を測ればよい。",
       "error_span": "出入り口に取り付ける開き戸の戸幅の寸法取りは、幅内法1か所を測ればよい。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -176,7 +176,7 @@
       "verdict": "incorrect",
       "judgement_span": "引違い戸の戸幅寸法は、開口部の内法幅を戸の枚数で割ったものである。",
       "error_span": "引違い戸の戸幅寸法は、開口部の内法幅を戸の枚数で割ったものである。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -190,7 +190,7 @@
     {
       "choice_label": "ニ",
       "verdict": "correct",
-      "judgement_span": "はめ殺し欄間を作る場合は、柱・吊り束のかねばを見なければならない。",
+      "judgement_span": "柱・吊り束のかねばを見なければならない",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -201,6 +201,36 @@
       "literal": "・",
       "meaning": "列挙の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "table",
+      "title": "建具によって測る条件が違う",
+      "rows": [
+        [
+          "はめ殺し欄間",
+          "柱や吊り束の直角"
+        ],
+        [
+          "開き戸",
+          "幅を複数位置で確認"
+        ],
+        [
+          "引違い戸",
+          "戸どうしの重なり"
+        ],
+        [
+          "地袋・天袋",
+          "建具が納まる溝も確認"
+        ]
+      ]
     }
   ]
 }

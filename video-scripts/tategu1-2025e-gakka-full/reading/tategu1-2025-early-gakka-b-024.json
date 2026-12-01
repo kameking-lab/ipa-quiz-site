@@ -104,7 +104,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。ぬきは緩めに通した方がよいという記述です。",
+      "say": "正解はニ。ぬきを緩めに通した方がよい、が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -114,7 +114,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "緩過ぎるぬきはがたつきの原因になります。緩めがよいとする記述が誤りです。",
+      "say": "ニは「ぬきは緩めに通す」でした。ぬきは、格子の穴に通す横材です。穴との間に大きなすき間があると、格子が揺れてがたつきます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -124,7 +124,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。縦桟と上下桟を組み、ぬきを通す工程の説明です。",
+      "say": "イは「縦桟を上下桟に差してからぬきを通す」でした。縦桟を上下で受けてから、横材を通して組みます。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。ぬきを分割して納める割りぬきの方法もあります。",
+      "say": "ロは「割りぬきの方法もある」でした。ぬきを分けて納める方式です。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。加工した穴に合うようにぬきを調整します。",
+      "say": "ハは「穴に合わせてぬきを削る」でした。掘った穴の大きさに合わせると、横材が適切に収まります。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "格子戸のぬきは、ぬき穴に合うように仕上げます。",
+      "say": "ぬきは穴に合わせて作り、組んだ後のがたつきを防ぎます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -173,7 +173,7 @@
       "verdict": "incorrect",
       "judgement_span": "ぬきには、割りぬきによる方法もある。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -187,10 +187,36 @@
     {
       "choice_label": "ニ",
       "verdict": "correct",
-      "judgement_span": "ぬきは、緩めに通した方がよい。",
-      "error_span": "ぬきは、緩めに通した方がよい。",
+      "judgement_span": "緩めに通した方がよい",
+      "error_span": "緩めに通した方がよい",
       "reason_mode": "detailed",
       "covered_by": "reason-main"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "steps",
+      "title": "格子戸にぬきを納める",
+      "rows": [
+        [
+          "組立て",
+          "縦桟を上下桟に差す"
+        ],
+        [
+          "寸法",
+          "ぬきを穴に合わせる"
+        ],
+        [
+          "確認",
+          "すき間で格子ががたつかない"
+        ]
+      ]
     }
   ]
 }

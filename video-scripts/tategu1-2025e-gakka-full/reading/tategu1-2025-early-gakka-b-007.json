@@ -131,7 +131,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。一点ゼロアンペアです。",
+      "say": "正解はハ。回路に流れる電流は、ちょうど1アンペアです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "六オームの抵抗を二本並列にすると、並列部分の合成抵抗は半分の三オームです。直列部分の三オームを足すと、全体は六オームです。電源の六ボルトを六オームで割ると、電流は一点ゼロアンペアです。",
+      "say": "ハの「1.0アンペア」が当てはまります。条件は電源が6ボルト、並列が同じ6オーム2本、直列が3オームです。同じ抵抗を2本並べると、並列部分の抵抗は半分の3オームです。直列の3オームを足すと、合計は6オームです。電圧の6を抵抗の6で割ると、1アンペアになります。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -153,7 +153,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "並列部分を一つの抵抗にまとめると、回路全体の電流を計算できます。",
+      "say": "並列部分を1つの抵抗にまとめてから、直列の抵抗を足します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -215,6 +215,33 @@
       "literal": "A",
       "meaning": "数量の単位",
       "reading": "アンペア"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "並列と直列をまとめて電流を求める",
+      "rows": [
+        [
+          "並列部分",
+          "6 Ω ÷ 2 ＝ 3 Ω"
+        ],
+        [
+          "回路全体",
+          "3 Ω ＋ 3 Ω ＝ 6 Ω"
+        ],
+        [
+          "電流",
+          "6 V ÷ 6 Ω ＝ 1.0 A"
+        ]
+      ],
+      "pinned_numbers": [
+        "電源6 V",
+        "並列6 Ωを2本",
+        "直列3 Ω"
+      ],
+      "progressive": true
     }
   ]
 }
