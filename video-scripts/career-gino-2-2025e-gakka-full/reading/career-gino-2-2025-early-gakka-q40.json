@@ -116,7 +116,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。職業適性テストで職業興味から適職を探索できるという記述です。",
+      "say": "正解は3番。ジーテストを、職業への興味から仕事を探す検査とする説明です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -127,7 +127,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "職業興味から適職を探す機能は職業興味検査です。ジーテストは職業に関わる能力面を調べます。",
+      "say": "3番は、ジーテストから興味に合う仕事を探す話でした。ジーテストは、仕事に関わる能力面を調べます。興味を見るのは職業興味検査です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。紹介動画で職業の働き方などを知ることができます。",
+      "say": "1番は、短い動画で仕事の姿が分かるという職業紹介の機能でした。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。能力プロフィールで希望職業と自分の持つスキル等を照合できます。",
+      "say": "2番は、過去の仕事で得た力を希望する仕事と比べる、しごと能力プロフィールでした。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -157,7 +157,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。職業情報からハローワークの求人情報へ進めます。",
+      "say": "4番は、職業紹介からハローワークの求人に進める機能でした。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -167,7 +167,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "職業情報のサイトでは、職業を調べる機能と、自分の興味や能力を調べる機能を使い分けます。",
+      "say": "仕事を探す検査は、自分の能力を見るものと、何に興味があるかを見るものを分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -188,7 +188,7 @@
       "verdict": "incorrect",
       "judgement_span": "「しごと能力プロフィール」で、これまでの職歴をもとにスキルや知識など自身の能力を設定して、希望する職業との適合度を参照することができる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -224,6 +224,27 @@
     {
       "claim": "職業興味から適職を探す機能は職業興味検査です。 ジーテストは職業に関わる能力面を調べます。",
       "source": "https://shigoto.mhlw.go.jp/user/howto"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "compare",
+      "title": "job tagで比べること",
+      "rows": [
+        [
+          "Gテスト",
+          "職業に関わる能力"
+        ],
+        [
+          "職業興味検査",
+          "仕事への興味"
+        ],
+        [
+          "能力プロフィール",
+          "経験した仕事と希望職種の比較"
+        ]
+      ]
     }
   ]
 }

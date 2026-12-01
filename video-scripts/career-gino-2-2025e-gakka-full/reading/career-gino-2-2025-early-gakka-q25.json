@@ -114,7 +114,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。高ストレスと判定された労働者は医師の面接指導を受ける義務があるという記述です。",
+      "say": "正解は2番。高ストレスと判定された全員が医師の面接を受ける義務がある、という説明です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "面接指導は一定の要件を満たす労働者からの申出で実施する仕組みです。",
+      "say": "2番は、高ストレスの人は面接指導が義務という話でした。面接指導とは医師が本人と話し、心身を確認することです。要件を満たす本人からの申出で実施します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ストレスに自分で気づけるようにし、不調を未然に防ぐです。",
+      "say": "1番は、自身のストレスに気づく機会を作るという制度の狙いでした。不調が出る前に気づくためです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。面接を通じて本人が気づいていない不調を把握できます。",
+      "say": "3番は、医師と話して気づいていない不調を知ることがある、という話でした。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。設問の基準日時点では常時50人以上の事業場に毎年一回の実施義務がありました。",
+      "say": "4番は、常時50人以上の事業場で年1回の実施義務という話でした。設問の法令基準日時点ではそのとおりです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -165,7 +165,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "検査の実施、結果の通知、医師の面接指導は、それぞれ要件が異なります。",
+      "say": "ストレスチェックの実施義務と、面接指導につながる本人の申出を分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -194,7 +194,7 @@
       "verdict": "incorrect",
       "judgement_span": "医師の面接により、自身で気づいていない心身不調について把握するきっかけになる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -210,6 +210,23 @@
     {
       "claim": "面接指導は一定の要件を満たす労働者からの申出で実施する仕組みです。",
       "source": "https://kokoro.mhlw.go.jp/check/"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "ストレスチェック制度の判断",
+      "rows": [
+        [
+          "検査",
+          "基準日時点で常時50人以上なら年1回"
+        ],
+        [
+          "面接指導",
+          "要件を満たす本人の申出で実施"
+        ]
+      ]
     }
   ]
 }

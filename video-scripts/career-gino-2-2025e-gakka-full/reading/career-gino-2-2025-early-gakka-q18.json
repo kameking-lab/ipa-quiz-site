@@ -117,7 +117,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。厚生年金保険と健康保険の加入は事業主、国民健康保険の資格喪失は被保険者が手続きするという記述です。",
+      "say": "正解は4番。職場の健康保険や厚生年金の加入は事業主が届け出て、国民健康保険を抜けるときは本人が手続きします。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -128,7 +128,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "職場の健康保険などと、国民健康保険から抜ける届出とでは手続をする人が異なります。",
+      "say": "4番は、職場の保険には事業主が加入手続きをし、国民健康保険の資格を失う手続きは本人が行うという話でした。加入する保険が変わると、両方で手続きが必要です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -138,7 +138,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。試験時点の原則は週20時間以上などの適用要件です。",
+      "say": "1番は、雇用保険が週10時間以上で適用されるという話でした。試験の基準日時点では、原則は週20時間以上などです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -148,7 +148,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。労災保険と雇用保険の適用要件は別に判断します。",
+      "say": "2番は、労災が雇用保険に入っている人だけに適用されるとしました。この2つは別の保険で、適用の条件も違います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -158,7 +158,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。短時間労働者の賃金要件を月額10万円とする点が異なります。",
+      "say": "3番は、短時間労働者の健康保険に月10万円以上が必要としました。この額は試験の基準日時点の賃金要件と異なります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -168,7 +168,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "社会保険の加入と国民健康保険の資格喪失は、手続きをする人まで確認しましょう。",
+      "say": "保険の種類ごとに、加入や脱退を誰が届け出るかを区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -181,7 +181,7 @@
       "verdict": "incorrect",
       "judgement_span": "雇用保険は、週所定労働時間が 10 時間以上の労働者が適用対象となる。",
       "error_span": "雇用保険は、週所定労働時間が 10 時間以上の労働者が適用対象となる。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -189,7 +189,7 @@
       "verdict": "incorrect",
       "judgement_span": "労働者災害補償保険の被保険者は、雇用保険が適用される労働者に限定されている。",
       "error_span": "労働者災害補償保険の被保険者は、雇用保険が適用される労働者に限定されている。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -213,6 +213,23 @@
     {
       "claim": "職場の健康保険などと、国民健康保険から抜ける届出とでは手続をする人が異なります。",
       "source": "https://www.nenkin.go.jp/service/kounen/tekiyo/jigyosho/20150518.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "compare",
+      "title": "職場の保険へ切り替える手続き",
+      "rows": [
+        [
+          "職場の健康保険・厚生年金に加入",
+          "事業主が届け出る"
+        ],
+        [
+          "国民健康保険を脱退",
+          "本人が手続きする"
+        ]
+      ]
     }
   ]
 }

@@ -114,7 +114,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。支援センターが講座の提供と職業紹介まで一体的に実施するという記述です。",
+      "say": "正解は1番。キャリア形成・リスキリング支援センターが講座や職業紹介まで一体で実施する、という説明です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "キャリア形成・リスキリング支援センターはキャリア相談などを担います。リスキリング講座の提供や職業紹介まで一体的に実施するという点が不適切です。",
+      "say": "1番は、相談、講座、職業紹介を支援センターがすべて実施するとしました。このセンターはキャリア相談などを担います。すべてを一体で行うとする説明は適切ではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。個人と組織の間に立って支援の仕組みを整えることも役割です。",
+      "say": "2番は、相談員が労働者と所属組織をつなぎ、継続した支援の仕組みを作るという話でした。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。企業の職業能力開発推進者の役割を担える場合があります。",
+      "say": "3番は、企業で技能を伸ばす取り組みを進める役割を、相談員が担うことも期待されるという話でした。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。企業のキャリア形成支援の取組を広めるための表彰です。",
+      "say": "4番は、企業の取り組みを社会に広める表彰である、グッドキャリア企業アワードの説明でした。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -165,7 +165,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "支援機関を案内するときは、相談、学習、職業紹介のどこを担当するか確認します。",
+      "say": "名前の似た事業でも、相談を受ける窓口と、講座や転職支援をまとめた事業を分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "企業組織内キャリア形成支援において、キャリアコンサルタントは労働者個人と所属組織の仲介役として、支援の仕組みの構築や管理職等へのサポートも含めて伴走的な支援の継続が求められている。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -194,7 +194,7 @@
       "verdict": "incorrect",
       "judgement_span": "企業組織内キャリア形成支援のキーパーソンである職業能力開発推進者について、キャリアコンサルタントがその役割を担うことが期待されている。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -210,6 +210,23 @@
     {
       "claim": "キャリア形成・リスキリング支援センターはキャリア相談などを担います。 リスキリング講座の提供や職業紹介まで一体的に実施するという点が不適切です。",
       "source": "https://www.job-card.mhlw.go.jp/guidance/career_consulting"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "compare",
+      "title": "学び直しを支える主な役割",
+      "rows": [
+        [
+          "キャリア形成・リスキリング支援センター",
+          "キャリア相談など"
+        ],
+        [
+          "経済産業省の支援事業",
+          "相談・講座・転職支援をつなぐ"
+        ]
+      ]
     }
   ]
 }

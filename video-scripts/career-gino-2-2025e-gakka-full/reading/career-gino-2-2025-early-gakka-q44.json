@@ -113,7 +113,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。部下から上司に対しても起き得るという記述です。",
+      "say": "正解は1番。ハラスメントは、部下から上司に対しても起こり得ます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,7 +124,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "優位性は職位だけで決まらず、部下が上司に対して優位に立つ関係でも起こり得ます。",
+      "say": "1番は、部下から上司に対しても起こる、という話でした。例えば仕事に必要な知識を持つ部下が優位な立場になることもあり、役職だけでは判断できません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。本人に嫌がらせの意図があったかだけで決まりません。",
+      "say": "2番は、傷つけるつもりのない言動は含まないという話でした。本人のつもりだけで決まるものではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。性的指向や性自認などに関わる不利益な言動も問題になり得ます。",
+      "say": "3番は、性的少数者への不利益な扱いを含まないとしました。性的指向や性自認に関わる不利益な扱いも問題になります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。職場でのパワーハラスメントを防ぐ措置も事業主に義務づけられています。",
+      "say": "4番は、パワーハラスメント防止には法的根拠がないとしました。事業主には防止措置が求められます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "職場での優位な関係を見極めるには、肩書きに加えて実際の関係を確認します。",
+      "say": "職場のハラスメントは、上下関係だけでなく、発言の内容や実際の関係を見て判断します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -185,7 +185,7 @@
       "verdict": "incorrect",
       "judgement_span": "ハラスメントは、故意に相手を傷つけたり嫌がらせをしたりする意図をもった言動が該当し、無意識の言動は含まれない。",
       "error_span": "ハラスメントは、故意に相手を傷つけたり嫌がらせをしたりする意図をもった言動が該当し、無意識の言動は含まれない。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -203,6 +203,27 @@
       "error_span": "セクシュアルハラスメントに対しては、事業主に法的な防止措置が課されているが、パワーハラスメント防止に関する法的根拠はまだない。",
       "reason_mode": "detailed",
       "covered_by": "reason-12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "ハラスメントの判断",
+      "rows": [
+        [
+          "立場",
+          "役職だけで判断しない"
+        ],
+        [
+          "言動",
+          "意図だけで判断しない"
+        ],
+        [
+          "会社",
+          "防止措置を取る"
+        ]
+      ]
     }
   ]
 }

@@ -114,7 +114,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。相談、リスキリング講座、転職支援を一体的に実施する事業です。",
+      "say": "正解は3番。経済産業省の事業が、相談、学び直し、転職支援を一体で行うという説明です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "経済産業省の事業は相談からリスキリング、転職支援までをつなぎます。",
+      "say": "3番は、経済産業省の学び直し支援です。リスキリングは、新しい仕事にも使える技能を学ぶことです。この事業は相談から講座、転職の支援までをつなぎます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。マナビディーエックスはデジタル分野の学習を後押しします。",
+      "say": "1番は、マナビディーエックスを人文分野の講座が豊富な文部科学省のサイトとしました。デジタル分野の学びを支える取り組みです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。指定講座を修了した本人に受講費用の一部を支給する説明は、教育訓練給付制度のものです。",
+      "say": "2番は、指定講座を修了した本人に受講費の一部を給付する説明でした。それは教育訓練給付制度です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。職場での学び・学び直しを中小企業だけに限定した説明は不適切です。",
+      "say": "4番は、職場の学び直しの指針を中小企業だけに限りました。指針が対象とする職場は中小企業に限りません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -165,7 +165,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "支援事業を見分けるときは、実施者と、相談から就労までのどこを支えるかを確認しましょう。",
+      "say": "国の支援は、誰が運営し、誰に何を提供するかで見分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -178,7 +178,7 @@
       "verdict": "incorrect",
       "judgement_span": "マナビ DX は、文部科学省が民間企業に委託し展開している、生涯学習の充実を目的としたポータルサイトであり、特に人文分野の講座が豊富である。",
       "error_span": "マナビ DX は、文部科学省が民間企業に委託し展開している、生涯学習の充実を目的としたポータルサイトであり、特に人文分野の講座が豊富である。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -217,6 +217,27 @@
     {
       "claim": "厚生労働大臣が指定する教育訓練の費用の一部が支給される制度は教育訓練給付です。",
       "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/jinzaikaihatsu/kyouiku.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "steps",
+      "title": "経済産業省の支援事業",
+      "rows": [
+        [
+          "相談",
+          "仕事や学びの方向を考える"
+        ],
+        [
+          "講座",
+          "技能を学び直す"
+        ],
+        [
+          "転職支援",
+          "学んだことを次の仕事につなぐ"
+        ]
+      ]
     }
   ]
 }

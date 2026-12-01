@@ -115,7 +115,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。検査得点と外部基準による測定値の相関を調べる方法です。",
+      "say": "正解は3番。検査の結果と、同じ特性を測る外部の基準の結果を比べます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -126,7 +126,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "外部基準と検査得点の対応を見ると、測りたい特性を捉えているか検証できます。",
+      "say": "3番は、検査の点と、測りたい特徴を捉える別の基準の点が連動するかを調べます。妥当性とは、ねらったものが測れているかのことです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。前半と後半の得点の一致は、折半法による信頼性の評価です。",
+      "say": "1番は、問題を2組に分け、点が似た動きをするか調べる方法でした。折半法と呼ぶ信頼性の確認です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。同じ検査を繰り返したときの一致は、再検査による信頼性の評価です。",
+      "say": "2番は、同じ人に時間を空けて同じ検査をする方法でした。再検査で結果の安定を見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。項目と残りの項目の合計の相関は項目の整合性を見る分析です。",
+      "say": "4番は、1つの項目と残りの合計を比べる方法でした。項目が検査全体と合うかを調べます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -166,7 +166,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "測定が安定しているかと、測りたいものを測れているかは、別々の検証です。",
+      "say": "妥当性は狙った特性を測れているか、信頼性は結果が安定しているかです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -205,6 +205,23 @@
       "error_span": "検査の各項目の得点と、その項目を除く尺度項目全体の合計得点を算出し、それぞれの相関係数を求める。",
       "reason_mode": "detailed",
       "covered_by": "reason-12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "compare",
+      "title": "心理検査の確かめ方",
+      "rows": [
+        [
+          "妥当性",
+          "狙った特性を外部の基準と比較"
+        ],
+        [
+          "信頼性",
+          "折半法や再検査で安定性を確認"
+        ]
+      ]
     }
   ]
 }
