@@ -142,7 +142,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。この法律で規定する損害賠償の請求権には消費者保護を優先し、時効はない。",
+      "say": "正解は四番。製造物責任法による損害賠償の請求権に時効がない、という記述が最も不適切です。",
       "transform_codes": [
         "label",
         "format",
@@ -155,7 +155,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "製造物責任法の第五条は、損害賠償請求権の消滅時効を定めています。消費者を保護する法律であっても、請求権に時効がないとはいえません。",
+      "say": "四番は「消費者の保護を優先し、請求権に時効はない」でした。時効は、権利を行使しないまま一定の時間が過ぎると、その権利が消える制度です。製造物責任法の第五条には時効の定めがあります。被害者を守る目的と、いつまで請求できるかは別です。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -167,7 +167,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番。対象は製造、加工された動産であり、電気、音響やサービスそのものは製造物に含まれません。",
+      "say": "一番は「製造または加工された動産が対象」でした。動産は動かせる物です。電気、音響、サービスそのものは、この定義に入りません。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番。欠陥の判断の中心は通常有すべき安全性であり、安全性に関係しない品質上の不具合とは区別します。",
+      "say": "二番は「通常備わるべき安全性がないことが欠陥」でした。見た目だけの品質の問題と、人に被害を与え得る安全上の欠陥を区別します。",
       "transform_codes": [
         "label",
         "format",
@@ -193,7 +193,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "三番。実際に製造した者以外でも、表示によって製造業者と認められる者は責任主体となります。",
+      "say": "三番は「自社ブランドで製造業者と見なされる販売者も責任を負う」でした。実際に作った会社と別でも、製造業者としての表示が判断に関わります。",
       "transform_codes": [
         "label",
         "format",
@@ -206,7 +206,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "五番。製造物責任法第六条は、この法律の規定によるほか民法による旨を定めています。",
+      "say": "五番は「製造物責任法に特別な定めがなければ民法を適用する」でした。同法の第六条には、その場合は民法によると定められています。",
       "transform_codes": [
         "label",
         "format",
@@ -219,7 +219,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "製造物の範囲、欠陥の定義、責任を負う者、請求権の時効は、それぞれ別の要件です。",
+      "say": "製品の安全上の欠陥による責任でも、法律で定めた期間内に請求する必要があります。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -232,23 +232,23 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "この法律の対象となる「製造物」とは、製造又は加工された動産であることと定義されており、電気、音響、サービスは、対象とならない。",
+      "judgement_span": "製造又は加工された動産",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "この法律において、「欠陥」とは、製造物に関する様々な事情を総合的に考慮して、「製造物が通常有すべき安全性を欠いていること」をいい、安全性に関わらないような単なる品質上の不具合は、この法律の損害賠償責任の根拠とされる「欠陥」には当たらない。",
+      "judgement_span": "通常有すべき安全性を欠いていること",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "この法律において、OEM（相手先ブランドによる製品の製造）先の販売者が、ブランドを付すことにより、製造業者としての表示をしたとみなされる場合には、表示製造業者に該当し、製造物責任を負う対象となる。",
+      "judgement_span": "製造業者としての表示",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
@@ -256,17 +256,17 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "この法律で規定する損害賠償の請求権には消費者保護を優先し、時効はない。",
-      "error_span": "この法律で規定する損害賠償の請求権には消費者保護を優先し、時効はない。",
+      "judgement_span": "時効はない",
+      "error_span": "時効はない",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "この法律に特段の定めがない製造物の欠陥による製造業者等の損害賠償の責任については、民法の規定が適用される。",
+      "judgement_span": "民法の規定が適用される",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
