@@ -1,0 +1,249 @@
+{
+  "question_id": "kikai-kensa2-2024-late-gakka-b-024",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B11-%E6%A9%9F%E6%A2%B0%E6%A4%9C%E6%9F%BB%EF%BC%88%E6%A9%9F%E6%A2%B0%E6%A4%9C%E6%9F%BB%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=8",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B11-%E6%A9%9F%E6%A2%B0%E6%A4%9C%E6%9F%BB%EF%BC%88%E6%A9%9F%E6%A2%B0%E6%A4%9C%E6%9F%BB%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "下図の電気回路において、回路に流れる電流Iの値として、正しいものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "0.66A"
+      },
+      {
+        "label_official": "ロ",
+        "text": "0.75A"
+      },
+      {
+        "label_official": "ハ",
+        "text": "1.00A"
+      },
+      {
+        "label_official": "ニ",
+        "text": "1.33A"
+      }
+    ],
+    "answer_official_label": "ハ"
+  },
+  "ask": {
+    "text": "電気回路において、回路に流れる電流アイの値として、正しいものはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。回路の電流。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "100ボルトの電源から出て、80オームと120オームの抵抗で並列に分かれます。枝が合流した先に52オームの抵抗が直列につながり、電源に戻ります。電流アイは分岐前の回路全体の電流です。",
+      "transform_codes": [
+        "number_unit",
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "説明した電気回路において、回路に流れる電流アイの値として、正しいものはどれか。",
+      "transform_codes": [
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。れいてんろくろくアンペア。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。れいてんななごアンペア。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。いちてんれいれいアンペア。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。いちてんさんさんアンペア。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "電気回路において、回路に流れる電流アイの値として、正しいものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[ハ]",
+      "say": "正解はハ。いちてんれいれいアンペアです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "並列部分の合成抵抗は、80と120を掛け、80と120の和で割って、48オームです。直列の52オームを足すと、全体で100オームです。",
+      "transform_codes": [
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s12",
+      "role": "summary",
+      "source_ref": "choices[ハ]",
+      "say": "電源の100ボルトを100オームで割ると、電流は1アンペアです。",
+      "transform_codes": [
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "0.66A",
+      "error_span": "0.66A",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s11"
+      ]
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "0.75A",
+      "error_span": "0.75A",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s11"
+      ]
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "correct",
+      "judgement_span": "1.00A",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s11"
+      ]
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "1.33A",
+      "error_span": "1.33A",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s11"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "I",
+      "meaning": "英字による略称・規格・記号",
+      "reading": "アイ"
+    },
+    {
+      "literal": "A",
+      "meaning": "数値に付く単位",
+      "reading": "アンペア"
+    },
+    {
+      "literal": "0.66",
+      "meaning": "小数の値",
+      "reading": "れいてんろくろく"
+    },
+    {
+      "literal": "0.75",
+      "meaning": "小数の値",
+      "reading": "れいてんななご"
+    },
+    {
+      "literal": "1.00",
+      "meaning": "小数の値",
+      "reading": "いちてんれいれい"
+    },
+    {
+      "literal": "1.33",
+      "meaning": "小数の値",
+      "reading": "いちてんさんさん"
+    }
+  ]
+}

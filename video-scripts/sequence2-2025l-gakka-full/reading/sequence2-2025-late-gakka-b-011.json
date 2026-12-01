@@ -1,0 +1,208 @@
+{
+  "question_id": "sequence2-2025-late-gakka-b-011",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-2-B11-%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9%E5%88%B6%E5%BE%A1%EF%BC%88%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9%E5%88%B6%E5%BE%A1%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=6",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-2-B11-%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9%E5%88%B6%E5%BE%A1%EF%BC%88%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9%E5%88%B6%E5%BE%A1%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "電気設備技術基準によれば、PLCの接地の種類として、通常用いられているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "A種接地"
+      },
+      {
+        "label_official": "ロ",
+        "text": "B種接地"
+      },
+      {
+        "label_official": "ハ",
+        "text": "C種接地"
+      },
+      {
+        "label_official": "ニ",
+        "text": "D種接地"
+      }
+    ],
+    "answer_official_label": "ニ"
+  },
+  "ask": {
+    "text": "電気設備技術基準によれば、ピー・エル・シーの接地の種類として、通常用いられているものはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。制御装置の接地工事。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "電気設備技術基準によれば、ピー・エル・シーの接地の種類として、通常用いられているものはどれか。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。エー種接地。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。ビー種接地。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。シー種接地。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。ディー種接地。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "電気設備技術基準によれば、ピー・エル・シーの接地の種類として、通常用いられているものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ニ]",
+      "say": "正解はニ。ディー種接地です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "設問のような低圧の制御装置の接地には、通常、ディー種接地工事を用います。装置の接地条件は使用電圧やメーカーの仕様に従います。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s10",
+      "role": "summary",
+      "source_ref": "choices[ニ]",
+      "say": "接地工事の種類は、機器の使用電圧と仕様を確認して選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "A種接地",
+      "error_span": "A種接地",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s09"
+      ]
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "B種接地",
+      "error_span": "B種接地",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s09"
+      ]
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "C種接地",
+      "error_span": "C種接地",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s09"
+      ]
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "correct",
+      "judgement_span": "D種接地",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s09"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "PLC",
+      "meaning": "英字による略称・規格・記号",
+      "reading": "ピー・エル・シー"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字による略称・規格・記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字による略称・規格・記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字による略称・規格・記号",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "英字による略称・規格・記号",
+      "reading": "ディー"
+    }
+  ]
+}

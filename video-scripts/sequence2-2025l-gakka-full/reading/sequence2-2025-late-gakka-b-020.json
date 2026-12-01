@@ -1,0 +1,261 @@
+{
+  "question_id": "sequence2-2025-late-gakka-b-020",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-2-B11-%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9%E5%88%B6%E5%BE%A1%EF%BC%88%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9%E5%88%B6%E5%BE%A1%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=7",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-2-B11-%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9%E5%88%B6%E5%BE%A1%EF%BC%88%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9%E5%88%B6%E5%BE%A1%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "文中の( )内に当てはまる語句の組合せとして、正しいものはどれか。",
+    "conditions": [
+      "x̄−R管理図は、品質を( A )と( B )によって管理するものである。"
+    ],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "A：不良率、B：ばらつき"
+      },
+      {
+        "label_official": "ロ",
+        "text": "A：不良率、B：不良個数"
+      },
+      {
+        "label_official": "ハ",
+        "text": "A：平均値、B：ばらつき"
+      },
+      {
+        "label_official": "ニ",
+        "text": "A：平均値、B：不良個数"
+      }
+    ],
+    "answer_official_label": "ハ"
+  },
+  "ask": {
+    "text": "空欄に入る語句の組合せとして、正しいものはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。管理図の測定項目。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "文中の空欄に当てはまる語句の組合せとして、正しいものはどれか。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エックスバー・アール管理図は、品質を空欄エーと空欄ビーによって管理するものである。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。空欄エーは、不良率、空欄ビーは、ばらつき。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。空欄エーは、不良率、空欄ビーは、不良個数。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。空欄エーは、平均値、空欄ビーは、ばらつき。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。空欄エーは、平均値、空欄ビーは、不良個数。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "空欄に入る語句の組合せとして、正しいものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[ハ]",
+      "say": "正解はハ。空欄エーが平均値、空欄ビーがばらつきの組合せです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "エックスバーで平均値を、アールで範囲によるばらつきを管理します。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、エックスバーが示すのは不良率ではなく平均値です。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニは、アールは不良個数ではなく範囲です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "choices[ハ]",
+      "say": "エックスバーは平均、アールは最大と最小の差を表します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "A：不良率、B：ばらつき",
+      "error_span": "A：不良率、B：ばらつき",
+      "reason_mode": "brief",
+      "covered_by": [
+        "s11"
+      ]
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "A：不良率、B：不良個数",
+      "error_span": "A：不良率、B：不良個数",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "correct",
+      "judgement_span": "A：平均値、B：ばらつき",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "A：平均値、B：不良個数",
+      "error_span": "A：平均値、B：不良個数",
+      "reason_mode": "brief",
+      "covered_by": [
+        "s12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "( )",
+      "meaning": "穴埋めの空欄",
+      "reading": "空欄"
+    },
+    {
+      "literal": "( A )",
+      "meaning": "設問の空欄ラベル",
+      "reading": "空欄エー"
+    },
+    {
+      "literal": "( B )",
+      "meaning": "設問の空欄ラベル",
+      "reading": "空欄ビー"
+    },
+    {
+      "literal": "x̄−R",
+      "meaning": "平均値と範囲の管理図",
+      "reading": "エックスバー・アール"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字による略称・規格・記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字による略称・規格・記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "x̄",
+      "meaning": "平均の記号",
+      "reading": "エックスバー"
+    },
+    {
+      "literal": "R",
+      "meaning": "英字による略称・規格・記号",
+      "reading": "アール"
+    }
+  ]
+}
