@@ -80,7 +80,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りのある記述です。",
+      "say": "正解はばつ。この曲げ方では、中立面が曲げの内側へ移ります。",
       "transform_codes": [
         "label"
       ],
@@ -90,7 +90,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "小さい半径で厚板を曲げると、中立面は板厚中央より内側へ移動します。",
+      "say": "厚い鋼板を小さい半径で曲げると、中立面が外側へ移るという記述です。板を曲げると外側は伸び、内側は縮みます。その間に、長さがほぼ変わらない中立面があります。厚い板を強く曲げると、その位置は板厚の中央から内側に寄ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -100,7 +100,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "本文の外側という方向が逆です。",
+      "say": "曲げた部品の展開長さを考えるときは、伸び縮みがない中立面の位置に注目します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -111,7 +111,7 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "厚い鋼板を小さい半径で曲げるとき、中立面は曲げの外側に移動する。",
+      "judgement_span": "中立面は曲げの外側に移動",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
@@ -119,8 +119,8 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "誤り",
-      "error_span": "誤り",
+      "judgement_span": "厚い鋼板を小さい半径で曲げる",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     }
@@ -135,6 +135,29 @@
       "literal": "×",
       "meaning": "真偽法の選択肢ラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "鋼板を曲げたときの長さの変化",
+      "rows": [
+        [
+          "曲げの外側",
+          "伸びる"
+        ],
+        [
+          "中立面",
+          "長さがほぼ変わらない"
+        ],
+        [
+          "曲げの内側",
+          "縮む"
+        ]
+      ],
+      "progressive": true,
+      "caption": "厚板を小さい半径で曲げると中立面は内側へ"
     }
   ]
 }

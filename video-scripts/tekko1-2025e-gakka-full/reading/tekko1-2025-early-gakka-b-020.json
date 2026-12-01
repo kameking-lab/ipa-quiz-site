@@ -127,7 +127,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。空欄1、赤熱ぜい性、空欄2、青熱ぜい性です。",
+      "say": "正解はイ。900度から1,000度付近では赤熱ぜい性、200度から300度付近では青熱ぜい性です。",
       "transform_codes": [
         "label",
         "format"
@@ -138,7 +138,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "高温側の赤熱ぜい性と、200から300度付近の青熱ぜい性を組み合わせます。",
+      "say": "イは、炭素鋼がもろくなる二つの温度の範囲を正しく組み合わせています。温度が高く赤く熱せられた900度から1,000度付近は赤熱ぜい性です。200度から300度付近で変形しにくく、割れやすくなる現象は青熱ぜい性です。低温ぜい性は冷えたときのもろさを表す用語です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -149,7 +149,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ぜい性はもろさを表し、温度域に対応する名称を区別します。",
+      "say": "鋼がもろくなる現象の名前は、問題に出ている温度の範囲と結び付けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -168,24 +168,24 @@
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
-      "judgement_span": "①青熱ぜい性　②赤熱ぜい性",
-      "error_span": "①青熱ぜい性　②赤熱ぜい性",
+      "judgement_span": "①青熱ぜい性",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
-      "judgement_span": "①赤熱ぜい性　②低温ぜい性",
-      "error_span": "①赤熱ぜい性　②低温ぜい性",
+      "judgement_span": "②低温ぜい性",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
-      "judgement_span": "①青熱ぜい性　②低温ぜい性",
-      "error_span": "①青熱ぜい性　②低温ぜい性",
+      "judgement_span": "①青熱ぜい性",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -225,6 +225,25 @@
       "literal": "②",
       "meaning": "空欄または項目の番号",
       "reading": "空欄2"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "炭素鋼がもろくなる温度",
+      "rows": [
+        [
+          "900〜1,000 ℃付近",
+          "赤熱ぜい性"
+        ],
+        [
+          "200〜300 ℃付近",
+          "青熱ぜい性"
+        ]
+      ],
+      "progressive": true,
+      "caption": "2つの温度域と名称を結び付ける"
     }
   ]
 }

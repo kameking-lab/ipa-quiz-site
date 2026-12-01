@@ -130,7 +130,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。開口の上下の縁が、扇形の円弧側にふくらむ案です。",
+      "say": "正解はハ。開口の上下の縁が、扇形の外側にふくらむ形です。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "四角柱の上下の面は水平です。円すいとの交線を展開するには、円すいの頂点から交線までの距離を、母線ごとに扇形へ移します。",
+      "say": "ハでは、円すいにできる二つの穴の上と下が、どちらも円弧状です。四角柱の上面と下面は水平です。円すいを水平に切ると、同じ高さの点は頂点から斜面に沿って同じ距離にあります。表面を開くと、同じ距離の点は扇形の頂点を中心とする円弧になります。この円弧は、頂点から離れる側へふくらみます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -150,7 +150,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、開口の上下の縁を直線で表しており、円すいと四角柱の交線の展開形状に一致しません。",
+      "say": "イは、開口の上下の縁が直線です。水平な面との交わりは、展開すると円弧になります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -160,7 +160,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、開口の上下の縁が直線になっており、交線を展開した曲線形状に一致しません。",
+      "say": "ロも上下を直線で結んでいます。ニは縁を曲線で表していますが、ふくらむ向きが頂点側になっています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,7 +170,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "二つの開口の上下の縁は、円弧側にふくらむ曲線になります。",
+      "say": "円すいの展開図では、同じ高さにある点が、頂点を中心とする同じ円弧に並びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -182,7 +182,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "図イ",
-      "error_span": "図イ",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-2"
     },
@@ -190,7 +190,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "図ロ",
-      "error_span": "図ロ",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-3"
     },
@@ -206,7 +206,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "図ニ",
-      "error_span": "図ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -217,6 +217,29 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "円すいに開く穴を展開する",
+      "rows": [
+        [
+          "円すいの表面",
+          "同じ高さの点は頂点から同じ距離"
+        ],
+        [
+          "扇形に開く",
+          "同じ距離の点は円弧に並ぶ"
+        ],
+        [
+          "穴の上下の縁",
+          "扇形の外側へふくらむ"
+        ]
+      ],
+      "progressive": true,
+      "caption": "水平な縁は頂点を中心とする円弧"
     }
   ]
 }

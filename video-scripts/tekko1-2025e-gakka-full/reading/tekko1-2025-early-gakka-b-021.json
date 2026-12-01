@@ -126,7 +126,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。空欄1、校正済、空欄2、2個です。",
+      "say": "正解はハ。校正済みの圧力計を2個以上使います。",
       "transform_codes": [
         "label",
         "format"
@@ -137,7 +137,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "設問の耐圧試験では、校正済みの圧力計を2個以上用います。",
+      "say": "ハは、圧力容器が決められた圧力に耐えるか調べるとき、校正した圧力計を2個以上使うという記述です。校正は、精度が分かっている基準に照らし、計器の表示のずれを確かめることです。この試験では、容器の頂部の試験圧力を測り、その記録を残します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -147,7 +147,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "計器の校正状態と個数の二つの条件を確認します。",
+      "say": "耐圧試験の測定では、計器が校正済みであることと、2個以上という条件を両方確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -158,16 +158,16 @@
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "①有効期限内　②1個",
-      "error_span": "①有効期限内　②1個",
+      "judgement_span": "①有効期限内",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
-      "judgement_span": "①有効期限内　②3個",
-      "error_span": "①有効期限内　②3個",
+      "judgement_span": "①有効期限内",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -182,8 +182,8 @@
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
-      "judgement_span": "①校正済　②3個",
-      "error_span": "①校正済　②3個",
+      "judgement_span": "②3個",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -218,6 +218,25 @@
       "literal": "②",
       "meaning": "空欄または項目の番号",
       "reading": "空欄2"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "耐圧試験での圧力測定",
+      "rows": [
+        [
+          "圧力計の状態",
+          "校正済み"
+        ],
+        [
+          "圧力計の個数",
+          "2個以上"
+        ]
+      ],
+      "progressive": true,
+      "caption": "容器の頂部における試験圧力を記録"
     }
   ]
 }

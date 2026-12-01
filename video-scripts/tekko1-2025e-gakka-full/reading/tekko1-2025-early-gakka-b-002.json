@@ -130,7 +130,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。ビー側を加熱して冷却する方法です。",
+      "say": "正解はハ。反った横板の下面、ビー側を加熱して冷却します。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "線状加熱法は、加熱した部分が冷えるときの収縮を利用します。",
+      "say": "ハは、横板の下面のビー側を加熱して、冷やす方法です。横板の自由端は上に反っています。下面のビー側を冷やして縮ませると、自由端が下へ向かうので、反りを戻せます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -150,7 +150,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、エー側加熱と打撃は、設問の線状加熱による修正方法に一致しません。",
+      "say": "ロは、上面を熱してハンマで打つ案です。イも上面を熱します。ここでは下面を縮めて下向きへ矯正します。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -161,7 +161,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、線状加熱法では打撃ではなく、加熱後の冷却収縮を利用します。",
+      "say": "ニは、下面を加熱した後に打つ案です。線状加熱では、加熱した面が冷えて縮むことを利用します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -171,7 +171,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "横板の下面に当たるビー側を加熱して冷やすと、下面側が収縮し、上に反った自由端が下向きに戻ります。",
+      "say": "線状加熱で反りを戻すときは、縮めたい側を選び、冷却後にどちらへ曲がるか考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -182,23 +182,23 @@
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "A側を加熱して冷却する。",
-      "error_span": "A側を加熱して冷却する。",
+      "judgement_span": "A側を加熱して冷却する",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
-      "judgement_span": "A側を加熱してひずみと逆方向にハンマで叩く。",
-      "error_span": "A側を加熱してひずみと逆方向にハンマで叩く。",
+      "judgement_span": "A側を加熱してひずみと逆方向にハンマで叩く",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "ハ",
       "verdict": "correct",
-      "judgement_span": "B側を加熱して冷却する。",
+      "judgement_span": "B側を加熱して冷却する",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -206,8 +206,8 @@
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
-      "judgement_span": "B側を加熱してひずみと逆方向にハンマで叩く。",
-      "error_span": "B側を加熱してひずみと逆方向にハンマで叩く。",
+      "judgement_span": "ハンマで叩く",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-3"
     }
@@ -230,6 +230,29 @@
       "literal": "B",
       "meaning": "英字の表記",
       "reading": "ビー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "線状加熱で横板の反りを戻す",
+      "rows": [
+        [
+          "ひずみ",
+          "横板の自由端が上へ反る"
+        ],
+        [
+          "加熱側",
+          "下面のB側"
+        ],
+        [
+          "冷却後",
+          "下面が縮み、自由端が下へ動く"
+        ]
+      ],
+      "progressive": true,
+      "caption": "冷却すると加熱した面が縮む"
     }
   ]
 }

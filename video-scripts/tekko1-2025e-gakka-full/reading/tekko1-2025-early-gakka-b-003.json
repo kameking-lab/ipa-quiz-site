@@ -126,7 +126,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。空欄1、パンチ、空欄2、ダイ、空欄3、大きくです。",
+      "say": "正解はハ。パンチを穴の直径にし、ダイ側に設ける隙間は、板が厚いほど大きくします。",
       "transform_codes": [
         "label",
         "format"
@@ -137,7 +137,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "穴あけではパンチ径を製品の穴径とし、ダイ側を大きくしてクリアランスを設けます。",
+      "say": "ハは、押し込むパンチの直径を、仕上げたい穴の直径と同じにしています。ダイは板を受ける側の工具です。パンチとダイの間の隙間をクリアランスと呼びます。板が厚いほど、刃の両側で材料を切り分けるために大きな隙間をとります。イやロのようにダイを製品寸法にするのは、この穴あけの寸法の取り方とは異なります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -147,7 +147,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "板厚が厚いほど必要なクリアランスも大きくします。",
+      "say": "丸穴あけではパンチが穴の大きさを決め、受け側のダイとの隙間は板厚に合わせます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -158,16 +158,16 @@
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "①ダイ　②パンチ　③大きく",
-      "error_span": "①ダイ　②パンチ　③大きく",
+      "judgement_span": "①ダイ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
-      "judgement_span": "①ダイ　②パンチ　③小さく",
-      "error_span": "①ダイ　②パンチ　③小さく",
+      "judgement_span": "①ダイ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -182,8 +182,8 @@
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
-      "judgement_span": "①パンチ　②ダイ　③小さく",
-      "error_span": "①パンチ　②ダイ　③小さく",
+      "judgement_span": "③小さく",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -223,6 +223,29 @@
       "literal": "③",
       "meaning": "空欄または項目の番号",
       "reading": "空欄3"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "丸穴のパンチとダイの寸法",
+      "rows": [
+        [
+          "パンチ",
+          "製品の穴径と同じ"
+        ],
+        [
+          "ダイ",
+          "パンチより大きくして隙間を確保"
+        ],
+        [
+          "板厚",
+          "厚いほどクリアランスを大きくする"
+        ]
+      ],
+      "progressive": true,
+      "caption": "穴の直径を決めるのはパンチ"
     }
   ]
 }
