@@ -1,0 +1,251 @@
+{
+  "question_id": "kenchikushi1-2026-annual-sekou-q21",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/1k-2026-1st-gakka4_5.pdf#page=25",
+    "answer_url": "https://www.jaeic.or.jp/.assets/1k-2026-1st-gokakukijun.pdf",
+    "attribution": "出典：公益財団法人建築技術教育普及センター 令和8年一級建築士試験 学科Ⅴ（施工）No.21（問題・最終正答）。解説は独自作成。",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "各種工事に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ナット回転法によるJIS形高力ボルトの締付け後の検査において、ナット回転量が不足していたボルトについては、それ以外に異常がなかったので、所定のナット回転量まで追締めを行った。"
+      },
+      {
+        "label_official": "2",
+        "text": "鉄骨工事の溶融亜鉛めっき高力ボルトの締付け作業において、施工管理技術者を配置した。"
+      },
+      {
+        "label_official": "3",
+        "text": "鉄筋に180 度フックを設けるための折曲げ加工において、鉄筋の種類がSD345 、呼び名がD29であったので、その余長は４d以上とした。"
+      },
+      {
+        "label_official": "4",
+        "text": "外壁に使用する押出成形セメント板の相互の目地幅は、特記がなかったので、長辺及び短辺ともに10 mmとした。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "各種工事に関する次の記述のうち、最も不適当なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。各種の建築工事。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "各種工事に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、ナット回転法によるジェイアイエス形高力ボルトの締付け後の検査において、ナット回転量が不足していたボルトについては、それ以外に異常がなかったので、所定のナット回転量まで追締めを行った。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、鉄骨工事の溶融亜鉛めっき高力ボルトの締付け作業において、施工管理技術者を配置した。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、鉄筋に180度フックを設けるための折曲げ加工において、鉄筋の種類がエスディーさんよんご 、呼び名がディーにきゅうであったので、その余長は4d以上とした。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、外壁に使用する押出成形セメント板の相互の目地幅は、特記がなかったので、長辺及び短辺ともに10ミリメートルとした。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "各種工事に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。外壁に使用する押出成形セメント板の相互の目地幅は、特記がなかったので、長辺及び短辺ともに10ミリメートルとした。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "外壁の押出成形セメント板は短辺目地に15ミリメートル以上が必要となり、両辺10ミリメートルでは足りない。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、ナット回転量が不足するものは、他に異常がなければ所定量まで追締めする。過大な回転量のものと同じ再使用扱いにしない。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、溶融亜鉛めっき高力ボルト接合には特有の施工管理が必要であり、所定の施工管理技術者を配置して締付けを管理する。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、180度フックの余長は所定の4d以上とし、設問のエスディーさんよんご・ディーにきゅうでもこれを確保する。折曲げ内法直径の条件とは別に確認する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "公共建築工事標準仕様書では、幅900ミリメートル以下のパネルは長辺10ミリメートル以上・短辺15ミリメートル以上、幅900ミリメートルを超える場合は両辺15ミリメートル以上とする。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ナット回転法によるJIS形高力ボルトの締付け後の検査において、ナット回転量が不足していたボルトについては、それ以外に異常がなかったので、所定のナット回転量まで追締めを行った。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "鉄骨工事の溶融亜鉛めっき高力ボルトの締付け作業において、施工管理技術者を配置した。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "鉄筋に180 度フックを設けるための折曲げ加工において、鉄筋の種類がSD345 、呼び名がD29であったので、その余長は４d以上とした。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "外壁に使用する押出成形セメント板の相互の目地幅は、特記がなかったので、長辺及び短辺ともに10 mmとした。",
+      "error_span": "外壁に使用する押出成形セメント板の相互の目地幅は、特記がなかったので、長辺及び短辺ともに10 mmとした",
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "JIS",
+      "meaning": "ラベルまたは略号",
+      "reading": "ジェイアイエス"
+    },
+    {
+      "literal": "180 度",
+      "meaning": "数値・単位",
+      "reading": "180度"
+    },
+    {
+      "literal": "SD345",
+      "meaning": "ラベルまたは略号",
+      "reading": "エスディーさんよんご"
+    },
+    {
+      "literal": "D29",
+      "meaning": "ラベルまたは略号",
+      "reading": "ディーにきゅう"
+    },
+    {
+      "literal": "10 mm",
+      "meaning": "数値・単位",
+      "reading": "10ミリメートル"
+    },
+    {
+      "literal": "15mm",
+      "meaning": "数値・単位",
+      "reading": "15ミリメートル"
+    },
+    {
+      "literal": "10mm",
+      "meaning": "数値・単位",
+      "reading": "10ミリメートル"
+    },
+    {
+      "literal": "900mm",
+      "meaning": "数値・単位",
+      "reading": "900ミリメートル"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "解説の判断に用いる法令・制度等の参照資料",
+      "source": "https://www.mlit.go.jp/gobuild/content/001888816.pdf"
+    }
+  ]
+}

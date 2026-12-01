@@ -1,0 +1,297 @@
+{
+  "question_id": "kenchikushi1-2026-annual-houki-q17",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/1k-2026-1st-gakka3.pdf#page=11",
+    "answer_url": "https://www.jaeic.or.jp/.assets/1k-2026-1st-gokakukijun.pdf",
+    "attribution": "出典：公益財団法人建築技術教育普及センター 令和8年一級建築士試験 学科Ⅲ（法規）No.17（問題・最終正答）。解説は独自作成。",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "図のような敷地において、建築物を新築する場合、建築基準法上、Ａ点における地盤面からの建築物の高さの最高限度は、次のうちどれか。ただし、敷地は平坦で、敷地、隣地及び道路の相互間に高低差はなく、門、塀等はないものとする。また、図に記載されているものを除き、地域、地区等及び特定行政庁による指定、許可等並びに天空率に関する規定は考慮しないものとする。なお、建築物は、全ての部分において、高さの最高限度まで建築されるものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "15.0 m"
+      },
+      {
+        "label_official": "2",
+        "text": "17.5 m"
+      },
+      {
+        "label_official": "3",
+        "text": "20.0 m"
+      },
+      {
+        "label_official": "4",
+        "text": "25.0 m"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "建築基準法上、該当するものはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。建築物の高さ制限。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図で示された敷地において、建築物を新築する場合、建築基準法上、エー点における地盤面からの建築物の高さの最高限度は、次のうちどれか。ただし、敷地は平坦で、敷地、隣地及び道路の相互間に高低差はなく、門、塀等はないものとする。また、図に記載されているものを除き、地域、地区等及び特定行政庁による指定、許可等並びに天空率に関する規定は考慮しないものとする。なお、建築物は、全ての部分において、高さの最高限度まで建築されるものとする。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "南北を道路に挟まれた、東西20メートル、南北22メートルの敷地です。北の道路は幅8メートル、南は10メートルで、建築物は敷地境界から北2メートル、南3メートル、西2メートル、東1メートル後退しています。エー点は建築物の北端、東端からそれぞれ2メートルです。準住居地域で、指定容積率は10分の20、日影による中高層の建築物の高さ制限に係る条例は制定されていません。",
+      "transform_codes": [
+        "figure",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、15.0メートル。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、17.5メートル。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、20.0メートル。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、25.0メートル。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築基準法上、該当するものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。20.0メートル。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "エー点は幅10メートルの南側道路の境界から18メートルで、その幅の二倍以内にあるため、北側にも最大幅員10メートルを用いる緩和が及ぶ。北側の後退距離は2メートル、エー点は実際の北側境界から4メートルなので、1.25、掛ける、括弧10、プラス、2、プラス、4括弧閉じ、イコール、20.0メートル。",
+      "transform_codes": [
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "隣地斜線はこれより厳しくならない。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "15.0 m",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "17.5 m",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "20.0 m",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "25.0 m",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "ラベルまたは略号",
+      "reading": "エー"
+    },
+    {
+      "literal": "15.0 m",
+      "meaning": "数値・単位",
+      "reading": "15.0メートル"
+    },
+    {
+      "literal": "17.5 m",
+      "meaning": "数値・単位",
+      "reading": "17.5メートル"
+    },
+    {
+      "literal": "20.0 m",
+      "meaning": "数値・単位",
+      "reading": "20.0メートル"
+    },
+    {
+      "literal": "25.0 m",
+      "meaning": "数値・単位",
+      "reading": "25.0メートル"
+    },
+    {
+      "literal": "10m",
+      "meaning": "数値・単位",
+      "reading": "10メートル"
+    },
+    {
+      "literal": "18m",
+      "meaning": "数値・単位",
+      "reading": "18メートル"
+    },
+    {
+      "literal": "2m",
+      "meaning": "数値・単位",
+      "reading": "2メートル"
+    },
+    {
+      "literal": "4m",
+      "meaning": "数値・単位",
+      "reading": "4メートル"
+    },
+    {
+      "literal": "20.0m",
+      "meaning": "数値・単位",
+      "reading": "20.0メートル"
+    },
+    {
+      "literal": "×",
+      "meaning": "式または演算",
+      "reading": "、掛ける、"
+    },
+    {
+      "literal": "+",
+      "meaning": "式または演算",
+      "reading": "、プラス、"
+    },
+    {
+      "literal": "=",
+      "meaning": "式または演算",
+      "reading": "、イコール、"
+    },
+    {
+      "literal": "(",
+      "meaning": "式または演算",
+      "reading": "括弧"
+    },
+    {
+      "literal": ")",
+      "meaning": "式または演算",
+      "reading": "括弧閉じ"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "",
+      "source_images": [
+        "/images/questions/batch2/f7c63bd7b79c09707e34d18a00fc1e2cf31ca2c6bb8bed13280261cffb7a1f40.png"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "解説の判断に用いる法令・制度等の参照資料",
+      "source": "https://laws.e-gov.go.jp/law/325AC0000000201"
+    },
+    {
+      "claim": "解説の判断に用いる法令・制度等の参照資料",
+      "source": "https://laws.e-gov.go.jp/law/325CO0000000338"
+    }
+  ]
+}

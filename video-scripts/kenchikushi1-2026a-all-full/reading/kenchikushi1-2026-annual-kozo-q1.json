@@ -1,0 +1,330 @@
+{
+  "question_id": "kenchikushi1-2026-annual-kozo-q1",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/1k-2026-1st-gakka4_5.pdf#page=2",
+    "answer_url": "https://www.jaeic.or.jp/.assets/1k-2026-1st-gokakukijun.pdf",
+    "attribution": "出典：公益財団法人建築技術教育普及センター 令和8年一級建築士試験 学科Ⅳ（構造）No.1（問題・最終正答）。解説は独自作成。",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "図のように高さが等しい矩形断面と円形断面がある。同じ大きさの曲げモーメントが作用するとき、図に示す垂直応力度分布となり、最大・最小垂直応力度±σが２つの断面で等しくなった。このとき、矩形断面と円形断面の断面積をそれぞれA_R、A_Cとすると、それらの比として、正しいものは、次のうちどれか。ただし、矩形断面と円形断面の断面二次モーメントはそれぞれbh³/12、πh⁴/64である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "9：16"
+      },
+      {
+        "label_official": "2",
+        "text": "3：4"
+      },
+      {
+        "label_official": "3",
+        "text": "5：6"
+      },
+      {
+        "label_official": "4",
+        "text": "1：1"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "矩形と円の断面積について、正しいものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。矩形と円の断面積。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図のように高さが等しい矩形断面と円形断面がある。同じ大きさの曲げモーメントが作用するとき、図に示す垂直応力度分布となり、最大・最小垂直応力度、プラスマイナス、シグマが2つの断面で等しくなった。このとき、矩形断面と円形断面の断面積をそれぞれエーの添字アール、エーの添字シーとすると、それらの比として、正しいものは、次のうちどれか。ただし、矩形断面と円形断面の断面二次モーメントはそれぞれ12分の、ビー掛けるエイチの3乗、64分の、円周率パイ掛けるエイチの4乗である。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "幅ビーの矩形と円の断面図です。矩形の高さと円の直径はともにエイチです。垂直応力度の分布は直線で、上端がプラスシグマ、下端がマイナスシグマです。",
+      "transform_codes": [
+        "figure",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、9対16。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、3対4。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、5対6。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、1対1。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "矩形と円の断面積について、正しいものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。3対4。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "12分の、ビー掛けるエイチの3乗、イコール、64分の、円周率パイ掛けるエイチの4乗から幅ビーは、16分の3掛ける円周率パイ掛けるエイチ。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、両断面でエムと最大応力度と高さが等しいので断面二次モーメントが等しい。面積比は9対16ではなく3対4となる。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、断面積だけを直接等置せず、シグマ、イコール、エム括弧エイチ割る2括弧閉じ、アイから断面二次モーメントを等置する。計算結果の面積比は3対4で、5対6ではない。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、同じ高さで同じ曲げ応力度となる条件は等しい断面積ではなく等しい断面二次モーメントである。面積は矩形のほうが小さく、比は3対4となる。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "矩形の断面積はビー掛けるエイチ、円形の断面積は、4分の円周率パイ掛けるエイチの2乗なので矩形と円形の断面積の比は3対4となる。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "9：16",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "3：4",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "5：6",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "1：1",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "bh³/12",
+      "meaning": "式または演算",
+      "reading": "12分の、ビー掛けるエイチの3乗"
+    },
+    {
+      "literal": "πh⁴/64",
+      "meaning": "式または演算",
+      "reading": "64分の、円周率パイ掛けるエイチの4乗"
+    },
+    {
+      "literal": "A_R",
+      "meaning": "式または演算",
+      "reading": "エーの添字アール"
+    },
+    {
+      "literal": "A_C",
+      "meaning": "式または演算",
+      "reading": "エーの添字シー"
+    },
+    {
+      "literal": "σ",
+      "meaning": "式または演算",
+      "reading": "シグマ"
+    },
+    {
+      "literal": "±",
+      "meaning": "式または演算",
+      "reading": "、プラスマイナス、"
+    },
+    {
+      "literal": "：",
+      "meaning": "式または演算",
+      "reading": "対"
+    },
+    {
+      "literal": "b=3πh/16",
+      "meaning": "式または演算",
+      "reading": "幅ビーは、16分の3掛ける円周率パイ掛けるエイチ"
+    },
+    {
+      "literal": "=",
+      "meaning": "式または演算",
+      "reading": "、イコール、"
+    },
+    {
+      "literal": ":",
+      "meaning": "式または演算",
+      "reading": "対"
+    },
+    {
+      "literal": "M",
+      "meaning": "ラベルまたは略号",
+      "reading": "エム"
+    },
+    {
+      "literal": "/",
+      "meaning": "区切りまたは記号",
+      "reading": "割る"
+    },
+    {
+      "literal": "(",
+      "meaning": "式または演算",
+      "reading": "括弧"
+    },
+    {
+      "literal": ")",
+      "meaning": "式または演算",
+      "reading": "括弧閉じ"
+    },
+    {
+      "literal": "AR/AC=3/4",
+      "meaning": "式または演算",
+      "reading": "矩形と円形の断面積の比は3対4"
+    },
+    {
+      "literal": "AC=πh²/4",
+      "meaning": "式または演算",
+      "reading": "円形の断面積は、4分の円周率パイ掛けるエイチの2乗"
+    },
+    {
+      "literal": "AR=bh",
+      "meaning": "式または演算",
+      "reading": "矩形の断面積はビー掛けるエイチ"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "",
+      "source_images": [
+        "/images/questions/batch2/a3aaf4107e6d64e208525c9b9242a35b6da73a401834c38997b07bd818af905d.png"
+      ]
+    }
+  ]
+}
