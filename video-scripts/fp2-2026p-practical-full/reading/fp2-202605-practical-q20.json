@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。46500円です。",
+      "say": "正解は3番。配当控除は4万6500円です。",
       "transform_codes": [
         "label",
         "format"
@@ -135,7 +135,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "配当所得は30万円と23万円を足して53万円です。給与所得1250万円に53万円を足し、所得控除290万円を引くと、課税総所得金額等は1013万円です。ここから配当所得を引くと960万円。1000万円以下の枠に入る40万円に10パーセントをかけると40000円です。1000万円を超えた13万円に5パーセントをかけると6500円です。合計は46500円です。",
+      "say": "3番は、配当控除が4万6500円という答えです。配当控除は、一定の配当を他の所得と合わせて申告したとき、所得税から引ける額です。条件は、給与所得1250万円、所得控除290万円、配当30万円と23万円です。まず給与所得から所得控除を引くと960万円です。配当は合わせて53万円なので、これを足すと1013万円。税率を掛けるもとになる所得が、1千万円をまたぎます。1千万円までの枠に入る配当は、960万円から1千万円までの40万円です。40万円の10パーセントは4万円です。枠を超えた配当は13万円。13万円の5パーセントは6500円です。2つを足すと、4万6500円です。",
       "transform_codes": [
         "format"
       ],
@@ -145,7 +145,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "課税総所得金額等が境界をまたぐときは、その境界の上下で配当にかける控除率を分けます。",
+      "say": "配当を入れる前の所得から始め、1千万円の境目で配当を2つに分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -155,7 +155,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "26,500円",
-      "error_span": "26,500円",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -163,7 +163,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "33,000円",
-      "error_span": "33,000円",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -179,7 +179,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "53,000円",
-      "error_span": "53,000円",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     }
@@ -196,6 +196,38 @@
     {
       "claim": "所得税の配当控除の制度・評価方法の公式参照資料。",
       "source": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1250.htm"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "calc",
+      "title": "配当を1,000万円の境目で分ける",
+      "rows": [
+        [
+          "配当前の所得",
+          "1,250万円 − 290万円 ＝ 960万円"
+        ],
+        [
+          "配当後の所得",
+          "960万円 ＋ 53万円 ＝ 1,013万円"
+        ],
+        [
+          "1,000万円以下の部分",
+          "40万円 × 10% ＝ 40,000円"
+        ],
+        [
+          "1,000万円超の部分",
+          "13万円 × 5% ＝ 6,500円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "給与所得1,250万円",
+        "所得控除290万円",
+        "配当30万円・23万円",
+        "境目1,000万円"
+      ]
     }
   ]
 }

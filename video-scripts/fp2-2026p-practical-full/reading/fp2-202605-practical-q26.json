@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。105000千円です。",
+      "say": "正解は2番。普通借地権の相続税評価額は、1億500万円です。",
       "transform_codes": [
         "label",
         "format"
@@ -153,7 +153,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "道路の300シーは、路線価が1平方メートル当たり300千円で、借地権割合がシーであることを示します。300千円に奥行価格補正率1.00と地積500平方メートルをかけ、自用地評価額は150000千円です。それに借地権割合70パーセントをかけると105000千円になります。",
+      "say": "2番は、土地を借りて使う権利の評価額が1億500万円という答えです。条件は、道路に付いた価格が1平方メートル当たり30万円、面積が500平方メートルです。奥行きの補正率は1、借地権割合は70パーセントです。まず30万円に補正率1と面積500を掛けます。土地全体の評価額は1億5千万円です。借地権に当たる部分だけ取り出すため、土地全体の額に70パーセントを掛けます。1億500万円になります。借家権割合の30パーセントは、建物を借りる権利の割合なので、ここでは使いません。",
       "transform_codes": [
         "format"
       ],
@@ -163,7 +163,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "普通借地権の評価額には、借家権割合でなく借地権割合を使います。",
+      "say": "土地全体の評価額を出してから、土地を借りる権利の割合を掛けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -173,7 +173,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "45,000千円",
-      "error_span": "45,000千円",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s12"
     },
@@ -189,7 +189,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "118,500千円",
-      "error_span": "118,500千円",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s12"
     },
@@ -197,7 +197,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "150,000千円",
-      "error_span": "150,000千円",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s12"
     }
@@ -220,6 +220,34 @@
     {
       "claim": "普通借地権の相続税評価の制度・評価方法の公式参照資料。",
       "source": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4611.htm"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s12",
+      "kind": "calc",
+      "title": "普通借地権の評価額",
+      "rows": [
+        [
+          "土地全体",
+          "30万円 × 1.00 × 500 ＝ 1億5,000万円"
+        ],
+        [
+          "土地を借りる権利",
+          "1億5,000万円 × 70% ＝ 1億500万円"
+        ],
+        [
+          "解答欄の単位",
+          "105,000千円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "路線価300千円／m²",
+        "地積500 m²",
+        "奥行価格補正率1.00",
+        "借地権割合70%"
+      ]
     }
   ]
 }

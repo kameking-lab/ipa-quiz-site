@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。1年0ヵ月です。",
+      "say": "正解は2番。返済期間は1年短くなります。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "期間短縮型では、各回の元金部分をまとめて返します。120回目の残高21124151円から132回目の残高20324815円を引くと、121回目から132回目までの元金の合計は799336円です。133回目の元金67626円まで加えると866962円で、80万円を超えます。",
+      "say": "2番は、繰上げ返済で1年、つまり12か月短くなるという答えです。条件は、120回まで返していて、予算は80万円です。期間短縮型では、先々の支払いに含まれる元金、つまり借りた本体のお金を先に返します。毎月の支払額には利息が含まれているので、残高の差を使います。120回後の残高は2112万4151円。132回後は2032万4815円です。差は79万9336円で、80万円以内です。13か月分にすると、133回目の元金6万7626円が加わります。合計は86万6962円。80万円を超えるので、短縮できるのは12か月です。",
       "transform_codes": [
         "format"
       ],
@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "80万円で返せる元金は12回分で、返済期間は1年短縮されます。",
+      "say": "毎月の返済額ではなく、返済後の残高の差で、前倒しできる元金を比べます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -151,7 +151,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "6ヵ月",
-      "error_span": "6ヵ月",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -167,7 +167,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "1年1ヵ月",
-      "error_span": "1年1ヵ月",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -175,7 +175,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "1年2ヵ月",
-      "error_span": "1年2ヵ月",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     }
@@ -186,6 +186,34 @@
       "kind": "table",
       "audio_mode": "full",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "calc",
+      "title": "80万円で短縮できる期間",
+      "rows": [
+        [
+          "12か月分",
+          "21,124,151円 − 20,324,815円 ＝ 799,336円"
+        ],
+        [
+          "13か月分",
+          "799,336円 ＋ 67,626円 ＝ 866,962円"
+        ],
+        [
+          "予算内の最大",
+          "12か月"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "予算800,000円",
+        "120回後残高21,124,151円",
+        "132回後残高20,324,815円",
+        "133回目元金67,626円"
+      ]
     }
   ]
 }
