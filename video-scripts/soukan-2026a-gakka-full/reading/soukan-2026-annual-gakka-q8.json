@@ -149,7 +149,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。作業シーと作業ディーにそれぞれ追加費用を投じる。",
+      "say": "正解は5番。作業シーとディーを、それぞれ1日縮めます。",
       "transform_codes": [
         "label"
       ],
@@ -159,7 +159,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "作業エー、ビー、ディーの経路は6日と10日と5日で21日です。作業エー、シーの経路も6日と15日で21日です。どちらも1日縮める必要があります。シーとディーに10万円ずつ投じれば両方を20万円で短縮できます。両方に共通するエーを短縮するには40万円かかります。",
+      "say": "シーとディーを縮めるという案でした。条件は、エーが6日、ビーが10日、シーが15日、ディーが5日です。エーからビー、ディーへ進む経路は6足す10足す5で21日です。エーからシーへ進む経路も、6足す15で21日です。全体を20日にするには、両方を1日縮めます。シーとディーを短くすると、10万円ずつ、合計20万円です。共通するエーを短くする費用40万円より安く済みます。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -170,7 +170,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。エーは両方の経路に共通なので、エーを短縮すれば両方とも20日になり、目的は達成できる。ただし追加費用は4、十万円、で、シープラスディーの2、十万円、より高いため、最も安い方法ではない。",
+      "say": "1番は両方に共通するエーを短くする案です。全体は1日短くなりますが、費用は40万円です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -184,7 +184,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。シーを短縮するとエー、次に、シーは20日になるが、エー、次に、ビー、次に、ディーは21日のまま残る。そのためプロジェクト全体は21日のままで、短縮できない。",
+      "say": "2番はシーだけを短くする案でした。ビーとディーを通る経路は21日のままです。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -198,7 +198,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ディーを短縮するとエー、次に、ビー、次に、ディーは20日になるが、エー、次に、シーは21日のまま残る。そのためプロジェクト全体は21日のままで、短縮できない。",
+      "say": "3番はディーだけを短くする案でした。シーを通る経路が21日のまま残ります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -210,7 +210,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ビーとディーはどちらもエー、次に、ビー、次に、ディー上の作業なので、この経路は19日になるが、エー、次に、シーは21日のまま。全体は短縮されず、費用2プラス1イコール3、十万円、が無駄になる。",
+      "say": "4番はビーとディーを縮めます。両方とも同じ経路上なので、シーを通る経路は短くなりません。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -224,7 +224,7 @@
       "id": "summary-16",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "同じ長さの最長経路が複数ある場合は、すべての最長経路を短縮します。",
+      "say": "最も長い経路が複数あるときは、どれも短くなって初めて全体が短くなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -237,7 +237,7 @@
       "verdict": "incorrect",
       "judgement_span": "作業Aに追加費用を投じる。",
       "error_span": "作業Aに追加費用を投じる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -247,7 +247,7 @@
       "verdict": "incorrect",
       "judgement_span": "作業Cに追加費用を投じる。",
       "error_span": "作業Cに追加費用を投じる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-13"
       ]
@@ -257,7 +257,7 @@
       "verdict": "incorrect",
       "judgement_span": "作業Dに追加費用を投じる。",
       "error_span": "作業Dに追加費用を投じる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-14"
       ]
@@ -267,7 +267,7 @@
       "verdict": "incorrect",
       "judgement_span": "作業Bと作業Dにそれぞれ追加費用を投じる。",
       "error_span": "作業Bと作業Dにそれぞれ追加費用を投じる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-15"
       ]
@@ -332,6 +332,38 @@
     {
       "claim": "作業エー、ビー、ディーの経路は6日と10日と5日で21日です。作業エー、シーの経路も6日と15日で21日です。どちらも1日縮める必要があります。シーとディーに10万円ずつ投じれば両方を20万円で短縮できます。両方に共通するエーを短縮するには40万円かかります。",
       "source": "https://www.engineer.or.jp/c_categories/index02022241.html"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "21日かかる2つの経路を短縮",
+      "caption": "両経路を20日以内に収める",
+      "rows": [
+        [
+          "A→B→D",
+          "6 ＋ 10 ＋ 5 ＝ 21日。Dを1日短縮"
+        ],
+        [
+          "A→C",
+          "6 ＋ 15 ＝ 21日。Cを1日短縮"
+        ],
+        [
+          "短縮費用",
+          "Cの10万円 ＋ Dの10万円 ＝ 20万円"
+        ],
+        [
+          "共通のAで短縮する場合",
+          "40万円"
+        ]
+      ],
+      "pinned_numbers": [
+        "A・B・C・Dの所要日数 6・10・15・5日",
+        "1作業の短縮幅 1日",
+        "A・C・Dの費用 40・10・10万円"
+      ],
+      "progressive": true,
+      "after_segment": "reason-11"
     }
   ]
 }

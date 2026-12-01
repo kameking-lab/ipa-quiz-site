@@ -127,7 +127,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。株式に対する配当金又は出資者に対する分配のための支出です。",
+      "say": "正解は2番。株主への配当や出資者への分配のための支出です。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "株主への配当や出資者への分配は、資金を提供した人への支払いなので財務活動です。本業の取引による支出は営業活動、固定資産の取得や貸付けは投資活動に当たります。",
+      "say": "株主や出資者にお金を分配するという内容でした。キャッシュフローは現金が出入りする動きです。配当や分配は、事業の資金を出した人への支払いです。この設問では財務活動の区分になります。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -148,7 +148,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。給与など従業員への支出は、本業の遂行に伴う支出なので営業活動によるキャッシュ、フローに入る。財務活動ではない。",
+      "say": "1番の従業員への給与などは、日常の事業を行う費用なので、営業活動に入ります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -160,7 +160,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。第三者への貸付けは資金の運用にあたり、投資活動によるキャッシュ、フローに分類される。財務活動は、自社の資金調達とその返済に関わる取引である。",
+      "say": "3番の貸付けは、持っている資金を別の会社などに貸す運用なので、投資活動です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -172,7 +172,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。法人税などの税金の支払いは、原則として営業活動によるキャッシュ、フローに分類される。財務活動の区分には入らない。",
+      "say": "4番は税金や関税を政府に支払う内容でした。通常の区分は営業活動です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -184,7 +184,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。設備や建物などの生産用資産の取得は、将来の収益のために長期資産へ投資する支出である。そのため投資活動によるキャッシュ、フローに分類される。",
+      "say": "5番の設備や建物の購入は、これからの事業に使う資産を手に入れるため、投資活動です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -196,7 +196,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "株主への配当は資金提供者への支払いなので、財務活動です。",
+      "say": "本業の支出、将来に向けた投資、資金を出した人とのやりとりを区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -209,7 +209,7 @@
       "verdict": "incorrect",
       "judgement_span": "従業員に対する支出",
       "error_span": "従業員に対する支出",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-11"
       ]
@@ -229,7 +229,7 @@
       "verdict": "incorrect",
       "judgement_span": "貸付けのための支出",
       "error_span": "貸付けのための支出",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -239,7 +239,7 @@
       "verdict": "incorrect",
       "judgement_span": "税金，関税等の政府への支出",
       "error_span": "税金，関税等の政府への支出",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-13"
       ]
@@ -249,7 +249,7 @@
       "verdict": "incorrect",
       "judgement_span": "設備，建物，備品及びその他の生産用資産の取得のための支出",
       "error_span": "設備，建物，備品及びその他の生産用資産の取得のための支出",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-14"
       ]
@@ -259,6 +259,28 @@
     {
       "claim": "株主への配当や出資者への分配は、資金を提供した人への支払いなので財務活動です。本業の取引による支出は営業活動、固定資産の取得や貸付けは投資活動に当たります。",
       "source": "https://www.engineer.or.jp/c_categories/index02022241.html"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "現金の出入りの3区分",
+      "caption": "何のために支払うかで決める",
+      "rows": [
+        [
+          "営業活動",
+          "人件費や通常の税金など"
+        ],
+        [
+          "投資活動",
+          "設備購入や貸付け"
+        ],
+        [
+          "財務活動",
+          "配当や出資者への分配"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

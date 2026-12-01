@@ -132,7 +132,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ア、移動平均、イ、指数平滑、ウ、回帰分析です。",
+      "say": "正解は4番。アは移動平均、イは指数平滑、ウは回帰分析です。",
       "transform_codes": [
         "label"
       ],
@@ -142,7 +142,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "時系列の部分平均を順に結んで変動をならすのが、移動平均法です。古いデータほど重みを小さくするのが、指数平滑法です。目的変数と説明変数の関係を直線や曲線で表すのが、回帰分析法です。",
+      "say": "区切った範囲の平均、古い順に重みを小さくする平均、変数同士の関係の3つでした。移動平均は、直近の数か月など、決めた範囲をずらしながら平均します。指数平滑は新しい値を重く、古い値を次第に軽くして予測します。回帰分析は、売上と広告費などの関係に、直線や曲線を当てはめて予測します。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -153,7 +153,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "部分平均、過去ほど小さい重み、変数間の関係が、三つの手法を見分ける手掛かりです。",
+      "say": "何を平均し、どの点に重みを付け、どの変数から予測するかで区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -164,8 +164,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ア：回帰分析／イ：移動平均／ウ：指数平滑",
-      "error_span": "ア：回帰分析／イ：移動平均／ウ：指数平滑",
+      "judgement_span": "ア：回帰分析",
+      "error_span": "ア：回帰分析",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -174,8 +174,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ア：回帰分析／イ：指数平滑／ウ：移動平均",
-      "error_span": "ア：回帰分析／イ：指数平滑／ウ：移動平均",
+      "judgement_span": "ア：回帰分析",
+      "error_span": "ア：回帰分析",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -184,8 +184,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ア：移動平均／イ：回帰分析／ウ：指数平滑",
-      "error_span": "ア：移動平均／イ：回帰分析／ウ：指数平滑",
+      "judgement_span": "イ：回帰分析",
+      "error_span": "イ：回帰分析",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -204,8 +204,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ア：指数平滑／イ：移動平均／ウ：回帰分析",
-      "error_span": "ア：指数平滑／イ：移動平均／ウ：回帰分析",
+      "judgement_span": "ア：指数平滑",
+      "error_span": "ア：指数平滑",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -243,6 +243,28 @@
     {
       "claim": "時系列の部分平均を順に結んで変動をならすのが、移動平均法です。古いデータほど重みを小さくするのが、指数平滑法です。目的変数と説明変数の関係を直線や曲線で表すのが、回帰分析法です。",
       "source": "https://www.engineer.or.jp/c_categories/index02022241.html"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "需要を予測する3つの手法",
+      "caption": "データの扱い方で区別",
+      "rows": [
+        [
+          "移動平均",
+          "平均する期間を順にずらす"
+        ],
+        [
+          "指数平滑",
+          "新しい値により大きな重み"
+        ],
+        [
+          "回帰分析",
+          "変数の関係を直線や曲線で表す"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

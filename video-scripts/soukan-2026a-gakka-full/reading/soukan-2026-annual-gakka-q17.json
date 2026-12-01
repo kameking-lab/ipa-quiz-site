@@ -153,7 +153,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。ア、権限委任、イ、パートナーシップ、ウ、意見聴取、エ、情報提供、オ、不満回避。",
+      "say": "正解は1番。アは権限委任、イはパートナーシップ、ウは意見聴取、エは情報提供、オは不満回避です。",
       "transform_codes": [
         "label"
       ],
@@ -163,7 +163,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "下から順に、1段目は世論操作、2段目は不満回避、3段目は情報提供、4段目は意見聴取、5段目は懐柔、6段目はパートナーシップ、7段目は権限委任、8段目は住民直接管理です。",
+      "say": "権限委任、パートナーシップ、意見聴取、情報提供、不満回避という組合せでした。このモデルでは、住民が決定にどれだけ関われるかで段を上がります。2段目の不満回避は、住民が決定に加わらない段です。3段目の情報提供では知らされるだけで、4段目の意見聴取では意見を言えます。6段目のパートナーシップでは一緒に決め、7段目の権限委任では決定する権限の一部を住民に任せます。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -174,7 +174,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "住民参加の梯子は、意思決定の権限が誰にあるかで段階を区分します。",
+      "say": "住民が情報を受け取る段階と、意見を伝えたり決定に加わったりできる段階を分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -195,8 +195,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ア：権限委任／イ：パートナーシップ／ウ：情報提供／エ：意見聴取／オ：不満回避",
-      "error_span": "ア：権限委任／イ：パートナーシップ／ウ：情報提供／エ：意見聴取／オ：不満回避",
+      "judgement_span": "ウ：情報提供",
+      "error_span": "ウ：情報提供",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -205,8 +205,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ア：権限委任／イ：パートナーシップ／ウ：不満回避／エ：情報提供／オ：意見聴取",
-      "error_span": "ア：権限委任／イ：パートナーシップ／ウ：不満回避／エ：情報提供／オ：意見聴取",
+      "judgement_span": "ウ：不満回避",
+      "error_span": "ウ：不満回避",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -215,8 +215,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ア：パートナーシップ／イ：権限委任／ウ：意見聴取／エ：情報提供／オ：不満回避",
-      "error_span": "ア：パートナーシップ／イ：権限委任／ウ：意見聴取／エ：情報提供／オ：不満回避",
+      "judgement_span": "ア：パートナーシップ",
+      "error_span": "ア：パートナーシップ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -225,8 +225,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ア：パートナーシップ／イ：権限委任／ウ：意見聴取／エ：不満回避／オ：情報提供",
-      "error_span": "ア：パートナーシップ／イ：権限委任／ウ：意見聴取／エ：不満回避／オ：情報提供",
+      "judgement_span": "ア：パートナーシップ",
+      "error_span": "ア：パートナーシップ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -252,6 +252,32 @@
     {
       "claim": "下から順に、1段目は世論操作、2段目は不満回避、3段目は情報提供、4段目は意見聴取、5段目は懐柔、6段目はパートナーシップ、7段目は権限委任、8段目は住民直接管理です。",
       "source": "https://www.engineer.or.jp/c_categories/index02022241.html"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "住民参加の段階",
+      "caption": "上の段ほど住民が決定に関わる",
+      "rows": [
+        [
+          "2段目",
+          "不満回避"
+        ],
+        [
+          "3〜4段目",
+          "情報提供、意見聴取"
+        ],
+        [
+          "6段目",
+          "パートナーシップ"
+        ],
+        [
+          "7段目",
+          "権限委任"
+        ]
+      ],
+      "after_segment": "reason-12"
     }
   ]
 }
