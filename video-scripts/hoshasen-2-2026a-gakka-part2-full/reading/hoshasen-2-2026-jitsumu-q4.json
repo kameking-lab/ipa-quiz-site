@@ -135,7 +135,7 @@
       "id": "9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。百三十メートルです。",
+      "say": "正解は4番。およそ百三十メートルです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "線減弱係数は、質量減弱係数と密度を掛けた値です。六点四掛ける十のマイナス二乗と、一点二掛ける十のマイナス三乗を掛けると、一センチメートル当たり七点六八掛ける十のマイナス五乗です。三十七パーセントは、指数の値でほぼマイナス一に当たります。係数の逆数は約一万三千センチメートルなので、約百三十メートルです。",
+      "say": "4番は百三十メートルでした。条件は、光子のエネルギーが一メガ電子ボルト、残る割合が三十七パーセントです。質量減弱係数は一グラム当たりゼロ点ゼロ六四平方センチメートルです。密度は一立方センチメートル当たりゼロ点ゼロゼロ一二グラムです。両方を掛けると、長さ当たりの減りやすさになります。値は一センチメートル当たり七点六八掛ける十のマイナス五乗です。散乱を無視すると、残る割合が三十七パーセントになる距離は、この値の逆数でほぼ求められます。約一万三千センチメートルを、百で割ってメートルに直します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -157,7 +157,7 @@
       "id": "11",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "指数がマイナス一になる距離は、線減弱係数の逆数です。",
+      "say": "三十七パーセントに減る距離は、長さ当たりの減弱係数の逆数で見積もれます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -169,7 +169,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "17",
-      "error_span": "17",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "10"
     },
@@ -177,7 +177,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "33",
-      "error_span": "33",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "10"
     },
@@ -185,7 +185,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "65",
-      "error_span": "65",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "10"
     },
@@ -201,7 +201,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "250",
-      "error_span": "250",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "10"
     }
@@ -261,6 +261,35 @@
       "literal": "5",
       "meaning": "公式選択肢のラベル",
       "reading": "五番"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "37%まで減弱する距離",
+      "rows": [
+        [
+          "線減弱係数",
+          "0.064 × 0.0012 ＝ 0.0000768 cm⁻¹"
+        ],
+        [
+          "37%になる距離",
+          "1 ÷ 0.0000768 ≈ 13,000 cm"
+        ],
+        [
+          "単位の換算",
+          "13,000 cm ＝ 130 m"
+        ]
+      ],
+      "caption": "逆数を求めてcmからmに直す",
+      "progressive": true,
+      "after_segment": "10",
+      "pinned_numbers": [
+        "1 MeV",
+        "残る割合37%",
+        "質量減弱係数 0.064 cm²/g",
+        "空気密度 0.0012 g/cm³"
+      ]
     }
   ]
 }

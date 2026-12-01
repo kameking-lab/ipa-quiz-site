@@ -135,7 +135,7 @@
       "id": "9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。ディーのみです。",
+      "say": "正解は4番。ディーのシーベルトだけです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "実効線量は、組織ごとの等価線量を組織加重係数で重み付けして足した量で、単位はシーベルトです。放射線防護で主に確率的影響を考えるために用い、公衆被ばくの線量限度にも使います。",
+      "say": "4番は、実効線量の単位をシーベルトとするディーだけでした。実効線量は、臓器ごとの線量に影響の重みを付けて合計した量です。エーの線量率は、単位時間当たりの線量です。実効線量を求める式で線量率を直接掛けることはしません。ビーは組織反応の防止の指標としました。実効線量は主にがんなどの確率的影響の防護に使います。シーは公衆の線量限度に使わないとしましたが、その限度にも用います。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -157,7 +157,7 @@
       "id": "11",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "実効線量は、臓器ごとの放射線感受性の違いを重みとして扱います。",
+      "say": "実効線量は、全体の放射線防護に使う量で、単位はシーベルトです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -169,7 +169,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ACDのみ",
-      "error_span": "ACDのみ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "10"
     },
@@ -177,7 +177,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ABのみ",
-      "error_span": "ABのみ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "10"
     },
@@ -185,7 +185,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "BCのみ",
-      "error_span": "BCのみ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "10"
     },
@@ -201,7 +201,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ABCDすべて",
-      "error_span": "ABCDすべて",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "10"
     }
@@ -277,6 +277,32 @@
     {
       "claim": "解説中の用語、数値または測定法。",
       "source": "https://www.icrp.org/publication.asp?id=ICRP%20Publication%20103"
+    },
+    {
+      "claim": "実効線量の定義、組織反応と確率的影響の区分、公衆の線量限度での使用。",
+      "source": "https://www.icrp.org/publication.asp?id=ICRP+Publication+103"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "実効線量で扱うもの",
+      "rows": [
+        [
+          "集計",
+          "臓器ごとの線量に重みを付ける"
+        ],
+        [
+          "用途",
+          "公衆被ばくの線量限度など"
+        ],
+        [
+          "単位",
+          "Sv"
+        ]
+      ],
+      "caption": "確率的影響の防護に用いる",
+      "after_segment": "10"
     }
   ]
 }

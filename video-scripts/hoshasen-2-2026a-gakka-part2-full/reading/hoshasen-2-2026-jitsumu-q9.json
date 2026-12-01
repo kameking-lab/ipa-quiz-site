@@ -135,7 +135,7 @@
       "id": "9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は五番。十六マイクロシーベルト毎時です。",
+      "say": "正解は5番。毎時十六マイクロシーベルトです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "一次遅れの計器は、時定数と同じ時間が経ったときに、定常値の、一からネイピア数の逆数を引いた割合を示します。ネイピア数を二点七とすると、定常値の約〇点六三です。表示の十を〇点六三で割ると約十五点九で、最も近いのは十六マイクロシーベルト毎時です。",
+      "say": "5番は毎時十六マイクロシーベルトでした。条件は、時定数が三秒、三秒後の表示が毎時十マイクロシーベルト、イーが二点七です。時定数は、計器の表示が新しい値に近づく速さを表す時間です。一時定数の後では、最終値に対する割合が、一からイーの逆数を引いた値になります。二点七の逆数は約ゼロ点三七です。これを一から引くと約ゼロ点六三になります。毎時十をゼロ点六三で割ると約十五点九です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -157,7 +157,7 @@
       "id": "11",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "時定数の時点の表示から定常値を求めるには、立ち上がりの割合で割ります。",
+      "say": "時定数と同じ時間が過ぎた時点の表示は、最終値の約六割です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -169,7 +169,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "12",
-      "error_span": "12",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "10"
     },
@@ -177,7 +177,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "13",
-      "error_span": "13",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "10"
     },
@@ -185,7 +185,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "14",
-      "error_span": "14",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "10"
     },
@@ -193,7 +193,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "15",
-      "error_span": "15",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "10"
     },
@@ -251,6 +251,34 @@
       "literal": "5",
       "meaning": "公式選択肢のラベル",
       "reading": "五番"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "3秒後の表示から最終値を求める",
+      "rows": [
+        [
+          "表示値の割合",
+          "1 − 1/2.7 ≈ 0.63"
+        ],
+        [
+          "最終表示",
+          "10 ÷ 0.63 ≈ 15.9 μSv/h"
+        ],
+        [
+          "最も近い値",
+          "16 μSv/h"
+        ]
+      ],
+      "caption": "表示値を最終値に占める割合で割る",
+      "progressive": true,
+      "after_segment": "10",
+      "pinned_numbers": [
+        "時定数 3秒",
+        "3秒後の表示 10 μSv/h",
+        "e ＝ 2.7"
+      ]
     }
   ]
 }

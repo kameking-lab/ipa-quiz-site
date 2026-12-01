@@ -135,7 +135,7 @@
       "id": "9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。三十カウント毎分です。",
+      "say": "正解は2番。一分当たり三十カウントです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ポアソン分布に従う計数の標準偏差は、計数の平方根です。三千六百の平方根は六十です。一分当たりの値にするので、測定時間の二分で割って、毎分三十カウントです。",
+      "say": "2番は一分当たり三十カウントでした。条件は、二分間の測定で三千六百カウントです。放射線を数えると、同じ条件でも偶然のばらつきが出ます。まず、回数のばらつきは回数の平方根で見積もります。三千六百の平方根は六十です。次に、二分間の分を一分当たりにするため、六十を二で割ります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -157,7 +157,7 @@
       "id": "11",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "計数の標準偏差から計数率の標準偏差へ直すときも、測定時間で割ります。",
+      "say": "回数の標準偏差を出した後、測定時間で割ると計数率の標準偏差が求まります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -169,7 +169,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "18",
-      "error_span": "18",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "10"
     },
@@ -185,7 +185,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "36",
-      "error_span": "36",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "10"
     },
@@ -193,7 +193,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "48",
-      "error_span": "48",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "10"
     },
@@ -201,7 +201,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "70",
-      "error_span": "70",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "10"
     }
@@ -236,6 +236,29 @@
       "literal": "5",
       "meaning": "公式選択肢のラベル",
       "reading": "五番"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "計数率の不確かさ",
+      "rows": [
+        [
+          "計数の標準偏差",
+          "√3,600 ＝ 60カウント"
+        ],
+        [
+          "計数率の標準偏差",
+          "60 ÷ 2 ＝ 30 cpm"
+        ]
+      ],
+      "caption": "ばらつきも1分当たりに直す",
+      "progressive": true,
+      "after_segment": "10",
+      "pinned_numbers": [
+        "測定時間 2分",
+        "計数 3,600カウント"
+      ]
     }
   ]
 }
