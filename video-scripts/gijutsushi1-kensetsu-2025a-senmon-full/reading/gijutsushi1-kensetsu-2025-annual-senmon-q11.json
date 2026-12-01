@@ -128,7 +128,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。鉄筋の継手を同一断面に設けるのが原則という記述です。",
+      "say": "正解は3番。鉄筋の継手を同じ断面に設けるのが原則だという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -138,7 +138,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "鉄筋の継手を同一断面に集中させると、コンクリートが十分に行き渡りにくくなり、弱点が集中することがあります。そのため継手を同一断面に設けるのを原則とする3番が不適切です。",
+      "say": "3番は、鉄筋の継手を同じ断面に置くという内容でした。継手とは、短い鉄筋同士をつないで力を伝える部分です。どの継手も同じ位置に集まると、その場所の鉄筋が混み合います。コンクリートがすき間に入りにくくなり、弱い部分が集中します。継手の位置は、ずらして分散させるのが原則です。",
       "transform_codes": [
         "format"
       ],
@@ -148,7 +148,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。かぶり部分を確実に充填することは、鉄筋の腐食を防ぐ上で大切です。",
+      "say": "1番は、鉄筋と外側の間のコンクリート、つまりかぶりを、すき間なく入れて鉄筋を守るという説明です。",
       "transform_codes": [
         "format"
       ],
@@ -158,17 +158,37 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。鉄筋にかかる力をコンクリートに伝えるため、鉄筋の端部を定着させます。",
+      "say": "2番は、力が加わっても鉄筋が抜けないよう、端をコンクリートの中で固定する定着の説明です。",
       "transform_codes": [
         "format"
       ],
       "choice_label": "2"
     },
     {
+      "id": "s09.reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、鉄筋とコンクリートがしっかり付着して力を伝え、鉄筋をコンクリートが包んで守るという内容です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09.reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は鉄筋の配置で、力の伝わり方に加え、コンクリートがすき間に入りやすいかを考えます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "鉄筋継手を分散させると、特定断面での鉄筋の混雑を避けられます。",
+      "say": "鉄筋の位置は、力の伝わり方とコンクリートの入りやすさの両方で決めます。",
       "transform_codes": [
         "format"
       ],
@@ -199,8 +219,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "鉄筋の継手の種類によっては、その部分におけるコンクリートのゆきわたりが悪くなることがあるため、継手は同一断面に設けるのが原則である。",
-      "error_span": "鉄筋の継手の種類によっては、その部分におけるコンクリートのゆきわたりが悪くなることがあるため、継手は同一断面に設けるのが原則である。",
+      "judgement_span": "継手は同一断面に設けるのが原則",
+      "error_span": "継手は同一断面に設けるのが原則",
       "reason_mode": "detailed",
       "covered_by": [
         "s10"
@@ -211,9 +231,9 @@
       "verdict": "correct",
       "judgement_span": "鉄筋とコンクリートとの間で付着が確保され、かつ、鉄筋は、コンクリートで防護されていなければならない。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "s10"
+        "s09.reason-4"
       ]
     },
     {
@@ -221,9 +241,9 @@
       "verdict": "correct",
       "judgement_span": "鉄筋の配置は、鉄筋とコンクリートの力学的な相互作用の効果を確保し、かつ、コンクリートの打込みや締固めを考慮して定める必要がある。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "s10"
+        "s09.reason-5"
       ]
     }
   ]

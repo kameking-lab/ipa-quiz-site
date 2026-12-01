@@ -128,7 +128,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。できるだけ上向き溶接が可能な構造とするという記述です。",
+      "say": "正解は5番。上向き溶接ができるような構造にするという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -138,7 +138,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "上向きの作業では溶けた金属の扱いが難しくなります。溶接の品質を安定させるには、作業がしやすい下向き姿勢を確保できる構造が望まれます。",
+      "say": "5番は、なるべく上向きに溶接できるよう設計するという内容でした。溶接とは、金属のつなぎ目を熱で溶かしてつなぐ方法です。上を向いて作業すると、溶けた金属が重力で落ちやすくなります。下向きで作業できれば、溶けた金属がつなぎ目にとどまり、品質が安定します。設計の時点で、作業する向きや組み立ての順番を考えます。",
       "transform_codes": [
         "format"
       ],
@@ -148,7 +148,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。応力を伝える経路を明確にし、溶接の交差や集中を避けると、継手の品質を確保しやすくなります。",
+      "say": "1番は、力の伝わり方を明確にし、溶接の交差や集中を避けるという内容で、継手を作りやすくします。",
       "transform_codes": [
         "format"
       ],
@@ -158,17 +158,37 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。繰返しや衝撃を受ける継手では、厚さ全体が溶け込む継手を選びます。",
+      "say": "2番は、衝撃や繰返しの力を受ける部分を板の厚さ全体で溶接し、力を広く伝える方法です。",
       "transform_codes": [
         "format"
       ],
       "choice_label": "2"
     },
     {
+      "id": "s09.reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、厚さの近い板を組み合わせて偏心、つまり力の通り道のずれを減らす考えです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s09.reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、溶接量を必要最小限にするという内容で、必要な強度を満たす範囲で余分な作業を減らします。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "継手の設計では、応力の伝わり方と施工のしやすさを考慮します。",
+      "say": "溶接する向きまで考えて設計すると、継手の仕上がりが安定します。",
       "transform_codes": [
         "format"
       ],
@@ -201,9 +221,9 @@
       "verdict": "correct",
       "judgement_span": "構成する各材片においてなるべく偏心がないように、できるだけ板厚差の少ない組合せを考える。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "s10"
+        "s09.reason-3"
       ]
     },
     {
@@ -211,16 +231,16 @@
       "verdict": "correct",
       "judgement_span": "溶接箇所はできるだけ少なくし、溶接量も必要最小限とする。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "s10"
+        "s09.reason-4"
       ]
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "溶接継手の組立方法、溶接順序を十分考慮し、できるだけ上向き溶接が可能な構造とする。",
-      "error_span": "溶接継手の組立方法、溶接順序を十分考慮し、できるだけ上向き溶接が可能な構造とする。",
+      "judgement_span": "上向き溶接",
+      "error_span": "上向き溶接",
       "reason_mode": "detailed",
       "covered_by": [
         "s10"

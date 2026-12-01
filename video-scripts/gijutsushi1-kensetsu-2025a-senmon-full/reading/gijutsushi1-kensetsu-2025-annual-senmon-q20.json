@@ -128,7 +128,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。わん曲部の内岸側で河床洗掘が激しいという記述です。",
+      "say": "正解は5番。川が曲がる内岸側で、洪水時に川底が激しく削られるという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -138,7 +138,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "一般に河道のわん曲部では、流れが外岸側で強くなり、洪水時に河床が洗掘されやすくなります。内岸側を洗掘の激しい箇所とした5番が不適切です。",
+      "say": "5番は、曲がった川の内側で川底の洗掘が激しいとしました。洗掘は、流れる水が川底を掘ることです。曲がりでは一般に外側の流れが強くなり、洪水では川底が深く削られやすくなります。反対に、内側は運ばれてきた砂がたまりやすい場所です。",
       "transform_codes": [
         "format"
       ],
@@ -148,17 +148,27 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。掃流砂は河床の近くを移動し、浮遊砂は水中で運ばれます。ウォッシュロードは、主に流域などから供給される細かな粒子です。",
+      "say": "1番は砂の運ばれ方を分けています。川底に沿う掃流砂、水の中に浮く浮遊砂、非常に細かいウォッシュロードです。",
       "transform_codes": [
         "format"
       ],
       "choice_label": "1"
     },
     {
+      "id": "s09.reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番はウォッシュロードの供給源で、流域や削られた川岸から来る細かな粘土やシルトの粒を指します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。砂堆の上流面は緩く、粒子が崩れ落ちる下流面は安息角に近くなります。",
+      "say": "3番は川底の砂の山の形で、上流側は緩く、下流側は砂が水中で崩れずに積もる角度に近づきます。",
       "transform_codes": [
         "format"
       ],
@@ -168,7 +178,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。土砂が動き始めるときの河床に働く限界のせん断力を、限界掃流力と呼びます。",
+      "say": "4番は土砂が動き始める境目です。川底を横にこするように働く力の限界を、限界掃流力と呼びます。",
       "transform_codes": [
         "format"
       ],
@@ -178,7 +188,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "河道のわん曲部では、外岸側は深掘れしやすく、内岸側は堆積しやすくなります。",
+      "say": "川の曲がりでは、一般に外側が削られ、内側に砂がたまります。",
       "transform_codes": [
         "format"
       ],
@@ -191,7 +201,7 @@
       "verdict": "correct",
       "judgement_span": "河川における流砂の輸送形態は掃流砂、浮遊砂、ウォッシュロードに大別される。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s11"
       ]
@@ -201,9 +211,9 @@
       "verdict": "correct",
       "judgement_span": "ウォッシュロードは、流域にある断層、温泉余土などから生産される粘土・シルトや河岸浸食によって供給される微細粒子により構成される。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "s10"
+        "s09.reason-2"
       ]
     },
     {
@@ -229,12 +239,30 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "河道のわん曲部内岸側は、洪水時の河床洗掘の激しい箇所の１つである。",
-      "error_span": "河道のわん曲部内岸側は、洪水時の河床洗掘の激しい箇所の１つである。",
+      "judgement_span": "内岸側",
+      "error_span": "内岸側",
       "reason_mode": "detailed",
       "covered_by": [
         "s10"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "compare",
+      "title": "川の曲がりと土砂",
+      "rows": [
+        [
+          "外岸",
+          "流れが強く、川底を削る"
+        ],
+        [
+          "内岸",
+          "砂がたまりやすい"
+        ]
+      ],
+      "caption": "流れの強い側で川底が深くなる"
     }
   ]
 }

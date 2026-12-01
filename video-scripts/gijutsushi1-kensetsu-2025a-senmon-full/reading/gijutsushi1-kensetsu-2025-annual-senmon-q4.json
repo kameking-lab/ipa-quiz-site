@@ -128,7 +128,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。浅い基礎の鉛直支持力に周面摩擦力を加えるという記述です。",
+      "say": "正解は1番。浅い基礎で、底部の支持力に周面摩擦力を足すという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -138,17 +138,27 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "先端支持力に周面摩擦力を足し合わせるのは、杭基礎の鉛直支持力の考え方です。浅い基礎の支持力に、そのまま周面摩擦力を加えて説明する1番が不適切です。",
+      "say": "1番は、浅い基礎の支える力に側面の摩擦も足すという説明でした。浅い基礎は、建物の重さを広い底面で地盤に伝えます。底面が地面を押し、地面が押し返す力で支えます。一方、地中深くまで入れた杭は、先端で地面を押します。それに加えて杭の側面が地面とこすれ、杭が下がるのを防ぎます。底部と側面を足す、という考え方は杭のものです。",
       "transform_codes": [
         "format"
       ],
       "choice_label": "1"
     },
     {
+      "id": "s09.reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、工場などで作る既製杭と、現場で穴にコンクリートを入れる場所打ち杭の区別です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。即時沈下は載荷の直後に生じ、圧密沈下は過剰間隙水圧が消散するにつれて進みます。",
+      "say": "3番は、荷重を載せるとすぐ起こる沈みと、土の水が抜けながら続く沈みを分けています。",
       "transform_codes": [
         "format"
       ],
@@ -158,17 +168,27 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。べた基礎では、柱や壁から伝わる荷重を一枚の基礎スラブで受けます。",
+      "say": "4番は、べた基礎では建物全部を1枚の板で受けるという内容で、重さを広い面に伝えます。",
       "transform_codes": [
         "format"
       ],
       "choice_label": "4"
     },
     {
+      "id": "s09.reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は既製の杭を入れる方法で、打ち込む方法、押し込む方法、土を掘って入れる方法があります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "浅い基礎は主に底面で、杭基礎は先端と周面で鉛直荷重を支えます。",
+      "say": "建物の重さが、基礎のどの面から地盤へ伝わるかで判断します。",
       "transform_codes": [
         "format"
       ],
@@ -179,8 +199,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "浅い基礎の鉛直支持力は、底部での支持力（杭等の場合は、先端支持力）に基礎周面と地盤との摩擦抵抗力（周面摩擦力）を加えたものである。",
-      "error_span": "浅い基礎の鉛直支持力は、底部での支持力（杭等の場合は、先端支持力）に基礎周面と地盤との摩擦抵抗力（周面摩擦力）を加えたものである。",
+      "judgement_span": "基礎周面と地盤との摩擦抵抗力（周面摩擦力）を加えた",
+      "error_span": "基礎周面と地盤との摩擦抵抗力（周面摩擦力）を加えた",
       "reason_mode": "detailed",
       "covered_by": [
         "s10"
@@ -191,9 +211,9 @@
       "verdict": "correct",
       "judgement_span": "杭には木杭、鋼杭、コンクリート杭、複合杭等があり、工場等で製造された既製杭と、現場において地盤に削孔してコンクリートを打設して製造する場所打ちコンクリート杭に大別される。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "s10"
+        "s09.reason-2"
       ]
     },
     {
@@ -221,10 +241,28 @@
       "verdict": "correct",
       "judgement_span": "既製杭の設置方法として、杭を地盤に打ち込む打込み杭、圧入することにより設置する圧入杭と、あらかじめ排土した部分に設置したり、杭の中空部を利用して地盤を掘削しながら設置したりする埋込み杭がある。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "s10"
+        "s09.reason-5"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "compare",
+      "title": "鉛直荷重を受ける場所",
+      "rows": [
+        [
+          "浅い基礎",
+          "広い底面"
+        ],
+        [
+          "杭基礎",
+          "杭の先端と側面"
+        ]
+      ],
+      "caption": "基礎から地面へ力が伝わる面"
     }
   ]
 }

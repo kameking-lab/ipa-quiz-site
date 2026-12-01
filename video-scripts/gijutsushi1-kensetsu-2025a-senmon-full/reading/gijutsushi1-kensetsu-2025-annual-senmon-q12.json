@@ -128,7 +128,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。寒冷地域とすりへりの組合せです。",
+      "say": "正解は5番。寒冷地域の劣化を、すりへりと組み合わせた選択肢です。",
       "transform_codes": [
         "label"
       ],
@@ -138,17 +138,27 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "寒冷地域では、コンクリート中の水の凍結と融解による凍害が問題です。すりへりは摩擦や接触によるため、寒冷地域という条件だけから推定する劣化機構としては不適切です。",
+      "say": "5番は、寒冷地域ですりへりが起こるという組合せでした。すりへりは、表面がこすられて削れることです。寒さに関わるのは凍害、つまり中の水が凍って膨らむことで傷む現象です。凍っては解けることが繰り返され、小さなひびや表面のはがれが進みます。",
       "transform_codes": [
         "format"
       ],
       "choice_label": "5"
     },
     {
+      "id": "s09.reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は凍結防止剤を使う場合です。含まれる塩分は鉄筋をさびさせ、土や石の成分が膨らむアルカリシリカ反応にも関係します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。繰返し荷重は疲労を、接触の繰返しはすりへりを引き起こすことがあります。",
+      "say": "2番は繰返し荷重で、何度も力が加わると疲労が進み、接触面が繰り返しこすれるとすりへります。",
       "transform_codes": [
         "format"
       ],
@@ -158,7 +168,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。海水や潮風にさらされる地域では塩害が問題になり、硫酸塩による化学的侵食にも注意します。",
+      "say": "3番は海岸地域で、海水の塩化物による鉄筋の腐食や、硫酸塩がコンクリートと反応する化学的侵食につながります。",
       "transform_codes": [
         "format"
       ],
@@ -168,7 +178,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。二酸化炭素による中性化が鉄筋に達すると、水分などの条件によって鉄筋が腐食しやすくなります。",
+      "say": "4番は二酸化炭素で、鉄筋を守るコンクリートのアルカリ性が弱まり、水などが入ると鉄筋がさびやすくなります。",
       "transform_codes": [
         "format"
       ],
@@ -178,7 +188,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "寒冷地では、水の凍結と融解が繰り返されることによる劣化に注意します。",
+      "say": "寒さは凍結、すりへりは摩擦と、材料が傷む直接の原因を考えます。",
       "transform_codes": [
         "format"
       ],
@@ -191,9 +201,9 @@
       "verdict": "correct",
       "judgement_span": "凍結防止剤使用：塩害、アルカリシリカ反応",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "s10"
+        "s09.reason-1"
       ]
     },
     {
@@ -229,12 +239,34 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "寒冷地域：すりへり",
-      "error_span": "寒冷地域：すりへり",
+      "judgement_span": "すりへり",
+      "error_span": "すりへり",
       "reason_mode": "detailed",
       "covered_by": [
         "s10"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "compare",
+      "title": "コンクリートが傷む原因",
+      "rows": [
+        [
+          "凍害",
+          "内部の水が凍り、膨らむ"
+        ],
+        [
+          "すりへり",
+          "接触で表面が削れる"
+        ],
+        [
+          "中性化",
+          "鉄筋を守るアルカリ性が弱まる"
+        ]
+      ],
+      "caption": "寒冷地では凍結と融解に着目"
     }
   ]
 }
