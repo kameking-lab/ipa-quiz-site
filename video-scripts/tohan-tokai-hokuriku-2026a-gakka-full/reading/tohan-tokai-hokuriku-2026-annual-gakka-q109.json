@@ -1,0 +1,289 @@
+{
+  "question_id": "tohan-tokai-hokuriku-2026-annual-gakka-q109",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.aichi.jp/uploaded/attachment/632746.pdf#page=27",
+    "answer_url": "https://www.pref.aichi.jp/uploaded/attachment/632747.pdf"
+  },
+  "original": {
+    "prompt": "医薬品の製品表示に関する記述の正誤について、正しい組み合わせはどれか。",
+    "conditions": [
+      "ａ 専門家への相談勧奨に関する事項は、症状、体質、年齢等からみて、副作用による危険性が高い場合若しくは医師又は歯科医師の治療を受けている人であって、一般使用者の判断のみで使用することが不適当な場合について記載されている。",
+      "ｂ 購入者によっては、購入後すぐ開封せずにそのまま保管する場合や持ち歩く場合があるため、添付文書を見なくても適切な保管がなされるよう、その容器や包装にも、保管に関する注意事項が記載されている。",
+      "ｃ 使用期限の表示については、適切な保存条件の下で製造後１年を超えて性状及び品質が安定であることが確認されている医薬品において法的な表示義務はないが、流通管理等の便宜上、外箱等に記載されるのが通常となっている。",
+      "ｄ １回服用量中0.05 mL を超えるアルコールを含有する内服液剤（滋養強壮を目的とするもの）については、アルコールを含有する旨及びその分量が記載されている。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ａ誤　ｂ誤　ｃ正　ｄ正"
+      },
+      {
+        "label_official": "2",
+        "text": "ａ正　ｂ誤　ｃ誤　ｄ正"
+      },
+      {
+        "label_official": "3",
+        "text": "ａ正　ｂ正　ｃ誤　ｄ誤"
+      },
+      {
+        "label_official": "4",
+        "text": "ａ正　ｂ正　ｃ正　ｄ誤"
+      },
+      {
+        "label_official": "5",
+        "text": "ａ誤　ｂ正　ｃ正　ｄ正"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "医薬品の製品表示について、正しい組み合わせを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問109。医薬品の製品表示。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "医薬品の製品表示に関する記述の正誤について、正しい組み合わせはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エー。専門家への相談勧奨に関する事項は、症状、体質、年齢等からみて、副作用による危険性が高い場合若しくは医師又は歯科医師の治療を受けている人であって、一般使用者の判断のみで使用することが不適当な場合について記載されている。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "ビー。購入者によっては、購入後すぐ開封せずにそのまま保管する場合や持ち歩く場合があるため、添付文書を見なくても適切な保管がなされるよう、その容器や包装にも、保管に関する注意事項が記載されている。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-5",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "シー。使用期限の表示については、適切な保存条件の下で製造後1年を超えて性状及び品質が安定であることが確認されている医薬品において法的な表示義務はないが、流通管理等の便宜上、外箱等に記載されるのが通常となっている。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-6",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "ディー。1回服用量中0.05ミリリットル、を超えるアルコールを含有する内服液剤、滋養強壮を目的とするもの、については、アルコールを含有する旨及びその分量が記載されている。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーは誤り、ビーは誤り、シーは正しい、ディーは正しい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エーは正しい、ビーは誤り、シーは誤り、ディーは正しい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エーは正しい、ビーは正しい、シーは誤り、ディーは誤り。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-10",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エーは正しい、ビーは正しい、シーは正しい、ディーは誤り。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-11",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。エーは誤り、ビーは正しい、シーは正しい、ディーは正しい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-12",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "医薬品の製品表示について、正しい組み合わせを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-13",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。エーは正しい、ビーは正しい、シーは誤り、ディーは誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "エー。副作用のリスクが高い人や治療中で自己判断による使用が適さない人に、事前の相談を求める事項がある。ビー。開封前でも適切に保管できるよう、容器や包装にも保管上の注意が記載される。シー。使用期限の法定表示の例外の目安は、適切な保存条件で製造後3年を超えて品質が安定する場合である。ディー。アルコールの含有と分量を表示する基準は、対象内服液剤の1回量に0.1ミリリットルを超えて含まれる場合である。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "医薬品の製品表示の問題では、3番の記述が問いの条件に当てはまります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ａ誤",
+      "error_span": "ａ誤",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-14"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ｂ誤",
+      "error_span": "ｂ誤",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-14"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "ａ正　ｂ正　ｃ誤　ｄ誤",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ｃ正",
+      "error_span": "ｃ正",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "ａ誤",
+      "error_span": "ａ誤",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "a",
+      "meaning": "記述ラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "記述ラベル",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "記述ラベル",
+      "reading": "シー"
+    },
+    {
+      "literal": "d",
+      "meaning": "記述ラベル",
+      "reading": "ディー"
+    },
+    {
+      "literal": "mL",
+      "meaning": "単位・略語・記号",
+      "reading": "ミリリットル"
+    },
+    {
+      "literal": "誤",
+      "meaning": "記述の正誤",
+      "reading": "誤り"
+    },
+    {
+      "literal": "正",
+      "meaning": "記述の正誤",
+      "reading": "正しい"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "ａ 副作用のリスクが高い人や治療中で自己判断による使用が適さない人に、事前の相談を求める事項がある。\nｂ 開封前でも適切に保管できるよう、容器や包装にも保管上の注意が記載される。\nｃ 使用期限の法定表示の例外の目安は、適切な保存条件で製造後3年を超えて品質が安定する場合である。\nｄ アルコールの含有と分量を表示する基準は、対象内服液剤の1回量に0.1mLを超えて含まれる場合である。",
+      "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ]
+}

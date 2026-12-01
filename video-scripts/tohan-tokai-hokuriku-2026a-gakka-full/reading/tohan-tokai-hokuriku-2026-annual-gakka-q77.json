@@ -1,0 +1,196 @@
+{
+  "question_id": "tohan-tokai-hokuriku-2026-annual-gakka-q77",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.aichi.jp/uploaded/attachment/632746.pdf#page=11",
+    "answer_url": "https://www.pref.aichi.jp/uploaded/attachment/632747.pdf"
+  },
+  "original": {
+    "prompt": "医薬品の体内での働きに関する記述のうち、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "医薬品を十分な間隔をあけずに追加摂取して血中濃度を高くしても、ある濃度以上になるとより強い薬効は得られなくなり、薬効は頭打ちとなる。"
+      },
+      {
+        "label_official": "2",
+        "text": "全身作用を目的とする医薬品の多くは、使用後の一定期間、その有効成分の血中濃度が、最小有効濃度と毒性が現れる濃度域の間の範囲に維持されるよう、使用量及び使用間隔が定められているが、その設定にあたっては、年齢や体格等による個人差は考慮されていない。"
+      },
+      {
+        "label_official": "3",
+        "text": "循環血液中に移行した有効成分は、血流によって全身の組織・器官へ運ばれて作用するが、多くの場合、標的となる細胞に存在する受容体、酵素、トランスポーターなどのタンパク質と結合し、その機能を変化させることで薬効や副作用を現す。"
+      },
+      {
+        "label_official": "4",
+        "text": "医薬品が効果を発揮するためには、有効成分がその作用の対象である器官や組織の細胞外液中あるいは細胞内液（細胞質という。）中に、一定以上の濃度で分布する必要がある。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "医薬品の体内での働きについて、誤っているものを一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問77。医薬品の体内での働き。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "医薬品の体内での働きに関する記述のうち、誤っているものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。医薬品を十分な間隔をあけずに追加摂取して血中濃度を高くしても、ある濃度以上になるとより強い薬効は得られなくなり、薬効は頭打ちとなる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。全身作用を目的とする医薬品の多くは、使用後の一定期間、その有効成分の血中濃度が、最小有効濃度と毒性が現れる濃度域の間の範囲に維持されるよう、使用量及び使用間隔が定められているが、その設定にあたっては、年齢や体格等による個人差は考慮されていない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。循環血液中に移行した有効成分は、血流によって全身の組織・器官へ運ばれて作用するが、多くの場合、標的となる細胞に存在する受容体、酵素、トランスポーターなどのタンパク質と結合し、その機能を変化させることで薬効や副作用を現す。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。医薬品が効果を発揮するためには、有効成分がその作用の対象である器官や組織の細胞外液中あるいは細胞内液、細胞質という。中に、一定以上の濃度で分布する必要がある。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "医薬品の体内での働きについて、誤っているものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。全身作用を目的とする医薬品の多くは、使用後の一定期間、その有効成分の血中濃度がという記述です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "用量・使用間隔の設定に当たっては年齢や体格などによる個人差も考慮される。1番血中濃度を上げ続けても薬効には上限があり、過量では有害反応のリスクが高まる。3番薬は標的細胞の受容体や酵素などの機能を変化させ、薬効や副作用を示す。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary-10",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "4番標的の組織や細胞に成分が一定以上の濃度で届く必要がある。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "医薬品を十分な間隔をあけずに追加摂取して血中濃度を高くしても、ある濃度以上になるとより強い薬効は得られなくなり、薬効は頭打ちとなる",
+      "error_span": "医薬品を十分な間隔をあけずに追加摂取して血中濃度を高くしても、ある濃度以上になるとより強い薬効は得られなくなり、薬効は頭打ちとなる",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "全身作用を目的とする医薬品の多くは、使用後の一定期間、その有効成分の血中濃度が、最小有効濃度と毒性が現れる濃度域の間の範囲に維持されるよう、使用量及び使用間隔が定められているが、その設定にあたっては、年齢や体格等による個人差は考慮されていない",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "循環血液中に移行した有効成分は、血流によって全身の組織・器官へ運ばれて作用するが、多くの場合、標的となる細胞に存在する受容体、酵素、トランスポーターなどのタンパク質と結合し、その機能を変化させることで薬効や副作用を現す",
+      "error_span": "循環血液中に移行した有効成分は、血流によって全身の組織・器官へ運ばれて作用するが、多くの場合、標的となる細胞に存在する受容体、酵素、トランスポーターなどのタンパク質と結合し、その機能を変化させることで薬効や副作用を現す",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "医薬品が効果を発揮するためには、有効成分がその作用の対象である器官や組織の細胞外液中あるいは細胞内液（細胞質という。）中に、一定以上の濃度で分布する必要がある",
+      "error_span": "医薬品が効果を発揮するためには、有効成分がその作用の対象である器官や組織の細胞外液中あるいは細胞内液（細胞質という。）中に、一定以上の濃度で分布する必要がある",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-9"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(1)",
+      "meaning": "番号",
+      "reading": "1番"
+    },
+    {
+      "literal": "(3)",
+      "meaning": "番号",
+      "reading": "3番"
+    },
+    {
+      "literal": "(4)",
+      "meaning": "番号",
+      "reading": "4番"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "用量・使用間隔の設定に当たっては年齢や体格などによる個人差も考慮される。 （1）血中濃度を上げ続けても薬効には上限があり、過量では有害反応のリスクが高まる。 （3）薬は標的細胞の受容体や酵素などの機能を変化させ、薬効や副作用を示す。",
+      "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ]
+}

@@ -1,0 +1,237 @@
+{
+  "question_id": "tohan-tokai-hokuriku-2026-annual-gakka-q100",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.aichi.jp/uploaded/attachment/632746.pdf#page=22",
+    "answer_url": "https://www.pref.aichi.jp/uploaded/attachment/632747.pdf",
+    "law_reference_date": null
+  },
+  "original": {
+    "prompt": "１～５の保健機能食品等のうち、次の消費者庁の許可のマークが付されている食品にあたるものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "いわゆる健康食品"
+      },
+      {
+        "label_official": "2",
+        "text": "栄養機能食品"
+      },
+      {
+        "label_official": "3",
+        "text": "機能性表示食品"
+      },
+      {
+        "label_official": "4",
+        "text": "特定保健用食品"
+      },
+      {
+        "label_official": "5",
+        "text": "特別用途食品"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "消費者庁の許可のマークが付されている食品にあたるものを一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問100。消費者庁の許可マーク。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-3",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "輪の中に、丸い頭と両腕を水平に広げた人の形があります。輪の上側に消費者庁許可、下側に区分と書かれています。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-4",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "1番から5番の保健機能食品等のうち、図で説明した消費者庁の許可のマークが付されている食品にあたるものはどれか。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。いわゆる健康食品。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。栄養機能食品。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。機能性表示食品。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。特定保健用食品。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。特別用途食品。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "消費者庁の許可のマークが付されている食品にあたるものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-11",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。特別用途食品です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "丸い頭で両腕を広げた人の形と、許可された区分を記す欄があるこのマークは、特別用途食品のものです。特定保健用食品にも許可マークがありますが、図柄が異なります。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[5]",
+      "say": "許可マークは、消費者庁許可の文字と、図柄や区分の表示を合わせて見分けます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "いわゆる健康食品",
+      "error_span": "いわゆる健康食品",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "栄養機能食品",
+      "error_span": "栄養機能食品",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "機能性表示食品",
+      "error_span": "機能性表示食品",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "特定保健用食品",
+      "error_span": "特定保健用食品",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "特別用途食品",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "~",
+      "meaning": "単位・演算・記号",
+      "reading": "から"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "",
+      "source_images": [
+        "/questions/tohan-tokai-hokuriku/2026/q100.webp"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "丸い頭で両腕を広げた人の形と、許可された区分を記す欄があるこのマークは、特別用途食品のものです。特定保健用食品にも許可マークがありますが、図柄が異なります。",
+      "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ]
+}

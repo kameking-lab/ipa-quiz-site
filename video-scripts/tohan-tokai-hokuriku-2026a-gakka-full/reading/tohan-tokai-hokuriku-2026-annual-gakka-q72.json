@@ -1,0 +1,196 @@
+{
+  "question_id": "tohan-tokai-hokuriku-2026-annual-gakka-q72",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.aichi.jp/uploaded/attachment/632746.pdf#page=8",
+    "answer_url": "https://www.pref.aichi.jp/uploaded/attachment/632747.pdf"
+  },
+  "original": {
+    "prompt": "医薬品の有効成分の吸収に関する記述のうち、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "有効成分が皮膚から浸透して体内の組織で作用する医薬品の場合は、浸透する量は皮膚の状態、傷の有無やその程度などによって影響を受ける。"
+      },
+      {
+        "label_official": "2",
+        "text": "一般に、消化管からの吸収は、濃度の高い方から低い方へ受動的に拡散していく現象であり、有効成分の吸収量や吸収速度は、消化管内容物や他の医薬品の作用によって影響を受ける。"
+      },
+      {
+        "label_official": "3",
+        "text": "抗狭心症薬のニトログリセリン（舌下錠、スプレー）や禁煙補助薬のニコチン（咀嚼剤）は、有効成分が口腔粘膜から吸収され、初めに肝臓で代謝を受けた後、全身作用を現す。"
+      },
+      {
+        "label_official": "4",
+        "text": "眼の粘膜に適用する点眼薬は、鼻涙管を通って鼻粘膜から吸収されることがある。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "医薬品の有効成分の吸収について、誤っているものを一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問72。医薬品の有効成分の吸収。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "医薬品の有効成分の吸収に関する記述のうち、誤っているものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。有効成分が皮膚から浸透して体内の組織で作用する医薬品の場合は、浸透する量は皮膚の状態、傷の有無やその程度などによって影響を受ける。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。一般に、消化管からの吸収は、濃度の高い方から低い方へ受動的に拡散していく現象であり、有効成分の吸収量や吸収速度は、消化管内容物や他の医薬品の作用によって影響を受ける。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。抗狭心症薬のニトログリセリン、舌下錠、スプレー、や禁煙補助薬のニコチン、咀嚼剤、は、有効成分が口腔粘膜から吸収され、初めに肝臓で代謝を受けた後、全身作用を現す。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。眼の粘膜に適用する点眼薬は、鼻涙管を通って鼻粘膜から吸収されることがある。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "医薬品の有効成分の吸収について、誤っているものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。抗狭心症薬のニトログリセリン、舌下錠、スプレー、や禁煙補助薬のニコチン、咀嚼剤、は、有効成分が口腔粘膜から吸収されという記述です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "口腔粘膜から吸収された成分は、最初の肝通過を経ず全身循環に達する。1番外用薬が皮膚から浸透する量は傷の有無など皮膚の状態に左右される。2番消化管で一般に起こる受動拡散は濃度勾配に沿い、消化管の内容物などで吸収は変わる。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-10",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "4番点眼薬の一部は鼻涙管を通って鼻粘膜から吸収されることがある。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "有効成分が皮膚から浸透して体内の組織で作用する医薬品の場合は、浸透する量は皮膚の状態、傷の有無やその程度などによって影響を受ける",
+      "error_span": "有効成分が皮膚から浸透して体内の組織で作用する医薬品の場合は、浸透する量は皮膚の状態、傷の有無やその程度などによって影響を受ける",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "一般に、消化管からの吸収は、濃度の高い方から低い方へ受動的に拡散していく現象であり、有効成分の吸収量や吸収速度は、消化管内容物や他の医薬品の作用によって影響を受ける",
+      "error_span": "一般に、消化管からの吸収は、濃度の高い方から低い方へ受動的に拡散していく現象であり、有効成分の吸収量や吸収速度は、消化管内容物や他の医薬品の作用によって影響を受ける",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "抗狭心症薬のニトログリセリン（舌下錠、スプレー）や禁煙補助薬のニコチン（咀嚼剤）は、有効成分が口腔粘膜から吸収され、初めに肝臓で代謝を受けた後、全身作用を現す",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "眼の粘膜に適用する点眼薬は、鼻涙管を通って鼻粘膜から吸収されることがある",
+      "error_span": "眼の粘膜に適用する点眼薬は、鼻涙管を通って鼻粘膜から吸収されることがある",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-9"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(1)",
+      "meaning": "番号",
+      "reading": "1番"
+    },
+    {
+      "literal": "(2)",
+      "meaning": "番号",
+      "reading": "2番"
+    },
+    {
+      "literal": "(4)",
+      "meaning": "番号",
+      "reading": "4番"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "口腔粘膜から吸収された成分は、最初の肝通過を経ず全身循環に達する。 （1）外用薬が皮膚から浸透する量は傷の有無など皮膚の状態に左右される。 （2）消化管で一般に起こる受動拡散は濃度勾配に沿い、消化管の内容物などで吸収は変わる。",
+      "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ]
+}

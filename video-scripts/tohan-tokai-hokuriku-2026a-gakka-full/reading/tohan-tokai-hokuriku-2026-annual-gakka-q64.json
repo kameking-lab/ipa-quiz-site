@@ -1,0 +1,196 @@
+{
+  "question_id": "tohan-tokai-hokuriku-2026-annual-gakka-q64",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.aichi.jp/uploaded/attachment/632746.pdf#page=4",
+    "answer_url": "https://www.pref.aichi.jp/uploaded/attachment/632747.pdf"
+  },
+  "original": {
+    "prompt": "循環器系に関する記述のうち、正しいものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "心臓の内部は上部左右の心室、下部左右の心房の４つの空洞に分かれている。心室で血液を集めて心房に送り、心房から血液を拍出する。"
+      },
+      {
+        "label_official": "2",
+        "text": "動脈にかかる圧力は比較的低いため、血管壁は静脈よりも薄い。"
+      },
+      {
+        "label_official": "3",
+        "text": "リンパ管は互いに合流して次第に太くなり、最終的に鎖骨の下にある動脈につながる。"
+      },
+      {
+        "label_official": "4",
+        "text": "リンパ液は、血漿の一部が毛細血管から組織の中へ滲み出て組織液となったもので、血漿とほとんど同じ成分からなるが、タンパク質が少なく、リンパ球を含む。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "循環器系について、正しいものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問64。循環器系。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "循環器系に関する記述のうち、正しいものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。心臓の内部は上部左右の心室、下部左右の心房の4つの空洞に分かれている。心室で血液を集めて心房に送り、心房から血液を拍出する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。動脈にかかる圧力は比較的低いため、血管壁は静脈よりも薄い。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。リンパ管は互いに合流して次第に太くなり、最終的に鎖骨の下にある動脈につながる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。リンパ液は、血漿の一部が毛細血管から組織の中へ滲み出て組織液となったもので、血漿とほとんど同じ成分からなるが、タンパク質が少なく、リンパ球を含む。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "循環器系について、正しいものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。リンパ液は、血漿の一部が毛細血管から組織の中へ滲み出て組織液となったもので、血漿とほとんど同じ成分からなるが、タンパク質が少なくという記述です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "リンパ液は組織液に由来し、血漿よりタンパク質が少なくリンパ球を含む。1番心臓では上部の心房に血液が集まり、下部の心室から拍出される。2番動脈は比較的高い圧力を受けるため、静脈より壁が厚い。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-10",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "3番リンパ管は最終的に鎖骨の下にある静脈につながる。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "心臓の内部は上部左右の心室、下部左右の心房の４つの空洞に分かれている。心室で血液を集めて心房に送り、心房から血液を拍出する",
+      "error_span": "心臓の内部は上部左右の心室、下部左右の心房の４つの空洞に分かれている。心室で血液を集めて心房に送り、心房から血液を拍出する",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "動脈にかかる圧力は比較的低いため、血管壁は静脈よりも薄い",
+      "error_span": "動脈にかかる圧力は比較的低いため、血管壁は静脈よりも薄い",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "リンパ管は互いに合流して次第に太くなり、最終的に鎖骨の下にある動脈につながる",
+      "error_span": "リンパ管は互いに合流して次第に太くなり、最終的に鎖骨の下にある動脈につながる",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "リンパ液は、血漿の一部が毛細血管から組織の中へ滲み出て組織液となったもので、血漿とほとんど同じ成分からなるが、タンパク質が少なく、リンパ球を含む",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(1)",
+      "meaning": "番号",
+      "reading": "1番"
+    },
+    {
+      "literal": "(2)",
+      "meaning": "番号",
+      "reading": "2番"
+    },
+    {
+      "literal": "(3)",
+      "meaning": "番号",
+      "reading": "3番"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "リンパ液は組織液に由来し、血漿よりタンパク質が少なくリンパ球を含む。 （1）心臓では上部の心房に血液が集まり、下部の心室から拍出される。 （2）動脈は比較的高い圧力を受けるため、静脈より壁が厚い。",
+      "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ]
+}

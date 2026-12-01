@@ -1,0 +1,261 @@
+{
+  "question_id": "tohan-tokai-hokuriku-2026-annual-gakka-q23",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.aichi.jp/uploaded/attachment/632745.pdf#page=14",
+    "answer_url": "https://www.pref.aichi.jp/uploaded/attachment/632747.pdf"
+  },
+  "original": {
+    "prompt": "第１欄の記述は、鎮痛の目的で用いられる漢方処方製剤に関するものである。該当する漢方処方製剤は第２欄のどれか。",
+    "conditions": [
+      "第１欄",
+      "体力に関わらず使用でき、筋肉の急激な痙攣を伴う痛みのあるもののこむらがえり、筋肉の痙攣、腹痛、腰痛に適すとされる。ただし、症状があるときのみの服用にとどめ、連用は避ける。",
+      "第２欄"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "芍薬甘草湯"
+      },
+      {
+        "label_official": "2",
+        "text": "当帰四逆加呉茱萸生姜湯"
+      },
+      {
+        "label_official": "3",
+        "text": "釣藤散"
+      },
+      {
+        "label_official": "4",
+        "text": "呉茱萸湯"
+      },
+      {
+        "label_official": "5",
+        "text": "疎経活血湯"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "第1欄の記述はについて、該当するものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問23。第1欄の記述は。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "第1欄の記述は、鎮痛の目的で用いられる漢方処方製剤に関するものである。該当する漢方処方製剤は第2欄のどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "第1欄。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "体力に関わらず使用でき、筋肉の急激な痙攣を伴う痛みのあるもののこむらがえり、筋肉の痙攣、腹痛、腰痛に適すとされる。ただし、症状があるときのみの服用にとどめ、連用は避ける。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "condition-5",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "第2欄。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。芍薬甘草湯。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。当帰四逆加呉茱萸生姜湯。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。釣藤散。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。呉茱萸湯。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-10",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。疎経活血湯。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "第1欄の記述はについて、該当するものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-12",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。芍薬甘草湯です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "芍薬甘草湯は急な筋肉の痙攣を伴う痛みに適し、症状があるときの使用にとどめる。2番当帰四逆加呉茱萸生姜湯は手足の冷えが強い人の腰痛やしもやけなどに用いる。3番釣藤散は中年以降、または高血圧傾向のある人の慢性頭痛などに用いる。4番呉茱萸湯は手足が冷えやすく吐き気を伴う頭痛などに用いる。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "summary-14",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "5番疎経活血湯は関節痛や神経痛、腰痛、筋肉痛に用いる。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "芍薬甘草湯",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "当帰四逆加呉茱萸生姜湯",
+      "error_span": "当帰四逆加呉茱萸生姜湯",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "釣藤散",
+      "error_span": "釣藤散",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "呉茱萸湯",
+      "error_span": "呉茱萸湯",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "疎経活血湯",
+      "error_span": "疎経活血湯",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(2)",
+      "meaning": "番号",
+      "reading": "2番"
+    },
+    {
+      "literal": "(3)",
+      "meaning": "番号",
+      "reading": "3番"
+    },
+    {
+      "literal": "(4)",
+      "meaning": "番号",
+      "reading": "4番"
+    },
+    {
+      "literal": "(5)",
+      "meaning": "番号",
+      "reading": "5番"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "芍薬甘草湯は急な筋肉の痙攣を伴う痛みに適し、症状があるときの使用にとどめる。 （2）当帰四逆加呉茱萸生姜湯は手足の冷えが強い人の腰痛やしもやけなどに用いる。 （3）釣藤散は中年以降、または高血圧傾向のある人の慢性頭痛などに用いる。 （4）呉茱萸湯は手足が冷えやすく吐き気を伴う頭痛などに用いる。",
+      "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ]
+}
