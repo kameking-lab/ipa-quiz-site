@@ -1,0 +1,213 @@
+{
+  "question_id": "ip-2021cbt-am-q12",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2021r03_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2021r03_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "労働者派遣に関する記述a〜cのうち、適切なものだけを全て挙げたものはどれか。\n\na 派遣契約の種類によらず、派遣労働者の選任は派遣先が行う。\nb 派遣労働者であった者を、派遣元との雇用期間が終了後、派遣先が雇用してもよい。\nc 派遣労働者の給与を派遣先が支払う。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "a"
+      },
+      {
+        "label_official": "イ",
+        "text": "a、b"
+      },
+      {
+        "label_official": "ウ",
+        "text": "b"
+      },
+      {
+        "label_official": "エ",
+        "text": "b、c"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "労働者派遣に関する記述a〜cのうち、適切なものだけを全て挙げたものはどれか。",
+    "direction": "correct",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。労働者派遣。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "労働者派遣に関する記述エーからシーのうち、適切なものだけを全て挙げたものはどれか。エー 派遣契約の種類によらず、派遣労働者の選任は派遣先が行う。ビー 派遣労働者であった者を、派遣元との雇用期間が終了後、派遣先が雇用してもよい。シー 派遣労働者の給与を派遣先が支払う。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。エー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。エー、ビー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。ビー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。ビー、シー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "労働者派遣に関する記述エーからシーのうち、適切なものだけを全て挙げたものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ、ビーです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「ビー」という内容でした。派遣では、労働者と雇用関係を結ぶのは派遣元で、就業先での指揮命令を行うのは派遣先です。給与の支払いも派遣元が行うためシーは適切ではありません。派遣先が契約の種類を問わず労働者を選任するというエーも適切ではありません。雇用期間の終了後に派遣先が雇用することは可能なので、ビーだけを選びます。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "b",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "a",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "a、b",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "b、c",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-3"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-3"
+      ],
+      "kind": "compare",
+      "title": "労働者派遣での役割",
+      "rows": [
+        [
+          "派遣元",
+          "雇用契約と給与"
+        ],
+        [
+          "派遣先",
+          "就業先での指揮命令"
+        ],
+        [
+          "派遣終了後",
+          "派遣先が雇用することも可能"
+        ]
+      ]
+    }
+  ]
+}

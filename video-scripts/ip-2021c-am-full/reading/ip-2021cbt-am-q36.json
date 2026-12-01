@@ -1,0 +1,232 @@
+{
+  "question_id": "ip-2021cbt-am-q36",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2021r03_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2021r03_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "開発期間10か月、開発の人件費予算1,000万円のプロジェクトがある。5か月経過した時点で、人件費の実績は600万円であり、成果物は全体の40%が完成していた。このままの生産性で完成まで開発を続けると、人件費の予算超過はいくらになるか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "100万円"
+      },
+      {
+        "label_official": "イ",
+        "text": "200万円"
+      },
+      {
+        "label_official": "ウ",
+        "text": "250万円"
+      },
+      {
+        "label_official": "エ",
+        "text": "500万円"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "開発期間10か月について、当てはまるものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問36。開発期間10か月。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "開発期間10か月、開発の人件費予算1000万円のプロジェクトがある。5か月経過した時点で、人件費の実績は600万円であり、成果物は全体の40パーセントが完成していた。このままの生産性で完成まで開発を続けると、人件費の予算超過はいくらになるか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。100万円。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。200万円。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。250万円。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。500万円。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "開発期間10か月について、当てはまるものはどれですか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ、500万円です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "条件を確認します。10か月。1000万円。5か月。600万円。40パーセント。エは「500万円」という内容でした。全体の40パーセントを完成させるのに600万円を使ったので、同じ生産性で100パーセントを完成させる費用は600わる0.4イコール1500万円です。予算1000万円を引くと超過額は500万円で、エを選びます。経過月数の割合ではなく、費用と完成した成果物の割合を使って見積もる点が重要です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "500万円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "100万円",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-4"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "200万円",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-4"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "250万円",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-4"
+      ],
+      "kind": "calc",
+      "title": "開発期間10か月",
+      "rows": [
+        [
+          "手順1",
+          "600÷0.4＝1,500"
+        ],
+        [
+          "手順2",
+          "予算1,000万円を引くと超過額は500万円で、エを選びます"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        {
+          "label": "条件1",
+          "value": "10か月"
+        },
+        {
+          "label": "条件2",
+          "value": "1,000万円"
+        },
+        {
+          "label": "条件3",
+          "value": "5か月"
+        },
+        {
+          "label": "条件4",
+          "value": "600万円"
+        },
+        {
+          "label": "条件5",
+          "value": "40 %"
+        }
+      ]
+    }
+  ]
+}

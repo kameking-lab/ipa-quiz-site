@@ -1,0 +1,213 @@
+{
+  "question_id": "ip-2021cbt-am-q75",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2021r03_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2021r03_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "情報システムに関する機能a〜dのうち、DBMSに備わるものを全て挙げたものはどれか。\n\na アクセス権管理\nb 障害回復\nc 同時実行制御\nd ファイアウォール",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "a、b、c"
+      },
+      {
+        "label_official": "イ",
+        "text": "a、d"
+      },
+      {
+        "label_official": "ウ",
+        "text": "b、c"
+      },
+      {
+        "label_official": "エ",
+        "text": "c、d"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "情報システムに関する機能a〜dのうち、DBMSに備わるものを全て挙げたものはどれか。",
+    "direction": "correct",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問75。情報システム。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "情報システムに関する機能エーからディーのうち、ディー、ビー、エム、エスに備わるものを全て挙げたものはどれか。エー アクセス権管理。ビー 障害回復。シー 同時実行制御。ディー ファイアウォール。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。エー、ビー、シー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。エー、ディー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。ビー、シー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。シー、ディー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "情報システムに関する機能エーからディーのうち、ディー、ビー、エム、エスに備わるものを全て挙げたものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア、エー、ビー、シーです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「エー、ビー、シー」という内容でした。ディー、ビー、エム、エスは、データにアクセスできる利用者の管理、障害時のデータ回復、複数処理が同時に行われる際の整合性確保を行います。そのためエー、ビー、シーを選ぶアです。ファイアウォールは、通信の許可、遮断などを行う仕組みであり、ここで問うディー、ビー、エム、エスの機能には含めません。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "a、b、c",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "a、d",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "b、c",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "c、d",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1"
+      ],
+      "kind": "term_list",
+      "title": "DBMSの機能",
+      "rows": [
+        [
+          "アクセス権管理",
+          "データの利用を許可"
+        ],
+        [
+          "障害回復",
+          "障害後にデータを戻す"
+        ],
+        [
+          "同時実行制御",
+          "処理が重なっても整合性を保つ"
+        ]
+      ]
+    }
+  ]
+}

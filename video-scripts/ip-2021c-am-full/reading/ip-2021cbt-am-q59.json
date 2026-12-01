@@ -1,0 +1,190 @@
+{
+  "question_id": "ip-2021cbt-am-q59",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2021r03_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2021r03_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "Aさんが、Pさん、Qさん及びRさんの3人に電子メールを送信した。Toの欄にはPさんのメールアドレスを、Ccの欄にはQさんのメールアドレスを、Bccの欄にはRさんのメールアドレスをそれぞれ指定した。電子メールを受け取った3人に関する記述として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "PさんとQさんは、同じ内容のメールがRさんにも送信されていることを知ることができる。"
+      },
+      {
+        "label_official": "イ",
+        "text": "Pさんは、同じ内容のメールがQさんに送信されていることを知ることはできない。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "Qさんは、同じ内容のメールがPさんにも送信されていることを知ることができる。"
+      },
+      {
+        "label_official": "エ",
+        "text": "Rさんは、同じ内容のメールがPさんとQさんに送信されていることを知ることはできない。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "電子メールを受け取った3人について、当てはまるものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問59。電子メールを受け取った3人。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーさんが、ピーさん、キューさん及びアールさんの3人に電子メールを送信した。Toの欄にはピーさんのメールアドレスを、Ccの欄にはキューさんのメールアドレスを、Bccの欄にはアールさんのメールアドレスをそれぞれ指定した。電子メールを受け取った3人に関する記述として、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。ピーさんとキューさんは、同じ内容のメールがアールさんにも送信されていることを知ることができる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ピーさんは、同じ内容のメールがキューさんに送信されていることを知ることはできない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。キューさんは、同じ内容のメールがピーさんにも送信されていることを知ることができる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。アールさんは、同じ内容のメールがピーさんとキューさんに送信されていることを知ることはできない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "電子メールを受け取った3人について、当てはまるものはどれですか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ、キューさんは、同じ内容のメールがピーさんにも送信されていることを知ることができる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「キューさんは、同じ内容のメールがピーさんにも送信されていることを知ることができる」という内容でした。ToとCcに指定された宛先は、受信者から確認できます。一方、Bccの宛先は他の受信者には表示されません。このためキューさんはToのピーさんを確認でき、ウが適切です。ピーさんはCcのキューさんを、Bccで受信したアールさんもToのピーさんとCcのキューさんを確認できます。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "Qさんは、同じ内容のメールがPさんにも送信されていることを知ることができる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "PさんとQさんは、同じ内容のメールがRさんにも送信されていることを知ることができる。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "Pさんは、同じ内容のメールがQさんに送信されていることを知ることはできない。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "Rさんは、同じ内容のメールがPさんとQさんに送信されていることを知ることはできない。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-3"
+    }
+  ]
+}

@@ -1,0 +1,272 @@
+{
+  "question_id": "ip-2021cbt-am-q50",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2021r03_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2021r03_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "自分のデスクにあるPCと共有スペースにあるプリンタの起動を1人で行う。PCとプリンタの起動は図の条件で行い、それぞれの作業・処理は逐次実行する必要がある。自動処理の間は、移動やもう片方の作業を並行して行うことができる。自分のデスクにいる状態でPCの起動を開始し、移動してプリンタを起動した上で自分のデスクに戻り、PCの起動を終了するまでに必要な時間は、最短で何秒か。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "223"
+      },
+      {
+        "label_official": "イ",
+        "text": "256"
+      },
+      {
+        "label_official": "ウ",
+        "text": "286"
+      },
+      {
+        "label_official": "エ",
+        "text": "406"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "作業計画について、当てはまるものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問50。作業計画。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "自分のデスクにあるピー、シーと共有スペースにあるプリンタの起動を1人で行う。ピー、シーとプリンタの起動は図の条件で行い、それぞれの作業、処理は逐次実行する必要がある。自動処理の間は、移動やもう片方の作業を並行して行うことができる。自分のデスクにいる状態でピー、シーの起動を開始し、移動してプリンタを起動した上で自分のデスクに戻り、ピー、シーの起動を終了するまでに必要な時間は、最短で何秒か。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "移動は片道60秒。ピー、シーの起動はエー、電源を入れる3秒、手作業、ビー、ログイン画面起動処理150秒、自動処理、シー、ログイン操作10秒、手作業、ディー、ログイン後のアプリケーション起動処理60秒、自動処理。プリンタの起動はイー、電源を入れる3秒、手作業、エフ、起動処理60秒、自動処理。",
+      "transform_codes": [
+        "figure",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。223。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。256。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。286。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。406。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "作業計画について、当てはまるものはどれですか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア、223です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "条件を確認します。1人。60秒。3秒。150秒。10秒。アは「223」という内容でした。ピー、シーの電源投入に3秒、移動に60秒、プリンタの電源投入に3秒、戻る移動に60秒を使うと126秒です。プリンタの自動起動は戻る間に完了します。ピー、シーのログイン画面は最初の3秒の後150秒で準備できるので、153秒時点でログイン操作を開始できます。10秒の操作と60秒の自動起動を加え、最短は223秒です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "223",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "256",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "286",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "406",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1"
+      ],
+      "kind": "calc",
+      "title": "作業計画",
+      "rows": [
+        [
+          "手順1",
+          "PCの電源投入に3秒"
+        ],
+        [
+          "手順2",
+          "PCのログイン画面は最初の3秒の後150秒で準備できるので"
+        ],
+        [
+          "手順3",
+          "10秒の操作と60秒の自動起動を加え、最短は223秒です"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        {
+          "label": "条件1",
+          "value": "1人"
+        },
+        {
+          "label": "条件2",
+          "value": "60秒"
+        },
+        {
+          "label": "条件3",
+          "value": "3秒"
+        },
+        {
+          "label": "条件4",
+          "value": "150秒"
+        },
+        {
+          "label": "条件5",
+          "value": "10秒"
+        }
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "移動は片道60秒。PCの起動はA：電源を入れる3秒（手作業）、B：ログイン画面起動処理150秒（自動処理）、C：ログイン操作10秒（手作業）、D：ログイン後のアプリケーション起動処理60秒（自動処理）。プリンタの起動はE：電源を入れる3秒（手作業）、F：起動処理60秒（自動処理）",
+      "imageUrls": [
+        "/questions/ip/2021-cbt-qc14/q50-figure.webp"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "/questions/ip/2021-cbt-qc14/q50-figure.webp"
+  ]
+}

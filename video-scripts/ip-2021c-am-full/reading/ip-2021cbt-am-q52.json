@@ -1,0 +1,190 @@
+{
+  "question_id": "ip-2021cbt-am-q52",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2021r03_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2021r03_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "自社の情報システムに関して、BCP（事業継続計画）に基づいて、マネジメントの視点から行う活動a〜dのうち、適切なものだけを全て挙げたものはどれか。\n\na 重要データのバックアップを定期的に取得する。\nb 非常時用の発電機と燃料を確保する。\nc 複数の通信網を確保する。\nd 復旧手順の訓練を実施する。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "a、b、c"
+      },
+      {
+        "label_official": "イ",
+        "text": "a、b、c、d"
+      },
+      {
+        "label_official": "ウ",
+        "text": "a、d"
+      },
+      {
+        "label_official": "エ",
+        "text": "b、c、d"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "自社の情報システムに関してについて、当てはまるものはどれですか。",
+    "direction": "correct",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問52。自社の情報システムに関して。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "自社の情報システムに関して、ビー、シー、ピー、事業継続計画、に基づいて、マネジメントの視点から行う活動エーからディーのうち、適切なものだけを全て挙げたものはどれか。エー 重要データのバックアップを定期的に取得する。ビー 非常時用の発電機と燃料を確保する。シー 複数の通信網を確保する。ディー 復旧手順の訓練を実施する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。エー、ビー、シー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。エー、ビー、シー、ディー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。エー、ディー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。ビー、シー、ディー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "自社の情報システムに関してについて、当てはまるものはどれですか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ、エー、ビー、シー、ディーです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「エー、ビー、シー、ディー」という内容でした。ビー、シー、ピーは、災害や障害などが起きた際に重要な事業を継続、復旧するための計画です。データ、電力、通信の確保はいずれも情報システムの継続に関係します。また、復旧手順を実行できるよう訓練することも必要です。技術設備だけに限定せずエーからディーの全てを選ぶためイです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "a、b、c、d",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "a、b、c",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "a、d",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "b、c、d",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-2"
+    }
+  ]
+}
