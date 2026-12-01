@@ -1,0 +1,262 @@
+{
+  "question_id": "chori-center-2023-annual-gakka-q37",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.gifu.lg.jp/uploaded/attachment/378709.pdf#page=11",
+    "answer_url": "https://www.pref.gifu.lg.jp/uploaded/attachment/378710.pdf#page=1",
+    "law_reference_date": "2023-10-28"
+  },
+  "original": {
+    "prompt": "「大量調理施設衛生管理マニュアル」に基づいた調理従事者の行動に関する記述について、誤っているものを一つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "便所及び風呂等における衛生的な生活環境を確保する。"
+      },
+      {
+        "label_official": "2",
+        "text": "定期的な健康診断及び月に 1 回以上の検便を受ける。"
+      },
+      {
+        "label_official": "3",
+        "text": "便所には、調理作業時に着用する外衣、帽子、履き物のまま入らない。"
+      },
+      {
+        "label_official": "4",
+        "text": "ノロウイルスの無症状病原体保有者であることが判明した場合、徹底した手洗いの励行を行い、調理作業に従事する。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "調理従事者の行動について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問37。調理従事者の行動。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "大量調理施設衛生管理マニュアル、に基づいた調理従事者の行動に関する記述について、誤っているものを一つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。便所及び風呂等における衛生的な生活環境を確保する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。定期的な健康診断及び月に1回以上の検便を受ける。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。便所には、調理作業時に着用する外衣、帽子、履き物のまま入らない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ノロウイルスの無症状病原体保有者であることが判明した場合、徹底した手洗いの励行を行い、調理作業に従事する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "調理従事者の行動について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。ノロウイルスの無症状病原体保有者であることが判明した場合、徹底した手洗いの励行を行い、調理作業に従事する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、ノロウイルスの無症状病原体保有者であることが判明した場合、徹底した手洗いの励行を行い、調理作業に従事する、という内容でした。保有が判明した場合は、保有していないことが確認できるまで食品に直接触れる調理作業を控える。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、便所及び風呂等における衛生的な生活環境を確保する、という内容でした。家庭でも便所や浴室の衛生を確保し、調理従事者への感染を予防します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、定期的な健康診断及び月に1回以上の検便を受ける、という内容でした。健康診断を定期的に行い、検便は月に1回以上受けます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、便所には、調理作業時に着用する外衣、帽子、履き物のまま入らない、という内容でした。トイレでの汚染を調理場へ持ち込まないため、調理専用の衣類などは外してから入る。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "保有が判明した場合は、保有していないことが確認できるまで食品に直接触れる調理作業を控える。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "便所及び風呂等における衛生的な生活環境を確保する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "定期的な健康診断及び月に 1 回以上の検便を受ける。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "便所には、調理作業時に着用する外衣、帽子、履き物のまま入らない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "ノロウイルスの無症状病原体保有者であることが判明した場合、徹底した手洗いの励行を行い、調理作業に従事する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    }
+  ],
+  "title": "問37。調理従事者の行動。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "調理従事者の行動",
+      "rows": [
+        [
+          "4番",
+          "保有していないことが確認できるまで食品に直接触れる調理作業を控える"
+        ],
+        [
+          "1番",
+          "家庭でも便所や浴室の衛生を確保し、調理従事者への感染を予防する"
+        ],
+        [
+          "2番",
+          "健康診断を定期的に行い、検便は月に1回以上受ける"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      },
+      "caption": "調理従事者の行動"
+    }
+  ]
+}

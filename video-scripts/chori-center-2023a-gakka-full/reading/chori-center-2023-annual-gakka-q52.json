@@ -1,0 +1,262 @@
+{
+  "question_id": "chori-center-2023-annual-gakka-q52",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.gifu.lg.jp/uploaded/attachment/378709.pdf#page=15",
+    "answer_url": "https://www.pref.gifu.lg.jp/uploaded/attachment/378710.pdf#page=1",
+    "law_reference_date": "2023-10-28"
+  },
+  "original": {
+    "prompt": "チーズの調理に関する記述について、正しいものを一つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "カッテージチーズは、脱脂乳に酵素（レンネット）を加えて凝固させたものである。"
+      },
+      {
+        "label_official": "2",
+        "text": "ナチュラルチーズ製造時に固形物と分離される液体は、塩水である。"
+      },
+      {
+        "label_official": "3",
+        "text": "チーズ・フォンデュは、硬質チーズを鍋で溶融する時にワイン酢を加える。"
+      },
+      {
+        "label_official": "4",
+        "text": "プロセスチーズは、数種類のナチュラルチーズを加熱溶融し、成形したものである。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "チーズの調理について、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問52。チーズの調理。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "チーズの調理に関する記述について、正しいものを一つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。カッテージチーズは、脱脂乳に酵素、レンネット、を加えて凝固させたものである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ナチュラルチーズ製造時に固形物と分離される液体は、塩水である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。チーズ、フォンデュは、硬質チーズを鍋で溶融する時にワイン酢を加える。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。プロセスチーズは、数種類のナチュラルチーズを加熱溶融し、成形したものである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "チーズの調理について、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。プロセスチーズは、数種類のナチュラルチーズを加熱溶融し、成形したものである。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、プロセスチーズは、数種類のナチュラルチーズを加熱溶融し、成形したものである、という内容でした。ナチュラルチーズを加熱、溶融して乳化し、成形したものがプロセスチーズです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、カッテージチーズは、脱脂乳に酵素、レンネット、を加えて凝固させたものである、という内容でした。凝固とは、液体などが固まることです。カッテージチーズでは、主に乳酸発酵などによる酸凝固で脱脂乳からカードを得る。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、ナチュラルチーズ製造時に固形物と分離される液体は、塩水である、という内容でした。乳を凝固させた際に分離する液体は乳清、ホエー、です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、チーズ、フォンデュは、硬質チーズを鍋で溶融する時にワイン酢を加える、という内容でした。チーズフォンデュの代表的な作り方では白ワインを用い、ワイン酢とは区別します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ナチュラルチーズを加熱、溶融して乳化し、成形したものがプロセスチーズです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "カッテージチーズは、脱脂乳に酵素（レンネット）を加えて凝固させたものである。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ナチュラルチーズ製造時に固形物と分離される液体は、塩水である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "チーズ・フォンデュは、硬質チーズを鍋で溶融する時にワイン酢を加える。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "プロセスチーズは、数種類のナチュラルチーズを加熱溶融し、成形したものである。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    }
+  ],
+  "title": "問52。チーズの調理。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "チーズの調理",
+      "rows": [
+        [
+          "4番",
+          "ナチュラルチーズを加熱・溶融して乳化し、成形したものがプロセスチーズである"
+        ],
+        [
+          "1番",
+          "カッテージチーズでは、主に乳酸発酵などによる酸凝固で脱脂乳からカードを得る"
+        ],
+        [
+          "2番",
+          "乳を凝固させた際に分離する液体は乳清（ホエー）である"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      },
+      "caption": "チーズの調理"
+    }
+  ]
+}
