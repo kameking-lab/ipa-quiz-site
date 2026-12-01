@@ -116,7 +116,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。監査役を辞任した者は、取締役会の同意がなくても、辞任後最初に招集される株主総会に出席して辞任した旨およびその理由を述べることができるです。",
+      "say": "正解はエ。辞任した監査役は、最初の株主総会で辞任とその理由を説明できます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -127,7 +127,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "辞任監査役には辞任後初の株主総会で辞任理由を述べる権利がある。",
+      "say": "エは、辞任後の最初の株主総会で、監査役本人が理由を話せるかという記述です。監査役は会社の取締役の仕事などを点検する人です。株主に事情を直接伝えられるよう、取締役会の同意を求めずに出席できます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -138,7 +138,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、監査役の任期は原則4年で、定款により2年へ短縮できない。",
+      "say": "アは、定款で監査役の任期を二年まで短くする話でした。監査役の任期は原則として選任後四年以内に終わる最後の事業年度の定時総会までです。定款で二年に短くすることはできません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、監査役は子会社の取締役等を兼任できない。",
+      "say": "イは、取締役会が認めれば、監査役が子会社の取締役にもなれるという話でした。監査する側と監査される側を分けるため、兼務は禁止されています。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは、監査役解任は特別決議であり、通常の過半数決議では足りない。",
+      "say": "ウは、監査役を辞めさせるのに、出席者の議決権の過半数でよいとする話でした。監査役の解任には、普通決議より賛成の条件が厳しい特別決議が要ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "辞任監査役には辞任後初の株主総会で辞任理由を述べる権利がある。",
+      "say": "監査役が自分で辞めた場合も、株主に理由を伝えられる仕組みがあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -182,34 +182,65 @@
     {
       "choice_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "監査役の任期は、定款の定めによって選任後２年以内に終了する事業年度のうち最終のものに関する定時株主総会の終結の時までとすることができる。",
-      "error_span": "監査役の任期は、定款の定めによって選任後２年以内に終了する事業年度のうち最終のものに関する定時株主総会の終結の時までとすることができる。",
-      "reason_mode": "brief",
+      "judgement_span": "選任後２年以内",
+      "error_span": "選任後２年以内",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "監査役は、取締役会の同意があれば、子会社の取締役を兼ねることができる。",
-      "error_span": "監査役は、取締役会の同意があれば、子会社の取締役を兼ねることができる。",
-      "reason_mode": "brief",
+      "judgement_span": "子会社の取締役を兼ねる",
+      "error_span": "子会社の取締役を兼ねる",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "監査役を解任する旨の株主総会の決議は、定款の定めがない場合は、議決権の過半数を有する株主が出席し、出席した当該株主の議決権の過半数をもって行う。",
-      "error_span": "監査役を解任する旨の株主総会の決議は、定款の定めがない場合は、議決権の過半数を有する株主が出席し、出席した当該株主の議決権の過半数をもって行う。",
-      "reason_mode": "brief",
+      "judgement_span": "出席した当該株主の議決権の過半数",
+      "error_span": "出席した当該株主の議決権の過半数",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     },
     {
       "choice_label": "エ",
       "verdict": "correct",
-      "judgement_span": "監査役を辞任した者は、取締役会の同意がなくても、辞任後最初に招集される株主総会に出席して辞任した旨およびその理由を述べることができる。",
+      "judgement_span": "辞任後最初に招集される株主総会",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "09-reason",
+        "10-reason",
+        "11-reason",
+        "12-reason"
+      ],
+      "kind": "table",
+      "title": "監査役の独立性に関わるルール",
+      "rows": [
+        [
+          "辞任",
+          "最初の株主総会で理由を説明できる"
+        ],
+        [
+          "任期",
+          "原則は選任後4年を基準"
+        ],
+        [
+          "子会社の取締役",
+          "兼務できない"
+        ],
+        [
+          "解任",
+          "株主総会の特別決議"
+        ]
+      ],
+      "caption": "辞任・任期・兼務・解任"
     }
   ]
 }

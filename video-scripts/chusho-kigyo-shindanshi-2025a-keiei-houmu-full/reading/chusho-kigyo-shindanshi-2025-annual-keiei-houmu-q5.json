@@ -115,7 +115,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。合同会社に新たな社員が加入する場合、定款の変更が必要であるという選択肢です。",
+      "say": "正解はウ。合同会社に新しく社員が加わる場合は、定款を変更します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -126,7 +126,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "新社員の加入には社員を記載する定款を変更する。",
+      "say": "ウは、新しい社員を合同会社に迎える話でした。合同会社の社員は、ここでは従業員ではなく会社の出資者です。定款には社員の情報が載るため、加わるときは変更が必要です。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -137,7 +137,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、法人の業務執行社員が選ぶ職務執行者は自然人であり、別法人を選べない。",
+      "say": "アは、会社である業務執行社員が、別の会社を職務執行者にする話でした。会社に代わって実際に仕事をする職務執行者には、個人を選びます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、合同会社社員の出資は金銭その他の財産に限られ、労務・信用は出資できない。",
+      "say": "イは、働くことや信用そのものを出資にできるという話でした。合同会社の出資は、金銭などの財産で行います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは、合同会社の社員は有限責任であり、業務執行社員も原則有限責任。",
+      "say": "エは、業務を行う社員が、出資額を超えて会社の借金も負うという話でした。合同会社の社員は、出資の範囲で責任を負う有限責任社員です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "新社員の加入には社員を記載する定款を変更する。",
+      "say": "合同会社でいう社員は出資者なので、加入すると会社の定款に変更が生じます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -181,23 +181,23 @@
     {
       "choice_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "合同会社では、法人が業務執行社員である場合に、別の法人を職務執行者として選任することができる。",
-      "error_span": "合同会社では、法人が業務執行社員である場合に、別の法人を職務執行者として選任することができる。",
-      "reason_mode": "brief",
+      "judgement_span": "別の法人を職務執行者",
+      "error_span": "別の法人を職務執行者",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "合同会社では、労務や信用を出資の目的とすることができる。",
-      "error_span": "合同会社では、労務や信用を出資の目的とすることができる。",
-      "reason_mode": "brief",
+      "judgement_span": "労務や信用を出資の目的",
+      "error_span": "労務や信用を出資の目的",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "ウ",
       "verdict": "correct",
-      "judgement_span": "合同会社に新たな社員が加入する場合、定款の変更が必要である。",
+      "judgement_span": "定款の変更が必要",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -205,10 +205,41 @@
     {
       "choice_label": "エ",
       "verdict": "incorrect",
-      "judgement_span": "合同会社の業務執行社員は、無限責任を負う。",
-      "error_span": "合同会社の業務執行社員は、無限責任を負う。",
-      "reason_mode": "brief",
+      "judgement_span": "無限責任を負う",
+      "error_span": "無限責任を負う",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "09-reason",
+        "10-reason",
+        "11-reason",
+        "12-reason"
+      ],
+      "kind": "term_list",
+      "title": "合同会社の社員と役割",
+      "rows": [
+        [
+          "加入",
+          "定款を変更"
+        ],
+        [
+          "出資",
+          "金銭などの財産"
+        ],
+        [
+          "責任",
+          "有限責任"
+        ],
+        [
+          "法人の職務執行者",
+          "実際に仕事をする個人"
+        ]
+      ],
+      "caption": "社員はここでは出資者"
     }
   ]
 }

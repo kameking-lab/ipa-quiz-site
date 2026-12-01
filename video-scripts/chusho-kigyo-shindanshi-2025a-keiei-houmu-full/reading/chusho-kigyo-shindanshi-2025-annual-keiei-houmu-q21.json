@@ -116,7 +116,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。遺言者は、いつでも、遺言の方式に従って、その遺言の全部または一部を撤回することができるです。",
+      "say": "正解はア。遺言者は、決められた方式に従って、いつでも遺言の全部または一部を撤回できます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -127,7 +127,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "遺言者は法定方式を守ればいつでも全部・一部を撤回できる。",
+      "say": "アは、いったん作った遺言を、本人があとで変えたり取り消したりできるかという話でした。遺言は、自分が亡くなった後の財産の引継ぎなどについて意思を残すものです。決められた遺言の方式を守れば、全部でも一部でも撤回できます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -138,7 +138,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、15歳に達した者は遺言でき、18歳まで待つ必要はない。",
+      "say": "イは、遺言できるのは十八歳からとしました。民法では、十五歳に達すれば遺言をすることができます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは、公正証書遺言には2人以上の証人の立会いが必要。",
+      "say": "ウは、公正証書の遺言で証人がいらないという話でした。公証人が作る公正証書遺言には、二人以上の証人の立会いが必要です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは、全文・日付・氏名の自書を要するのは自筆証書遺言で、秘密証書遺言と異なる。",
+      "say": "エは、秘密証書の遺言に、全文などを自分で書くことを求める話でした。全文の自書は、自筆証書による遺言に関係する要件です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "遺言者は法定方式を守ればいつでも全部・一部を撤回できる。",
+      "say": "遺言は、作る方式と、撤回する方式の両方を法律で確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -182,7 +182,7 @@
     {
       "choice_label": "ア",
       "verdict": "correct",
-      "judgement_span": "遺言者は、いつでも、遺言の方式に従って、その遺言の全部または一部を撤回することができる。",
+      "judgement_span": "全部または一部を撤回",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -190,26 +190,53 @@
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "遺言は、18 歳に達しなければできない。",
-      "error_span": "遺言は、18 歳に達しなければできない。",
-      "reason_mode": "brief",
+      "judgement_span": "18 歳に達しなければ",
+      "error_span": "18 歳に達しなければ",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "公正証書によって遺言をする場合、公証人が遺言者の口述を筆記することを要するが、証人の立会いは要しない。",
-      "error_span": "公正証書によって遺言をする場合、公証人が遺言者の口述を筆記することを要するが、証人の立会いは要しない。",
-      "reason_mode": "brief",
+      "judgement_span": "証人の立会いは要しない",
+      "error_span": "証人の立会いは要しない",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
-      "judgement_span": "秘密証書によって遺言をするには、遺言者が、その全文、日付および氏名を自書した上で、押印をしなければならない。",
-      "error_span": "秘密証書によって遺言をするには、遺言者が、その全文、日付および氏名を自書した上で、押印をしなければならない。",
-      "reason_mode": "brief",
+      "judgement_span": "全文、日付および氏名を自書",
+      "error_span": "全文、日付および氏名を自書",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "09-reason",
+        "10-reason",
+        "11-reason",
+        "12-reason"
+      ],
+      "kind": "table",
+      "title": "遺言の主な要件",
+      "rows": [
+        [
+          "撤回",
+          "遺言の方式に従い全部・一部を撤回可"
+        ],
+        [
+          "遺言できる年齢",
+          "15歳以上"
+        ],
+        [
+          "公正証書遺言",
+          "証人2人以上"
+        ]
+      ],
+      "caption": "年齢や証人の条件を混同しない"
     }
   ]
 }

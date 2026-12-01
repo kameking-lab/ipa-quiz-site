@@ -115,7 +115,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。利息付きの金銭消費貸借の貸主は、特約のない限り、借主が元本を受け取った日を含めた利息を請求することができるです。",
+      "say": "正解はエ。利息を付ける貸付けでは、特約がなければ元本を受け取った日を含めて利息を請求できます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -126,7 +126,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "利息付き金銭消費貸借の利息は元本受領日から発生する。",
+      "say": "エは、借りた最初の日から利息を数える話でした。消費貸借は、借りたお金などと同じ種類、質、数を返す契約です。利息付きで別の取り決めがなければ、借主が実際にお金を受け取った日から利息が発生します。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -137,7 +137,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、書面による消費貸借では、交付前に解除できるのは借主であり貸主ではありません。",
+      "say": "アは、書面で契約したあと、渡す前なら貸主が解除できるとしました。法律が渡す前に解除できると定めるのは、受け取る側の借主です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、交付前に当事者の一方が破産手続開始決定を受けると失効し、貸主破産だけを除外しない。",
+      "say": "イは、借主が受け取る前の破産で、貸主だけは契約が残るとしました。貸主か借主のどちらかに破産手続開始決定があれば、契約は効力を失います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは、返還期限前でも借主は返還できるが、貸主の損害賠償が問題となる。",
+      "say": "ウは、予定した期日にしか返せないとしました。借主は期日より前にも返せますが、貸主に損害があれば、賠償が問題になることがあります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "利息付き金銭消費貸借の利息は元本受領日から発生する。",
+      "say": "書面で契約した日と、借主が実際に元本を受け取った日を区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -181,34 +181,61 @@
     {
       "choice_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "書面でする消費貸借の貸主は、借主に目的物を交付するまで、契約を解除することができる。",
-      "error_span": "書面でする消費貸借の貸主は、借主に目的物を交付するまで、契約を解除することができる。",
-      "reason_mode": "brief",
+      "judgement_span": "貸主は、借主に目的物を交付するまで",
+      "error_span": "貸主は、借主に目的物を交付するまで",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "書面でする消費貸借は、借主が貸主から目的物を受け取る前に借主が破産手続開始の決定を受けた場合には、その効力を失うが、借主が貸主から目的物を受け取る前に貸主が破産手続開始の決定を受けた場合には、その効力を失わない。",
-      "error_span": "書面でする消費貸借は、借主が貸主から目的物を受け取る前に借主が破産手続開始の決定を受けた場合には、その効力を失うが、借主が貸主から目的物を受け取る前に貸主が破産手続開始の決定を受けた場合には、その効力を失わない。",
+      "judgement_span": "貸主が破産手続開始の決定を受けた場合には、その効力を失わない",
+      "error_span": "貸主が破産手続開始の決定を受けた場合には、その効力を失わない",
       "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "当事者が返還の時期を定めた場合、借主は、その時期まで返還をすることができない。",
-      "error_span": "当事者が返還の時期を定めた場合、借主は、その時期まで返還をすることができない。",
-      "reason_mode": "brief",
+      "judgement_span": "その時期まで返還をすることができない",
+      "error_span": "その時期まで返還をすることができない",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     },
     {
       "choice_label": "エ",
       "verdict": "correct",
-      "judgement_span": "利息付きの金銭消費貸借の貸主は、特約のない限り、借主が元本を受け取った日を含めた利息を請求することができる。",
+      "judgement_span": "元本を受け取った日を含めた利息",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "09-reason",
+        "10-reason",
+        "11-reason",
+        "12-reason"
+      ],
+      "kind": "timeline",
+      "title": "書面の消費貸借と元本の交付",
+      "rows": [
+        [
+          "元本の交付前",
+          "借主は解除可・一方の破産で失効"
+        ],
+        [
+          "元本の受取日",
+          "特約がなければこの日を含めて利息"
+        ],
+        [
+          "返還時期より前",
+          "早く返すこともできる"
+        ]
+      ],
+      "caption": "利息は実際に受け取った日から"
     }
   ]
 }

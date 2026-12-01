@@ -133,7 +133,7 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。仲裁手続は、日本商事仲裁協会の商事仲裁規則に従って、3名の仲裁人によって、英語で行われるです。",
+      "say": "正解はウ。日本商事仲裁協会の規則で、三名の仲裁人が英語で手続きを行います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -144,7 +144,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "契約条項は、日本法を準拠法とし、日本の東京で日本商事仲裁協会の商事仲裁規則を用いると定めています。仲裁人は3名で、各当事者が1名ずつ選び、その2人が3人目を選びます。手続の言語は英語です。",
+      "say": "ウは、契約が指定した規則、人数、言語を確認する話でした。仲裁は、当事者が選んだ第三者が、争いについて拘束力のある判断をする手続きです。この契約では、日本商事仲裁協会の規則を使い、仲裁人は三人で、手続きは英語です。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -155,7 +155,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、仲裁は調停と異なり、仲裁人が法的拘束力のある判断をする。",
+      "say": "アは、当事者が話し合って合意できなければ不成立になるという話でした。仲裁では、話し合いを手助けするだけでなく、仲裁人が判断を下します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -166,7 +166,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、仲裁判断に通常の控訴は認められず、取消しは限定事由に限られる。",
+      "say": "イは、結果に不満なら通常の裁判のように争い直せるという話でした。仲裁判断を取り消せるのは、法律で決められた限られた事情のときです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -177,7 +177,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは、仲裁地が東京でも規則、言語、準拠法は当然に日本のものへ変更されない。",
+      "say": "エは、場所が東京なら使う言語も日本語になるとしました。場所、規則、言語、契約に適用する法律は、契約の指定をそれぞれ読みます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -188,7 +188,7 @@
       "id": "14-summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "仲裁地、適用する仲裁規則、仲裁人の人数、手続の言語をそれぞれ確認します。",
+      "say": "仲裁地が東京でも、どの規則で何語を使うかは、契約の条項で確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -199,23 +199,23 @@
     {
       "choice_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "仲裁手続は、中立的な第三者である３名の仲裁人によって当事者の話し合いを仲介することで紛争の解決を目指す手続きであり、当事者に紛争の解決に関する合意が成立しない場合には不成立となる。",
-      "error_span": "仲裁手続は、中立的な第三者である３名の仲裁人によって当事者の話し合いを仲介することで紛争の解決を目指す手続きであり、当事者に紛争の解決に関する合意が成立しない場合には不成立となる。",
-      "reason_mode": "brief",
+      "judgement_span": "話し合いを仲介する",
+      "error_span": "話し合いを仲介する",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "仲裁判断は、当事者を法的に拘束するが、判断内容に不服がある場合には原則として裁判所に不服の申立てをすることができる。",
-      "error_span": "仲裁判断は、当事者を法的に拘束するが、判断内容に不服がある場合には原則として裁判所に不服の申立てをすることができる。",
-      "reason_mode": "brief",
+      "judgement_span": "原則として裁判所に不服の申立て",
+      "error_span": "原則として裁判所に不服の申立て",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     },
     {
       "choice_label": "ウ",
       "verdict": "correct",
-      "judgement_span": "仲裁手続は、日本商事仲裁協会の商事仲裁規則に従って、３名の仲裁人によって、英語で行われる。",
+      "judgement_span": "３名の仲裁人によって、英語で",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "10-reason"
@@ -223,10 +223,39 @@
     {
       "choice_label": "エ",
       "verdict": "incorrect",
-      "judgement_span": "仲裁手続は、日本の東京で行われるため、国際商業会議所の商事仲裁規則に従って、契約条項の定めにかかわらず、日本語で行われ、準拠法は日本法となる。",
-      "error_span": "仲裁手続は、日本の東京で行われるため、国際商業会議所の商事仲裁規則に従って、契約条項の定めにかかわらず、日本語で行われ、準拠法は日本法となる。",
-      "reason_mode": "brief",
+      "judgement_span": "契約条項の定めにかかわらず、日本語",
+      "error_span": "契約条項の定めにかかわらず、日本語",
+      "reason_mode": "detailed",
       "covered_by": "13-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "10-reason",
+        "13-reason"
+      ],
+      "kind": "table",
+      "title": "紛争解決条項が指定する事項",
+      "rows": [
+        [
+          "仲裁地",
+          "東京"
+        ],
+        [
+          "仲裁規則",
+          "日本商事仲裁協会の商事仲裁規則"
+        ],
+        [
+          "仲裁人",
+          "3名"
+        ],
+        [
+          "言語",
+          "英語"
+        ]
+      ],
+      "caption": "仲裁地と言語を別々に読む"
     }
   ]
 }

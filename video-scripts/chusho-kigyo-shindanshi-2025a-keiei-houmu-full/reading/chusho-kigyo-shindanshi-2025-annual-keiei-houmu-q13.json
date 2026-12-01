@@ -115,7 +115,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。特許には、輸入特許、改良特許、追加特許などの同盟国の法令によって認められる各種の特許が含まれる旨が、パリ条約に規定されているです。",
+      "say": "正解はウ。パリ条約の特許には、輸入特許、改良特許、追加特許なども含まれます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -126,7 +126,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "パリ条約上の特許には、輸入特許・改良特許・追加特許等も含まれる。",
+      "say": "ウは、条約上の特許に、加盟国で認められるいろいろな種類の特許が含まれるという話でした。パリ条約は、発明や商標などを国をまたいで保護する取り決めです。条約では、各国の法律が認める輸入特許なども特許に含めます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -137,7 +137,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、意匠保護は不実施だけを理由に失われない。",
+      "say": "アは、保護されたデザインを使わないと、意匠の保護が失われるとしました。パリ条約では、不実施などだけを理由に保護は失われません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、実用新案出願を基礎とした意匠出願の優先権主張は条約上認められる。",
+      "say": "イは、実用新案を先に出した日を基に、意匠の優先権を主張することはできないとしました。パリ条約は、この組み合わせでの優先権を認めています。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは、商号はパリ条約上の工業所有権の保護対象に含まれる。",
+      "say": "エは、会社などが事業で使う名前、商号を保護の対象から外しました。商号も、パリ条約の工業所有権の対象に含まれます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "パリ条約上の特許には、輸入特許・改良特許・追加特許等も含まれる。",
+      "say": "パリ条約がいう工業所有権には、各国の法令で認めるさまざまな特許や商号が含まれます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -181,23 +181,23 @@
     {
       "choice_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "意匠の保護は、当該意匠の実施をしないことにより失われる旨が、パリ条約に規定されている。",
-      "error_span": "意匠の保護は、当該意匠の実施をしないことにより失われる旨が、パリ条約に規定されている。",
-      "reason_mode": "brief",
+      "judgement_span": "意匠の実施をしないことにより失われる",
+      "error_span": "意匠の実施をしないことにより失われる",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "実用新案登録出願に基づいて優先権を主張して意匠登録出願をすることは、パリ条約では認められていない。",
-      "error_span": "実用新案登録出願に基づいて優先権を主張して意匠登録出願をすることは、パリ条約では認められていない。",
-      "reason_mode": "brief",
+      "judgement_span": "パリ条約では認められていない",
+      "error_span": "パリ条約では認められていない",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "ウ",
       "verdict": "correct",
-      "judgement_span": "特許には、輸入特許、改良特許、追加特許などの同盟国の法令によって認められる各種の特許が含まれる旨が、パリ条約に規定されている。",
+      "judgement_span": "同盟国の法令によって認められる各種の特許",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -205,10 +205,41 @@
     {
       "choice_label": "エ",
       "verdict": "incorrect",
-      "judgement_span": "パリ条約は、工業所有権の保護の対象として商号を挙げていない。",
-      "error_span": "パリ条約は、工業所有権の保護の対象として商号を挙げていない。",
-      "reason_mode": "brief",
+      "judgement_span": "商号を挙げていない",
+      "error_span": "商号を挙げていない",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "09-reason",
+        "10-reason",
+        "11-reason",
+        "12-reason"
+      ],
+      "kind": "table",
+      "title": "パリ条約の保護対象と扱い",
+      "rows": [
+        [
+          "特許の種類",
+          "輸入・改良・追加などを含む"
+        ],
+        [
+          "意匠",
+          "不実施だけで保護は失われない"
+        ],
+        [
+          "優先権",
+          "実用新案から意匠にも主張できる"
+        ],
+        [
+          "商号",
+          "保護対象に含む"
+        ]
+      ],
+      "caption": "国をまたぐ保護の共通ルール"
     }
   ]
 }

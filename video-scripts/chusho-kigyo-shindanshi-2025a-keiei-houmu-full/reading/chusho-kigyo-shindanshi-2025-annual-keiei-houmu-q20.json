@@ -116,7 +116,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。請負人が仕事を完成しない間は、注文者は、いつでも損害を賠償して契約を解除することができるです。",
+      "say": "正解はア。仕事の完成前なら、注文者は損害を賠償して請負契約を解除できます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -127,7 +127,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "仕事の完成前なら注文者は損害を賠償していつでも解除できる。",
+      "say": "アは、注文した側が仕事の途中で契約を打ち切る話でした。請負は、請負人が仕事を完成させ、注文者が報酬を払う契約です。完成する前なら、注文者は請負人に生じる損害を賠償して解除できます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -138,7 +138,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、1年の通知期間は不適合を知った時から起算し、引渡し時からではない。",
+      "say": "イは、出来上がった物の品質が約束と違ったときに、引渡しから一年で通知を締め切る話でした。原則の起点は、注文者が違いを知った時です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは、注文者破産による解除権は仕事完成前に限られる。",
+      "say": "ウは、注文者が破産すると、完成後でも請負人が契約を解除できるという話でした。この解除が認められるのは、仕事が完成する前です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは、物の引渡しを要する場合の報酬支払は引渡しと同時履行で、仕事完成との同時履行ではありません。",
+      "say": "エは、完成したときと報酬を払うときが同時になるとしました。物を引き渡す契約では、報酬と引渡しが同時履行になります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "仕事の完成前なら注文者は損害を賠償していつでも解除できる。",
+      "say": "請負では、仕事の完成、物の引渡し、不適合を知った時を別々に確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -182,7 +182,7 @@
     {
       "choice_label": "ア",
       "verdict": "correct",
-      "judgement_span": "請負人が仕事を完成しない間は、注文者は、いつでも損害を賠償して契約を解除することができる。",
+      "judgement_span": "いつでも損害を賠償して契約を解除",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -190,26 +190,53 @@
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "請負人が品質に関して契約の内容に適合しない仕事の目的物を注文者に引き渡した場合において、注文者が目的物の引渡しから１年以内にその旨を請負人に通知しないときは、注文者は、その不適合を理由として損害賠償の請求をすることができない。",
-      "error_span": "請負人が品質に関して契約の内容に適合しない仕事の目的物を注文者に引き渡した場合において、注文者が目的物の引渡しから１年以内にその旨を請負人に通知しないときは、注文者は、その不適合を理由として損害賠償の請求をすることができない。",
-      "reason_mode": "brief",
+      "judgement_span": "目的物の引渡しから１年以内",
+      "error_span": "目的物の引渡しから１年以内",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "注文者が破産手続開始の決定を受けた場合、請負人は、仕事の完成後であっても、契約を解除することができる。",
-      "error_span": "注文者が破産手続開始の決定を受けた場合、請負人は、仕事の完成後であっても、契約を解除することができる。",
-      "reason_mode": "brief",
+      "judgement_span": "仕事の完成後であっても",
+      "error_span": "仕事の完成後であっても",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
-      "judgement_span": "物の引渡しを要する請負契約において、仕事の完成と報酬の支払は同時履行の関係に立つ。",
-      "error_span": "物の引渡しを要する請負契約において、仕事の完成と報酬の支払は同時履行の関係に立つ。",
-      "reason_mode": "brief",
+      "judgement_span": "仕事の完成と報酬の支払",
+      "error_span": "仕事の完成と報酬の支払",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "09-reason",
+        "10-reason",
+        "11-reason",
+        "12-reason"
+      ],
+      "kind": "timeline",
+      "title": "請負の完成・引渡し・通知",
+      "rows": [
+        [
+          "完成前",
+          "注文者は損害賠償して解除可"
+        ],
+        [
+          "引渡し",
+          "報酬支払いと同時履行"
+        ],
+        [
+          "不適合を知った時",
+          "原則として通知期間1年の起点"
+        ]
+      ],
+      "caption": "法的な効果がどの時点に生じるか"
     }
   ]
 }

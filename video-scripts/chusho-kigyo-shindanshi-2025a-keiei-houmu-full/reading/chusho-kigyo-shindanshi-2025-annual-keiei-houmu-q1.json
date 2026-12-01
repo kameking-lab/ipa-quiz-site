@@ -116,7 +116,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。非公開会社であり、取締役会設置会社でない会社では、定款に定めることにより、書面による議決権行使または電磁的方法による議決権行使ができることを定めたときを除き、1週間より短い期間を株主総会の招集通知の発送期限とすることができるです。",
+      "say": "正解はエ。条件を満たす会社では、定款で株主総会の招集通知を一週間より短くできます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -127,7 +127,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "非公開・取締役会非設置会社では、書面・電磁的方法の議決権行使を定めない限り、招集通知期間を定款で短縮できる。",
+      "say": "エは、総会を知らせる通知を、一週間より短い期限で出せるかという話でした。非公開会社で取締役会を置かず、書面や電子で投票できる制度を定めない場合です。その条件なら、会社の基本ルールである定款で期限を短くできます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -138,7 +138,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、特別利害関係のある株主も直ちに議決権を失わない。",
+      "say": "アは、その議案に特別の利害がある株主は投票できないとしました。株主総会では、特別の利害があることだけで一律に議決権がなくなるわけではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、議決権の不統一行使は会社法313条により認められる場合がある。",
+      "say": "イは、持っている票をすべて同じ賛否にする話でした。会社法では、たとえば他人のために株式を持つ場合などに、賛否を分けて票を入れることが認められます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは、株主総会の開催場所を本店所在地に限る会社法上の一般原則はない。",
+      "say": "ウは、本店の所在地以外では総会を開けないという話でした。開催地を常に本店所在地に限るという一般ルールはありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "非公開・取締役会非設置会社では、書面・電磁的方法の議決権行使を定めない限り、招集通知期間を定款で短縮できる。",
+      "say": "招集通知を短くできるかは、会社の形、投票方法、定款の三つで判断します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -182,34 +182,56 @@
     {
       "choice_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "株主総会の決議について特別の利害関係を有する株主は、その決議において、いかなる場合も議決権を行使することができない。",
-      "error_span": "株主総会の決議について特別の利害関係を有する株主は、その決議において、いかなる場合も議決権を行使することができない。",
-      "reason_mode": "brief",
+      "judgement_span": "いかなる場合も議決権を行使することができない",
+      "error_span": "いかなる場合も議決権を行使することができない",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "株主は、保有する議決権について、常に統一して行使しなければならない。",
-      "error_span": "株主は、保有する議決権について、常に統一して行使しなければならない。",
-      "reason_mode": "brief",
+      "judgement_span": "常に統一して行使",
+      "error_span": "常に統一して行使",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "非公開会社であり、取締役会設置会社でない会社では、株主総会は、会社の本店の所在地において開催しなければならない。",
-      "error_span": "非公開会社であり、取締役会設置会社でない会社では、株主総会は、会社の本店の所在地において開催しなければならない。",
-      "reason_mode": "brief",
+      "judgement_span": "会社の本店の所在地において開催",
+      "error_span": "会社の本店の所在地において開催",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     },
     {
       "choice_label": "エ",
       "verdict": "correct",
-      "judgement_span": "非公開会社であり、取締役会設置会社でない会社では、定款に定めることにより、書面による議決権行使または電磁的方法による議決権行使ができることを定めたときを除き、１週間より短い期間を株主総会の招集通知の発送期限とすることができる。",
+      "judgement_span": "１週間より短い期間",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "table",
+      "title": "株主総会の招集通知",
+      "rows": [
+        [
+          "会社",
+          "非公開・取締役会なし"
+        ],
+        [
+          "投票方法",
+          "書面・電磁的方法による議決権行使を定めていない"
+        ],
+        [
+          "定款",
+          "1週間より短い期間を定められる"
+        ]
+      ],
+      "caption": "3つの条件を確認"
     }
   ]
 }

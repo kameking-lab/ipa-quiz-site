@@ -118,7 +118,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。空欄エー。屋外の場所空欄ビー。販売です。",
+      "say": "正解はイ。恒常的な設置場所は屋外の場所、例外で問われるのは複製物の販売です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "屋外に恒常的に設置された美術作品は原則利用可能だが、販売目的の複製は除外される。",
+      "say": "イは、屋外にいつも置かれる美術品と、そのコピーを売る場合の組み合わせでした。たとえば屋外に常設された彫刻は、原則として写真に撮るなどの利用ができます。しかし、その複製物の販売だけを目的に複製したり、その複製物を売ったりする場合は例外です。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -140,7 +140,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、設置場所エーは屋外でよいが、除外行為ビーは単なる展示でなく販売目的の複製。",
+      "say": "アは、例外に展示を入れる話でした。問題が引用する条文で問われたのは、複製物の販売を目的にする複製などです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -151,7 +151,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは、公共の施設内は屋外の場所と同じ扱いではない。",
+      "say": "ウは、公共施設の中に常設されたものを対象としました。空欄のエーは、一般に開かれている屋外の場所を指します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -162,7 +162,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは、エーの場所が誤る。",
+      "say": "エは、販売を例外とするところは合っていますが、設置場所を公共施設の内側としました。条文のこの条件は、屋外の場所です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -173,7 +173,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "屋外に恒常的に設置された美術作品は原則利用可能だが、販売目的の複製は除外される。",
+      "say": "屋外に恒常的に設置された美術品でも、複製物の販売などには例外があります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -184,15 +184,15 @@
     {
       "choice_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "Ａ：屋外の場所　　　Ｂ：展示",
-      "error_span": "Ａ：屋外の場所　　　Ｂ：展示",
-      "reason_mode": "brief",
+      "judgement_span": "Ｂ：展示",
+      "error_span": "Ｂ：展示",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "イ",
       "verdict": "correct",
-      "judgement_span": "Ａ：屋外の場所　　　Ｂ：販売",
+      "judgement_span": "Ｂ：販売",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -200,18 +200,41 @@
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "Ａ：公共の施設内　　Ｂ：展示",
-      "error_span": "Ａ：公共の施設内　　Ｂ：展示",
-      "reason_mode": "brief",
+      "judgement_span": "Ａ：公共の施設内",
+      "error_span": "Ａ：公共の施設内",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
-      "judgement_span": "Ａ：公共の施設内　　Ｂ：販売",
-      "error_span": "Ａ：公共の施設内　　Ｂ：販売",
-      "reason_mode": "brief",
+      "judgement_span": "Ａ：公共の施設内",
+      "error_span": "Ａ：公共の施設内",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "09-reason",
+        "10-reason",
+        "11-reason",
+        "12-reason"
+      ],
+      "kind": "compare",
+      "title": "屋外に常設された美術作品",
+      "rows": [
+        [
+          "原則",
+          "屋外に常設された原作品は利用可能"
+        ],
+        [
+          "設問の例外",
+          "専ら複製物の販売を目的とした複製など"
+        ]
+      ],
+      "caption": "著作権法第46条の原則と例外"
     }
   ]
 }

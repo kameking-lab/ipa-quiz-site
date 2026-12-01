@@ -116,7 +116,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。安全性に関わらない品質上の不具合は、製造物責任法に基づく損害賠償責任の根拠となる「欠陥」に当たらないです。",
+      "say": "正解はア。安全性に関係しない品質不良は、製造物責任法でいう欠陥に当たりません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -127,7 +127,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "製造物の欠陥は通常有すべき安全性の欠如で、単なる品質不良と区別する。",
+      "say": "アは、品質が期待どおりでなくても、安全には影響しない場合でした。製造物責任法でいう欠陥は、その製品に普通備わっているべき安全性がないことです。たとえば機能にも安全にも影響しない色むらは、その意味での欠陥には当たりません。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -138,7 +138,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、PL保険への加入義務は同法にない。",
+      "say": "イは、賠償に備える保険への加入が義務だという話でした。製造物責任法には、ピーエル保険に入らなければならないという定めはありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは、部品の保存期間を一律に定める規定は同法にない。",
+      "say": "ウは、補修用などの部品を何年残すかが、この法律で決まっているという話でした。製造物責任法は、欠陥による損害の賠償責任を定める法律です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは、引渡時からの長期期間は原則10年で、5年ではありません。",
+      "say": "エは、製造業者が渡してから五年で請求権が消えるとしました。引渡しを起点とする期間は、原則として十年です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "製造物の欠陥は通常有すべき安全性の欠如で、単なる品質不良と区別する。",
+      "say": "製造物責任法の欠陥を判断するときは、通常備えるべき安全性が欠けているかを確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -182,7 +182,7 @@
     {
       "choice_label": "ア",
       "verdict": "correct",
-      "judgement_span": "安全性に関わらない品質上の不具合は、製造物責任法に基づく損害賠償責任の根拠となる「欠陥」に当たらない。",
+      "judgement_span": "安全性に関わらない品質上の不具合",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -190,26 +190,44 @@
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "製造物責任法には、PL 保険への加入を義務付ける規定がある。",
-      "error_span": "製造物責任法には、PL 保険への加入を義務付ける規定がある。",
-      "reason_mode": "brief",
+      "judgement_span": "PL 保険への加入を義務付ける",
+      "error_span": "PL 保険への加入を義務付ける",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "製造物責任法には、製造物の部品の保存期間に関する規定がある。",
-      "error_span": "製造物責任法には、製造物の部品の保存期間に関する規定がある。",
-      "reason_mode": "brief",
+      "judgement_span": "部品の保存期間に関する規定",
+      "error_span": "部品の保存期間に関する規定",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
-      "judgement_span": "製造物責任法に基づく損害賠償請求権は、製造業者が製造物を引き渡した時から５年を経過したときは、時効によって消滅する。",
-      "error_span": "製造物責任法に基づく損害賠償請求権は、製造業者が製造物を引き渡した時から５年を経過したときは、時効によって消滅する。",
-      "reason_mode": "brief",
+      "judgement_span": "引き渡した時から５年",
+      "error_span": "引き渡した時から５年",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "compare",
+      "title": "製造物責任法でいう欠陥",
+      "rows": [
+        [
+          "欠陥に当たり得る",
+          "製品の安全性が不足"
+        ],
+        [
+          "設問で欠陥に当たらない",
+          "安全に関係しない品質不良"
+        ]
+      ],
+      "caption": "通常備えるべき安全性で判断"
     }
   ]
 }

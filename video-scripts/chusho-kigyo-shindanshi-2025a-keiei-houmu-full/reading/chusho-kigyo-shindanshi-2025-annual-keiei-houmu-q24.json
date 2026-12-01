@@ -116,7 +116,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。通常訴訟において、裁判所は、口頭弁論の終結後も、和解の勧告をすることができるです。",
+      "say": "正解はイ。通常の民事訴訟では、口頭弁論が終わったあとでも裁判所が和解を勧められます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -127,7 +127,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "裁判所は口頭弁論終結後も和解を試みることができる。",
+      "say": "イは、裁判所で双方が主張を述べる手続きが終わってから、和解を勧められるかという話でした。和解は、当事者が条件に合意して争いを終えることです。裁判所は口頭弁論の終結後でも、和解を試みられます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -138,7 +138,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、少額訴訟の上限は60万円であり140万円ではありません。",
+      "say": "アは、少額訴訟の上限を百四十万円としました。少額訴訟で請求できる金銭の上限は、六十万円です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは、特許権侵害の第一審は東京地裁だけでなく大阪地裁にも専属管轄がある。",
+      "say": "ウは、特許権侵害の第一審を東京地裁だけが扱うとしました。この第一審は事件の地域に応じ、東京地裁または大阪地裁が扱います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは、民事調停は原則非公開で行われる。",
+      "say": "エは、話し合いで解決する民事調停を公開の法廷で行うとしました。民事調停は、原則として非公開です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "裁判所は口頭弁論終結後も和解を試みることができる。",
+      "say": "通常訴訟では、裁判での主張が終わったあとも、合意で解決する道があります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -182,15 +182,15 @@
     {
       "choice_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "少額訴訟で請求できる金銭の上限額は、140 万円である。",
-      "error_span": "少額訴訟で請求できる金銭の上限額は、140 万円である。",
-      "reason_mode": "brief",
+      "judgement_span": "140 万円",
+      "error_span": "140 万円",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "イ",
       "verdict": "correct",
-      "judgement_span": "通常訴訟において、裁判所は、口頭弁論の終結後も、和解の勧告をすることができる。",
+      "judgement_span": "口頭弁論の終結後も、和解の勧告",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -198,18 +198,49 @@
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "民事訴訟法上、特許権侵害訴訟の第一審については、東京地方裁判所のみが専属管轄を有すると規定されている。",
-      "error_span": "民事訴訟法上、特許権侵害訴訟の第一審については、東京地方裁判所のみが専属管轄を有すると規定されている。",
-      "reason_mode": "brief",
+      "judgement_span": "東京地方裁判所のみが専属管轄",
+      "error_span": "東京地方裁判所のみが専属管轄",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
-      "judgement_span": "民事調停は、公開の法廷で実施される。",
-      "error_span": "民事調停は、公開の法廷で実施される。",
-      "reason_mode": "brief",
+      "judgement_span": "公開の法廷で実施",
+      "error_span": "公開の法廷で実施",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "09-reason",
+        "10-reason",
+        "11-reason",
+        "12-reason"
+      ],
+      "kind": "table",
+      "title": "裁判所による紛争解決",
+      "rows": [
+        [
+          "通常訴訟の和解",
+          "口頭弁論の終結後も勧告可"
+        ],
+        [
+          "少額訴訟",
+          "60万円以下の金銭請求"
+        ],
+        [
+          "特許権侵害訴訟の第1審",
+          "東京地裁または大阪地裁"
+        ],
+        [
+          "民事調停",
+          "原則非公開"
+        ]
+      ],
+      "caption": "手続きごとの条件"
     }
   ]
 }

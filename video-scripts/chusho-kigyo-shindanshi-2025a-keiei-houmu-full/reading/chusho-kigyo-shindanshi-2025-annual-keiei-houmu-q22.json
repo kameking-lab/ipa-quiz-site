@@ -116,7 +116,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。遺留分侵害額請求権は、裁判外で行使することも可能であるという選択肢です。",
+      "say": "正解はア。遺留分侵害額は、裁判所を通さずに相手へ請求できます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -127,7 +127,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "遺留分侵害額請求は裁判外の意思表示でも行使できる。",
+      "say": "アは、相続で受け取れる最低限の取り分が侵害されたとき、裁判を起こさず請求できるかという話でした。遺留分侵害額請求では、不足分にあたる金銭を相手に求めます。その意思を相手に伝えることで、裁判の外でも行使できます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -138,7 +138,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、1年の短期期間は相続開始と侵害を知った時から起算し、相続開始時から一律ではありません。",
+      "say": "イは、死亡による相続開始から一年が過ぎれば時効になるとしました。一年の起点は、相続が始まったことと、遺留分が侵害されたことを知った時です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは、相続開始後の遺留分放棄には家庭裁判所の許可を要しない。",
+      "say": "ウは、相続が始まったあとに最低限の取り分を放棄するにも、家庭裁判所の許可が要るとしました。この許可が必要なのは、相続が始まる前の放棄です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは、兄弟姉妹には遺留分がない。",
+      "say": "エは、亡くなった人の兄弟姉妹にも最低限の取り分があるという話でした。兄弟姉妹には、この遺留分がありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "遺留分侵害額請求は裁判外の意思表示でも行使できる。",
+      "say": "遺留分の問題では、請求の方法と、期間をいつから数えるかを分けて確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -182,7 +182,7 @@
     {
       "choice_label": "ア",
       "verdict": "correct",
-      "judgement_span": "遺留分侵害額請求権は、裁判外で行使することも可能である。",
+      "judgement_span": "裁判外で行使することも可能",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -190,26 +190,57 @@
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "遺留分侵害額請求権は、相続開始の時から１年以内に行使しなければ、時効によって消滅する。",
-      "error_span": "遺留分侵害額請求権は、相続開始の時から１年以内に行使しなければ、時効によって消滅する。",
-      "reason_mode": "brief",
+      "judgement_span": "相続開始の時から１年以内",
+      "error_span": "相続開始の時から１年以内",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "相続の開始後における遺留分の放棄は、家庭裁判所の許可を受けたときに限り、その効力を生ずる。",
-      "error_span": "相続の開始後における遺留分の放棄は、家庭裁判所の許可を受けたときに限り、その効力を生ずる。",
-      "reason_mode": "brief",
+      "judgement_span": "相続の開始後における遺留分の放棄",
+      "error_span": "相続の開始後における遺留分の放棄",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
-      "judgement_span": "被相続人の兄弟姉妹は、被相続人の相続について遺留分を有する。",
-      "error_span": "被相続人の兄弟姉妹は、被相続人の相続について遺留分を有する。",
-      "reason_mode": "brief",
+      "judgement_span": "被相続人の兄弟姉妹",
+      "error_span": "被相続人の兄弟姉妹",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "09-reason",
+        "10-reason",
+        "11-reason",
+        "12-reason"
+      ],
+      "kind": "table",
+      "title": "遺留分侵害額の請求",
+      "rows": [
+        [
+          "請求方法",
+          "相手への意思表示でも行使できる"
+        ],
+        [
+          "1年の起点",
+          "相続開始と遺留分の侵害を知った時"
+        ],
+        [
+          "相続前の放棄",
+          "家庭裁判所の許可が必要"
+        ],
+        [
+          "兄弟姉妹",
+          "遺留分なし"
+        ]
+      ],
+      "caption": "請求方法・期間・相続人を区別"
     }
   ]
 }

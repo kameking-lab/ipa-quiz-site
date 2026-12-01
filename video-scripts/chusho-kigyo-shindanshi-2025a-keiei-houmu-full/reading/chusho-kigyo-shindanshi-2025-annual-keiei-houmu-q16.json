@@ -122,7 +122,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。空欄エー。3 ビー、誰でも請求することができますです。",
+      "say": "正解はウ。継続して三年以上の不使用なら、誰でも取消しの審判を請求できます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -133,7 +133,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "不使用取消審判では、継続3年以上の不使用が対象で、誰でも請求できる。",
+      "say": "ウは、日本国内で登録商標が三年以上続けて使われていない場合の話でした。商標は会社の商品やサービスを見分ける目印です。商標権者や使用権者のいずれも使っていない場合、誰でも対象の商品などについて、登録を取り消すよう請求できます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -144,7 +144,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、エーは3年であり2年ではありません。",
+      "say": "アは、期間を二年としました。商標法の不使用取消審判では、継続して三年以上の不使用が条件です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -155,7 +155,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、エーは2年でなく3年。",
+      "say": "イは、期間を二年とし、請求できる人を利害関係人に限りました。年数は三年以上で、請求する人にその限定はありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -166,7 +166,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは、エーは正しいが、ビーを利害関係人だけに限定する点が誤り。",
+      "say": "エは、期間を三年とする点は合っていますが、請求者を限定しました。この取消しの審判は誰でも請求できます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -177,7 +177,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "不使用取消審判では、継続3年以上の不使用が対象で、誰でも請求できる。",
+      "say": "不使用取消審判は、継続三年以上の不使用が条件で、請求できる人に制限はありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -188,23 +188,23 @@
     {
       "choice_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "Ａ：２　Ｂ：誰でも請求することができます",
-      "error_span": "Ａ：２　Ｂ：誰でも請求することができます",
-      "reason_mode": "brief",
+      "judgement_span": "Ａ：２",
+      "error_span": "Ａ：２",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "Ａ：２　Ｂ：利害関係人のみが請求することができます",
-      "error_span": "Ａ：２　Ｂ：利害関係人のみが請求することができます",
-      "reason_mode": "brief",
+      "judgement_span": "Ｂ：利害関係人のみ",
+      "error_span": "Ｂ：利害関係人のみ",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "ウ",
       "verdict": "correct",
-      "judgement_span": "Ａ：３　Ｂ：誰でも請求することができます",
+      "judgement_span": "誰でも請求することができます",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -212,10 +212,41 @@
     {
       "choice_label": "エ",
       "verdict": "incorrect",
-      "judgement_span": "Ａ：３　Ｂ：利害関係人のみが請求することができます",
-      "error_span": "Ａ：３　Ｂ：利害関係人のみが請求することができます",
-      "reason_mode": "brief",
+      "judgement_span": "Ｂ：利害関係人のみ",
+      "error_span": "Ｂ：利害関係人のみ",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "09-reason",
+        "10-reason",
+        "11-reason",
+        "12-reason"
+      ],
+      "kind": "table",
+      "title": "登録商標の不使用取消審判",
+      "rows": [
+        [
+          "場所",
+          "日本国内"
+        ],
+        [
+          "期間",
+          "継続して3年以上"
+        ],
+        [
+          "使用の有無",
+          "商標権者・使用権者のいずれも不使用"
+        ],
+        [
+          "請求者",
+          "誰でも請求できる"
+        ]
+      ],
+      "caption": "商標法第50条の条件"
     }
   ]
 }

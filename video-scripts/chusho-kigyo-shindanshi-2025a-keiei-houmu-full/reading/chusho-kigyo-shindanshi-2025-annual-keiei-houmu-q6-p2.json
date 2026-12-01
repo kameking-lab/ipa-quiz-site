@@ -118,7 +118,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。会社分割においても事業譲渡においても、反対株主の株式買取請求権が認められていますです。",
+      "say": "正解はウ。所定の会社分割と重要な事業譲渡では、反対株主に株式の買取請求が認められます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "所定の会社分割と重要な事業譲渡の双方で、反対株主に株式買取請求権が認められる。",
+      "say": "ウは、両方で反対した株主が株を買い取ってもらえるという話でした。組織や事業が大きく変わると、投資先の性質も変わります。会社法は、所定の手続きをした反対株主に、公正な価格での買取りを求める権利を認めます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -140,7 +140,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、重要な事業譲渡にも反対株主の買取請求が認められるため誤り。",
+      "say": "アは、会社分割だけを対象にする話でした。株主総会の承認が必要な重要な事業譲渡でも、所定の反対株主には買取請求が認められます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -151,7 +151,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、会社分割にも反対株主の買取請求が認められるため誤り。",
+      "say": "イは、事業譲渡だけを対象にする話でした。会社分割にも、反対株主の株式買取請求を認める規定があります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -162,7 +162,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは、双方とも一律に否定する点が誤り。",
+      "say": "エは、どちらにも買取請求がないという話でした。組織や事業が変わる場合に、株主が公正な価格で投資を引き揚げられる制度があります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -173,7 +173,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "所定の会社分割と重要な事業譲渡の双方で、反対株主に株式買取請求権が認められる。",
+      "say": "反対株主の買取請求は、会社分割にも、所定の事業譲渡にも規定されています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -184,23 +184,23 @@
     {
       "choice_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "会社分割においては反対株主の株式買取請求権が認められていますが、事業譲渡においては反対株主の株式買取請求権は認められていません",
-      "error_span": "会社分割においては反対株主の株式買取請求権が認められていますが、事業譲渡においては反対株主の株式買取請求権は認められていません",
-      "reason_mode": "brief",
+      "judgement_span": "事業譲渡においては反対株主の株式買取請求権は認められていません",
+      "error_span": "事業譲渡においては反対株主の株式買取請求権は認められていません",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "会社分割においては反対株主の株式買取請求権が認められていませんが、事業譲渡においては反対株主の株式買取請求権は認められています",
-      "error_span": "会社分割においては反対株主の株式買取請求権が認められていませんが、事業譲渡においては反対株主の株式買取請求権は認められています",
-      "reason_mode": "brief",
+      "judgement_span": "会社分割においては反対株主の株式買取請求権が認められていません",
+      "error_span": "会社分割においては反対株主の株式買取請求権が認められていません",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "ウ",
       "verdict": "correct",
-      "judgement_span": "会社分割においても事業譲渡においても、反対株主の株式買取請求権が認められています",
+      "judgement_span": "会社分割においても事業譲渡においても",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -208,10 +208,28 @@
     {
       "choice_label": "エ",
       "verdict": "incorrect",
-      "judgement_span": "会社分割においても事業譲渡においても、反対株主の株式買取請求権が認められていません",
-      "error_span": "会社分割においても事業譲渡においても、反対株主の株式買取請求権が認められていません",
-      "reason_mode": "brief",
+      "judgement_span": "反対株主の株式買取請求権が認められていません",
+      "error_span": "反対株主の株式買取請求権が認められていません",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "table",
+      "title": "反対株主の株式買取請求",
+      "rows": [
+        [
+          "会社分割",
+          "所定の反対株主に認められる"
+        ],
+        [
+          "重要な事業譲渡",
+          "所定の反対株主に認められる"
+        ]
+      ],
+      "caption": "会社法が定める対象と手続きがある"
     }
   ]
 }
