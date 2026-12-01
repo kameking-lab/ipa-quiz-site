@@ -1,0 +1,218 @@
+{
+  "question_id": "chori-kanagawa-2026-annual-gakka-q6",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.kanagawa.jp/documents/5214/r8monndai.pdf#page=3",
+    "answer_url": "https://www.pref.kanagawa.jp/documents/5214/r8kaitou.pdf#page=1",
+    "law_reference_date": "2026-07-12"
+  },
+  "original": {
+    "prompt": "次のうち、水道法に規定されている水道水（飲料水）の水質基準として、誤っているものを1つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "異常な臭味がないこと。ただし、消毒による臭味を除く。"
+      },
+      {
+        "label_official": "2",
+        "text": "外観は、ほとんど無色透明であること。"
+      },
+      {
+        "label_official": "3",
+        "text": "異常な酸性又はアルカリ性を呈しないこと。"
+      },
+      {
+        "label_official": "4",
+        "text": "有機フッ素化合物（PFOS、PFOA）を含まないこと。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "水道法に規定されている水道水、飲料水、の水質基準として、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。飲料水の水質基準。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のうち、水道法に規定されている水道水、飲料水、の水質基準として、誤っているものを1つ選びなさい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。異常な臭味がないこと。ただし、消毒による臭味を除く。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。外観は、ほとんど無色透明であること。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。異常な酸性又はアルカリ性を呈しないこと。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。有機フッ素化合物、ピーフォス、ピーフォア、を含まないこと。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "水道法に規定されている水道水、飲料水、の水質基準として、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。有機フッ素化合物、ピーフォス、ピーフォア、を含まないこと。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "ピーフォスとピーフォアの水質基準は、出題時点では合算で1リットル当たり50ナノグラム以下です。含まないこと、とは定められていません。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。水道法が定める要件には、消毒に由来するものを除き、異常な臭味がないことが含まれる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。水の外観はほとんど無色透明であることが求められる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。水道の水質要件には、異常な酸性やアルカリ性を呈しないことが含まれる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "水質基準では、物質によって不検出を求めるものと、濃度の上限を定めるものがあります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "異常な臭味がないこと。ただし、消毒による臭味を除く。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "外観は、ほとんど無色透明であること。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "異常な酸性又はアルカリ性を呈しないこと。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "有機フッ素化合物（PFOS、PFOA）を含まないこと。",
+      "error_span": "有機フッ素化合物（PFOS、PFOA）を含まないこと。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "PFOS",
+      "meaning": "略号",
+      "reading": "ピーフォス"
+    },
+    {
+      "literal": "PFOA",
+      "meaning": "略号",
+      "reading": "ピーフォア"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "PFOS及びPFOAの合算の水質基準値",
+      "source": "https://www.env.go.jp/water/pfas.html"
+    }
+  ]
+}
