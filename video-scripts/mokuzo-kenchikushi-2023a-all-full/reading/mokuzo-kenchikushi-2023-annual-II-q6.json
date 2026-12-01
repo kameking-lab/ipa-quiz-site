@@ -1,0 +1,300 @@
+{
+  "question_id": "mokuzo-kenchikushi-2023-annual-II-q6",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/mk/mk-mondai/mk-2023-1st-gakka1_2-r.pdf",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/mk/mk-mondai/mk-2023-1st-gokakukijun-r.pdf",
+    "law_reference_date": "2023-01-01"
+  },
+  "original": {
+    "prompt": "木造 2 階建て、延べ面積 150 m²の一戸建て住宅に設ける 1 階から 2 階に通ずる屋内階段に関する次の記述のうち、建築基準法に適合しないものはどれか。ただし、国土交通大臣が定める構造方法は考慮しないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "階段の高さが 4 mであったので、踊場を設けなかった。"
+      },
+      {
+        "label_official": "2",
+        "text": "幅 11 cmの手すりが設けられた階段の幅は、手すりの幅の 10 cm分をないものとみなして算定した。"
+      },
+      {
+        "label_official": "3",
+        "text": "階段の蹴上げの寸法を 23 cmとした。"
+      },
+      {
+        "label_official": "4",
+        "text": "回り階段の部分における踏面の寸法を、踏面の狭い方の端から 30 cmの位置において 16 cmとした。"
+      },
+      {
+        "label_official": "5",
+        "text": "階段の両側に側壁を設けたので、手すりを設けなかった。"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "住宅階段について、適合しないものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q31.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問31。住宅階段。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q31.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "木造 2 階建て、延べ面積 150 平方メートルの一戸建て住宅に設ける 1 階から 2 階に通ずる屋内階段に関する次の記述のうち、建築基準法に適合しないものはどれか。ただし、国土交通大臣が定める構造方法は考慮しないものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q31.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。階段の高さが 4メートルであったので、踊場を設けなかった。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q31.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。幅 11センチメートルの手すりが設けられた階段の幅は、手すりの幅の 10センチメートル分をないものとみなして算定した。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q31.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。階段の蹴上げの寸法を 23センチメートルとした。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q31.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。回り階段の部分における踏面の寸法を、踏面の狭い方の端から 30センチメートルの位置において 16センチメートルとした。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q31.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。階段の両側に側壁を設けたので、手すりを設けなかった。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q31.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "住宅階段について、適合しないものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q31.09",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。階段の両側に側壁を設けたので、手すりを設けなかったです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q31.10",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、「階段の両側に側壁を設けたので、手すりを設けなかった」という内容でした。公式正答は5、オ。施行令第25条は階段に手すりを設けることを原則とする。両側に側壁があっても、この義務に代わるものではありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q31.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「階段の高さが 4メートルであったので、踊場を設けなかった」という内容でした。この区分で踊場が必要になるのは高さ4メートルを超える場合。ちょうど4メートルならこの規定では設置を要しません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q31.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「幅 11センチメートルの手すりが設けられた階段の幅は、手すりの幅の 10センチメートル分をないものとみなして算定した」という内容でした。階段の幅を算定するときは、手すりの幅のうち10センチメートルまでをないものとみなせる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q31.13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「階段の蹴上げの寸法を 23センチメートルとした」という内容でした。住宅の専用階段の蹴上げは23センチメートル以下とできる。設問の寸法は上限以下。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q31.14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「回り階段の部分における踏面の寸法を、踏面の狭い方の端から 30センチメートルの位置において 16センチメートルとした」という内容でした。回り階段の踏面は狭い端から30センチメートルの位置で測る。住宅の専用階段では15センチメートル以上で、16センチメートルは基準を満たす。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q31.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "両側に側壁があっても、この義務に代わるものではありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "階段の高さが 4 mであったので、踊場を設けなかった。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q31.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "幅 11 cmの手すりが設けられた階段の幅は、手すりの幅の 10 cm分をないものとみなして算定した。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q31.12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "階段の蹴上げの寸法を 23 cmとした。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q31.13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "回り階段の部分における踏面の寸法を、踏面の狭い方の端から 30 cmの位置において 16 cmとした。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q31.14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "階段の両側に側壁を設けたので、手すりを設けなかった。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q31.10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q31.10",
+        "q31.15"
+      ],
+      "kind": "table",
+      "title": "住宅階段",
+      "rows": [
+        [
+          "判定",
+          "5番"
+        ],
+        [
+          "根拠",
+          "公式正答は5（オ）"
+        ],
+        [
+          "条件",
+          "施行令第25条は階段に手すりを設けることを原則とする"
+        ]
+      ],
+      "caption": "住宅階段の判断材料"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m²",
+      "meaning": "面積・体積を含む単位",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": "m",
+      "meaning": "数値の単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "cm",
+      "meaning": "数値の単位",
+      "reading": "センチメートル"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "住宅階段の解説根拠",
+      "source": "https://laws.e-gov.go.jp/law/325CO0000000338/325CO0000000338_20221216_504CO0000000381#Mp-At_23"
+    },
+    {
+      "claim": "住宅階段の解説根拠",
+      "source": "https://laws.e-gov.go.jp/law/325CO0000000338/325CO0000000338_20221216_504CO0000000381#Mp-At_24"
+    },
+    {
+      "claim": "住宅階段の解説根拠",
+      "source": "https://laws.e-gov.go.jp/law/325CO0000000338/325CO0000000338_20221216_504CO0000000381#Mp-At_25"
+    }
+  ]
+}

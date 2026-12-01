@@ -1,0 +1,290 @@
+{
+  "question_id": "mokuzo-kenchikushi-2023-annual-II-q14",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/mk/mk-mondai/mk-2023-1st-gakka1_2-r.pdf",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/mk/mk-mondai/mk-2023-1st-gokakukijun-r.pdf",
+    "law_reference_date": "2023-01-01"
+  },
+  "original": {
+    "prompt": "用途地域内の建築物の制限に関する次の記述のうち、建築基準法上、誤っているものはどれか。ただし、特定行政庁の許可は受けないものとし、用途地域以外の地域、地区等は考慮しないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "第一種低層住居専用地域内においては、平家建て、延べ面積 300 m²の保育所を新築することができる。"
+      },
+      {
+        "label_official": "2",
+        "text": "第一種中高層住居専用地域内においては、2 階建て、延べ面積 250 m²のカラオケボックスを新築することができる。"
+      },
+      {
+        "label_official": "3",
+        "text": "第一種住居地域内においては、平家建て、延べ面積 200 m²の倉庫業を営む倉庫を新築することができない。"
+      },
+      {
+        "label_official": "4",
+        "text": "準住居地域内においては、平家建て、延べ面積 300 m²の映画館（客席部分の床面積の合計が 150 m²のもの）を新築することができる。"
+      },
+      {
+        "label_official": "5",
+        "text": "近隣商業地域内においては、出力の合計が 0.75 kWを超える原動機を使用する塗料の吹付を営む工場を新築することができない。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "用途地域内の建築物の制限について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q39.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問39。用途地域内の建築物の制限。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q39.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "用途地域内の建築物の制限に関する次の記述のうち、建築基準法上、誤っているものはどれか。ただし、特定行政庁の許可は受けないものとし、用途地域以外の地域、地区等は考慮しないものとする。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q39.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。第一種低層住居専用地域内においては、平家建て、延べ面積 300 平方メートルの保育所を新築することができる。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q39.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。第一種中高層住居専用地域内においては、2 階建て、延べ面積 250 平方メートルのカラオケボックスを新築することができる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q39.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。第一種住居地域内においては、平家建て、延べ面積 200 平方メートルの倉庫業を営む倉庫を新築することができない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q39.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。準住居地域内においては、平家建て、延べ面積 300 平方メートルの映画館、客席部分の床面積の合計が 150 平方メートルのもの、を新築することができる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q39.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。近隣商業地域内においては、出力の合計が 0.75キロワットを超える原動機を使用する塗料の吹付を営む工場を新築することができない。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q39.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "用途地域内の建築物の制限について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q39.09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。「第一種中高層住居専用地域内においては、2 階建て、延べ面積 250 平方メートルのカラオケボックスを新築することができる」です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q39.10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「第一種中高層住居専用地域内においては、2 階建て、延べ面積 250 平方メートルのカラオケボックスを新築することができる」という内容でした。公式正答は2、イ。第一種中高層住居専用地域でカラオケボックスは許容用途に入らありません。店舗の一般的な規模条件だけでは建築できありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q39.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「第一種低層住居専用地域内においては、平家建て、延べ面積 300 平方メートルの保育所を新築することができる」という内容でした。第一種低層住居専用地域でも保育所は別表第二が許容する用途に含まれる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q39.12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「第一種住居地域内においては、平家建て、延べ面積 200 平方メートルの倉庫業を営む倉庫を新築することができない」という内容でした。第一種住居地域では、倉庫業を営む倉庫の建築は制限される。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q39.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「準住居地域内においては、平家建て、延べ面積 300 平方メートルの映画館、客席部分の床面積の合計が 150 平方メートルのもの、を新築することができる」という内容でした。準住居地域では映画館の客席部分の床面積の合計が200 平方メートル未満のものは所定の条件に含まれ、150 平方メートルはこれを満たす。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q39.14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、「近隣商業地域内においては、出力の合計が 0.75キロワットを超える原動機を使用する塗料の吹付を営む工場を新築することができない」という内容でした。近隣商業地域では、規定の原動機出力を超えて塗料の吹付けを行う工場は建築できありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q39.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "店舗の一般的な規模条件だけでは建築できありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "第一種低層住居専用地域内においては、平家建て、延べ面積 300 m²の保育所を新築することができる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q39.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "第一種中高層住居専用地域内においては、2 階建て、延べ面積 250 m²のカラオケボックスを新築することができる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q39.10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "第一種住居地域内においては、平家建て、延べ面積 200 m²の倉庫業を営む倉庫を新築することができない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q39.12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "準住居地域内においては、平家建て、延べ面積 300 m²の映画館（客席部分の床面積の合計が 150 m²のもの）を新築することができる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q39.13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "近隣商業地域内においては、出力の合計が 0.75 kWを超える原動機を使用する塗料の吹付を営む工場を新築することができない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q39.14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q39.10",
+        "q39.15"
+      ],
+      "kind": "table",
+      "title": "用途地域内の建築物の制限",
+      "rows": [
+        [
+          "判定",
+          "2番"
+        ],
+        [
+          "根拠",
+          "公式正答は2（イ）"
+        ],
+        [
+          "条件",
+          "店舗の一般的な規模条件だけでは建築できありません"
+        ]
+      ],
+      "caption": "用途地域内の建築物の制限の判断材料"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m²",
+      "meaning": "面積・体積を含む単位",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": "kW",
+      "meaning": "数値の単位",
+      "reading": "キロワット"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "用途地域内の建築物の制限の解説根拠",
+      "source": "https://laws.e-gov.go.jp/law/325AC0000000201/325AC0000000201_20220820_504AC0000000044#Mp-At_48"
+    },
+    {
+      "claim": "用途地域内の建築物の制限の解説根拠",
+      "source": "https://laws.e-gov.go.jp/law/325AC0000000201/325AC0000000201_20220820_504AC0000000044#AppdxTable_2"
+    }
+  ]
+}
