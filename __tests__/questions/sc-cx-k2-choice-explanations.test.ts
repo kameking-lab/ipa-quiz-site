@@ -127,17 +127,15 @@ describe("SC cx-k2 choice explanations", () => {
     }
   });
 
-  it("covers the previously unexplained questions except the remaining documented skips", () => {
+  it("covers the remaining unexplained questions from 2019 through 2025", () => {
     const targets = [...original.values()].filter(q =>
       q.year >= 2019 && q.year <= 2025 && q.session === "am2"
       && q.type === "multiple-choice" && Object.keys(q.choices ?? {}).length === 4
       && !q.choiceExplanations && !(q.id in existingOverlay),
     );
-    expect(targets).toHaveLength(219);
+    expect(targets).toHaveLength(218);
     expect(Object.keys(overlay).filter(id => original.get(id)!.year >= 2019)).toHaveLength(218);
-    expect(targets.filter(q => !(q.id in overlay)).map(q => q.id).sort()).toEqual([
-      "sc-2019a-am2-q22", // State diagram and device specification.
-    ]);
+    expect(targets.filter(q => !(q.id in overlay)).map(q => q.id)).toEqual([]);
   });
 
   it("adds four substantive reasons without replacing existing explanations or answers", () => {
