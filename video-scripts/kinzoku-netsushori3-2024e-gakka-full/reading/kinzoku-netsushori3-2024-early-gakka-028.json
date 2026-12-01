@@ -1,0 +1,175 @@
+{
+  "question_id": "kinzoku-netsushori3-2024-early-gakka-028",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-1-D04-%E9%87%91%E5%B1%9E%E7%86%B1%E5%87%A6%E7%90%86%EF%BC%88%E4%B8%80%E8%88%AC%E7%86%B1%E5%87%A6%E7%90%86%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-1-D04-%E9%87%91%E5%B1%9E%E7%86%B1%E5%87%A6%E7%90%86%EF%BC%88%E4%B8%80%E8%88%AC%E7%86%B1%E5%87%A6%E7%90%86%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "焼むらの原因の一つとして、焼入冷却剤の流速、流量等の不適正が挙げられる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "この記述は正しいですか、誤りですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q28.t",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問28。冷却剤と焼むら。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q28.p",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "焼むらの原因の一つとして、焼入冷却剤の流速、流量等の不適正が挙げられる。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q28.o1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる、正しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q28.o2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ、誤り。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q28.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいですか、誤りですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q28.a",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる。正しい。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q28.basis",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "焼むらは、焼入れした同じ部品の中で、硬さにばらつきができることです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q28.r1",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "まる。判定する記述は、焼むらの原因の一つとして、焼入冷却剤の流速、流量等の不適正が挙げられる。 冷却剤の流れが偏ると、場所によって冷却速度が異なります。その結果、硬さや組織にむらが生じます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q28.s",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "均一に冷やすための流れの管理が重要です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "焼むらの原因の一つとして、焼入冷却剤の流速、流量等の不適正が挙げられる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q28.r1"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "焼むらの原因の一つとして、焼入冷却剤の流速、流量等の不適正が挙げられる。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q28.r1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "数値・単位・記号の読み",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "数値・単位・記号の読み",
+      "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q28.basis",
+        "q28.r1"
+      ],
+      "kind": "table",
+      "title": "冷却剤と焼むら",
+      "rows": [
+        [
+          "用語",
+          "焼むらは、焼入れした同じ部品の中で、硬さにばらつきができること"
+        ],
+        [
+          "判断のポイント",
+          "冷却剤の流れが偏ると、場所によって冷却速度が異なります"
+        ]
+      ],
+      "active": {
+        "q28.basis": 0,
+        "q28.r1": 1
+      }
+    }
+  ]
+}
