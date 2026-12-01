@@ -1,0 +1,286 @@
+{
+  "question_id": "hoshasen-2-2026-seibutsu-q9",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.nustec.or.jp/syunin/pdf/R08_2_butsurikagakuseibutsu.pdf",
+    "answer_url": "https://www.nustec.or.jp/syunin/pdf/R08_2seitou.pdf"
+  },
+  "original": {
+    "prompt": "RBEとOERに関する次の記述のうち、正しいものの組合せはどれか。\nA RBEとは「ある効果を得るのに必要な基準放射線の吸収線量」を「同じ効果を得るのに必要な放射線の吸収線量」で割った値である。\nB OERとは「酸素存在下である効果を得るのに必要な吸収線量」を「無酸素下で同じ効果を得るのに必要な吸収線量」で割った値である。\nC 低LET放射線（1 keV・μm⁻¹）と比較して、高LET放射線（100 keV・μm⁻¹）は、細胞致死効果についてのRBEが大きい。\nD 低LET放射線（1 keV・μm⁻¹）と比較して、高LET放射線（100 keV・μm⁻¹）は、細胞致死効果についてのOERが大きい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "AとC"
+      },
+      {
+        "label_official": "2",
+        "text": "AとD"
+      },
+      {
+        "label_official": "3",
+        "text": "BとC"
+      },
+      {
+        "label_official": "4",
+        "text": "BとD"
+      },
+      {
+        "label_official": "5",
+        "text": "CとD"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "アールビーイーとオーイーアールについて、正しい組合せを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。アールビーイーとオーイーアール。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アールビーイーとオーイーアールに関する次の記述のうち、正しいものの組合せはどれか。記述エー。アールビーイーとはある効果を得るのに必要な基準放射線の吸収線量を同じ効果を得るのに必要な放射線の吸収線量で割った値である。記述ビー。オーイーアールとは酸素存在下である効果を得るのに必要な吸収線量を無酸素下で同じ効果を得るのに必要な吸収線量で割った値である。記述シー。低エルイーティー放射線、一 キロ電子ボルト毎マイクロメートル、と比較して、高エルイーティー放射線、百 キロ電子ボルト毎マイクロメートル、は、細胞致死効果についてのアールビーイーが大きい。記述ディー。低エルイーティー放射線、一 キロ電子ボルト毎マイクロメートル、と比較して、高エルイーティー放射線、百 キロ電子ボルト毎マイクロメートル、は、細胞致死効果についてのオーイーアールが大きい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番。エーとシー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番。エーとディー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番。ビーとシー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番。ビーとディー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "五番。シーとディー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "アールビーイーとオーイーアールについて、正しい組合せを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "9",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は一番。エーとシーです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "同じ効果を得るのに必要な基準放射線の線量を、試験する放射線の線量で割ったのがアールビーイーです。オーイーアールでは、無酸素の場合の線量を、酸素がある場合の線量で割ります。設問の線エネルギー付与の比較では、高い方で細胞致死効果のアールビーイーが大きくなります。酸素への依存は弱くなります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "11",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "効果をそろえて、どの条件の線量を分子にするか確かめます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "AとC",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "AとD",
+      "error_span": "AとD",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "BとC",
+      "error_span": "BとC",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "BとD",
+      "error_span": "BとD",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "CとD",
+      "error_span": "CとD",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "keV・μm⁻¹",
+      "meaning": "長さ当たりのエネルギー",
+      "reading": "キロ電子ボルト毎マイクロメートル"
+    },
+    {
+      "literal": "RBE",
+      "meaning": "生物学的効果比の略号",
+      "reading": "アールビーイー"
+    },
+    {
+      "literal": "OER",
+      "meaning": "酸素増感比の略号",
+      "reading": "オーイーアール"
+    },
+    {
+      "literal": "LET",
+      "meaning": "線エネルギー付与の略号",
+      "reading": "エルイーティー"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字の記号または略号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字の記号または略号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字の記号または略号",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "英字の記号または略号",
+      "reading": "ディー"
+    },
+    {
+      "literal": "1",
+      "meaning": "公式選択肢のラベル",
+      "reading": "一番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式選択肢のラベル",
+      "reading": "二番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式選択肢のラベル",
+      "reading": "三番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式選択肢のラベル",
+      "reading": "四番"
+    },
+    {
+      "literal": "5",
+      "meaning": "公式選択肢のラベル",
+      "reading": "五番"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "解説中の用語、数値または測定法。",
+      "source": "https://www.env.go.jp/chemi/rhm/current/03index.html"
+    },
+    {
+      "claim": "解説中の用語、数値または測定法。",
+      "source": "https://www.qst.go.jp/uploaded/attachment/2906.pdf"
+    }
+  ]
+}
