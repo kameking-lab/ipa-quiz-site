@@ -1,0 +1,262 @@
+{
+  "question_id": "chori-ehime-2023-annual-gakka-q33",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.ehime.jp/uploaded/attachment/104177.pdf#page=10",
+    "answer_url": "https://www.pref.ehime.jp/uploaded/attachment/104182.pdf#page=1",
+    "law_reference_date": "2023-08-30"
+  },
+  "original": {
+    "prompt": "次の寄生虫と感染源となる食品の組み合わせのうち、適切でないものを1つ選びなさい。≪寄生虫≫ ≪感染源≫",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "トキソプラズマ ― 豚肉"
+      },
+      {
+        "label_official": "2",
+        "text": "クドア・セプテンプンクタータ ― 牛肉"
+      },
+      {
+        "label_official": "3",
+        "text": "アニサキス ― イカ・サバ"
+      },
+      {
+        "label_official": "4",
+        "text": "サルコシスティス ― 馬肉"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "寄生虫と感染源について、適切でない組み合わせを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問33。寄生虫と感染源。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の寄生虫と感染源となる食品の組み合わせのうち、適切でないものを1つ選びなさい。寄生虫。感染源。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。トキソプラズマ、組み合わせは、豚肉。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。クドア、セプテンプンクタータ、組み合わせは、牛肉。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。アニサキス、組み合わせは、イカ、サバ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。サルコシスティス、組み合わせは、馬肉。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "寄生虫と感染源について、適切でない組み合わせを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。クドア、セプテンプンクタータ、組み合わせは、牛肉。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、クドア、セプテンプンクタータ、組み合わせは、牛肉、という内容でした。クドア、セプテンプンクタータ食中毒の代表的な原因食品は生のヒラメです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、トキソプラズマ、組み合わせは、豚肉、という内容でした。十分に加熱していない豚肉などを食べることはトキソプラズマの感染経路の一つです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、アニサキス、組み合わせは、イカ、サバ、という内容でした。イカやサバにはアニサキスの幼虫が寄生することがあります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、サルコシスティス、組み合わせは、馬肉、という内容でした。馬肉に寄生するサルコシスティス、フェアリーで食中毒が起こることがあります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "クドア、セプテンプンクタータ食中毒の代表的な原因食品は生のヒラメです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "トキソプラズマ ― 豚肉",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "クドア・セプテンプンクタータ ― 牛肉",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "アニサキス ― イカ・サバ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "サルコシスティス ― 馬肉",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "title": "問33。寄生虫と感染源。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "寄生虫と感染源",
+      "rows": [
+        [
+          "2番",
+          "クドア・セプテンプンクタータ食中毒の代表的な原因食品は生のヒラメである"
+        ],
+        [
+          "1番",
+          "十分に加熱していない豚肉などを食べることはトキソプラズマの感染経路の1つである"
+        ],
+        [
+          "3番",
+          "イカやサバにはアニサキスの幼虫が寄生することがある"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      },
+      "caption": "寄生虫と感染源"
+    }
+  ]
+}

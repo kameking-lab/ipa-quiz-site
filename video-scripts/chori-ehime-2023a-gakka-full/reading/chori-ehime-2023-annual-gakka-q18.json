@@ -1,0 +1,284 @@
+{
+  "question_id": "chori-ehime-2023-annual-gakka-q18",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.ehime.jp/uploaded/attachment/104177.pdf#page=6",
+    "answer_url": "https://www.pref.ehime.jp/uploaded/attachment/104182.pdf#page=1",
+    "law_reference_date": "2023-08-30"
+  },
+  "original": {
+    "prompt": "脂質に関する次の記述のうち、適切でないものを1つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "脂質はエネルギー源として優れており、1ｇで9kcal のエネルギーをもつ。"
+      },
+      {
+        "label_official": "2",
+        "text": "脂溶性ビタミンの吸収を促進する作用がある。"
+      },
+      {
+        "label_official": "3",
+        "text": "日本人の食事摂取基準（2020 年版）では、脂質の摂取目標量を、1 歳以上すべての年齢で総エネルギーの20～30％としている。"
+      },
+      {
+        "label_official": "4",
+        "text": "バターに多く含まれるエイコサペンタエン酸（ＥＰＡ）とドコサヘキサエン酸（ＤＨＡ）は、血中のＬＤＬコレステロールを上昇させる作用がある。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "脂質について、適切でないものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。脂質。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "脂質に関する次の記述のうち、適切でないものを1つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。脂質はエネルギー源として優れており、1グラムで9キロカロリー、のエネルギーをもつ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。脂溶性ビタミンの吸収を促進する作用がある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。日本人の食事摂取基準、2020年版、では、脂質の摂取目標量を、1歳以上すべての年齢で総エネルギーの20から30パーセントとしている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。バターに多く含まれるエイコサペンタエン酸、イーピーエー、とドコサヘキサエン酸、ディーエイチエー、は、血中のエルディーエルコレステロールを上昇させる作用がある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "脂質について、適切でないものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。血中のエルディーエルコレステロールを上昇させる作用がある。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、バターに多く含まれるエイコサペンタエン酸、イーピーエー、とドコサヘキサエン酸、ディーエイチエー、は、血中のエルディーエルコレステロールを上昇させる作用がある、という内容でした。イーピーエーとディーエイチエーは主に魚油に多く、バターが代表的な供給源ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、脂質はエネルギー源として優れており、1グラムで9キロカロリー、のエネルギーをもつ、という内容でした。脂質は1グラム当たり約9キロカロリーを供給します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、脂溶性ビタミンの吸収を促進する作用がある、という内容でした。脂溶性とは、油に溶けやすい性質です。脂質とともに摂ることで、ビタミンエーやディーなどの脂溶性ビタミンを吸収しやすくなります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、脂質の摂取目標量を、1歳以上すべての年齢で総エネルギーの20から30パーセントとしている、という内容でした。2020年版の脂質の目標量は、1歳以上で総エネルギーの20から30パーセントです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "イーピーエーとディーエイチエーは主に魚油に多く、バターが代表的な供給源ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "脂質はエネルギー源として優れており、1ｇで9kcal のエネルギーをもつ。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "脂溶性ビタミンの吸収を促進する作用がある。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "日本人の食事摂取基準（2020 年版）では、脂質の摂取目標量を、1 歳以上すべての年齢で総エネルギーの20～30％としている。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "バターに多く含まれるエイコサペンタエン酸（ＥＰＡ）とドコサヘキサエン酸（ＤＨＡ）は、血中のＬＤＬコレステロールを上昇させる作用がある。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    }
+  ],
+  "title": "問18。脂質。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "脂質",
+      "rows": [
+        [
+          "4番",
+          "EPAとDHAは主に魚油に多く、バターが代表的な供給源ではない"
+        ],
+        [
+          "1番",
+          "脂質は1 g当たり約9 kcalを供給する"
+        ],
+        [
+          "2番",
+          "脂質とともに摂ることで、ビタミンAやDなどの脂溶性ビタミンを吸収しやすくなる"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      },
+      "caption": "脂質"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "％",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "～",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "から"
+    },
+    {
+      "literal": "g",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "グラム"
+    },
+    {
+      "literal": "kcal",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "キロカロリー"
+    }
+  ]
+}
