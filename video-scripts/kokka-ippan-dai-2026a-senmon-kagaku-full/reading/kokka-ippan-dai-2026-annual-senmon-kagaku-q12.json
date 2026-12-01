@@ -1,0 +1,256 @@
+{
+  "question_id": "kokka-ippan-dai-2026-annual-senmon-kagaku-q12",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018482.pdf#page=10",
+    "answer_url": "https://www.jinji.go.jp/content/000018482.pdf#page=36"
+  },
+  "original": {
+    "prompt": "図のように温度T_cの低温熱源から温度T_hの高温シンクへq_cの熱を移すとき、追加した仕事wと輸送された熱エネルギーq_cの比q_c/wの最大値として最も妥当なのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "T_c/(T_h−T_c)"
+      },
+      {
+        "label_official": "2",
+        "text": "T_h/(T_h−T_c)"
+      },
+      {
+        "label_official": "3",
+        "text": "(T_h−T_c)/T_c"
+      },
+      {
+        "label_official": "4",
+        "text": "(T_h−T_c)/T_h"
+      },
+      {
+        "label_official": "5",
+        "text": "T_c/T_h"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "移した熱量を加えた仕事で割った値の最大値はどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。冷凍機の成績係数。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "温度ティーシーの低温熱源から、温度ティーエイチの高温シンクへ熱量キューシーを移します。移した熱量キューシーを加えた仕事ダブリューで割った値の最大値として、最も妥当なのはどれですか。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "冷却器は下の低温熱源から熱キューシーを吸収し、横から仕事ダブリューを受け、上の高温シンクへ熱キューエイチを渡します。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。低温熱源の温度ティーシーを高温シンクと低温熱源の温度差で割った値。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。高温シンクの温度ティーエイチを高温シンクと低温熱源の温度差で割った値。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。高温シンクと低温熱源の温度差を低温熱源の温度ティーシーで割った値。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。高温シンクと低温熱源の温度差を高温シンクの温度ティーエイチで割った値。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。低温熱源の温度ティーシーを高温シンクの温度ティーエイチで割った値。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "移した熱量を加えた仕事で割った値の最大値はどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s11",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。低温熱源の温度ティーシーを高温シンクと低温熱源の温度差で割った値です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "可逆な極限では、高温側へ渡す熱量を高温側の絶対温度で割った値が、低温側から受け取る熱量を低温側の絶対温度で割った値に等しくなります。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。高温側の温度を分子にすると、暖房用ヒートポンプの成績係数になります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。低温側の温度を分母にすると、取り出す熱量に対する仕事の比になります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。高温側の温度を分母にすると、二つの熱源で動く可逆熱機関の効率になります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s16",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番。低温側の温度を高温側の温度で割ると、可逆機関で低温側と高温側を出入りする熱量の比になります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s17",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "加える仕事は、渡す熱量から受け取る熱量を引いた差です。両方の関係を使うと、求める比は低温側の絶対温度を両側の温度差で割った値です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "T_c/(T_h−T_c)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "T_h/(T_h−T_c)",
+      "error_span": "T_h/(T_h−T_c)",
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "(T_h−T_c)/T_c",
+      "error_span": "(T_h−T_c)/T_c",
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "(T_h−T_c)/T_h",
+      "error_span": "(T_h−T_c)/T_h",
+      "reason_mode": "brief",
+      "covered_by": "s15"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "T_c/T_h",
+      "error_span": "T_c/T_h",
+      "reason_mode": "detailed",
+      "covered_by": "s16"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "熱と仕事の向き"
+    }
+  ]
+}

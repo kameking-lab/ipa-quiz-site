@@ -1,0 +1,249 @@
+{
+  "question_id": "kokka-ippan-dai-2026-annual-senmon-kagaku-q36",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018482.pdf#page=28",
+    "answer_url": "https://www.jinji.go.jp/content/000018482.pdf#page=36"
+  },
+  "original": {
+    "prompt": "医薬品に関する次の記述ア、イ、ウのうち、妥当なもののみを全て挙げているのはどれか。\nア ペニシリンは、四員環のチアゾリジン環と五員環のβ-ラクタム環が縮合した構造を有する。\nイ 鎮痛薬として用いられるアスピリンは、サリチル酸に無水酢酸を反応させることで得られる。\nウ サリドマイドの鏡像異性体には、催奇形性を有するものがある。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ア"
+      },
+      {
+        "label_official": "2",
+        "text": "ア、イ"
+      },
+      {
+        "label_official": "3",
+        "text": "ア、ウ"
+      },
+      {
+        "label_official": "4",
+        "text": "イ"
+      },
+      {
+        "label_official": "5",
+        "text": "イ、ウ"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "妥当なものだけを挙げた選択肢はどれですか。",
+    "direction": "correct",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問36。医薬品の構造と性質。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "医薬品に関する次の記述ア、イ、ウのうち、妥当なもののみを全て挙げているのはどれか。ア。ペニシリンは、四員環のチアゾリジン環と五員環のベータラクタム環が縮合した構造を有する。イ。鎮痛薬として用いられるアスピリンは、サリチル酸に無水酢酸を反応させることで得られる。ウ。サリドマイドの鏡像異性体には、催奇形性を有するものがある。",
+      "transform_codes": [
+        "oral_reference",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ア。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ア、イ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ア、ウ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。イ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。イ、ウ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "妥当なものだけを挙げた選択肢はどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。イ、ウです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "サリチル酸のフェノール性ヒドロキシ基をアセチル化するとアスピリンになります。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。ペニシリンでは、ベータラクタム環が四員環で、チアゾリジン環が五員環です。設問の記述とは環の大きさが逆です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。サリチル酸のフェノール性ヒドロキシ基をアセチル化してアスピリンを得る点は合う。ペニシリンで四員環なのはベータラクタム環です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。サリドマイドに催奇形性の問題がある点は妥当です。ペニシリンではチアゾリジン環が五員環であり、アは誤っている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。イのアスピリンに関する説明は正しい。ウで述べるサリドマイドの鏡像異性体の催奇形性も該当するため、イだけでは足りない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "choices[5]",
+      "say": "サリドマイドには催奇形性を示す鏡像異性体があり、体内では鏡像異性体間の相互変換も起こる。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ア",
+      "error_span": "ア",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ア、イ",
+      "error_span": "ア、イ",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ア、ウ",
+      "error_span": "ア、ウ",
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "イ",
+      "error_span": "イ",
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "イ、ウ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ア ",
+      "meaning": "問題文中の記述ラベル",
+      "reading": "ア。"
+    },
+    {
+      "literal": "イ ",
+      "meaning": "問題文中の記述ラベル",
+      "reading": "イ。"
+    },
+    {
+      "literal": "ウ ",
+      "meaning": "問題文中の記述ラベル",
+      "reading": "ウ。"
+    }
+  ]
+}

@@ -1,0 +1,234 @@
+{
+  "question_id": "kokka-ippan-dai-2026-annual-senmon-kagaku-q44",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018482.pdf#page=35",
+    "answer_url": "https://www.jinji.go.jp/content/000018482.pdf#page=36"
+  },
+  "original": {
+    "prompt": "A→Cで表される液相1次反応（−r_A＝kC_A、k＝0.05 s⁻¹）を反応槽全容積5 m³の連続槽型反応器を用いて行う。次のア〜エの場合の原料成分Aの反応率の大小関係として最も妥当なのはどれか。ただし、−r_AはAの反応速度、kは反応速度定数、C_AはAの濃度であるとする。また、原料はAのみで、体積流量は0.1 m³·s⁻¹とする。\nア 容積5 m³の反応槽1個で反応させる場合\nイ 容積3 m³の反応槽と容積2 m³の反応槽の順に直列に1個ずつ繋いで反応させる場合\nウ 容積2 m³の反応槽と容積3 m³の反応槽の順に直列に1個ずつ繋いで反応させる場合\nエ 容積1 m³の反応槽5個で反応させる場合",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ア＞イ＞ウ＞エ"
+      },
+      {
+        "label_official": "2",
+        "text": "ア＞イ＝ウ＞エ"
+      },
+      {
+        "label_official": "3",
+        "text": "ア＝イ＝ウ＝エ"
+      },
+      {
+        "label_official": "4",
+        "text": "エ＞イ＝ウ＞ア"
+      },
+      {
+        "label_official": "5",
+        "text": "エ＞ウ＞イ＞ア"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "アからエの反応率の大小関係はどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問44。連続槽型反応器の反応率。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "成分エーから成分シーが生じる液相一次反応を考えます。成分エーの反応速度は、濃度シーエーに速度定数ケーを掛けた値です。ケーは毎秒0.05です。この反応を反応槽全容積5立方メートルの連続槽型反応器を用いて行う。次のアからエの場合の原料成分エーの反応率の大小関係として最も妥当なのはどれか。ただし、マイナスアールエーは成分エーの反応速度、ケーは反応速度定数、シーエーは成分エーの濃度であるとする。また、原料はエーのみで、体積流量は0.1立方メートル毎秒とする。ア。容積5立方メートルの反応槽1個で反応させる場合。イ。容積3立方メートルの反応槽と容積2立方メートルの反応槽の順に直列に1個ずつ繋いで反応させる場合。ウ。容積2立方メートルの反応槽と容積3立方メートルの反応槽の順に直列に1個ずつ繋いで反応させる場合。エ。容積1立方メートルの反応槽5個で反応させる場合。",
+      "transform_codes": [
+        "oral_reference",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。アがイより大きく、イがウより大きく、ウがエより大きい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。アが最大で、イとウが等しく、エが最小。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ア、イ、ウ、エはすべて等しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エが最大で、イとウが等しく、アが最小。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。エがウより大きく、ウがイより大きく、イがアより大きい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "アからエの反応率の大小関係はどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。エが最大で、イとウが等しく、アが最小です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "各槽の出口と入口の濃度比は、1に速度定数と滞留時間の積を足した値の逆数です。槽が直列なら、この濃度比を全槽について掛け合わせます。エも直列の場合を考えます。残る成分エーの割合は、アが3.5分の1、イとウが5分の1、エが1.5の5乗分の1です。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番。各槽での濃度比を掛け合わせるので、一次反応で体積流量が一定であれば、直列の槽を入れ替えても出口濃度は同じです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s12",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "反応率は、エが最大で、イとウが同じ、アが最小です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ア＞イ＞ウ＞エ",
+      "error_span": "ア＞イ＞ウ＞エ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ア＞イ＝ウ＞エ",
+      "error_span": "ア＞イ＝ウ＞エ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ア＝イ＝ウ＝エ",
+      "error_span": "ア＝イ＝ウ＝エ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "エ＞イ＝ウ＞ア",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "エ＞ウ＞イ＞ア",
+      "error_span": "エ＞ウ＞イ＞ア",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ア ",
+      "meaning": "問題文中の記述ラベル",
+      "reading": "ア。"
+    },
+    {
+      "literal": "イ ",
+      "meaning": "問題文中の記述ラベル",
+      "reading": "イ。"
+    },
+    {
+      "literal": "ウ ",
+      "meaning": "問題文中の記述ラベル",
+      "reading": "ウ。"
+    },
+    {
+      "literal": "エ ",
+      "meaning": "問題文中の記述ラベル",
+      "reading": "エ。"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "〜",
+      "meaning": "式・単位・順序などの記号",
+      "reading": "から"
+    }
+  ]
+}
