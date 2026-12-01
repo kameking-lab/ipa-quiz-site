@@ -1,0 +1,255 @@
+{
+  "question_id": "kaijo-hoan-gakko-2025-annual-kiso-special-q21",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016372.pdf#page=19",
+    "answer_url": "https://www.jinji.go.jp/content/000016372.pdf#page=30"
+  },
+  "original": {
+    "prompt": "不等式x²−x−2＜0の解として正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "−2＜x＜1"
+      },
+      {
+        "label_official": "2",
+        "text": "−1＜x＜2"
+      },
+      {
+        "label_official": "3",
+        "text": "x＜1、x＞2"
+      },
+      {
+        "label_official": "4",
+        "text": "x＜−1、x＞2"
+      },
+      {
+        "label_official": "5",
+        "text": "x＜−2、x＞1"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "エックスの2乗ひくエックスひく2が0より小さい。この不等式の解として正しいのはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問21。2次不等式。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エックスの2乗ひくエックスひく2が0より小さい。この不等式の解として正しいのはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エックスはマイナス2より大きく1より小さい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エックスはマイナス1より大きく2より小さい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エックスは1より小さい、または2より大きい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エックスはマイナス1より小さい、または2より大きい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "07-choice",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。エックスはマイナス2より小さい、または1より大きい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "08-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エックスの2乗ひくエックスひく2が0より小さい。この不等式の解として正しいのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "09-reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。エックスはマイナス1より大きく2より小さい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、エックスはマイナス1より大きく2より小さいという内容でした。条件の式は、エックスの2乗ひくエックスひく2が0より小さいことです。足してマイナス1、掛けてマイナス2になる数は1とマイナス2です。式はエックスたす1と、エックスひく2の積にできます。この積が負なのは、片方が正で片方が負のときです。境目のマイナス1と2の間だけで符号が分かれます。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "11-summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "積が0になる境目は、「0より小さい」という条件に入れません。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "−2＜x＜1",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "−1＜x＜2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "x＜1、x＞2",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "x＜−1、x＞2",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "x＜−2、x＞1",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式選択肢のラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式選択肢のラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式選択肢のラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式選択肢のラベル",
+      "reading": "4番"
+    },
+    {
+      "literal": "5",
+      "meaning": "公式選択肢のラベル",
+      "reading": "5番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "10-reason",
+        "11-summary"
+      ],
+      "kind": "calc",
+      "title": "2次不等式",
+      "rows": [
+        [
+          "因数分解",
+          "x²−x−2 ＝ (x＋1)(x−2)"
+        ],
+        [
+          "積が0",
+          "x ＝ −1、2"
+        ],
+        [
+          "積が負",
+          "−1＜x＜2"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "x²−x−2＜0"
+      ]
+    }
+  ]
+}

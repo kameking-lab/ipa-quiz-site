@@ -1,0 +1,288 @@
+{
+  "question_id": "kaijo-hoan-gakko-2025-annual-kiso-special-q09",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016372.pdf#page=10",
+    "answer_url": "https://www.jinji.go.jp/content/000016372.pdf#page=30"
+  },
+  "original": {
+    "prompt": "ある箱に、じゃんけんの「グー」「チョキ」「パー」の図柄のいずれか一つが描かれているカードがそれぞれ2枚ずつ入っている。A～Eの5人が輪になって目を閉じたまま、それぞれがこの箱からカードを1枚取り出し、そのまま頭上に掲げ、自分以外の4人に見えるようにした。A～Dが次のように発言しているとき、確実にいえるのはどれか。\nただし、A～Eは、自分が取り出したカードの図柄は分からず、カードを取り換えることもできない。\nA：「パーが2枚、グーとチョキが1枚ずつ見える。」\nB：「グーが2枚、チョキとパーが1枚ずつ見える。」\nC：「グーが2枚、チョキとパーが1枚ずつ見える。」\nD：「パーが2枚、グーとチョキが1枚ずつ見える。」",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Aはパーを取り出した。"
+      },
+      {
+        "label_official": "2",
+        "text": "Bはチョキを取り出した。"
+      },
+      {
+        "label_official": "3",
+        "text": "Cはグーを取り出した。"
+      },
+      {
+        "label_official": "4",
+        "text": "Dはパーを取り出した。"
+      },
+      {
+        "label_official": "5",
+        "text": "Eはチョキを取り出した。"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "持っているカードについて、確実にいえるのはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問9。じゃんけんのカード。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある箱に、じゃんけんのグーチョキパーの図柄のいずれか一つが描かれているカードがそれぞれ2枚ずつ入っている。エー～イーの5人が輪になって目を閉じたまま、それぞれがこの箱からカードを1枚取り出し、そのまま頭上に掲げ、自分以外の4人に見えるようにした。エー～ディーが次のように発言しているとき、確実にいえるのはどれか。 ただし、エー～イーは、自分が取り出したカードの図柄は分からず、カードを取り換えることもできない。 エー、パーが2枚、グーとチョキが1枚ずつ見える。 ビー、グーが2枚、チョキとパーが1枚ずつ見える。 シー、グーが2枚、チョキとパーが1枚ずつ見える。 ディー、パーが2枚、グーとチョキが1枚ずつ見える。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。Aはパーを取り出した。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。Bはチョキを取り出した。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。Cはグーを取り出した。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。Dはパーを取り出した。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "07-choice",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。Eはチョキを取り出した。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "08-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "持っているカードについて、確実にいえるのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "09-reveal",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。Eはチョキを取り出した。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、Eはチョキを取り出したという内容でした。各絵柄は2枚ずつです。ビーとシーはグーを2枚見ています。エーとディーからはグーが1枚だけ見えるので、見えなかった自分のカードが残りのグーです。同じように、パーはビーとシーに決まります。最後のイーはチョキです。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、Aはパーを取り出したという内容でした。Aからすでにパーが2枚見えており、箱にパーは2枚しか入っていなかったので、A自身はパーを持てない。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、Bはチョキを取り出したという内容でした。AとDの発言から使われたパーは2枚であり、Bにはそのうち1枚しか見えないため、B自身がもう1枚のパーを持っている。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "13-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、Cはグーを取り出したという内容でした。Cはグーを2枚見ており、箱にグーは2枚しかなかったので、C自身のカードはグーではない。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "14-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、Dはパーを取り出したという内容でした。Dにはパーが2枚とも見えているので、自分のカードがパーである可能性はない。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "15-summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "人ごとの見えた枚数が違うときは、自分のカードが見えないことを使います。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "Aはパーを取り出した。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "Bはチョキを取り出した。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "Cはグーを取り出した。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "13-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "Dはパーを取り出した。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "14-reason"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "Eはチョキを取り出した。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式選択肢のラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式選択肢のラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式選択肢のラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式選択肢のラベル",
+      "reading": "4番"
+    },
+    {
+      "literal": "5",
+      "meaning": "公式選択肢のラベル",
+      "reading": "5番"
+    },
+    {
+      "literal": "～",
+      "reading": "から",
+      "meaning": "数値の範囲"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "10-reason",
+        "15-summary"
+      ],
+      "kind": "table",
+      "title": "じゃんけんのカード",
+      "rows": [
+        [
+          "グー",
+          "AとD"
+        ],
+        [
+          "パー",
+          "BとC"
+        ],
+        [
+          "チョキ",
+          "E"
+        ]
+      ]
+    }
+  ]
+}

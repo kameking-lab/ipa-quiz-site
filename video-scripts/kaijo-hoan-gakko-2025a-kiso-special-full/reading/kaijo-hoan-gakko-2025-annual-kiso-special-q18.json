@@ -1,0 +1,258 @@
+{
+  "question_id": "kaijo-hoan-gakko-2025-annual-kiso-special-q18",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016372.pdf#page=16",
+    "answer_url": "https://www.jinji.go.jp/content/000016372.pdf#page=30"
+  },
+  "original": {
+    "prompt": "Aが一人で行うと終えるまでに24日かかる仕事がある。いま、この仕事を、Aが一人で6日行い、その後、残りをBが一人で行ったところ、Bが仕事を始めてから終えるまでに9日かかった。Bが一人で最初からこの仕事を行った場合、終えるまでに何日かかるか。\nただし、A、Bがそれぞれ行う1日の仕事量は一定である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "10日"
+      },
+      {
+        "label_official": "2",
+        "text": "12日"
+      },
+      {
+        "label_official": "3",
+        "text": "14日"
+      },
+      {
+        "label_official": "4",
+        "text": "16日"
+      },
+      {
+        "label_official": "5",
+        "text": "18日"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "ビーが一人で最初から行うと、この仕事には何日かかるか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問18。仕事にかかる日数。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーが一人で行うと終えるまでに24日かかる仕事がある。いま、この仕事を、エーが一人で6日行い、その後、残りをビーが一人で行ったところ、ビーが仕事を始めてから終えるまでに9日かかった。ビーが一人で最初からこの仕事を行った場合、終えるまでに何日かかるか。 ただし、エー、ビーがそれぞれ行う1日の仕事量は一定である。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。10日。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。12日。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。14日。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。16日。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "07-choice",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。18日。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "08-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ビーが一人で最初から行うと、この仕事には何日かかるか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "09-reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。12日。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、12日という内容でした。条件は、エーが一人なら24日で、実際にエーは6日、ビーは9日働きました。1日あたりの量はそれぞれ一定です。エーは24日のうち6日分、つまり全体の4分の1を終えました。ビーは残りの4分の3を9日で終えました。4分の1には3日かかるので、4つ分なら12日です。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "11-summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "残りの割合と日数から、仕事全体に必要な時間へ換算します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "10日",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "12日",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "14日",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "16日",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "18日",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式選択肢のラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式選択肢のラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式選択肢のラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式選択肢のラベル",
+      "reading": "4番"
+    },
+    {
+      "literal": "5",
+      "meaning": "公式選択肢のラベル",
+      "reading": "5番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "10-reason",
+        "11-summary"
+      ],
+      "kind": "calc",
+      "title": "仕事にかかる日数",
+      "rows": [
+        [
+          "Aが終えた割合",
+          "6/24 ＝ 1/4"
+        ],
+        [
+          "Bの9日間",
+          "残りの3/4"
+        ],
+        [
+          "Bが全体を行う日数",
+          "9 ÷ 3 × 4 ＝ 12日"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "Aだけなら24日",
+        "Aが6日",
+        "Bが9日",
+        "1日の仕事量は各人一定"
+      ]
+    }
+  ]
+}

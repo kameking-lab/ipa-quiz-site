@@ -1,0 +1,293 @@
+{
+  "question_id": "kaijo-hoan-gakko-2025-annual-kiso-special-q15",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016372.pdf#page=15",
+    "answer_url": "https://www.jinji.go.jp/content/000016372.pdf#page=30"
+  },
+  "original": {
+    "prompt": "図のような、3×6のマス目状に区切られた町があり、マス目の各辺は道路を表している。これらの道路のみを通って移動するとき、地点Aを出発して地点Bを通り地点Cへ行く最短の道順は、何通りあるか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "18通り"
+      },
+      {
+        "label_official": "2",
+        "text": "24通り"
+      },
+      {
+        "label_official": "3",
+        "text": "35通り"
+      },
+      {
+        "label_official": "4",
+        "text": "45通り"
+      },
+      {
+        "label_official": "5",
+        "text": "50通り"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "エーからビーを通ってシーに行く最短の道順は何通りか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問15。町の最短経路。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "02-figure_notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "03-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図のような、3かける6のマス目状に区切られた町があり、マス目の各辺は道路を表している。これらの道路のみを通って移動するとき、地点エーを出発して地点ビーを通り地点シーへ行く最短の道順は、何通りあるか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "04-figure_overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "町には縦3マス、横6マスの道路があります。左下がエー、右に4マス、上に2マスの交差点がビー、右上がシーです。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。18通り。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。24通り。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "07-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。35通り。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "08-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。45通り。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "09-choice",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。50通り。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "10-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エーからビーを通ってシーに行く最短の道順は何通りか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "11-reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。45通り。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、45通りという内容でした。条件はエーからビーまで右へ4回、上へ2回です。ビーからシーは右へ2回、上へ1回です。最短では、左や下へ戻りません。前半の6歩のうち上に進む2つを選ぶと15通りです。後半の3歩で上に進む1つを選ぶと3通りです。前半のそれぞれに後半の3通りをつなげられるので、15かける3で45通りです。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "13-summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "途中の点を必ず通るなら、前半と後半の選び方を掛けます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "18通り",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "12-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "24通り",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "12-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "35通り",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "12-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "45通り",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12-reason"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "50通り",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "12-reason"
+    }
+  ],
+  "imageUrls": [
+    "/questions/kaijo-hoan-gakko/2025/kiso-special/q15.webp"
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "町には縦3マス、横6マスの道路があります。左下がエー、右に4マス、上に2マスの交差点がビー、右上がシーです。"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/questions/kaijo-hoan-gakko/2025/kiso-special/q15.webp"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式選択肢のラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式選択肢のラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式選択肢のラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式選択肢のラベル",
+      "reading": "4番"
+    },
+    {
+      "literal": "5",
+      "meaning": "公式選択肢のラベル",
+      "reading": "5番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "12-reason",
+        "13-summary"
+      ],
+      "kind": "calc",
+      "title": "町の最短経路",
+      "rows": [
+        [
+          "AからB",
+          "右4回・上2回 → 15通り"
+        ],
+        [
+          "BからC",
+          "右2回・上1回 → 3通り"
+        ],
+        [
+          "全体",
+          "15 × 3 ＝ 45通り"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "縦3マス、横6マス",
+        "A→B 右4・上2",
+        "B→C 右2・上1"
+      ]
+    }
+  ]
+}
