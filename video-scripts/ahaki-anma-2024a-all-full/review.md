@@ -6,7 +6,7 @@
 
 ## 保留
 
-- official-answer-mismatch 2問
+- multiple-official-answers 2問
 
 [公式問題 1](https://ahaki.or.jp/wordpress/wp-content/uploads/mondai_32_anma_am.pdf) [公式問題 2](https://ahaki.or.jp/wordpress/wp-content/uploads/mondai_32_anma_pm.pdf)
 
