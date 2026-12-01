@@ -1,0 +1,282 @@
+{
+  "question_id": "jidosha-2022-second-1-small-written-q01",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2022/20230326_1k.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2022/20230326_ka1.pdf"
+  },
+  "original": {
+    "prompt": "表にある抵抗計の性能に関する記述として、不適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "50 kΩのレンジを使用する場合、性能表の確度に入る時間が「応答時間：3秒以内、同一レンジで確度に入るまで」と記載されているため、3秒間は測定入力を行い、表示が安定した後の値を読み取ることが必要である。"
+      },
+      {
+        "label_official": "2",
+        "text": "5 kΩのレンジにおいて、表示部が0 kΩ、プローブ短絡、を表示しているときは、0.25 mA未満で0.25 mAに最も近い電流が、ターミナルから測定物に流れていることを表している。"
+      },
+      {
+        "label_official": "3",
+        "text": "開放電圧2.5 V未満とは、プローブ開放時に2.5 V未満の電圧がターミナルに出力されていることを表し、その電圧は、測定物がもっている抵抗値が測定時に変化した場合でも変動しない。"
+      },
+      {
+        "label_official": "4",
+        "text": "500 Ωレンジを使用する場合、測定値の誤差を表すリーディングがプラスマイナス0.05パーセント、右側一桁から表示される数値の範囲を表すディジットがプラスマイナス2とあるが、これは、抵抗のゼロ調整を行った後の確度を表している。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "抵抗計の性能について。不適切なものはどれか。1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q1.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。抵抗計の性能。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.02",
+      "role": "figure_notice",
+      "source_ref": "f1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "表にある抵抗計の性能に関する記述として、不適切なものは次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.04",
+      "role": "figure_overview",
+      "source_ref": "f1",
+      "say": "表の列は、レンジ、分解能、確度、最大測定電流、開放電圧です。500オームレンジは分解能0.01オーム、最大測定電流1ミリアンペア未満。5キロオームでは、分解能0.0001キロオーム、最大測定電流0.25ミリアンペア未満。50キロオームでは分解能0.001キロオーム、最大測定電流25マイクロアンペア未満。500キロオームでは分解能0.01キロオーム、最大測定電流2.5マイクロアンペア未満です。全レンジ共通で、ゼロ調整後の確度は0.05プラス2、開放電圧は2.5ボルト未満です。同じレンジでの応答時間は500オームから500キロオームまで3秒以内です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、50キロオームのレンジを使用する場合、性能表の確度に入る時間が、応答時間、3秒以内、同一レンジで確度に入るまで、と記載されているため、3秒間は測定入力を行い、表示が安定した後の値を読み取ることが必要である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q1.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、5キロオームのレンジにおいて、表示部が0キロオーム、プローブ短絡、を表示しているときは、0.25mA未満で0.25mAに最も近い電流が、ターミナルから測定物に流れていることを表している。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q1.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、開放電圧2.5V未満とは、プローブ開放時に2.5V未満の電圧がターミナルに出力されていることを表し、その電圧は、測定物がもっている抵抗値が測定時に変化した場合でも変動しない。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q1.08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、500オームレンジを使用する場合、測定値の誤差を表すリーディングがプラスマイナス0.05パーセント、右側一桁から表示される数値の範囲を表すディジットがプラスマイナス2とあるが、これは、抵抗のゼロ調整を行った後の確度を表している。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q1.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "抵抗計の性能について。不適切なものはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q1.10",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。測定物がもっている抵抗値が測定時に変化した場合でも変動しない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q1.11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、測定物がもっている抵抗値が測定時に変化した場合でも変動しない、という内容でした。開放とは、測る物をつないでいない状態です。そのときの電圧を示す値なので、物をつないで抵抗が変わっても一定とはいえません。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "q1.12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、表示が安定した後の値を読み取ることが必要である、という内容でした。確度は、測定値が真の値にどれくらい近いかを表します。最長3秒でその範囲に入るとされているので、表示が安定してから値を取ります。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "q1.13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、ターミナルから測定物に流れていることを表している、という内容でした。プローブを短絡するとは、先端同士をつないで抵抗をほぼゼロにすることです。測定電流はこのレンジの最大電流に近づきます。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "q1.14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、抵抗のゼロ調整を行った後の確度を表している、という内容でした。0.05パーセントは表示値の割合です。末尾の表示単位2つ分の誤差も見込みます。どちらもゼロ調整を行った状態での基準です。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "q1.15",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "抵抗を接続したときまで同じ電圧とはいえません。",
+      "transform_codes": [],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "表示が安定した後の値を読み取ることが必要である",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q1.12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ターミナルから測定物に流れていることを表している",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q1.13"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "測定物がもっている抵抗値が測定時に変化した場合でも変動しない",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q1.11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "抵抗のゼロ調整を行った後の確度を表している",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q1.14"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "kΩ",
+      "meaning": "単位",
+      "reading": "キロオーム"
+    },
+    {
+      "literal": ":",
+      "meaning": "原文の表記「:」",
+      "reading": "、"
+    },
+    {
+      "literal": "Ω",
+      "meaning": "原文の表記「Ω」",
+      "reading": "オーム"
+    }
+  ],
+  "figures": [
+    {
+      "id": "f1",
+      "kind": "table",
+      "audio_mode": "full",
+      "imageUrls": [
+        "/automotive/33f9831f6903d5f8c251c873ca30761a99a2d40d964b7098cabe575b658def83.webp"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "/automotive/33f9831f6903d5f8c251c873ca30761a99a2d40d964b7098cabe575b658def83.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q1.11",
+        "q1.12",
+        "q1.13",
+        "q1.14"
+      ],
+      "kind": "steps",
+      "title": "抵抗計の性能",
+      "rows": [
+        [
+          "開放",
+          "測る物をつながない"
+        ],
+        [
+          "開放電圧",
+          "2.5 V未満"
+        ],
+        [
+          "測定中",
+          "抵抗値によって電圧が変わることがある"
+        ]
+      ]
+    }
+  ]
+}
