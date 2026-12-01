@@ -129,7 +129,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。ジーエル、地盤面です。",
+      "say": "正解はロ。建築図面のジーエルは地盤面を示します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -140,7 +140,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ジーエルは地盤面を示します。この組合せが適切です。",
+      "say": "ロはジーエルと地盤面の組み合わせでした。地盤面は建物が建つ地面の面です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -150,7 +150,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。ビーエムは高さの基準点を示す語で、床の仕上げ高さではありません。",
+      "say": "イはビーエムを床の高さとしました。ビーエムは高さを測る基準点です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -160,7 +160,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。エフエルは床の仕上げ高さを示します。",
+      "say": "ハはエフエルを建物の基準の高さとしました。エフエルは仕上げた床の高さです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,7 +170,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。シーエイチは天井高さを示し、開口部の高さではありません。",
+      "say": "ニはシーエイチを開口部の高さとしました。シーエイチは天井の高さです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,7 +180,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "高さの記号は、地盤と床、天井など、基準となる位置に結び付けて覚えます。",
+      "say": "図面の略号は、高さの基準点、地面、床、天井を混同しないようにします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -209,7 +209,7 @@
       "verdict": "incorrect",
       "judgement_span": "FL・・・建物の基準の高さ",
       "error_span": "FL・・・建物の基準の高さ",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
@@ -251,6 +251,31 @@
       "literal": "CH",
       "meaning": "用語の表記または略号",
       "reading": "シーエイチ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "建築図面の略号",
+      "rows": [
+        [
+          "BM",
+          "高さの基準点"
+        ],
+        [
+          "GL",
+          "地盤面"
+        ],
+        [
+          "FL",
+          "床の仕上げ高さ"
+        ],
+        [
+          "CH",
+          "天井高さ"
+        ]
+      ]
     }
   ]
 }

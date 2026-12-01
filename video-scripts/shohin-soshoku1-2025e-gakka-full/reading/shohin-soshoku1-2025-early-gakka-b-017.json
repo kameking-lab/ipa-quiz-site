@@ -116,7 +116,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。補色を組み合わせると彩度がより低く見えるという記述です。",
+      "say": "正解はニ。補色を並べると、互いの鮮やかさが下がるという説明です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -127,7 +127,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "補色を並べた対比では互いを鮮やかに見せます。混色による彩度低下と区別します。",
+      "say": "ニは、補色同士を並べると色が鈍くなるという説明でした。補色は色相環で反対側にある色です。並べると対比で互いに鮮やかに見えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。色相の違いが強調される対比の説明です。",
+      "say": "イは、色相の違いが強まって見える説明でした。色相とは赤や青などの色みです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。彩度の差が強調される対比の説明です。",
+      "say": "ロは、彩度の差が強まる説明でした。彩度は色の鮮やかさのことです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -157,7 +157,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。明暗の差が強調される対比の説明です。",
+      "say": "ハは、明るい色が明るく、暗い色が暗く見える説明でした。明度という明るさの差が強まります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -167,7 +167,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "色を並べて見たときの変化と、色を混ぜたときの変化を分けて考えます。",
+      "say": "色は、隣に並べる場合と、混ぜて1色にする場合で見え方が変わります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,7 +180,7 @@
       "verdict": "incorrect",
       "judgement_span": "組み合わせた2色の色相が異なる場合、それぞれの色の間の色相差がより大きく感じられる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -188,7 +188,7 @@
       "verdict": "incorrect",
       "judgement_span": "組み合わせた2色の彩度が異なる場合、彩度の高い色はより鮮やかに、彩度の低い色はより濁って見える。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -196,7 +196,7 @@
       "verdict": "incorrect",
       "judgement_span": "組み合わせた2色の明度が異なる場合、明るい色はより明るく、暗い色はより暗く感じられる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
@@ -213,6 +213,31 @@
       "literal": "B群 17",
       "meaning": "公式問題用紙の群と問番号",
       "reading": "ビー群17番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "compare",
+      "title": "色を並べたときの対比",
+      "rows": [
+        [
+          "色相",
+          "色みの違いが目立つ"
+        ],
+        [
+          "彩度",
+          "鮮やかさの差が強まる"
+        ],
+        [
+          "明度",
+          "明るさの差が強まる"
+        ],
+        [
+          "補色",
+          "互いに鮮やかに見える"
+        ]
+      ]
     }
   ]
 }

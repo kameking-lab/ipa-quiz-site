@@ -115,7 +115,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。無名や変名の著作物の著作権の保護期間は、その公表後50年である、という記述です。",
+      "say": "正解はハ。無名や変名の著作物の保護期間を、公表後50年とする説明です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -126,7 +126,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "無名・変名の著作物も原則は公表後70年です。50年とした点が誤りで、実名の判明などによる例外もあります。",
+      "say": "ハは、名前を出さない著作物や別名の著作物を、公表後50年としました。著作権法では原則として公表後70年です。実名が明らかになった場合などには例外があります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。著作物の定義を述べた記述です。",
+      "say": "イは、思想や感情を創作的に表したものが著作物、という定義でした。単なる考えではなく、表現になっている点が大切です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。実名の著作物の原則的な期間について適切です。",
+      "say": "ロは、実名の著作者では原則として死後70年という説明です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。保護期間を年単位で計算するときの起算方法です。",
+      "say": "ニは、死亡や公表などがあった年の翌年1月1日から数える説明でした。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -166,7 +166,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "著作物の保護期間は、著作者の表示や公表時期に応じて起点を確認します。",
+      "say": "著作権の期間では、著作者の死から数えるか、公表から数えるかを区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -179,7 +179,7 @@
       "verdict": "incorrect",
       "judgement_span": "著作権法において、著作物とは、思想又は感情を創作的に表現したものであって、文芸、学術、美術又は音楽の範囲に属するものとされている。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "2018年12月30日から、実名の著作物の著作権の保護期間は、原則として、著作者の死後70年である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -203,7 +203,7 @@
       "verdict": "incorrect",
       "judgement_span": "著作権の保護期間は、死亡、公表又は創作した年の「翌年の1月1日」から起算する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     }
   ],
@@ -218,6 +218,27 @@
     {
       "claim": "無名・変名の著作物の著作権の存続期間は原則として公表後70年です。",
       "source": "https://laws.e-gov.go.jp/law/345AC0000000048"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "著作権の保護期間の原則",
+      "rows": [
+        [
+          "実名の著作物",
+          "著作者の死後70年"
+        ],
+        [
+          "無名・変名",
+          "公表後70年／例外あり"
+        ],
+        [
+          "計算の起点",
+          "翌年1月1日"
+        ]
+      ]
     }
   ]
 }

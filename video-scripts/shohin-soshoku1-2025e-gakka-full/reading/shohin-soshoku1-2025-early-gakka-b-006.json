@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。無店舗の販売形態は業態に含まれないという記述です。",
+      "say": "正解はニ。業態には、店舗を持たない販売は含まれないという説明です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -123,7 +123,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "通信販売などの無店舗販売も業態の分類に含まれます。",
+      "say": "ニは、業態を店舗のある販売方法に限る説明でした。業態とは、どのように商品を客に届けるかという分類です。通信販売など、店を持たない販売も含みます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。小売の業種は主に何を扱うかで区分します。",
+      "say": "イは、小売業の業種を扱う商品で分ける話でした。例えば衣料を扱う店と食品を扱う店です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。業態は主にどのように提供・販売するかで区分します。",
+      "say": "ロは、業態を商品の提供方法で分ける話でした。店舗で売るのか通信販売かなどです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。生活やニーズの変化に応じた販売方法の多様化を述べています。",
+      "say": "ハは、生活や客の希望が変わって売り方も多様になったという説明でした。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -163,7 +163,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "何を売るかを表す業種と、どう売るかを表す業態を区別します。",
+      "say": "業種は何を扱うか、業態はどう売るかです。店舗なしの販売も売り方に含まれます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -176,7 +176,7 @@
       "verdict": "incorrect",
       "judgement_span": "業種とは、事業種目の略称で、広義には事業の種類をいうが、小売業では取扱い商品による事業の分類をいう。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -192,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "近年のライフスタイルの変化やニーズの多様化により、業種別店舗から業態化が進行している。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -209,6 +209,23 @@
       "literal": "B群 6",
       "meaning": "公式問題用紙の群と問番号",
       "reading": "ビー群6番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "compare",
+      "title": "小売の分類",
+      "rows": [
+        [
+          "業種",
+          "何を扱うか"
+        ],
+        [
+          "業態",
+          "どう提供するか／店舗・通信販売など"
+        ]
+      ]
     }
   ]
 }

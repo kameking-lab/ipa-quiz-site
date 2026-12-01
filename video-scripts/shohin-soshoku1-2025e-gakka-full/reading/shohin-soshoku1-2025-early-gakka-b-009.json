@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。客動線です。",
+      "say": "正解はロ。客が売場を巡る動線は、特に短くする必要がありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -123,7 +123,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "商品を見ながら回遊してもらうため、単に最短にする必要はありません。",
+      "say": "ロの客動線は、来店した人が店内を通る道筋です。店では商品を見ながら回ってもらうので、いつも最短の道にする必要はありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。管理業務の効率を考えて短く計画する動線です。",
+      "say": "イの管理動線は、店の管理業務で使います。移動を減らすと作業に時間を使えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。販売員の作業や接客の効率を考える動線です。",
+      "say": "ハの販売員動線は、接客や補充などのために店員が通る道筋です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。安全に避難するため、不要に長くしない計画が必要です。",
+      "say": "ニの避難動線は、危険があるときに安全な場所へ移動する道筋です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -163,7 +163,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "店内の経路は、買い回り、作業、避難など、用途に応じて長さを考えます。",
+      "say": "通る道は、商品を巡る客と、作業したり避難したりする人とで目的が違います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "販売員動線",
       "error_span": "販売員動線",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -200,7 +200,7 @@
       "verdict": "incorrect",
       "judgement_span": "避難動線",
       "error_span": "避難動線",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     }
   ],
@@ -209,6 +209,27 @@
       "literal": "B群 9",
       "meaning": "公式問題用紙の群と問番号",
       "reading": "ビー群9番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "compare",
+      "title": "店舗の動線と目的",
+      "rows": [
+        [
+          "客動線",
+          "商品を見ながら売場を巡る"
+        ],
+        [
+          "管理・販売員動線",
+          "仕事の移動を効率よくする"
+        ],
+        [
+          "避難動線",
+          "安全な場所へ速やかに出る"
+        ]
+      ]
     }
   ]
 }

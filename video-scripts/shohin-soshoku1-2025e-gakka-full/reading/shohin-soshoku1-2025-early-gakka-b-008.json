@@ -128,7 +128,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。一番、シースルー、二番、クローズドです。",
+      "say": "正解はロ。空欄1はシースルー、空欄2はクローズドです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -139,7 +139,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "透けて見通せるシースルーと、背面を閉じるクローズドの組合せです。",
+      "say": "ロはシースルーとクローズドでした。シースルーは奥が透けて見通せる形式です。クローズドは背面が壁などで閉じ、店内が見えない形式です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。背面に壁がある形式をフィックスとする組合せは適切ではありません。",
+      "say": "イはオープンとフィックスでした。背面が壁で閉じている形式を、この問ではフィックスと呼びません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -159,7 +159,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。継ぎ目に関する語で、ウインドウの背面の有無の分類ではありません。",
+      "say": "ニはシームとシームレスでした。縫い目や継ぎ目に関する言葉で、展示の背面の分類とは違います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -169,7 +169,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "背面に壁がない場合は、店頭側と店内側の両方からの見え方を考えます。",
+      "say": "ショーウインドウは、背面から店内が見通せるか、壁で閉じているかで分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -230,6 +230,23 @@
       "literal": "VP",
       "meaning": "用語の表記または略号",
       "reading": "ブイピー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "compare",
+      "title": "ショーウインドウの背面",
+      "rows": [
+        [
+          "シースルー",
+          "奥が見通せる"
+        ],
+        [
+          "クローズド",
+          "背面が閉じている"
+        ]
+      ]
     }
   ]
 }
