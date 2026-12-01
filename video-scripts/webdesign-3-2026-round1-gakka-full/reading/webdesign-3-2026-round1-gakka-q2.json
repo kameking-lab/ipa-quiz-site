@@ -1,0 +1,152 @@
+{
+  "question_id": "webdesign-3-2026-round1-gakka-q2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.webdesign.gr.jp/img/2026/06/R08-1-3_gakka_open.pdf",
+    "answer_url": "https://www.webdesign.gr.jp/img/2026/06/R08-1-3_gakka_open.pdf#page=8"
+  },
+  "original": {
+    "prompt": "各設問において、正しいものは1を、間違っているものは2を選びなさい。\n\n近年、個人のインターネット利用においては、パソコンよりもスマートフォン等が上回ることなどから、「情報機器作業における労働衛生管理のためのガイドライン（厚生労働省）」においても、スマートフォン等を利用した作業が考慮されている。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "正しい"
+      },
+      {
+        "label_official": "2",
+        "text": "間違っている"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "記述が正しい場合は1番、間違っている場合は2番を選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q2.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。スマートフォンの作業衛生。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "各設問において、正しいものは1を、間違っているものは2を選びなさい。近年、個人のインターネット利用においては、パソコンよりもスマートフォン等が上回ることなどから、情報機器作業における労働衛生管理のためのガイドライン、厚生労働省、においても、スマートフォン等を利用した作業が考慮されている。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。正しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q2.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。間違っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q2.c05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "記述が正しい場合は1番、間違っている場合は2番を選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.c06",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番、正しいです。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q2.c07",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "記述は、情報機器作業における労働衛生管理のためのガイドライン、厚生労働省。厚生労働省のガイドラインは、パソコンだけでなくタブレットやスマートフォンなどの利用も考慮しています。使用機器や作業形態に応じた管理が必要です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q2.c08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "使用機器や作業形態に応じた管理が必要です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "正しい",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "間違っている",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q2.c07"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正誤の判断に使う規格・制度の根拠",
+      "source": "https://www.mhlw.go.jp/content/000539604.pdf"
+    }
+  ]
+}
