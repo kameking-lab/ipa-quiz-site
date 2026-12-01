@@ -80,7 +80,7 @@
       "id": "06-reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しい。",
+      "say": "正解はまる。対象のクレーンは、つり上げ荷重5トン以上で運転士免許が必要です。",
       "transform_codes": [
         "label"
       ],
@@ -90,7 +90,7 @@
       "id": "07-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "クレーン等安全規則第22条は、該当するクレーンの運転についてクレーンデリック運転士免許を求めています。",
+      "say": "つり上げ荷重5トン以上で、指定のクレーンを除くという条件が合っています。つり上げ荷重は、クレーンの能力を表す値です。設問の条件では、クレーン・デリック運転士免許を求めます。床上で運転者が荷とともに移動する方式と、跨線テルハにはこの記述の除外があります。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -98,7 +98,7 @@
       "id": "08-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "設問では床上操作式クレーン等の例外が除かれています。",
+      "say": "5トン以上という境界と、問題で除いた運転方式の両方を確かめます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -107,7 +107,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "労働安全衛生法関係法令によれば、つり上げ荷重が5トン以上のクレーン(床上で運転し、かつ、当該運転する者が荷の移動とともに移動する方式のクレーン及び跨線テルハを除く。)の運転には、クレーン・デリック運転士免許が必要である。",
+      "judgement_span": "つり上げ荷重が5トン以上のクレーン",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "07-reason"
@@ -142,6 +142,11 @@
     {
       "claim": "クレーン等安全規則第22条は、該当するクレーンの運転についてクレーン・デリック運転士免許を求めています。",
       "source": "https://www.mhlw.go.jp/web/t_doc?dataId=74020000"
+    },
+    {
+      "claim": "対象クレーンの運転免許",
+      "source": "https://laws.e-gov.go.jp/law/347M50002000034#Mp-At_22"
     }
-  ]
+  ],
+  "visuals": []
 }

@@ -110,7 +110,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。細い一点鎖線を用いる。",
+      "say": "正解はニ。中心線は細い一点鎖線です。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "中心線には細い一点鎖線を使います。",
+      "say": "ニの細い一点鎖線は、長い線と短い線を順に繰り返す線です。図面では、円や柱の中心などを示します。材料の外側の輪郭と見分けるため、細い線を使います。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -128,7 +128,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。細い破線は隠れた形状を示す場合などに用います。中心線の線種としては適切ではありません。",
+      "say": "イの細い破線は短い線を並べた線で、見えない輪郭などを示します。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -136,7 +136,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。二点鎖線は一点鎖線と区別されます。設問が尋ねる中心線には細い一点鎖線を用います。",
+      "say": "ロの二点鎖線は長い線の間に短い線が2つ入り、短い線が1つの中心線とは見た目が違います。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。中心線は太い破線ではありません。線の太さと、破線か一点鎖線かの両方を確認します。",
+      "say": "ハの太い破線は太さと線の並びが、中心線に使う細い一点鎖線の条件に合いません。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -152,7 +152,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "細い破線や二点鎖線との区別がポイントです。",
+      "say": "中心線を見分けるときは、細さと、長い線の間に短い線が1つ入る形を見ます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -161,31 +161,31 @@
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "細い破線を用いる。",
-      "error_span": "細い破線を用いる。",
-      "reason_mode": "detailed",
+      "judgement_span": "細い破線",
+      "error_span": "細い破線",
+      "reason_mode": "brief",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
-      "judgement_span": "細い二点鎖線を用いる。",
-      "error_span": "細い二点鎖線を用いる。",
-      "reason_mode": "detailed",
+      "judgement_span": "細い二点鎖線",
+      "error_span": "細い二点鎖線",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
-      "judgement_span": "太い破線を用いる。",
-      "error_span": "太い破線を用いる。",
-      "reason_mode": "detailed",
+      "judgement_span": "太い破線",
+      "error_span": "太い破線",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     },
     {
       "choice_label": "ニ",
       "verdict": "correct",
-      "judgement_span": "細い一点鎖線を用いる。",
+      "judgement_span": "細い一点鎖線",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -221,6 +221,28 @@
       "literal": "ニ",
       "meaning": "公式選択肢のラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "compare",
+      "title": "中心線と似た線",
+      "rows": [
+        [
+          "中心線",
+          "細い1点鎖線"
+        ],
+        [
+          "細い破線",
+          "短い線を繰り返す"
+        ],
+        [
+          "2点鎖線",
+          "長い線の間に短い線が2つ"
+        ]
+      ],
+      "caption": "太さと線の並びを確認"
     }
   ]
 }

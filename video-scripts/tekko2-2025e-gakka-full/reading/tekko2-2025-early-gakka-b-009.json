@@ -110,7 +110,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。材料の硬度を高くする。",
+      "say": "正解はイ。材料を硬くすることは、焼なましの目的に合いません。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "焼なましは材料を軟らかくするなどのために行います。",
+      "say": "イは焼なましで硬さを高めるとしています。焼なましでは、金属を熱してからゆっくり冷ますなどして組織を整えます。軟らかくして加工しやすくしたり、内部に残る力を小さくしたりする目的があります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -128,7 +128,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。内部応力を減らすことは、後の時間経過に伴う変形を抑えることにつながります。焼なましの目的に合います。",
+      "say": "ロの経年変形は、時間がたつにつれて形が変わることです。内部に残る力を減らせば、変形を抑えられます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -136,7 +136,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。材料を軟化させて変形させやすくすることは、塑性加工性の改善になります。焼なましの適切な目的です。",
+      "say": "ハの塑性加工性とは、曲げるなどして形を変えやすいかです。軟らかくすることで改善できます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。材料の硬さや組織を調整して切削しやすくすることは、焼なましの目的に含まれます。",
+      "say": "ニの被削性は刃物で削りやすいかで、焼なましで硬さや組織を調整して改善できます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -152,7 +152,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "硬度を高めるという目的が適切ではありません。",
+      "say": "焼なましでは、軟らかさ、加工のしやすさ、時間による変形の抑制に注目します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -171,7 +171,7 @@
       "verdict": "incorrect",
       "judgement_span": "材料の経年変形を防止する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "10-reason"
     },
     {
@@ -179,7 +179,7 @@
       "verdict": "incorrect",
       "judgement_span": "材料の塑性加工性を改善する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "材料の被削性を改善する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     }
   ],
@@ -211,6 +211,24 @@
       "literal": "ニ",
       "meaning": "公式選択肢のラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "compare",
+      "title": "鋼の熱処理を目的で区別",
+      "rows": [
+        [
+          "焼なまし",
+          "軟らかくする・内部の力を減らす"
+        ],
+        [
+          "焼入れ",
+          "硬さを高める"
+        ]
+      ],
+      "caption": "加工しやすくするのは焼なまし"
     }
   ]
 }

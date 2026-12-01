@@ -110,7 +110,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。融合不良、と、浸透探傷試験。",
+      "say": "正解はニ。融合不良と浸透探傷試験の組合せが誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "浸透探傷試験は表面に開口したきずが対象です。",
+      "say": "ニは、溶けた金属が母材などと十分につながらない融合不良を、浸透探傷で調べる組合せです。浸透探傷は液が表面からきずに入る性質を使います。内部に閉じた融合不良には液が届きません。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -128,7 +128,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。アンダカットは溶接止端などにできる溝状の欠陥です。表面の状態を観察する外観試験との組合せは適切です。",
+      "say": "イのアンダカットは溶接の端にできる溝なので、外から形を見る外観試験で確認します。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -136,7 +136,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。内部に巻き込まれたタングステンは、放射線の透過の差を利用して調べられます。組合せは適切です。",
+      "say": "ロは内部に入ったタングステンを、放射線の通り方の違いで調べる組合せです。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -144,7 +144,7 @@
       "id": "12-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "内部の融合不良を調べる試験としての組合せが適切ではありません。",
+      "say": "浸透探傷を使えるかは、きずに表面から液が入るかで判断します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -155,7 +155,7 @@
       "verdict": "incorrect",
       "judgement_span": "アンダカット ― 外観試験",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "10-reason"
     },
     {
@@ -163,7 +163,7 @@
       "verdict": "incorrect",
       "judgement_span": "タングステン巻込み ― 放射線透過試験",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
@@ -214,6 +214,28 @@
     {
       "claim": "浸透探傷試験は表面に開口したきずが対象です。",
       "source": "https://www.mlit.go.jp/common/001247222.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "table",
+      "title": "溶接部の検査と対象",
+      "rows": [
+        [
+          "外観試験",
+          "アンダカットなど表面の形"
+        ],
+        [
+          "放射線透過",
+          "タングステンの巻込みなど"
+        ],
+        [
+          "浸透探傷",
+          "液が入る表面の開口"
+        ]
+      ],
+      "caption": "内部に閉じた融合不良は浸透探傷の対象外"
     }
   ]
 }

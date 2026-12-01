@@ -110,7 +110,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。磁粉探傷試験。",
+      "say": "正解はハ。アルミニウムには磁粉探傷試験を適用できません。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "磁粉探傷試験には試験体を磁化できることが必要です。",
+      "say": "ハの磁粉探傷では、材料を磁石のような状態にします。きずのところから出た磁気に小さな鉄の粉が集まります。アルミニウムはこの試験に必要な強い磁化ができないので、磁粉の集まりを作れません。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -128,7 +128,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。浸透探傷試験は表面に開口したきずを調べる方法です。アルミニウムにも適用できます。",
+      "say": "イの浸透探傷では液を使い、アルミニウムでも表面に開いたきずを調べられます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -136,7 +136,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。放射線透過試験は放射線の透過の差からきずを調べます。アルミニウムにも適用できます。",
+      "say": "ロは放射線の通り方の違いからきずを調べるので、アルミニウムにも使えます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。超音波探傷試験は超音波の反射などからきずを調べます。アルミニウムにも適用できます。",
+      "say": "ニは高い周波数の音が反射する性質を使い、アルミニウムでも使えます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -152,7 +152,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "強磁性体でないアルミニウムには適用できません。",
+      "say": "材料を強く磁化する必要があるのは、粉の集まりで調べる磁粉探傷です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -163,7 +163,7 @@
       "verdict": "incorrect",
       "judgement_span": "浸透探傷試験",
       "error_span": "浸透探傷試験",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "10-reason"
     },
     {
@@ -171,7 +171,7 @@
       "verdict": "incorrect",
       "judgement_span": "放射線透過試験",
       "error_span": "放射線透過試験",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "超音波探傷試験",
       "error_span": "超音波探傷試験",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     }
   ],
@@ -217,6 +217,43 @@
     {
       "claim": "磁粉探傷試験には試験体を磁化できることが必要です。",
       "source": "https://www.mlit.go.jp/common/001247222.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "09-reason",
+        "10-reason",
+        "11-reason",
+        "12-reason"
+      ],
+      "kind": "table",
+      "title": "非破壊試験の原理",
+      "rows": [
+        [
+          "磁粉探傷",
+          "磁化して粉の集まりを確認"
+        ],
+        [
+          "浸透探傷",
+          "開口に入る液で確認"
+        ],
+        [
+          "放射線透過",
+          "放射線の通り方を比較"
+        ],
+        [
+          "超音波探傷",
+          "音の反射で確認"
+        ]
+      ],
+      "caption": "アルミニウムで難しいのは磁粉探傷",
+      "active": {
+        "09-reason": 0,
+        "10-reason": 1,
+        "11-reason": 2,
+        "12-reason": 3
+      }
     }
   ]
 }

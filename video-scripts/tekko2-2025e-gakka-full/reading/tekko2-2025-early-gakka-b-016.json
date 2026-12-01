@@ -110,7 +110,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。強制循環式。",
+      "say": "正解はロ。水管ボイラの流動方式の一つは強制循環式です。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ボイラ水の流動方式による分類では、貫流式、強制循環式、自然循環式に分かれます。",
+      "say": "ロの強制循環式は、ポンプでボイラ水を回す方式です。自然循環式では、温度が違う水などの密度の差で流れます。貫流式では水が管を通るうちに加熱され、蒸気になります。問題は、水がどう流れるかで分けています。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -128,7 +128,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。煙管式は流動方式による区分ではありません。設問の貫流式、自然循環式と並べる分類とは異なります。",
+      "say": "イの煙管式は熱い燃焼ガスを管の中に通す構造の名前で、水の循環方式とは区分の軸が違います。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -136,7 +136,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。廃熱式は利用する熱源に着目した呼び方です。設問が求める流動方式の区分ではありません。",
+      "say": "ハの廃熱式は、別の装置などから出る排熱を利用する、熱源に注目した名前です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。炉筒式は構造に関係する呼び方です。水管ボイラの流動方式を表す空欄には入りません。",
+      "say": "ニの炉筒式は、燃焼する部分の形など、ボイラの構造に注目した名前です。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -152,7 +152,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "空欄は強制循環式です。",
+      "say": "水管ボイラの区分を問われたら、水が一方向に通るか、ポンプや密度差で循環するかを見ます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -163,7 +163,7 @@
       "verdict": "incorrect",
       "judgement_span": "煙管式",
       "error_span": "煙管式",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "10-reason"
     },
     {
@@ -179,7 +179,7 @@
       "verdict": "incorrect",
       "judgement_span": "廃熱式",
       "error_span": "廃熱式",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "炉筒式",
       "error_span": "炉筒式",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     }
   ],
@@ -221,6 +221,28 @@
       "literal": "・",
       "meaning": "列挙",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "table",
+      "title": "水管ボイラ内での水の流れ",
+      "rows": [
+        [
+          "貫流式",
+          "管を通る間に蒸気になる"
+        ],
+        [
+          "強制循環式",
+          "ポンプで水を回す"
+        ],
+        [
+          "自然循環式",
+          "密度差で水が回る"
+        ]
+      ],
+      "caption": "流れを生む仕組みで分類"
     }
   ]
 }

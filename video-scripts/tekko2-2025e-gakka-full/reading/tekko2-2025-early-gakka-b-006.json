@@ -110,7 +110,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。ガスシールドアーク溶接。",
+      "say": "正解はニ。ガスシールドアーク溶接です。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "炭酸ガスやアルゴンなどでアークと溶融部を保護する方法です。",
+      "say": "ニは、炭酸ガスやアルゴンでアークと溶けた金属を守る方法です。アークは電気の放電で、高い熱を出します。シールドとは覆って守ることです。ガスで周りの空気を遠ざけ、溶接部が空気の影響を受けないようにします。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -128,7 +128,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。サブマージアーク溶接はフラックスの下でアークを発生させます。ガスを供給して遮へいするという設問の説明とは異なります。",
+      "say": "イのサブマージアーク溶接は、フラックスという粒をかぶせ、その下で放電します。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -136,7 +136,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。被覆アーク溶接は溶接棒の被覆剤を利用して溶接部を保護します。設問のガスによる遮へいを名称にした方法ではありません。",
+      "say": "ロの被覆アーク溶接では、溶接棒を覆う材料が溶接部を守ります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。抵抗溶接は通電による抵抗熱を利用します。アークをガスで遮へいするという設問の溶接法ではありません。",
+      "say": "ハの抵抗溶接は、材料を通る電気の抵抗で生じる熱を利用します。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -152,7 +152,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "説明に対応する名称はガスシールドアーク溶接です。",
+      "say": "炭酸ガスやアルゴンを送って溶接部を保護する方法が、ガスシールドです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -163,7 +163,7 @@
       "verdict": "incorrect",
       "judgement_span": "サブマージアーク溶接",
       "error_span": "サブマージアーク溶接",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "10-reason"
     },
     {
@@ -171,7 +171,7 @@
       "verdict": "incorrect",
       "judgement_span": "被覆アーク溶接",
       "error_span": "被覆アーク溶接",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
@@ -179,7 +179,7 @@
       "verdict": "incorrect",
       "judgement_span": "抵抗溶接",
       "error_span": "抵抗溶接",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     },
     {
@@ -216,6 +216,43 @@
       "literal": "ニ",
       "meaning": "公式選択肢のラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "09-reason",
+        "10-reason",
+        "11-reason",
+        "12-reason"
+      ],
+      "kind": "table",
+      "title": "溶接法で利用するもの",
+      "rows": [
+        [
+          "ガスシールド",
+          "ガスで保護"
+        ],
+        [
+          "サブマージアーク",
+          "粒をかぶせる"
+        ],
+        [
+          "被覆アーク",
+          "溶接棒の被覆を使う"
+        ],
+        [
+          "抵抗溶接",
+          "通電の抵抗による熱"
+        ]
+      ],
+      "caption": "何で保護するか、何で熱を出すかに着目",
+      "active": {
+        "09-reason": 0,
+        "10-reason": 1,
+        "11-reason": 2,
+        "12-reason": 3
+      }
     }
   ]
 }

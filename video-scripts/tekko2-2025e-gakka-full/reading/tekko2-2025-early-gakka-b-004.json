@@ -110,7 +110,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。最小曲げ半径とは、同じ伸びをもった材料であっても板厚に比例しない。",
+      "say": "正解はロ。同程度の伸びを持つ材料では、最小曲げ半径は板厚との比で考えます。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "最小曲げ半径は、同程度の伸びをもつ材料では板厚との比で考えます。",
+      "say": "ロは、材料の伸びが同程度でも板厚に比例しないとしています。最小曲げ半径とは、割れずに曲げられる最も小さな半径です。同じ半径で曲げると、厚い板の外側は強く引き伸ばされます。板が厚くなるほど、保つべき曲げ半径も大きくなります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -128,7 +128,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。曲げの内側は縮み、外側は伸びます。その間の長さが変わらない部分を中立面とする説明です。",
+      "say": "イの中立面は曲げても長さが変わらない位置です。曲げの内側は縮み、外側は伸びます。その間に長さの変わらない面があります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -136,7 +136,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。4本ロールでは端部の曲げにも対応できます。別工程で事前に端曲げする必要が一般にないという記述です。",
+      "say": "ハの4本ロールは板の端にも曲げを付けられるので、一般に別の工程で事前に端を曲げる必要がありません。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。熱間曲げは、加熱によって鋼板を変形しやすくした状態で行う曲げです。設問の800から900度に加熱して曲げる説明は、この方法に当たります。",
+      "say": "ニは鋼板を800から900度に加熱して曲げる説明で、熱で材料を曲げやすくする熱間曲げに当たります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -152,7 +152,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "板厚に比例しないという説明が誤りです。",
+      "say": "同じ性質の板なら、厚い板ほど割れを避けるために緩やかに曲げます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -161,7 +161,7 @@
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "中立面とは、板の表面と裏面の中間で伸縮が生じない部分をいう。",
+      "judgement_span": "中間で伸縮が生じない部分",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "10-reason"
@@ -169,25 +169,25 @@
     {
       "choice_label": "ロ",
       "verdict": "correct",
-      "judgement_span": "最小曲げ半径とは、同じ伸びをもった材料であっても板厚に比例しない。",
-      "error_span": "最小曲げ半径とは、同じ伸びをもった材料であっても板厚に比例しない。",
+      "judgement_span": "板厚に比例しない",
+      "error_span": "板厚に比例しない",
       "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
-      "judgement_span": "4本のベンディングローラで曲げ加工を施す場合、一般に、事前の端曲げは必要ない。",
+      "judgement_span": "事前の端曲げは必要ない。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
-      "judgement_span": "熱間曲げとは、曲げを容易にするために、鋼板を800～900℃に加熱した状態で曲げる加工をいう。",
+      "judgement_span": "鋼板を800～900℃に加熱した状態で曲げる",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     }
   ],
@@ -226,6 +226,24 @@
       "literal": "「板厚に比例しない」",
       "meaning": "引用の範囲",
       "reading": "板厚に比例しない"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "compare",
+      "title": "曲げ半径を同じにした場合",
+      "rows": [
+        [
+          "薄い板",
+          "外側の伸びは比較的小さい"
+        ],
+        [
+          "厚い板",
+          "外側がより強く伸ばされる"
+        ]
+      ],
+      "caption": "板が厚いほど必要な曲げ半径が大きい"
     }
   ]
 }

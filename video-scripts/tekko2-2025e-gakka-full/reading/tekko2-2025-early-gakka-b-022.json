@@ -131,7 +131,7 @@
       "id": "10-reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。974ミリメートル。",
+      "say": "正解はハ。鋼板を伸ばして平らにした長さは974ミリメートルです。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "板厚の中央を通る中立面の半径は、90に板厚の半分の10を足して100ミリメートルです。直線部分は290、80、290ミリメートルです。直角曲げ二つの長さは合わせて半円で、3点一四掛ける100、つまり314ミリメートルです。直線の660に314を足すと、974ミリメートルになります。",
+      "say": "ハの974ミリメートルは、曲げても長さが変わらない中立面に沿った長さです。条件は、板厚20、内側半径90、横の寸法が両側400、全体の高さ300ミリメートルです。円周率は3点14です。板厚の半分10を内側半径90に足し、中立面の半径は100です。外側半径は110なので、横の直線部分は両方とも400引く110で290です。中央は300から110を2つ引き、80です。角は90度が2つなので、中立面の弧は半円分です。3点14掛ける100で314です。直線の合計660と足すと974ミリメートルです。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -149,7 +149,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。板厚の中心を通る中立面に沿って求めると974ミリメートルです。780ミリメートルは直線部と曲線部を正しく合計した値ではありません。",
+      "say": "イの780ミリメートルは、直線部660ミリメートルと半円分の314ミリメートルを足した長さより短くなります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -157,7 +157,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。横方向の寸法400ミリメートルを2倍するだけでは展開長になりません。中央の直線部と曲げ部の弧長も考えます。",
+      "say": "ロの800ミリメートルは横の400を2つ足した値で、中央の直線や曲げた部分の長さを表しません。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -165,7 +165,7 @@
       "id": "14-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。内側の半径90ミリメートルに板厚の半分を加え、中立面の弧の長さを求めます。指定の円周率で計算した結果は974ミリメートルです。",
+      "say": "ニの980ミリメートルは、指定の円周率3点14で求めた974ミリメートルより6ミリメートル長いです。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -173,7 +173,7 @@
       "id": "15-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "板厚の中央で測った直線部と曲げ部を合わせると、展開した長さを求められます。",
+      "say": "曲げの展開長さは、中立面の直線部分と曲線部分を足して求めます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -184,7 +184,7 @@
       "verdict": "incorrect",
       "judgement_span": "780mm",
       "error_span": "780mm",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     },
     {
@@ -192,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "800mm",
       "error_span": "800mm",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "13-reason"
     },
     {
@@ -208,7 +208,7 @@
       "verdict": "incorrect",
       "judgement_span": "980mm",
       "error_span": "980mm",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "14-reason"
     }
   ],
@@ -251,5 +251,42 @@
       "audio_mode": "overview",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "11-reason",
+      "kind": "calc",
+      "title": "曲がった鋼板の展開長",
+      "rows": [
+        [
+          "中立面の半径",
+          "90 + 20 ÷ 2 = 100 mm"
+        ],
+        [
+          "直線部",
+          "(400 − 110) × 2 + (300 − 220) = 660 mm"
+        ],
+        [
+          "2つの曲げの弧",
+          "3.14 × 100 = 314 mm"
+        ],
+        [
+          "展開長",
+          "660 + 314 = 974 mm"
+        ]
+      ],
+      "caption": "外側半径は90 + 20 = 110 mm",
+      "progressive": true,
+      "pinned_numbers": [
+        "20 mm（板厚）",
+        "90 mm（内側半径）",
+        "400 mm（左右）",
+        "300 mm（高さ）",
+        "3.14（円周率）"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/tekko2/2025-early/b-022.png"
   ]
 }

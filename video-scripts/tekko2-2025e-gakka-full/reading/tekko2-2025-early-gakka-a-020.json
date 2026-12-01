@@ -80,7 +80,7 @@
       "id": "06-reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しい。",
+      "say": "正解はまる。抜取検査の検査特性曲線はオーシー曲線と呼びます。",
       "transform_codes": [
         "label"
       ],
@@ -90,7 +90,7 @@
       "id": "07-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "オーシー曲線は、ロットの品質と、そのロットが抜取検査で合格する確率との関係を示します。",
+      "say": "検査特性曲線をオーシー曲線と呼ぶ説明が合っています。抜取検査とは、品物の一部を調べてまとまり全体の合否を決める検査です。まとまりの不良品の割合に応じて、合格と判定する確率が変わります。その関係を示すのがオーシー曲線です。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -98,7 +98,7 @@
       "id": "08-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "検査特性曲線という名称と対応させます。",
+      "say": "オーシー曲線は、品物のまとまりの品質と抜取検査での合格確率を結び付けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -107,7 +107,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "抜取検査において検査特性曲線は、OC曲線とも呼ばれている。",
+      "judgement_span": "検査特性曲線は、OC曲線",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "07-reason"
@@ -136,6 +136,24 @@
       "literal": "×",
       "meaning": "公式選択肢のラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "07-reason",
+      "kind": "table",
+      "title": "OC曲線が結ぶ2つの量",
+      "rows": [
+        [
+          "ロットの品質",
+          "品物のまとまりの不良割合"
+        ],
+        [
+          "検査の合格確率",
+          "一部の検査で全体を合格とする確率"
+        ]
+      ],
+      "caption": "抜取検査の判定の性質を示す"
     }
   ]
 }

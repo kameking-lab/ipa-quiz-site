@@ -110,7 +110,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。で除した。",
+      "say": "正解はニ。伸びた量を、荷重をかける前の長さで割ります。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ひずみは伸びを元の長さで割った値です。",
+      "say": "ニので除した、とは割ったという意味です。ひずみは、元の長さに対してどれだけ伸びたかの割合です。例えば元の長さが100ミリメートルで、伸びが1ミリメートルなら、1を100で割ります。ひずみは0点01です。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -128,7 +128,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。伸びに元の長さを足しても、変形の割合にはなりません。ひずみは長さどうしの比で表します。",
+      "say": "イの足し算で得られるのは伸びた後の長さで、元の長さに対する割合ではありません。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -136,7 +136,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。元の長さから伸びを引く計算では、変形量の割合を求められません。ひずみの定義とは異なります。",
+      "say": "ロの引き算では値は長さのままで、元の長さに対する伸びの割合にはなりません。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。伸びと元の長さを掛けると長さの二乗の量になります。ひずみはそのような量ではありません。",
+      "say": "ハの掛け算は長さ同士を掛けるので、長さの単位を持たない割合は得られません。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -152,7 +152,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "同じ伸びでも、元の長さが大きければひずみは小さくなります。",
+      "say": "伸びた長さを元の長さで割ると、元に対する変形の割合が分かります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -163,7 +163,7 @@
       "verdict": "incorrect",
       "judgement_span": "に加えた",
       "error_span": "に加えた",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "10-reason"
     },
     {
@@ -171,7 +171,7 @@
       "verdict": "incorrect",
       "judgement_span": "から減じた",
       "error_span": "から減じた",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
@@ -179,7 +179,7 @@
       "verdict": "incorrect",
       "judgement_span": "に乗じた",
       "error_span": "に乗じた",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     },
     {
@@ -221,6 +221,33 @@
       "literal": "ニ",
       "meaning": "公式選択肢のラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "calc",
+      "title": "伸びからひずみを求める例",
+      "rows": [
+        [
+          "分子",
+          "伸びた量 1 mm"
+        ],
+        [
+          "分母",
+          "元の長さ 100 mm"
+        ],
+        [
+          "ひずみ",
+          "1 ÷ 100 = 0.01"
+        ]
+      ],
+      "caption": "同じ長さの単位が消えて割合になる",
+      "progressive": true,
+      "pinned_numbers": [
+        "100 mm（元の長さの例）",
+        "1 mm（伸びの例）"
+      ]
     }
   ]
 }

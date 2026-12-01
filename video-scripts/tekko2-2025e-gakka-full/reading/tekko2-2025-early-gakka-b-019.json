@@ -110,7 +110,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。エキスパンダ。",
+      "say": "正解はニ。ころ広げで管を管板に固定する工具は、エキスパンダです。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "エキスパンダのころを管の内側に押し当てて回転させ、管を広げます。",
+      "say": "ニのエキスパンダは、管の内側から管を広げる工具です。ころは小さい円筒形の部品です。ころを内側に押し当てて回すと、管が外へ広がり、穴の壁に押し付けられます。これで管を穴の空いた板に固定できます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -128,7 +128,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。チューブプーラは管を抜き取る際の工具です。管を内側から広げて管板へ固定する工具ではありません。",
+      "say": "イのチューブプーラは、取り付けられた管を引き抜く工具です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -136,7 +136,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。フェーシングツールは端面などを加工する工具です。ころ広げによって管を固定する工具とは役割が異なります。",
+      "say": "ロのフェーシングツールは、管などの端の面を削って整える工具です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。トルクレンチは締付けトルクを管理する工具です。管の内径を広げる工具そのものではありません。",
+      "say": "ハのトルクレンチは、ねじなどを回す力の大きさを管理する工具です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -152,7 +152,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "管板の穴へ管を固定するころ広げに使います。",
+      "say": "取り付けのころ広げにはエキスパンダ、取り外しにはチューブプーラを使います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -163,7 +163,7 @@
       "verdict": "incorrect",
       "judgement_span": "チューブプーラ",
       "error_span": "チューブプーラ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "10-reason"
     },
     {
@@ -171,7 +171,7 @@
       "verdict": "incorrect",
       "judgement_span": "フェーシングツール",
       "error_span": "フェーシングツール",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
@@ -179,7 +179,7 @@
       "verdict": "incorrect",
       "judgement_span": "トルクレンチ",
       "error_span": "トルクレンチ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     },
     {
@@ -211,6 +211,43 @@
       "literal": "ニ",
       "meaning": "公式選択肢のラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "09-reason",
+        "10-reason",
+        "11-reason",
+        "12-reason"
+      ],
+      "kind": "table",
+      "title": "管を扱う工具の用途",
+      "rows": [
+        [
+          "エキスパンダ",
+          "内側から広げて固定"
+        ],
+        [
+          "チューブプーラ",
+          "管を引き抜く"
+        ],
+        [
+          "フェーシングツール",
+          "端面を整える"
+        ],
+        [
+          "トルクレンチ",
+          "締付けの力を管理"
+        ]
+      ],
+      "caption": "取り付けるか、外すか、整えるかを区別",
+      "active": {
+        "09-reason": 0,
+        "10-reason": 1,
+        "11-reason": 2,
+        "12-reason": 3
+      }
     }
   ]
 }

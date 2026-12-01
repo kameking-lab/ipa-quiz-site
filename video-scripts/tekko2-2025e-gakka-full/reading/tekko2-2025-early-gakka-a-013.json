@@ -101,7 +101,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤り。",
+      "say": "正解はばつ。溶接の指示は矢の側ですが、実形では反対側に溶接されています。",
       "transform_codes": [
         "label"
       ],
@@ -111,7 +111,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "基線の下側にあるすみ肉溶接の記号は、矢の側を溶接する指示です。",
+      "say": "溶接記号と実形が一致する、という記述が誤りです。日本産業規格では、三角のすみ肉記号が基線の下なら矢の側です。この問題の矢は、縦の板の右側の角を指しています。実形のすみ肉は縦の板の左側なので、指示と反対です。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -119,7 +119,7 @@
       "id": "10-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "図の実形は矢の反対側にすみ肉が描かれており、記号の指示と一致しません。",
+      "say": "基線の下の記号は、矢が示した側を溶接する指示です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -136,8 +136,8 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "日本産業規格(JIS)によれば、下図の溶接記号の実形は、正しい。",
-      "error_span": "日本産業規格(JIS)によれば、下図の溶接記号の実形は、正しい。",
+      "judgement_span": "溶接記号の実形は、正しい",
+      "error_span": "溶接記号の実形は、正しい",
       "reason_mode": "detailed",
       "covered_by": "09-reason"
     }
@@ -166,6 +166,49 @@
     {
       "claim": "基線の下側にあるすみ肉溶接の記号は、矢の側を溶接する指示です。",
       "source": "https://www-it.jwes.or.jp/symbol/isybtop.jsp"
+    },
+    {
+      "claim": "基線の下に置いた溶接記号の意味",
+      "source": "https://www-it.jwes.or.jp/symbol/tebiki.jsp"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "figure_marks",
+      "title": "溶接記号と実形の照合",
+      "rows": [
+        [
+          "指示",
+          "矢が示す縦板の右側"
+        ],
+        [
+          "実形",
+          "縦板の左側にすみ肉"
+        ]
+      ],
+      "caption": "基線の下は矢の側を示す",
+      "marks": [
+        {
+          "box": [
+            0.64,
+            0.27,
+            0.69,
+            0.38
+          ]
+        },
+        {
+          "box": [
+            0.58,
+            0.79,
+            0.65,
+            0.89
+          ]
+        }
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/tekko2/2025-early/a-013.png"
   ]
 }

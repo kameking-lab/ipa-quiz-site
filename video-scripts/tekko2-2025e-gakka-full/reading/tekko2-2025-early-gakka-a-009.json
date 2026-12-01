@@ -80,7 +80,7 @@
       "id": "06-reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しい。",
+      "say": "正解はまる。焼入れした鋼にねばりを戻す処理は焼戻しです。",
       "transform_codes": [
         "label"
       ],
@@ -90,7 +90,7 @@
       "id": "07-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "焼入れで硬くなった鋼を再加熱して、硬さとねばり強さのバランスを調整する処理が焼戻しです。",
+      "say": "焼入れの後にねばりを回復させる、という説明が合っています。焼入れで鋼は硬くなりますが、硬さが増したままだと割れやすい場合があります。もう一度加熱する焼戻しで、硬さと割れにくさを調整します。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -98,7 +98,7 @@
       "id": "08-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "焼入れ後のもろさを抑える役割があります。",
+      "say": "焼入れで硬くした後、焼戻しで使う目的に合うねばりを得ます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -107,7 +107,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "焼入れした鋼にねばり強さを回復させる熱処理を、焼戻しという。",
+      "judgement_span": "ねばり強さを回復させる熱処理",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "07-reason"
@@ -131,6 +131,24 @@
       "literal": "×",
       "meaning": "公式選択肢のラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "07-reason",
+      "kind": "timeline",
+      "title": "鋼の硬さとねばり",
+      "rows": [
+        [
+          "焼入れ",
+          "鋼を硬くする"
+        ],
+        [
+          "焼戻し",
+          "再加熱してねばりを調整する"
+        ]
+      ],
+      "caption": "硬さと割れにくさを両立させる"
     }
   ]
 }

@@ -80,7 +80,7 @@
       "id": "06-reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しい。",
+      "say": "正解はまる。板を曲げた後に少し戻るのが、スプリングバックです。",
       "transform_codes": [
         "label"
       ],
@@ -90,7 +90,7 @@
       "id": "07-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "曲げた板には塑性変形と弾性変形の両方が含まれます。",
+      "say": "曲げる力を取り去ると、弾性変形の分が戻るという記述が合っています。弾性変形は、力を抜くと元に戻る変形です。力を抜いても残る変形を、塑性変形と呼びます。曲げた板には両方があるので、曲げた形を残しながら角度が少し戻ります。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -98,7 +98,7 @@
       "id": "08-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "除荷で弾性変形分が戻り、曲げ角度などが変わる現象がスプリングバックです。",
+      "say": "荷重を外した後に戻る変形が、スプリングバックを起こします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -107,7 +107,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "曲げ加工を行った後、荷重を除くと板の弾性変形の部分が戻る現象を、スプリングバックという。",
+      "judgement_span": "荷重を除くと板の弾性変形の部分が戻る",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "07-reason"
@@ -131,6 +131,24 @@
       "literal": "×",
       "meaning": "公式選択肢のラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "07-reason",
+      "kind": "compare",
+      "title": "板を曲げたときの変形",
+      "rows": [
+        [
+          "弾性変形",
+          "力を抜くと戻る"
+        ],
+        [
+          "塑性変形",
+          "力を抜いても残る"
+        ]
+      ],
+      "caption": "戻る分だけ角度が変わる"
     }
   ]
 }

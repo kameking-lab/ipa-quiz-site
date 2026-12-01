@@ -110,7 +110,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。オーバラップ。",
+      "say": "正解はハ。オーバラップは、この問題で放射線透過試験の検出対象から外れます。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "オーバラップは溶接金属が母材に融合せず表面へかぶさる欠陥です。",
+      "say": "ハのオーバラップは、溶けた金属が土台の金属とつながらず、表面を覆う欠陥です。放射線透過試験は、放射線が材料を通ったときの差を見ます。オーバラップは表面の形に出るので、外観を確認する検査に向きます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -128,7 +128,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。ブローホールは溶接金属に残った空洞です。放射線の透過の差によって検出する対象となります。",
+      "say": "イのブローホールは溶接金属の中にできる空洞で、放射線の通りやすさの差として見つけられます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -136,7 +136,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。溶込み不良は溶接部の内部に未溶融の部分が残る欠陥です。放射線透過試験の検出対象です。",
+      "say": "ロの溶込み不良は、継ぎ目の奥まで金属が十分に溶けていない欠陥で、透過像に出ることがあります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。割れも放射線透過試験の検出対象になります。ただし検出性は割れの向きなどに左右され、すべてが必ず写るという意味ではありません。",
+      "say": "ニの割れは透過試験で検出できることがあります。放射線と割れの向きなどで、像に出るかが変わります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -152,7 +152,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "設問では放射線透過試験の対象として誤りとなります。",
+      "say": "オーバラップは、溶接金属が表面へかぶさった形を見て調べます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -163,7 +163,7 @@
       "verdict": "incorrect",
       "judgement_span": "ブローホール",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "10-reason"
     },
     {
@@ -171,7 +171,7 @@
       "verdict": "incorrect",
       "judgement_span": "溶込み不良",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
@@ -217,6 +217,24 @@
     {
       "claim": "オーバラップは溶接金属が母材に融合せず表面へかぶさる欠陥です。",
       "source": "https://www.mlit.go.jp/common/001247222.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "compare",
+      "title": "溶接の欠陥と検査",
+      "rows": [
+        [
+          "オーバラップ",
+          "表面へかぶさる形を外観で確認"
+        ],
+        [
+          "ブローホールなど",
+          "内部の空洞などを透過像で確認"
+        ]
+      ],
+      "caption": "欠陥の場所や向きで検査を使い分ける"
     }
   ]
 }

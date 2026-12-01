@@ -110,7 +110,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。金切りのこ盤は、工作物の切断に使用する。",
+      "say": "正解はニ。工作物を切断する機械は金切りのこ盤です。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "金切りのこ盤は、のこ刃を使って工作物を切断します。",
+      "say": "ニの金切りのこ盤は、金属用ののこ刃を動かして材料を切り分けます。工作物は加工する材料のことです。材料を必要な長さに切るときに使います。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -128,7 +128,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。ボール盤の主な加工はドリルによる穴あけです。形鋼を切断する機械とする説明は適切ではありません。",
+      "say": "イのボール盤は、ドリルを回して材料に穴をあける機械です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -136,7 +136,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。研削盤は砥石を使った研削のための機械です。原問の溝の切削加工との組合せは適切ではありません。",
+      "say": "ロの研削盤は、といしを使って表面などを細かく削って仕上げる機械です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。平削り盤は工作物を往復させて平面などを削ります。ねじ切り加工用とする組合せは適切ではありません。",
+      "say": "ハの平削り盤は、工作物を往復させるなどして平らな面を削る機械です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -152,7 +152,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "機械の用途を正しく組み合わせています。",
+      "say": "機械の名前は、切断、穴あけ、研削、平面加工という役割と結び付けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -161,31 +161,31 @@
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "ボール盤は、形鋼の切断に使用する。",
-      "error_span": "ボール盤は、形鋼の切断に使用する。",
-      "reason_mode": "detailed",
+      "judgement_span": "ボール盤は、形鋼の切断",
+      "error_span": "ボール盤は、形鋼の切断",
+      "reason_mode": "brief",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
-      "judgement_span": "研削盤は、溝の切削加工に使用する。",
-      "error_span": "研削盤は、溝の切削加工に使用する。",
-      "reason_mode": "detailed",
+      "judgement_span": "研削盤は、溝の切削加工",
+      "error_span": "研削盤は、溝の切削加工",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
-      "judgement_span": "平削り盤は、ねじ切り加工に使用する。",
-      "error_span": "平削り盤は、ねじ切り加工に使用する。",
-      "reason_mode": "detailed",
+      "judgement_span": "平削り盤は、ねじ切り加工",
+      "error_span": "平削り盤は、ねじ切り加工",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     },
     {
       "choice_label": "ニ",
       "verdict": "correct",
-      "judgement_span": "金切りのこ盤は、工作物の切断に使用する。",
+      "judgement_span": "金切りのこ盤は、工作物の切断",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -216,6 +216,43 @@
       "literal": "「溝の切削加工」",
       "meaning": "引用の範囲",
       "reading": "溝の切削加工"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "09-reason",
+        "10-reason",
+        "11-reason",
+        "12-reason"
+      ],
+      "kind": "table",
+      "title": "汎用工作機械の主な役割",
+      "rows": [
+        [
+          "金切りのこ盤",
+          "材料の切断"
+        ],
+        [
+          "ボール盤",
+          "ドリルで穴あけ"
+        ],
+        [
+          "研削盤",
+          "といしで研削"
+        ],
+        [
+          "平削り盤",
+          "平面などを削る"
+        ]
+      ],
+      "caption": "工具と加工の種類に着目",
+      "active": {
+        "09-reason": 0,
+        "10-reason": 1,
+        "11-reason": 2,
+        "12-reason": 3
+      }
     }
   ]
 }

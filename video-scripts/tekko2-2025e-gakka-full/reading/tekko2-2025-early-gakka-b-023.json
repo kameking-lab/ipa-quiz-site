@@ -110,7 +110,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。シャルピー。",
+      "say": "正解はイ。振り子のハンマで試験片を折るシャルピー衝撃試験です。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "シャルピー試験は、振り子式のハンマで試験片を破断させる衝撃試験です。",
+      "say": "イのシャルピー試験では、振り子状のハンマを1回当てて試験片を折ります。折れるまでに材料が受け取ったエネルギーを、ハンマが元の高さまで戻らなかった分などから求めます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -128,7 +128,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。ブリネルは硬さ試験の名称です。試験片を一回の衝撃で破断して吸収エネルギーを測る方法ではありません。",
+      "say": "ロのブリネルは、球を押し付けてできるくぼみから硬さを調べます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -136,7 +136,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。ロックウェルは圧子の押込みによる硬さ試験です。設問が説明する衝撃試験とは異なります。",
+      "say": "ハのロックウェルは、硬い圧子を押し込んだ深さを使って硬さを調べます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。ショア硬さ試験は反発を利用します。試験片を破断させるシャルピー衝撃試験と区別します。",
+      "say": "ニのショア硬さ試験は、落とした小さなハンマが跳ね返る高さを使います。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -152,7 +152,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "設問にある吸収エネルギーなどを調べます。",
+      "say": "試験片を折って吸収エネルギーを調べるのがシャルピー衝撃試験です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -171,7 +171,7 @@
       "verdict": "incorrect",
       "judgement_span": "ブリネル",
       "error_span": "ブリネル",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "10-reason"
     },
     {
@@ -179,7 +179,7 @@
       "verdict": "incorrect",
       "judgement_span": "ロックウェル",
       "error_span": "ロックウェル",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "ショア",
       "error_span": "ショア",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     }
   ],
@@ -211,6 +211,43 @@
       "literal": "ニ",
       "meaning": "公式選択肢のラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "09-reason",
+        "10-reason",
+        "11-reason",
+        "12-reason"
+      ],
+      "kind": "table",
+      "title": "衝撃試験と硬さ試験",
+      "rows": [
+        [
+          "シャルピー",
+          "振り子で折る"
+        ],
+        [
+          "ブリネル",
+          "球で付けたくぼみ"
+        ],
+        [
+          "ロックウェル",
+          "圧子の押込み深さ"
+        ],
+        [
+          "ショア",
+          "跳ね返りの高さ"
+        ]
+      ],
+      "caption": "試験片を破断させるのはシャルピー",
+      "active": {
+        "09-reason": 0,
+        "10-reason": 1,
+        "11-reason": 2,
+        "12-reason": 3
+      }
     }
   ]
 }
