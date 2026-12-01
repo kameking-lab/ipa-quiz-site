@@ -139,7 +139,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[③]",
-      "say": "正解は3番。176メガパスカルです。",
+      "say": "正解は三番。はりに生じる最大曲げ応力は、約百七十六メガパスカルです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -151,7 +151,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "アイイコールパイかっこ、60の4乗マイナス40の4乗、かっこ閉じ割る64およそ等しい5点105かける10の5乗ミリメートルの4乗より、3かける10の6乗かける30割るアイおよそ等しい176メガパスカル。",
+      "say": "曲げ応力は、曲げに抵抗する材料の中の、面積当たりの力です。条件は支点間が三メートル、中央の荷重が四キロニュートンです。左右の支点に二キロニュートンずつかかります。片方の反力に中央までの一点五メートルを掛け、最大曲げモーメントは三キロニュートンメートルです。断面の外径は六十、内径は四十ミリメートルです。円の外径と内径の四乗の差にパイを掛け、六十四で割ります。得られる断面二次モーメントは約五十一万ミリメートルの四乗です。曲げモーメントをニュートンミリメートルに直して外側までの距離三十ミリを掛け、その値で割ると、三番の約百七十六メガパスカルです。",
       "transform_codes": [
         "oral_syntax",
         "formula",
@@ -163,7 +163,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[③]",
-      "say": "はりの最大曲げ応力は、最大曲げモーメントを断面係数で割って求めます。",
+      "say": "中空の断面では、外側の円から内側の穴の分を引いて曲げへの抵抗を求めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -177,7 +177,7 @@
       "judgement_span": "705 MPa",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-3"
     },
     {
       "choice_label": "②",
@@ -185,7 +185,7 @@
       "judgement_span": "470 MPa",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-3"
     },
     {
       "choice_label": "③",
@@ -193,7 +193,7 @@
       "judgement_span": "176 MPa",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "reason-3"
     },
     {
       "choice_label": "④",
@@ -201,7 +201,7 @@
       "judgement_span": "118 MPa",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-3"
     },
     {
       "choice_label": "⑤",
@@ -209,7 +209,7 @@
       "judgement_span": "88 MPa",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-3"
     }
   ],
   "symbols": [
@@ -302,6 +302,35 @@
     {
       "claim": "日本技術士会 公式正答",
       "source": "https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf#page=4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-3",
+      "kind": "calc",
+      "title": "中空のはりの最大曲げ応力",
+      "rows": [
+        [
+          "中央の曲げモーメント",
+          "4 kN × 3 m ÷ 4 ＝ 3 × 10⁶ N·mm"
+        ],
+        [
+          "断面2次モーメント",
+          "π(60⁴ − 40⁴)/64 ≈ 5.11 × 10⁵ mm⁴"
+        ],
+        [
+          "外縁の応力",
+          "(3 × 10⁶ × 30) ÷ (5.11 × 10⁵) ≈ 176 MPa"
+        ]
+      ],
+      "caption": "中央のモーメントと外縁までの距離を使う",
+      "pinned_numbers": [
+        "L 3 m",
+        "中央荷重 4 kN",
+        "外径 60 mm",
+        "内径 40 mm"
+      ],
+      "progressive": true
     }
   ]
 }

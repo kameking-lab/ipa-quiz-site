@@ -140,7 +140,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[③]",
-      "say": "正解は3番。9700ニュートンです。",
+      "say": "正解は三番。船の抵抗はおよそ九千七百ニュートンです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -152,7 +152,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "イータエイチイコール0点94割る0点8イコール1点175より、アールイコール110000かける0点6かける1点0かける1点175割る8イコール9693点75ニュートン。",
+      "say": "抵抗を求めるには、軸から渡された動力のうち、船を進めるのに使われる分を知る必要があります。条件は船速毎秒八メートル、伝達動力百十キロワットです。プロペラ単独効率はゼロ点六、船後プロペラ効率比は一です。推力減少率ゼロ点ゼロ六と伴流率ゼロ点二を使い、一からそれぞれを引きます。ゼロ点九四をゼロ点八で割り、船殻効率一点一七五を得ます。伝達動力に三つの効率を掛け、船を進める動力は七十七点五五キロワットです。ワットに直して毎秒八メートルで割ると、三番の約九千七百ニュートンになります。",
       "transform_codes": [
         "oral_syntax",
         "formula",
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[③]",
-      "say": "伝達馬力から抵抗を求めるときは、各効率を掛けて得た有効馬力を船速で割ります。",
+      "say": "船を進める有効な動力は、全体の効率を掛けて求め、船速で割ると抵抗になります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -178,7 +178,7 @@
       "judgement_span": "7000 N",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-3"
     },
     {
       "choice_label": "②",
@@ -186,7 +186,7 @@
       "judgement_span": "8300 N",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-3"
     },
     {
       "choice_label": "③",
@@ -194,7 +194,7 @@
       "judgement_span": "9700 N",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "reason-3"
     },
     {
       "choice_label": "④",
@@ -202,7 +202,7 @@
       "judgement_span": "10300 N",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-3"
     },
     {
       "choice_label": "⑤",
@@ -210,7 +210,7 @@
       "judgement_span": "16200 N",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-3"
     }
   ],
   "symbols": [
@@ -273,6 +273,37 @@
     {
       "claim": "日本技術士会 公式正答",
       "source": "https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf#page=4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-3",
+      "kind": "calc",
+      "title": "伝達動力から船の抵抗を求める",
+      "rows": [
+        [
+          "船殻効率",
+          "(1 − 0.06)/(1 − 0.2) ＝ 1.175"
+        ],
+        [
+          "有効動力",
+          "110 × 0.6 × 1.0 × 1.175 ＝ 77.55 kW"
+        ],
+        [
+          "船の抵抗",
+          "77,550 W ÷ 8 m/s ≈ 9,700 N"
+        ]
+      ],
+      "caption": "船を進める動力は抵抗と船速の積",
+      "pinned_numbers": [
+        "船速 8.0 m/s",
+        "動力 110 kW",
+        "単独効率 0.6",
+        "船後効率比 1.0",
+        "推力減少率 0.06",
+        "伴流率 0.2"
+      ],
+      "progressive": true
     }
   ]
 }
