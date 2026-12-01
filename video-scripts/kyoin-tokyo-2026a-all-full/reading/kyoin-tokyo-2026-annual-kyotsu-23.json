@@ -1,0 +1,316 @@
+{
+  "question_id": "kyoin-tokyo-2026-annual-kyotsu-23",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kyoinsaiyopr.metro.tokyo.lg.jp/recruit/exam_r8/%E5%95%8F%E9%A1%8C/%E6%95%99%E8%81%B7%E6%95%99%E9%A4%8A.pdf",
+    "answer_url": "https://www.kyoinsaiyopr.metro.tokyo.lg.jp/recruit/exam_r8/%E6%AD%A3%E7%AD%94%E8%A1%A8/%E6%95%99%E8%81%B7%E6%95%99%E9%A4%8A.pdf"
+  },
+  "original": {
+    "prompt": "次の表は、「令和６年度『児童・生徒のインターネット利用状況調査』調査報告書」（東京都 教育庁　令和７年３月）において、「インターネットで知らない人とやりとりしたことがありますか。（複数回答可）」という質問項目に対する児童・生徒の回答をまとめたものである。表中の空欄　ア　～　ウ　には、下のＡ～Ｃのいずれかが当てはまる。ア～ウと、Ａ～Ｃとの組合せとして適切なものは、下の １ ～ ５ のうちのどれか。\nＡ　「いいね」ボタンを押したことがある\nＢ　やりとりしたことはない\nＣ　直接会ったことがある",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ア－Ａ　イ－Ｂ　ウ－Ｃ"
+      },
+      {
+        "label_official": "2",
+        "text": "ア－Ａ　イ－Ｃ　ウ－Ｂ"
+      },
+      {
+        "label_official": "3",
+        "text": "ア－Ｂ　イ－Ａ　ウ－Ｃ"
+      },
+      {
+        "label_official": "4",
+        "text": "ア－Ｃ　イ－Ａ　ウ－Ｂ"
+      },
+      {
+        "label_official": "5",
+        "text": "ア－Ｃ　イ－Ｂ　ウ－Ａ"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "インターネット利用状況調査の空欄アからウに入る組合せとして、適切なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問23。児童生徒のネット利用。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "インターネットで知らない人とやりとりした経験の表です。列は空欄ア、感想やコメントを書き込んだことがある、ディーエム、ダイレクトメッセージなどのやりとりをしたことがある、空欄イ、空欄ウ、わからないの順です。各数値の単位はパーセントです。全体11434人は39.6、18.9、12.0、3.3、47.9、13.3。小学校7153人は29.0、11.7、4.2、1.4、56.9、16.5。中学校2398人は62.2、33.2、23.2、4.4、31.8、5.8。高等学校1282人は65.8、35.5、36.7、12.5、23.8、5.1。特別支援学校601人は19.0、11.3、6.5、1.8、57.6、23.3です。人数は回答比率を求めるときの基数です。比率は小数第2位を四捨五入した百分率です。複数回答なので、回答件数の合計は母数を超え、比率の合計は100.0パーセントを超えます。",
+      "transform_codes": [
+        "format",
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の表は、令和6年度児童、生徒のインターネット利用状況調査調査報告書、東京都教育庁令和7年3月、において、インターネットで知らない人とやりとりしたことがありますか。複数回答可、という質問項目に対する児童、生徒の回答をまとめたものである。表中の空欄アからウには、下のエーからシーのいずれかが当てはまる。アからウと、エーからシーとの組合せとして適切なものは、下の、1から5、のうちのどれか。記述エー。いいねボタンを押したことがある、記述ビー。やりとりしたことはない、記述シー。直接会ったことがある。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。アはエー、イはビー、ウはシー。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。アはエー、イはシー、ウはビー。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。アはビー、イはエー、ウはシー。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。アはシー、イはエー、ウはビー。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。アはシー、イはビー、ウはエー。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "インターネット利用状況調査の空欄アからウに入る組合せとして、適切なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。アはエー、イはシー、ウはビーです。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "全体の割合で、ア39.6パーセントがいいねボタン、イ3.3パーセントが直接会った経験、ウ47.9パーセントがやりとりしたことはないという回答に対応する。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "全体の割合で、ア39.6パーセントがいいねボタン、イ3.3パーセントが直接会った経験、ウ47.9パーセントがやりとりしたことはないという回答に対応する。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ア－Ａ　イ－Ｂ　ウ－Ｃ",
+      "error_span": "ア－Ａ　イ－Ｂ　ウ－Ｃ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "ア－Ａ　イ－Ｃ　ウ－Ｂ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ア－Ｂ　イ－Ａ　ウ－Ｃ",
+      "error_span": "ア－Ｂ　イ－Ａ　ウ－Ｃ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ア－Ｃ　イ－Ａ　ウ－Ｂ",
+      "error_span": "ア－Ｃ　イ－Ａ　ウ－Ｂ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "ア－Ｃ　イ－Ｂ　ウ－Ａ",
+      "error_span": "ア－Ｃ　イ－Ｂ　ウ－Ａ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "記述のラベル",
+      "reading": "記述エー。"
+    },
+    {
+      "literal": "B",
+      "meaning": "記述のラベル",
+      "reading": "記述ビー。"
+    },
+    {
+      "literal": "C",
+      "meaning": "記述のラベル",
+      "reading": "記述シー。"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字・略号",
+      "reading": "エー"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字・略号",
+      "reading": "シー"
+    },
+    {
+      "literal": " ~ ",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "~",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "ア-A",
+      "meaning": "組合せ",
+      "reading": "アはエー"
+    },
+    {
+      "literal": "イ-B",
+      "meaning": "組合せ",
+      "reading": "イはビー"
+    },
+    {
+      "literal": "ウ-C",
+      "meaning": "組合せ",
+      "reading": "ウはシー"
+    },
+    {
+      "literal": "イ-C",
+      "meaning": "組合せ",
+      "reading": "イはシー"
+    },
+    {
+      "literal": "ウ-B",
+      "meaning": "組合せ",
+      "reading": "ウはビー"
+    },
+    {
+      "literal": "ア-B",
+      "meaning": "組合せ",
+      "reading": "アはビー"
+    },
+    {
+      "literal": "イ-A",
+      "meaning": "組合せ",
+      "reading": "イはエー"
+    },
+    {
+      "literal": "ア-C",
+      "meaning": "組合せ",
+      "reading": "アはシー"
+    },
+    {
+      "literal": "ウ-A",
+      "meaning": "組合せ",
+      "reading": "ウはエー"
+    },
+    {
+      "literal": "%",
+      "meaning": "単位",
+      "reading": "パーセント"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": ""
+    }
+  ]
+}
