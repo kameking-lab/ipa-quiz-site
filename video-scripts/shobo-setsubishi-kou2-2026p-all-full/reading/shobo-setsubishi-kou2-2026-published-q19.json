@@ -122,7 +122,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。50ボルトです。",
+      "say": "正解は二番。一次端子に加えるのは五十ボルトです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -134,7 +134,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "理想変圧器の電圧比は巻数比に等しい。1500かける10割る300イコール50ボルトです。",
+      "say": "変圧器は、巻いた線の回数の違いで電圧を変えます。二番を求める条件は、一次が十回、二次が三百回、二次側の電圧が千五百ボルトです。理想変圧器では電圧の比が巻数の比になります。二次の巻数は一次の三十倍なので、電圧も三十倍です。千五百を三十で割ると、一次側は五十ボルトです。",
       "transform_codes": [
         "oral_syntax",
         "formula",
@@ -146,7 +146,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "理想変圧器では、二次電圧と一次電圧の比が巻数比に等しくなります。",
+      "say": "理想変圧器では、巻数が三十倍の側に三十倍の電圧が出るので、反対側は三十で割ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -158,9 +158,9 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "30 V",
-      "error_span": "30 V",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-2"
     },
     {
       "choice_label": "2",
@@ -168,23 +168,23 @@
       "judgement_span": "50 V",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "120 V",
-      "error_span": "120 V",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-2"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "150 V",
-      "error_span": "150 V",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-2"
     }
   ],
   "symbols": [
@@ -212,6 +212,30 @@
       "literal": "=",
       "meaning": "演算・関係・区切り",
       "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-2",
+      "kind": "calc",
+      "title": "巻数比から一次電圧を求める",
+      "rows": [
+        [
+          "電圧の倍率",
+          "300 ÷ 10 ＝ 30"
+        ],
+        [
+          "一次電圧",
+          "1,500 V ÷ 30 ＝ 50 V"
+        ]
+      ],
+      "caption": "理想変圧器では電圧比と巻数比が同じ",
+      "pinned_numbers": [
+        "一次 10回",
+        "二次 300回",
+        "二次電圧 1,500 V"
+      ],
+      "progressive": true
     }
   ]
 }

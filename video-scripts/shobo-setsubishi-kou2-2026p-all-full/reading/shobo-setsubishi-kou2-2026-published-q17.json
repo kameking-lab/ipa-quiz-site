@@ -122,7 +122,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。75パーセントです。",
+      "say": "正解は二番。負荷の力率は、七十五パーセントです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -134,7 +134,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "力率は有効電力割る皮相電力。900割るかっこ、100かける12、かっこ閉じイコール0点75イコール75パーセントとなります。",
+      "say": "力率は、交流で電圧と電流の積のうち、どれだけが実際に使われる電力かを示す割合です。条件は、単相交流の電圧百ボルト、電流十二アンペア、消費電力九百ワットです。百と十二を掛けると、見かけの電力は千二百ボルトアンペアです。九百を千二百で割るとゼロ点七五なので、七十五パーセントです。",
       "transform_codes": [
         "oral_syntax",
         "formula",
@@ -146,7 +146,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "単相交流の力率は、有効電力を電圧と電流の積で割った割合です。",
+      "say": "単相交流の力率は、実際に消費した電力を、電圧と電流の積で割ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -158,9 +158,9 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "65%",
-      "error_span": "65%",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-2"
     },
     {
       "choice_label": "2",
@@ -168,23 +168,23 @@
       "judgement_span": "75%",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "85%",
-      "error_span": "85%",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-2"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "95%",
-      "error_span": "95%",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-2"
     }
   ],
   "symbols": [
@@ -237,6 +237,34 @@
       "literal": "=",
       "meaning": "演算・関係・区切り",
       "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-2",
+      "kind": "calc",
+      "title": "負荷の力率を求める",
+      "rows": [
+        [
+          "見かけの電力",
+          "100 V × 12 A ＝ 1,200 VA"
+        ],
+        [
+          "力率",
+          "900 ÷ 1,200 ＝ 0.75"
+        ],
+        [
+          "百分率",
+          "0.75 × 100 ＝ 75％"
+        ]
+      ],
+      "caption": "実際の消費電力を見かけの電力で割る",
+      "pinned_numbers": [
+        "消費電力 900 W",
+        "電圧 100 V",
+        "電流 12 A"
+      ],
+      "progressive": true
     }
   ]
 }

@@ -122,7 +122,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。30アンペアです。",
+      "say": "正解は二番。百五十ボルトを加えたときは、三十アンペアです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -134,7 +134,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "100ボルト割る20アンペアイコール5オーム。150ボルト割る5オームイコール30アンペアとなります。",
+      "say": "抵抗は電流の流れにくさです。二番を求める条件は、同じ抵抗に百ボルトをかけたとき、二十アンペアが流れたことです。オームの法則で、百を二十で割ると抵抗は五オームです。百五十ボルトを加えたときは、それを五オームで割るので、三十アンペアになります。",
       "transform_codes": [
         "oral_syntax",
         "formula",
@@ -146,7 +146,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "抵抗を同じに保つと、電流は加えた電圧に比例します。",
+      "say": "最初の電圧と電流で抵抗を求め、その抵抗で新しい電圧を割ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -158,9 +158,9 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "20 A",
-      "error_span": "20 A",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-2"
     },
     {
       "choice_label": "2",
@@ -168,23 +168,23 @@
       "judgement_span": "30 A",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "40 A",
-      "error_span": "40 A",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-2"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "50 A",
-      "error_span": "50 A",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-2"
     }
   ],
   "symbols": [
@@ -212,6 +212,30 @@
       "literal": "=",
       "meaning": "演算・関係・区切り",
       "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-2",
+      "kind": "calc",
+      "title": "電圧を変えたときの電流",
+      "rows": [
+        [
+          "抵抗",
+          "100 V ÷ 20 A ＝ 5 Ω"
+        ],
+        [
+          "新しい電流",
+          "150 V ÷ 5 Ω ＝ 30 A"
+        ]
+      ],
+      "caption": "同じ抵抗にオームの法則を2回使う",
+      "pinned_numbers": [
+        "初めの電圧 100 V",
+        "電流 20 A",
+        "新しい電圧 150 V"
+      ],
+      "progressive": true
     }
   ]
 }

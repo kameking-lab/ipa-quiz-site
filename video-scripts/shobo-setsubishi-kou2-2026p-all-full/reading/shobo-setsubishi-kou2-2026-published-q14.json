@@ -143,7 +143,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。100ニュートンです。",
+      "say": "正解は三番。下向きに引く力は、百ニュートンです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -155,7 +155,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "下段を支える張力は400割る2イコール200ニュートン。中段でさらに半分となり、エフイコール100ニュートンでつり合う。",
+      "say": "動滑車は、荷と一緒に移動する滑車です。三番の条件は、荷に四百ニュートンがかかり、ロープと滑車の重さや摩擦を考えないことです。下段を二本のロープで支えるので、一本は二百ニュートンです。中段ではその二百を、また二本で支えます。一方は百ニュートンです。上の定滑車は引く向きを変えるだけです。",
       "transform_codes": [
         "oral_syntax",
         "formula",
@@ -167,7 +167,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "下段と中段の2つの動滑車で力が順に半分になるので、25ニュートンまで小さくはならない。",
+      "say": "一番の二十五ニュートンになるには、さらに力を減らす仕組みが要ります。この配置で力を半分にするのは、二つの動滑車だけです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -178,7 +178,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "動滑車の力のつり合いは、ロープが何本で支えるかを段ごとに見ます。",
+      "say": "支えるロープの本数で段ごとに割り、向きだけを変える定滑車では割りません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,15 +192,15 @@
       "judgement_span": "25 N",
       "error_span": "25 N",
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "50 N",
-      "error_span": "50 N",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-3"
     },
     {
       "choice_label": "3",
@@ -208,15 +208,15 @@
       "judgement_span": "100 N",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "200 N",
-      "error_span": "200 N",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-3"
     }
   ],
   "symbols": [
@@ -253,5 +253,36 @@
       "audio_mode": "overview",
       "gist_note": null
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-3",
+      "kind": "calc",
+      "title": "2段の動滑車で必要な力を求める",
+      "rows": [
+        [
+          "下段",
+          "400 N ÷ 2 ＝ 200 N"
+        ],
+        [
+          "中段",
+          "200 N ÷ 2 ＝ 100 N"
+        ],
+        [
+          "上の定滑車",
+          "向きだけ変えるのでFは100 N"
+        ]
+      ],
+      "caption": "支えるロープは各段で2本",
+      "pinned_numbers": [
+        "荷 400 N",
+        "動滑車 2段",
+        "重さ・摩擦を除外"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/shobo-setsubishi-kou1/2026-q14-pulleys.png"
   ]
 }
