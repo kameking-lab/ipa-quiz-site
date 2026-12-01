@@ -129,7 +129,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。潮汐は、日本の太平洋側では、主に周期が約24時間のエム2分潮の振幅が大きく、潮流もそれに対応しているです。",
+      "say": "正解は4番。エム2分潮を約24時間周期とした記述です。",
       "transform_codes": [
         "format",
         "label"
@@ -140,7 +140,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "エム2分潮は、月に由来する主な半日周潮で、周期は約12時間25分です。約24時間としている4番が誤りです。",
+      "say": "4番は、エム2分潮の周期を約24時間としました。エスチャリーとは、川から来る淡水と海水が混ざる河口域です。潮の高さの変化には、太陽や月の影響による複数の周期が重なっています。その1つずつを分潮と呼びます。エム2分潮は主に月の引力による半日周期の成分で、約12時間25分で繰り返します。",
       "transform_codes": [
         "format"
       ],
@@ -150,17 +150,27 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。流入する淡水と外洋から入る海水の密度差が、エスチャリー循環を生みます。",
+      "say": "1番は川の淡水と外から入る海水の密度差で、塩分の多い海水の方が重いため、河口域に循環が生まれます。",
       "transform_codes": [
         "format"
       ],
       "choice_label": "1"
     },
     {
+      "id": "s09.reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は潮汐による流れの話で、海面の上がり下がりが河口の内側にも伝わると潮流ができます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。フラッシング時間は、流入した淡水が河口域から入れ替わるまでの時間の目安です。",
+      "say": "3番はフラッシング時間の定義で、河口に入った淡水が入れ替わるまでの時間を指します。",
       "transform_codes": [
         "format"
       ],
@@ -170,7 +180,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。季節風が長く吹くと、風で起こる吹送流が強まります。",
+      "say": "5番は風が水面を押して起こる吹送流の話で、季節風が長く吹くと風による流れが目立ちます。",
       "transform_codes": [
         "format"
       ],
@@ -180,7 +190,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "河口域の流れには、密度差、潮汐、風が関わります。",
+      "say": "エム2分潮はおよそ半日で繰り返し、河口の流れには潮汐のほか密度差や風も関わります。",
       "transform_codes": [
         "format"
       ],
@@ -203,9 +213,9 @@
       "verdict": "correct",
       "judgement_span": "潮汐がエスチャリーの内部に進入することで，潮流が形成される。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "s10"
+        "s09.reason-2"
       ]
     },
     {
@@ -221,8 +231,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "潮汐は，日本の太平洋側では，主に周期が約24 時間のM2 分潮の振幅が大きく，潮流もそれに対応している。",
-      "error_span": "潮汐は，日本の太平洋側では，主に周期が約24 時間のM2 分潮の振幅が大きく，潮流もそれに対応している。",
+      "judgement_span": "約24 時間のM2 分潮",
+      "error_span": "約24 時間のM2 分潮",
       "reason_mode": "detailed",
       "covered_by": [
         "s10"
@@ -237,6 +247,28 @@
       "covered_by": [
         "s13"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "term_list",
+      "title": "河口域の流れを起こす要因",
+      "rows": [
+        [
+          "塩分の差",
+          "密度の違いで水が循環する"
+        ],
+        [
+          "潮汐",
+          "海面の上下が潮流を起こす"
+        ],
+        [
+          "風",
+          "水面を押して吹送流を起こす"
+        ]
+      ],
+      "caption": "M2分潮は約12時間25分周期"
     }
   ]
 }
