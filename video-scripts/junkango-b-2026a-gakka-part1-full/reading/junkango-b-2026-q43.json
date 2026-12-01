@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。乾燥するまで消毒液を擦り込むです。",
+      "say": "正解は4番。速乾性の消毒薬は、指先や指の間を含め、手全体に乾くまで擦り込みます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "乾燥するまで手指の全表面に製剤を擦り込むと、必要な接触時間を確保できます。",
+      "say": "4番です。乾く前に拭き取ったり洗い流したりせず、全体に行き渡らせます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。擦式アルコール製剤は乾いた手に使用し、目に見える汚れがある場合は流水と石けんで洗う。",
+      "say": "1番の水でぬらす手順は不要です。手洗い後に使う場合も、手を乾かしてから使います。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。必要量はポンプの吐出量や製品で異なるため、製品の指示に従い手全体を覆う量を使います。",
+      "say": "2番の3プッシュは製品を問わず一定ではありません。製品の指示に従い、全体に行き渡る量を使います。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。指先や爪周囲など塗り残しやすい部分も含め、手全体に製剤を行き渡らせる手順が求められる。",
+      "say": "3番の手のひらを最初とする説明に対し、この設問は乾くまで全表面に擦り込む点を選びます。手順によっては最初に爪や指先へ行き渡らせます。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "乾燥するまで手指の全表面に製剤を擦り込むと、必要な接触時間を確保できます。",
+      "say": "製品に合う量を取り、汚れが残りやすい指先なども含めて乾くまで擦り込みます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,25 +192,25 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "消毒前に流水で濡らす。",
-      "error_span": "消毒前に流水で濡らす。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "消毒液は3 プッシュ使用する。",
-      "error_span": "消毒液は3 プッシュ使用する。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "最初に手のひらどうしでこすり合わせる。",
-      "error_span": "最初に手のひらどうしでこすり合わせる。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
     },
     {
       "choice_label": "4",
@@ -218,7 +218,30 @@
       "judgement_span": "乾燥するまで消毒液を擦り込む。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "速乾性手指消毒のポイント",
+      "rows": [
+        [
+          "準備",
+          "手がぬれていたら乾かす"
+        ],
+        [
+          "量",
+          "製品の指示に従う"
+        ],
+        [
+          "擦り込み",
+          "指先や指の間も含め、乾くまで"
+        ]
+      ],
+      "caption": "手指の全表面に行き渡らせる",
+      "progressive": true,
+      "after_segment": "09"
     }
   ]
 }

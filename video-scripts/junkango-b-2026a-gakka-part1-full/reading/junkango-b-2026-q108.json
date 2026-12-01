@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。結核です。",
+      "say": "正解は4番。感染性の肺結核では、空中に浮かぶ細かな粒子を吸い込まないための対策が必要です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "感染性の肺結核では菌を含む微粒子が空中に浮遊するため、空気予防策が必要です。",
+      "say": "4番の結核です。せきなどから出た小さな粒子が空気中に残るため、空気予防策を取ります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。エムアールエスエーでは手指や物品を介した伝播を防ぐため、標準予防策に加え状況に応じて接触予防策を行います。",
+      "say": "1番のメチシリン耐性黄色ブドウ球菌では、主に接触で広がることを考えます。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ビー型肝炎は血液や体液を介して感染するため、標準予防策で針刺しや曝露を防ぐ。",
+      "say": "2番のビー型肝炎は血液や体液を介します。針刺し予防などの標準予防策が重要です。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。風しんには標準予防策に加えて飛沫予防策を行います。",
+      "say": "3番の風しんでは、主に飛沫予防策を取ります。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "感染性の肺結核では菌を含む微粒子が空中に浮遊するため、空気予防策が必要です。",
+      "say": "感染経路で対策を選びます。感染性の肺結核は空気、風しんは飛沫です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,25 +192,25 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "メチシリン耐性黄色ブドウ球菌（MRSA）感染症",
-      "error_span": "メチシリン耐性黄色ブドウ球菌（MRSA）感染症",
-      "reason_mode": "detailed",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "B 型肝炎",
-      "error_span": "B 型肝炎",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "風しん",
-      "error_span": "風しん",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "12"
     },
     {
       "choice_label": "4",
@@ -218,7 +218,7 @@
       "judgement_span": "結 核",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     }
   ],
   "symbols": [
@@ -231,6 +231,32 @@
       "literal": "B",
       "meaning": "アルファベットの表記",
       "reading": "ビー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "感染症ごとの主な対策",
+      "rows": [
+        [
+          "結核",
+          "空気予防策"
+        ],
+        [
+          "風しん",
+          "飛沫予防策"
+        ],
+        [
+          "MRSA",
+          "接触予防策"
+        ],
+        [
+          "B型肝炎",
+          "血液・体液への標準予防策"
+        ]
+      ],
+      "caption": "問われたのは空気予防策",
+      "after_segment": "09"
     }
   ]
 }

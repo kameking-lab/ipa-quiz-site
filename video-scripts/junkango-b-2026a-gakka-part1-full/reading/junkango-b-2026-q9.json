@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。グルコースです。",
+      "say": "正解は1番。腎臓でいったんこし出されたブドウ糖は、通常、尿になる前に血液へ戻ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "糸球体でろ過されたグルコースは通常、近位尿細管でほぼ完全に再吸収されます。",
+      "say": "1番のグルコースはブドウ糖です。糸球体を通った後、尿細管の入口に近い部分でほぼ全て再吸収されます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。血漿中のアルブミンは正常な糸球体をほとんど通過しません。",
+      "say": "2番のアルブミンは大きなたんぱく質です。通常、ほとんどが糸球体でこし出されません。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。水素イオンは尿細管腔に分泌され、酸塩基平衡の調節に使われる。",
+      "say": "3番の水素イオンは、血液の酸性度を調節するため尿細管に分泌されます。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。クレアチニンは主にろ過され、少量が尿細管から分泌されて尿に出る。",
+      "say": "4番のクレアチニンは筋肉で生じる老廃物で、主に尿へ出されます。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "糸球体でろ過されたグルコースは通常、近位尿細管でほぼ完全に再吸収されます。",
+      "say": "グルコースは、糸球体でろ過されても近位尿細管から血液へ戻ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -194,31 +194,54 @@
       "judgement_span": "グルコース",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "アルブミン",
-      "error_span": "アルブミン",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "水素イオン",
-      "error_span": "水素イオン",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "クレアチニン",
-      "error_span": "クレアチニン",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "腎臓でのグルコースの行き先",
+      "rows": [
+        [
+          "糸球体",
+          "小さい分子をこし出す"
+        ],
+        [
+          "近位尿細管",
+          "グルコースを再吸収"
+        ],
+        [
+          "血液",
+          "回収したグルコースが戻る"
+        ]
+      ],
+      "caption": "不要物と必要な物を分ける",
+      "progressive": true,
+      "after_segment": "09"
     }
   ]
 }

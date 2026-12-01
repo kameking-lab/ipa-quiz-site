@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。含嗽後です。",
+      "say": "正解は3番。水で口をすすいだ後に、のどの奥から出る痰を採ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "水で口をすすぎ、口腔内の雑菌や食物残渣の混入を減らしてから喀痰を採る。",
+      "say": "3番の含嗽後です。含嗽は口をすすぐことで、口の中の食べかすや菌が検体に混ざりにくくなります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。喀痰は夜間にたまりやすく、一般には起床後の採取が適しています。",
+      "say": "1番の就寝前より、痰がたまりやすい早朝を選ぶことが多いです。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。病原体を検出しやすくするため、可能なら抗菌薬投与前に検体を採取します。",
+      "say": "2番の抗菌薬投与後では、菌が見つかりにくくなる場合があります。指示に従い投与前を検討します。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。食後は食物残渣が混じりやすいため、一般にうがい後の早朝の痰を採る。",
+      "say": "4番の食後は食べかすが混ざりやすいため、採取時の選択としては適しません。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "水で口をすすぎ、口腔内の雑菌や食物残渣の混入を減らしてから喀痰を採る。",
+      "say": "口を水ですすぎ、だ液や食べかすと区別して痰を採ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,17 +192,17 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "就寝前",
-      "error_span": "就寝前",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "抗菌薬投与後",
-      "error_span": "抗菌薬投与後",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "3",
@@ -210,15 +210,38 @@
       "judgement_span": "含嗽後",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "食 後",
-      "error_span": "食 後",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "塗抹検査用の痰を採る",
+      "rows": [
+        [
+          "準備",
+          "水で口をすすぐ"
+        ],
+        [
+          "採取",
+          "のどの奥から出た痰"
+        ],
+        [
+          "目的",
+          "口の中の菌や食べかすの混入を減らす"
+        ]
+      ],
+      "caption": "何が混ざるかを考える",
+      "progressive": true,
+      "after_segment": "09"
     }
   ]
 }

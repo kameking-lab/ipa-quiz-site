@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。ヘリコバクター、ピロリ、胃がんです。",
+      "say": "正解は3番。ピロリ菌が胃に住み続けると胃の粘膜が長く炎症を起こし、胃がんの危険が高まります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ピロリ菌の持続感染は胃粘膜に慢性炎症を起こし、胃がんの発症リスクを高める。",
+      "say": "3番のヘリコバクター ピロリと胃がんです。持続感染で胃の粘膜が変化し、胃がんにつながることがあります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。高山病は標高の上昇で吸入酸素分圧が低下して起こります。",
+      "say": "1番の高山病は気温ではなく、高地で空気が薄く酸素を取り込みにくいことが原因です。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。有機水銀による代表的な健康被害は、水俣病にみられる神経障害です。",
+      "say": "2番の有機水銀は神経を傷つけ、水俣病の原因になります。この組合せの白血病ではありません。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。紫外線は皮膚がんの要因であり、肺がんの主要な外因には喫煙があります。",
+      "say": "4番の紫外線は皮膚がんなどと関係します。肺がんの代表的な危険因子は喫煙です。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "ピロリ菌の持続感染は胃粘膜に慢性炎症を起こし、胃がんの発症リスクを高める。",
+      "say": "外からの原因がどの臓器に影響するかを結び付けます。ピロリ菌は胃の粘膜に関わります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,17 +192,17 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "温 度 高山病",
-      "error_span": "温 度 高山病",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "有機水銀 白血病",
-      "error_span": "有機水銀 白血病",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "3",
@@ -210,15 +210,15 @@
       "judgement_span": "ヘリコバクター‐ピロリ 胃がん",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "紫外線 肺がん",
-      "error_span": "紫外線 肺がん",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
     }
   ],
   "symbols": [
@@ -226,6 +226,32 @@
       "literal": "-",
       "meaning": "ハイフン又は負号",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "外からの原因と病気",
+      "rows": [
+        [
+          "高地で酸素が少ない",
+          "高山病"
+        ],
+        [
+          "有機水銀",
+          "水俣病などの神経障害"
+        ],
+        [
+          "ピロリ菌",
+          "胃がんの危険増加"
+        ],
+        [
+          "紫外線",
+          "皮膚がんの危険増加"
+        ]
+      ],
+      "caption": "主に影響する場所で整理する",
+      "after_segment": "09"
     }
   ]
 }

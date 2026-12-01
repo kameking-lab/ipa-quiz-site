@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。胸郭は胸椎、肋骨、胸骨からなる。",
+      "say": "正解は2番。胸のかごは、後ろの胸椎、左右の肋骨、前の胸骨でできています。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "胸椎、肋骨、胸骨が胸郭を構成し、胸腔内の臓器を保護します。",
+      "say": "2番の胸郭は、胸椎から伸びた肋骨が胸骨につながってできる囲いです。肺や心臓を守り、呼吸で広がります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。脊柱は通常、仙椎と尾椎を癒合前の数で数えると33個前後の椎骨からなります。",
+      "say": "1番の脊柱を28から30個とする説明は少なすぎます。癒合する仙椎や尾椎も数えると、通常は33個前後です。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。骨盤入口を境として上方が大骨盤、下方が小骨盤です。",
+      "say": "3番は骨盤の上下が逆です。上の広い部分が大骨盤、下の狭い部分が小骨盤です。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。女性の骨盤は一般に幅が広く、骨盤入口や恥骨下角の形状に性差があります。",
+      "say": "4番は骨盤に性差がないとしています。一般に女性の骨盤の入口や出口は広く、形にも違いがあります。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "胸椎、肋骨、胸骨が胸郭を構成し、胸腔内の臓器を保護します。",
+      "say": "胸郭は胸椎、肋骨、胸骨です。骨盤は上が大骨盤、下が小骨盤です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,9 +192,9 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "脊柱は28～30 個の椎骨からなる。",
-      "error_span": "脊柱は28～30 個の椎骨からなる。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
@@ -202,23 +202,23 @@
       "judgement_span": "胸郭は胸椎、肋骨、胸骨からなる。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "骨盤は上方の小骨盤と下方の大骨盤に分けられる。",
-      "error_span": "骨盤は上方の小骨盤と下方の大骨盤に分けられる。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "骨盤には性差はない。",
-      "error_span": "骨盤には性差はない。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
     }
   ],
   "symbols": [
@@ -226,6 +226,28 @@
       "literal": "~",
       "meaning": "範囲",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "figure_marks",
+      "title": "胸郭を作る骨",
+      "rows": [
+        [
+          "前",
+          "胸骨"
+        ],
+        [
+          "左右",
+          "肋骨"
+        ],
+        [
+          "後ろ",
+          "胸椎"
+        ]
+      ],
+      "caption": "胸の前・横・後ろを対応させる",
+      "after_segment": "09"
     }
   ]
 }

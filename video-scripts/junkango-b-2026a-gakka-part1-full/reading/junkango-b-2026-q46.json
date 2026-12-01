@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。下肢を下ろす際は殿部を支点として体を回すです。",
+      "say": "正解は3番。お尻を回転の支点にして、脚を下ろす動きと上半身を起こす動きを合わせます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "殿部を支点とし、下肢をベッドの外へ下ろす動きと上体を起こす動きを合わせる。",
+      "say": "3番の殿部を支点にする方法です。座る位置を中心に回すと、脚と上半身をばらばらに持ち上げるより介助しやすくなります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。患者の前側から支えると、端座位での前方への転落を予防しやすいです。",
+      "say": "1番の背部側に立つ説明では、起きた後のふらつきを支えにくくなります。患者の前側で支えられる位置を取ります。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。急に起こすと血圧低下やめまいが生じうるため、段階的に体を起こす。",
+      "say": "2番の素早く起こす動きは、めまいや血圧低下を見逃しやすくなります。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。殿部を十分にベッド上に置き、足底の支持も確保して姿勢を安定させる。",
+      "say": "4番の浅く腰掛けた状態は、前へ滑りやすく不安定です。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "殿部を支点とし、下肢をベッドの外へ下ろす動きと上体を起こす動きを合わせる。",
+      "say": "殿部を支点にゆっくり回し、座った後の安定とめまいなどを確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,17 +192,17 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "看護師は端座位を取ったときの背部側に立つ。",
-      "error_span": "看護師は端座位を取ったときの背部側に立つ。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "身体を起こすときは素早く行う。",
-      "error_span": "身体を起こすときは素早く行う。",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "3",
@@ -210,15 +210,38 @@
       "judgement_span": "下肢を下ろす際は殿部を支点として体を回す。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "浅くベッドに腰掛けて端座位にする。",
-      "error_span": "浅くベッドに腰掛けて端座位にする。",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "あお向けからベッドの端に座る",
+      "rows": [
+        [
+          "支点",
+          "殿部"
+        ],
+        [
+          "動かす",
+          "脚を下ろしながら上体を起こす"
+        ],
+        [
+          "座った後",
+          "安定やめまいを確認"
+        ]
+      ],
+      "caption": "患者の動きと介助を合わせる",
+      "progressive": true,
+      "after_segment": "09"
     }
   ]
 }

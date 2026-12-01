@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。入院によって家族の役割は変化する。",
+      "say": "正解は2番。入院で、家事や仕事、世話を担う人が変わることがあります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "入院によって家事、介護、仕事などを担う人が変わり、家族内の役割調整が必要になることがあります。",
+      "say": "2番の家族の役割の変化です。患者がしていた仕事を、家族が引き受けることもあります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。家族の不安は患者にも伝わりうるため、双方が相談できる機会をつくる。",
+      "say": "1番の家族の不安が患者に伝わらないという説明は違います。表情や会話などから感じ取る場合があります。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。病気の発症は、家族の不安や介護への負担感など心理面にも影響します。",
+      "say": "3番の病気が家族の心理に影響しないという説明は違います。家族にも不安や疲れが生じ得ます。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。入院費や収入の減少、通院・面会の費用などが家計に影響することがあります。",
+      "say": "4番の経済面に影響しないという説明も違います。医療費や付き添いによる休業などが負担となり得ます。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "入院によって家事、介護、仕事などを担う人が変わり、家族内の役割調整が必要になることがあります。",
+      "say": "入院の影響は患者だけでなく、家族の役割、気持ち、経済にも及ぶことがあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,9 +192,9 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "家族の不安は患者には波及しない。",
-      "error_span": "家族の不安は患者には波及しない。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
@@ -202,23 +202,45 @@
       "judgement_span": "入院によって家族の役割は変化する。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "健康破綻は家族の心理に影響しない。",
-      "error_span": "健康破綻は家族の心理に影響しない。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "経済的な影響を受けることはない。",
-      "error_span": "経済的な影響を受けることはない。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "入院による家族への影響",
+      "rows": [
+        [
+          "役割",
+          "家事や介護を引き受ける人が変わる"
+        ],
+        [
+          "心理",
+          "不安や負担が生じ得る"
+        ],
+        [
+          "経済",
+          "費用や休業などの影響"
+        ]
+      ],
+      "caption": "患者の生活を支える家族にも目を向ける",
+      "after_segment": "09"
     }
   ]
 }

@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。約42分です。",
+      "say": "正解は2番。満タン時の圧力と今の圧力の比で残量を出し、1分に使う4リットルで割ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "残量は500かける5割る14.7で約170リットルとなり、毎分4リットルで割ると約42分です。",
+      "say": "2番の約42分です。満タンは14.7メガパスカルで500リットル、今は5メガパスカルです。500に5を掛け、14.7で割ると約170リットル残っています。それを毎分4リットルで割ると約42.5分です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。22分では、4リットル、分で使用する量は88リットルとなり、圧力から見積もる残量より少ない。",
+      "say": "1番の約22分では、4リットルずつで約88リットルしか使えず、計算した残量より少なくなります。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。62分の使用には約248リットルが必要で、計算上の残量約170リットルを上回る。",
+      "say": "3番の約62分には約248リットルが必要です。計算した残量を超えます。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。82分の使用には約328リットルが必要で、圧力計5メガパスカルが示す残量を上回る。",
+      "say": "4番の約82分には約328リットルが必要で、この圧力では足りません。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "残量は500かける5割る14.7で約170リットルとなり、毎分4リットルで割ると約42分です。",
+      "say": "残量は満タンの容量に圧力の比を掛けて出し、毎分の流量で割ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,9 +192,9 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "約22 分",
-      "error_span": "約22 分",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
@@ -202,23 +202,23 @@
       "judgement_span": "約42 分",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "約62 分",
-      "error_span": "約62 分",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "約82 分",
-      "error_span": "約82 分",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "12"
     }
   ],
   "symbols": [
@@ -246,6 +246,37 @@
       "literal": "÷",
       "meaning": "除算",
       "reading": "割る"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "酸素ボンベで使える時間",
+      "rows": [
+        [
+          "いまの圧力",
+          "5 MPa"
+        ],
+        [
+          "残量",
+          "500 × 5 ÷ 14.7 ≈ 170 L"
+        ],
+        [
+          "使用時間",
+          "170 ÷ 4 ≈ 42分"
+        ]
+      ],
+      "caption": "満タン500 Lで14.7 MPa",
+      "progressive": true,
+      "after_segment": "09",
+      "pinned_numbers": [
+        "500 L",
+        "14.7 MPa",
+        "5 MPa",
+        "4 L/分",
+        "約170 L",
+        "約42分"
+      ]
     }
   ]
 }

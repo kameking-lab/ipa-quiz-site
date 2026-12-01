@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。容姿補整の情報提供をする。",
+      "say": "正解は3番。脱毛がつらいという気持ちを受け止め、かつらや帽子など本人が選べる方法を伝えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "気持ちを聴いたうえで、かつらや帽子などの容姿補整の選択肢を紹介し、本人が選べるよう支援します。",
+      "say": "3番の容姿補整の情報提供です。本人が望むときに、自分に合う方法を選ぶ助けになります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。鏡を見るかどうかは患者の気持ちや希望を尊重し、見ることを一方的に禁止しません。",
+      "say": "1番の鏡を見ないようにという指示では、本人の気持ちや希望を確かめられません。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。外観をどう捉えるかは人によって異なるため、患者の今のつらさをまず受け止める。",
+      "say": "2番のスキンヘッドのよさを勧めると、本人の好みを聞く前に選び方を押し付けることがあります。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。今の悩みに応じた支援を優先し、今後の脱毛の説明は本人の希望や受け止め方を確かめながら行います。",
+      "say": "4番の眉やまつ毛も抜けるという情報だけでは、いまの苦しさへの支援になりにくいです。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "気持ちを聴いたうえで、かつらや帽子などの容姿補整の選択肢を紹介し、本人が選べるよう支援します。",
+      "say": "外見の変化には気持ちを聴き、どんな支援がよいかを本人と考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,17 +192,17 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "鏡を見ないように伝える。",
-      "error_span": "鏡を見ないように伝える。",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "スキンヘッドのよさを伝える。",
-      "error_span": "スキンヘッドのよさを伝える。",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "3",
@@ -210,15 +210,15 @@
       "judgement_span": "容姿補整の情報提供をする。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "眉毛やまつ毛も抜けることを情報提供する。",
-      "error_span": "眉毛やまつ毛も抜けることを情報提供する。",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "12"
     }
   ],
   "symbols": [
@@ -226,6 +226,29 @@
       "literal": "A",
       "meaning": "アルファベットの表記",
       "reading": "エー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "抗がん薬による外見の変化を支える",
+      "rows": [
+        [
+          "まず",
+          "気持ちを聴く"
+        ],
+        [
+          "必要に応じて",
+          "かつらや帽子などの情報を伝える"
+        ],
+        [
+          "最後に",
+          "本人に合う選択を支える"
+        ]
+      ],
+      "caption": "本人が望む方法を選べるようにする",
+      "progressive": true,
+      "after_segment": "09"
     }
   ]
 }

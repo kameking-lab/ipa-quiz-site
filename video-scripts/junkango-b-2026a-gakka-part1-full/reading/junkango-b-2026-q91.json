@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。栄養価の高い食事をとってくださいです。",
+      "say": "正解は1番。体のエネルギー消費が増えるため、十分な栄養を取ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "代謝亢進でエネルギー消費が増えるため、状態に応じて十分なエネルギーと栄養を摂る。",
+      "say": "1番の栄養価の高い食事です。甲状腺ホルモンが多いと体の働きが活発になり、同じ食事でも体重が減ることがあります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。甲状腺機能亢進症では発汗が増え、皮膚が温かく湿潤になりやすいです。",
+      "say": "2番の皮膚の乾燥より、暑さを感じやすく汗が増えることがあります。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。代謝亢進により、食欲があっても体重が減ることが多い。",
+      "say": "3番の体重増加より、代謝が高い間の体重減少を観察します。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。症状が強い時期の激しい運動は心臓への負担になるため、治療状況に応じて活動量を調整します。",
+      "say": "4番の積極的な運動は、動悸などがあると負担になります。活動量は状態に合わせます。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "代謝亢進でエネルギー消費が増えるため、状態に応じて十分なエネルギーと栄養を摂る。",
+      "say": "甲状腺機能亢進症では代謝が高まり、汗、動悸、体重減少などが起こり得ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -194,31 +194,54 @@
       "judgement_span": "「栄養価の高い食事をとってください。」",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "「皮膚は乾燥しやすくなります。」",
-      "error_span": "「皮膚は乾燥しやすくなります。」",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "「体重の増加に注意してください。」",
-      "error_span": "「体重の増加に注意してください。」",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "「運動を積極的にしてください。」",
-      "error_span": "「運動を積極的にしてください。」",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "甲状腺機能亢進症と栄養",
+      "rows": [
+        [
+          "甲状腺ホルモン",
+          "働きが強くなる"
+        ],
+        [
+          "体の変化",
+          "エネルギーを多く消費"
+        ],
+        [
+          "食事",
+          "状態に応じて十分な栄養を取る"
+        ]
+      ],
+      "caption": "代謝が活発になる",
+      "progressive": true,
+      "after_segment": "09"
     }
   ]
 }

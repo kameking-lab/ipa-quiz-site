@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。残存歯は歯ブラシで磨くです。",
+      "say": "正解は1番。入れ歯を使っていても、自分の歯が残っていれば歯ブラシで磨きます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "義歯を外した後、残っている歯や歯肉との境目を歯ブラシで清掃します。",
+      "say": "1番です。義歯を外し、残った歯と歯ぐきの境目などの汚れを落とします。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。歯がなくても舌や口腔粘膜には汚れが付くため、清掃と保湿が必要です。",
+      "say": "2番の歯がなければ不要とする説明は違います。歯ぐき、舌、口の粘膜にも汚れは付きます。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。義歯の変形を避けるため、洗浄は水かぬるま湯を使用します。",
+      "say": "3番の熱湯は義歯を変形させることがあるので使いません。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。義歯を外した際は乾燥による変形を防ぐため、材質に応じて水などで保管します。",
+      "say": "4番の乾燥保管は、義歯の材質によって変形などの原因になります。製品に合う方法で保管します。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "義歯を外した後、残っている歯や歯肉との境目を歯ブラシで清掃します。",
+      "say": "義歯と、残った歯や口の粘膜は分けて清潔を保ちます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -194,31 +194,49 @@
       "judgement_span": "残存歯は歯ブラシで磨く。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "残存歯がない場合、口腔ケアは不要である。",
-      "error_span": "残存歯がない場合、口腔ケアは不要である。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "義歯洗浄時は熱湯を使用する。",
-      "error_span": "義歯洗浄時は熱湯を使用する。",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "義歯は乾かして保管する。",
-      "error_span": "義歯は乾かして保管する。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "義歯を外してから清掃するもの",
+      "rows": [
+        [
+          "口の中",
+          "残存歯、歯ぐき、舌など"
+        ],
+        [
+          "義歯",
+          "熱湯を避け、材質に合う洗浄・保管"
+        ]
+      ],
+      "caption": "口の中と義歯を別に手入れ",
+      "after_segment": "09"
     }
   ]
 }

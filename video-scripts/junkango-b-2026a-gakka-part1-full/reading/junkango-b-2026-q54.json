@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。駆血帯を巻いたまま穿刺する。",
+      "say": "正解は2番。静脈を見つけやすくするため、駆血帯を巻いた状態で穿刺します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "駆血帯で静脈を怒張させて穿刺し、採血後は抜針前に解除します。",
+      "say": "2番です。駆血帯で静脈から戻る血液を一時的に抑えると、採血する静脈がふくらみます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。麻痺側は感覚低下などで異常を察知しにくいため、採血部位は健側を優先します。",
+      "say": "1番の麻痺側は、感覚が低下して異常に気づきにくいことなどから、原則として避けます。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。皮下の静脈を貫通しにくいよう、血管の深さをみて浅い角度で刺入します。",
+      "say": "3番の30から45度は一般的な静脈採血では深すぎます。皮膚に対してより浅く刺します。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。圧迫は止血を確認するまで行い、出血しやすい患者ではさらに時間をかける。",
+      "say": "4番の1分で終えると、十分に止血できないことがあります。出血が止まるまで圧迫します。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "駆血帯で静脈を怒張させて穿刺し、採血後は抜針前に解除します。",
+      "say": "駆血で静脈を確認して穿刺し、針を抜く前に駆血帯を外し、止血を確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,9 +192,9 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "麻痺側で行う。",
-      "error_span": "麻痺側で行う。",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
@@ -202,23 +202,23 @@
       "judgement_span": "駆血帯を巻いたまま穿刺する。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "30～45 度の角度で針を刺入する。",
-      "error_span": "30～45 度の角度で針を刺入する。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "終了後、1 分間圧迫止血する。",
-      "error_span": "終了後、1 分間圧迫止血する。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
     }
   ],
   "symbols": [
@@ -226,6 +226,29 @@
       "literal": "~",
       "meaning": "範囲",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "静脈採血の駆血帯の順序",
+      "rows": [
+        [
+          "穿刺前",
+          "駆血帯を巻く"
+        ],
+        [
+          "採血後",
+          "抜針する前に駆血帯を外す"
+        ],
+        [
+          "抜針後",
+          "穿刺部を押さえ、止血を確認"
+        ]
+      ],
+      "caption": "血管を見やすくするために使う",
+      "progressive": true,
+      "after_segment": "09"
     }
   ]
 }

@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。血圧の低下に注意する。",
+      "say": "正解は1番。脱水で血管の中の水分が減ると、血圧が低下することがあります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "脱水で循環血液量が減ると血圧が低下することがあるため、脈拍や尿量と併せて観察します。",
+      "say": "1番です。血圧に加え、脈拍や尿量も見て、体に水分が足りているかを考えます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。脱水では皮膚の弾力が低下し、つまんだ皮膚の戻りが遅くなることがあります。",
+      "say": "2番の皮膚の張りが低下しないという説明は違います。つまんだ皮膚の戻りが遅くなる場合があります。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。経口摂取が安全にできる場合は、状態に応じて水分や電解質を補う。",
+      "say": "3番の経口摂取を控えるという説明は違います。飲める状態なら、原因や指示に合わせて水分を補います。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。輸液速度は循環状態や心・腎機能を考慮し、指示に従って管理します。",
+      "say": "4番の一律の急速輸液ではありません。体の状態と医師の指示に合わせて速さを決めます。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "脱水で循環血液量が減ると血圧が低下することがあるため、脈拍や尿量と併せて観察します。",
+      "say": "脱水では血圧、脈拍、尿量などを組み合わせて循環の状態を観察します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -194,31 +194,54 @@
       "judgement_span": "血圧の低下に注意する。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "皮膚ツルゴール反応は低下しない。",
-      "error_span": "皮膚ツルゴール反応は低下しない。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "経口的な水分摂取を控える。",
-      "error_span": "経口的な水分摂取を控える。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "輸液は急速に滴下する。",
-      "error_span": "輸液は急速に滴下する。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "脱水と血圧の関係",
+      "rows": [
+        [
+          "体の水分が減る",
+          "血管内を流れる量も減り得る"
+        ],
+        [
+          "変化",
+          "血圧が下がることがある"
+        ],
+        [
+          "合わせて見る",
+          "脈拍や尿量"
+        ]
+      ],
+      "caption": "循環や尿の変化を観察",
+      "progressive": true,
+      "after_segment": "09"
     }
   ]
 }

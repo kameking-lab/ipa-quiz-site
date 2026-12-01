@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。和式寝衣の場合、左の前身ごろが上になるようにする。",
+      "say": "正解は2番。和式の寝衣では、患者の右の前身ごろを内側、左を上に重ねます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "和式の寝衣は右前身ごろを体に当て、その上に左前身ごろを重ねる。",
+      "say": "2番です。本人の左右を基準に、右側を先に体に当てて左側を重ねます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。掛け物やタオルを使って露出を最小限にし、保温と羞恥心に配慮します。",
+      "say": "1番の掛け物を全て取る方法では、寒さと露出が増えます。必要な部分だけ出します。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。膝を曲げられる場合は膝を曲げ、殿部を浮かせるなどしてズボンを交換しやすくします。",
+      "say": "3番の両ひざを伸ばしたままのズボン交換は、体を動かしにくくなります。可能ならひざを曲げるなど状態に合わせます。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。片麻痺がある場合は健側から脱ぎ、患側から着せる。",
+      "say": "4番の麻痺側から脱がせる手順は逆です。脱ぐときは動かしやすい側から、着るときは麻痺側からです。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "和式の寝衣は右前身ごろを体に当て、その上に左前身ごろを重ねる。",
+      "say": "和式寝衣は左を上に重ねます。麻痺がある場合は、脱ぐときに健側、着るときに患側からです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,9 +192,9 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "寝衣を着脱しやすいように掛け物は全て取り除く。",
-      "error_span": "寝衣を着脱しやすいように掛け物は全て取り除く。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
@@ -202,23 +202,45 @@
       "judgement_span": "和式寝衣の場合、左の前身ごろが上になるようにする。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "パジャマの場合、ズボンは患者の両膝を伸展して交換する。",
-      "error_span": "パジャマの場合、ズボンは患者の両膝を伸展して交換する。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "片麻痺の場合、患側から脱がせる。",
-      "error_span": "片麻痺の場合、患側から脱がせる。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "寝衣を安全に交換する",
+      "rows": [
+        [
+          "和式寝衣",
+          "本人の右が内、左が上"
+        ],
+        [
+          "片麻痺で脱ぐ",
+          "健側から"
+        ],
+        [
+          "片麻痺で着る",
+          "患側から"
+        ]
+      ],
+      "caption": "露出を抑えながら行う",
+      "after_segment": "09"
     }
   ]
 }

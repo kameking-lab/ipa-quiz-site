@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。腹痛に注意する。",
+      "say": "正解は1番。肝臓から組織を取る検査の後に腹痛が強まったら、出血などが起きていないか注意します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "肝生検後の腹痛は出血などの合併症の徴候となるため、増強を含めて注意して観察します。",
+      "say": "1番の腹痛です。肝臓には血管が多いため、検査後は痛みや全身の変化を確認します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。出血が起こると血圧低下や頻脈がみられるため、循環動態を観察します。",
+      "say": "2番の血圧上昇より、出血で血圧が下がることや脈が速くなることに注意します。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。穿刺部からの出血を防ぐため、指示された体位と時間の安静を保ちます。",
+      "say": "3番の安静不要という説明は違います。指示された時間や体位で安静にします。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。飲水の再開は検査方法や鎮静の状況によるため、指示と患者の状態を確認します。",
+      "say": "4番の直後の飲水は一律に勧めず、再開時期を指示に従って決めます。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "肝生検後の腹痛は出血などの合併症の徴候となるため、増強を含めて注意して観察します。",
+      "say": "肝生検後は腹痛の変化と、血圧低下などの出血の兆候を観察します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -194,31 +194,53 @@
       "judgement_span": "腹痛に注意する。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "血圧上昇に注意する。",
-      "error_span": "血圧上昇に注意する。",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "安静の必要はない。",
-      "error_span": "安静の必要はない。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "すぐに水分摂取を促す。",
-      "error_span": "すぐに水分摂取を促す。",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "肝生検後に注意する変化",
+      "rows": [
+        [
+          "症状",
+          "腹痛の出現や増強"
+        ],
+        [
+          "循環",
+          "血圧の低下や脈の変化"
+        ],
+        [
+          "対応",
+          "指示された安静と観察"
+        ]
+      ],
+      "caption": "穿刺した部位からの出血に注意",
+      "after_segment": "09"
     }
   ]
 }

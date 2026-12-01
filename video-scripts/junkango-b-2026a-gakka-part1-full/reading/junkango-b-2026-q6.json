@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。糖代謝です。",
+      "say": "正解は3番。肝臓は血液中の糖を蓄えたり取り出したりして、血糖を調節します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "肝臓はグリコーゲンの合成・分解や糖新生を通じて血糖を調節します。",
+      "say": "3番の糖代謝です。食後に余ったブドウ糖をグリコーゲンの形で蓄え、血糖が下がると分解して供給します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。胆汁を貯蔵・濃縮するのは胆嚢で、肝臓は胆汁を作る。",
+      "say": "1番の胆汁の貯蔵は胆のうの役割です。肝臓は胆汁を作ります。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。脂肪の消化産物は主に小腸から吸収されます。",
+      "say": "2番の脂肪の吸収は主に小腸です。肝臓が作る胆汁はその吸収を助けます。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。肝臓はアルブミンや多くの凝固因子など、血漿たんぱく質を合成します。",
+      "say": "4番の血漿たんぱく質について、肝臓の代表的な働きはアルブミンなどを作ることです。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "肝臓はグリコーゲンの合成・分解や糖新生を通じて血糖を調節します。",
+      "say": "肝臓は血糖の調整や胆汁の産生、アルブミンなどの合成を担います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,17 +192,17 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "胆汁の貯蔵",
-      "error_span": "胆汁の貯蔵",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "脂肪の吸収",
-      "error_span": "脂肪の吸収",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "3",
@@ -210,15 +210,33 @@
       "judgement_span": "糖代謝",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "血漿たんぱく質の分解",
-      "error_span": "血漿たんぱく質の分解",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "食事の前後の肝臓",
+      "rows": [
+        [
+          "食後",
+          "糖をグリコーゲンとして蓄える"
+        ],
+        [
+          "血糖が下がるとき",
+          "蓄えを分解し糖を供給"
+        ]
+      ],
+      "caption": "血糖の変化を小さくする",
+      "after_segment": "09"
     }
   ]
 }

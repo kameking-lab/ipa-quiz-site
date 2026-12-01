@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。筋萎縮性側索硬化症は運動神経が障害される。",
+      "say": "正解は4番。筋萎縮性側索硬化症では、筋肉を動かす指令を伝える神経が傷みます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "筋萎縮性側索硬化症では上位・下位運動ニューロンが変性し、筋力低下や筋萎縮が進む。",
+      "say": "4番です。運動神経の働きが低下し、筋力が落ちたり筋肉がやせたりします。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。硬膜外血腫は頭蓋骨と硬膜の間に生じ、硬膜とクモ膜の間に生じる血腫は硬膜下血腫です。",
+      "say": "1番の硬膜外血腫では、出血は頭蓋骨と硬膜の間です。硬膜とクモ膜の間は硬膜下です。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。非外傷性クモ膜下出血の代表的な原因は脳動脈瘤の破裂です。",
+      "say": "2番のクモ膜下出血は、脳の動脈にできたこぶが破れることなどで起きます。脳腫瘍が典型の原因ではありません。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。通常の脳梗塞は脳動脈が閉塞し、脳組織が虚血に陥って起こります。",
+      "say": "3番の脳梗塞は代表的には脳の動脈が詰まり、先の脳へ血液が届かなくなります。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "筋萎縮性側索硬化症では上位・下位運動ニューロンが変性し、筋力低下や筋萎縮が進む。",
+      "say": "筋萎縮性側索硬化症は、筋肉へ運動の指令を届ける神経が傷む病気です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,25 +192,25 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "硬膜外血腫は硬膜とクモ膜の間の血腫をさす。",
-      "error_span": "硬膜外血腫は硬膜とクモ膜の間の血腫をさす。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "クモ膜下出血は脳の腫瘍が原因である。",
-      "error_span": "クモ膜下出血は脳の腫瘍が原因である。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "脳梗塞は脳静脈の閉塞で起きる。",
-      "error_span": "脳梗塞は脳静脈の閉塞で起きる。",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "12"
     },
     {
       "choice_label": "4",
@@ -218,7 +218,33 @@
       "judgement_span": "筋萎縮性側索硬化症は運動神経が障害される。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "脳の出血・梗塞と神経の病気",
+      "rows": [
+        [
+          "硬膜外血腫",
+          "頭蓋骨と硬膜の間"
+        ],
+        [
+          "クモ膜下出血",
+          "脳の動脈のこぶの破裂など"
+        ],
+        [
+          "脳梗塞",
+          "代表的には脳動脈の閉塞"
+        ],
+        [
+          "筋萎縮性側索硬化症",
+          "運動神経が傷む"
+        ]
+      ],
+      "caption": "場所か、傷む神経かを分ける",
+      "after_segment": "09"
     }
   ]
 }

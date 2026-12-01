@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。精神症状の観察を行う。",
+      "say": "正解は2番。ステロイド薬では眠れない、気分が変わるなどの副作用が出ることがあります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "副腎皮質ステロイド薬で不眠や気分の変化などが生じることがあり、精神症状を観察します。",
+      "say": "2番の精神症状の観察です。普段との気分の違いや睡眠の変化を確認します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。急な減量や中止は副腎不全を起こしうるため、服薬量は医師の指示で調整します。",
+      "say": "1番は症状に合わせ本人が薬を調整する説明です。自己判断で急に減らしたり中止したりしません。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。服用中は血圧上昇に注意し、減量・中止時などは副腎不全による低血圧にも留意します。",
+      "say": "3番の低血圧より、服用中には血圧が上がることがあります。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。服用中は体液貯留や食欲増進などに伴う体重増加が起こりうる。",
+      "say": "4番の体重減少より、体に水分がたまったり食欲が増したりして、体重が増える場合があります。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "副腎皮質ステロイド薬で不眠や気分の変化などが生じることがあり、精神症状を観察します。",
+      "say": "ステロイド薬では、気分や睡眠、血圧、体重などの普段との違いを見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,9 +192,9 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "症状によって服薬量を調整するよう説明する。",
-      "error_span": "症状によって服薬量を調整するよう説明する。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
@@ -202,23 +202,45 @@
       "judgement_span": "精神症状の観察を行う。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "低血圧の観察を行う。",
-      "error_span": "低血圧の観察を行う。",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "体重減少がないか観察を行う。",
-      "error_span": "体重減少がないか観察を行う。",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "副腎皮質ステロイド薬の観察",
+      "rows": [
+        [
+          "気分・睡眠",
+          "不眠や気分の変化"
+        ],
+        [
+          "血圧・体重",
+          "上昇や増加が起こり得る"
+        ],
+        [
+          "服用量",
+          "自己判断で急に変えない"
+        ]
+      ],
+      "caption": "普段からの変化を確認",
+      "after_segment": "09"
     }
   ]
 }

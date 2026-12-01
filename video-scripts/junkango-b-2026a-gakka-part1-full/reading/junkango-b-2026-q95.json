@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。てんかん、脳波検査です。",
+      "say": "正解は1番。脳の電気の活動を記録する脳波検査は、てんかんの診断などに使います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "脳波検査はてんかん性放電を調べ、発作型や診断の判断に役立つ。",
+      "say": "1番のてんかんと脳波です。発作に関係する特徴的な電気活動がないかを調べます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。エーエルエスでは針筋電図などで運動ニューロン障害を評価します。脳脊髄液検査は他疾患の除外に使うことがあります。",
+      "say": "2番の筋萎縮性側索硬化症の検査では、筋電図などで筋肉を動かす神経の異常を評価します。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。脳炎では脳脊髄液検査や頭部エムアールアイなどで炎症の原因・範囲を調べる。",
+      "say": "3番の脳炎は原因を調べるため脳脊髄液の検査などを行います。血管撮影は代表的な検査ではありません。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。脳梗塞の診断には頭部シーティーやエムアールアイが用いられ、筋電図は主に神経筋疾患を評価します。",
+      "say": "4番の脳梗塞は脳の画像検査などで調べます。筋電図は主に筋肉やそれを動かす神経を調べます。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "脳波検査はてんかん性放電を調べ、発作型や診断の判断に役立つ。",
+      "say": "てんかんは脳の電気活動、脳梗塞は脳の血流や組織の異常に着目します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -194,31 +194,31 @@
       "judgement_span": "てんかん 脳波検査",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "筋萎縮性側索硬化症（ALS） 脳脊髄液検査",
-      "error_span": "筋萎縮性側索硬化症（ALS） 脳脊髄液検査",
-      "reason_mode": "detailed",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "脳 炎 脳血管撮影",
-      "error_span": "脳 炎 脳血管撮影",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "脳梗塞 筋電図",
-      "error_span": "脳梗塞 筋電図",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
     }
   ],
   "symbols": [
@@ -236,6 +236,32 @@
       "literal": "CT",
       "meaning": "アルファベットの表記",
       "reading": "シーティー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "脳神経の病気と検査",
+      "rows": [
+        [
+          "てんかん",
+          "脳波で脳の電気活動"
+        ],
+        [
+          "筋萎縮性側索硬化症",
+          "筋電図など"
+        ],
+        [
+          "脳炎",
+          "脳脊髄液の検査など"
+        ],
+        [
+          "脳梗塞",
+          "CT・MRIなどの画像検査"
+        ]
+      ],
+      "caption": "検査で何を見るかを対応させる",
+      "after_segment": "09"
     }
   ]
 }

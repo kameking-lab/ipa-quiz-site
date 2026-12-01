@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。腎不全が悪化すると尿毒症になる。",
+      "say": "正解は2番。腎臓が老廃物を捨てられなくなると、体内にたまり、尿毒症になることがあります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "腎不全が進み老廃物が蓄積すると、悪心や意識障害などを伴う尿毒症に至ることがあります。",
+      "say": "2番です。腎不全が進んで老廃物が増えると、吐き気や意識の変化などにもつながります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。腎機能が低下すると体液量が増えやすく、高血圧を伴うことが多い。",
+      "say": "1番の腎機能が落ちると血圧が下がるという説明は違います。体に水分や塩分がたまると血圧が上がることがあります。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。慢性腎不全ではまず原因疾患や合併症を管理し、末期の症状や検査値に応じて透析を検討します。",
+      "say": "3番の透析が最初という説明は違います。病期に応じて血圧管理や食事療法などを行います。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。保存期のたんぱく質摂取量は腎機能と栄養状態を踏まえて個別に設定します。",
+      "say": "4番の一律の高たんぱく食は違います。たんぱく質量は病期や透析の有無などで調整します。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "腎不全が進み老廃物が蓄積すると、悪心や意識障害などを伴う尿毒症に至ることがあります。",
+      "say": "慢性腎不全が進むと、体に老廃物がたまり尿毒症を起こすことがあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,9 +192,9 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "腎機能の低下に伴い血圧が低下する。",
-      "error_span": "腎機能の低下に伴い血圧が低下する。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
@@ -202,23 +202,46 @@
       "judgement_span": "腎不全が悪化すると尿毒症になる。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "透析療法は治療の第一選択である。",
-      "error_span": "透析療法は治療の第一選択である。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "高たんぱく食とする。",
-      "error_span": "高たんぱく食とする。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "慢性腎不全から尿毒症まで",
+      "rows": [
+        [
+          "腎機能低下",
+          "老廃物を尿へ出しにくい"
+        ],
+        [
+          "進行",
+          "老廃物が体内に蓄積"
+        ],
+        [
+          "尿毒症",
+          "吐き気や意識の変化など"
+        ]
+      ],
+      "caption": "残った腎機能に合わせて対応する",
+      "progressive": true,
+      "after_segment": "09"
     }
   ]
 }

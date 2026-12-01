@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ブドウ糖を補給してくださいです。",
+      "say": "正解は2番。意識があり安全に飲み込める場合は、すぐにブドウ糖を補います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "意識があり安全に飲み込める場合は、速やかにブドウ糖を補う。",
+      "say": "2番のブドウ糖です。血液中の糖が低くなっているので、早く吸収できる糖を補います。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。運動は糖を消費し、低血糖を悪化させることがあります。",
+      "say": "1番の運動は糖をさらに消費するため、低血糖を悪化させるおそれがあります。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。下肢挙上は血糖を上げる処置ではないため、まず糖の補給が必要か判断します。",
+      "say": "3番の脚を上げる方法では、血液中の糖は増えません。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。深呼吸だけでは血糖は補正できず、低血糖に対する対応が必要です。",
+      "say": "4番の深呼吸でも血糖は上がりません。意識が低下して飲めない場合は、無理に口から与えません。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "意識があり安全に飲み込める場合は、速やかにブドウ糖を補う。",
+      "say": "低血糖で飲み込めるならブドウ糖です。飲み込めない場合は口から与えず、救急の対応を求めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,9 +192,9 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "「運動をしてください。」",
-      "error_span": "「運動をしてください。」",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
@@ -202,23 +202,41 @@
       "judgement_span": "「ブドウ糖を補給してください。」",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "「下肢を挙上してください。」",
-      "error_span": "「下肢を挙上してください。」",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "「深呼吸をしてください。」",
-      "error_span": "「深呼吸をしてください。」",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "低血糖のときの対応",
+      "rows": [
+        [
+          "意識があり安全に飲める",
+          "ブドウ糖で補う"
+        ],
+        [
+          "安全に飲めない",
+          "口から与えず救急対応を求める"
+        ]
+      ],
+      "caption": "飲み込めるかを確認する",
+      "after_segment": "09"
     }
   ]
 }

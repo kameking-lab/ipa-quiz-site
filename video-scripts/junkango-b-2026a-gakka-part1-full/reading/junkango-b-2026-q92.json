@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。プリン体が多く含まれている食事は控えてくださいです。",
+      "say": "正解は4番。プリン体の多い食品を取り過ぎると、尿酸が増える要因になります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "プリン体の摂り過ぎは尿酸値に影響するため、多く含む食品の過剰摂取を控える。",
+      "say": "4番のプリン体を多く含む食事を控えることです。プリン体が体内で分解されると尿酸ができ、結晶が関節にたまると発作を起こします。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。水分制限がなければ十分な飲水を勧め、尿酸の排泄を促すとともに尿路結石を予防します。",
+      "say": "1番の水分を控える説明は違います。制限の指示がなければ、水分を取って尿量を保ちます。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ビールなどの飲酒は血清尿酸値や痛風発作に影響するため、量を控える。",
+      "say": "2番のビールを飲んでも構わないという説明は適切ではありません。アルコールは尿酸値に影響します。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。急性発作時は患部を安静にして冷やすことがあり、加温は痛みを強めることがあります。",
+      "say": "3番の痛むときに温めるという説明は違います。発作時は関節を休め、冷やして痛みを和らげる場合があります。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "プリン体の摂り過ぎは尿酸値に影響するため、多く含む食品の過剰摂取を控える。",
+      "say": "痛風では尿酸が増える要因を知り、プリン体の多い食事や飲酒の取り過ぎを避けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,25 +192,25 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "「水分はできるだけ控えてください。」",
-      "error_span": "「水分はできるだけ控えてください。」",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "「ビールは飲んでも構いません。」",
-      "error_span": "「ビールは飲んでも構いません。」",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "「痛みが強いときは温めてください。」",
-      "error_span": "「痛みが強いときは温めてください。」",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
     },
     {
       "choice_label": "4",
@@ -218,7 +218,30 @@
       "judgement_span": "「プリン体が多く含まれている食事は控えてください。」",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "プリン体から痛風発作まで",
+      "rows": [
+        [
+          "代謝",
+          "プリン体から尿酸ができる"
+        ],
+        [
+          "蓄積",
+          "血中の尿酸が高いと結晶ができ得る"
+        ],
+        [
+          "発作",
+          "関節が炎症を起こし痛む"
+        ]
+      ],
+      "caption": "関節に尿酸の結晶がたまる",
+      "progressive": true,
+      "after_segment": "09"
     }
   ]
 }

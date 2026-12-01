@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。検査前に患者の理解度に応じて説明する。",
+      "say": "正解は1番。検査前に、目的や流れ、準備することを、患者が分かる言葉で説明します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "検査の目的、準備、流れを患者の理解度に合わせて説明し、不明点を確認します。",
+      "say": "1番の理解度に応じた説明です。例えば説明の後に、分かりにくかった点がないか確かめます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。内服の継続や休薬は薬剤と検査によって異なるため、事前に指示を確認します。",
+      "say": "2番の薬を直前に全て飲むという対応は違います。検査の内容に応じて服用を確認します。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。侵襲の大きい検査の後は、手技に応じた安静や出血・バイタルサインの観察を行います。",
+      "say": "3番の体への負担が大きい検査でも安静不要という説明は違います。必要な安静や観察は検査と指示に従います。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。検査結果の医学的説明は担当医が行い、看護師は理解の確認や補足を支援します。",
+      "say": "4番の結果を看護師から伝えるという一律の説明は違います。結果の医学的な説明は担当医などの役割を確認します。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "検査の目的、準備、流れを患者の理解度に合わせて説明し、不明点を確認します。",
+      "say": "検査前に理解を確かめ、薬や検査後の安静は検査に合わせて対応します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -194,31 +194,54 @@
       "judgement_span": "検査前に患者の理解度に応じて説明する。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "服用中の薬剤は検査直前に内服する。",
-      "error_span": "服用中の薬剤は検査直前に内服する。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "身体的侵襲の高い検査は、終了後安静の必要はない。",
-      "error_span": "身体的侵襲の高い検査は、終了後安静の必要はない。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "結果は看護師から患者に伝える。",
-      "error_span": "結果は看護師から患者に伝える。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "検査を受ける前後の支援",
+      "rows": [
+        [
+          "検査前",
+          "目的、流れ、準備を説明"
+        ],
+        [
+          "薬",
+          "検査に合わせた指示を確認"
+        ],
+        [
+          "検査後",
+          "必要な観察や安静を行う"
+        ]
+      ],
+      "caption": "患者が何をするか分かるようにする",
+      "progressive": true,
+      "after_segment": "09"
     }
   ]
 }

@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。シクロスポリンです。",
+      "say": "正解は3番。免疫を抑えるシクロスポリンでは、普段は問題になりにくい病原体でも感染しやすくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "シクロスポリンはティー細胞の活性化を抑えるため、日和見感染のリスクが高まる。",
+      "say": "3番のシクロスポリンは免疫に関わるティー細胞の働きを弱めます。免疫が下がったときに起こる感染を日和見感染と呼びます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。アトロピンは抗コリン薬で、口渇や頻脈などに注意します。",
+      "say": "1番のアトロピンは副交感神経の働きを抑える薬で、免疫抑制薬ではありません。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。モルヒネはオピオイドで、呼吸抑制や便秘などに注意します。",
+      "say": "2番のモルヒネは強い痛みに用いる薬です。代表的な副作用には呼吸が弱くなることや便秘があります。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ハロペリドールは抗精神病薬で、錐体外路症状などに注意します。",
+      "say": "4番のハロペリドールは抗精神病薬です。体がこわばるなど、動きの副作用が出ることがあります。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "シクロスポリンはティー細胞の活性化を抑えるため、日和見感染のリスクが高まる。",
+      "say": "日和見感染は免疫が下がると起こりやすいため、免疫抑制薬のシクロスポリンを選びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,17 +192,17 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "アトロピン",
-      "error_span": "アトロピン",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "モルヒネ",
-      "error_span": "モルヒネ",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "3",
@@ -210,15 +210,15 @@
       "judgement_span": "シクロスポリン",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ハロペリドール",
-      "error_span": "ハロペリドール",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
     }
   ],
   "symbols": [
@@ -226,6 +226,29 @@
       "literal": "T",
       "meaning": "アルファベットの表記",
       "reading": "ティー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "日和見感染が起きやすくなる流れ",
+      "rows": [
+        [
+          "薬の作用",
+          "免疫に関わるT細胞の働きを抑える"
+        ],
+        [
+          "体への影響",
+          "病原体を抑える力が弱まる"
+        ],
+        [
+          "結果",
+          "日和見感染の危険が上がる"
+        ]
+      ],
+      "caption": "シクロスポリンは免疫抑制薬",
+      "progressive": true,
+      "after_segment": "09"
     }
   ]
 }

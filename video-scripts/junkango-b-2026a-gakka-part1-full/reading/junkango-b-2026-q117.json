@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。転倒の予防法について説明する。",
+      "say": "正解は3番。骨が弱くなっているので、転ばないようにすることが骨折予防につながります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "転倒は骨折につながりやすいため、履物や動線、身体機能に合わせた転倒予防を説明します。",
+      "say": "3番の転倒予防です。滑りにくい履物を選び、通路に物を置かず、必要に応じて手すりなどを使います。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。長時間の安静は骨や筋力を弱めることがあるため、安全な範囲で活動を続ける。",
+      "say": "1番の長い安静では筋力が落ちることがあります。状態に合う活動を考えます。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ビタミンケーは骨の健康に関わり、薬剤との相互作用など特別な指示がある場合に摂取を調整します。",
+      "say": "2番のビタミンケーを控える説明は違います。ビタミンケーは骨の健康に関わります。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。脊椎の圧迫骨折が重なると円背になることがあります。",
+      "say": "4番の背中が丸くなる心配がないという説明は違います。背骨がつぶれる骨折で円背になる場合があります。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "転倒は骨折につながりやすいため、履物や動線、身体機能に合わせた転倒予防を説明します。",
+      "say": "骨粗鬆症では、骨が弱いことに加え、転倒や背骨の骨折を防ぐ生活の工夫が大切です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,17 +192,17 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "安静にする時間を長くするよう説明する。",
-      "error_span": "安静にする時間を長くするよう説明する。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "食事はビタミンK を控えるよう説明する。",
-      "error_span": "食事はビタミンK を控えるよう説明する。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "3",
@@ -210,15 +210,15 @@
       "judgement_span": "転倒の予防法について説明する。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "円背になる心配はないと説明する。",
-      "error_span": "円背になる心配はないと説明する。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
     }
   ],
   "symbols": [
@@ -226,6 +226,29 @@
       "literal": "K",
       "meaning": "アルファベットの表記",
       "reading": "ケー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "骨粗鬆症で骨折を防ぐ",
+      "rows": [
+        [
+          "履物",
+          "滑りにくく脱げにくいもの"
+        ],
+        [
+          "動線",
+          "段差や物を確認"
+        ],
+        [
+          "体の動き",
+          "状態に合う活動や手すり"
+        ]
+      ],
+      "caption": "転びやすい条件を減らす",
+      "progressive": true,
+      "after_segment": "09"
     }
   ]
 }

@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ホルター心電図です。",
+      "say": "正解は2番。携帯できる機器を身につけ、普段の生活中の心電図を連続して記録します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "携帯型のホルター心電計で、日常生活中の心電図を通常24時間連続して記録します。",
+      "say": "2番のホルター心電図です。通常24時間記録し、短い検査では出ない不整脈と、そのときの症状を照合できます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。心電図モニターは入院中などの連続監視に用い、日常生活中の24時間記録を目的とする検査はホルター心電図です。",
+      "say": "3番の心電図モニターも連続観察に使いますが、病室などでその場の波形を監視する用途です。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。標準12誘導心電図は、通常、安静時の心臓の電気活動を短時間記録します。",
+      "say": "1番の標準12誘導は、複数方向の波形を短時間記録する検査です。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。トレッドミル検査は運動で負荷をかけ、心電図などの変化を調べる。",
+      "say": "4番のトレッドミルは、歩いたり走ったりする負荷で波形の変化を調べます。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "携帯型のホルター心電計で、日常生活中の心電図を通常24時間連続して記録します。",
+      "say": "日常生活中の波形を通常24時間記録するのはホルター心電図です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,9 +192,9 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "標準12 誘導心電図",
-      "error_span": "標準12 誘導心電図",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "2",
@@ -202,23 +202,45 @@
       "judgement_span": "ホルター心電図",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "心電図モニター",
-      "error_span": "心電図モニター",
-      "reason_mode": "detailed",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "トレッドミル検査",
-      "error_span": "トレッドミル検査",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "心電図の検査を使い分ける",
+      "rows": [
+        [
+          "ホルター",
+          "日常生活で通常24時間"
+        ],
+        [
+          "標準12誘導",
+          "短時間、多方向"
+        ],
+        [
+          "トレッドミル",
+          "運動負荷時"
+        ]
+      ],
+      "caption": "いつの波形を調べるか",
+      "after_segment": "09"
     }
   ]
 }

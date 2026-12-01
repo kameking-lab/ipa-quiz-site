@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。喉頭には喉頭蓋がある。",
+      "say": "正解は4番。食べ物を飲み込むときに、喉頭の入口を守るのが喉頭蓋です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "喉頭蓋は喉頭の入口にあり、嚥下時の気道保護に関わる。",
+      "say": "4番です。喉頭蓋はふたのように働き、飲食物が気管に入りにくくなります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。成人の気管の分岐はおおむね第4から5胸椎の高さにある。",
+      "say": "1番は第2胸椎としています。気管が左右に分かれるのは、第4から第5胸椎付近です。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。右主気管支の方が太く垂直に近く、異物が入りやすいです。",
+      "say": "2番は異物が左へ入りやすいとしています。右の主気管支の方が太く、気管からの角度が急でないため、右へ入りやすいです。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。胸膜は肺を覆う臓側胸膜と胸壁側の壁側胸膜からなります。",
+      "say": "3番の胸膜は3枚ではありません。肺を包む膜と胸壁の内側を覆う膜の2枚です。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "喉頭蓋は喉頭の入口にあり、嚥下時の気道保護に関わる。",
+      "say": "喉頭蓋は飲み込むときに気道の入口を守ります。気管に入った異物は右へ進みやすいです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,25 +192,25 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "気管は第2 胸椎の高さで左右に分岐する。",
-      "error_span": "気管は第2 胸椎の高さで左右に分岐する。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "気管に入った異物は左の気管支に入りやすい。",
-      "error_span": "気管に入った異物は左の気管支に入りやすい。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "胸膜は3 枚の漿膜からなる。",
-      "error_span": "胸膜は3 枚の漿膜からなる。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
     },
     {
       "choice_label": "4",
@@ -218,7 +218,7 @@
       "judgement_span": "喉頭には喉頭蓋がある。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     }
   ],
   "symbols": [
@@ -226,6 +226,28 @@
       "literal": "~",
       "meaning": "範囲",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "figure_marks",
+      "title": "呼吸器の位置と形",
+      "rows": [
+        [
+          "喉頭",
+          "喉頭蓋が気道を守る"
+        ],
+        [
+          "気管",
+          "第4～5胸椎付近で分岐"
+        ],
+        [
+          "主気管支",
+          "異物は右へ入りやすい"
+        ]
+      ],
+      "caption": "入口から肺へたどる",
+      "after_segment": "09"
     }
   ]
 }

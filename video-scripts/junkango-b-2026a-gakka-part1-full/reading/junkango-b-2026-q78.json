@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。水分摂取をすすめる。",
+      "say": "正解は2番。水分を制限されていなければ、補給によって痰を出しやすくします。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "水分制限がなければ、適切な水分摂取は痰の粘りを減らし排出を助ける。",
+      "say": "2番の水分摂取です。湿性咳嗽は痰を伴うせきで、水分が足りないと痰が粘り、出しにくくなります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。湿性咳嗽は痰を外に出す役割があり、鎮咳薬で咳を抑えすぎると分泌物がたまりやすいです。",
+      "say": "1番のせきを積極的に薬で抑える方法は、痰を外へ出す力まで弱めることがあります。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。体位ドレナージでは排液したい肺区域を適切に高くし、重力で痰を中枢側へ移動させる。",
+      "say": "3番の痰のたまった部位を下にする説明は逆です。重力で気道の中心へ流れるよう、部位に合う向きを選びます。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。呼吸状態や痰の部位に応じて、上体を起こすなど換気・排痰しやすい姿勢に調整します。",
+      "say": "4番の仰向けを保つという一律の方法ではなく、呼吸しやすく痰を出しやすい姿勢を選びます。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "水分制限がなければ、適切な水分摂取は痰の粘りを減らし排出を助ける。",
+      "say": "痰を伴うせきでは、むやみにせきを抑えず、痰が出しやすい水分や体位を考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,9 +192,9 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "積極的に鎮咳薬を使うようすすめる。",
-      "error_span": "積極的に鎮咳薬を使うようすすめる。",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
@@ -202,23 +202,46 @@
       "judgement_span": "水分摂取をすすめる。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "痰貯留部を下にした体位ドレナージを行う。",
-      "error_span": "痰貯留部を下にした体位ドレナージを行う。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "仰臥位を保持するよう促す。",
-      "error_span": "仰臥位を保持するよう促す。",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "湿性咳嗽で痰を出しやすくする",
+      "rows": [
+        [
+          "水分",
+          "痰の粘りを減らす"
+        ],
+        [
+          "姿勢",
+          "痰が気道の中心へ移りやすい向き"
+        ],
+        [
+          "観察",
+          "痰の性状と呼吸の状態をみる"
+        ]
+      ],
+      "caption": "水分制限がない場合",
+      "progressive": true,
+      "after_segment": "09"
     }
   ]
 }

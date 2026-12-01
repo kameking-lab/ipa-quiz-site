@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。難聴です。",
+      "say": "正解は3番。メニエール病では、ぐるぐる回るめまいとともに聞こえにくさが現れます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "メニエール病では回転性めまいに加え、変動する感音難聴や耳鳴りがみられる。",
+      "say": "3番の難聴です。内耳に関わる病気で、難聴が変動したり耳鳴りが出たりします。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。耳漏は外耳炎や鼓膜穿孔を伴う中耳炎などでみられる所見です。",
+      "say": "1番の耳漏は耳から出る液で、内耳のこの病気の典型ではありません。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。嗄声は声帯や喉頭の病変などで起こります。",
+      "say": "2番の嗄声は声がかすれることで、声を出す喉などに関わります。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。耳の痛みは一般に外耳や中耳の炎症などでみられ、メニエール病では耳閉感が特徴の一つです。",
+      "say": "4番の耳痛は耳の炎症などで起こりますが、メニエール病では難聴や耳鳴りが手掛かりです。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "メニエール病では回転性めまいに加え、変動する感音難聴や耳鳴りがみられる。",
+      "say": "回転するめまいと、難聴や耳鳴りといった聞こえ方の変化を組み合わせます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,17 +192,17 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "耳 漏",
-      "error_span": "耳 漏",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "嗄 声",
-      "error_span": "嗄 声",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "3",
@@ -210,15 +210,33 @@
       "judgement_span": "難 聴",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "耳 痛",
-      "error_span": "耳 痛",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "メニエール病で起きる変化",
+      "rows": [
+        [
+          "平衡感覚",
+          "回転性めまい"
+        ],
+        [
+          "聞こえ",
+          "変動する難聴、耳鳴りなど"
+        ]
+      ],
+      "caption": "内耳は平衡感覚と聞こえに関わる",
+      "after_segment": "09"
     }
   ]
 }

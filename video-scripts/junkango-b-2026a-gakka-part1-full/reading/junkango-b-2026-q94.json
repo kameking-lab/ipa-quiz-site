@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。水分は1日に2リットル以上摂取しましょう。",
+      "say": "正解は2番。水分制限がなければ十分に水を飲み、尿が濃くなるのを防ぐことが再発予防につながります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "水分制限がない場合は十分な飲水で尿量を確保し、結石の再発を予防します。",
+      "say": "2番の1日2リットル以上の水分摂取です。尿量を保つと、結石の成分が尿に濃く集まりにくくなります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。強い痛みには鎮痛が必要であり、発熱などがあれば感染や尿路閉塞も評価します。",
+      "say": "1番の痛みを我慢する指示は違います。強い痛みがあれば医療者に伝えます。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。15ミリメートルの結石は小さな結石より自然に排出されにくく、大きさや位置に応じて治療を検討します。",
+      "say": "3番の15ミリメートルの結石を自然に出せると決めることはできません。大きい結石ほど出にくくなります。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。尿路結石は再発しやすく、飲水や食事などの予防指導が重要です。",
+      "say": "4番の再発が少ないという説明は違います。再発しやすいため、普段の予防が重要です。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "水分制限がない場合は十分な飲水で尿量を確保し、結石の再発を予防します。",
+      "say": "尿路結石は再発しやすいので、水分制限がなければ十分な尿量を保ちます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,9 +192,9 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "「痛みは我慢してください。」",
-      "error_span": "「痛みは我慢してください。」",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
@@ -202,23 +202,23 @@
       "judgement_span": "「水分は1 日に2 L 以上摂取しましょう。」",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "「15 mm の結石は自然排石が可能です。」",
-      "error_span": "「15 mm の結石は自然排石が可能です。」",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "「再発率の低い疾患です。」",
-      "error_span": "「再発率の低い疾患です。」",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
     }
   ],
   "symbols": [
@@ -231,6 +231,24 @@
       "literal": "mm",
       "meaning": "単位",
       "reading": "ミリメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "尿路結石の痛みと再発への備え",
+      "rows": [
+        [
+          "強い痛み",
+          "我慢せず医療者に伝える"
+        ],
+        [
+          "普段",
+          "制限がなければ飲水して尿量を保つ"
+        ]
+      ],
+      "caption": "急な症状と普段の予防を区別",
+      "after_segment": "09"
     }
   ]
 }

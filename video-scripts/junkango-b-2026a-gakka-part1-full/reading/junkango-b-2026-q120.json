@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。歩行に合わせて、いち・に・いち・に、と声を掛け、リズムをつけて介助する。",
+      "say": "正解は3番。すくみ足では、いち、に、と一定の声を掛けると歩き出しやすくなる場合があります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "かけ声で一定のリズムを示すと、歩き始めや歩幅の調整を助けられる。",
+      "say": "3番のリズムを使った介助です。動き出しにくいときに、外から合図を示すと一歩を踏み出す手掛かりになります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。滑りにくくかかとが固定される靴を選ぶと、歩行時の転倒を予防しやすいです。",
+      "say": "1番のスリッパは脱げたり足が引っかかったりしやすいので、足に合う安定した靴を選びます。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。突進歩行が始まったときは安全を確保し、いったん止まってから歩行を再開できるよう支える。",
+      "say": "2番の突進の速さにそのまま合わせると、勢いを止められず転ぶおそれがあります。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。転倒に備え、手が届く側方などから状態を見ながら介助します。",
+      "say": "4番の後方から見ているだけでは、前へ傾いたときに支えにくいです。必要な位置で安全を確保します。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "かけ声で一定のリズムを示すと、歩き始めや歩幅の調整を助けられる。",
+      "say": "一定の声で歩くリズムを作り、履物や介助者の位置も整えて転倒を防ぎます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,17 +192,17 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "スリッパを履いてもらい、歩行を誘導する。",
-      "error_span": "スリッパを履いてもらい、歩行を誘導する。",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "突進歩行になった場合は、そのまま患者のスピードに合わせて介助する。",
-      "error_span": "突進歩行になった場合は、そのまま患者のスピードに合わせて介助する。",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "3",
@@ -210,15 +210,15 @@
       "judgement_span": "歩行に合わせて「いち・に・いち・に」と声を掛け、リズムをつけて介助する。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "患者の後方から見守りながら歩行介助する。",
-      "error_span": "患者の後方から見守りながら歩行介助する。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
     }
   ],
   "symbols": [
@@ -226,6 +226,29 @@
       "literal": "A",
       "meaning": "アルファベットの表記",
       "reading": "エー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "すくみ足への歩行介助",
+      "rows": [
+        [
+          "準備",
+          "安定した履物と安全な位置"
+        ],
+        [
+          "歩き始め",
+          "「いち、に」とリズムを示す"
+        ],
+        [
+          "歩行中",
+          "前への突進や転倒に注意"
+        ]
+      ],
+      "caption": "外から一定の合図を出す",
+      "progressive": true,
+      "after_segment": "09"
     }
   ]
 }

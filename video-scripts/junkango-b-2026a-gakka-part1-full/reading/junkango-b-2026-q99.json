@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。レイノー症状、現象です。",
+      "say": "正解は1番。寒さなどで指の血管が一時的に細くなり、指の色が白や青紫に変わることがあります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "寒冷や緊張で指の血管が攣縮して色調が変わるレイノー現象は、全身性強皮症でよくみられる。",
+      "say": "1番のレイノー現象です。全身性強皮症では、冷えや緊張をきっかけに指先へ血液が届きにくくなることがあります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。消化管の線維化などにより、食道を含む消化管の運動が低下しやすいです。",
+      "say": "2番の消化管の動きが強まる説明は違います。食道などが動きにくくなることがあります。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。蝶形紅斑は全身性エリテマトーデスの代表的な皮膚所見です。",
+      "say": "3番の蝶形紅斑は鼻を挟んで両頬に出る赤みで、全身性エリテマトーデスに特徴的です。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。全身性強皮症で腎クリーゼを起こすと、急激な血圧上昇を伴うことがあります。",
+      "say": "4番の低血圧は代表的な所見ではありません。腎臓に重大な合併症を起こすと血圧が上がることがあります。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "寒冷や緊張で指の血管が攣縮して色調が変わるレイノー現象は、全身性強皮症でよくみられる。",
+      "say": "全身性強皮症では、冷えや緊張で指先の血流が変わるレイノー現象が手掛かりです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -194,31 +194,54 @@
       "judgement_span": "レイノー症状（現象）",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "消化管蠕動亢進",
-      "error_span": "消化管蠕動亢進",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "蝶形紅斑",
-      "error_span": "蝶形紅斑",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "低血圧",
-      "error_span": "低血圧",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "レイノー現象が起こる流れ",
+      "rows": [
+        [
+          "きっかけ",
+          "寒さや緊張"
+        ],
+        [
+          "指先",
+          "血管が細くなり血流が減る"
+        ],
+        [
+          "外見",
+          "白や青紫などに色が変わる"
+        ]
+      ],
+      "caption": "全身性強皮症でみられることがある",
+      "progressive": true,
+      "after_segment": "09"
     }
   ]
 }

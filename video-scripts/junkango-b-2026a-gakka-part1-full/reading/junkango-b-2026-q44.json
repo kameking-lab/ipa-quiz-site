@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ガウンテクニックを行い入室する。",
+      "say": "正解は2番。感染源から病原体が広がるのを防ぐため、経路に応じて入室前にガウンなどを着けます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "接触感染などのリスクに応じて、入室前にガウンを着用して衣服の汚染を防ぐ。",
+      "say": "2番のガウンテクニックです。衣服が病原体で汚れ、別の場所に持ち出すのを防ぎます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。易感染者を病原体から守るのは防御隔離の考え方です。",
+      "say": "1番の感染しやすい人を隔離するのは、その人を外からの病原体から守る保護隔離です。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。感染源隔離の主目的は、患者から周囲に病原体が広がるのを防ぐことです。",
+      "say": "3番の病原体の侵入を防ぐという向きは、感染しやすい患者を守る場合です。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。無菌室などの清浄環境は主に、免疫機能が低下した患者の保護に使います。",
+      "say": "4番の無菌室は、外部の病原体から患者を守るために用いる場合があります。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "接触感染などのリスクに応じて、入室前にガウンを着用して衣服の汚染を防ぐ。",
+      "say": "感染源隔離は周囲に広げないため、保護隔離は患者に持ち込まないために行います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,9 +192,9 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "易感染者を隔離する。",
-      "error_span": "易感染者を隔離する。",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
@@ -202,23 +202,41 @@
       "judgement_span": "ガウンテクニックを行い入室する。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "病原体の侵入を防ぐ。",
-      "error_span": "病原体の侵入を防ぐ。",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "無菌室（クリーンルーム）とする。",
-      "error_span": "無菌室（クリーンルーム）とする。",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "2つの隔離の目的",
+      "rows": [
+        [
+          "感染源隔離",
+          "感染源から周囲へ広げない"
+        ],
+        [
+          "保護隔離",
+          "周囲から感染しやすい患者へ持ち込まない"
+        ]
+      ],
+      "caption": "病原体をどちらへ移さないか",
+      "after_segment": "09"
     }
   ]
 }

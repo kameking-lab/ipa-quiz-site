@@ -119,7 +119,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。登録番号です。",
+      "say": "正解は1番。准看護師の免許を登録したことを識別する番号は、准看護師籍に記載されます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -130,7 +130,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "准看護師籍には登録番号および登録年月日などを登録します。",
+      "say": "1番の登録番号です。登録年月日などとともに記録して、免許の登録を明らかにします。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -142,7 +142,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。登録事項に含まれるのは試験の合格年月です。",
+      "say": "2番の受験年月ではなく、試験に合格した年月などが登録事項に含まれます。",
       "transform_codes": [
         "label",
         "format",
@@ -155,7 +155,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。准看護師籍の登録事項には本籍地の都道府県名や氏名などがあり、現住所は含まれない。",
+      "say": "3番の現住所は、この准看護師籍の登録事項には含まれません。",
       "transform_codes": [
         "label",
         "format",
@@ -168,7 +168,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。准看護師籍は免許に関する記録で、世帯構成は登録事項に含まれない。",
+      "say": "4番の世帯構成は免許を管理するための登録事項ではありません。",
       "transform_codes": [
         "label",
         "format",
@@ -181,7 +181,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "准看護師籍には登録番号および登録年月日などを登録します。",
+      "say": "免許に関する登録番号や登録年月日と、現住所などを区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -195,31 +195,31 @@
       "judgement_span": "登録番号",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "試験の受験年月",
-      "error_span": "試験の受験年月",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "現住所",
-      "error_span": "現住所",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "世帯構成",
-      "error_span": "世帯構成",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "12"
     }
   ]
 }

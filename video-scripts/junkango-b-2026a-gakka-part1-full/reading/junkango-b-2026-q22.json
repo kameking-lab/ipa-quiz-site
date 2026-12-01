@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ファロー四徴症はチアノーゼを起こす。",
+      "say": "正解は4番。ファロー四徴症では、酸素の少ない血液が全身へ回り、唇などが青紫色になることがあります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ファロー四徴症では右左短絡により静脈血が動脈側に入り、チアノーゼが生じうる。",
+      "say": "4番です。生まれつきの心臓の構造のため、右側の血液が肺を十分通らずに全身側に流れると、チアノーゼが出ます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。安定狭心症の胸痛は一過性で、通常は安静で軽快します。",
+      "say": "1番では狭心症の胸痛を持続的としています。典型的な狭心症の痛みは一時的で、長く続く場合は心筋梗塞なども考えます。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。感染性心内膜炎の代表的な合併症には弁破壊による心不全や塞栓症があります。",
+      "say": "2番の心内膜炎では心臓の内側や弁に感染が起きることがあります。心破裂は心筋梗塞などの重大な合併症として考えます。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。肥大型心筋症では心筋が肥大し、サルコメア関連遺伝子の異常が関わる例があります。",
+      "say": "3番の肥大型心筋症は、心筋が厚くなる病気です。遺伝的な原因などがあり、動脈硬化が代表的な原因ではありません。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "ファロー四徴症では右左短絡により静脈血が動脈側に入り、チアノーゼが生じうる。",
+      "say": "ファロー四徴症のチアノーゼは、肺で酸素を受け取る前の血液が全身へ回ることで起き得ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,25 +192,25 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "狭心症は持続的な胸痛を示す。",
-      "error_span": "狭心症は持続的な胸痛を示す。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "心内膜炎は心破裂を起こす。",
-      "error_span": "心内膜炎は心破裂を起こす。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "肥大型心筋症は動脈硬化が原因である。",
-      "error_span": "肥大型心筋症は動脈硬化が原因である。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
     },
     {
       "choice_label": "4",
@@ -218,7 +218,30 @@
       "judgement_span": "ファロー四徴症はチアノーゼを起こす。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "ファロー四徴症とチアノーゼ",
+      "rows": [
+        [
+          "心臓",
+          "生まれつきの構造により血液の流れが変わる"
+        ],
+        [
+          "全身",
+          "酸素の少ない血液が回る"
+        ],
+        [
+          "見え方",
+          "唇などが青紫色になることがある"
+        ]
+      ],
+      "caption": "血液が進む道を考える",
+      "progressive": true,
+      "after_segment": "09"
     }
   ]
 }

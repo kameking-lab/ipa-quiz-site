@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。縫合不全、低栄養状態の改善です。",
+      "say": "正解は4番。縫い合わせた組織が治るためには栄養が必要で、低栄養を改善することが縫合不全の予防につながります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "低栄養を改善すると創傷治癒を支え、縫合不全のリスクを下げる助けになります。",
+      "say": "4番の縫合不全と低栄養の改善です。傷が治りにくいと組織のつなぎ目が開くことがあるため、治癒に必要な栄養を確保します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。長期臥床は換気や排痰を妨げるため、術後は深呼吸や離床を促して肺合併症を予防します。",
+      "say": "1番の長い臥床は、痰が出にくくなり、呼吸器合併症の予防になりません。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。体位変換だけでは予防が不十分で、リスクに応じて早期離床や下肢運動、圧迫法などを選びます。",
+      "say": "2番の体位変換だけより、深部静脈血栓の予防では早期離床や下肢を動かすことなどで血流を保ちます。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。弾性ストッキングは主に静脈血栓塞栓症の予防に用います。",
+      "say": "3番の弾性ストッキングは脚の血栓予防に使い、術後の腸閉塞を防ぐものではありません。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "低栄養を改善すると創傷治癒を支え、縫合不全のリスクを下げる助けになります。",
+      "say": "傷の治りには栄養、血栓の予防には脚の血流、呼吸器の予防には深呼吸や離床など、目的を対応させます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,25 +192,25 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "呼吸器合併症 長期臥床",
-      "error_span": "呼吸器合併症 長期臥床",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "深部静脈血栓 体位変換",
-      "error_span": "深部静脈血栓 体位変換",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "術後腸閉塞 弾性ストッキングの着用",
-      "error_span": "術後腸閉塞 弾性ストッキングの着用",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "12"
     },
     {
       "choice_label": "4",
@@ -218,7 +218,29 @@
       "judgement_span": "縫合不全 低栄養状態の改善",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "術後合併症と予防の目的",
+      "rows": [
+        [
+          "縫合不全",
+          "低栄養を改善し傷の治りを支える"
+        ],
+        [
+          "深部静脈血栓",
+          "下肢の血流を保つ"
+        ],
+        [
+          "呼吸器合併症",
+          "呼吸や痰の排出を支える"
+        ]
+      ],
+      "caption": "どこを守るかを確認",
+      "after_segment": "09"
     }
   ]
 }

@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。高齢者は薬理作用が強く現れやすいです。",
+      "say": "正解は3番。高齢者では薬を分解したり排出したりする力が落ち、薬の作用が強く出ることがあります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "高齢者は腎機能や肝機能などの低下で薬が体内に残りやすく、作用や副作用が強まることがあります。",
+      "say": "3番です。腎臓や肝臓の機能が落ちると、同じ量でも薬が体に長く残り、副作用も出やすくなります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。薬への反応に及ぼす性別の影響は薬の種類や個人の状態によって異なります。",
+      "say": "1番は女性なら感受性が低いとしています。薬の種類、体格、体の働きなどで変わり、性別だけで決まりません。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。小児の薬への反応は発達段階や薬の種類で異なり、乳幼児では代謝・排泄の未熟さも考慮します。",
+      "say": "2番の小児も一律に作用が弱いとはいえません。薬を処理する力が発達途中で、作用が強く出る薬もあります。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。腎排泄型の薬は腎機能障害で蓄積し、作用が強まることがあります。",
+      "say": "4番の腎障害では、腎臓から出る薬が体に残り、作用が強まる場合があります。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "高齢者は腎機能や肝機能などの低下で薬が体内に残りやすく、作用や副作用が強まることがあります。",
+      "say": "年齢や性別だけで決めず、薬の種類と、肝臓や腎臓で処理できるかを考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,17 +192,17 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "女性は男性より感受性が低い。",
-      "error_span": "女性は男性より感受性が低い。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "小児は成人より感受性が低い。",
-      "error_span": "小児は成人より感受性が低い。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "3",
@@ -210,15 +210,38 @@
       "judgement_span": "高齢者は薬理作用が強く現れやすい。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "腎障害があると薬理作用は現れにくい。",
-      "error_span": "腎障害があると薬理作用は現れにくい。",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "薬の作用が強く出る理由",
+      "rows": [
+        [
+          "肝臓・腎臓の機能が低下",
+          "薬を分解・排出しにくい"
+        ],
+        [
+          "体の中",
+          "薬が長く残る"
+        ],
+        [
+          "現れ方",
+          "作用や副作用が強まることがある"
+        ]
+      ],
+      "caption": "高齢者などで起こり得る変化",
+      "progressive": true,
+      "after_segment": "09"
     }
   ]
 }

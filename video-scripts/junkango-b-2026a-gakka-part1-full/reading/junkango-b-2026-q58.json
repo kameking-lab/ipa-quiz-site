@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。ドレーン類は抜去する。",
+      "say": "正解は3番。死亡確認後のケアでは、指示に従ってドレーンなどを抜去し、体を整えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "通常は指示に従いドレーンを抜き、漏出を防ぐ処置を行います。",
+      "say": "3番のドレーン類を抜く対応です。通常の死後のケアでは指示を確認します。調査が必要な場合などは、その指示に従います。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。開始時期は死後変化だけでなく、家族が故人と過ごす時間にも配慮して調整します。",
+      "say": "1番の確認直後にすぐ行うという説明では、家族の希望や別れの時間への配慮が抜けます。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。死後のケアでは体液への曝露に備え、標準予防策に沿って手袋などを使用します。",
+      "say": "2番の滅菌手袋を一律に使う必要はありません。通常は標準予防策に沿った手袋を使います。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。体液などで汚染された寝具は交換し、故人の身なりと周囲を整える。",
+      "say": "4番の寝具交換が不要という説明は違います。汚れがあれば交換して体の周りを整えます。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "病理解剖や検視を要する場合は指示を確認します。",
+      "say": "死後のケアは指示と家族への配慮を踏まえ、体と周囲を清潔に整えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,17 +192,17 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "死亡確認後すぐに実施する。",
-      "error_span": "死亡確認後すぐに実施する。",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "滅菌手袋を使用する。",
-      "error_span": "滅菌手袋を使用する。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "3",
@@ -210,15 +210,15 @@
       "judgement_span": "ドレーン類は抜去する。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "寝具類の交換は必要ない。",
-      "error_span": "寝具類の交換は必要ない。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
     }
   ]
 }

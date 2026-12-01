@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。カルシウム拮抗薬、グレープフルーツジュースです。",
+      "say": "正解は4番。グレープフルーツジュースは、一部のカルシウム拮抗薬を分解しにくくします。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "グレープフルーツは腸管のシーワイピー3エー4を阻害し、一部のカルシウム拮抗薬の血中濃度を上げる。",
+      "say": "4番です。腸で薬を分解する酵素の働きを抑え、薬がいつもより多く血液に入ることがあります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。納豆との代表的な相互作用は、ビタミンケーによるワルファリンの作用減弱です。",
+      "say": "1番の納豆は、抗菌薬一般との組合せではありません。ビタミンケーの多い納豆はワルファリンの作用に影響します。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。抗凝固薬のうちワルファリンでは、ビタミンケーを多く含む食品などとの相互作用が問題となります。",
+      "say": "2番の抗凝固薬とコーヒーは、この設問の代表的な組合せではありません。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。牛乳のカルシウムによる吸収低下は、テトラサイクリン系など一部の抗菌薬で問題となります。",
+      "say": "3番の気管支拡張薬と牛乳も、ここで問われた代表的な組合せではありません。牛乳のカルシウムは一部の抗菌薬の吸収に影響します。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "グレープフルーツは腸管のシーワイピー3エー4を阻害し、一部のカルシウム拮抗薬の血中濃度を上げる。",
+      "say": "グレープフルーツとの相互作用は薬によって異なります。設問では一部のカルシウム拮抗薬が該当します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,25 +192,25 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "抗菌薬 納 豆",
-      "error_span": "抗菌薬 納 豆",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "抗凝固薬 コーヒー",
-      "error_span": "抗凝固薬 コーヒー",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "気管支拡張薬 牛 乳",
-      "error_span": "気管支拡張薬 牛 乳",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
     },
     {
       "choice_label": "4",
@@ -218,7 +218,7 @@
       "judgement_span": "カルシウム拮抗薬 グレープフルーツジュース",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     }
   ],
   "symbols": [
@@ -236,6 +236,29 @@
       "literal": "A",
       "meaning": "アルファベットの表記",
       "reading": "エー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "グレープフルーツで薬が効きすぎる仕組み",
+      "rows": [
+        [
+          "ジュース",
+          "腸の分解酵素の働きを抑える"
+        ],
+        [
+          "薬",
+          "分解されにくくなる"
+        ],
+        [
+          "血液",
+          "薬の濃度が上がることがある"
+        ]
+      ],
+      "caption": "一部のカルシウム拮抗薬",
+      "progressive": true,
+      "after_segment": "09"
     }
   ]
 }

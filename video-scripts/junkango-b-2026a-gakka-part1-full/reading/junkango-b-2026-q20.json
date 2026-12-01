@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。発赤、疼痛、腫脹、発熱、機能障害が五徴候である。",
+      "say": "正解は1番。炎症の代表的な五つの徴候は、赤み、痛み、腫れ、その部位の熱、働きの低下です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "炎症の五徴候は発赤、局所の熱感、腫脹、疼痛、機能障害です。",
+      "say": "1番の発赤、疼痛、腫脹、発熱、機能障害です。ここでの熱は主に炎症のある場所の熱さです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。典型的な急性炎症の初期には好中球の浸潤が目立つ。",
+      "say": "2番は急性炎症でリンパ球が主としています。一般に急性の細菌感染などでは、まず好中球が多く集まります。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。慢性炎症ではリンパ球やマクロファージなどの単核細胞の浸潤が目立つ。",
+      "say": "3番は慢性炎症で好中球が主としています。長く続く炎症では、リンパ球やマクロファージなどが目立ちます。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。化膿性炎では好中球や壊死組織を含む膿がみられ、フィブリンの沈着は線維素性炎の特徴です。",
+      "say": "4番のフィブリンの沈着は線維素性炎です。化膿性炎では膿がたまります。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "炎症の五徴候は発赤、局所の熱感、腫脹、疼痛、機能障害です。",
+      "say": "炎症は局所の五つの徴候で捉え、急性と慢性では主に集まる細胞も違います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -194,31 +194,57 @@
       "judgement_span": "発赤、疼痛、腫脹、発熱、機能障害が五徴候である。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "急性炎症では、主にリンパ球が局所に浸潤する。",
-      "error_span": "急性炎症では、主にリンパ球が局所に浸潤する。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "慢性炎症では、主に好中球が局所に浸潤する。",
-      "error_span": "慢性炎症では、主に好中球が局所に浸潤する。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "化膿性炎は、フィブリンが沈着する。",
-      "error_span": "化膿性炎は、フィブリンが沈着する。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "炎症の種類と特徴",
+      "rows": [
+        [
+          "五徴候",
+          "赤み・痛み・腫れ・局所の熱・機能低下"
+        ],
+        [
+          "急性炎症",
+          "好中球が目立つことが多い"
+        ],
+        [
+          "慢性炎症",
+          "リンパ球などが目立つ"
+        ],
+        [
+          "化膿性炎",
+          "膿がたまる"
+        ]
+      ],
+      "caption": "局所に何が見えるかを確認",
+      "after_segment": "09"
     }
   ]
 }

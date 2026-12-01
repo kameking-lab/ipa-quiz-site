@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。誤った医療行為が実施されたが、患者に影響を及ぼさなかったものです。",
+      "say": "正解は2番。誤った行為が実際に行われても、患者に影響がなかった事例はインシデントの報告対象です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "誤った行為が実施されても患者に影響がなかった事象は、インシデントとして報告対象になります。",
+      "say": "2番です。例えば間違った手順が行われ、健康には影響がなかった場合でも、原因を調べれば次の事故を防げます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。被害が生じた医療上の事象は、院内の報告基準に応じて医療事故などとして扱う。",
+      "say": "1番は被害が実際に起きた事象で、設問が区別する医療事故側の説明です。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。過失によって被害が生じた事象は医療過誤に当たります。",
+      "say": "3番は被害に明らかな過失を伴う場合で、医療過誤に当たります。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。事故を予防して安全を確保する取り組みは医療安全管理です。",
+      "say": "4番は事故を防ぐ医療安全の考え方で、事象の名前ではありません。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "誤った行為が実施されても患者に影響がなかった事象は、インシデントとして報告対象になります。",
+      "say": "影響がなかった事例も共有し、次の事故につながり得る条件を直します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,9 +192,9 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "患者や医療者になんらかの被害が発生した事象",
-      "error_span": "患者や医療者になんらかの被害が発生した事象",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
@@ -202,23 +202,45 @@
       "judgement_span": "誤った医療行為が実施されたが、患者に影響を及ぼさなかったもの",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "被害が発生し、明らかな過失があった場合",
-      "error_span": "被害が発生し、明らかな過失があった場合",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "医療事故を防止し、安全を確保する考え方",
-      "error_span": "医療事故を防止し、安全を確保する考え方",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "医療安全で使う用語",
+      "rows": [
+        [
+          "インシデント",
+          "設問では患者への影響がなかった事例"
+        ],
+        [
+          "医療過誤",
+          "被害があり過失もある"
+        ],
+        [
+          "医療安全",
+          "事故を防ぐ取組"
+        ]
+      ],
+      "caption": "事象と取組を区別する",
+      "after_segment": "09"
     }
   ]
 }

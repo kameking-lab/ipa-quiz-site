@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。心臓に分布するのは交感神経と副交感神経である。",
+      "say": "正解は4番。心臓の動く速さは、交感神経と副交感神経の両方で調節されます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "心臓は交感神経と副交感神経の支配を受け、心拍数などが調節されます。",
+      "say": "4番の二つは、自分の意思とは別に体を調整する自律神経です。交感神経は心拍を速め、副交感神経は遅くします。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。心拍出量が一定で末梢血管抵抗が増すと、血圧は上昇する方向に働く。",
+      "say": "1番は血管の抵抗が増すと血圧が下がるとしています。送り出す血液量が同じなら、通りにくいほど血圧は上がります。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。左心房と左心室の間には僧帽弁があります。",
+      "say": "2番の左心房と左心室の間は僧帽弁です。三尖弁は右側にあります。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。僧帽弁は前尖と後尖の二つの弁尖をもつ。",
+      "say": "3番の僧帽弁は弁のひだが2枚です。三つのひだを持つのは三尖弁です。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "心臓は交感神経と副交感神経の支配を受け、心拍数などが調節されます。",
+      "say": "心拍の調節は自律神経、心房と心室の間の弁は左が僧帽弁、右が三尖弁です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,25 +192,25 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "血管抵抗が高まれば血圧は下がる。",
-      "error_span": "血管抵抗が高まれば血圧は下がる。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "左心房と左心室の間に三尖弁がある。",
-      "error_span": "左心房と左心室の間に三尖弁がある。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "僧帽弁の弁尖は3 つからなる。",
-      "error_span": "僧帽弁の弁尖は3 つからなる。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
     },
     {
       "choice_label": "4",
@@ -218,7 +218,25 @@
       "judgement_span": "心臓に分布するのは交感神経と副交感神経である。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "心拍数を調節する神経",
+      "rows": [
+        [
+          "交感神経",
+          "心拍数を上げる方向"
+        ],
+        [
+          "副交感神経",
+          "心拍数を下げる方向"
+        ]
+      ],
+      "caption": "自律神経で心拍を調整",
+      "after_segment": "09"
     }
   ]
 }

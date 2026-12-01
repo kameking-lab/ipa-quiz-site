@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。卵巣、プロゲステロンです。",
+      "say": "正解は2番。排卵の後に卵巣にできる黄体から、プロゲステロンが出ます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "排卵後に卵巣内にできる黄体からプロゲステロンが分泌されます。",
+      "say": "2番の卵巣とプロゲステロンです。このホルモンは子宮内膜を妊娠に備えた状態に保つ働きがあります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。アドレナリンを分泌するのは副腎髄質です。",
+      "say": "1番のアドレナリンは副腎の外側の皮質ではなく、内側の髄質から出ます。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。サイロキシンは甲状腺から分泌され、副甲状腺はパラトルモンを分泌します。",
+      "say": "3番のサイロキシンは甲状腺のホルモンです。副甲状腺はパラトルモンを出します。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。成長ホルモンを分泌するのは下垂体前葉です。",
+      "say": "4番の成長ホルモンは下垂体前葉から出ます。後葉から放出されるのはバソプレシンなどです。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "排卵後に卵巣内にできる黄体からプロゲステロンが分泌されます。",
+      "say": "卵巣のプロゲステロン、副腎髄質のアドレナリン、甲状腺のサイロキシン、下垂体前葉の成長ホルモンです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,9 +192,9 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "副腎皮質 アドレナリン",
-      "error_span": "副腎皮質 アドレナリン",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
@@ -202,23 +202,49 @@
       "judgement_span": "卵 巣 プロゲステロン",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "副甲状腺 サイロキシン",
-      "error_span": "副甲状腺 サイロキシン",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "下垂体後葉 成長ホルモン",
-      "error_span": "下垂体後葉 成長ホルモン",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "ホルモンが出る場所",
+      "rows": [
+        [
+          "卵巣の黄体",
+          "プロゲステロン"
+        ],
+        [
+          "副腎髄質",
+          "アドレナリン"
+        ],
+        [
+          "甲状腺",
+          "サイロキシン"
+        ],
+        [
+          "下垂体前葉",
+          "成長ホルモン"
+        ]
+      ],
+      "caption": "似た器官や部位を区別する",
+      "after_segment": "09"
     }
   ]
 }

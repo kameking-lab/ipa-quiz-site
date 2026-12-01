@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。泥状のもの、赤色です。",
+      "say": "正解は1番。血液などの液状、泥状の感染性廃棄物を示すマークは赤色です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "液状または泥状の感染性廃棄物には赤色のバイオハザードマークを用います。",
+      "say": "1番の泥状と赤色です。容器を開けなくても、中身の危険の種類が伝わる表示です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。注射針などの鋭利な感染性廃棄物は黄色で識別します。",
+      "say": "2番の鋭利な針などは橙ではなく黄色です。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。血液が付着したガーゼなど固形状の感染性廃棄物は橙色で識別します。",
+      "say": "3番の固形状の感染性廃棄物は黄色ではなく橙色です。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。液状の感染性廃棄物に使う色は赤色です。",
+      "say": "4番の液状は泥状と同じ区分なので、青ではなく赤色です。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "液状または泥状の感染性廃棄物には赤色のバイオハザードマークを用います。",
+      "say": "感染性廃棄物は液状・泥状が赤、固形状が橙、鋭利なものが黄です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -194,31 +194,53 @@
       "judgement_span": "泥状のもの 赤 色",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "鋭利なもの 橙 色",
-      "error_span": "鋭利なもの 橙 色",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "固形状のもの 黄 色",
-      "error_span": "固形状のもの 黄 色",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "液状のもの 青 色",
-      "error_span": "液状のもの 青 色",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "感染性廃棄物の表示色",
+      "rows": [
+        [
+          "液状・泥状",
+          "赤"
+        ],
+        [
+          "固形状",
+          "橙"
+        ],
+        [
+          "鋭利なもの",
+          "黄"
+        ]
+      ],
+      "caption": "形状によって区分する",
+      "after_segment": "09"
     }
   ]
 }

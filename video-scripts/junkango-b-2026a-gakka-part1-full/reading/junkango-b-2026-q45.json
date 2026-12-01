@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。平坦な場所は、患者の足元から進める。",
+      "say": "正解は3番。平らな場所では患者の足を進む方に向け、頭側から表情や様子を見ます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "平坦な場所では一般に足側を進行方向とし、頭側から患者の表情や状態を観察します。",
+      "say": "3番の足元から進める方法です。患者が進む向きを把握しやすく、頭側に付く人が様子も確認できます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。移乗先を同じ高さかやや低くして、可能なら移乗用具を使い安全に水平移動します。",
+      "say": "1番の移る先を高くする方法は、患者を上へ動かす負担が増えます。高さを合わせるなど、安全に滑らせる配置にします。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。必要な人員は患者の状態や搬送機器によって判断し、原則として複数名で安全を確保します。",
+      "say": "2番の看護師1人という決め方は適切ではありません。状態や機器に応じて必要な人数を確保します。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。患者の状態を確認しながら、急発進や急停止を避けて通常の歩行程度で移送します。",
+      "say": "4番の駆け足は振動や急停止の危険があります。患者の様子を見ながら歩く速さで進みます。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "平坦な場所では一般に足側を進行方向とし、頭側から患者の表情や状態を観察します。",
+      "say": "移乗前は高さと固定を確認し、移送中は足側を先にして落ち着いた速さで進みます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,17 +192,17 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ベッドから移乗する場合、ストレッチャー側を高くする。",
-      "error_span": "ベッドから移乗する場合、ストレッチャー側を高くする。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ストレッチャーによる移送は看護師1 人で行う。",
-      "error_span": "ストレッチャーによる移送は看護師1 人で行う。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "3",
@@ -210,15 +210,38 @@
       "judgement_span": "平坦な場所は、患者の足元から進める。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ストレッチャーのスピードは、駆け足程度の速さとする。",
-      "error_span": "ストレッチャーのスピードは、駆け足程度の速さとする。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "ストレッチャーで安全に移る",
+      "rows": [
+        [
+          "移乗前",
+          "高さをそろえ、動かないよう固定"
+        ],
+        [
+          "移送",
+          "足側を先にして歩く速さ"
+        ],
+        [
+          "観察",
+          "頭側から表情や状態を確認"
+        ]
+      ],
+      "caption": "平坦な場所での移送",
+      "progressive": true,
+      "after_segment": "09"
     }
   ]
 }

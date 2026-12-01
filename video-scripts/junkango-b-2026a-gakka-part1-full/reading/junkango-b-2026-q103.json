@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。多量の眼脂がみられる。",
+      "say": "正解は4番。流行性角結膜炎では目が強く赤くなり、多量の目やにが出ることがあります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "強い結膜の充血やまぶたの腫れに加え、多量の眼脂がみられることがあります。",
+      "say": "4番の眼脂です。眼脂とは目やにで、アデノウイルスによる炎症で増えます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。流行性角結膜炎の原因は主にアデノウイルスで、エンテロウイルスは急性出血性結膜炎の原因になります。",
+      "say": "1番のエンテロウイルスは、この病気の代表的な原因ではありません。流行性角結膜炎はアデノウイルスが原因です。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。流行性角結膜炎の潜伏期間は一般に約1から2週間です。",
+      "say": "2番の1日から2日は短すぎます。潜伏期間は一般に1週間前後からそれ以上です。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。涙や眼脂に触れた手、タオルや器具などを介して接触感染します。",
+      "say": "3番は接触感染しないとしています。手やタオルに付いたウイルスが目へ移ることがあります。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "強い結膜の充血やまぶたの腫れに加え、多量の眼脂がみられることがあります。",
+      "say": "流行性角結膜炎は、アデノウイルス、目やに、接触による広がりを結び付けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,25 +192,25 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "エンテロウイルスの感染によって起こる。",
-      "error_span": "エンテロウイルスの感染によって起こる。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "潜伏期間は1 ～2 日である。",
-      "error_span": "潜伏期間は1 ～2 日である。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "接触感染はしない。",
-      "error_span": "接触感染はしない。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
     },
     {
       "choice_label": "4",
@@ -218,7 +218,7 @@
       "judgement_span": "多量の眼脂がみられる。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     }
   ],
   "symbols": [
@@ -226,6 +226,28 @@
       "literal": "~",
       "meaning": "範囲",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "流行性角結膜炎の特徴",
+      "rows": [
+        [
+          "原因",
+          "アデノウイルス"
+        ],
+        [
+          "症状",
+          "充血、多量の目やになど"
+        ],
+        [
+          "感染",
+          "手やタオルなどを介した接触"
+        ]
+      ],
+      "caption": "症状と広がり方",
+      "after_segment": "09"
     }
   ]
 }

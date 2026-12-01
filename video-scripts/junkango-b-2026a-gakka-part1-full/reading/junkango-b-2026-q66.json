@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。重症度や緊急度の判断が必要である。",
+      "say": "正解は1番。急性期は状態が変わりやすいので、どれほど重いかと、どれほど急ぐかを見ます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "急性期は状態が変わりやすく、重症度と緊急度を評価して観察や処置の優先順位を決める。",
+      "say": "1番の重症度と緊急度の判断です。命に関わる変化を見逃さず、観察や対応の優先順位を決めます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。症状やバイタルサインの変化を早期に捉える観察は、急性期の看護の優先事項です。",
+      "say": "2番の症状の観察は優先度が低いとする説明は逆です。悪化の早期発見に必要です。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。患者の急変などで家族が抱える不安や苦痛にも、情報提供などを通じて対応します。",
+      "say": "3番の家族の苦痛に対応しないという説明は違います。急な変化への不安を受け止めます。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。必要な安静度を守りつつ、清潔や排泄などの援助を患者の状態に応じて行います。",
+      "say": "4番の日常生活援助を最小限にするという決め方ではなく、安全や安楽に必要な援助を状態に合わせます。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "急性期は状態が変わりやすく、重症度と緊急度を評価して観察や処置の優先順位を決める。",
+      "say": "急性期は急ぐ対応を見極め、観察しながら患者と家族への支援を調整します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -194,31 +194,54 @@
       "judgement_span": "重症度や緊急度の判断が必要である。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "患者の症状の観察は優先度が低い。",
-      "error_span": "患者の症状の観察は優先度が低い。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "家族の心理的苦痛に対応することはない。",
-      "error_span": "家族の心理的苦痛に対応することはない。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "日常生活援助は最小限にとどめる。",
-      "error_span": "日常生活援助は最小限にとどめる。",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "急性期に対応する順序",
+      "rows": [
+        [
+          "観察",
+          "症状や全身の状態をみる"
+        ],
+        [
+          "判断",
+          "重症度と緊急度"
+        ],
+        [
+          "対応",
+          "必要な処置や援助の優先順位を決める"
+        ]
+      ],
+      "caption": "状態が短時間で変わることがある",
+      "progressive": true,
+      "after_segment": "09"
     }
   ]
 }

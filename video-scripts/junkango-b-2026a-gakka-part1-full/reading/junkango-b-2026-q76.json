@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。鎮静・鎮痛が適切に保たれているか観察する。",
+      "say": "正解は4番。集中治療では、痛みが抑えられ、眠らせる薬が効きすぎていないかを確かめます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "痛みや鎮静の深さを評価し、安楽と安全が確保されているか確認します。",
+      "say": "4番の鎮静と鎮痛の観察です。鎮静は落ち着きや眠りの程度、鎮痛は痛みの抑え方に関わります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。見当識を保てるよう、日付や時刻、その日に予定していることを適宜伝える。",
+      "say": "1番の日付や時刻を伝えない対応では、昼夜や場所が分からなくなりやすいです。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。機器の警報や会話の音は睡眠を妨げることがあり、必要な音量を保ちながら騒音を減らす。",
+      "say": "2番の機器の音などは、気を紛らわせるより、眠りを妨げたり不安を強めたりする場合があります。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。循環や呼吸状態に配慮し、人工呼吸器装着中も必要な清潔ケアを行います。",
+      "say": "3番の人工呼吸器を使う場合も、状態や機器に注意しながら清潔を保つ援助を行います。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "痛みや鎮静の深さを評価し、安楽と安全が確保されているか確認します。",
+      "say": "痛みと鎮静の深さを見て、安楽に保たれ、呼吸などにも支障がないか確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,25 +192,25 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "日付や時間の経過は患者に伝えないようにする。",
-      "error_span": "日付や時間の経過は患者に伝えないようにする。",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "医療者の声や医療機器の音は患者の気を紛らわす。",
-      "error_span": "医療者の声や医療機器の音は患者の気を紛らわす。",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "人工呼吸器を装着している場合は、全身清拭は行わない。",
-      "error_span": "人工呼吸器を装着している場合は、全身清拭は行わない。",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "12"
     },
     {
       "choice_label": "4",
@@ -218,7 +218,25 @@
       "judgement_span": "鎮静・鎮痛が適切に保たれているか観察する。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "集中治療でみる鎮静と鎮痛",
+      "rows": [
+        [
+          "鎮静",
+          "落ち着きや眠りの深さ"
+        ],
+        [
+          "鎮痛",
+          "痛みが抑えられているか"
+        ]
+      ],
+      "caption": "薬が弱すぎても強すぎても確認が必要",
+      "after_segment": "09"
     }
   ]
 }

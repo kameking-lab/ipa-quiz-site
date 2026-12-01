@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "公式正答は1番と2番。血圧上昇に注意する、または、髄液漏の有無を観察する。どちらか一方で正解です。",
+      "say": "正解は1番と2番。頭の中の圧力が高くなる兆候と、耳や鼻から髄液が漏れる兆候を見ます。公式解答では1番と2番のどちらも正答です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "頭蓋内圧亢進に伴い血圧上昇や徐脈が現れることがあり、血圧の変化を観察します。",
+      "say": "1番の血圧上昇に注意します。外傷で頭蓋骨の内側の圧力が強まると、血圧が上がり、脈が遅くなることがあります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "頭蓋底骨折などでは耳や鼻から髄液が漏れることがあるため、透明な流出液に注意します。",
+      "say": "2番の髄液漏も観察します。頭蓋骨の底が折れると、脳を包む液が鼻や耳から漏れることがあります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -153,7 +153,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。創周囲の毛髪の処理は創や処置の内容に応じて判断し、除毛の要否を一律には決めない。",
+      "say": "3番は傷の周囲の除毛が不要と決めています。創の状態や処置によって必要性を判断します。",
       "transform_codes": [
         "label",
         "format",
@@ -166,7 +166,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ブレーデンスケールは褥瘡リスクの評価に用い、意識の評価にはジェーシーエスやジーシーエスを使います。",
+      "say": "4番のブレーデンスケールは褥瘡の危険をみる尺度です。意識はジャパン コーマ スケールなどで評価します。",
       "transform_codes": [
         "label",
         "format",
@@ -179,7 +179,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "この問では、1番と2番のいずれかが正答として認められています。",
+      "say": "頭部外傷では、血圧や脈、意識の変化と、耳や鼻からの髄液漏を観察します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,7 +193,7 @@
       "judgement_span": "血圧上昇に注意する。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "2",
@@ -201,23 +201,23 @@
       "judgement_span": "髄液漏の有無を観察する。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "創周辺の除毛は必要ない。",
-      "error_span": "創周辺の除毛は必要ない。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "意識の評価にはブレーデンスケールを用いる。",
-      "error_span": "意識の評価にはブレーデンスケールを用いる。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
     }
   ],
   "symbols": [
@@ -236,6 +236,27 @@
     {
       "claim": "頭蓋内圧亢進に伴い血圧上昇や徐脈が現れることがあり、血圧の変化を観察します",
       "source": "https://www.pref.fukushima.lg.jp/uploaded/attachment/731811.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "頭部外傷で観察する変化",
+      "rows": [
+        [
+          "頭蓋内圧の上昇",
+          "血圧上昇や徐脈が起こり得る"
+        ],
+        [
+          "頭蓋底の骨折",
+          "鼻や耳からの髄液漏に注意"
+        ]
+      ],
+      "caption": "公式正答は1番と2番のいずれも可",
+      "after_segment": [
+        "09",
+        "10"
+      ]
     }
   ]
 }

@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。痛みの訴えです。",
+      "say": "正解は1番。本人が感じて言葉で伝える痛みは、主観的な情報です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "痛みは患者本人の体験であり、その訴えは主観的情報に当たります。",
+      "say": "1番の痛みの訴えは、どこがどれほど痛いかを本人が感じて伝えたものです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。皮膚色は看護者が観察できる客観的情報です。",
+      "say": "2番の皮膚の色は、観察した人が確認できる客観的情報です。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。表情は看護者が観察した所見として記録できます。",
+      "say": "3番の苦しそうな表情も、患者の顔を見た観察情報です。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。呼吸音は聴診で得られる客観的な所見です。",
+      "say": "4番の呼吸音は、聴診などで観察する情報です。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "痛みは患者本人の体験であり、その訴えは主観的情報に当たります。",
+      "say": "本人の訴えは主観的情報、色や表情、音の観察は客観的情報です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,32 +193,50 @@
       "verdict": "correct",
       "judgement_span": "痛みの訴え",
       "error_span": null,
-      "reason_mode": "detailed",
-      "covered_by": null
+      "reason_mode": "brief",
+      "covered_by": "09"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "皮膚の色",
-      "error_span": "皮膚の色",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "苦しそうな表情",
-      "error_span": "苦しそうな表情",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "呼吸音",
-      "error_span": "呼吸音",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "主観的情報と客観的情報",
+      "rows": [
+        [
+          "主観的",
+          "本人が感じて伝えた痛み"
+        ],
+        [
+          "客観的",
+          "観察した皮膚の色・表情・呼吸音"
+        ]
+      ],
+      "caption": "誰がどう得た情報かで分ける",
+      "after_segment": "09"
     }
   ]
 }
