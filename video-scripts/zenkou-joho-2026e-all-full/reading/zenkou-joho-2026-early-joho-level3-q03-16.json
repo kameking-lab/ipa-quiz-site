@@ -244,7 +244,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。SUMを毎回1だけ増やす。この欄では、100を選ぶ。",
+      "say": "エは「SUMにSUM 足す 1を代入」でした。SUMを毎回1だけ増やす。この欄では、100を選ぶ。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -257,7 +257,7 @@
       "id": "reason-6",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "オ。反復中のジェーを現在の合計に加える。この欄では、100を選ぶ。",
+      "say": "オは「SUMにSUM 足す ジェーを代入」でした。反復中のジェーを現在の合計に加える。この欄では、100を選ぶ。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -361,25 +361,23 @@
   ],
   "visuals": [
     {
-      "after_segment": [
-        "reason",
-        "summary"
-      ],
-      "kind": "compare",
-      "title": "足す範囲を指定",
+      "after_segment": "reason",
+      "kind": "calc",
+      "title": "足し合わせる範囲を指定",
       "rows": [
         [
-          "開始",
-          "1"
+          "繰り返しの始め",
+          "J＝1"
         ],
         [
-          "増やす幅",
-          "1"
-        ],
-        [
-          "含める最後の値",
-          "100"
+          "最後に足す値",
+          "J＝100を含めて終了"
         ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "1から100までを合計",
+        "Jは1ずつ増える"
       ]
     }
   ],
