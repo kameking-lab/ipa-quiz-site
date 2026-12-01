@@ -1,0 +1,200 @@
+{
+  "question_id": "kenchiku-daiku3-2023-late-gakka-008",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-2-D15-%E5%BB%BA%E7%AF%89%E5%A4%A7%E5%B7%A5%EF%BC%88%E5%A4%A7%E5%B7%A5%E5%B7%A5%E4%BA%8B%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-2-D15-%E5%BB%BA%E7%AF%89%E5%A4%A7%E5%B7%A5%EF%BC%88%E5%A4%A7%E5%B7%A5%E5%B7%A5%E4%BA%8B%E4%BD%9C%E6%A5%AD%EF%BC%89-%EF%BC%93%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "平勾配は、殳／勾で求められる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "この記述は正しいですか。まるか、ばつか、1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q8.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。平勾配の式。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "q8.c02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "q8.c03",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "右下が直角の三角形です。縦の辺はこう、横の辺はこ、斜めの辺はげんと記されています。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "q8.c04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "平勾配は、こを、こうで割って求められる。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "q8.c05",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q8.c06",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q8.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいですか。まるか、ばつか、1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "q8.c08",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。この記述は誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q8.c09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "「平勾配は、こをこうで割る」という文でした。平勾配は、水平に進んだ距離に対して、どれだけ高くなるかを表します。こうが高さで、こが水平距離です。こうをこで割って求めます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q8.c10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "割る数は水平距離、割られる数は高さです。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "平勾配は、殳／勾で求められる。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q8.c09"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "平勾配は、殳／勾で求められる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q8.c09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "殳／勾",
+      "meaning": "殳を勾で割る式",
+      "reading": "こをこうで割る"
+    },
+    {
+      "literal": "殳",
+      "meaning": "水平距離を表す辺の名前",
+      "reading": "こ"
+    },
+    {
+      "literal": "○",
+      "meaning": "真偽法の公式ラベル、正しい",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "真偽法の公式ラベル、誤り",
+      "reading": "ばつ"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "右下が直角の三角形です。縦の辺はこう、横の辺はこ、斜めの辺はげんと記されています。"
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/kenchiku-daiku3/2023-late-q08.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "q8.c09",
+      "kind": "compare",
+      "title": "平勾配の式",
+      "rows": [
+        [
+          "高さ",
+          "勾"
+        ],
+        [
+          "水平距離",
+          "殳"
+        ],
+        [
+          "平勾配",
+          "勾 ÷ 殳"
+        ]
+      ]
+    }
+  ]
+}
