@@ -111,7 +111,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。毒素型、サルモネラ属菌です。",
+      "say": "正解は4番。サルモネラ属菌を毒素型とする組み合わせが、適切ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "サルモネラ属菌は菌の摂取によって発症する感染型である。",
+      "say": "4番のサルモネラによる食中毒は、食品から細菌が体に入り発症する感染型です。食品中にできた毒素をとる毒素型とは区別します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -129,15 +129,25 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、カンピロバクターは食品を介して菌が体内に入る感染型の代表例である。",
+      "say": "1番のカンピロバクターは、菌が体内に入って発症する感染型です。",
       "transform_codes": [],
       "choice_label": "1"
+    },
+    {
+      "id": "rev22-reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "say": "2番のボツリヌス食中毒は、食品中の毒素が原因となる例です。"
     },
     {
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、腸炎ビブリオは汚染食品から菌を摂取して発症する感染型に分類される。",
+      "say": "3番の腸炎ビブリオは、菌が体内に入って起きる感染型です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -145,7 +155,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "イについて補足すると、食品中などで産生されたボツリヌス毒素を摂取して発症するため毒素型に分類される。",
+      "say": "感染型は体に入った菌、毒素型は食品にできた毒素が主な原因です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -155,7 +165,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "感染型 ― カンピロバクター",
-      "error_span": "感染型 ― カンピロバクター",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-10"
     },
@@ -163,25 +173,43 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "毒素型 ― ボツリヌス菌",
-      "error_span": "毒素型 ― ボツリヌス菌",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-9"
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "rev22-reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "感染型 ― 腸炎ビブリオ",
-      "error_span": "感染型 ― 腸炎ビブリオ",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "毒素型 ― サルモネラ属菌",
-      "error_span": null,
+      "judgement_span": "毒素型",
+      "error_span": "毒素型",
       "reason_mode": "detailed",
       "covered_by": "reason-9"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "table",
+      "title": "細菌性食中毒の分類",
+      "rows": [
+        [
+          "感染型の例",
+          "サルモネラ、カンピロバクター、腸炎ビブリオ"
+        ],
+        [
+          "食品中の毒素が原因となる例",
+          "ボツリヌス食中毒"
+        ]
+      ],
+      "caption": "何を摂取して発症するかを押さえる"
     }
   ]
 }

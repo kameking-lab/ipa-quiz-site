@@ -107,7 +107,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。大豆の煮豆を作るときは、洗ったらすぐに火にかけて煮るです。",
+      "say": "正解は4番。乾燥大豆を洗ったあと、すぐ火にかけるという記述が適切ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "乾燥した大豆は、洗った後、あらかじめ水に浸して吸水させる。",
+      "say": "4番は、乾燥大豆を洗ってすぐに煮るとしています。一般に水に浸して中まで水を吸わせ、それから煮ます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -125,15 +125,25 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、糖類などを一度に濃くすると浸透圧で豆の水分が出て、皮にしわが寄りやすい。",
+      "say": "1番は調味液を一度に濃くすると、豆から水分が出て皮にしわが寄りやすいという説明です。",
       "transform_codes": [],
       "choice_label": "1"
+    },
+    {
+      "id": "rev22-reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "say": "2番の重曹は豆の皮を柔らかくする一方、ビタミンビー1の減少にもつながります。"
     },
     {
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、黒豆の色素はピーエイチの影響を受け、重曹は黒豆の調理で色や軟らかさに影響する。",
+      "say": "3番の黒豆の色素は、重曹で水の性質が変わると色の見え方も変わります。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -144,7 +154,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "イについて補足すると、重曹でアルカリ性になると豆がやわらかくなりやすいが、ビタミンビー1は分解されやすくなる。",
+      "say": "乾燥豆の煮物では、先に水を吸わせ、味付けはしわが寄らないよう加え方を考えます。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -157,32 +167,32 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "煮豆に調味料を一度に加えると、急激な脱水のため、しわが寄りやすい",
-      "error_span": "煮豆に調味料を一度に加えると、急激な脱水のため、しわが寄りやすい",
-      "reason_mode": "detailed",
+      "judgement_span": "煮豆に調味料を一度に加えると、急激な脱水のため、しわが寄りやすい。",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "煮豆に重曹を加えると、表皮の繊維が軟らかくなり、ビタミンＢ₁は減少する",
-      "error_span": "煮豆に重曹を加えると、表皮の繊維が軟らかくなり、ビタミンＢ₁は減少する",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-9"
+      "judgement_span": "煮豆に重曹を加えると、表皮の繊維が軟らかくなり、ビタミンＢ₁は減少する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "rev22-reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "黒豆を煮るときは、重曹を入れると色が鮮やかになる",
-      "error_span": "黒豆を煮るときは、重曹を入れると色が鮮やかになる",
-      "reason_mode": "detailed",
+      "judgement_span": "黒豆を煮るときは、重曹を入れると色が鮮やかになる。",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "大豆の煮豆を作るときは、洗ったらすぐに火にかけて煮る",
-      "error_span": null,
+      "judgement_span": "洗ったらすぐに火にかけて煮る",
+      "error_span": "洗ったらすぐに火にかけて煮る",
       "reason_mode": "detailed",
       "covered_by": "reason-9"
     }
@@ -202,6 +212,28 @@
       "literal": "B",
       "meaning": "変数・略語・ラベル",
       "reading": "ビー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "table",
+      "title": "煮豆を作るときに見ること",
+      "rows": [
+        [
+          "乾燥大豆",
+          "水に浸し、中まで吸水させる"
+        ],
+        [
+          "味付け",
+          "一度に調味液を濃くしない"
+        ],
+        [
+          "重曹",
+          "皮が柔らかくなる一方、栄養や色にも影響"
+        ]
+      ],
+      "caption": "戻す・煮る・味を付ける段階を分ける"
     }
   ]
 }

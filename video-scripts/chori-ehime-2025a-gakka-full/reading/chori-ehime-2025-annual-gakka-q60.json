@@ -109,7 +109,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。チャンプルー、沖縄地方です。",
+      "say": "正解は2番。チャンプルーと沖縄地方の組み合わせです。",
       "transform_codes": [
         "label"
       ],
@@ -119,7 +119,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "チャンプルーは豆腐や野菜などを炒め合わせる沖縄の料理である。",
+      "say": "2番のチャンプルーは、豆腐や野菜などいろいろな材料を炒め合わせる沖縄の料理です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -127,7 +127,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、出雲そばは島根県、すなわち中国地方の郷土料理である。",
+      "say": "1番の出雲そばは出雲地方のそばで、島根県の中国地方に当たります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -135,15 +135,25 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、きりたんぽは秋田県、すなわち東北地方の郷土料理である。",
+      "say": "3番のきりたんぽは、つぶしたご飯を棒に巻いて焼く秋田県の料理で、東北地方です。",
       "transform_codes": [],
       "choice_label": "3"
+    },
+    {
+      "id": "rev22-reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4",
+      "say": "4番のジンギスカン鍋は、羊の肉を焼く北海道を代表する料理です。"
     },
     {
       "id": "summary-12",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "エについて補足すると、ジンギスカン鍋は羊肉と野菜を焼く北海道の郷土料理である。",
+      "say": "郷土料理は、料理名と一緒に材料や作り方を覚えると、地域を思い出しやすくなります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -153,7 +163,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "出雲そば ― 東北地方",
-      "error_span": "出雲そば ― 東北地方",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-10"
     },
@@ -169,7 +179,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "きりたんぽ ― 北海道地方",
-      "error_span": "きりたんぽ ― 北海道地方",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-11"
     },
@@ -177,9 +187,35 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ジンギスカン鍋 ― 中国地方",
-      "error_span": "ジンギスカン鍋 ― 中国地方",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-9"
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "rev22-reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "table",
+      "title": "郷土料理と地域",
+      "rows": [
+        [
+          "出雲そば",
+          "中国地方・島根県"
+        ],
+        [
+          "チャンプルー",
+          "沖縄地方"
+        ],
+        [
+          "きりたんぽ",
+          "東北地方・秋田県"
+        ],
+        [
+          "ジンギスカン鍋",
+          "北海道地方"
+        ]
+      ],
+      "caption": "料理の特徴と地域を結び付ける"
     }
   ]
 }

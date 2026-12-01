@@ -124,7 +124,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。亜鉛です。",
+      "say": "正解は1番。不足すると味覚障害を起こすことがある無機質は、亜鉛です。",
       "transform_codes": [
         "label"
       ],
@@ -134,15 +134,25 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "亜鉛は多くの酵素や転写因子の働きに関わり、欠乏すると味覚障害が起こり得る。",
+      "say": "1番の亜鉛は、たんぱく質を作るときなどに働く体の仕組みに関わります。足りなくなると、食べ物の味が分かりにくくなる場合があります。",
       "transform_codes": [],
       "choice_label": "1"
+    },
+    {
+      "id": "rev22-reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "say": "2番の鉄は、血液が酸素を運ぶためのヘモグロビンなどの材料です。"
     },
     {
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、銅は鉄の利用などに関わり、不足すると貧血などを起こす。",
+      "say": "3番の銅は、体が鉄を利用するためにも必要です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -150,7 +160,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、リンは骨や歯、核酸、エーティーピーなどの成分である。",
+      "say": "4番のリンは骨や歯を作る材料です。遺伝情報を持つ核酸などにも含まれます。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -162,7 +172,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "イについて補足すると、鉄はヘモグロビンなどの成分で、不足すると鉄欠乏性貧血を起こしやすい。",
+      "say": "味の感じ方が変わる欠乏症を手がかりにすると、この文では亜鉛が当てはまります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -180,15 +190,15 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "鉄",
-      "error_span": "鉄",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-10"
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "rev22-reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "銅",
-      "error_span": "銅",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-11"
     },
@@ -196,8 +206,8 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "リン",
-      "error_span": "リン",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
   ],
@@ -211,6 +221,32 @@
       "literal": "ATP",
       "meaning": "変数・略語・ラベル",
       "reading": "エーティーピー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "table",
+      "title": "無機質と主な働き",
+      "rows": [
+        [
+          "亜鉛",
+          "不足すると味覚障害のことがある"
+        ],
+        [
+          "鉄",
+          "血液が酸素を運ぶしくみに関わる"
+        ],
+        [
+          "銅",
+          "鉄の利用などに関わる"
+        ],
+        [
+          "リン",
+          "骨・歯や核酸の成分"
+        ]
+      ],
+      "caption": "どの働きが問題の手がかりかを見つける"
     }
   ]
 }

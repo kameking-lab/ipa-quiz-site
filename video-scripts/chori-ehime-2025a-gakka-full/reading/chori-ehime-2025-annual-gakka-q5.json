@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。空欄エーは、資質。空欄ビーは、調理技術。空欄シーは、食生活です。",
+      "say": "正解は3番。資質、調理技術、食生活の順です。",
       "transform_codes": [
         "label"
       ],
@@ -139,17 +139,27 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "調理師法第1条は、資質、調理技術、食生活、の順で規定している。",
+      "say": "3番は、調理する人の資質を高め、調理技術を伸ばし、国民の食生活を良くするという文章です。資質は、仕事を行ううえで必要な知識や力などを含みます。",
       "transform_codes": [
         "format"
       ],
       "choice_label": "3"
     },
     {
+      "id": "rev22-reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "say": "1番の公衆衛生と健康は広い言葉です。この条文は、伸ばすものを調理技術、良くするものを食生活と定めています。"
+    },
+    {
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、条文は従事者の、資質、を向上させると規定する。",
+      "say": "2番は調理技術と食生活が合いますが、人についての語は能力ではなく資質です。",
       "transform_codes": [
         "format"
       ],
@@ -159,7 +169,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、条文で用いる語は、資質、調理技術、食生活、である。",
+      "say": "4番は国民の健康の向上としていますが、目的条文の最後は国民の食生活の向上です。",
       "transform_codes": [
         "format"
       ],
@@ -169,7 +179,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "アについて補足すると、資質、は合うが、条文にあるのは、調理技術、と、食生活、である。",
+      "say": "調理師法は、人の資質、調理の技術、国民の食生活を順につなげています。",
       "transform_codes": [
         "format"
       ],
@@ -180,16 +190,16 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "資質 ― 公衆衛生 ― 健康",
-      "error_span": "資質 ― 公衆衛生 ― 健康",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-10"
+      "judgement_span": "公衆衛生",
+      "error_span": "公衆衛生",
+      "reason_mode": "detailed",
+      "covered_by": "rev22-reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "能力 ― 調理技術 ― 食生活",
-      "error_span": "能力 ― 調理技術 ― 食生活",
+      "judgement_span": "能力",
+      "error_span": "能力",
       "reason_mode": "brief",
       "covered_by": "reason-11"
     },
@@ -204,8 +214,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "能力 ― 公衆衛生 ― 健康",
-      "error_span": "能力 ― 公衆衛生 ― 健康",
+      "judgement_span": "健康",
+      "error_span": "健康",
       "reason_mode": "brief",
       "covered_by": "reason-12"
     }
@@ -234,8 +244,30 @@
   ],
   "evidence": [
     {
-      "claim": "調理師法第1条は、資質、調理技術、食生活、の順で規定している。",
-      "source": "https://laws.e-gov.go.jp/law/333AC0100000147"
+      "claim": "調理師法第1条。",
+      "source": "https://laws.e-gov.go.jp/law/333AC1000000147"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "table",
+      "title": "調理師法第1条の目的",
+      "rows": [
+        [
+          "人",
+          "調理に従事する者の資質を向上"
+        ],
+        [
+          "技術",
+          "調理技術の合理的な発達"
+        ],
+        [
+          "生活",
+          "国民の食生活の向上"
+        ]
+      ],
+      "caption": "何を向上させ、何につなげるか"
     }
   ]
 }

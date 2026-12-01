@@ -112,7 +112,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。適正体重の子どもの増加です。",
+      "say": "正解は1番。適正体重の子どもの増加は、最終評価で目標値に達した項目ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -122,7 +122,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "適正体重の子どもの増加は、最終評価で目標値に達した項目に入っていない。",
+      "say": "1番は、子どもが適正な体重である割合を増やすという目標です。大事な目標ですが、健康日本21の第二次の最終評価では、目標値に達した項目に入りません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -130,15 +130,25 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、健康寿命の延伸は最終評価で目標値に達した項目である。",
+      "say": "2番の健康寿命とは、健康上の問題で日常生活が制限されずに過ごせる期間です。この延伸は目標値に達しています。",
       "transform_codes": [],
       "choice_label": "2"
+    },
+    {
+      "id": "rev22-reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3",
+      "say": "3番は子どもが一人で食べる機会を減らし、人と食事する機会を増やす目標で、最終評価で達成しています。"
     },
     {
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、低栄養傾向の高齢者の割合の増加抑制は、目標値に達した項目に入る。",
+      "say": "4番は栄養が足りない傾向の高齢者の増加を抑える目標で、達成に分類されています。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -146,7 +156,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "ウについて補足すると、一人で食事をする子どもの割合の減少は、目標値に達したと評価された。",
+      "say": "健康日本21の問題は、目標として掲げた項目と、実際に達成した項目を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -164,23 +174,23 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "健康寿命の延伸",
-      "error_span": "健康寿命の延伸",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "共食の増加（食事を 1 人で食べる子どもの割合の減少）",
-      "error_span": "共食の増加（食事を 1 人で食べる子どもの割合の減少）",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-9"
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "rev22-reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "低栄養傾向（ＢＭＩ20 以下）の高齢者の割合の増加の抑制",
-      "error_span": "低栄養傾向（ＢＭＩ20 以下）の高齢者の割合の増加の抑制",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-11"
     }
@@ -194,8 +204,30 @@
   ],
   "evidence": [
     {
-      "claim": "適正体重の子どもの増加は、最終評価で目標値に達した項目に入っていない。",
-      "source": "https://www.mhlw.go.jp/content/000998859.pdf"
+      "claim": "健康日本21（第二次）最終評価の報告書。",
+      "source": "https://www.mhlw.go.jp/stf/newpage_28410.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "table",
+      "title": "健康日本21（第2次）の最終評価",
+      "rows": [
+        [
+          "適正体重の子どもの増加",
+          "目標値に未達"
+        ],
+        [
+          "健康寿命の延伸・共食の増加",
+          "目標値に達した"
+        ],
+        [
+          "低栄養傾向の高齢者の増加抑制",
+          "目標値に達した"
+        ]
+      ],
+      "caption": "重要な目標かどうかと達成の判定は別"
     }
   ]
 }

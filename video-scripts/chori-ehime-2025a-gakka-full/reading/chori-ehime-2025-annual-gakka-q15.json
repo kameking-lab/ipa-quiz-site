@@ -108,7 +108,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。疾病に罹患していない者、未成年者、妊産婦、妊娠を計画している者を含む。及び授乳婦を除く。を対象としている、という記述です。",
+      "say": "正解は4番。病気にかかっていない成人を対象とし、妊産婦や授乳中の人などを除く、という説明です。",
       "transform_codes": [
         "label"
       ],
@@ -118,7 +118,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "機能性表示食品は病気にかかっていない成人を対象とし、妊産婦や授乳婦などは対象に含めない。",
+      "say": "4番の機能性表示食品は、健康な成人を主な対象として、食品が体にどう働くかを表示するものです。未成年者、妊娠中や妊娠を計画中の人、授乳中の人などは対象外です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -126,15 +126,25 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、機能性表示食品にはバランスのよい食生活を勧める文言の表示が必要である。",
+      "say": "1番はバランスの取れた食事を呼びかける文言が不要としていますが、表示が必要です。",
       "transform_codes": [],
       "choice_label": "1"
+    },
+    {
+      "id": "rev22-reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "say": "2番の消費者庁長官による個別の許可は、特定保健用食品の仕組みです。機能性表示食品は事業者の届出によります。"
     },
     {
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、飲用のアルコールなど、アルコール摂取を目的とする食品は対象から除かれる。",
+      "say": "3番は飲酒のための食品も対象に加えていますが、アルコールを摂取するための食品は対象外です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -142,7 +152,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "イについて補足すると、事業者が安全性や機能性の根拠などを届け出る制度で、個別許可は特定保健用食品の仕組みである。",
+      "say": "機能性表示食品は、対象者を確認し、個別許可ではなく事業者が届け出る制度と覚えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -151,34 +161,62 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "容器包装に「バランスの取れた食生活の普及啓発を図る文言」を表示する必要はない",
-      "error_span": "容器包装に「バランスの取れた食生活の普及啓発を図る文言」を表示する必要はない",
-      "reason_mode": "detailed",
+      "judgement_span": "容器包装に「バランスの取れた食生活の普及啓発を図る文言」を表示する必要はない。",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "表示にあたり、消費者庁長官の個別の許可を受ける必要がある",
-      "error_span": "表示にあたり、消費者庁長官の個別の許可を受ける必要がある",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-9"
+      "judgement_span": "個別の許可を受ける必要がある",
+      "error_span": "個別の許可を受ける必要がある",
+      "reason_mode": "detailed",
+      "covered_by": "rev22-reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "機能性表示の対象食品として、アルコールを含有する食品（アルコールを人体に摂取するためのもの）が含まれる",
-      "error_span": "機能性表示の対象食品として、アルコールを含有する食品（アルコールを人体に摂取するためのもの）が含まれる",
-      "reason_mode": "detailed",
+      "judgement_span": "機能性表示の対象食品として、アルコールを含有する食品（アルコールを人体に摂取するためのもの）が含まれる。",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "疾病に罹患していない者（未成年者、妊産婦（妊娠を計画している者を含む。）及び授乳婦を除く。）を対象としている",
+      "judgement_span": "疾病に罹患していない者（未成年者、妊産婦（妊娠を計画している者を含む。）及び授乳婦を除く。）を対象としている。",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-9"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "table",
+      "title": "機能性表示食品の対象と手続",
+      "rows": [
+        [
+          "対象",
+          "病気にかかっていない成人。ただし妊産婦や授乳婦などは除く"
+        ],
+        [
+          "表示手続",
+          "事業者が届け出る"
+        ],
+        [
+          "容器の表示",
+          "バランスの取れた食生活を勧める文言も必要"
+        ]
+      ],
+      "caption": "対象、届出、容器表示を確認"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "消費者庁の機能性表示食品制度。",
+      "source": "https://www.caa.go.jp/policies/policy/food_labeling/foods_with_function_claims/"
     }
   ]
 }

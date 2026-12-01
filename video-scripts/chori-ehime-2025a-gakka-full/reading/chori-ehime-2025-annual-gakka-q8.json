@@ -105,7 +105,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。労働安全衛生法に基づき、事業者は労働者に対し、医師による一般健康診断を受けさせなければならない、という記述です。",
+      "say": "正解は2番。事業者は、労働者に医師による一般健康診断を受けさせる義務があります。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "労働安全衛生法は、事業者に医師による健康診断を労働者に実施する義務を課している。ウについて補足すると、業務に特有の要因によって起きる病気は職業性疾病という。",
+      "say": "2番の一般健康診断は、働く人の体の状態を確かめるものです。労働安全衛生法に基づき、事業者は医師による健康診断を実施します。",
       "transform_codes": [
         "format"
       ],
@@ -125,15 +125,25 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、労働衛生はとくに健康障害の予防や健康の保持増進を扱う。災害防止を含む説明は労働安全衛生全体に当たる。",
+      "say": "1番は災害や病気の両方を防ぐ話なので、健康障害の予防に重点がある労働衛生だけより広い内容です。",
       "transform_codes": [],
       "choice_label": "1"
+    },
+    {
+      "id": "rev22-reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3",
+      "say": "3番は職業に特有な条件で起きる病気を作業関連疾患としました。この説明に当たるのは職業性疾病です。"
     },
     {
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、2023年の業務上疾病には負傷に起因する疾病などが含まれ、熱中症が最多ではない。",
+      "say": "4番は令和5年の業務上疾病で熱中症が最多としています。この統計には負傷に起因する疾病が多く含まれ、熱中症が最多ではありません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -141,7 +151,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "作業関連疾患の発症には業務以外の要因も関与する。",
+      "say": "労働者の健康診断は事業者の義務で、職場に特有の病気の予防にもつながります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -150,15 +160,15 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "労働衛生とは、労働者の生命、身体を災害や職業上の疾病から守り、生産性の向上を図ることである",
-      "error_span": "労働衛生とは、労働者の生命、身体を災害や職業上の疾病から守り、生産性の向上を図ることである",
-      "reason_mode": "detailed",
+      "judgement_span": "労働衛生とは、労働者の生命、身体を災害や職業上の疾病から守り、生産性の向上を図ることである。",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "労働安全衛生法に基づき、事業者は労働者に対し、医師による一般健康診断を受けさせなければならない",
+      "judgement_span": "労働安全衛生法に基づき、事業者は労働者に対し、医師による一般健康診断を受けさせなければならない。",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-9"
@@ -166,18 +176,24 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "職業に特有な環境条件、作業方法によって引き起こされる疾患を作業関連疾患という",
-      "error_span": "職業に特有な環境条件、作業方法によって引き起こされる疾患を作業関連疾患という",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-9"
+      "judgement_span": "作業関連疾患",
+      "error_span": "作業関連疾患",
+      "reason_mode": "detailed",
+      "covered_by": "rev22-reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "令和5年に労働災害として生じた業務上疾病の発生状況では、熱中症が最も多い",
-      "error_span": "令和5年に労働災害として生じた業務上疾病の発生状況では、熱中症が最も多い",
+      "judgement_span": "熱中症が最も多い",
+      "error_span": "熱中症が最も多い",
       "reason_mode": "detailed",
       "covered_by": "reason-11"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "労働安全衛生法第66条の健康診断。",
+      "source": "https://laws.e-gov.go.jp/law/347AC0000000057"
     }
   ]
 }

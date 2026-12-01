@@ -106,7 +106,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。膵臓ホルモンは、膵臓のランゲルハンス島の各細胞から分泌されるペプチドホルモンである、という記述です。",
+      "say": "正解は2番。膵臓のランゲルハンス島から、ペプチドホルモンが出るという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -116,17 +116,27 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "膵臓のランゲルハンス島はインスリンやグルカゴンなどを分泌する。アについて補足すると、甲状腺ホルモンは甲状腺から分泌される。",
+      "say": "2番のランゲルハンス島は、膵臓の中の小さな細胞の集まりです。血糖を下げるインスリン、上げる方向に働くグルカゴンなどを作ります。これらはアミノ酸がつながったペプチドホルモンです。",
       "transform_codes": [
         "format"
       ],
       "choice_label": "2"
     },
     {
+      "id": "rev22-reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "say": "1番は甲状腺ホルモンを脳下垂体前葉が出すとしていますが、出すのは甲状腺です。"
+    },
+    {
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、アドレナリンとノルアドレナリンの分泌部位は副腎髄質である。",
+      "say": "3番のアドレナリンとノルアドレナリンを出すのは、副腎の外側の皮質ではなく、内側の髄質です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -134,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ガストリンは主に胃のジー細胞から分泌され、胃酸の分泌を促進する。",
+      "say": "4番のガストリンは、主に胃のジー細胞から出て、胃酸を出すよう働きかけます。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -146,7 +156,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "下垂体前葉からは成長ホルモンなどが分泌される。",
+      "say": "ホルモンは、どの器官のどの細胞から出て、体で何を変えるかを組み合わせます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -155,15 +165,15 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "甲状腺ホルモンは、脳下垂体前葉から分泌され、カルシウムとリンの代謝に関係して骨端と軟骨を成長させる働きがある",
-      "error_span": "甲状腺ホルモンは、脳下垂体前葉から分泌され、カルシウムとリンの代謝に関係して骨端と軟骨を成長させる働きがある",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-9"
+      "judgement_span": "脳下垂体前葉から分泌され",
+      "error_span": "脳下垂体前葉から分泌され",
+      "reason_mode": "brief",
+      "covered_by": "rev22-reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "膵臓ホルモンは、膵臓のランゲルハンス島の各細胞から分泌されるペプチドホルモンである",
+      "judgement_span": "膵臓ホルモンは、膵臓のランゲルハンス島の各細胞から分泌されるペプチドホルモンである。",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-9"
@@ -171,16 +181,16 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "副腎皮質からは、アドレナリンとノルアドレナリンを分泌している",
-      "error_span": "副腎皮質からは、アドレナリンとノルアドレナリンを分泌している",
+      "judgement_span": "副腎皮質",
+      "error_span": "副腎皮質",
       "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ガストリンは、十二指腸のＳ細胞から分泌され、ペプシノーゲンの分泌を抑制する働きがある",
-      "error_span": "ガストリンは、十二指腸のＳ細胞から分泌され、ペプシノーゲンの分泌を抑制する働きがある",
+      "judgement_span": "十二指腸のＳ細胞",
+      "error_span": "十二指腸のＳ細胞",
       "reason_mode": "brief",
       "covered_by": "reason-11"
     }
@@ -195,6 +205,32 @@
       "literal": "G",
       "meaning": "変数・略語・ラベル",
       "reading": "ジー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "table",
+      "title": "ホルモンが出る場所",
+      "rows": [
+        [
+          "膵臓のランゲルハンス島",
+          "インスリン・グルカゴンなど"
+        ],
+        [
+          "甲状腺",
+          "甲状腺ホルモン"
+        ],
+        [
+          "副腎髄質",
+          "アドレナリン・ノルアドレナリン"
+        ],
+        [
+          "主に胃のG細胞",
+          "ガストリン"
+        ]
+      ],
+      "caption": "器官の名前だけでなく出る部位も確認"
     }
   ]
 }

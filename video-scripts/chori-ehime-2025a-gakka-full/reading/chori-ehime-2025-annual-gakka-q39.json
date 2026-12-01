@@ -110,7 +110,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。厚生労働省は、集団給食施設などにおける食中毒などを予防するため、ハサップ、の概念に基づき、大量調理施設衛生管理マニュアルという記述です。",
+      "say": "正解は1番。大量調理施設衛生管理マニュアルは、ハサップの考え方に基づいています。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "大量調理施設衛生管理マニュアルはハサップの考え方に基づき、原材料の受入れや加熱などの重要管理事項を示す。",
+      "say": "1番のハサップは、どんな危険がどの工程で起こるかを考え、特に大切な点を管理する方法です。大量調理施設のマニュアルもこの考え方で、食材の受入れや加熱などの確認事項を示しています。",
       "transform_codes": [
         "format"
       ],
@@ -130,7 +130,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ハサップは米国の宇宙食開発で考案された食品衛生管理手法である。",
+      "say": "2番は日本で宇宙食を開発するときに考え出されたとしていますが、開発されたのは米国です。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -138,10 +138,20 @@
       "choice_label": "2"
     },
     {
+      "id": "rev22-reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3",
+      "say": "3番は一般の衛生管理が不要としています。手洗いや清掃など、日常の衛生管理が土台になります。"
+    },
+    {
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ハサップは危害要因分析と重要管理点を組み合わせた衛生管理の手法である。",
+      "say": "4番の名称は食品衛生管理点としていますが、ハサップは危害要因の分析と、重要な管理点の両方を含む方法です。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -152,7 +162,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "ウについて補足すると、ハサップを機能させるには、清掃や手洗いなどの一般衛生管理が前提になる。",
+      "say": "ハサップでは、日常の衛生管理を土台に、危険がどこにあるかと、特に重要な管理点を確認します。",
       "transform_codes": [
         "format"
       ],
@@ -163,7 +173,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "厚生労働省は、集団給食施設などにおける食中毒などを予防するため、ＨＡＣＣＰ の概念に基づき「大量調理施設衛生管理マニュアル」として調理過程における重要管理事項を示している",
+      "judgement_span": "厚生労働省は、集団給食施設などにおける食中毒などを予防するため、ＨＡＣＣＰ の概念に基づき「大量調理施設衛生管理マニュアル」として調理過程における重要管理事項を示している。",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-9"
@@ -171,25 +181,25 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "日本において、宇宙食開発の中で考え出された、安全な食品を製造するための管理手法である",
-      "error_span": "日本において、宇宙食開発の中で考え出された、安全な食品を製造するための管理手法である",
+      "judgement_span": "日本において",
+      "error_span": "日本において",
       "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "実施する上で、一般的衛生管理プログラムが整備され実行されている必要はない",
-      "error_span": "実施する上で、一般的衛生管理プログラムが整備され実行されている必要はない",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-9"
+      "judgement_span": "実行されている必要はない",
+      "error_span": "実行されている必要はない",
+      "reason_mode": "detailed",
+      "covered_by": "rev22-reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ＨＡＣＣＰは、日本では「食品衛生管理点」ともいわれる",
-      "error_span": "ＨＡＣＣＰは、日本では「食品衛生管理点」ともいわれる",
-      "reason_mode": "detailed",
+      "judgement_span": "ＨＡＣＣＰは、日本では「食品衛生管理点」ともいわれる。",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     }
   ],
@@ -198,6 +208,34 @@
       "literal": "HACCP",
       "meaning": "単位・略語・記号",
       "reading": "ハサップ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "table",
+      "title": "HACCPの考え方",
+      "rows": [
+        [
+          "土台",
+          "手洗いなどの一般衛生管理"
+        ],
+        [
+          "危害要因分析",
+          "何が、どの工程で危険かを確認"
+        ],
+        [
+          "重要管理点",
+          "安全のために特に重要な点を管理"
+        ]
+      ],
+      "caption": "分析と管理を組み合わせる"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "厚生労働省の大量調理施設衛生管理マニュアル。",
+      "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000168026.html"
     }
   ]
 }

@@ -111,7 +111,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。こうじかび、ビールです。",
+      "say": "正解は4番。こうじかびとビールの組み合わせは、適切ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -121,15 +121,25 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ビールのアルコール発酵を担うのはビール酵母である。",
+      "say": "4番ではビールにこうじかびを組み合わせています。ビールで糖をアルコールに変える発酵を行うのは酵母です。",
       "transform_codes": [],
       "choice_label": "4"
+    },
+    {
+      "id": "rev22-reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "say": "1番のブルーチーズでは、青かびが独特の見た目や風味に関わります。"
     },
     {
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ヨーグルトは乳酸菌の発酵で乳が酸性になることを利用する。",
+      "say": "2番のヨーグルトは、乳酸菌が乳の糖を使って酸を作ることで、酸味や固まりが生まれます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -137,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、発酵漬物の風味形成には、乳酸菌や酵母が関わることがある。",
+      "say": "3番の発酵した漬け物では、乳酸菌や酵母が酸味や風味に関わることがあります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -145,7 +155,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "アについて補足すると、青かびを使って熟成させると、ブルーチーズに独特の風味が生じる。",
+      "say": "発酵食品は、どの微生物が味や香り、アルコールを作るかで見分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -155,15 +165,15 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "青かび ― ブルーチーズ",
-      "error_span": "青かび ― ブルーチーズ",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-9"
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "rev22-reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "乳酸菌 ― ヨーグルト",
-      "error_span": "乳酸菌 ― ヨーグルト",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-10"
     },
@@ -171,17 +181,43 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "乳酸菌と酵母 ― 漬け物",
-      "error_span": "乳酸菌と酵母 ― 漬け物",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "こうじかび ― ビール",
-      "error_span": null,
+      "judgement_span": "こうじかび",
+      "error_span": "こうじかび",
       "reason_mode": "detailed",
       "covered_by": "reason-9"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "table",
+      "title": "食品と発酵に関わる微生物",
+      "rows": [
+        [
+          "ブルーチーズ",
+          "青かび"
+        ],
+        [
+          "ヨーグルト",
+          "乳酸菌"
+        ],
+        [
+          "発酵漬け物",
+          "乳酸菌や酵母"
+        ],
+        [
+          "ビール",
+          "酵母"
+        ]
+      ],
+      "caption": "酵母とこうじかびを区別"
     }
   ]
 }

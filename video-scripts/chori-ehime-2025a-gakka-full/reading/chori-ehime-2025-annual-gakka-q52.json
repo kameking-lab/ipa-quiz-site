@@ -113,7 +113,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。15ミリリットルです。",
+      "say": "正解は3番。大さじ1杯は、15ミリリットルです。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "日本で標準化された大さじ1杯は15ミリリットルで、小さじ3杯分に当たる。",
+      "say": "3番の15ミリリットルが日本の計量スプーンの大さじ1杯です。容量は容器に入る量で、材料の重さとは違います。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -134,7 +134,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、5ミリリットルは小さじ1杯の容量である。",
+      "say": "1番の5ミリリットルは小さじ1杯なので、大さじ1杯の3分の1です。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -145,7 +145,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、10ミリリットルは標準の大さじ1杯より少ない。",
+      "say": "2番の10ミリリットルは小さじ2杯分で、大さじ1杯には足りません。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、20ミリリットルは標準の大さじ1杯より多い。",
+      "say": "4番の20ミリリットルは、大さじ1杯と小さじ1杯を合わせた量です。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -167,7 +167,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "イについて補足すると、10ミリリットルは小さじ2杯分で、大さじ1杯より少ない。",
+      "say": "大さじ1杯が15ミリリットル、小さじ1杯が5ミリリットルです。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -180,7 +180,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "5mL",
-      "error_span": "5mL",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-10"
     },
@@ -188,7 +188,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "10mL",
-      "error_span": "10mL",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-11"
     },
@@ -204,7 +204,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "20mL",
-      "error_span": "20mL",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-12"
     }
@@ -214,6 +214,33 @@
       "literal": "mL",
       "meaning": "単位・略語・記号",
       "reading": "ミリリットル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "calc",
+      "title": "大さじと小さじの換算",
+      "rows": [
+        [
+          "小さじ1杯",
+          "5 mL"
+        ],
+        [
+          "大さじ1杯",
+          "15 mL"
+        ],
+        [
+          "換算",
+          "15 ÷ 5 ＝ 小さじ3杯"
+        ]
+      ],
+      "caption": "ここで測るのは重さでなく容量",
+      "progressive": true,
+      "pinned_numbers": [
+        "大さじ 15 mL",
+        "小さじ 5 mL"
+      ]
     }
   ]
 }

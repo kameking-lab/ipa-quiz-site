@@ -111,7 +111,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。青梅、ソラニンです。",
+      "say": "正解は1番。青梅とソラニンの組み合わせが、適切ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "青梅、とくに種の仁にはアミグダリンなどの青酸配糖体が含まれる。ソラニンはじゃがいもの芽などに多い。",
+      "say": "1番は青梅の自然毒をソラニンとしています。青梅では青酸配糖体に注意します。ソラニンは、じゃがいもの芽などで問題となる別の成分です。",
       "transform_codes": [
         "format"
       ],
@@ -131,15 +131,25 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、イヌサフランの有毒成分の一つはコルヒチンである。",
+      "say": "2番のイヌサフランには、コルヒチンという有毒成分があります。",
       "transform_codes": [],
       "choice_label": "2"
+    },
+    {
+      "id": "rev22-reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3",
+      "say": "3番のベニテングタケは食用のきのこではありません。この選択肢の毒以外にも、中毒に関係する成分が含まれます。"
     },
     {
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、スイセンにはリコリンなどの有毒アルカロイドが含まれる。",
+      "say": "4番のスイセンでは、リコリンなどのアルカロイドにより中毒が起こることがあります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -147,7 +157,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "ウについて補足すると、ベニテングタケはムスカリンを含み、イボテン酸やムッシモールも中毒に関与する。",
+      "say": "食用か判断できない植物やきのこを食べず、自然毒は食品ごとに区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -156,8 +166,8 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "青梅 ― ソラニン",
-      "error_span": null,
+      "judgement_span": "ソラニン",
+      "error_span": "ソラニン",
       "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
@@ -165,7 +175,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "イヌサフラン ― コルヒチン",
-      "error_span": "イヌサフラン ― コルヒチン",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-10"
     },
@@ -173,17 +183,49 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ベニテングタケ ― ムスカリン",
-      "error_span": "ベニテングタケ ― ムスカリン",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-9"
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "rev22-reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "スイセン ― アルカロイド",
-      "error_span": "スイセン ― アルカロイド",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-11"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "table",
+      "title": "植物性自然毒を区別",
+      "rows": [
+        [
+          "青梅",
+          "青酸配糖体に注意"
+        ],
+        [
+          "じゃがいもの芽など",
+          "ソラニンなどに注意"
+        ],
+        [
+          "イヌサフラン",
+          "コルヒチンに注意"
+        ],
+        [
+          "スイセン",
+          "リコリンなどに注意"
+        ]
+      ],
+      "caption": "自然毒による食中毒を防ぐために覚える"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "厚生労働省の自然毒のリスクプロファイル。",
+      "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000052612.html"
     }
   ]
 }

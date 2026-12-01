@@ -105,7 +105,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。日本料理における昆布のだし汁は、熱湯を一気に加え、短時間でうま味を引き出すです。",
+      "say": "正解は3番。昆布だしに熱湯を一気に加え、短時間で味を取り出すという記述が適切ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -115,15 +115,25 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "昆布だしは水で浸すか、水から徐々に加熱して成分を引き出すのが一般的である。",
+      "say": "3番の昆布だしは、一般に昆布を水に浸すか、水から徐々に温めて味を取り出します。熱湯を一気に加えるという説明は、ここでの一般的な取り方に合いません。",
       "transform_codes": [],
       "choice_label": "3"
+    },
+    {
+      "id": "rev22-reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "say": "1番は食材からうま味を引き出した汁の名前です。日本料理ではだし、西洋料理ではブイヨン、中国料理ではタンと呼びます。"
     },
     {
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、中国料理の湯には、鶏や豚の骨などを煮出したものがある。",
+      "say": "2番は中国料理で鶏や豚の骨などを煮出す例です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -131,7 +141,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ブイヨンなどは骨や肉を煮出して風味やゼラチン質を抽出する。",
+      "say": "4番では西洋料理で骨や肉を煮て、うま味やゼラチンを汁に移します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -139,7 +149,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "アについて補足すると、だしは食材からうま味などを取り出した液体で、料理体系によって呼び名が異なる。",
+      "say": "だしは食材によって取り方が違い、昆布のうま味は水に浸すか、水からゆっくり温めて引き出します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -148,34 +158,56 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "うまみ成分をもつ材料からその味を引き出した汁を、日本料理ではだし汁、西洋料理ではブイヨン、中国料理ではタンという",
-      "error_span": "うまみ成分をもつ材料からその味を引き出した汁を、日本料理ではだし汁、西洋料理ではブイヨン、中国料理ではタンという",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-9"
+      "judgement_span": "うまみ成分をもつ材料からその味を引き出した汁を、日本料理ではだし汁、西洋料理ではブイヨン、中国料理ではタンという。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "rev22-reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "中国料理のだしは、鶏や豚骨を長時間煮出してとる",
-      "error_span": "中国料理のだしは、鶏や豚骨を長時間煮出してとる",
+      "judgement_span": "中国料理のだしは、鶏や豚骨を長時間煮出してとる。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "日本料理における昆布のだし汁は、熱湯を一気に加え、短時間でうま味を引き出す",
-      "error_span": null,
+      "judgement_span": "熱湯を一気に加え",
+      "error_span": "熱湯を一気に加え",
       "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "西洋料理のだしは、骨やすね肉を何時間もかけて水中で加熱し、うま味成分やゼラチン質を汁のほうに引き出す",
-      "error_span": "西洋料理のだしは、骨やすね肉を何時間もかけて水中で加熱し、うま味成分やゼラチン質を汁のほうに引き出す",
+      "judgement_span": "西洋料理のだしは、骨やすね肉を何時間もかけて水中で加熱し、うま味成分やゼラチン質を汁のほうに引き出す。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-11"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "table",
+      "title": "料理で使われるだし",
+      "rows": [
+        [
+          "日本料理｜昆布だし",
+          "水に浸すか、水から徐々に温める"
+        ],
+        [
+          "西洋料理｜ブイヨン",
+          "骨や肉などを煮出す"
+        ],
+        [
+          "中国料理｜湯（タン）",
+          "鶏や豚骨などを煮出す例"
+        ]
+      ],
+      "caption": "だしの材料で取り方が変わる"
     }
   ]
 }

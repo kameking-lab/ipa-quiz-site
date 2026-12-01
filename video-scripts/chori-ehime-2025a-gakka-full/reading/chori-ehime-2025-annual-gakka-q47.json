@@ -134,7 +134,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。空欄エーは、90。空欄ビーは、3。空欄シーは、クックチルです。",
+      "say": "正解は2番。90分以内に3度以下まで冷却するクックチルの組み合わせです。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "クックチルは加熱した食品を90分以内に中心温度3度以下まで冷却し、冷蔵して提供時に再加熱する。",
+      "say": "2番のクックチルでは、加熱した直後に急いで冷まし、そのまま冷蔵で保管や運搬をします。この設問では、90分以内に食品の中心を3度以下にします。提供時には再び加熱します。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -155,15 +155,25 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、クックサーブは調理後そのまま提供する方式である。",
+      "say": "1番は中心温度の3度が合いますが、クックサーブは調理後そのまま提供する方式です。",
       "transform_codes": [],
       "choice_label": "1"
+    },
+    {
+      "id": "rev22-reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3",
+      "say": "3番のクックチルという名称は合いますが、この設問の冷却の条件は60分、5度ではありません。"
     },
     {
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、クックサーブでは、急速冷却、冷蔵、再加熱を一連の手順としない。",
+      "say": "4番は90分でも中心温度が5度と異なります。方式も急速冷却から再加熱までを一連とするクックチルです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -171,7 +181,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "ウについて補足すると、方式名は合うが、設問が求める冷却条件は90分以内に中心温度3度以下である。",
+      "say": "加熱、急速冷却、冷蔵、提供前の再加熱を順に行うのがクックチルです。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -184,7 +194,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "60 ― 3 ― クックサーブ",
-      "error_span": "60 ― 3 ― クックサーブ",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-11"
     },
@@ -200,16 +210,16 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "60 ― 5 ― クックチル",
-      "error_span": "60 ― 5 ― クックチル",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-10"
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "rev22-reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "90 ― 5 ― クックサーブ",
-      "error_span": "90 ― 5 ― クックサーブ",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
   ],
@@ -248,6 +258,32 @@
       "literal": " ― ",
       "meaning": "数値の範囲",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "table",
+      "title": "クックチルの流れ",
+      "rows": [
+        [
+          "1｜加熱調理",
+          "食材を加熱する"
+        ],
+        [
+          "2｜急速冷却",
+          "設問では90分以内に中心3 ℃以下"
+        ],
+        [
+          "3｜冷蔵",
+          "冷蔵で運搬・保管"
+        ],
+        [
+          "4｜提供",
+          "基準に従って再加熱"
+        ]
+      ],
+      "caption": "加熱後すぐ提供するクックサーブと区別"
     }
   ]
 }

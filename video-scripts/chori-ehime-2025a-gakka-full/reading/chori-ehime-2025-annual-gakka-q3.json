@@ -106,7 +106,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。腸管出血性大腸菌感染症の症状は軽い腹痛や下痢を伴い、時には激しい血便が見られという記述です。",
+      "say": "正解は4番。腸管出血性大腸菌感染症では、血便が出たり、重くなって腎臓などに影響が出たりします。",
       "transform_codes": [
         "label"
       ],
@@ -116,15 +116,25 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "腸管出血性大腸菌は血便を起こし、重症例では溶血性尿毒症症候群を併発し得る。",
+      "say": "4番は、腸管出血性大腸菌の感染で、腹痛や下痢に加えて血便が出る場合があるという説明です。重い場合の溶血性尿毒症症候群では、血液の赤血球が壊れ、腎臓の働きが悪くなるなどの異常が起こります。",
       "transform_codes": [],
       "choice_label": "4"
+    },
+    {
+      "id": "rev22-reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "say": "1番の腸チフスは細菌の病気です。戦後に日本で患者が激増したという説明は合いません。"
     },
     {
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、コレラは三類感染症で、重い場合は水様性下痢により脱水する。",
+      "say": "2番のコレラは2類としていますが、感染症法では3類です。重い場合、水のような下痢で脱水することがあります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -132,7 +142,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、パラチフスの原因はパラチフスエー菌であり、汚染された飲食物などを介する。",
+      "say": "3番はパラチフスをウイルスの病気としていますが、原因はパラチフスエー菌という細菌です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -144,7 +154,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "アについて補足すると、腸チフスは腸チフス菌によるが、日本での発生は戦後の衛生環境の改善に伴い減少した。",
+      "say": "感染症を見分けるときは、原因が細菌かウイルスかと、主な症状を分けて確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -153,31 +163,31 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "腸チフスは腸チフス菌によっておこる病気で、便と尿から菌が検出され、第二次世界大戦後、日本において患者が激増した",
-      "error_span": "腸チフスは腸チフス菌によっておこる病気で、便と尿から菌が検出され、第二次世界大戦後、日本において患者が激増した",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-9"
+      "judgement_span": "腸チフスは腸チフス菌によっておこる病気で、便と尿から菌が検出され、第二次世界大戦後、日本において患者が激増した。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "rev22-reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "「感染症の予防及び感染症の患者に対する医療に関する法律（感染症法）」に基づき、コレラは2類感染症に分類され、発熱、腹痛、下痢が起こり、下痢便には粘液と血液が混ざるのが特徴である",
-      "error_span": "「感染症の予防及び感染症の患者に対する医療に関する法律（感染症法）」に基づき、コレラは2類感染症に分類され、発熱、腹痛、下痢が起こり、下痢便には粘液と血液が混ざるのが特徴である",
-      "reason_mode": "brief",
+      "judgement_span": "2類感染症",
+      "error_span": "2類感染症",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "パラチフスは、主にパラチフスウイルスに汚染された飲食物を介して口から感染する",
-      "error_span": "パラチフスは、主にパラチフスウイルスに汚染された飲食物を介して口から感染する",
-      "reason_mode": "detailed",
+      "judgement_span": "パラチフスウイルス",
+      "error_span": "パラチフスウイルス",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "腸管出血性大腸菌感染症の症状は軽い腹痛や下痢を伴い、時には激しい血便が見られ、重症化した場合は溶血性尿毒症症候群を併発し死亡することがある",
+      "judgement_span": "腸管出血性大腸菌感染症の症状は軽い腹痛や下痢を伴い、時には激しい血便が見られ、重症化した場合は溶血性尿毒症症候群を併発し死亡することがある。",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-9"
@@ -188,6 +198,34 @@
       "literal": "A",
       "meaning": "変数・略語・ラベル",
       "reading": "エー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "table",
+      "title": "感染症で確認する点",
+      "rows": [
+        [
+          "腸管出血性大腸菌感染症",
+          "腹痛・下痢・血便。重症化する場合がある"
+        ],
+        [
+          "コレラ",
+          "3類感染症。水様の下痢に注意"
+        ],
+        [
+          "パラチフス",
+          "原因はパラチフスA菌"
+        ]
+      ],
+      "caption": "感染症名と原因・症状を対応させる"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "感染症法の感染症の分類。",
+      "source": "https://laws.e-gov.go.jp/law/410AC0000000114"
     }
   ]
 }

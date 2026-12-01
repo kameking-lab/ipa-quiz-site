@@ -105,7 +105,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。うすくちしょうゆは、こいくちしょうゆより食塩量が少ない、という記述です。",
+      "say": "正解は4番。うすくちしょうゆの方が食塩量が少ない、という記述が適切ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -115,15 +115,25 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "うすくちしょうゆは色が淡いが、食塩濃度は一般にこいくちしょうゆより高い。",
+      "say": "4番のうすくちとは、しょうゆの色が淡いことです。食塩の濃さは一般にこいくちしょうゆより高く、色だけでは塩分の多さは判断できません。",
       "transform_codes": [],
       "choice_label": "4"
+    },
+    {
+      "id": "rev22-reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "say": "1番は酢やしょうゆ、みその香りが加熱中に飛びやすいので、香りを残すときは最後に加えるという考え方です。"
     },
     {
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、日本酒やワインは料理に香味を与え、風味調味料として使われる。",
+      "say": "2番の日本酒やワインは飲むだけでなく、料理に香りや味を加えるためにも使われます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -131,7 +141,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、調味料中の小さい分子やイオンは、大きい分子より食品内を拡散しやすい。",
+      "say": "3番は食材の中への調味料の入り方です。一般に小さい分子などの方が広がりやすくなります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -139,7 +149,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "アについて補足すると、香気成分を残したい場合、酢やしょうゆ、みそなどは加熱の終盤に加える。",
+      "say": "うすくちしょうゆは色が淡いという意味で、塩分が少ないという意味ではありません。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -148,34 +158,52 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "酢、しょうゆ、みそは揮発性香気成分を含むため、加熱の最後に加える",
-      "error_span": "酢、しょうゆ、みそは揮発性香気成分を含むため、加熱の最後に加える",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-9"
+      "judgement_span": "酢、しょうゆ、みそは揮発性香気成分を含むため、加熱の最後に加える。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "rev22-reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "日本酒やワインは、嗜好飲料であると同時に風味調味料としての役割をもつ",
-      "error_span": "日本酒やワインは、嗜好飲料であると同時に風味調味料としての役割をもつ",
+      "judgement_span": "日本酒やワインは、嗜好飲料であると同時に風味調味料としての役割をもつ。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "調味料の浸透速度は、物質の分子量が小さく、分子またはイオンが球形であるほど速い",
-      "error_span": "調味料の浸透速度は、物質の分子量が小さく、分子またはイオンが球形であるほど速い",
-      "reason_mode": "brief",
+      "judgement_span": "調味料の浸透速度は、物質の分子量が小さく、分子またはイオンが球形であるほど速い。",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "うすくちしょうゆは、こいくちしょうゆより食塩量が少ない",
-      "error_span": null,
+      "judgement_span": "こいくちしょうゆより食塩量が少ない",
+      "error_span": "こいくちしょうゆより食塩量が少ない",
       "reason_mode": "detailed",
       "covered_by": "reason-9"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "table",
+      "title": "しょうゆの色と塩分",
+      "rows": [
+        [
+          "うすくち",
+          "色は淡い。塩分濃度は一般に高い"
+        ],
+        [
+          "こいくち",
+          "うすくちより一般に塩分濃度は低い"
+        ]
+      ],
+      "caption": "色の淡さと塩分量は別"
     }
   ]
 }

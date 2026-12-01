@@ -105,7 +105,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。アニサキスは、一般的な料理で使う食酢での処理で死滅する、という記述です。",
+      "say": "正解は4番。一般の料理に使う食酢でアニサキスが死滅する、という記述が適切ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -115,15 +115,25 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "家庭で調理に用いる食酢ではアニサキス幼虫を死滅させられない。",
+      "say": "4番は魚を食酢で処理すれば、アニサキスの幼虫が死ぬという記述です。通常の酢じめでは死滅しません。加熱や、食品衛生上の基準に従った冷凍などで予防します。",
       "transform_codes": [],
       "choice_label": "4"
+    },
+    {
+      "id": "rev22-reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "say": "1番のサルコシスティス・フェアリーは、馬肉の生食に関連する食中毒です。"
     },
     {
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、妊娠中の初感染では胎児への感染が起こり、流産や死産につながる場合がある。",
+      "say": "2番のトキソプラズマは、妊娠中の初感染で胎児に影響が及ぶ場合があります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -131,7 +141,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、クドア・セプテンプンクタータはヒラメの生食と関連する。",
+      "say": "3番のクドア・セプテンプンクタータは、ヒラメの生食に関連する食中毒です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -139,7 +149,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "アについて補足すると、馬肉に寄生するサルコシスティス・フェアリーは、馬刺しによる食中毒の原因になる。",
+      "say": "アニサキスは、酢じめを予防策とせず、加熱や適切な冷凍などで防ぎます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -148,34 +158,62 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "サルコシスティス・フェアリーによる食中毒の主な原因食品は、馬刺しである",
-      "error_span": "サルコシスティス・フェアリーによる食中毒の主な原因食品は、馬刺しである",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-9"
+      "judgement_span": "サルコシスティス・フェアリーによる食中毒の主な原因食品は、馬刺しである。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "rev22-reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "トキソプラズマに妊婦が感染すると、死産及び自然流産のリスクが高くなる",
-      "error_span": "トキソプラズマに妊婦が感染すると、死産及び自然流産のリスクが高くなる",
-      "reason_mode": "detailed",
+      "judgement_span": "トキソプラズマに妊婦が感染すると、死産及び自然流産のリスクが高くなる。",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "クドア・セプテンプンクタータによる食中毒の原因として、ヒラメの生食が挙げられる",
-      "error_span": "クドア・セプテンプンクタータによる食中毒の原因として、ヒラメの生食が挙げられる",
+      "judgement_span": "クドア・セプテンプンクタータによる食中毒の原因として、ヒラメの生食が挙げられる。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "アニサキスは、一般的な料理で使う食酢での処理で死滅する",
-      "error_span": null,
+      "judgement_span": "食酢での処理で死滅する",
+      "error_span": "食酢での処理で死滅する",
       "reason_mode": "detailed",
       "covered_by": "reason-9"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "table",
+      "title": "寄生虫に関わる食中毒",
+      "rows": [
+        [
+          "馬肉の生食",
+          "サルコシスティス・フェアリー"
+        ],
+        [
+          "ヒラメの生食",
+          "クドア・セプテンプンクタータ"
+        ],
+        [
+          "アニサキス",
+          "普通の酢じめでは死滅しない"
+        ]
+      ],
+      "caption": "食品との関係と予防方法を確認"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "厚生労働省のアニサキスによる食中毒の予防。",
+      "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000042953.html"
     }
   ]
 }

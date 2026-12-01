@@ -107,7 +107,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。供食法は、大皿盛りで取り分けて食べるスタイルが一般的である、という記述です。",
+      "say": "正解は3番。大皿から取り分けるのが和式調理の一般的な供食法、という記述は適切ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "伝統的な日本料理の供食は、一人分ずつ器や膳に盛る形が基本である。",
+      "say": "3番の供食法は、食事をどう盛り付けて出すかです。伝統的な日本料理では、膳や器に一人分ずつ盛り付ける形が基本です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -125,15 +125,25 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、日本料理では彩りや形、器との調和など、見た目も重視する。",
+      "say": "1番の色や形は、器との組み合わせも含めて料理を見せる上で大切です。",
       "transform_codes": [],
       "choice_label": "1"
+    },
+    {
+      "id": "rev22-reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "say": "2番の煮物は、魚や野菜などを、だしや調味料と一緒に煮る調理の例です。"
     },
     {
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、米飯や麺は、日本料理における穀類の代表的な食べ方である。",
+      "say": "4番の米飯や麺は、穀物を食事に取り入れる代表的な形です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -141,7 +151,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "イについて補足すると、魚介類や野菜を煮る料理は日本料理の主要な調理形態の一つである。",
+      "say": "伝統的な日本料理では、料理の見た目と器を大切にし、一人分ずつ盛り付けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -150,32 +160,32 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "色や形、外観を重視している",
-      "error_span": "色や形、外観を重視している",
+      "judgement_span": "色や形、外観を重視している。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "調理法としては、魚介類や野菜を用いた煮物が挙げられる",
-      "error_span": "調理法としては、魚介類や野菜を用いた煮物が挙げられる",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-9"
+      "judgement_span": "調理法としては、魚介類や野菜を用いた煮物が挙げられる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "rev22-reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "供食法は、大皿盛りで取り分けて食べるスタイルが一般的である",
-      "error_span": null,
+      "judgement_span": "大皿盛りで取り分けて食べるスタイルが一般的",
+      "error_span": "大皿盛りで取り分けて食べるスタイルが一般的",
       "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "穀食の形態としては、米飯や麺が挙げられる",
-      "error_span": "穀食の形態としては、米飯や麺が挙げられる",
+      "judgement_span": "穀食の形態としては、米飯や麺が挙げられる。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-11"
     }

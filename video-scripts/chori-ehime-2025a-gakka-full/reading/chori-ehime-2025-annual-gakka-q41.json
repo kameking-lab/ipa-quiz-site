@@ -105,7 +105,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。卵白は、卵黄に比べると完全に凝固する温度が低いです。",
+      "say": "正解は1番。卵白が卵黄より低い温度で完全に固まる、という記述が適切ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -115,15 +115,25 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "卵白は卵黄より低い温度で固まり始めるが、完全に凝固する温度は卵黄より高い。",
+      "say": "1番は固まり始める温度と、完全に固まる温度を混同しています。卵白は卵黄より低い温度で固まり始めますが、固まり切る温度は卵黄より高くなります。",
       "transform_codes": [],
       "choice_label": "1"
+    },
+    {
+      "id": "rev22-reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "say": "2番の長くゆでた卵で青黒くなる部分は、硫黄と鉄が反応してできた硫化第一鉄による色です。"
     },
     {
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、少量の酸を加えると、卵白の泡立てでできる泡がきめ細かく安定する。",
+      "say": "3番は卵白に少量の酸を加え、泡を細かく安定させる方法です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -131,7 +141,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、卵黄中のレシチンは界面に作用し、水と油が分かれにくい乳化状態を作る。",
+      "say": "4番の卵黄のレシチンは、水分と油が分かれにくくする乳化に役立ちます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -139,7 +149,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "イについて補足すると、長く加熱した卵では、卵白由来の硫化水素と卵黄の鉄が反応して硫化鉄が生じる。",
+      "say": "卵白と卵黄の凝固は、固まり始めと完全に固まるときとで温度の順が異なります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -148,34 +158,52 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "卵白は、卵黄に比べると完全に凝固する温度が低い",
-      "error_span": null,
+      "judgement_span": "完全に凝固する温度が低い",
+      "error_span": "完全に凝固する温度が低い",
       "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "卵を長時間ゆでると、硫化第一鉄ができて青黒く変色する",
-      "error_span": "卵を長時間ゆでると、硫化第一鉄ができて青黒く変色する",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-9"
+      "judgement_span": "卵を長時間ゆでると、硫化第一鉄ができて青黒く変色する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "rev22-reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "卵白の泡立て時は、レモン汁など酸性のものを少量加えると、弱酸性になり泡立ちやすくなる",
-      "error_span": "卵白の泡立て時は、レモン汁など酸性のものを少量加えると、弱酸性になり泡立ちやすくなる",
+      "judgement_span": "卵白の泡立て時は、レモン汁など酸性のものを少量加えると、弱酸性になり泡立ちやすくなる。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "卵黄中のレシチンには、水分と油を結びつける乳化作用がある",
-      "error_span": "卵黄中のレシチンには、水分と油を結びつける乳化作用がある",
+      "judgement_span": "卵黄中のレシチンには、水分と油を結びつける乳化作用がある。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-11"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "table",
+      "title": "卵白と卵黄の凝固",
+      "rows": [
+        [
+          "固まり始め",
+          "卵白の方が低い温度"
+        ],
+        [
+          "完全に固まる",
+          "卵白の方が高い温度"
+        ]
+      ],
+      "caption": "同じ「固まる」でも段階が違う"
     }
   ]
 }

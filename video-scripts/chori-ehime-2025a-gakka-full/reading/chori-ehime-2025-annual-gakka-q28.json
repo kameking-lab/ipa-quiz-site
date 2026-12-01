@@ -111,7 +111,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。バラムツ、シガトキシン、ドライアイスセンセーションです。",
+      "say": "正解は3番。バラムツとシガトキシンを結び付けた記述が、適切ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -121,17 +121,27 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "バラムツによる下痢などの原因は消化しにくいワックスエステルである。シガトキシンによる冷温感覚異常とは区別する。",
+      "say": "3番はバラムツで、冷たいものに触れるとおかしな感覚が起きるとしています。バラムツで主に問題になるのは、人が消化しにくいワックスエステルによる下痢などです。温度の感じ方の異常は、シガテラ中毒でみられます。",
       "transform_codes": [
         "format"
       ],
       "choice_label": "3"
     },
     {
+      "id": "rev22-reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "say": "1番は貝類による下痢性貝毒の組み合わせです。腹痛や下痢、嘔吐などが起こります。"
+    },
+    {
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、フグに含まれるテトロドトキシンは、しびれや呼吸困難などを生じさせる。",
+      "say": "2番のフグによる中毒では、しびれから呼吸困難に至ることがあります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -139,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ベネルピンによる貝の中毒では、肝障害による黄疸などが報告されている。",
+      "say": "4番はベネルピンと、肝臓の障害による黄疸などを結び付けた選択肢です。黄疸では皮膚などが黄色く見えます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -147,7 +157,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "アについて補足すると、貝が蓄積したオカダ酸などによる下痢性貝毒は、下痢、腹痛、嘔吐を起こす。",
+      "say": "バラムツの中毒と、温度の感覚に異常が出るシガテラ中毒を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -157,23 +167,23 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ムラサキイガイ ― オカダ酸 ― 嘔吐、腹痛、下痢",
-      "error_span": "ムラサキイガイ ― オカダ酸 ― 嘔吐、腹痛、下痢",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-9"
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "rev22-reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "フグ ― テトロドトキシン ― 感覚麻痺、呼吸困難",
-      "error_span": "フグ ― テトロドトキシン ― 感覚麻痺、呼吸困難",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "バラムツ ― シガトキシン ― ドライアイスセンセーション",
-      "error_span": null,
+      "judgement_span": "シガトキシン",
+      "error_span": "シガトキシン",
       "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
@@ -181,9 +191,33 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ハマグリ ― ベネルピン ― 倦怠感、頭痛、黄疸",
-      "error_span": "ハマグリ ― ベネルピン ― 倦怠感、頭痛、黄疸",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "table",
+      "title": "バラムツの中毒とシガテラ中毒",
+      "rows": [
+        [
+          "バラムツ",
+          "消化しにくい脂質により下痢などが起こる"
+        ],
+        [
+          "シガテラ中毒",
+          "温度の感じ方の異常などが起こる"
+        ]
+      ],
+      "caption": "食品と症状を区別"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "厚生労働省の自然毒のリスクプロファイル。",
+      "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000052612.html"
     }
   ]
 }

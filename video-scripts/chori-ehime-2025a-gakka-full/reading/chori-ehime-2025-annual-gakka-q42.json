@@ -107,7 +107,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。食用油は水に比べて比熱が大きく、温まりやすく冷めにくいため、適温を保つことが容易である、という記述です。",
+      "say": "正解は1番。食用油の比熱が水より大きいという記述が、適切ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -117,15 +117,25 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "食用油の比熱は水より小さく、同じ熱量なら温度が変化しやすい。",
+      "say": "1番の比熱は、同じ重さの物の温度を1度上げるのに必要な熱です。食用油の比熱は水より小さいため、同じ熱が出入りすると温度が変わりやすくなります。",
       "transform_codes": [],
       "choice_label": "1"
+    },
+    {
+      "id": "rev22-reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "say": "2番の160度から190度、特に180度前後は、揚げ物の油温の目安です。"
     },
     {
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、多くの材料を一度に入れると油温が下がるため、少量ずつ加える。",
+      "say": "3番は材料を一度に多く入れると油温が下がるので、少しずつ入れる方法です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -133,7 +143,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、衣を少量落としたときの沈み方や浮く速さは油温の目安になる。",
+      "say": "4番の衣が沈み、浮いてくる様子は油温のおおよその目安です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -141,7 +151,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "イについて補足すると、揚げ温度の目安は160から190度で、食材や大きさに合わせて調整する。",
+      "say": "揚げ油は温度が変化しやすいので、材料を入れる量と油温を管理します。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -153,32 +163,32 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "食用油は水に比べて比熱が大きく、温まりやすく冷めにくいため、適温を保つことが容易である",
-      "error_span": null,
+      "judgement_span": "水に比べて比熱が大きく",
+      "error_span": "水に比べて比熱が大きく",
       "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "揚げ物の温度は 160℃～190℃、特に 180℃前後が適温とされる",
-      "error_span": "揚げ物の温度は 160℃～190℃、特に 180℃前後が適温とされる",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-9"
+      "judgement_span": "揚げ物の温度は 160℃～190℃、特に 180℃前後が適温とされる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "rev22-reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "少しずつタネを入れるようにして温度の急変を防ぐ",
-      "error_span": "少しずつタネを入れるようにして温度の急変を防ぐ",
+      "judgement_span": "少しずつタネを入れるようにして温度の急変を防ぐ。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "衣の1粒を油中に落とし、その浮き沈みから油の温度をある程度判断することができる",
-      "error_span": "衣の1粒を油中に落とし、その浮き沈みから油の温度をある程度判断することができる",
+      "judgement_span": "衣の1粒を油中に落とし、その浮き沈みから油の温度をある程度判断することができる。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-11"
     }
@@ -198,6 +208,24 @@
       "literal": "〜",
       "meaning": "単位・演算・記号",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "table",
+      "title": "揚げ油の温度を管理する",
+      "rows": [
+        [
+          "油の比熱",
+          "水より小さく、温度が変わりやすい"
+        ],
+        [
+          "材料を入れる量",
+          "一度に多く入れると油温が下がる"
+        ]
+      ],
+      "caption": "食材と油の間で熱が移る"
     }
   ]
 }

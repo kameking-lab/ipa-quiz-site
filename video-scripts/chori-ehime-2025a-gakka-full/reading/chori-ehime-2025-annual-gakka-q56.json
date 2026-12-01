@@ -115,7 +115,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。レア、ミディアム、ウェルダン、ベリーウェルダンの順です。",
+      "say": "正解は1番。火の通りが弱い方から、レア、ミディアム、ウェルダン、ベリーウェルダンです。",
       "transform_codes": [
         "label"
       ],
@@ -125,15 +125,25 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "レア、ミディアム、ウェルダン、ベリーウェルダンの順に中心まで強く火が通る。",
+      "say": "1番は火の通りが浅い順です。レアは中心に赤みが強く残り、ミディアムは中間です。ウェルダン、ベリーウェルダンの順に中心までしっかり火が通ります。",
       "transform_codes": [],
       "choice_label": "1"
+    },
+    {
+      "id": "rev22-reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "say": "2番はミディアムをレアより先にしていますが、赤みが多く残るレアの方が火の通りが浅くなります。"
     },
     {
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ミディアムはレアとウェルダンの中間に当たる。",
+      "say": "3番はミディアムを最後にしていますが、ミディアムはウェルダンより火の通りが浅い焼き加減です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -141,7 +151,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ベリーウェルダンはレアやミディアムより中心まで火が通っている。",
+      "say": "4番は一番火の通ったベリーウェルダンを最初に置いています。火の通りが浅い方から並べると最後です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -149,7 +159,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "イについて補足すると、レアの方がミディアムより加熱が弱く、ベリーウェルダンの方がウェルダンより強い。",
+      "say": "ステーキの焼き加減は、中心にどれだけ火が通っているかで順序を覚えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -167,15 +177,15 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ミディアム＜レア＜ベリーウェルダン＜ウェルダン",
-      "error_span": "ミディアム＜レア＜ベリーウェルダン＜ウェルダン",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-9"
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "rev22-reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "レア＜ウェルダン＜ベリーウェルダン＜ミディアム",
-      "error_span": "レア＜ウェルダン＜ベリーウェルダン＜ミディアム",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-10"
     },
@@ -183,8 +193,8 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ベリーウェルダン＜ウェルダン＜レア＜ミディアム",
-      "error_span": "ベリーウェルダン＜ウェルダン＜レア＜ミディアム",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     }
   ],
@@ -193,6 +203,32 @@
       "literal": "<",
       "meaning": "単位・演算・記号",
       "reading": "よりも小さい。次は、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "table",
+      "title": "火の通りの浅い方から",
+      "rows": [
+        [
+          "1",
+          "レア"
+        ],
+        [
+          "2",
+          "ミディアム"
+        ],
+        [
+          "3",
+          "ウェルダン"
+        ],
+        [
+          "4",
+          "ベリーウェルダン"
+        ]
+      ],
+      "caption": "最後ほど中心まで火が通る"
     }
   ]
 }
