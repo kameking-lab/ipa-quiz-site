@@ -199,7 +199,7 @@
       "id": "s16",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、2番。空欄エー、6時間以上。空欄ビー、無線電話による通信及びデジタル選択呼出装置による通信。空欄シー、位置情報です。",
+      "say": "正解は2番です。6時間以上、無線電話とデジタル選択呼出し、位置情報です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -207,7 +207,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "適切。補助電源は所定設備を同時に6時間以上、所定の非常電源を備える場合は1時間以上、連続動作させる能力が必要である。ビーは無線電話による通信及びデジタル選択呼出装置による通信、シーは位置情報であり、全ての空欄が規定に一致する。",
+      "say": "2番の「6時間以上」は補助電源で機器を同時に動かす時間です。所定の非常電源がある場合は1時間以上です。「無線電話とデジタル選択呼出し」の両方を支えます。後者は、デジタル信号で相手などを呼び出す装置です。救助に必要な「位置情報」などの入力機器にも電力を供給します。",
       "transform_codes": [
         "label"
       ],
@@ -217,7 +217,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、エーの6時間以上は適切だが、ビーは無線電話による通信に加えてデジタル選択呼出装置による通信も含む必要がある。シーも標識信号ではなく位置情報であり、ビーとシーが適合しない。",
+      "say": "1番の「標識信号」は違います。位置情報が入り、無線電話に加えて選択呼出しも対象です。",
       "transform_codes": [
         "label"
       ],
@@ -227,7 +227,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、シーの位置情報は適切だが、エーは3時間以上ではなく6時間以上である。また、ビーは無線電話による通信だけでなくデジタル選択呼出装置による通信も含むため、エーとビーが適合しない。",
+      "say": "3番の「3時間以上」は短すぎます。「無線電話」だけという範囲も狭すぎます。",
       "transform_codes": [
         "label"
       ],
@@ -237,7 +237,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ビーの無線電話による通信及びデジタル選択呼出装置による通信は適切だが、エーは6時間以上、シーは位置情報とする必要があり、エーとシーが適合しない。",
+      "say": "4番の「標識信号」を「位置情報」に直します。「3時間以上」は「6時間以上」です。",
       "transform_codes": [
         "label"
       ],
@@ -247,7 +247,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、エーの6時間以上とシーの位置情報は適切だが、ビーからデジタル選択呼出装置による通信が欠けているため、組合せとして適合しない。",
+      "say": "5番の「無線電話だけ」では対象が足りません。デジタル選択呼出しも使える必要があります。",
       "transform_codes": [
         "label"
       ],
@@ -257,7 +257,7 @@
       "id": "s22",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "所定の設備を同時に連続運転できる時間が、補助電源の基準です。",
+      "say": "補助電源は、通信の機器と位置を入力する装置を合わせて支えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -266,9 +266,9 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "6時間以上　無線電話による通信　標識信号",
-      "error_span": "6時間以上　無線電話による通信　標識信号",
-      "reason_mode": "detailed",
+      "judgement_span": "標識信号",
+      "error_span": "標識信号",
+      "reason_mode": "brief",
       "covered_by": [
         "s18"
       ]
@@ -286,9 +286,9 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "3時間以上　無線電話による通信　位置情報",
-      "error_span": "3時間以上　無線電話による通信　位置情報",
-      "reason_mode": "detailed",
+      "judgement_span": "3時間以上",
+      "error_span": "3時間以上",
+      "reason_mode": "brief",
       "covered_by": [
         "s19"
       ]
@@ -296,9 +296,9 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "3時間以上　無線電話による通信及びデジタル選択呼出装置による通信　標識信号",
-      "error_span": "3時間以上　無線電話による通信及びデジタル選択呼出装置による通信　標識信号",
-      "reason_mode": "detailed",
+      "judgement_span": "標識信号",
+      "error_span": "標識信号",
+      "reason_mode": "brief",
       "covered_by": [
         "s20"
       ]
@@ -306,9 +306,9 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "6時間以上　無線電話による通信　位置情報",
-      "error_span": "6時間以上　無線電話による通信　位置情報",
-      "reason_mode": "detailed",
+      "judgement_span": "無線電話による通信　位置情報",
+      "error_span": "無線電話による通信　位置情報",
+      "reason_mode": "brief",
       "covered_by": [
         "s21"
       ]
@@ -385,6 +385,28 @@
       "literal": "［C］",
       "meaning": "空欄のラベル",
       "reading": "空欄シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s17",
+      "kind": "table",
+      "title": "無線設備の補助電源",
+      "rows": [
+        [
+          "所定の非常電源なし",
+          "6時間以上"
+        ],
+        [
+          "所定の非常電源あり",
+          "1時間以上"
+        ],
+        [
+          "対象",
+          "無線電話、選択呼出し、位置等の入力"
+        ]
+      ],
+      "caption": "必要な機器を同時に動かす"
     }
   ]
 }

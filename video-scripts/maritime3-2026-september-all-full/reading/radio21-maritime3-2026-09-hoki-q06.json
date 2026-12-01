@@ -107,7 +107,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、2番。受信者が筆記できる程度の速度です。",
+      "say": "正解は2番です。受信者が書き取れる速さで送ります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "遭難、緊急、安全通信の通報は、受信者が内容を確実に記録できる程度の速度で送信することが求められるため、規定の趣旨と文言に合う。",
+      "say": "2番の「受信者が筆記できる程度」が規定です。遭難などの通報には位置や状況が含まれます。受ける側が聞きながら正確に書き取れる速さにします。",
       "transform_codes": [
         "format"
       ],
@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、無線電話の通報速度は固定的な毎分50字以下として定めるのではなく、受信側の確実な受信能力を踏まえて調整するため、この定量基準には該当しない。",
+      "say": "1番の「1分に50字まで」という固定の上限は、この通報の基準ではありません。相手が実際に書ける速さで考えます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -133,7 +133,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、受信者の技能に応じるとしても、できる限り速い、ことを優先すると記録の確実性を損ない得る。規定は速度最大化ではなく筆記可能性を基準とする。",
+      "say": "3番の「技量に応じてなるべく速く」は違います。聞く技量があっても、同じ速さで書けるとは限りません。",
       "transform_codes": [
         "format"
       ],
@@ -143,7 +143,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、誤り防止への配慮だけでは、受信者が実際に筆記できる速度という具体的基準を満たさないため、規定された表現には該当しない。",
+      "say": "4番の「間違わない範囲でなるべく速く」も違います。聞き間違いを避けるだけでなく、筆記に追いつける速さにします。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -151,7 +151,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "通報速度の基準は、受信者が内容を筆記できることです。",
+      "say": "無線電話で通報を送る速さは、受信者が筆記できるかで決めます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -160,9 +160,9 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "原則として、1分間に50字を超えない速度",
-      "error_span": "原則として、1分間に50字を超えない速度",
-      "reason_mode": "detailed",
+      "judgement_span": "1分間に50字",
+      "error_span": "1分間に50字",
+      "reason_mode": "brief",
       "covered_by": [
         "s10"
       ]
@@ -180,9 +180,9 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "受信者の技量に応じたできる限り速い速度",
-      "error_span": "受信者の技量に応じたできる限り速い速度",
-      "reason_mode": "detailed",
+      "judgement_span": "技量に応じたできる限り速い速度",
+      "error_span": "技量に応じたできる限り速い速度",
+      "reason_mode": "brief",
       "covered_by": [
         "s11"
       ]
@@ -192,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "誤りを生ずるおそれがないできる限り速い速度",
       "error_span": "誤りを生ずるおそれがないできる限り速い速度",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s12"
       ]
@@ -210,5 +210,6 @@
       "meaning": "式・表記の記号",
       "reading": "、"
     }
-  ]
+  ],
+  "visuals": []
 }

@@ -152,7 +152,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、1番。空欄エー、シー割るエフ。空欄ビー、ラムダ割るかっこ、2パイ、かっこ閉じ。空欄シー、シーイー割るかっこ、2パイエフ、かっこ閉じです。",
+      "say": "正解は1番です。波長を出し、アンテナの実効高から電圧を求めます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -160,7 +160,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ラムダイコールシー割るエフ、1割る4波長垂直接地形アンテナの実効高はエル、添字イー、イコールラムダ割るかっこ、2パイ、かっこ閉じ、したがってブイイコールイーエル、添字イー、イコールイーラムダ割るかっこ、2パイ、かっこ閉じイコールシーイー割るかっこ、2パイエフ、かっこ閉じ、単位はボルト、となり、すべて一致する。",
+      "say": "1番の「シー割るエフ」が波長です。シーは電波の速さ、エフは1秒あたりの波の回数です。アンテナの実効高は、受信の働きを長さに換算した量です。このアンテナでは波長を2パイで割ります。電圧は、1メートルあたりの電圧である電界イーに実効高をかけます。式をまとめると、分子がシーとイー、分母が2パイとエフです。",
       "transform_codes": [
         "formula",
         "label",
@@ -172,7 +172,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ラムダイコールシー割るエフは正しいが、実効高をラムダ割るパイとしており、さらにブイイコールイーエル、添字イー、から得られる電圧の式にもならない。",
+      "say": "2番の「波長をパイで割る」は実効高を2倍に見積もっています。分母は2パイです。",
       "transform_codes": [
         "formula",
         "label"
@@ -183,7 +183,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ビーとシーは整合するが、波長は速度を周波数で除したシー割るエフ、単位はメートル、であり、エーのエフ割るシーは次元も波長にならない。",
+      "say": "3番の「エフ割るシー」は波長の逆数です。長さの単位にするには速さを周波数で割ります。",
       "transform_codes": [
         "formula",
         "label",
@@ -195,7 +195,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、波長、実効高、誘起電圧のいずれの式も正しくない。特にエフ割るシーは波長の式ではない。",
+      "say": "4番の「エフ割るシー」と「波長割るパイ」が違います。電圧は正しい波長と実効高を順に求めて出します。",
       "transform_codes": [
         "formula",
         "label"
@@ -206,7 +206,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "誘起電圧は受信点の電界強度にアンテナの実効高をかけて求めます。",
+      "say": "ボルト毎メートルにメートルをかけると、アンテナに生じる電圧になります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -225,9 +225,9 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "c/f　λ/π　fE/(2πc)",
-      "error_span": "c/f　λ/π　fE/(2πc)",
-      "reason_mode": "detailed",
+      "judgement_span": "λ/π",
+      "error_span": "λ/π",
+      "reason_mode": "brief",
       "covered_by": [
         "s13"
       ]
@@ -235,9 +235,9 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "f/c　λ/(2π)　cE/(2πf)",
-      "error_span": "f/c　λ/(2π)　cE/(2πf)",
-      "reason_mode": "detailed",
+      "judgement_span": "f/c",
+      "error_span": "f/c",
+      "reason_mode": "brief",
       "covered_by": [
         "s14"
       ]
@@ -398,6 +398,35 @@
       "literal": "［C］",
       "meaning": "空欄のラベル",
       "reading": "空欄シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s12",
+      "kind": "calc",
+      "title": "受信アンテナに生じる電圧",
+      "rows": [
+        [
+          "波長",
+          "λ = c ÷ f [m]"
+        ],
+        [
+          "実効高",
+          "lₑ = λ ÷ (2π) [m]"
+        ],
+        [
+          "誘起電圧",
+          "V = E × lₑ = cE ÷ (2πf) [V]"
+        ]
+      ],
+      "caption": "実効高と電界をかける",
+      "progressive": true,
+      "pinned_numbers": [
+        "電波の速度 c [m/s]",
+        "周波数 f [Hz]",
+        "電界強度 E [V/m]",
+        "1/4波長の垂直接地形"
+      ]
     }
   ]
 }

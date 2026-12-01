@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、4番。空欄エー、定在波は生じない。空欄ビー、1です。",
+      "say": "正解は4番です。定在波は生じず、電圧定在波比は1です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "整合時は反射係数が0で定在波は生じない。ブイエスダブリューアールイコールかっこ、1プラス、大文字のガンマ、かっこ閉じ割るかっこ、1マイナス、大文字のガンマ、かっこ閉じに、大文字のガンマ、イコール0を代入すると1となる。",
+      "say": "4番の「定在波は生じない」が正しいです。電気の伝わり方を表すインピーダンスをそろえると、波がアンテナから戻りません。行く波と戻る波が重ならず、位置による電圧の山と谷ができません。最大の電圧と最小の電圧は同じです。同じ値どうしを割るので、電圧定在波比は「1」です。",
       "transform_codes": [
         "formula",
         "label"
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、整合時には反射波がないため定在波は生じず、またブイエスダブリューアールの最小値は0ではなく1である。",
+      "say": "1番の「定在波ができ、比がゼロ」は両方が違います。反射はゼロですが、最大電圧と最小電圧の比は1です。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ブイエスダブリューアールイコール1は正しいが、整合時には反射波がないため定在波が生じるというエーが誤りである。",
+      "say": "2番の「定在波が生じる」が違います。整合していれば、重なり合う戻りの波がありません。",
       "transform_codes": [
         "formula",
         "label"
@@ -168,7 +168,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、エーは正しいが、ブイエスダブリューアールイコールブイエムエーエックス割るブイエムアイエヌであり、整合時にはブイエムエーエックスイコールブイエムアイエヌなので値は1であって0ではない。",
+      "say": "3番の「比はゼロ」が違います。ゼロは反射の大きさを表す値です。電圧の最大と最小の比は1です。",
       "transform_codes": [
         "formula",
         "label"
@@ -179,7 +179,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "整合して反射がなくなると、給電線に定在波が生じず、電圧定在波比は1になります。",
+      "say": "整合時にゼロなのは反射です。電圧定在波比は1になります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -190,7 +190,7 @@
       "verdict": "incorrect",
       "judgement_span": "定在波が生じる　0",
       "error_span": "定在波が生じる　0",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s12"
       ]
@@ -198,9 +198,9 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "定在波が生じる　1",
-      "error_span": "定在波が生じる　1",
-      "reason_mode": "detailed",
+      "judgement_span": "定在波が生じる",
+      "error_span": "定在波が生じる",
+      "reason_mode": "brief",
       "covered_by": [
         "s13"
       ]
@@ -210,7 +210,7 @@
       "verdict": "incorrect",
       "judgement_span": "定在波は生じない　0",
       "error_span": "定在波は生じない　0",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s14"
       ]
@@ -301,6 +301,34 @@
       "literal": "［B］",
       "meaning": "空欄のラベル",
       "reading": "空欄ビー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "calc",
+      "title": "送信アンテナとの整合",
+      "rows": [
+        [
+          "反射係数",
+          "0"
+        ],
+        [
+          "線上の電圧",
+          "最大値と最小値が等しい"
+        ],
+        [
+          "電圧定在波比",
+          "最大値 ÷ 最小値 = 1"
+        ]
+      ],
+      "caption": "無損失・整合時には定在波がない",
+      "progressive": true,
+      "pinned_numbers": [
+        "給電線は無損失",
+        "両端が整合",
+        "反射係数0"
+      ]
     }
   ]
 }

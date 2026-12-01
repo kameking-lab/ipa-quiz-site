@@ -286,7 +286,7 @@
       "id": "s20",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、アは2番、遭難通信。イは4番、その通信が自局に関係のないことを確認。ウは6番、少なくとも3分間。エは7番、終了した。オは9番、速やかに、かつ、確実にです。",
+      "say": "正解は、アは2番、イは4番、ウは6番、エは7番、オは9番です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -294,7 +294,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ア。提供された電波法第67条第1項の直接引用は、緊急通信を、遭難通信に次ぐ優先順位、で取り扱うと定めており、候補2が文言どおり適合する。",
+      "say": "アは2番「遭難通信」です。緊急通信の順位は、人命の危険を知らせる遭難通信の次です。",
       "transform_codes": [
         "format"
       ],
@@ -304,7 +304,7 @@
       "id": "s22",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "イ。電波法第67条第2項と第68条第2項の直接引用はいずれも、その通信が自局に関係のないことを確認するまで、と定めており、両方の空欄イに候補4が適合する。",
+      "say": "イは4番「自局に関係がないと確認」です。緊急や安全の通報を受けたときは、原則としてそれを確かめるまで受け続けます。",
       "transform_codes": [
         "label"
       ],
@@ -314,7 +314,7 @@
       "id": "s23",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ウ。電波法第67条第2項の括弧書きは、総務省令で定める場合の受信時間を、少なくとも三分間、としており、候補6が適合する。",
+      "say": "ウは6番「少なくとも3分間」です。モールス無線電信や無線電話の緊急信号に適用される受信時間です。",
       "transform_codes": [
         "format"
       ],
@@ -324,7 +324,7 @@
       "id": "s24",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "エ。提供された無線局運用規則第93条第2項の直接引用は、緊急通信が行われないか又は緊急通信が終了したこと、を確認すると定めており、候補7が適合する。",
+      "say": "エは7番「終了した」です。通信を再開する前に、緊急通信が行われないか、終わったかを確かめます。",
       "transform_codes": [
         "format"
       ],
@@ -334,7 +334,7 @@
       "id": "s25",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "オ。提供された電波法第68条第1項の直接引用は、安全通信を、速やかに、かつ、確実に、取り扱うと定めており、候補9が適合する。",
+      "say": "オは9番「速やかに、かつ、確実に」です。安全に関する情報を遅らせず、誤りのないよう取り扱います。",
       "transform_codes": [
         "format"
       ],
@@ -344,7 +344,7 @@
       "id": "s26",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "緊急通信の優先順位と聴き続ける条件、安全通信を取り扱う義務を分けて覚えましょう。",
+      "say": "遭難と緊急の順位を覚え、受信をいつまで続けるかにも注目します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -362,7 +362,8 @@
         "s23",
         "s24",
         "s25"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "2",
@@ -372,6 +373,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s21"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "ア",
+          "judgement_span": "遭難通信",
+          "covered_by": [
+            "s21"
+          ]
+        }
       ]
     },
     {
@@ -386,7 +396,8 @@
         "s23",
         "s24",
         "s25"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "4",
@@ -396,6 +407,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s22"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "イ",
+          "judgement_span": "その通信が自局に関係のないことを確認",
+          "covered_by": [
+            "s22"
+          ]
+        }
       ]
     },
     {
@@ -410,7 +430,8 @@
         "s23",
         "s24",
         "s25"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "6",
@@ -420,6 +441,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s23"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "ウ",
+          "judgement_span": "少なくとも3分間",
+          "covered_by": [
+            "s23"
+          ]
+        }
       ]
     },
     {
@@ -430,6 +460,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s24"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "エ",
+          "judgement_span": "終了した",
+          "covered_by": [
+            "s24"
+          ]
+        }
       ]
     },
     {
@@ -444,7 +483,8 @@
         "s23",
         "s24",
         "s25"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "9",
@@ -454,6 +494,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s25"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "オ",
+          "judgement_span": "速やかに、かつ、確実に",
+          "covered_by": [
+            "s25"
+          ]
+        }
       ]
     },
     {
@@ -468,7 +517,8 @@
         "s23",
         "s24",
         "s25"
-      ]
+      ],
+      "slot_judgements": []
     }
   ],
   "evidence": [
@@ -532,6 +582,32 @@
       "literal": "［オ］",
       "meaning": "空欄のラベル",
       "reading": "空欄オ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s26",
+      "kind": "table",
+      "title": "緊急通信と安全通信",
+      "rows": [
+        [
+          "優先順位",
+          "遭難通信の次に緊急通信"
+        ],
+        [
+          "受信を続ける原則",
+          "自局に関係がないと確認するまで"
+        ],
+        [
+          "所定の緊急信号",
+          "少なくとも3分間受信"
+        ],
+        [
+          "安全通信",
+          "速やかに、かつ確実に扱う"
+        ]
+      ],
+      "caption": "緊急通信の終了を確認して再開する"
     }
   ]
 }

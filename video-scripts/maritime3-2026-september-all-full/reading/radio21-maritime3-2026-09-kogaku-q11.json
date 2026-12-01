@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、4番。空欄エー、0.4ボルト。空欄ビー、2500ヘルツです。",
+      "say": "正解は4番です。最大値は0.4ボルト、周波数は2500ヘルツです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -172,7 +172,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "最大値は2目盛りかける0.2ボルト毎目盛りイコール0.4ボルト。周期は4目盛りかける0.1ミリ秒毎目盛りイコール0.4ミリ秒イコール4.0かける10のマイナス4乗、単位は秒、なので、エフイコール1割るティーイコール2500ヘルツとなる。",
+      "say": "4番の「0.4ボルトと2500ヘルツ」を順に求めます。縦は1目盛りが0.2ボルトです。ゼロ線から山までは2目盛りなので、最大は0.4ボルトです。横は1目盛りが0.1ミリ秒です。山から次の山までは4目盛りで、周期は0.4ミリ秒です。これは0.0004秒です。1秒をこの周期で割ると、2500回になります。",
       "transform_codes": [
         "formula",
         "label",
@@ -184,7 +184,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、波形の最大値は0ボルト線から約2目盛りなので2かける0.2イコール0.4ボルトであり、周期も約4目盛りから4かける0.1イコール0.4ミリ秒、周波数は1割る0.0004イコール2500ヘルツとなるため、両方とも誤りである。",
+      "say": "1番の「0.2ボルトと1250ヘルツ」は両方が違います。縦は1目盛りでなく2目盛りです。横も山から次の山までを数え、4目盛りです。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -195,7 +195,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、周波数2,500ヘルツは正しいが、最大値は約2目盛りかける0.2ボルト毎目盛りイコール0.4ボルトであり、0.2ボルトではない。",
+      "say": "2番の「0.2ボルト」は、縦の1目盛りの値です。山は2目盛り上です。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -206,7 +206,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、最大値0.4ボルトは正しいが、1周期は約4目盛りであり、周期ティーイコール4かける0.1ミリ秒イコール0.4ミリ秒、エフイコール1割るティーイコール2500ヘルツなので周波数が誤りである。",
+      "say": "3番の「1250ヘルツ」では周波数が半分です。0.4ミリ秒の周期を秒に直し、逆数を取ります。",
       "transform_codes": [
         "formula",
         "label",
@@ -218,7 +218,7 @@
       "id": "s18",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "縦の目盛りから最大値を、横の目盛りから周期を取り、周期の逆数を求めます。",
+      "say": "縦の目盛りで電圧を読み、横の周期を秒に直して周波数を求めます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -229,7 +229,7 @@
       "verdict": "incorrect",
       "judgement_span": "0.2〔V〕　1,250〔Hz〕",
       "error_span": "0.2〔V〕　1,250〔Hz〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s15"
       ]
@@ -237,9 +237,9 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "0.2〔V〕　2,500〔Hz〕",
-      "error_span": "0.2〔V〕　2,500〔Hz〕",
-      "reason_mode": "detailed",
+      "judgement_span": "0.2〔V〕",
+      "error_span": "0.2〔V〕",
+      "reason_mode": "brief",
       "covered_by": [
         "s16"
       ]
@@ -247,9 +247,9 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "0.4〔V〕　1,250〔Hz〕",
-      "error_span": "0.4〔V〕　1,250〔Hz〕",
-      "reason_mode": "detailed",
+      "judgement_span": "1,250〔Hz〕",
+      "error_span": "1,250〔Hz〕",
+      "reason_mode": "brief",
       "covered_by": [
         "s17"
       ]
@@ -370,5 +370,37 @@
       "meaning": "空欄のラベル",
       "reading": "空欄ビー"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s14",
+      "kind": "calc",
+      "title": "波形から最大値と周波数を求める",
+      "rows": [
+        [
+          "最大値",
+          "2 × 0.2 = 0.4 V"
+        ],
+        [
+          "周期",
+          "4 × 0.1 = 0.4 ms = 0.0004 s"
+        ],
+        [
+          "周波数",
+          "1 ÷ 0.0004 = 2500 Hz"
+        ]
+      ],
+      "caption": "周期は山から次の山まで",
+      "progressive": true,
+      "pinned_numbers": [
+        "垂直軸 0.2 V/div",
+        "水平軸 0.1 ms/div",
+        "山まで2 div",
+        "周期4 div"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/refs/heads/cx/rev34-20261201/video-scripts/maritime3-2026-september-all-full/figures/kogaku-q11.png"
   ]
 }

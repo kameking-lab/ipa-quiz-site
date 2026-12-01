@@ -105,7 +105,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、1番。感度とは、どの程度まで強い電波を受信することができるかを表す能力をいうという選択肢です。",
+      "say": "正解は1番です。感度は、どれだけ弱い信号まで受信できるかを表します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -113,7 +113,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "誤り。感度は、受信機がどの程度弱い信号まで所要の出力又は品質で受信できるかを表す性能であり、強い電波を受信できる限度の説明ではない。設問は誤っているものを選ぶため、この選択肢が正答。",
+      "say": "1番の「どの程度まで強い電波を受信」は誤りです。感度が良い受信機は、届く電波が弱くても、必要な品質で情報を取り出せます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -121,7 +121,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、元の信号波形又は情報を出力側でどの程度忠実に再現できるかという説明であり、忠実度の説明として整合する。",
+      "say": "2番の「どの程度元の信号を再現できるか」は忠実度です。受信後の音などが、元の音などにどれだけ近いかを見ます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -129,7 +129,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、一定入力に対して、時間が経過しても再調整なしに一定の受信状態、出力を維持する能力を述べており、安定度の説明として整合する。",
+      "say": "3番の「再調整せずに一定の出力を続ける」は安定度です。同じ信号が入ったとき、受信の状態が時間がたっても変わらないかを見ます。",
       "transform_codes": [
         "format"
       ],
@@ -139,7 +139,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、希望信号を近接する他の信号から分離して受信する能力を述べており、選択度の説明として整合する。",
+      "say": "4番の「多くの電波から希望の電波を分ける」は選択度です。近い周波数の別の信号をどれだけ除けるかが関わります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -147,7 +147,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "感度は弱い信号をどこまで受信できるかという指標です。",
+      "say": "弱い信号を拾う、元に近く再現する、安定して受ける、他を分けるという別の性能です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -156,8 +156,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "感度とは、どの程度まで強い電波を受信することができるかを表す能力をいう。",
-      "error_span": "感度とは、どの程度まで強い電波を受信することができるかを表す能力をいう。",
+      "judgement_span": "どの程度まで強い電波",
+      "error_span": "どの程度まで強い電波",
       "reason_mode": "detailed",
       "covered_by": [
         "s09"
@@ -166,9 +166,9 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "忠実度とは、受信した信号波を受信機の出力側で、どの程度元の信号に再現できるかを表す能力をいう。",
+      "judgement_span": "どの程度元の信号に再現",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s10"
       ]
@@ -176,9 +176,9 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "安定度とは、周波数及び強さが一定の信号を受信したとき、再調整を行わずに、一定の出力を出し続けられるかを表す能力をいう。",
+      "judgement_span": "再調整を行わずに、一定の出力",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s11"
       ]
@@ -186,9 +186,9 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "選択度とは、受信しようとする電波を多数の電波から分離して、混信を受けないで受信することができるかを表す能力をいう。",
+      "judgement_span": "多数の電波から分離",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s12"
       ]
@@ -199,6 +199,43 @@
       "literal": "・",
       "meaning": "式・表記の記号",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "term_list",
+      "title": "受信機の性能",
+      "rows": [
+        [
+          "感度",
+          "弱い電波まで受信"
+        ],
+        [
+          "忠実度",
+          "元の信号を再現"
+        ],
+        [
+          "安定度",
+          "再調整なしで出力を維持"
+        ],
+        [
+          "選択度",
+          "希望の電波を分離"
+        ]
+      ],
+      "caption": "何を比べる性能かで判断",
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2,
+        "s12": 3
+      }
     }
   ]
 }

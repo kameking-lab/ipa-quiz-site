@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、2番。空欄エー、ティーディーエムエー。空欄ビー、シーディーエムエーです。",
+      "say": "正解は2番です。時間で分ける方式と、符号で分ける方式です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "時間スロットを各局に割り当てる方式はティーディーエムエー、固有の符号を用いて多局の信号を識別、抽出する方式はシーディーエムエーであり、両記述に一致する。",
+      "say": "2番の「ティーディーエムエー」は、送る順番を時間で分ける方式です。受信側も、割り当てられた時間の信号を取り出します。「シーディーエムエー」では、信号に割り当てた符号を使います。受信側は同じ符号で必要な信号を分けます。",
       "transform_codes": [
         "format",
         "label"
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、時間位置を分割するエーはティーディーエムエーで正しいが、特定の符号で信号を分離するビーはエフディーエムエーではなくシーディーエムエーである。エフディーエムエーは周波数帯域を分割して割り当てる方式。",
+      "say": "1番の「エフディーエムエー」は周波数を分ける方式です。後半が説明する符号を使う方式とは違います。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、エーは周波数の分割ではなく時間の分割を説明しているためエフディーエムエーではない。ビーも時間スロットではなく符号による分離を説明しているためティーディーエムエーではない。",
+      "say": "3番の「エフディーエムエー、ティーディーエムエー」では両方が合いません。前半は時間で分け、後半は符号で分けます。",
       "transform_codes": [
         "label"
       ],
@@ -167,7 +167,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ビーは符号分割であるためシーディーエムエーで正しいが、エーは時間分割方式でありエフディーエムエーではなくティーディーエムエーである。",
+      "say": "4番の前半の「エフディーエムエー」が違います。前半の決め手は、割り当てられた時間に送ることです。",
       "transform_codes": [
         "label"
       ],
@@ -177,7 +177,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "時間、符号、周波数のどれで回線を分ける方式かに注目しましょう。",
+      "say": "時間、周波数、符号のどれで同じ通信設備を分けて使うかに注目します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -186,9 +186,9 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "TDMA　FDMA",
-      "error_span": "TDMA　FDMA",
-      "reason_mode": "detailed",
+      "judgement_span": "FDMA",
+      "error_span": "FDMA",
+      "reason_mode": "brief",
       "covered_by": [
         "s12"
       ]
@@ -208,7 +208,7 @@
       "verdict": "incorrect",
       "judgement_span": "FDMA　TDMA",
       "error_span": "FDMA　TDMA",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s13"
       ]
@@ -216,9 +216,9 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "FDMA　CDMA",
-      "error_span": "FDMA　CDMA",
-      "reason_mode": "detailed",
+      "judgement_span": "FDMA",
+      "error_span": "FDMA",
+      "reason_mode": "brief",
       "covered_by": [
         "s14"
       ]
@@ -274,6 +274,28 @@
       "literal": "［B］",
       "meaning": "空欄のラベル",
       "reading": "空欄ビー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "compare",
+      "title": "多元接続で分けるもの",
+      "rows": [
+        [
+          "TDMA",
+          "時間"
+        ],
+        [
+          "FDMA",
+          "周波数"
+        ],
+        [
+          "CDMA",
+          "符号"
+        ]
+      ],
+      "caption": "複数の局が通信設備を共用"
     }
   ]
 }

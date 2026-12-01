@@ -161,7 +161,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、2番。空欄エー、かっこ、ブイ、添字オー、マイナスブイ、添字エル、かっこ閉じ割るブイ、添字エル。空欄ビー、小さいという選択肢です。",
+      "say": "正解は2番です。電圧が下がった分を、定格負荷をつないだときの電圧で割ります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -169,7 +169,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "デルタイコール、かっこ、ブイ、添字0、マイナスブイ、添字エル、かっこ閉じ割るブイ、添字エル、かける100パーセントであり、負荷接続時の電圧低下が小さい電源ほど安定しているため、デルタは小さいほうがよい。",
+      "say": "2番の「無負荷と定格負荷の電圧の差を、定格負荷の電圧で割る」が正しいです。負荷は、電源につないで電気を使う物です。ブイオーはつながないとき、ブイエルは定格の負荷をつないだときの電圧です。差をブイエルで割って100をかけます。値が小さいほど、負荷で電圧が変わりにくいです。",
       "transform_codes": [
         "formula",
         "label",
@@ -181,7 +181,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、式は無負荷電圧と定格負荷時電圧との差を定格負荷時電圧で除すため正しいが、電圧変動率は小さいほど負荷による電圧変化が少なく、ビーが誤りである。",
+      "say": "1番の「大きいほうがよい」は逆です。負荷をつないでも電圧を保てる電源ほど、変動率は小さくなります。",
       "transform_codes": [
         "label"
       ],
@@ -191,7 +191,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、電圧変動率の比が逆数になっており、さらに性能上望ましい大小関係も誤っている。",
+      "say": "3番の「ブイエルを電圧差で割る」は分母と分子が逆です。変動が少ないときに値が大きくなってしまいます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -199,7 +199,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ビーの、小さい、は性能評価として正しいが、エーは電圧変動率の正しい比の逆数である。",
+      "say": "4番の「ブイエルを電圧差で割る」も逆です。差がゼロに近づくとき、変動率もゼロへ近づく形にします。",
       "transform_codes": [
         "label"
       ],
@@ -209,7 +209,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "電圧の差を、基準となる定格負荷時の電圧で割って百分率にします。",
+      "say": "変動率は、電圧の変わった分を定格負荷時の電圧と比べた割合です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -218,9 +218,9 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "(Vₒ－Vₗ)／Vₗ　大きい",
-      "error_span": "(Vₒ－Vₗ)／Vₗ　大きい",
-      "reason_mode": "detailed",
+      "judgement_span": "大きい",
+      "error_span": "大きい",
+      "reason_mode": "brief",
       "covered_by": [
         "s14"
       ]
@@ -238,8 +238,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "Vₗ／(Vₒ－Vₗ)　大きい",
-      "error_span": "Vₗ／(Vₒ－Vₗ)　大きい",
+      "judgement_span": "Vₗ／(Vₒ－Vₗ)",
+      "error_span": "Vₗ／(Vₒ－Vₗ)",
       "reason_mode": "brief",
       "covered_by": [
         "s15"
@@ -248,8 +248,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "Vₗ／(Vₒ－Vₗ)　小さい",
-      "error_span": "Vₗ／(Vₒ－Vₗ)　小さい",
+      "judgement_span": "Vₗ／(Vₒ－Vₗ)",
+      "error_span": "Vₗ／(Vₒ－Vₗ)",
       "reason_mode": "brief",
       "covered_by": [
         "s16"
@@ -360,5 +360,35 @@
       "meaning": "空欄のラベル",
       "reading": "空欄ビー"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s13",
+      "kind": "calc",
+      "title": "直流電源の電圧変動率",
+      "rows": [
+        [
+          "電圧の差",
+          "Vₒ − Vₗ"
+        ],
+        [
+          "割合",
+          "(Vₒ − Vₗ) ÷ Vₗ"
+        ],
+        [
+          "百分率",
+          "割合 × 100 [%]"
+        ]
+      ],
+      "caption": "小さいほど電圧が安定",
+      "progressive": true,
+      "pinned_numbers": [
+        "無負荷電圧 Vₒ [V]",
+        "定格負荷時の電圧 Vₗ [V]"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/refs/heads/cx/rev34-20261201/video-scripts/maritime3-2026-september-all-full/figures/kogaku-q07.png"
   ]
 }

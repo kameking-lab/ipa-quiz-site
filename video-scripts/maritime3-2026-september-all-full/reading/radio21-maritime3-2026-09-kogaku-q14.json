@@ -297,7 +297,7 @@
       "id": "s21",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、アは6番、平行に。イは2番、エーに比例。ウは3番、エヌに比例。エは9番、ラムダに反比例。オは10番、8字形です。",
+      "say": "正解は、アは6番、イは2番、ウは3番、エは9番、オは10番です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -305,7 +305,7 @@
       "id": "s22",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ア。小形ループの誘起電圧は、ループ面を貫く磁束が最大となるとき最大になる。平面波では磁界が進行方向に直角なので、磁界を枠面の法線方向に向けるには、電波の進行方向を枠面と平行にする必要がある。",
+      "say": "アの「最大になる進行方向」は、6番の「枠面と平行」です。波の磁界は進行方向と直角です。波が枠の面に沿って進む向きでは、磁界が枠の面を強く貫きます。",
       "transform_codes": [],
       "choice_label": "6"
     },
@@ -313,7 +313,7 @@
       "id": "s23",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "イ。一様な磁界中の小形エヌ巻きループでは磁束鎖交数がエヌ大文字のファイイコールエヌミューエイチエー であり、誘起電圧の最大値は 、イー、エムエーエックスイコールオメガミューエイチエヌエー となるため、他の条件が同じなら面積エー、単位は平方メートル、に比例する。",
+      "say": "イは2番の「面積エーに比例」です。枠の面積が広いほど、同じ磁界でも枠を通る磁束が増えます。磁束とは面を貫く磁界の量のことです。",
       "transform_codes": [
         "formula",
         "label",
@@ -325,7 +325,7 @@
       "id": "s24",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ウ。各巻きに同じ磁束が鎖交し、直列に加わる誘起電圧は 、イー、エムエーエックスイコールオメガミューエイチエヌエー となるため、巻数エヌに比例する。",
+      "say": "ウは3番の「巻数エヌに比例」です。同じ変化を受ける巻きが増え、それぞれで生じる電圧が加わります。",
       "transform_codes": [
         "formula",
         "label"
@@ -336,7 +336,7 @@
       "id": "s25",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "エ。イー、エムエーエックスイコールオメガミューエイチエヌエー であり、オメガイコール2パイエフイコール2パイシー割るラムダなので、電界、磁界強度、エー、エヌが同じなら 、イー、エムエーエックスイコールかっこ、2パイシー割るラムダ、かっこ閉じミューエイチエヌエー となり、波長ラムダ、単位はメートル、に反比例する。",
+      "say": "エは9番の「波長ラムダに反比例」です。波長が短いほど周波数が高く、磁界は速く変化します。変化が速いほど、大きな電圧が生じます。",
       "transform_codes": [
         "format",
         "formula",
@@ -349,7 +349,7 @@
       "id": "s26",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "オ。垂直面内の小形ループは、水平面内では枠面に平行な方向で最大、枠面の法線方向で零となるため、水平面内指向性は二つの主ローブを持つ 8 字形である。",
+      "say": "オの「水平面内の指向性」は、10番の「8の字形」です。枠面に沿う両方向で強く、枠面に直角の両方向では弱くなります。",
       "transform_codes": [],
       "choice_label": "10"
     },
@@ -357,7 +357,7 @@
       "id": "s27",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "小形ループでは、枠を貫く磁束とその変化が、誘起電圧や指向性を決めます。",
+      "say": "小形ループの電圧は、面積と巻数が大きいほど増え、波長が長いほど減ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -368,14 +368,15 @@
       "verdict": "incorrect",
       "judgement_span": "直角に",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s22",
         "s23",
         "s24",
         "s25",
         "s26"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "2",
@@ -385,6 +386,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s23"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "イ",
+          "judgement_span": "Aに比例",
+          "covered_by": [
+            "s23"
+          ]
+        }
       ]
     },
     {
@@ -395,6 +405,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s24"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "ウ",
+          "judgement_span": "Nに比例",
+          "covered_by": [
+            "s24"
+          ]
+        }
       ]
     },
     {
@@ -402,28 +421,30 @@
       "verdict": "incorrect",
       "judgement_span": "λに比例",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s22",
         "s23",
         "s24",
         "s25",
         "s26"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "全方向性",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s22",
         "s23",
         "s24",
         "s25",
         "s26"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "6",
@@ -433,6 +454,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s22"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "ア",
+          "judgement_span": "平行に",
+          "covered_by": [
+            "s22"
+          ]
+        }
       ]
     },
     {
@@ -440,28 +470,30 @@
       "verdict": "incorrect",
       "judgement_span": "Aに反比例",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s22",
         "s23",
         "s24",
         "s25",
         "s26"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "8",
       "verdict": "incorrect",
       "judgement_span": "Nに反比例",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s22",
         "s23",
         "s24",
         "s25",
         "s26"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "9",
@@ -471,6 +503,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s25"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "エ",
+          "judgement_span": "λに反比例",
+          "covered_by": [
+            "s25"
+          ]
+        }
       ]
     },
     {
@@ -481,6 +522,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s26"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "オ",
+          "judgement_span": "8字形",
+          "covered_by": [
+            "s26"
+          ]
+        }
       ]
     }
   ],
@@ -638,5 +688,45 @@
       "meaning": "空欄のラベル",
       "reading": "空欄オ"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s23",
+        "s24",
+        "s25",
+        "s26"
+      ],
+      "kind": "table",
+      "title": "小形ループアンテナの受信",
+      "rows": [
+        [
+          "面積 A",
+          "最大電圧はAに比例"
+        ],
+        [
+          "巻数 N",
+          "最大電圧はNに比例"
+        ],
+        [
+          "波長 λ",
+          "最大電圧はλに反比例"
+        ],
+        [
+          "水平指向性",
+          "8字形"
+        ]
+      ],
+      "caption": "電波が枠面と平行に進むとき最大",
+      "active": {
+        "s23": 0,
+        "s24": 1,
+        "s25": 2,
+        "s26": 3
+      }
+    }
+  ],
+  "imageUrls": [
+    "https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/refs/heads/cx/rev34-20261201/video-scripts/maritime3-2026-september-all-full/figures/kogaku-q14.png"
   ]
 }

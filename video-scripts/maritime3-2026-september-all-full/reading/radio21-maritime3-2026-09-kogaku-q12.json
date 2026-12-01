@@ -274,7 +274,7 @@
       "id": "s19",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、アは6番、アイディーシー回路。イは2番、プレエンファシス回路。ウは3番、スケルチ。エは9番、スピーチクリッパ。オは10番、クラリファイアです。",
+      "say": "正解は、アは6番、イは2番、ウは3番、エは9番、オは10番です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -282,7 +282,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ア。アイディーシー回路は、エフエム送信機へ過大な音声入力が加わったときに変調信号を制限し、最大周波数偏移が過大になるのを防止する回路である。",
+      "say": "アの「周波数偏移が広がるのを防ぐ」は、6番のアイディーシー回路です。エフエムでは、音を周波数のずれの幅に変えます。大きすぎる音で、その幅が広がりすぎないようにします。",
       "transform_codes": [
         "label"
       ],
@@ -292,7 +292,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "イ。プレエンファシス回路は、エフエム送信側で音声信号の高域成分をあらかじめ強調し、受信側のディエンファシスと組み合わせて高域の信号対雑音比を改善する。",
+      "say": "イの「送信側で音声の高い部分を強める」は、2番のプレエンファシスです。受信したあとでその強調を戻すと、高域の雑音も小さくなります。",
       "transform_codes": [
         "label"
       ],
@@ -302,7 +302,7 @@
       "id": "s22",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ウ。スケルチは、エフエム受信入力が無い場合又は非常に弱い場合に増大する復調雑音を検出し、低周波出力を遮断して雑音を消去する。",
+      "say": "ウの「信号がないか弱いときの雑音を消す」は、3番のスケルチです。受信機から聞こえるザーッという音を、音の出口を閉じて止めます。",
       "transform_codes": [
         "label"
       ],
@@ -312,7 +312,7 @@
       "id": "s23",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "エ。スピーチクリッパは、エスエスビー送信機の音声信号の過大なピークを切り抑え、過変調や送信出力の過大なピークを防止する。",
+      "say": "エの「音声のピークを抑えて過変調を防ぐ」は、9番のスピーチクリッパです。音声信号の大きな山を切り、変調がかかりすぎるのを抑えます。",
       "transform_codes": [
         "label"
       ],
@@ -322,7 +322,7 @@
       "id": "s24",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "オ。クラリファイアは、エスエスビー受信時に局部発振周波数を微調整し、相手局との周波数ずれを補正して音声を明瞭に復調する。",
+      "say": "オの「受信機内の発振周波数を微調整」は、10番のクラリファイアです。受信する側で小さなずれを直し、声を聞き取りやすくします。",
       "transform_codes": [
         "label"
       ],
@@ -332,7 +332,7 @@
       "id": "s25",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "エスティーシー回路は受信機の時間感度制御に用い、送信音声によるエフエム周波数偏移の過大化を直接制限しないため該当しない。",
+      "say": "1番の「エスティーシー回路」は、時間に応じて受信機の感度を変える回路です。音声のピークや送信周波数のずれを制限するものではありません。",
       "transform_codes": [
         "label"
       ],
@@ -342,7 +342,7 @@
       "id": "s26",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "アッテネータは信号レベルを所定量だけ減衰させる回路であるが、エフエム送信機で過大音声時の偏移を規定範囲に制限する専用回路名ではない。",
+      "say": "4番の「アッテネータ」は信号を弱める部品です。エフエムで周波数のずれの上限を抑える専用回路の名前とは違います。",
       "transform_codes": [
         "label"
       ],
@@ -352,7 +352,7 @@
       "id": "s27",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "サーキュレータは高周波信号を端子間で一方向に導く非可逆回路であり、音声入力又は周波数偏移を制限しない。",
+      "say": "5番の「サーキュレータ」は、高周波の信号を決まった向きへ回す部品です。音声の高い音や大きな音を調整する部品ではありません。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -360,7 +360,7 @@
       "id": "s28",
       "role": "reason",
       "source_ref": "choices[7]",
-      "say": "ディエンファシス回路はエフエム受信側で高域を減衰させて元の周波数特性へ戻す回路であり、送信時の過大偏移防止には用いない。",
+      "say": "7番の「ディエンファシス」は、受信側で高い音の強調を戻します。送るときに高い音を強めるのはプレエンファシスです。",
       "transform_codes": [
         "label"
       ],
@@ -370,7 +370,7 @@
       "id": "s29",
       "role": "reason",
       "source_ref": "choices[8]",
-      "say": "ミキサは複数の周波数を混合して和、差周波数を得る周波数変換回路であり、音声振幅や最大偏移を制限しない。",
+      "say": "8番の「ミキサ」は周波数の異なる信号を混ぜ、足し引きした周波数を作ります。発振器そのものを微調整する名前ではありません。",
       "transform_codes": [
         "format"
       ],
@@ -380,7 +380,7 @@
       "id": "s30",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "送信で信号を整えるのか、受信で雑音や周波数のずれを抑えるのかに注目しましょう。",
+      "say": "送信前に音を整える回路と、受信後に聞き取りやすくする回路を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -391,10 +391,11 @@
       "verdict": "incorrect",
       "judgement_span": "STC回路",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s25"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "2",
@@ -404,6 +405,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s21"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "イ",
+          "judgement_span": "プレエンファシス回路",
+          "covered_by": [
+            "s21"
+          ]
+        }
       ]
     },
     {
@@ -414,6 +424,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s22"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "ウ",
+          "judgement_span": "スケルチ",
+          "covered_by": [
+            "s22"
+          ]
+        }
       ]
     },
     {
@@ -421,20 +440,22 @@
       "verdict": "incorrect",
       "judgement_span": "アッテネータ",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s26"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "サーキュレータ",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s27"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "6",
@@ -444,6 +465,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s20"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "ア",
+          "judgement_span": "IDC回路",
+          "covered_by": [
+            "s20"
+          ]
+        }
       ]
     },
     {
@@ -451,20 +481,22 @@
       "verdict": "incorrect",
       "judgement_span": "ディエンファシス回路",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s28"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "8",
       "verdict": "incorrect",
       "judgement_span": "ミキサ",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s29"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "9",
@@ -474,6 +506,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s23"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "エ",
+          "judgement_span": "スピーチクリッパ",
+          "covered_by": [
+            "s23"
+          ]
+        }
       ]
     },
     {
@@ -484,6 +525,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s24"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "オ",
+          "judgement_span": "クラリファイア",
+          "covered_by": [
+            "s24"
+          ]
+        }
       ]
     }
   ],
@@ -582,6 +632,60 @@
       "literal": "［オ］",
       "meaning": "空欄のラベル",
       "reading": "空欄オ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s20",
+        "s21",
+        "s22"
+      ],
+      "kind": "term_list",
+      "title": "FMの送受信回路",
+      "rows": [
+        [
+          "IDC",
+          "周波数のずれが広がりすぎるのを防ぐ"
+        ],
+        [
+          "プレエンファシス",
+          "送信時に高い音を強める"
+        ],
+        [
+          "スケルチ",
+          "受信が弱いときの雑音を止める"
+        ]
+      ],
+      "caption": "送信側と受信側を区別",
+      "active": {
+        "s20": 0,
+        "s21": 1,
+        "s22": 2
+      }
+    },
+    {
+      "after_segment": [
+        "s23",
+        "s24"
+      ],
+      "kind": "term_list",
+      "title": "SSBの送受信回路",
+      "rows": [
+        [
+          "スピーチクリッパ",
+          "送信前に音のピークを抑える"
+        ],
+        [
+          "クラリファイア",
+          "受信時に発振周波数を微調整"
+        ]
+      ],
+      "caption": "抑える量と調整する量が違う",
+      "active": {
+        "s23": 0,
+        "s24": 1
+      }
     }
   ]
 }

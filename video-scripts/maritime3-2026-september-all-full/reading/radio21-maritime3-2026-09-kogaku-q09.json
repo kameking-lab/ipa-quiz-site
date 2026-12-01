@@ -157,7 +157,7 @@
       "id": "s13",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、1番。空欄エー、回転放物面。空欄ビー、焦点。空欄シー、平面波です。",
+      "say": "正解は1番です。回転放物面の焦点に放射器を置くと、反射した波は平面波になります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -165,7 +165,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "円形パラボラアンテナの反射鏡は放物線を中心軸の周りに回転した回転放物面であり、焦点に一次放射器を置くと反射後の波面は中心軸に垂直な平面波になる。",
+      "say": "1番の「回転放物面」は、放物線を軸の周りに回してできる皿の形です。「焦点」は、その皿が波を集める位置です。逆に、そこから出た波は反射して同じ向きに進みます。波の山をつないだ面が平らになるので「平面波」です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -173,7 +173,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、反射鏡の形状は正しいが、一次放射器を置く位置は頂点ではなく焦点であり、反射後は球面波ではなく平面波になる。",
+      "say": "2番の「頂点、球面波」は違います。皿の底にあたる頂点から離れた焦点に放射器を置き、波をそろえます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -181,7 +181,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、円形パラボラアンテナの反射鏡は回転楕円面ではなく回転放物面であり、焦点から出た波の反射後の波面も球面波ではない。",
+      "say": "3番の「回転楕円面」は形が違います。円形パラボラの皿は放物線から作ります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -189,7 +189,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、シーの平面波だけは反射後の性質に合うが、反射鏡の形状と一次放射器の位置がともに誤っている。",
+      "say": "4番の「回転楕円面、頂点」が違います。回転放物面の焦点から波を出すと、平面波になります。",
       "transform_codes": [
         "label"
       ],
@@ -199,7 +199,7 @@
       "id": "s18",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "反射鏡の形と放射器の位置が、反射した波の向きを決めます。",
+      "say": "放物面の焦点と、反射後に波が同じ方向へ進むことを結び付けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -218,9 +218,9 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "回転放物面　頂点　球面波",
-      "error_span": "回転放物面　頂点　球面波",
-      "reason_mode": "detailed",
+      "judgement_span": "頂点　球面波",
+      "error_span": "頂点　球面波",
+      "reason_mode": "brief",
       "covered_by": [
         "s15"
       ]
@@ -228,9 +228,9 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "回転楕円面　焦点　球面波",
-      "error_span": "回転楕円面　焦点　球面波",
-      "reason_mode": "detailed",
+      "judgement_span": "回転楕円面",
+      "error_span": "回転楕円面",
+      "reason_mode": "brief",
       "covered_by": [
         "s16"
       ]
@@ -238,9 +238,9 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "回転楕円面　頂点　平面波",
-      "error_span": "回転楕円面　頂点　平面波",
-      "reason_mode": "detailed",
+      "judgement_span": "回転楕円面　頂点",
+      "error_span": "回転楕円面　頂点",
+      "reason_mode": "brief",
       "covered_by": [
         "s17"
       ]
@@ -290,5 +290,30 @@
       "meaning": "空欄のラベル",
       "reading": "空欄シー"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s14",
+      "kind": "steps",
+      "title": "円形パラボラアンテナ",
+      "rows": [
+        [
+          "放射器の位置",
+          "反射鏡の焦点"
+        ],
+        [
+          "反射鏡の形",
+          "回転放物面"
+        ],
+        [
+          "反射した波",
+          "中心軸に沿う平面波"
+        ]
+      ],
+      "caption": "波が同じ方向へ進む"
+    }
+  ],
+  "imageUrls": [
+    "https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/refs/heads/cx/rev34-20261201/video-scripts/maritime3-2026-september-all-full/figures/kogaku-q09.png"
   ]
 }
