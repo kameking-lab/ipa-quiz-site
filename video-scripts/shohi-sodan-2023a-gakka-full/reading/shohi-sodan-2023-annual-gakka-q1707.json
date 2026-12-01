@@ -1,0 +1,195 @@
+{
+  "question_id": "shohi-sodan-2023-annual-gakka-q1707",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kokusen.go.jp/shikaku/pdf/23shiken_mondai.pdf#page=22",
+    "answer_url": "https://www.kokusen.go.jp/shikaku/pdf/23shiken_mondai.pdf#page=32",
+    "law_reference_date": "2023-05-01"
+  },
+  "original": {
+    "prompt": "次の各文章が、正しければ○、誤っていれば×を解答用紙の解答欄に記入\n  （マーク）しなさい。",
+    "conditions": [
+      "FX 自動売買ツールとは、FX の新規取引や決済取引を自動で任せられるシステムのことであるが、当該ツールを使って日本の顧客との間で FX 取引を行う海外事業者についても、金融商品取引法上の登録義務がある。"
+    ],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "○（正しい）"
+      },
+      {
+        "label_official": "×",
+        "text": "×（誤っている）"
+      }
+    ],
+    "answer_official_label": "○",
+    "official_question_label": "大問18 小問7"
+  },
+  "ask": {
+    "text": "金融商品取引法について、文章が正しければまる、誤っていればばつ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q1707.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18の7。金融商品取引法。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1707.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の各文章が、正しければまる、誤っていればばつを選びなさい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1707.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エフエックス 自動売買ツールとは、エフエックス の新規取引や決済取引を自動で任せられるシステムのことであるが、当該ツールを使って日本の顧客との間で エフエックス 取引を行う海外事業者についても、金融商品取引法上の登録義務がある。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1707.04",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "○",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1707.05",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "×",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1707.06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "金融商品取引法について、文章が正しければまる、誤っていればばつ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1707.07",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる。本文は正しいです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q1707.08",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "本文のポイントは「当該ツールを使って日本の顧客との間で エフエックス 取引を行う海外事業者についても、金融商品取引法上の登録義務がある」です。海外に拠点があっても日本の顧客を相手にエフエックスを業として取り扱う事業者には、原則として国内法に基づく登録が必要です。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q1707.09",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "海外に拠点があっても日本の顧客を相手にエフエックスを業として取り扱う事業者には、原則として国内法に基づく登録が必要です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "FX 自動売買ツールとは、FX の新規取引や決済取引を自動で任せられるシステムのことであるが、当該ツールを使って日本の顧客との間で FX 取引を行う海外事業者についても、金融商品取引法上の登録義務がある",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1707.08"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "FX 自動売買ツールとは、FX の新規取引や決済取引を自動で任せられるシステムのことであるが、当該ツールを使って日本の顧客との間で FX 取引を行う海外事業者についても、金融商品取引法上の登録義務がある",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q1707.08"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q1707.08",
+        "q1707.09"
+      ],
+      "kind": "compare",
+      "title": "金融商品取引法",
+      "rows": [
+        [
+          "本文の判定 ○",
+          "海外に拠点があっても日本の顧客を相手にＦＸを業として取り扱う事業者には、原則として国内法に基づく登録が必要です"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "まる",
+      "reading": "まる"
+    },
+    {
+      "literal": "ば×",
+      "meaning": "ばばつ",
+      "reading": "ばばつ"
+    },
+    {
+      "literal": "FX",
+      "meaning": "エフエックス",
+      "reading": "エフエックス"
+    }
+  ]
+}

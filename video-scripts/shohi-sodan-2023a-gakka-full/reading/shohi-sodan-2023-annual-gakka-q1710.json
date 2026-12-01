@@ -1,0 +1,190 @@
+{
+  "question_id": "shohi-sodan-2023-annual-gakka-q1710",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kokusen.go.jp/shikaku/pdf/23shiken_mondai.pdf#page=23",
+    "answer_url": "https://www.kokusen.go.jp/shikaku/pdf/23shiken_mondai.pdf#page=32",
+    "law_reference_date": "2023-05-01"
+  },
+  "original": {
+    "prompt": "次の各文章が、正しければ○、誤っていれば×を解答用紙の解答欄に記入\n  （マーク）しなさい。",
+    "conditions": [
+      "クラウドファンディングとは、インターネットのサイトで自分が目標とする事業等を公表して、それに賛同してくれる人から広く資金を集める仕組みであり、資金の提供者が金銭によるリターンを得られるものはない。"
+    ],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "○（正しい）"
+      },
+      {
+        "label_official": "×",
+        "text": "×（誤っている）"
+      }
+    ],
+    "answer_official_label": "×",
+    "official_question_label": "大問18 小問10"
+  },
+  "ask": {
+    "text": "インターネットについて、文章が正しければまる、誤っていればばつ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q1710.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18の10。インターネット。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1710.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の各文章が、正しければまる、誤っていればばつを選びなさい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1710.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "クラウドファンディングとは、インターネットのサイトで自分が目標とする事業等を公表して、それに賛同してくれる人から広く資金を集める仕組みであり、資金の提供者が金銭によるリターンを得られるものはない。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1710.04",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "○",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1710.05",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "×",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1710.06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "インターネットについて、文章が正しければまる、誤っていればばつ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1710.07",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。本文は誤りです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q1710.08",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "インターネットについて、本文のポイントは「それに賛同してくれる人から広く資金を集める仕組みであり、資金の提供者が金銭によるリターンを得られるものはない」です。クラウドファンディングには寄付型や購入型に加え、投資型や融資型など金銭的な収益を得る形もある。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q1710.09",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "クラウドファンディングには寄付型や購入型に加え、投資型や融資型など金銭的な収益を得る形もある。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "クラウドファンディングとは、インターネットのサイトで自分が目標とする事業等を公表して、それに賛同してくれる人から広く資金を集める仕組みであり、資金の提供者が金銭によるリターンを得られるものはない",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q1710.08"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "クラウドファンディングとは、インターネットのサイトで自分が目標とする事業等を公表して、それに賛同してくれる人から広く資金を集める仕組みであり、資金の提供者が金銭によるリターンを得られるものはない",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1710.08"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q1710.08",
+        "q1710.09"
+      ],
+      "kind": "compare",
+      "title": "インターネット",
+      "rows": [
+        [
+          "本文の判定 ×",
+          "クラウドファンディングには寄付型や購入型に加え、投資型や融資型など金銭的な収益を得る形もある"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "まる",
+      "reading": "まる"
+    },
+    {
+      "literal": "ば×",
+      "meaning": "ばばつ",
+      "reading": "ばばつ"
+    }
+  ]
+}

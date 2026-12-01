@@ -1,0 +1,190 @@
+{
+  "question_id": "shohi-sodan-2023-annual-gakka-q604",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kokusen.go.jp/shikaku/pdf/23shiken_mondai.pdf#page=9",
+    "answer_url": "https://www.kokusen.go.jp/shikaku/pdf/23shiken_mondai.pdf#page=32",
+    "law_reference_date": "2023-05-01"
+  },
+  "original": {
+    "prompt": "次の各文章が、正しければ○、誤っていれば×を解答用紙の解答欄に記入\n （マーク）しなさい。",
+    "conditions": [
+      "標準宅配便運送約款によれば、消費者が荷物の損傷による損害賠償を請求するためには、宅配便事業者が荷物の受取り、運送、保管又は引渡しについて注意を怠ったことを消費者が証明しなければならない。"
+    ],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "○（正しい）"
+      },
+      {
+        "label_official": "×",
+        "text": "×（誤っている）"
+      }
+    ],
+    "answer_official_label": "×",
+    "official_question_label": "大問7 小問4"
+  },
+  "ask": {
+    "text": "食品の安全と表示について、文章が正しければまる、誤っていればばつ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q604.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問7の4。食品の安全と表示。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q604.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の各文章が、正しければまる、誤っていればばつを選びなさい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q604.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "標準宅配便運送約款によれば、消費者が荷物の損傷による損害賠償を請求するためには、宅配便事業者が荷物の受取り、運送、保管又は引渡しについて注意を怠ったことを消費者が証明しなければならない。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q604.04",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "○",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q604.05",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "×",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q604.06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "食品の安全と表示について、文章が正しければまる、誤っていればばつ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q604.07",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。本文は誤りです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q604.08",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "食品の安全と表示について、本文のポイントは「宅配便事業者が荷物の受取り、運送、保管又は引渡しについて注意を怠ったことを消費者が証明しなければならない」です。事業者が荷物の扱いに注意を怠らなかったことを証明した場合は免責されるので、注意義務違反の立証を消費者に課す説明は逆です。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q604.09",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "事業者が荷物の扱いに注意を怠らなかったことを証明した場合は免責されるので、注意義務違反の立証を消費者に課す説明は逆です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "標準宅配便運送約款によれば、消費者が荷物の損傷による損害賠償を請求するためには、宅配便事業者が荷物の受取り、運送、保管又は引渡しについて注意を怠ったことを消費者が証明しなければならない",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q604.08"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "標準宅配便運送約款によれば、消費者が荷物の損傷による損害賠償を請求するためには、宅配便事業者が荷物の受取り、運送、保管又は引渡しについて注意を怠ったことを消費者が証明しなければならない",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q604.08"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q604.08",
+        "q604.09"
+      ],
+      "kind": "compare",
+      "title": "食品の安全と表示",
+      "rows": [
+        [
+          "本文の判定 ×",
+          "事業者が荷物の扱いに注意を怠らなかったことを証明した場合は免責されるので、注意義務違反の立証を消費者に課す説明は逆です"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "まる",
+      "reading": "まる"
+    },
+    {
+      "literal": "ば×",
+      "meaning": "ばばつ",
+      "reading": "ばばつ"
+    }
+  ]
+}

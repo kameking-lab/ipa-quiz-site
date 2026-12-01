@@ -1,0 +1,190 @@
+{
+  "question_id": "shohi-sodan-2023-annual-gakka-q1904",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kokusen.go.jp/shikaku/pdf/23shiken_mondai.pdf#page=24",
+    "answer_url": "https://www.kokusen.go.jp/shikaku/pdf/23shiken_mondai.pdf#page=32",
+    "law_reference_date": "2023-05-01"
+  },
+  "original": {
+    "prompt": "次の各文章が、正しければ○、誤っていれば×を解答用紙の解答欄に記入\n  （マーク）しなさい。",
+    "conditions": [
+      "インターネットショップで商品を購入する際、初期設定で既に定期購入が選択されているなど、消費者が不利になるように誘導するものは、「ダークウェブ」と呼ばれている。"
+    ],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "○（正しい）"
+      },
+      {
+        "label_official": "×",
+        "text": "×（誤っている）"
+      }
+    ],
+    "answer_official_label": "×",
+    "official_question_label": "大問20 小問4"
+  },
+  "ask": {
+    "text": "インターネットについて、文章が正しければまる、誤っていればばつ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q1904.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20の4。インターネット。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1904.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の各文章が、正しければまる、誤っていればばつを選びなさい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1904.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "インターネットショップで商品を購入する際、初期設定で既に定期購入が選択されているなど、消費者が不利になるように誘導するものは「ダークウェブ」と呼ばれている。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1904.04",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "○",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1904.05",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "×",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1904.06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "インターネットについて、文章が正しければまる、誤っていればばつ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1904.07",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。本文は誤りです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q1904.08",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "インターネットについて、本文のポイントは「初期設定で既に定期購入が選択されているなど、消費者が不利になるように誘導するものは「ダークウェブ」と呼ばれている」です。定期購入を選びやすい初期設定など、利用者の判断を歪める画面設計はダークパターンと呼ばれる。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q1904.09",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "定期購入を選びやすい初期設定など、利用者の判断を歪める画面設計はダークパターンと呼ばれる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "インターネットショップで商品を購入する際、初期設定で既に定期購入が選択されているなど、消費者が不利になるように誘導するものは、「ダークウェブ」と呼ばれている",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q1904.08"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "インターネットショップで商品を購入する際、初期設定で既に定期購入が選択されているなど、消費者が不利になるように誘導するものは、「ダークウェブ」と呼ばれている",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1904.08"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q1904.08",
+        "q1904.09"
+      ],
+      "kind": "compare",
+      "title": "インターネット",
+      "rows": [
+        [
+          "本文の判定 ×",
+          "定期購入を選びやすい初期設定など、利用者の判断を歪める画面設計はダークパターンと呼ばれる"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "まる",
+      "reading": "まる"
+    },
+    {
+      "literal": "ば×",
+      "meaning": "ばばつ",
+      "reading": "ばばつ"
+    }
+  ]
+}

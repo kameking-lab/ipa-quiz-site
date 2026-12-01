@@ -1,0 +1,191 @@
+{
+  "question_id": "shohi-sodan-2023-annual-gakka-q1308",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kokusen.go.jp/shikaku/pdf/23shiken_mondai.pdf#page=19",
+    "answer_url": "https://www.kokusen.go.jp/shikaku/pdf/23shiken_mondai.pdf#page=32",
+    "law_reference_date": "2023-05-01"
+  },
+  "original": {
+    "prompt": "次の各文章が、正しければ○、誤っていれば×を解答用紙の解答欄に記入\n  （マーク）しなさい。",
+    "conditions": [
+      "支払期日の一定期間前までにリボルビング払いに変更ができる特約付きクレジットカードを利用して翌月一括払いで５万円の商品を購入した後、リボルビング払いに変更した場合、売買契約について抗弁事由があったとしても、購入者は、クレジットカード会社に対し割賦販売法に基づく支払停止の抗弁を主張することができない。"
+    ],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "○（正しい）"
+      },
+      {
+        "label_official": "×",
+        "text": "×（誤っている）"
+      }
+    ],
+    "answer_official_label": "×",
+    "official_question_label": "大問14 小問8"
+  },
+  "ask": {
+    "text": "クレジットカードについて、文章が正しければまる、誤っていればばつ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q1308.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14の8。クレジットカード。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1308.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の各文章が、正しければまる、誤っていればばつを選びなさい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1308.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "支払期日の一定期間前までにリボルビング払いに変更ができる特約付きクレジットカードを利用して翌月一括払いで5万円の商品を購入した後、リボルビング払いに変更した場合、売買契約について抗弁事由があったとしても、購入者は、クレジットカード会社に対し割賦販売法に基づく支払停止の抗弁を主張することができない。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula",
+        "oral_reference"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1308.04",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "○",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1308.05",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "×",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1308.06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "クレジットカードについて、文章が正しければまる、誤っていればばつ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1308.07",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。本文は誤りです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q1308.08",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "本文のポイントは「購入者は、クレジットカード会社に対し割賦販売法に基づく支払停止の抗弁を主張することができない」です。一定の条件を満たすリボルビング払いに変更した場合は、売買契約の抗弁をカード会社に主張できることがあります。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q1308.09",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "一定の条件を満たすリボルビング払いに変更した場合は、売買契約の抗弁をカード会社に主張できることがあります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "支払期日の一定期間前までにリボルビング払いに変更ができる特約付きクレジットカードを利用して翌月一括払いで5万円の商品を購入した後、リボルビング払いに変更した場合、売買契約について抗弁事由があったとしても、購入者は、クレジットカード会社に対し割賦販売法に基づく支払停止の抗弁を主張することができない",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q1308.08"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "支払期日の一定期間前までにリボルビング払いに変更ができる特約付きクレジットカードを利用して翌月一括払いで5万円の商品を購入した後、リボルビング払いに変更した場合、売買契約について抗弁事由があったとしても、購入者は、クレジットカード会社に対し割賦販売法に基づく支払停止の抗弁を主張することができない",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1308.08"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q1308.08",
+        "q1308.09"
+      ],
+      "kind": "compare",
+      "title": "クレジットカード",
+      "rows": [
+        [
+          "本文の判定 ×",
+          "一定の条件を満たすリボルビング払いに変更した場合は、売買契約の抗弁をカード会社に主張できることがあります"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "まる",
+      "reading": "まる"
+    },
+    {
+      "literal": "ば×",
+      "meaning": "ばばつ",
+      "reading": "ばばつ"
+    }
+  ]
+}

@@ -1,0 +1,266 @@
+{
+  "question_id": "shohi-sodan-2023-annual-gakka-q1202",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kokusen.go.jp/shikaku/pdf/23shiken_mondai.pdf#page=17",
+    "answer_url": "https://www.kokusen.go.jp/shikaku/pdf/23shiken_mondai.pdf#page=32",
+    "law_reference_date": "2023-05-01"
+  },
+  "original": {
+    "prompt": "次の文章のうち、下線部が２ヵ所とも正しい場合は○を、下線部のうち誤っている箇所がある場合は、誤っている箇所（１ヵ所）の記号を解答用紙の解答欄に記入（マーク）しなさい。\n  ※誤っている箇所がある場合は、１ヵ所である。\n  ※以下は、特定商取引法に関する問題である。",
+    "conditions": [
+      "訪問販売による売買契約締結の勧誘の際に、販売業者から商品の性能について不実告知がなされ、消費者がそれを信じて契約した場合、特定商取引法に基づく契約の取消しをすることが㋐ **できる** 。訪問購入による売買契約締結の勧誘の際に、購入業者から物品の性能について不実告知がなされ、消費者がそれを信じて契約した場合、特定商取引法に基づく契約の取消しをすることが㋑ **できる** 。"
+    ],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "○（下線部の両方が正しい）"
+      },
+      {
+        "label_official": "ア",
+        "text": "アの下線部が誤っている"
+      },
+      {
+        "label_official": "イ",
+        "text": "イの下線部が誤っている"
+      }
+    ],
+    "answer_official_label": "イ",
+    "official_question_label": "大問13 小問2"
+  },
+  "ask": {
+    "text": "特定商取引法について、下線部は両方とも正しいか、誤っている箇所があるか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q1202.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13の2。特定商取引法。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1202.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の文章のうち、下線部が2ヵ所とも正しい場合はまるを、下線部のうち誤っている箇所がある場合は、誤っている箇所、1ヵ所、の記号を選びなさい。誤っている箇所がある場合は、1ヵ所である。以下は、特定商取引法に関する問題である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1202.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "訪問販売による売買契約締結の勧誘の際に、販売業者から商品の性能について不実告知がなされ、消費者がそれを信じて契約した場合、特定商取引法に基づく契約の取消しをすることが下線部ア。できる。下線部終わり。訪問購入による売買契約締結の勧誘の際に、購入業者から物品の性能について不実告知がなされ、消費者がそれを信じて契約した場合、特定商取引法に基づく契約の取消しをすることが下線部イ。できる。下線部終わり。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula",
+        "oral_reference"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1202.04",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。下線部が2か所とも正しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "○",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1202.05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "記号ア。下線部アが誤っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1202.06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "記号イ。下線部イが誤っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1202.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "特定商取引法について、下線部は両方とも正しいか、誤っている箇所があるか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1202.08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解は記号イ。下線部イが誤っているという内容です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q1202.09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "記号イでは「できる」という下線部を誤りとしています。特定商取引法は、訪問販売や通信販売などの取引を規律する法律です。記号イについて、訪問購入の不実告知を理由とする取消しは購入条件など法定事項が対象で、物品の性能について一律に認められるわけではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q1202.10",
+      "role": "reason",
+      "source_ref": "choices[○]",
+      "say": "まるは「下線部が2か所とも正しい」という内容でした。記号ア、訪問販売で商品の性能に関する不実告知を信じて契約した場合、同法所定の要件を満たせば意思表示を取り消せる。記号イ、訪問購入の不実告知を理由とする取消しは購入条件など法定事項が対象で、物品の性能について一律に認められるわけではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q1202.11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "記号アでは「できる」という下線部を誤りとしています。記号アについて、訪問販売で商品の性能に関する不実告知を信じて契約した場合、同法所定の要件を満たせば意思表示を取り消せる。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q1202.12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "訪問販売で商品の性能に関する不実告知を信じて契約した場合、同法所定の要件を満たせば意思表示を取り消せる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "○（下線部の両方が正しい）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1202.10"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "アの下線部が誤っている",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1202.11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "イの下線部が誤っている",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1202.09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q1202.10",
+        "q1202.11"
+      ],
+      "kind": "term_list",
+      "title": "特定商取引法",
+      "rows": [
+        [
+          "○（下線部の両方が正しい）",
+          "㋐：訪問販売で商品の性能に関する不実告知を信じて契約した場合、同法所定の要件を満たせば意思表示を取り消せる"
+        ],
+        [
+          "アの下線部が誤っている",
+          "㋐について、訪問販売で商品の性能に関する不実告知を信じて契約した場合、同法所定の要件を満たせば意思表示を取り消せる"
+        ]
+      ],
+      "active": {
+        "q1202.10": 0,
+        "q1202.11": 1
+      }
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "まる",
+      "reading": "まる"
+    },
+    {
+      "literal": "㋐ **できる**",
+      "meaning": "下線部ア。できる。下線部終わり。",
+      "reading": "下線部ア。できる。下線部終わり。"
+    },
+    {
+      "literal": "㋑ **できる**",
+      "meaning": "下線部イ。できる。下線部終わり。",
+      "reading": "下線部イ。できる。下線部終わり。"
+    },
+    {
+      "literal": "㋑",
+      "meaning": "記号イ",
+      "reading": "記号イ"
+    },
+    {
+      "literal": "㋐",
+      "meaning": "記号ア",
+      "reading": "記号ア"
+    }
+  ]
+}

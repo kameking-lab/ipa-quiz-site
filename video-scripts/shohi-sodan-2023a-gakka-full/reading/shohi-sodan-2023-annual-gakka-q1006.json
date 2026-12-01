@@ -1,0 +1,216 @@
+{
+  "question_id": "shohi-sodan-2023-annual-gakka-q1006",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kokusen.go.jp/shikaku/pdf/23shiken_mondai.pdf#page=15",
+    "answer_url": "https://www.kokusen.go.jp/shikaku/pdf/23shiken_mondai.pdf#page=32",
+    "law_reference_date": "2023-05-01"
+  },
+  "original": {
+    "prompt": "次の文章のうち、下線部が２ヵ所とも正しい場合は○を、下線部のうち誤っている箇所がある場合は、誤っている箇所（１ヵ所）の記号を解答用紙の解答欄に記入（マーク）しなさい。\n  ※誤っている箇所がある場合は、１ヵ所である。",
+    "conditions": [
+      "消費者契約法は、不利益事実の不告知による取消権について規定しているが、事業者が重要事項について利益となる旨を告げ、かつ、当該重要事項について消費者の不利益となる事実を重過失により告げなかったことにより、消費者が誤認して契約を締結した場合、消費者は当該契約を㋐ **取り消すことができる** 。消費者が消費者契約法に基づき取消権を行使する場合において、債務の履行による給付を受けた当時その意思表示が取り消すことができるものであることを知らなかったときは、当該契約によって㋑ **現に利益を受けている限度において** 返還の義務を負う。"
+    ],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "○（下線部の両方が正しい）"
+      },
+      {
+        "label_official": "ア",
+        "text": "アの下線部が誤っている"
+      },
+      {
+        "label_official": "イ",
+        "text": "イの下線部が誤っている"
+      }
+    ],
+    "answer_official_label": "○",
+    "official_question_label": "大問11 小問6"
+  },
+  "ask": {
+    "text": "消費者契約法について、下線部は両方とも正しいか、誤っている箇所があるか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q1006.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11の6。消費者契約法。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1006.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の文章のうち、下線部が2ヵ所とも正しい場合はまるを、下線部のうち誤っている箇所がある場合は、誤っている箇所、1ヵ所、の記号を選びなさい。誤っている箇所がある場合は、1ヵ所である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1006.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "消費者契約法は、不利益事実の不告知による取消権について規定しているが、事業者が重要事項について利益となる旨を告げ、かつ、当該重要事項について消費者の不利益となる事実を重過失により告げなかったことにより、消費者が誤認して契約を締結した場合、消費者は当該契約を下線部ア。取り消すことができる。下線部終わり。消費者が消費者契約法に基づき取消権を行使する場合において、債務の履行による給付を受けた当時その意思表示が取り消すことができるものであることを知らなかったときは、当該契約によって下線部イ。現に利益を受けている限度において。下線部終わり。返還の義務を負う。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula",
+        "oral_reference"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1006.04",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。下線部が2か所とも正しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "○",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1006.05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "記号ア。下線部アが誤っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1006.06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "記号イ。下線部イが誤っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1006.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "消費者契約法について、下線部は両方とも正しいか、誤っている箇所があるか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1006.08",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる。下線部が2か所とも正しいです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q1006.09",
+      "role": "reason",
+      "source_ref": "choices[○]",
+      "say": "まるは「下線部が2か所とも正しい」という内容でした。記号ア、重要事項について利益を告げ、不利益事実を故意や重大な過失で告げず、誤認した消費者は意思表示を取り消し得る。記号イ、給付を受けた時点で取消しが可能だと知らなかった消費者の返還義務は、現に受けている利益の範囲に限られる。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q1006.10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "重要事項について利益を告げ、不利益事実を故意や重大な過失で告げず、誤認した消費者は意思表示を取り消し得る。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "○（下線部の両方が正しい）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1006.09"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "アの下線部が誤っている",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q1006.09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "イの下線部が誤っている",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q1006.09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "まる",
+      "reading": "まる"
+    },
+    {
+      "literal": "㋐ **取り消すことができる**",
+      "meaning": "下線部ア。取り消すことができる。下線部終わり。",
+      "reading": "下線部ア。取り消すことができる。下線部終わり。"
+    },
+    {
+      "literal": "㋑ **現に利益を受けている限度において**",
+      "meaning": "下線部イ。現に利益を受けている限度において。下線部終わり。",
+      "reading": "下線部イ。現に利益を受けている限度において。下線部終わり。"
+    },
+    {
+      "literal": "㋐",
+      "meaning": "記号ア",
+      "reading": "記号ア"
+    },
+    {
+      "literal": "㋑",
+      "meaning": "記号イ",
+      "reading": "記号イ"
+    }
+  ]
+}
