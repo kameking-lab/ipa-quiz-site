@@ -115,7 +115,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。空欄1は40センチメートル以上。空欄2はないように、という選択肢です。",
+      "say": "正解はニ。つり足場の作業床は幅40センチメートル以上で、隙間をなくします。",
       "transform_codes": [
         "label"
       ],
@@ -125,7 +125,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "つり足場の作業床は、幅40センチメートル以上とし、すき間をなくします。",
+      "say": "ニは幅40センチメートル以上、隙間なしの組み合わせです。つり足場は上からつって支える足場です。歩ける幅を取り、物や足が落ちる隙間ができないようにします。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -137,7 +137,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて、つり足場の作業床は幅40センチメートル以上が必要で、すき間もなくすため、両方が合いません。",
+      "say": "イは幅30センチメートル以上で隙間3センチメートル以下としています。幅は40センチメートル以上を取り、隙間もなくします。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -149,7 +149,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて、幅40センチメートル以上は合っていますが、つり足場ではすき間をなくす必要があります。",
+      "say": "ロは幅40センチメートルで合います。ただし、隙間を3センチメートルまで認める点が、つり足場の規定と違います。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -161,7 +161,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて、すき間をなくす点は合っていますが、幅30センチメートル以上では足りません。",
+      "say": "ハは隙間なしで合いますが、幅30センチメートル以上では、この床の40センチメートルという基準に届きません。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -173,7 +173,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "通常の足場の床材間のすき間の規定を、そのままつり足場へ当てはめないようにします。",
+      "say": "つり足場の床は、足を置く幅と、床板同士の隙間をそれぞれ確かめます。",
       "transform_codes": []
     }
   ],
@@ -181,24 +181,24 @@
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "① 30cm以上　② 3cm以下となるように",
-      "error_span": "① 30cm以上　② 3cm以下となるように",
+      "judgement_span": "30cm以上",
+      "error_span": "30cm以上",
       "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
-      "judgement_span": "① 40cm以上　② 3cm以下となるように",
-      "error_span": "① 40cm以上　② 3cm以下となるように",
+      "judgement_span": "3cm以下",
+      "error_span": "3cm以下",
       "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
-      "judgement_span": "① 30cm以上　② ないように",
-      "error_span": "① 30cm以上　② ないように",
+      "judgement_span": "30cm以上",
+      "error_span": "30cm以上",
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -232,6 +232,28 @@
     {
       "claim": "正答の解説で参照する原データの出典",
       "source": "https://www.mhlw.go.jp/web/t_doc?dataId=74003000&dataType=0&pageNo=10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "つり足場の作業床",
+      "rows": [
+        [
+          "幅",
+          "40 cm以上"
+        ],
+        [
+          "床の隙間",
+          "ないように設ける"
+        ]
+      ]
     }
   ]
 }

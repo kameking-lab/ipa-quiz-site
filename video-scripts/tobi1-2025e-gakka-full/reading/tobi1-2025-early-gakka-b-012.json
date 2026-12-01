@@ -127,7 +127,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。6分の1の力です。",
+      "say": "正解はハ。動く側を支えるロープが6本なので、引く力は荷の6分の1です。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "動滑車と荷を支えるロープは6本あります。各区間の張力が同じであれば、その6本分が荷の重量とつり合います。",
+      "say": "ハは荷の6分の1です。問題では滑車やロープの重さ、摩擦を無視します。荷に付いた動滑車を支えるロープは6本です。どの区間も同じ力で引くので、引く力を6倍したものが荷の重さとつり合います。",
       "transform_codes": [
         "format"
       ],
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて、ダブリュー、2では、図の動滑車を支える6本のロープを数えた結果と合いません。",
+      "say": "イの2分の1は、動く側を支えるロープが2本のときの力です。この組み合わせでは6本あります。",
       "transform_codes": [
         "format",
         "label"
@@ -158,7 +158,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて、ダブリュー、4では、図の動滑車を支える6本のロープを数えた結果と合いません。",
+      "say": "ロの4分の1は4本に分けて支える場合です。定滑車は向きを変える役割で、図では動く側を支える区間を数えます。",
       "transform_codes": [
         "format",
         "label"
@@ -169,7 +169,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて、ダブリュー、8となるためには支えるロープが8本必要ですが、図では6本です。",
+      "say": "ニの8分の1は8本で支えるときの値です。図の組み方では、荷を支える区間はそこまで多くありません。",
       "transform_codes": [
         "format",
         "label"
@@ -180,7 +180,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "引く力は、荷の重量を動滑車側の支持本数で割った6分の1です。",
+      "say": "滑車の問題では、滑車の個数より、荷とともに動く側を支えるロープの本数を数えます。",
       "transform_codes": [
         "format"
       ]
@@ -191,7 +191,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "1／2の力",
-      "error_span": "1／2の力",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -199,7 +199,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "1／4の力",
-      "error_span": "1／4の力",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -215,7 +215,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "1／8の力",
-      "error_span": "1／8の力",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     }
@@ -264,5 +264,38 @@
       "audio_mode": "overview",
       "image_url": "/images/questions/tobi1/2025-early-b12.webp"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "calc",
+      "title": "滑車で荷をつり上げる力",
+      "rows": [
+        [
+          "条件",
+          "摩擦と滑車・ロープの質量を無視"
+        ],
+        [
+          "つり合い",
+          "6P ＝ W"
+        ],
+        [
+          "引く力",
+          "P ＝ W ÷ 6"
+        ]
+      ],
+      "pinned_numbers": [
+        "動く側を支えるロープ 6本",
+        "荷の重量 W"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/tobi1/2025-early-b12.webp"
   ]
 }

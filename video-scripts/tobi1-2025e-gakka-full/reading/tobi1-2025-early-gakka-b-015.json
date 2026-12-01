@@ -105,7 +105,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。スギです。",
+      "say": "正解はハ。スギは針葉樹です。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "この中で針葉樹材に当たるのはスギです。",
+      "say": "ハのスギは針葉樹に入ります。針葉樹は、葉が細い形をしたものが多いグループで、木造建物の材料になるスギも含まれます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて、ナラは広葉樹であり、針葉樹材には該当しません。",
+      "say": "イのナラは広葉樹です。針葉樹と広葉樹を木の硬さだけで区別せず、樹種で見ます。",
       "transform_codes": [
         "format"
       ],
@@ -135,7 +135,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて、キリは広葉樹であり、針葉樹材には該当しません。",
+      "say": "ロのキリは軽い材ですが広葉樹です。木材が軽いことだけでは針葉樹とは判断できません。",
       "transform_codes": [
         "format"
       ],
@@ -145,7 +145,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて、ブナは広葉樹であり、針葉樹材には該当しません。",
+      "say": "ニのブナも広葉樹です。落葉する広葉樹の代表例です。",
       "transform_codes": [
         "format"
       ],
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ナラ、キリ、ブナは広葉樹であり、木材の名称と針葉樹、広葉樹の区分を対応させて整理します。",
+      "say": "ナラ、キリ、ブナはいずれも広葉樹で、この選択肢ではスギが針葉樹です。",
       "transform_codes": [
         "format"
       ]
@@ -166,7 +166,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "ナラ",
-      "error_span": "ナラ",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s10"
     },
@@ -174,7 +174,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "キリ",
-      "error_span": "キリ",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -190,9 +190,31 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "ブナ",
-      "error_span": "ブナ",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "設問の樹種の分類",
+      "rows": [
+        [
+          "針葉樹",
+          "スギ"
+        ],
+        [
+          "広葉樹",
+          "ナラ・キリ・ブナ"
+        ]
+      ]
     }
   ]
 }

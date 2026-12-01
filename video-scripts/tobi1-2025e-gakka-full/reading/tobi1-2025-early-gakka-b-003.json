@@ -110,7 +110,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。7日です。",
+      "say": "正解はイ。土止め支保工を設けた後、7日を超えない期間ごとに点検します。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "土止め支保工を設けた後は、7日をこえない期間ごとに点検します。",
+      "say": "イの7日が点検の間隔です。土止め支保工は掘った場所の土が崩れないように支える設備です。使ううちに傷んだり位置がずれたりしないか、7日を超えない間隔で確認します。",
       "transform_codes": [
         "format"
       ],
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて、8日では、規定の7日をこえない期間を超えてしまいます。",
+      "say": "ロの8日では、設けた後の点検間隔として規定された上限を1日超えます。",
       "transform_codes": [
         "format"
       ],
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて、9日では、規定の7日をこえない期間を超えてしまいます。",
+      "say": "ハの9日も、7日以内という条件から外れます。",
       "transform_codes": [
         "format"
       ],
@@ -150,7 +150,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて、10日では、規定の7日をこえない期間を超えてしまいます。",
+      "say": "ニの10日では、設備の状態を調べる間隔が規定より長くなります。",
       "transform_codes": [
         "format"
       ],
@@ -160,7 +160,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "部材の損傷だけでなく、変形、腐食、位置のずれや脱落も確認する点検です。",
+      "say": "土止めは、設置した後も、決められた期間を空け過ぎずに状態を確認します。",
       "transform_codes": []
     }
   ],
@@ -177,7 +177,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "8",
-      "error_span": "8",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s10"
     },
@@ -185,7 +185,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "9",
-      "error_span": "9",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -193,7 +193,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "10",
-      "error_span": "10",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     }
@@ -219,6 +219,28 @@
     {
       "claim": "正答の解説で参照する原データの出典",
       "source": "https://www.mhlw.go.jp/web/t_doc?dataId=74003000&dataType=0&pageNo=7"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "土止め支保工の点検",
+      "rows": [
+        [
+          "事業者が点検する間隔",
+          "7日を超えない"
+        ],
+        [
+          "点検項目の例",
+          "傷み・変形・腐食・ずれ・脱落"
+        ]
+      ]
     }
   ]
 }

@@ -105,7 +105,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。エス造です。",
+      "say": "正解はハ。鉄骨造の略称はエス造です。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "鉄骨造の略称はエス造です。",
+      "say": "ハのエスは、鋼を意味するスチールの頭文字です。鉄骨で柱やはりを作る構造は、エス造です。",
       "transform_codes": [
         "label"
       ],
@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて、アールシー造は鉄筋コンクリート造であり、鉄骨造の略称ではありません。",
+      "say": "イのアールシー造は鉄筋コンクリート造です。鉄筋を入れたコンクリートで柱やはりなどを作ります。",
       "transform_codes": [
         "format",
         "label"
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて、エスアールシー造は鉄骨鉄筋コンクリート造であり、鉄骨造とは区別します。",
+      "say": "ロのエスアールシー造は鉄骨鉄筋コンクリート造です。鉄骨と鉄筋コンクリートを組み合わせます。",
       "transform_codes": [
         "format",
         "label"
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて、シービー造はコンクリートブロック造であり、鉄骨造の略称ではありません。",
+      "say": "ニのシービー造はコンクリートブロック造です。コンクリートのブロックを積んで作る方法です。",
       "transform_codes": [
         "format",
         "label"
@@ -158,7 +158,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "アールシー造は鉄筋コンクリート造、エスアールシー造は鉄骨鉄筋コンクリート造、シービー造はコンクリートブロック造を表します。",
+      "say": "構造の略称は、柱やはりをどんな材料で作るかを表します。",
       "transform_codes": [
         "format",
         "label"
@@ -170,7 +170,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "RC造",
-      "error_span": "RC造",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s10"
     },
@@ -178,7 +178,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "SRC造",
-      "error_span": "SRC造",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -194,7 +194,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "CB造",
-      "error_span": "CB造",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     }
@@ -219,6 +219,36 @@
       "literal": "CB",
       "meaning": "文字、略号または型番",
       "reading": "シービー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "term_list",
+      "title": "建築構造の略称",
+      "rows": [
+        [
+          "S造",
+          "鉄骨造"
+        ],
+        [
+          "RC造",
+          "鉄筋コンクリート造"
+        ],
+        [
+          "SRC造",
+          "鉄骨鉄筋コンクリート造"
+        ],
+        [
+          "CB造",
+          "コンクリートブロック造"
+        ]
+      ]
     }
   ]
 }

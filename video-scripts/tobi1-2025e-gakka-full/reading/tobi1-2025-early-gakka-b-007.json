@@ -105,7 +105,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。圧砕工法です。",
+      "say": "正解はロ。部材を挟み、油圧の力で押しつぶすのは圧砕工法です。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "機械の刃などで部材を挟み、油圧による圧縮力で砕く説明は圧砕工法です。",
+      "say": "ロの圧砕工法は、機械の刃でコンクリートの部材を挟み、油の圧力で強く押しつぶします。圧縮力とは両側から押し縮める力です。",
       "transform_codes": [
         "format"
       ],
@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて、ワイヤソーは部材を切断する工法であり、刃で挟んで圧縮する説明とは異なります。",
+      "say": "イのワイヤソー工法は、動くワイヤで部材を切り分けます。挟んでつぶす方法とは力のかけ方が違います。",
       "transform_codes": [
         "format"
       ],
@@ -135,7 +135,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて、ブレーカーは打撃で破砕する工法で、圧縮力による圧砕とは異なります。",
+      "say": "ハのブレーカー工法は、先端の工具を繰り返し打ち当てて壊します。",
       "transform_codes": [
         "format"
       ],
@@ -145,7 +145,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて、静的破砕は膨張圧などで破砕する工法で、機械の刃で挟む説明とは異なります。",
+      "say": "ニの静的破砕工法には、穴の中で材料が広がる力などで割る方法があります。部材を外から刃で挟みません。",
       "transform_codes": [
         "format"
       ],
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "切断するワイヤソーや、打撃で砕くブレーカーとは力の加え方が異なります。",
+      "say": "解体工法は、挟んでつぶすか、切るか、たたいて壊すかで見分けます。",
       "transform_codes": []
     }
   ],
@@ -164,7 +164,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "ワイヤソー工法",
-      "error_span": "ワイヤソー工法",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s10"
     },
@@ -180,7 +180,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "ブレーカー工法",
-      "error_span": "ブレーカー工法",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -188,7 +188,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "静的破砕工法",
-      "error_span": "静的破砕工法",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s12"
     }
@@ -198,6 +198,36 @@
       "literal": "( )",
       "meaning": "記入欄",
       "reading": "空欄"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "コンクリートの壊し方",
+      "rows": [
+        [
+          "圧砕",
+          "油圧で挟んでつぶす"
+        ],
+        [
+          "ワイヤソー",
+          "ワイヤで切る"
+        ],
+        [
+          "ブレーカー",
+          "工具で繰り返し打つ"
+        ],
+        [
+          "静的破砕",
+          "内側からの力などで割る"
+        ]
+      ]
     }
   ]
 }

@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。敷板の下で足場の脚を支えるハは根太です。",
+      "say": "不適切なのはハ。床組の下の鋼製の支えを、根太とする名称です。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、床組の下にある鋼製の支持部分を指します。床板を直接支える根太とは、役割と位置が異なります。",
+      "say": "ハは床の下にある鋼の支持部を指します。根太は床板をすぐ下で支える横材です。この位置の部材はその床組を下から支えるので、根太ではありません。",
       "transform_codes": [
         "format"
       ],
@@ -146,7 +146,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて、イはコンクリート側へ定着させるボルトを指し、アンカーボルトで適切です。",
+      "say": "イはコンクリートに定着するボルトです。アンカーボルトは、他の部材を建物に固定するために使います。",
       "transform_codes": [
         "format"
       ],
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて、ロは床の端に立ち上がった板を指し、幅木との組合せは適切です。",
+      "say": "ロは作業床の端に立ち上がった板です。幅木は足元から工具などが下へ落ちるのを防ぎます。",
       "transform_codes": [
         "format"
       ],
@@ -166,7 +166,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて、ニは足場と外壁をつなぐ部材を指し、壁つなぎ金具との組合せは適切です。",
+      "say": "ニは足場と建物側をつなぐ金具です。ぐらつきを抑える壁つなぎ金具に当たります。",
       "transform_codes": [
         "format"
       ],
@@ -176,7 +176,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "張出し足場の断面図では、敷板より下の支持部と床を組む部材の位置を分けて確認します。",
+      "say": "足場の部材は、床板に直接触れるか、外へ張り出す床全体を支えるかで役割を区別します。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -204,7 +204,7 @@
       "choice_label": "ハ",
       "verdict": "correct",
       "judgement_span": "根太",
-      "error_span": null,
+      "error_span": "根太",
       "reason_mode": "detailed",
       "covered_by": "s11"
     },
@@ -231,5 +231,34 @@
       "audio_mode": "overview",
       "image_url": "/images/questions/tobi1/2025-early-b13.webp"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "term_list",
+      "title": "張出し足場で見える部材",
+      "rows": [
+        [
+          "アンカーボルト",
+          "建物に定着させる"
+        ],
+        [
+          "幅木",
+          "床の端で物の落下を抑える"
+        ],
+        [
+          "壁つなぎ金具",
+          "足場と建物をつなぐ"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/tobi1/2025-early-b13.webp"
   ]
 }

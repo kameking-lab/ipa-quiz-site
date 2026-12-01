@@ -110,7 +110,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。作業床の周囲に高さ5センチメートル以上の幅木を取り付けるです。",
+      "say": "不適切なのはロ。移動式足場の幅木を5センチメートル以上とする記述です。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "移動式足場の幅木を高さ5センチメートル以上とする点が不適切です。",
+      "say": "ロは、床の周りの幅木の高さを5センチメートル以上としています。幅木は作業床から物が落ちるのを抑える板です。本問の基準を満たす高さとして、5センチメートルでは足りません。",
       "transform_codes": [
         "number_unit",
         "label"
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて、高さ90センチメートル以上で中桟付きの丈夫な手すりを設ける記述は適切です。",
+      "say": "イは、90センチメートル以上の手すりに中桟を付けるという記述です。中桟は手すりの途中に渡す横材で、間から人が落ちるのを防ぎます。",
       "transform_codes": [
         "number_unit",
         "label"
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて、人を乗せたまま移動すると墜落や転倒の危険があるため、移動させない記述は適切です。",
+      "say": "ハは、作業員を乗せたまま動かさないという記述です。移動中に揺れたり傾いたりして、人が落ちる危険を防ぎます。",
       "transform_codes": [
         "format"
       ],
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて、作業時の不意の移動を防ぐため、移動中以外はブレーキを作動させる記述が適切です。",
+      "say": "ニは、移動中以外は脚の車輪のブレーキをかけるという記述です。作業中に足場が勝手に動かないようにします。",
       "transform_codes": [
         "format"
       ],
@@ -162,7 +162,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "幅木は高さ10センチメートル以上を基準とし、作業床の周囲から物が落ちる危険を防ぎます。",
+      "say": "移動式足場では、作業床の周囲からの転落や物の落下と、足場自体の移動を防ぎます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -182,8 +182,8 @@
     {
       "choice_label": "ロ",
       "verdict": "correct",
-      "judgement_span": "作業床の周囲に高さ5cm以上の幅木を取り付ける。",
-      "error_span": null,
+      "judgement_span": "高さ5cm以上",
+      "error_span": "高さ5cm以上",
       "reason_mode": "detailed",
       "covered_by": "s09"
     },
@@ -235,6 +235,32 @@
     {
       "claim": "正答の解説で参照する原データの出典",
       "source": "https://www.cbr.mlit.go.jp/architecture/kensetsugijutsu/pdf/anzen_support_r0211.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "移動式足場で守ること",
+      "rows": [
+        [
+          "手すり",
+          "高さ90 cm以上で中桟付き"
+        ],
+        [
+          "移動",
+          "作業員を降ろす"
+        ],
+        [
+          "固定",
+          "止めたら脚輪のブレーキをかける"
+        ]
+      ]
     }
   ]
 }

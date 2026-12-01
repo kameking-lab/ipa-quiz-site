@@ -79,7 +79,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。この記述は誤りです。",
+      "say": "正解はばつ。ウェルポイント工法は、周辺の地盤に影響する場合があります。",
       "transform_codes": [
         "label"
       ],
@@ -89,7 +89,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ウェルポイント工法は地下水を排水するため、周辺地盤の地下水位にも影響します。",
+      "say": "ウェルポイントを使っても隣の地盤は沈下しない、という記述でした。ウェルポイントは細い管を使って地下水をくみ上げる方法です。周辺の地下水位も下がると、地盤が沈むことがあります。",
       "transform_codes": [
         "format"
       ],
@@ -99,7 +99,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "地下水位の低下に伴う地盤沈下を検討する必要があり、隣接地盤に影響を与えないとはいえません。",
+      "say": "工事のために水位を下げるときは、掘る場所と隣の土地の両方の変化を見ます。",
       "transform_codes": []
     }
   ],
@@ -107,15 +107,15 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "ウェルポイント工法は、隣接地盤には地盤沈下等の影響を与えない。",
-      "error_span": "ウェルポイント工法は、隣接地盤には地盤沈下等の影響を与えない。",
+      "judgement_span": "隣接地盤には地盤沈下等の影響を与えない",
+      "error_span": "隣接地盤には地盤沈下等の影響を与えない",
       "reason_mode": "omitted_trivial",
       "covered_by": "s07"
     },
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "ウェルポイント工法は、隣接地盤には地盤沈下等の影響を与えない。",
+      "judgement_span": "隣接地盤には地盤沈下等の影響を与えない",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s07"
@@ -131,6 +131,29 @@
       "literal": "×",
       "meaning": "真偽法の公式ラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s07"
+      ],
+      "kind": "steps",
+      "title": "ウェルポイントと周辺の地盤",
+      "rows": [
+        [
+          "排水",
+          "地下水をくみ上げる"
+        ],
+        [
+          "変化",
+          "周辺でも水位が下がる場合がある"
+        ],
+        [
+          "影響",
+          "地盤沈下が起こることがある"
+        ]
+      ]
     }
   ]
 }
