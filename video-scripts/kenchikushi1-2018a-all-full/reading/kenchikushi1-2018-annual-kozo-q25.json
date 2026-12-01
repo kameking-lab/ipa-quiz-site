@@ -1,0 +1,235 @@
+{
+  "question_id": "kenchikushi1-2018-annual-kozo-q25",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2018-1st-gakka4_5.pdf#page=16",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2018-1st-gokakukijun.pdf#page=1",
+    "law_reference_date": "2018-01-01"
+  },
+  "original": {
+    "prompt": "建築物の耐震設計に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "鉄骨造の建築物において、張り間方向を純ラーメン架構、桁行方向をブレース架構とする場合、方向別に異なる耐震計算ルートを採用してもよい。"
+      },
+      {
+        "label_official": "2",
+        "text": "鉄筋コンクリート構造において、部材のせん断耐力を計算する場合のせん断補強筋の材料強度は、JIS規格品の鉄筋であっても、せん断破壊に対する余裕度を確保するために基準強度の割増しはしない。"
+      },
+      {
+        "label_official": "3",
+        "text": "保有水平耐力は、建築物の一部又は全体が地震力の作用によって崩壊形を形成するときの、各階の柱、耐力壁及び筋かいが負担する水平せん断力の和としてもよい。"
+      },
+      {
+        "label_official": "4",
+        "text": "各階の保有水平耐力の計算による安全性の確認において、ある階の偏心率が所定の数値を上回る場合、全ての階について必要保有水平耐力の割増しをしなければならない。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "偏心率と階ごとの耐力について、最も不適当ものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q25.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問25。偏心率と階ごとの耐力。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q25.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築物の耐震設計に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q25.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。鉄骨造の建築物において、張り間方向を純ラーメン架構、桁行方向をブレース架構とする場合、方向別に異なる耐震計算ルートを採用してもよい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q25.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。鉄筋コンクリート構造において、部材のせん断耐力を計算する場合のせん断補強筋の材料強度は、ジス規格品の鉄筋であっても、せん断破壊に対する余裕度を確保するために基準強度の割増しはしない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q25.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。保有水平耐力は、建築物の一部又は全体が地震力の作用によって崩壊形を形成するときの、各階の柱、耐力壁及び筋かいが負担する水平せん断力の和としてもよい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q25.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。各階の保有水平耐力の計算による安全性の確認において、ある階の偏心率が所定の数値を上回る場合、全ての階について必要保有水平耐力の割増しをしなければならない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q25.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "偏心率と階ごとの耐力について、最も不適当ものを1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q25.08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。各階の保有水平耐力の計算による安全性の確認において、ある階の偏心率が所定の数値を上回る場合、全ての階について必要保有水平耐力の割増しをしなければならない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q25.09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、各階の保有水平耐力の計算による安全性の確認において、ある階の偏心率が所定の数値を上回る場合、全ての階について必要保有水平耐力の割増しをしなければならない、という内容でした。偏心率は、重さの中心と硬さの中心のずれを表す指標です。ずれが大きい階ではねじれへの備えを強めます。必要保有水平耐力の割増しは、偏心率が条件を超える階ごとに行います。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q25.10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "偏心率は、重さの中心と硬さの中心のずれを表す指標です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "鉄骨造の建築物において、張り間方向を純ラーメン架構、桁行方向をブレース架構とする場合、方向別に異なる耐震計算ルートを採用してもよい",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q25.09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "JIS規格品の鉄筋であっても、せん断破壊に対する余裕度を確保するために基準強度の割増しはしない",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q25.09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "保有水平耐力は、建築物の一部又は全体が地震力の作用によって崩壊形を形成するときの、各階の柱、耐力壁及び筋かいが負担する水平せん断力の和としてもよい",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q25.09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "各階の保有水平耐力の計算による安全性の確認において、ある階の偏心率が所定の数値を上回る場合、全ての階について必要保有水平耐力の割増しをしなければならない",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q25.09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q25.09"
+      ],
+      "kind": "compare",
+      "title": "偏心率と階ごとの耐力",
+      "rows": [
+        [
+          "4番",
+          "偏心率は、重さの中心と硬さの中心のずれを表す指標です"
+        ]
+      ],
+      "caption": "偏心率と階ごとの耐力の要点",
+      "progressive": false
+    }
+  ]
+}

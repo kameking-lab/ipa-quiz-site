@@ -1,0 +1,235 @@
+{
+  "question_id": "kenchikushi1-2018-annual-houki-q5",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2018-1st-gakka3.pdf#page=4",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2018-1st-gokakukijun.pdf#page=1",
+    "law_reference_date": "2018-01-01"
+  },
+  "original": {
+    "prompt": "次の記述のうち、建築基準法上、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "準工業地域内の有料老人ホームの居室（天窓を有しないもの）で、外側にぬれ縁ではない幅1 mの縁側を有する開口部（道に面しないもの）の採光補正係数は、水平距離が6 mであり、かつ、採光関係比率が0.24 である場合においては、0.7 とする。"
+      },
+      {
+        "label_official": "2",
+        "text": "集会場の用途に供する床面積400 m²の居室に、換気に有効な部分の面積が20 m²の窓を設けた場合においては、換気設備を設けなくてもよい。"
+      },
+      {
+        "label_official": "3",
+        "text": "物品販売業を営む店舗で床面積の合計が1,600 m²のものにおける客用の階段で、その高さが3 mを超えるものにあっては、高さ3 m以内ごとに踊場を設けなければならない。"
+      },
+      {
+        "label_official": "4",
+        "text": "居室の天井の高さは、室の床面から測り、1 室で天井の高さの異なる部分がある場合においては、その平均の高さを2.1 m以上としなければならない。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "建築基準法について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q5.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。集会場の換気。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述のうち、建築基準法上、誤っているものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。準工業地域内の有料老人ホームの居室、天窓を有しないもの、で、外側にぬれ縁ではない幅1 メートルの縁側を有する開口部、道に面しないもの、の採光補正係数は、水平距離が6 メートルであり、かつ、採光関係比率が0.24 である場合においては、0.7 とする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q5.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。集会場の用途に供する床面積400 平方メートルの居室に、換気に有効な部分の面積が20 平方メートルの窓を設けた場合においては、換気設備を設けなくてもよい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q5.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。物品販売業を営む店舗で床面積の合計が1600 平方メートルのものにおける客用の階段で、その高さが3 メートルを超えるものにあっては、高さ3 メートル以内ごとに踊場を設けなければならない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q5.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。居室の天井の高さは、室の床面から測り、1 室で天井の高さの異なる部分がある場合においては、その平均の高さを2.1 メートル以上としなければならない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q5.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築基準法について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。集会場の用途に供する床面積400 平方メートルの居室に、換気に有効な部分の面積が20 平方メートルの窓を設けた場合においては、換気設備を設けなくてもよい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q5.09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、集会場の用途に供する床面積400 平方メートルの居室に、換気に有効な部分の面積が20 平方メートルの窓を設けた場合においては、換気設備を設けなくてもよい、という内容でした。開けられる窓の面積と、換気設備を設置する義務を別々に確認します。400平方メートルの居室に対し20平方メートルの窓があっても、集会場の居室には換気設備が必要です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q5.10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "開けられる窓の面積と、換気設備を設置する義務を別々に確認します。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "準工業地域内の有料老人ホームの居室（天窓を有しないもの）で、外側にぬれ縁ではない幅1 mの縁側を有する開口部（道に面しないもの）の採光補正係数は、水平距離が6 mであり、かつ、採光関係比率が0.24 である場合",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q5.09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "集会場の用途に供する床面積400 m²の居室に、換気に有効な部分の面積が20 m²の窓を設けた場合においては、換気設備を設けなくてもよい",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q5.09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "物品販売業を営む店舗で床面積の合計が1,600 m²のものにおける客用の階段で、その高さが3 mを超えるものにあっては、高さ3 m以内ごとに踊場を設けなければならない",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q5.09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "居室の天井の高さは、室の床面から測り、1 室で天井の高さの異なる部分がある場合においては、その平均の高さを2.1 m以上としなければならない",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q5.09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q5.09"
+      ],
+      "kind": "compare",
+      "title": "集会場の換気",
+      "rows": [
+        [
+          "2番",
+          "開けられる窓の面積と、換気設備を設置する義務を別々に確認します"
+        ]
+      ],
+      "caption": "集会場の換気の要点",
+      "progressive": false
+    }
+  ]
+}

@@ -1,0 +1,262 @@
+{
+  "question_id": "kenchikushi1-2018-annual-houki-q9",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2018-1st-gakka3.pdf#page=6",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2018-1st-gokakukijun.pdf#page=1",
+    "law_reference_date": "2018-01-01"
+  },
+  "original": {
+    "prompt": "防火・避難に関する次の記述のうち、建築基準法上、誤っているものはどれか。ただし、耐火性能検証法、防火区画検証法、階避難安全検証法、全館避難安全検証法及び国土交通大臣の認定による安全性の確認は行わないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "主要構造部を準耐火構造とした地上2 階建ての展示場の避難階以外の階においては、主たる用途に供する居室の各部分から避難階又は地上に通ずる直通階段の一に至る歩行距離を、原則として、30 m以下としなければならない。"
+      },
+      {
+        "label_official": "2",
+        "text": "延べ面積2,000 m²の病院において、床面積100 m²以内ごとに防火区画した部分については、排煙設備を設けなくてもよい。"
+      },
+      {
+        "label_official": "3",
+        "text": "延べ面積3,000 m²、地上3 階建てのスポーツの練習場には、非常用の照明装置を設けなくてもよい。"
+      },
+      {
+        "label_official": "4",
+        "text": "各階を物品販売業を営む店舗の用途に供する地上3 階建ての建築物（各階の床面積600 m²）においては、各階における避難階段の幅の合計を3.0 m以上としなければならない。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "建築基準法について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q9.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。売場の避難階段の幅。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "防火、避難に関する次の記述のうち、建築基準法上、誤っているものはどれか。ただし、耐火性能検証法、防火区画検証法、階避難安全検証法、全館避難安全検証法及び国土交通大臣の認定による安全性の確認は行わないものとする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。主要構造部を準耐火構造とした地上2 階建ての展示場の避難階以外の階においては、主たる用途に供する居室の各部分から避難階又は地上に通ずる直通階段の一に至る歩行距離を、原則として、30 メートル以下としなければならない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q9.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。延べ面積2000 平方メートルの病院において、床面積100 平方メートル以内ごとに防火区画した部分については、排煙設備を設けなくてもよい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q9.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。延べ面積3000 平方メートル、地上3 階建てのスポーツの練習場には、非常用の照明装置を設けなくてもよい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q9.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。各階を物品販売業を営む店舗の用途に供する地上3 階建ての建築物、各階の床面積600 平方メートル、においては、各階における避難階段の幅の合計を3.0 メートル以上としなければならない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q9.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築基準法について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。各階を物品販売業を営む店舗の用途に供する地上3 階建ての建築物、各階の床面積600 平方メートル、においては、各階における避難階段の幅の合計を3.0 メートル以上としなければならない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q9.09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件を確認します。各階の売場は600 平方メートル。階数は3階。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、各階を物品販売業を営む店舗の用途に供する地上3 階建ての建築物、各階の床面積600 平方メートル、においては、各階における避難階段の幅の合計を3.0 メートル以上としなければならない、という内容でした。必要な合計幅は、上の階のうち最も広い売場の面積から計算します。600平方メートルを100で割ると6です。1区分当たり60センチメートルなので、合計360センチメートルが必要です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q9.11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "必要な合計幅は、上の階のうち最も広い売場の面積から計算します。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "主要構造部を準耐火構造とした地上2 階建ての展示場の避難階以外の階においては、主たる用途に供する居室の各部分から避難階又は地上に通ずる直通階段の一に至る歩行距離を、原則として、30 m以下としなければならない",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q9.10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "延べ面積2,000 m²の病院において、床面積100 m²以内ごとに防火区画した部分については、排煙設備を設けなくてもよい",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q9.10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "延べ面積3,000 m²、地上3 階建てのスポーツの練習場には、非常用の照明装置を設けなくてもよい",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q9.10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "各階を物品販売業を営む店舗の用途に供する地上3 階建ての建築物（各階の床面積600 m²）においては、各階における避難階段の幅の合計を3.0 m以上としなければならない",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q9.10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q9.09",
+        "q9.10"
+      ],
+      "kind": "calc",
+      "title": "売場の避難階段の幅",
+      "rows": [
+        [
+          "必要な幅",
+          "600÷100×60 cm＝3.6 m"
+        ]
+      ],
+      "caption": "売場の避難階段の幅の要点",
+      "progressive": false,
+      "pinned_numbers": [
+        [
+          "各階の売場",
+          "600 m²"
+        ],
+        [
+          "階数",
+          "3階"
+        ]
+      ]
+    }
+  ],
+  "calculation": true
+}
