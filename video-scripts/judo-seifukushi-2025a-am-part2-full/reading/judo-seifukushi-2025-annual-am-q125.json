@@ -1,0 +1,233 @@
+{
+  "question_id": "judo-seifukushi-2025-annual-am-q125",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.zaijusei.com/doc/2026_34_gozen.pdf#page=37",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken16/dl/seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "1型アレルギーに関与するのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "IgG"
+      },
+      {
+        "label_official": "2",
+        "text": "IgM"
+      },
+      {
+        "label_official": "3",
+        "text": "IgA"
+      },
+      {
+        "label_official": "4",
+        "text": "IgE"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "1型アレルギーに関与するのはどれか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問125。アレルギー反応と抗体。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "1型アレルギーに関与するのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、アイジージー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、アイジーエム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、アイジーエー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、アイジーイー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "1型アレルギーに関与するのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番、アイジーイーです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "アイジーイーが肥満細胞の表面に結合します。抗原が複数のアイジーイーをつなぐと、肥満細胞からヒスタミンなどが放出されます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。アイジージーは病原体を貪食されやすくするほか、胎盤を通って胎児に移行します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。アイジーエムは免疫反応の早期に作られ、補体の活性化にも関わります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。アイジーエーは、粘膜の表面を防御する役割を担います。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "即時型のアレルギーでは、アイジーイーと肥満細胞の反応が中心です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "IgG",
+      "error_span": "IgG",
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "IgM",
+      "error_span": "IgM",
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "IgA",
+      "error_span": "IgA",
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "IgE",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "IgG",
+      "meaning": "免疫グロブリンG",
+      "reading": "アイジージー"
+    },
+    {
+      "literal": "IgM",
+      "meaning": "免疫グロブリンM",
+      "reading": "アイジーエム"
+    },
+    {
+      "literal": "IgA",
+      "meaning": "免疫グロブリンA",
+      "reading": "アイジーエー"
+    },
+    {
+      "literal": "IgE",
+      "meaning": "免疫グロブリンE",
+      "reading": "アイジーイー"
+    }
+  ]
+}
