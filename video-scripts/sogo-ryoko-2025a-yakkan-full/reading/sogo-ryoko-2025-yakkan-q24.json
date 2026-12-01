@@ -1,0 +1,173 @@
+{
+  "question_id": "sogo-ryoko-2025-yakkan-q24",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://static.jata-net.or.jp/wp/wp-content/uploads/2025/11/2025_eqqbis02.pdf",
+    "answer_url": "https://static.jata-net.or.jp/wp/wp-content/uploads/2025/11/2025_examsogo_correctan.pdf",
+    "law_reference_date": "2025-08-01"
+  },
+  "original": {
+    "prompt": "会社は手荷物の引渡にあたり、手荷物切符及び手荷物合符の所持人がその手荷物の引渡を受ける正当な権利者であるかどうかを確認する義務を負い、確認しなかったことに起因する損害については賠償する責を負う。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "正しい"
+      },
+      {
+        "label_official": "b",
+        "text": "誤っている"
+      }
+    ],
+    "answer_official_label": "b"
+  },
+  "ask": {
+    "text": "国際運送約款、日本航空、について、該当する選択肢はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q24.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。国際運送約款(日本航空)。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "会社は手荷物の引渡にあたり、手荷物切符及び手荷物合符の所持人がその手荷物の引渡を受ける正当な権利者であるかどうかを確認する義務を負い、確認しなかったことに起因する損害については賠償する責を負う。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q24.03",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "選択肢エー。正しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "a",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q24.04",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "選択肢ビー。誤っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "b",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q24.05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "国際運送約款、日本航空、について、該当する選択肢はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.06",
+      "role": "reveal",
+      "source_ref": "choices[b]",
+      "say": "正解は選択肢ビー。「誤っている」です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "q24.07",
+      "role": "reason",
+      "source_ref": "choices[b]",
+      "say": "選択肢ビーは、「誤っている」という内容でした。正しい選択 かっこ、イコール正答、かっことじ 。確認義務と賠償責任を、負う、としている点が誤り。約款は手荷物合符の所持人への引渡しで足りるとし、確認義務を負わない旨を定めている。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "q24.08",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "選択肢エーは、「正しい」という内容でした。会社は所持人が正当な権利者であるかを確認する義務を負わず、確認しなかったことによる損害の賠償責任も負わないため、この記述は正しくない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "q24.09",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "約款は手荷物合符の所持人への引渡しで足りるとし、確認義務を負わない旨を定めている。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "正しい",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q24.08"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "correct",
+      "judgement_span": "誤っている",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q24.07"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q24.07"
+      ],
+      "kind": "compare",
+      "title": "国際運送約款(日本航空)",
+      "rows": [
+        [
+          "b",
+          "正しい選択(=正答)"
+        ]
+      ],
+      "active": {
+        "q24.07": 0
+      }
+    }
+  ]
+}
