@@ -1,0 +1,314 @@
+{
+  "question_id": "kyoin-kobe-2024-annual-kyotsu-37",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.city.kobe.lg.jp/documents/74098/01ippannkyouyou.pdf",
+    "answer_url": "https://www.city.kobe.lg.jp/documents/74098/01ippannkyouyou_1.pdf"
+  },
+  "original": {
+    "prompt": "次の図のような街路がある。この街路を、Aさんは地点Pを出発し1秒間に右に1マスまたは下に1マスずつ地点Qまで歩き、Bさんは、Aさんと同時に地点Qを出発し1秒間に左に1マスまたは上に1マスずつ地点Pまで歩くとき、AさんとBさんが出会う確率として適切なものを選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1/25"
+      },
+      {
+        "label_official": "2",
+        "text": "6/25"
+      },
+      {
+        "label_official": "3",
+        "text": "11/25"
+      },
+      {
+        "label_official": "4",
+        "text": "16/25"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "2人が格子の道を反対側から進むとき、出会う確率を選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q37.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問37。格子の道で出会う確率。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q37.02",
+      "role": "figure_notice",
+      "source_ref": "f1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q37.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の図のような街路がある。この街路を、エーさんは地点ピーを出発し1秒間に右に1マスまたは下に1マスずつ地点キューまで歩き、ビーさんは、エーさんと同時に地点キューを出発し1秒間に左に1マスまたは上に1マスずつ地点ピーまで歩くとき、エーさんとビーさんが出会う確率として適切なものを選べ。",
+      "transform_codes": [
+        "oral_reference",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q37.04",
+      "role": "figure_overview",
+      "source_ref": "f1",
+      "say": "横4マス、縦2マスの格子。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q37.05",
+      "role": "figure_overview",
+      "source_ref": "f1",
+      "say": "左上が地点ピー、右下が地点キュー。",
+      "transform_codes": [
+        "figure",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q37.06",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。25分の1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q37.07",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。25分の6。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q37.08",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。25分の11。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q37.09",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。25分の16。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q37.10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "2人が格子の道を反対側から進むとき、出会う確率を選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q37.11",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。25分の11。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "format",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q37.12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の内容は、25分の11です。条件は横4マス、縦2マスで、2人とも1秒に1マスずつ進みます。片道は6歩なので、出会うなら3歩目が終わったときです。どの道も6歩のうち2歩が縦なので、道は15通りです。途中で出会える地点は3つです。どちら側の人も、その3点を通る道は順に3、9、3通りです。同じ地点を通る組合せは、3かける3、9かける9、3かける3を足した99通りです。全体の225通りで割り、25分の11です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q37.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "全体の225通りで割り、25分の11です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1/25",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q37.12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "6/25",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q37.12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "11/25",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q37.12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "16/25",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q37.12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "P",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "ピー"
+    },
+    {
+      "literal": "Q",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "キュー"
+    },
+    {
+      "literal": "B",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "ビー"
+    },
+    {
+      "literal": "1/25",
+      "meaning": "分数",
+      "reading": "25分の1"
+    },
+    {
+      "literal": "6/25",
+      "meaning": "分数",
+      "reading": "25分の6"
+    },
+    {
+      "literal": "11/25",
+      "meaning": "分数",
+      "reading": "25分の11"
+    },
+    {
+      "literal": "16/25",
+      "meaning": "分数",
+      "reading": "25分の16"
+    }
+  ],
+  "figures": [
+    {
+      "id": "f1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "横4マス、縦2マスの格子。左上が地点P、右下が地点Q",
+      "imageUrls": [
+        "https://www.kakomon-ai.jp/questions/kyoin-kobe/2024/kyotsu-37.webp"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/kyoin-kobe/2024/kyotsu-37.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "q37.12",
+      "kind": "calc",
+      "title": "格子の道で出会う確率",
+      "rows": [
+        [
+          "片道の経路",
+          "6回のうち縦に進む2回を選び15通り"
+        ],
+        [
+          "中間地点の経路数",
+          "それぞれ3、9、3通り"
+        ],
+        [
+          "同じ地点",
+          " (3² ＋ 9² ＋ 3²) ÷ 15² ＝ 11/25"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "横×縦",
+          "4マス × 2マス"
+        ],
+        [
+          "移動",
+          "1秒に1マス"
+        ],
+        [
+          "片道の移動",
+          "6マス"
+        ]
+      ]
+    }
+  ]
+}

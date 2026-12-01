@@ -1,0 +1,223 @@
+{
+  "question_id": "kyoin-kobe-2024-annual-kyotsu-22",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.city.kobe.lg.jp/documents/74098/01ippannkyouyou.pdf",
+    "answer_url": "https://www.city.kobe.lg.jp/documents/74098/01ippannkyouyou_1.pdf"
+  },
+  "original": {
+    "prompt": "一つの内角の大きさと、一つの外角の大きさがともに整数であるような正n角形は何通りあるか。適切なものを選べ。ただし、n≧3とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "16通り"
+      },
+      {
+        "label_official": "2",
+        "text": "22通り"
+      },
+      {
+        "label_official": "3",
+        "text": "24通り"
+      },
+      {
+        "label_official": "4",
+        "text": "28通り"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "内角と外角がともに整数となる正多角形は、何通りですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q22.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。正多角形の外角と約数。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "一つの内角の大きさと、一つの外角の大きさがともに整数であるような正エヌ角形は何通りあるか。適切なものを選べ。ただし、エヌ大なりイコール3とする。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。16通り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q22.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。22通り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q22.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。24通り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q22.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。28通り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q22.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "内角と外角がともに整数となる正多角形は、何通りですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。22通り。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q22.09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の内容は、22通りです。条件は、辺が3本以上で、内角も外角も整数です。外角とは、辺に沿って進むときに曲がる角度です。1周の外角の合計は360度です。つまり辺の数が360を割り切れると、外角は整数になります。内角は180度から外角を引くので、同じ条件で整数です。360の約数は24個あります。1と2は多角形にならないため、22通りです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q22.10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "1と2は多角形にならないため、22通りです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "16通り",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q22.09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "22通り",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q22.09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "24通り",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q22.09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "28通り",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q22.09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "≧",
+      "meaning": "演算・関係・移動",
+      "reading": "大なりイコール"
+    },
+    {
+      "literal": "n",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "エヌ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q22.09",
+      "kind": "calc",
+      "title": "正多角形の外角と約数",
+      "rows": [
+        [
+          "1つの外角",
+          "360° ÷ 辺の数"
+        ],
+        [
+          "整数となる条件",
+          "辺の数は360の約数"
+        ],
+        [
+          "通り数",
+          "24 − 2 ＝ 22通り"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "最小の辺の数",
+          "3本"
+        ],
+        [
+          "外角の合計",
+          "360°"
+        ]
+      ]
+    }
+  ]
+}
