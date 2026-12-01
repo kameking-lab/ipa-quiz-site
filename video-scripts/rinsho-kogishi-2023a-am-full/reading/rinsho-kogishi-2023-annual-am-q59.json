@@ -1,0 +1,321 @@
+{
+  "question_id": "rinsho-kogishi-2023-annual-am-q59",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaame.or.jp/ce/pdf/37am.pdf#page=23",
+    "answer_url": "https://www.jaame.or.jp/ce/pdf/37ans.pdf#page=1"
+  },
+  "original": {
+    "prompt": "図の網掛け部分を表す論理式はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "A·¬B·C ＋ ¬A·B·C"
+      },
+      {
+        "label_official": "2",
+        "text": "(A·B ＋ ¬A·¬B)·C"
+      },
+      {
+        "label_official": "3",
+        "text": "(A·B ＋ ¬(A·B))·¬C"
+      },
+      {
+        "label_official": "4",
+        "text": "(A＋B)·(¬A＋¬B)·¬C"
+      },
+      {
+        "label_official": "5",
+        "text": "(A＋B)·¬(A＋B)·C"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "図の網掛け部分を表す論理式はどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q59.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問59。臨床工学の基礎。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q59.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q59.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図の網掛け部分を表す論理式はどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q59.04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "A・B・Cの3集合のベン図。AとBの一部が網掛けされている。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q59.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。A·¬B·C たす ¬A·B·C。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q59.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。A·B たす ¬A·¬B、·C。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q59.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。A·B たす ¬、A·B、·¬C。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q59.08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。A たす B、·、¬A たす ¬B、·¬C。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q59.09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。A たす B、·¬、A たす B、·C。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q59.10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "図の網掛け部分を表す論理式はどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q59.11",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は、4番。A たす B、·、¬A たす ¬B、·¬Cです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q59.12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、A たす B、·、¬A たす ¬B、·¬Cという内容でした。AかBの一方にだけ属する部分を選び、Cを除外している。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q59.13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、A·¬B·C たす ¬A·B·Cという内容でした。Cに属する領域を選ぶ式。網掛けはCの外側にある。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q59.14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、A·B たす ¬A·¬B、·Cという内容でした。Cに加えて、AとBがともに真またはともに偽の領域を選ぶ。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q59.15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、A·B たす ¬、A·B、·¬Cという内容でした。括弧内は常に真なのでCの外側全部になり、網掛けより広い。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q59.16",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、A たす B、·¬、A たす B、·Cという内容でした。A たす Bとその否定の積は常に偽となり、図の領域を表せない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q59.17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "AかBの一方にだけ属する部分を選び、Cを除外している。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "A·¬B·C ＋ ¬A·B·C",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q59.13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "(A·B ＋ ¬A·¬B)·C",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q59.14"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "(A·B ＋ ¬(A·B))·¬C",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q59.15"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "(A＋B)·(¬A＋¬B)·¬C",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q59.12"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "(A＋B)·¬(A＋B)·C",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q59.16"
+    }
+  ],
+  "imageUrls": [
+    "https://kakomon-ai.jp/questions/rinsho-kogishi/2023-annual-am/q59.png"
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "A・B・Cの3集合のベン図。AとBの一部が網掛けされている。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q59.12",
+        "q59.13",
+        "q59.14",
+        "q59.15"
+      ],
+      "kind": "compare",
+      "title": "臨床工学の基礎",
+      "rows": [
+        [
+          "4番",
+          "AかBの一方にだけ属する部分を選び、Cを除外している"
+        ],
+        [
+          "1番",
+          "Cに属する領域を選ぶ式"
+        ],
+        [
+          "2番",
+          "Cに加えて、AとBがともに真またはともに偽の領域を選ぶ"
+        ],
+        [
+          "3番",
+          "括弧内は常に真なのでCの外側全部になり、網掛けより広い"
+        ]
+      ],
+      "active": {
+        "q59.12": 0,
+        "q59.13": 1,
+        "q59.14": 2,
+        "q59.15": 3
+      }
+    }
+  ]
+}
