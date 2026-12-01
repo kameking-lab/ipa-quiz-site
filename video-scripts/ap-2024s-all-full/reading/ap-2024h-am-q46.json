@@ -1,0 +1,262 @@
+{
+  "question_id": "ap-2024h-am-q46",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_ap_am_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_ap_am_ans.pdf"
+  },
+  "original": {
+    "prompt": "モジュール結合度に関する記述のうち、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "あるモジュールがCALL 命令を使用せずにJUMP 命令でほかのモジュールを呼び出すとき、このモジュール間の関係は、外部結合である。"
+      },
+      {
+        "label_official": "イ",
+        "text": "実行する機能や論理を決定するために引数を受け渡すとき,このモジュール間の関係は,内容結合である。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "大域的な単一のデータ項目を参照するモジュール間の関係は、制御結合である。"
+      },
+      {
+        "label_official": "エ",
+        "text": "大域的なデータを参照するモジュール間の関係は、共通結合である。"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "モジュール結合度に関する記述のうち、適切なものはどれですか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問46。モジュール結合度。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "モジュール結合度に関する記述のうち、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。あるモジュールがシー・エー・エル・エル命令を使用せずにジェー・ユー・エム・ピー 命令でほかのモジュールを呼び出すとき、このモジュール間の関係は、外部結合である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。実行する機能や論理を決定するために引数を受け渡すとき、このモジュール間の関係は、内容結合である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。大域的な単一のデータ項目を参照するモジュール間の関係は、制御結合である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。大域的なデータを参照するモジュール間の関係は、共通結合である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "モジュール結合度に関する記述のうち、適切なものはどれですか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。大域的なデータを参照するモジュール間の関係は、共通結合であるという選択肢です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、大域的なデータを参照するモジュール間の関係は、共通結合であるという内容でした。正しいです。大域的なデータ領域を共有するモジュールは同じ領域へ依存するため、共通結合に該当します。共通結合は複数モジュールが大域的なデータ領域を共有する関係です。データだけの受渡し、動作の指示、他モジュールの内部への干渉を区別します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、このモジュール間の関係はという内容でした。誤りです。他モジュールの内部へ直接飛び込むような関係は内容結合で、外部データの参照による結合とは違います。共通結合は複数モジュールが大域的なデータ領域を共有する関係です。データだけの受渡し、動作の指示、他モジュールの内部への干渉を区別します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、実行する機能や論理を決定するために引数を受け渡すとき、このモジュール間の関係は、内容結合であるという内容でした。誤りです。相手の機能や論理を決める引数の受渡しは制御結合で、内部へ直接干渉する内容結合ではありません。共通結合は複数モジュールが大域的なデータ領域を共有する関係です。データだけの受渡し、動作の指示、他モジュールの内部への干渉を区別します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、大域的な単一のデータ項目を参照するモジュール間の関係は、制御結合であるという内容でした。誤りです。大域的な単一データ項目の共有は外部結合側の説明で、相手の動作を指示する制御結合ではありません。共通結合は複数モジュールが大域的なデータ領域を共有する関係です。データだけの受渡し、動作の指示、他モジュールの内部への干渉を区別します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "共通結合は、複数のモジュールが大域的なデータ構造、グローバル変数など、を共有してアクセスしている状態を指します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "あるモジュールがCALL 命令を使用せずにJUMP 命令でほかのモジュールを呼び出すとき、このモジュール間の関係は、外部結合である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "実行する機能や論理を決定するために引数を受け渡すとき,このモジュール間の関係は,内容結合である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "大域的な単一のデータ項目を参照するモジュール間の関係は、制御結合である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "大域的なデータを参照するモジュール間の関係は、共通結合である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "CALL",
+      "meaning": "シー・エー・エル・エル",
+      "reading": "シー・エー・エル・エル"
+    },
+    {
+      "literal": "JUMP",
+      "meaning": "ジェー・ユー・エム・ピー",
+      "reading": "ジェー・ユー・エム・ピー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "モジュール結合度",
+      "rows": [
+        [
+          "エ",
+          "正しいです"
+        ],
+        [
+          "ア",
+          "誤りです"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1
+      }
+    }
+  ]
+}

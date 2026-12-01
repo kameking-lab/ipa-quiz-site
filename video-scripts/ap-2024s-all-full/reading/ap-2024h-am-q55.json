@@ -1,0 +1,319 @@
+{
+  "question_id": "ap-2024h-am-q55",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_ap_am_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_ap_am_ans.pdf"
+  },
+  "original": {
+    "prompt": "SaaS (Software as a Service) による新規サービスを提供するに当たって、顧客への課金方式を検討している。課金方式 ①～④のうち、想定利用状況に基づいて最も高い利益が得られる課金方式を採用したときの、年間利益は何万円か。ここで、新規サービスの課金は月ごとに行い、各月の想定利用状況は同じとする。また、新規サービスの運用に掛かる費用は1,050万円/年とする。",
+    "conditions": [
+      "〔課金方式〕\n①月間のサービス利用時間による従量課金\n4,000円/時間\n②月間のトランザクション件数による従量課金\n700円/件\n③月末時点のディスク割当て量による従量課金\n300円/GB\n④月末時点の利用者ID数による従量課金\n1,600円/ID",
+      "〔想定利用状況〕\n・サービス利用時間\n250時間/月\n・トランザクション件数\n1,500件/月\n・月末時点のディスク割当て量\n3,300 GB\n・月末時点の利用者 ID 数\n650 ID"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "150"
+      },
+      {
+        "label_official": "イ",
+        "text": "198"
+      },
+      {
+        "label_official": "ウ",
+        "text": "210"
+      },
+      {
+        "label_official": "エ",
+        "text": "260"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "サービスマネジメントについて、どれが当てはまりますか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問55。サービスマネジメント。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "Saaエス 、Software as a Service、 による新規サービスを提供するに当たって、顧客への課金方式を検討している。課金方式 1から4のうち、想定利用状況に基づいて最も高い利益が得られる課金方式を採用したときの、年間利益は何万円か。ここで、新規サービスの課金は月ごとに行い、各月の想定利用状況は同じとする。また、新規サービスの運用に掛かる費用は1050万円、年とする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "課金方式。1月間のサービス利用時間による従量課金。4000円、時間。2月間のトランザクション件数による従量課金。700円、件。3月末時点のディスク割当て量による従量課金。300円、ジー・ビー。4月末時点の利用者アイ・ディー数による従量課金。1600円、アイ・ディー。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "想定利用状況。・サービス利用時間。250時間、月。・トランザクション件数。1500件、月。・月末時点のディスク割当て量。3300 ジー・ビー。・月末時点の利用者アイ・ディー 数。650 アイ・ディー。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。150。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。198。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。210。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。260。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "サービスマネジメントについて、どれが当てはまりますか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。210です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、210という内容でした。正しいです。2のトランザクション課金が月105万円で最大なので、年間売上1260から1050を引くと210万円です。月の売上は順に100、105、99、104万円です。最大の105万円を12倍すると1260万円で、運用費1050万円を引き年間利益は210万円です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、150という内容でした。誤りです。150万円は1の年間利益で、2の210万円より小さいため、最高利益を選ぶ条件に合いません。月の売上は順に100、105、99、104万円です。最大の105万円を12倍すると1260万円で、運用費1050万円を引き年間利益は210万円です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、198という内容でした。誤りです。198万円は4の年間利益です。2ではさらに12万円多い210万円の利益が得られます。月の売上は順に100、105、99、104万円です。最大の105万円を12倍すると1260万円で、運用費1050万円を引き年間利益は210万円です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、260という内容でした。誤りです。260万円は四方式のどの年間利益にも一致しません。最大月売上105万円から年間の費用を控除します。月の売上は順に100、105、99、104万円です。最大の105万円を12倍すると1260万円で、運用費1050万円を引き年間利益は210万円です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "各課金方式の年間売上を計算し、運用費用を引きます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "150",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "198",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "210",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "260",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "S",
+      "meaning": "エス",
+      "reading": "エス"
+    },
+    {
+      "literal": ",",
+      "meaning": "",
+      "reading": ""
+    },
+    {
+      "literal": "~",
+      "meaning": "から",
+      "reading": "から"
+    },
+    {
+      "literal": "/",
+      "meaning": "、",
+      "reading": "、"
+    },
+    {
+      "literal": "GB",
+      "meaning": "ジー・ビー",
+      "reading": "ジー・ビー"
+    },
+    {
+      "literal": "ID",
+      "meaning": "アイ・ディー",
+      "reading": "アイ・ディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "サービスマネジメント",
+      "rows": [
+        [
+          "ウ",
+          "正しいです"
+        ],
+        [
+          "ア",
+          "誤りです"
+        ]
+      ],
+      "active": {
+        "s11": 0,
+        "s12": 1
+      }
+    }
+  ]
+}

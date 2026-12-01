@@ -1,0 +1,263 @@
+{
+  "question_id": "ap-2024h-am-q47",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_ap_am_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_ap_am_ans.pdf"
+  },
+  "original": {
+    "prompt": "ソフトウェア信頼度成長モデルの一つであって、テスト工程においてバグが収束したと判定する根拠の一つとして使用するゴンペルツ曲線はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "累積誤り検出数とテスト項目消化数が、どちらも右肩上がりの直線"
+      },
+      {
+        "label_official": "イ",
+        "text": "累積誤り検出数とテスト項目消化数が、S字カーブで飽和する"
+      },
+      {
+        "label_official": "ウ",
+        "text": "累積誤り検出数とテスト項目消化数が、初期に急増し、その後緩やかに飽和する"
+      },
+      {
+        "label_official": "エ",
+        "text": "累積誤り検出数とテスト項目消化数が、初期に緩やかで、その後急増する"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "開発技術について、どれが当てはまりますか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問47。開発技術。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ソフトウェア信頼度成長モデルの一つであって、テスト工程においてバグが収束したと判定する根拠の一つとして使用するゴンペルツ曲線はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。累積誤り検出数とテスト項目消化数が、どちらも右肩上がりの直線。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。累積誤り検出数とテスト項目消化数が、エス字カーブで飽和する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。累積誤り検出数とテスト項目消化数が、初期に急増し、その後緩やかに飽和する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。累積誤り検出数とテスト項目消化数が、初期に緩やかで、その後急増する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "開発技術について、どれが当てはまりますか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。累積誤り検出数とテスト項目消化数が、初期に急増し、その後緩やかに飽和するという選択肢です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、累積誤り検出数とテスト項目消化数が、初期に急増し、その後緩やかに飽和するという内容でした。原本のウは、最初は増加が緩やかで、中盤で速くなり、終盤で再び緩やかになります。この非対称のエス字形がゴンペルツ曲線です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、累積誤り検出数とテスト項目消化数が、どちらも右肩上がりの直線という内容でした。原本のアは、テストを消化するほど検出数が急に増え、勾配は大きくなり続けます。終盤に検出数の伸びが鈍る収束の形を示していません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、累積誤り検出数とテスト項目消化数が、エス字カーブで飽和するという内容でした。原本のイは直線で、テストを同じ件数だけ増やすたびに同じ数の誤りが見つかります。増加が鈍って上限に近づく形ではありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、累積誤り検出数とテスト項目消化数が、初期に緩やかで、その後急増するという内容でした。原本のエも終盤は飽和しますが、開始直後から傾きが大きく、その後は小さくなるだけです。検出が加速する前半がありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ゴンペルツ曲線では、累積検出数の伸びは初期に緩やかで、中盤に増し、終盤に再び鈍って上限に近づきます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "累積誤り検出数とテスト項目消化数が、どちらも右肩上がりの直線",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "累積誤り検出数とテスト項目消化数が、S字カーブで飽和する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "累積誤り検出数とテスト項目消化数が、初期に急増し、その後緩やかに飽和する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "累積誤り検出数とテスト項目消化数が、初期に緩やかで、その後急増する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "S",
+      "meaning": "エス",
+      "reading": "エス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "開発技術",
+      "rows": [
+        [
+          "ウ",
+          "原本のウは、最初は増加が緩やかで、中盤で速くなり、終盤で再び緩やかになります"
+        ],
+        [
+          "ア",
+          "原本のアは、テストを消化するほど検出数が急に増え、勾配は大きくなり続けます"
+        ],
+        [
+          "イ",
+          "原本のイは直線で、テストを同じ件数だけ増やすたびに同じ数の誤りが見つかります"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      }
+    }
+  ]
+}

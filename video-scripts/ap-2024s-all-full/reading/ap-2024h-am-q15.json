@@ -1,0 +1,250 @@
+{
+  "question_id": "ap-2024h-am-q15",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_ap_am_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_ap_am_ans.pdf"
+  },
+  "original": {
+    "prompt": "コンピュータの性能評価には、シミュレーションを用いた方法,解析的な方法などがある。シミュレーションを用いた方法の特徴はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "解析的な方法よりも計算量が少なく、効率的に解が求まる。"
+      },
+      {
+        "label_official": "イ",
+        "text": "解析的な方法よりも、乱数を用いることで高精度の解が得られる。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "解析的に解が求められないモデルに対しても、数値的に解が求まる。"
+      },
+      {
+        "label_official": "エ",
+        "text": "解析的に解が求められるモデルの検証には使用できない。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "シミュレーションを用いた方法の特徴はどれですか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。開発技術。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "コンピュータの性能評価には、シミュレーションを用いた方法、解析的な方法などがある。シミュレーションを用いた方法の特徴はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。解析的な方法よりも計算量が少なく、効率的に解が求まる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。解析的な方法よりも、乱数を用いることで高精度の解が得られる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。解析的に解が求められないモデルに対しても、数値的に解が求まる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。解析的に解が求められるモデルの検証には使用できない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "シミュレーションを用いた方法の特徴はどれですか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。解析的に解が求められないモデルに対しても、数値的に解が求まるという選択肢です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、解析的に解が求められないモデルに対しても、数値的に解が求まるという内容でした。正しいです。解析解が得られない場合でもモデルを動かして数値的に評価できるため、適切な特徴です。シミュレーションはモデルの挙動を計算機上で再現して評価します。式を解析的に解けない複雑な条件にも適用できますが、精度や計算量は条件次第です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、解析的な方法よりも計算量が少なく、効率的に解が求まるという内容でした。誤りです。試行の反復が必要になる場合があり、解析解を求める方法より必ず計算量が少ないとはいえません。シミュレーションはモデルの挙動を計算機上で再現して評価します。式を解析的に解けない複雑な条件にも適用できますが、精度や計算量は条件次第です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、解析的な方法よりも、乱数を用いることで高精度の解が得られるという内容でした。誤りです。乱数を使えば必ず高精度になるわけではなく、モデルや試行数による誤差を評価する必要があります。シミュレーションはモデルの挙動を計算機上で再現して評価します。式を解析的に解けない複雑な条件にも適用できますが、精度や計算量は条件次第です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、解析的に解が求められるモデルの検証には使用できないという内容でした。誤りです。解析解のあるモデルにも適用し、計算結果との比較でモデルや実装を検証できます。シミュレーションはモデルの挙動を計算機上で再現して評価します。式を解析的に解けない複雑な条件にも適用できますが、精度や計算量は条件次第です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "シミュレーションは、現実のシステムをモデル化してコンピュータ上で動かし、その振る舞いを分析する方法です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "解析的な方法よりも計算量が少なく、効率的に解が求まる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "解析的な方法よりも、乱数を用いることで高精度の解が得られる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "解析的に解が求められないモデルに対しても、数値的に解が求まる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "解析的に解が求められるモデルの検証には使用できない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "開発技術",
+      "rows": [
+        [
+          "ウ",
+          "正しいです"
+        ],
+        [
+          "ア",
+          "誤りです"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1
+      }
+    }
+  ]
+}

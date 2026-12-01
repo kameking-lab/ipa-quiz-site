@@ -1,0 +1,278 @@
+{
+  "question_id": "ap-2024h-am-q25",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_ap_am_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_ap_am_ans.pdf"
+  },
+  "original": {
+    "prompt": "ストアドプロシージャの利点はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "アプリケーションプログラムからネットワークを介して DBMS にアクセスする場合,両者間の通信量を減少させる。"
+      },
+      {
+        "label_official": "イ",
+        "text": "アプリケーションプログラムからの一連の要求を一括して処理することによって,DBMS 内の実行計画の数を減少させる。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "アプリケーションプログラムからの一連の要求を一括して処理することによって、DBMS 内の必要バッファ数を減少させる。"
+      },
+      {
+        "label_official": "エ",
+        "text": "データが格納されているディスク装置へのI/O回数を減少させる。"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "ストアドプロシージャの利点はどれですか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問25。ストアドプロシージャの利点。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ストアドプロシージャの利点はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。アプリケーションプログラムからネットワークを介してディー・ビー・エム・エスにアクセスする場合、両者間の通信量を減少させる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。アプリケーションプログラムからの一連の要求を一括して処理することによって、ディー・ビー・エム・エス内の実行計画の数を減少させる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。アプリケーションプログラムからの一連の要求を一括して処理することによって、ディー・ビー・エム・エス内の必要バッファ数を減少させる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。データが格納されているディスク装置へのアイ、オー回数を減少させる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ストアドプロシージャの利点はどれですか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。アプリケーションプログラムからネットワークを介してディー・ビー・エム・エスにアクセスする場合、両者間の通信量を減少させるという選択肢です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、アプリケーションプログラムからネットワークを介してディー・ビー・エム・エスにアクセスする場合、両者間の通信量を減少させるという内容でした。正しいです。ストアドプロシージャは、複数のエス・キュー・エル文と制御ロジックをディー・ビー・エム・エス側に登録しておき、クライアントからは1回呼び出すだけでまとめて実行させる仕組みです。エス・キュー・エル文を1つずつ送ってそのたびに結果を受け取る往復がなくなるので、ネットワーク上の通信量と通信回数が減ります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、アプリケーションプログラムからの一連の要求を一括して処理することによって、ディー・ビー・エム・エス内の実行計画の数を減少させるという内容でした。誤りです。ストアドプロシージャの中の各エス・キュー・エル文にも、それぞれ実行計画が必要です。プロシージャにまとめても実行計画の数そのものは減りません。利点として挙げられるのは、事前にコンパイルしておくことで構文解析や最適化の手間を省ける点であり、計画の数が減るわけではありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、ディー・ビー・エム・エス内の必要バッファ数を減少させるという内容でした。誤りです。ディー・ビー・エム・エス内で必要なバッファの数は、処理で読み書きするデータページの量やアクセスパターンで決まります。一連の要求をプロシージャにまとめても扱うデータ量は変わらないので、必要なバッファ数が減ることはストアドプロシージャの利点ではありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、データが格納されているディスク装置へのアイ、オー回数を減少させるという内容でした。誤りです。ディスク装置へのアイ、オー回数は、アクセスするデータ量、索引の有無、バッファのヒット率などで決まります。エス・キュー・エルをサーバ側でまとめて実行しても読み書きするページは同じなので、ディスクアイ、オーを減らすのはストアドプロシージャではなく、索引やバッファの調整の役割です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ストアドプロシージャは、複数のエス・キュー・エル文をデータベースサーバに登録し、アプリケーションからは一度の呼び出しで実行できる機能です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "アプリケーションプログラムからネットワークを介して DBMS にアクセスする場合,両者間の通信量を減少させる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "アプリケーションプログラムからの一連の要求を一括して処理することによって,DBMS 内の実行計画の数を減少させる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "アプリケーションプログラムからの一連の要求を一括して処理することによって、DBMS 内の必要バッファ数を減少させる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "データが格納されているディスク装置へのI/O回数を減少させる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "DBMS",
+      "meaning": "ディー・ビー・エム・エス",
+      "reading": "ディー・ビー・エム・エス"
+    },
+    {
+      "literal": "I",
+      "meaning": "アイ",
+      "reading": "アイ"
+    },
+    {
+      "literal": "O",
+      "meaning": "オー",
+      "reading": "オー"
+    },
+    {
+      "literal": "/",
+      "meaning": "、",
+      "reading": "、"
+    },
+    {
+      "literal": "SQL",
+      "meaning": "エス・キュー・エル",
+      "reading": "エス・キュー・エル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "ストアドプロシージャの利点",
+      "rows": [
+        [
+          "ア",
+          "正しいです"
+        ],
+        [
+          "イ",
+          "誤りです"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1
+      }
+    }
+  ]
+}

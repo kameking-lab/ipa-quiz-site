@@ -1,0 +1,289 @@
+{
+  "question_id": "ap-2024h-am-q31",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_ap_am_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_ap_am_ans.pdf"
+  },
+  "original": {
+    "prompt": "IP アドレス 208.77.188.166は、どのアドレスに該当するか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "グローバルアドレス"
+      },
+      {
+        "label_official": "イ",
+        "text": "プライベートアドレス"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ブロードキャストアドレス"
+      },
+      {
+        "label_official": "エ",
+        "text": "マルチキャストアドレス"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "アイ・ピー アドレス 208.77.188.166は、どのアドレスに該当するか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問31。ネットワーク。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アイ・ピー アドレス 208.77.188.166は、どのアドレスに該当するか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。グローバルアドレス。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。プライベートアドレス。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。ブロードキャストアドレス。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。マルチキャストアドレス。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "アイ・ピー アドレス 208.77.188.166は、どのアドレスに該当するか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。グローバルアドレスです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、グローバルアドレスという内容でした。正しいです。予約された私用範囲ではない通常のユニキャスト用なので、選択肢ではグローバルアドレスに当たります。208.77.188.166はプライベート用の予約範囲や224から239のマルチキャスト範囲に属しません。通常のインターネット上の単一宛先用アドレスです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、プライベートアドレスという内容でした。誤りです。私用範囲の8分の10、172.12分の16、192.16分の168のどれにも属さず、プライベートアドレスではありません。208.77.188.166はプライベート用の予約範囲や224から239のマルチキャスト範囲に属しません。通常のインターネット上の単一宛先用アドレスです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、ブロードキャストアドレスという内容でした。誤りです。全体又はサブネット内の全ホストへ送るブロードキャストを表す値ではなく、単一宛先のアドレスです。208.77.188.166はプライベート用の予約範囲や224から239のマルチキャスト範囲に属しません。通常のインターネット上の単一宛先用アドレスです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、マルチキャストアドレスという内容でした。誤りです。アイPv4マルチキャストは先頭が224から239の範囲なので、208から始まるこの値は該当しません。208.77.188.166はプライベート用の予約範囲や224から239のマルチキャスト範囲に属しません。通常のインターネット上の単一宛先用アドレスです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "アイ・ピーアドレス 208.77.188.166 は、インターネット上で一意に識別可能なグローバルアドレスの範囲に属します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "グローバルアドレス",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "プライベートアドレス",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "ブロードキャストアドレス",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "マルチキャストアドレス",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "IP",
+      "meaning": "アイ・ピー",
+      "reading": "アイ・ピー"
+    },
+    {
+      "literal": "~",
+      "meaning": "から",
+      "reading": "から"
+    },
+    {
+      "literal": "10/8",
+      "meaning": "8分の10",
+      "reading": "8分の10"
+    },
+    {
+      "literal": "16/12",
+      "meaning": "12分の16",
+      "reading": "12分の16"
+    },
+    {
+      "literal": "168/16",
+      "meaning": "16分の168",
+      "reading": "16分の168"
+    },
+    {
+      "literal": "I",
+      "meaning": "アイ",
+      "reading": "アイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "ネットワーク",
+      "rows": [
+        [
+          "ア",
+          "正しいです"
+        ],
+        [
+          "イ",
+          "誤りです"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,267 @@
+{
+  "question_id": "ap-2024h-am-q37",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_ap_am_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_ap_am_ans.pdf"
+  },
+  "original": {
+    "prompt": "DNSSEC で実現できることはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "DNS キャッシュサーバが得た応答の中のリソースレコードが、権威 DNS サーバで管理されているものであり、改ざんされていないことの検証"
+      },
+      {
+        "label_official": "イ",
+        "text": "権威 DNS サーバと DNS キャッシュサーバとの通信を暗号化することによる、ゾーン情報の漏えいの防止"
+      },
+      {
+        "label_official": "ウ",
+        "text": "長音“ー”と漢数字“一”などの似た文字をドメイン名に用いて、正規サイトのように見せかける攻撃の防止"
+      },
+      {
+        "label_official": "エ",
+        "text": "利用者のURLの入力誤りを悪用して、偽サイトに誘導する攻撃の検知"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "ディー・エヌ・エス・エス・イー・シー で実現できることはどれですか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問37。DNSSEC で実現できること。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ディー・エヌ・エス・エス・イー・シー で実現できることはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。ディー・エヌ・エスキャッシュサーバが得た応答の中のリソースレコードが、権威ディー・エヌ・エスサーバで管理されているものであり、改ざんされていないことの検証。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。権威ディー・エヌ・エスサーバとディー・エヌ・エスキャッシュサーバとの通信を暗号化することによる、ゾーン情報の漏えいの防止。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。長音“ー”と漢数字“一”などの似た文字をドメイン名に用いて、正規サイトのように見せかける攻撃の防止。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。利用者のユー・アール・エルの入力誤りを悪用して、偽サイトに誘導する攻撃の検知。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ディー・エヌ・エス・エス・イー・シー で実現できることはどれですか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。改ざんされていないことの検証です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、改ざんされていないことの検証という内容でした。正しいです。権威側で署名されたデータか、途中で改ざんされていないかを公開鍵で検証できるため適切です。ディー・エヌ・エス・エス・イー・シーはディー・エヌ・エスのリソースレコードに対するデジタル署名を検証します。内容の真正性と完全性を確認するもので、通信内容を隠す暗号化ではありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、ゾーン情報の漏えいの防止という内容でした。誤りです。ディー・エヌ・エス・エス・イー・シー自体は通信路を暗号化しないので、ゾーン情報などの内容を秘匿する効果ではありません。ディー・エヌ・エス・エス・イー・シーはディー・エヌ・エスのリソースレコードに対するデジタル署名を検証します。内容の真正性と完全性を確認するもので、通信内容を隠す暗号化ではありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、長音“ー”と漢数字“一”などの似た文字をドメイン名に用いてという内容でした。誤りです。似た文字で別のドメイン名を作る行為は、ディー・エヌ・エスデータが正しく署名されていても防げません。ディー・エヌ・エス・エス・イー・シーはディー・エヌ・エスのリソースレコードに対するデジタル署名を検証します。内容の真正性と完全性を確認するもので、通信内容を隠す暗号化ではありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、利用者のユー・アール・エルの入力誤りを悪用して、偽サイトに誘導する攻撃の検知という内容でした。誤りです。入力ミスを狙った別ドメインも正規に登録・署名できるため、ユー・アール・エルの誤入力を検知する仕組みではありません。ディー・エヌ・エス・エス・イー・シーはディー・エヌ・エスのリソースレコードに対するデジタル署名を検証します。内容の真正性と完全性を確認するもので、通信内容を隠す暗号化ではありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ディー・エヌ・エス・エス・イー・シー、ディー・エヌ・エス Security Extensions、は、ディー・エヌ・エスの応答に電子署名を付与することで、その応答が正当な権威ディー・エヌ・エスサーバから送信されたものであり、かつ途中で改ざんされていないことを検証可能にする仕組みです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "DNS キャッシュサーバが得た応答の中のリソースレコードが、権威 DNS サーバで管理されているものであり、改ざんされていないことの検証",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "権威 DNS サーバと DNS キャッシュサーバとの通信を暗号化することによる、ゾーン情報の漏えいの防止",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "長音“ー”と漢数字“一”などの似た文字をドメイン名に用いて、正規サイトのように見せかける攻撃の防止",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "利用者のURLの入力誤りを悪用して、偽サイトに誘導する攻撃の検知",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "DNSSEC",
+      "meaning": "ディー・エヌ・エス・エス・イー・シー",
+      "reading": "ディー・エヌ・エス・エス・イー・シー"
+    },
+    {
+      "literal": "DNS",
+      "meaning": "ディー・エヌ・エス",
+      "reading": "ディー・エヌ・エス"
+    },
+    {
+      "literal": "URL",
+      "meaning": "ユー・アール・エル",
+      "reading": "ユー・アール・エル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "DNSSEC で実現できること",
+      "rows": [
+        [
+          "ア",
+          "正しいです"
+        ],
+        [
+          "イ",
+          "誤りです"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1
+      }
+    }
+  ]
+}

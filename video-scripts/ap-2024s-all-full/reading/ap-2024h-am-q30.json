@@ -1,0 +1,287 @@
+{
+  "question_id": "ap-2024h-am-q30",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_ap_am_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_ap_am_ans.pdf"
+  },
+  "original": {
+    "prompt": "CSMA/CD 方式のLANに接続されたノードの送信動作として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "各ノードに論理的な順位付けを行い、送信権を順次受け渡し、これを受け取ったノードだけが送信を行う。"
+      },
+      {
+        "label_official": "イ",
+        "text": "各ノードは伝送媒体が使用中かどうかを調べ、使用中でなければ送信を行う。衝突を検出したらランダムな時間の経過後に再度送信を行う。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "各ノードを環状に接続して、送信権を制御するための特殊なフレームを巡回させ,これを受け取ったノードだけが送信を行う。"
+      },
+      {
+        "label_official": "エ",
+        "text": "タイムスロットを割り当てられたノードだけが送信を行う。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "ネットワークに関して適切なものはどれですか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問30。ネットワーク。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "シー・エス・エム・エー、シー・ディー 方式のエル・エー・エヌに接続されたノードの送信動作として、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。各ノードに論理的な順位付けを行い、送信権を順次受け渡し、これを受け取ったノードだけが送信を行う。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。各ノードは伝送媒体が使用中かどうかを調べ、使用中でなければ送信を行う。衝突を検出したらランダムな時間の経過後に再度送信を行う。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。各ノードを環状に接続して、送信権を制御するための特殊なフレームを巡回させ、これを受け取ったノードだけが送信を行う。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。タイムスロットを割り当てられたノードだけが送信を行う。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ネットワークに関して適切なものはどれですか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。各ノードは伝送媒体が使用中かどうかを調べです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、各ノードは伝送媒体が使用中かどうかを調べという内容でした。正しいです。シー・エス・エム・エー、シー・ディーでは、まずキャリアセンスで伝送媒体が使用中かを確かめ、空いていれば送信を始めます、シー・エス・エム・エー。送信中に他ノードとの衝突を検出したら、シー・ディー、送信を中止し、ランダムなバックオフ時間を待ってから再送します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、各ノードに論理的な順位付けを行い、送信権を順次受け渡し、これを受け取ったノードだけが送信を行うという内容でした。誤りです。ノードに論理的な順位を付け、送信権、トークン、を順番に受け渡して、受け取ったノードだけが送信する方式はトークンバス方式です。送信権を持つノードしか送らないため、原理的に衝突は起きません。衝突を前提とするシー・エス・エム・エー、シー・ディーとは異なります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、各ノードを環状に接続してという内容でした。誤りです。ノードを環状に接続し、送信権を表す特殊なフレーム、トークン、を巡回させて、受け取ったノードだけが送信する方式はトークンリング方式です。衝突が起きない制御方式であり、衝突の検出と再送を前提とするシー・エス・エム・エー、シー・ディーの送信動作ではありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、タイムスロットを割り当てられたノードだけが送信を行うという内容でした。誤りです。時間をタイムスロットに分けてノードごとに割り当て、割り当てられた時間だけ送信させるのはティー・ディー・エム・エー、時分割多元接続、の考え方です。送信の機会が固定的に決まるため、キャリアセンスや衝突検出は不要で、シー・エス・エム・エー、シー・ディーとは異なります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "シー・エス・エム・エー、シー・ディー方式では、ノードは送信前に回線が空いているかを確認し、空いていれば送信を開始します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "各ノードに論理的な順位付けを行い、送信権を順次受け渡し、これを受け取ったノードだけが送信を行う。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "各ノードは伝送媒体が使用中かどうかを調べ、使用中でなければ送信を行う。衝突を検出したらランダムな時間の経過後に再度送信を行う。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "各ノードを環状に接続して、送信権を制御するための特殊なフレームを巡回させ,これを受け取ったノードだけが送信を行う。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "タイムスロットを割り当てられたノードだけが送信を行う。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "CSMA",
+      "meaning": "シー・エス・エム・エー",
+      "reading": "シー・エス・エム・エー"
+    },
+    {
+      "literal": "CD",
+      "meaning": "シー・ディー",
+      "reading": "シー・ディー"
+    },
+    {
+      "literal": "LAN",
+      "meaning": "エル・エー・エヌ",
+      "reading": "エル・エー・エヌ"
+    },
+    {
+      "literal": "/",
+      "meaning": "、",
+      "reading": "、"
+    },
+    {
+      "literal": "CS",
+      "meaning": "シー・エス",
+      "reading": "シー・エス"
+    },
+    {
+      "literal": "MA",
+      "meaning": "エム・エー",
+      "reading": "エム・エー"
+    },
+    {
+      "literal": "TDMA",
+      "meaning": "ティー・ディー・エム・エー",
+      "reading": "ティー・ディー・エム・エー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "ネットワーク",
+      "rows": [
+        [
+          "イ",
+          "正しいです"
+        ],
+        [
+          "ア",
+          "誤りです"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1
+      }
+    }
+  ]
+}

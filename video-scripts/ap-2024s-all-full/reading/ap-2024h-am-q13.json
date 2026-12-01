@@ -1,0 +1,264 @@
+{
+  "question_id": "ap-2024h-am-q13",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_ap_am_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_ap_am_ans.pdf"
+  },
+  "original": {
+    "prompt": "オブジェクトストレージの記述として、最も適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "更新頻度の少ない非構造型データの格納に適しており、大容量で拡張性のあるストレージ空間を仮想的に実現することができる。"
+      },
+      {
+        "label_official": "イ",
+        "text": "高速のストレージ専用ネットワークを介して、複数のサーバからストレージを共有することによって、高速にデータを格納することができる。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "サーバごとに割り当てられた専用ストレージであり、容量が不足したときにはストレージを追加することができる。"
+      },
+      {
+        "label_official": "エ",
+        "text": "複数のストレージを組み合わせることによって、仮想的な1台のストレージとして運用することができる。"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "オブジェクトストレージの記述として、最も適切なものはどれですか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。オブジェクトストレージの記述。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "オブジェクトストレージの記述として、最も適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。更新頻度の少ない非構造型データの格納に適しており、大容量で拡張性のあるストレージ空間を仮想的に実現することができる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。高速のストレージ専用ネットワークを介して、複数のサーバからストレージを共有することによって、高速にデータを格納することができる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。サーバごとに割り当てられた専用ストレージであり、容量が不足したときにはストレージを追加することができる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。複数のストレージを組み合わせることによって、仮想的な1台のストレージとして運用することができる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "オブジェクトストレージの記述として、最も適切なものはどれですか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。更新頻度の少ない非構造型データの格納に適しておりという選択肢です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、更新頻度の少ない非構造型データの格納に適しておりという内容でした。正しいです。更新頻度が低い非構造データを拡張性高く保存するという特徴が、オブジェクトストレージに適合します。オブジェクトストレージはデータをメタ情報などと一体のオブジェクトとして管理します。画像やバックアップなど非構造データを大量に保持する用途に向きます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、高速のストレージ専用ネットワークを介してという内容でした。誤りです。専用ネットワークで共有するのはエス・エー・エヌの説明で、データをオブジェクトとして扱う保存方式の特徴ではありません。オブジェクトストレージはデータをメタ情報などと一体のオブジェクトとして管理します。画像やバックアップなど非構造データを大量に保持する用途に向きます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、サーバごとに割り当てられた専用ストレージでありという内容でした。誤りです。サーバへ直接割り当てる専用ストレージはディー・エー・エスなどの説明で、オブジェクト単位の管理ではありません。オブジェクトストレージはデータをメタ情報などと一体のオブジェクトとして管理します。画像やバックアップなど非構造データを大量に保持する用途に向きます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、複数のストレージを組み合わせることによって、仮想的な1台のストレージとして運用することができるという内容でした。誤りです。複数装置を一つにまとめるストレージ仮想化の説明で、オブジェクトというデータ管理方式自体とは違います。オブジェクトストレージはデータをメタ情報などと一体のオブジェクトとして管理します。画像やバックアップなど非構造データを大量に保持する用途に向きます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "オブジェクトストレージは、ファイルやブロックではなく、オブジェクト、としてデータを管理し、大容量で柔軟な拡張性を持つストレージです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "更新頻度の少ない非構造型データの格納に適しており、大容量で拡張性のあるストレージ空間を仮想的に実現することができる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "高速のストレージ専用ネットワークを介して、複数のサーバからストレージを共有することによって、高速にデータを格納することができる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "サーバごとに割り当てられた専用ストレージであり、容量が不足したときにはストレージを追加することができる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "複数のストレージを組み合わせることによって、仮想的な1台のストレージとして運用することができる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "SAN",
+      "meaning": "エス・エー・エヌ",
+      "reading": "エス・エー・エヌ"
+    },
+    {
+      "literal": "DAS",
+      "meaning": "ディー・エー・エス",
+      "reading": "ディー・エー・エス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "オブジェクトストレージの記述",
+      "rows": [
+        [
+          "ア",
+          "正しいです"
+        ],
+        [
+          "イ",
+          "誤りです"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1
+      }
+    }
+  ]
+}

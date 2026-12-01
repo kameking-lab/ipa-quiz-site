@@ -1,0 +1,250 @@
+{
+  "question_id": "ap-2024h-am-q1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_ap_am_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_ap_am_ans.pdf"
+  },
+  "original": {
+    "prompt": "複数の袋からそれぞれ白と赤の玉を幾つかずつ取り出すとき、ベイズの定理を利用して事後確率を求める場合はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "ある袋から取り出した二つの玉の色が同じと推定することができる確率を求める場合"
+      },
+      {
+        "label_official": "イ",
+        "text": "異なる袋から取り出した玉が同じ色であると推定することができる確率を求める場合"
+      },
+      {
+        "label_official": "ウ",
+        "text": "玉を一つ取り出すために、ある袋が選ばれると推定することができる確率を求める場合"
+      },
+      {
+        "label_official": "エ",
+        "text": "取り出した玉の色から、どの袋から取り出されたのかを推定するための確率を求める場合"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "基礎理論について、どれが当てはまりますか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。基礎理論。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "複数の袋からそれぞれ白と赤の玉を幾つかずつ取り出すとき、ベイズの定理を利用して事後確率を求める場合はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。ある袋から取り出した二つの玉の色が同じと推定することができる確率を求める場合。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。異なる袋から取り出した玉が同じ色であると推定することができる確率を求める場合。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。玉を一つ取り出すために、ある袋が選ばれると推定することができる確率を求める場合。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。取り出した玉の色から、どの袋から取り出されたのかを推定するための確率を求める場合。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "基礎理論について、どれが当てはまりますか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。取り出した玉の色から、どの袋から取り出されたのかを推定するための確率を求める場合という選択肢です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、取り出した玉の色から、どの袋から取り出されたのかを推定するための確率を求める場合という内容でした。正しいです。観測した玉の色を根拠に袋の確率を更新するので、結果から原因を推定する事後確率に当たります。ベイズの定理は観測結果を得た後に、原因となる事象の確率を更新するために使います。この問題なら玉の色を観測し、取り出した袋を推定する向きです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、ある袋から取り出した二つの玉の色が同じと推定することができる確率を求める場合という内容でした。誤りです。同じ色を引く確率を求めるだけなら、観測した色から袋を逆に推定する事後確率ではありません。ベイズの定理は観測結果を得た後に、原因となる事象の確率を更新するために使います。この問題なら玉の色を観測し、取り出した袋を推定する向きです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、異なる袋から取り出した玉が同じ色であると推定することができる確率を求める場合という内容でした。誤りです。異なる袋から同色を引く確率は組合せや条件付き確率で求め、結果から原因を逆推定する設定ではありません。ベイズの定理は観測結果を得た後に、原因となる事象の確率を更新するために使います。この問題なら玉の色を観測し、取り出した袋を推定する向きです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、玉を一つ取り出すために、ある袋が選ばれると推定することができる確率を求める場合という内容でした。誤りです。玉を観測する前に袋が選ばれる確率は事前確率で、観測後に更新する事後確率とは異なります。ベイズの定理は観測結果を得た後に、原因となる事象の確率を更新するために使います。この問題なら玉の色を観測し、取り出した袋を推定する向きです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ベイズの定理は、観測された結果、玉の色、に基づいて、その結果を引き起こした原因、どの袋から取り出されたか、の確率、事後確率、を推定するために用いられます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "ある袋から取り出した二つの玉の色が同じと推定することができる確率を求める場合",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "異なる袋から取り出した玉が同じ色であると推定することができる確率を求める場合",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "玉を一つ取り出すために、ある袋が選ばれると推定することができる確率を求める場合",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "取り出した玉の色から、どの袋から取り出されたのかを推定するための確率を求める場合",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "基礎理論",
+      "rows": [
+        [
+          "エ",
+          "正しいです"
+        ],
+        [
+          "ア",
+          "誤りです"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,273 @@
+{
+  "question_id": "ap-2024h-am-q36",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_ap_am_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_ap_am_ans.pdf"
+  },
+  "original": {
+    "prompt": "企業のDMZ 上で1台の DNS サーバを、インターネット公開用と、社内のPC及びサーバからの名前解決の問合せに対応する社内用とで共用している。この DNS サーバが、DNS キャッシュポイズニング攻撃による被害を受けた結果,直接引き起こされ得る現象はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "DNS サーバのハードディスク上に定義されている DNS サーバ名が書き換わり、インターネットから DNS サーバに接続できなくなる。"
+      },
+      {
+        "label_official": "イ",
+        "text": "DNS サーバのメモリ上にワームが常駐し、DNS 参照元に対して不正プログラムを送り込む。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "社内の利用者が、インターネット上の特定の Web サーバにアクセスしようとすると、本来とは異なる Web サーバに誘導される。"
+      },
+      {
+        "label_official": "エ",
+        "text": "社内の利用者間の電子メールについて、宛先メールアドレスが書き換えられ、送信ができなくなる。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "セキュリティについて、どれが当てはまりますか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問36。セキュリティ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "企業のディー・エム・ゼット上で1台のディー・エヌ・エスサーバを、インターネット公開用と、社内のピー・シー及びサーバからの名前解決の問合せに対応する社内用とで共用している。このディー・エヌ・エスサーバが、ディー・エヌ・エスキャッシュポイズニング攻撃による被害を受けた結果、直接引き起こされ得る現象はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。ディー・エヌ・エスサーバのハードディスク上に定義されているディー・エヌ・エスサーバ名が書き換わり、インターネットからディー・エヌ・エスサーバに接続できなくなる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ディー・エヌ・エスサーバのメモリ上にワームが常駐し、ディー・エヌ・エス参照元に対して不正プログラムを送り込む。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。社内の利用者が、インターネット上の特定の Web サーバにアクセスしようとすると、本来とは異なる Web サーバに誘導される。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。社内の利用者間の電子メールについて、宛先メールアドレスが書き換えられ、送信ができなくなる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "セキュリティについて、どれが当てはまりますか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。本来とは異なる Web サーバに誘導されるです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、本来とは異なる Web サーバに誘導されるという内容でした。正しいです。特定の名前が攻撃者側のアイ・ピーへ解決されるため、本来とは異なるWebサーバへ接続してしまいます。ディー・エヌ・エスキャッシュポイズニングは偽の名前とアドレスの対応をキャッシュへ入れる攻撃です。名前解決の結果が変わり、利用者が意図しない相手へ誘導されます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、ディー・エヌ・エスサーバのハードディスク上に定義されているディー・エヌ・エスサーバ名が書き換わりという内容でした。誤りです。対象は主に名前解決のキャッシュの内容であり、サーバ自身のディスク上の名前設定を書き換える攻撃ではありません。ディー・エヌ・エスキャッシュポイズニングは偽の名前とアドレスの対応をキャッシュへ入れる攻撃です。名前解決の結果が変わり、利用者が意図しない相手へ誘導されます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、ディー・エヌ・エスサーバのメモリ上にワームが常駐し、ディー・エヌ・エス参照元に対して不正プログラムを送り込むという内容でした。誤りです。ワームを常駐させて配布する攻撃ではなく、偽の名前解決情報を応答させる攻撃です。ディー・エヌ・エスキャッシュポイズニングは偽の名前とアドレスの対応をキャッシュへ入れる攻撃です。名前解決の結果が変わり、利用者が意図しない相手へ誘導されます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、社内の利用者間の電子メールについて、宛先メールアドレスが書き換えられ、送信ができなくなるという内容でした。誤りです。ディー・エヌ・エスは名前から配送先などを調べますが、メールの宛先文字列そのものを直接書き換える攻撃ではありません。ディー・エヌ・エスキャッシュポイズニングは偽の名前とアドレスの対応をキャッシュへ入れる攻撃です。名前解決の結果が変わり、利用者が意図しない相手へ誘導されます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ディー・エヌ・エスキャッシュポイズニング攻撃は、ディー・エヌ・エスキャッシュサーバに偽のディー・エヌ・エス情報を注入し、特定のドメイン名に対して誤ったアイ・ピーアドレスを紐付ける攻撃です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "DNS サーバのハードディスク上に定義されている DNS サーバ名が書き換わり、インターネットから DNS サーバに接続できなくなる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "DNS サーバのメモリ上にワームが常駐し、DNS 参照元に対して不正プログラムを送り込む。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "社内の利用者が、インターネット上の特定の Web サーバにアクセスしようとすると、本来とは異なる Web サーバに誘導される。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "社内の利用者間の電子メールについて、宛先メールアドレスが書き換えられ、送信ができなくなる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "DMZ",
+      "meaning": "ディー・エム・ゼット",
+      "reading": "ディー・エム・ゼット"
+    },
+    {
+      "literal": "DNS",
+      "meaning": "ディー・エヌ・エス",
+      "reading": "ディー・エヌ・エス"
+    },
+    {
+      "literal": "PC",
+      "meaning": "ピー・シー",
+      "reading": "ピー・シー"
+    },
+    {
+      "literal": "IP",
+      "meaning": "アイ・ピー",
+      "reading": "アイ・ピー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "セキュリティ",
+      "rows": [
+        [
+          "ウ",
+          "正しいです"
+        ],
+        [
+          "ア",
+          "誤りです"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1
+      }
+    }
+  ]
+}

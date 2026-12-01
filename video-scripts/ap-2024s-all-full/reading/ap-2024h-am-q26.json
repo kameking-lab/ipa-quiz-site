@@ -1,0 +1,290 @@
+{
+  "question_id": "ap-2024h-am-q26",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_ap_am_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_ap_am_ans.pdf"
+  },
+  "original": {
+    "prompt": "“部品”表及び“在庫”表に対し、SQL 文を実行して結果を得た。SQL 文の a に入れる字句はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "COALESCE (MIN(在庫.在庫数),0)"
+      },
+      {
+        "label_official": "イ",
+        "text": "COALESCE (MIN(在庫.在庫数),NULL)"
+      },
+      {
+        "label_official": "ウ",
+        "text": "COALESCE (SUM(在庫.在庫数),0)"
+      },
+      {
+        "label_official": "エ",
+        "text": "COALESCE (SUM(在庫.在庫数), NULL)"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "エス・キュー・エル文の a に入れる字句はどれですか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問26。データベース。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "“部品”表及び“在庫”表に対し、エス・キュー・エル文を実行して結果を得た。エス・キュー・エル文の a に入れる字句はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。シー・オー・エー・エル・イー・エス・シー・イー 、エム・アイ・エヌ、在庫.在庫数、0。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。シー・オー・エー・エル・イー・エス・シー・イー 、エム・アイ・エヌ、在庫.在庫数、エヌ・ユー・エル・エル。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。シー・オー・エー・エル・イー・エス・シー・イー 、エス・ユー・エム、在庫.在庫数、0。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。シー・オー・エー・エル・イー・エス・シー・イー 、エス・ユー・エム、在庫.在庫数、 エヌ・ユー・エル・エル。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エス・キュー・エル文の a に入れる字句はどれですか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。シー・オー・エー・エル・イー・エス・シー・イー 、エス・ユー・エム、在庫.在庫数、0という選択肢です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、シー・オー・エー・エル・イー・エス・シー・イー 、エス・ユー・エム、在庫.在庫数、0という内容でした。倉庫別在庫をエス・ユー・エムで合計し、在庫行がないピー03のエヌ・ユー・エル・エルはシー・オー・エー・エル・イー・エス・シー・イーで0にします。ピー01は180個、ピー02は150個となり、ピー03だけ発注が必要です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、シー・オー・エー・エル・イー・エス・シー・イー 、エム・アイ・エヌ、在庫.在庫数、0という内容でした。エム・アイ・エヌでは倉庫別の最小在庫を使います。ピー01は二つの倉庫で合計180個あるのに、最小の90個と比較して発注が必要と判定されます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、シー・オー・エー・エル・イー・エス・シー・イー 、エム・アイ・エヌ、在庫.在庫数、エヌ・ユー・エル・エルという内容でした。エム・アイ・エヌではピー01の合計在庫を表せず、ピー03の在庫もエヌ・ユー・エル・エルのままです。ピー03で発注点と比較しても真にならず、必要と出力されません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、シー・オー・エー・エル・イー・エス・シー・イー 、エス・ユー・エム、在庫.在庫数、 エヌ・ユー・エル・エルという内容でした。エス・ユー・エムで倉庫ごとの数量を足す点は合っていますが、シー・オー・エー・エル・イー・エス・シー・イーの第2引数がエヌ・ユー・エル・エルだと、在庫行のないピー03を0個として比較できません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ピー01とピー02は倉庫別在庫を合計すると180個と150個です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "COALESCE (MIN(在庫.在庫数),0)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "COALESCE (MIN(在庫.在庫数),NULL)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "COALESCE (SUM(在庫.在庫数),0)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "COALESCE (SUM(在庫.在庫数), NULL)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "SQL",
+      "meaning": "エス・キュー・エル",
+      "reading": "エス・キュー・エル"
+    },
+    {
+      "literal": "COALESCE",
+      "meaning": "シー・オー・エー・エル・イー・エス・シー・イー",
+      "reading": "シー・オー・エー・エル・イー・エス・シー・イー"
+    },
+    {
+      "literal": "MIN",
+      "meaning": "エム・アイ・エヌ",
+      "reading": "エム・アイ・エヌ"
+    },
+    {
+      "literal": "NULL",
+      "meaning": "エヌ・ユー・エル・エル",
+      "reading": "エヌ・ユー・エル・エル"
+    },
+    {
+      "literal": "SUM",
+      "meaning": "エス・ユー・エム",
+      "reading": "エス・ユー・エム"
+    },
+    {
+      "literal": "P",
+      "meaning": "ピー",
+      "reading": "ピー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "データベース",
+      "rows": [
+        [
+          "ア",
+          "MINでは倉庫別の最小在庫を使います"
+        ],
+        [
+          "イ",
+          "MINではP01の合計在庫を表せず、P03の在庫もNULLのままです"
+        ]
+      ],
+      "active": {
+        "s10": 0,
+        "s11": 1
+      }
+    }
+  ]
+}

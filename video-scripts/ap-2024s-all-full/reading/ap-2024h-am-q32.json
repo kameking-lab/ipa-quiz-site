@@ -1,0 +1,282 @@
+{
+  "question_id": "ap-2024h-am-q32",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_ap_am_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_ap_am_ans.pdf"
+  },
+  "original": {
+    "prompt": "ルータを冗長化するために用いられるプロトコルはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "PPP"
+      },
+      {
+        "label_official": "イ",
+        "text": "RARP"
+      },
+      {
+        "label_official": "ウ",
+        "text": "SNMP"
+      },
+      {
+        "label_official": "エ",
+        "text": "VRRP"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "ルータを冗長化するために用いられるプロトコルはどれですか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問32。ネットワーク。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ルータを冗長化するために用いられるプロトコルはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。ピー・ピー・ピー。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。アール・エー・アール・ピー。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。エス・エヌ・エム・ピー。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。ブイ・アール・アール・ピー。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ルータを冗長化するために用いられるプロトコルはどれですか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。ブイ・アール・アール・ピーです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、ブイ・アール・アール・ピーという内容でした。正しいです。仮想アイ・ピーを持つルータの役割を複数台で引き継げるので、ルータを冗長化する目的に一致します。ブイ・アール・アール・ピーは複数ルータで仮想ルータを構成し、代表するルータが故障した場合に引き継ぐためのプロトコルです。端末のゲートウェイを冗長化できます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、ピー・ピー・ピーという内容でした。誤りです。ピー・ピー・ピーはリンクの確立やデータ転送を行うデータリンク層の方式で、ルータの引継ぎを行うものではありません。ブイ・アール・アール・ピーは複数ルータで仮想ルータを構成し、代表するルータが故障した場合に引き継ぐためのプロトコルです。端末のゲートウェイを冗長化できます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、アール・エー・アール・ピーという内容でした。誤りです。アール・エー・アール・ピーはエム・エー・シーアドレスからアイ・ピーアドレスを得るための方式で、ルータの冗長化プロトコルではありません。ブイ・アール・アール・ピーは複数ルータで仮想ルータを構成し、代表するルータが故障した場合に引き継ぐためのプロトコルです。端末のゲートウェイを冗長化できます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、エス・エヌ・エム・ピーという内容でした。誤りです。エス・エヌ・エム・ピーは機器の状態取得や管理に使うもので、仮想ルータの代表を選んで切り替える方式ではありません。ブイ・アール・アール・ピーは複数ルータで仮想ルータを構成し、代表するルータが故障した場合に引き継ぐためのプロトコルです。端末のゲートウェイを冗長化できます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ブイ・アール・アール・ピー、Virtual Router Redundancy Protocol、は、複数のルータをグループ化し、仮想的な単一のルータとして動作させることでルータの冗長化を実現するプロトコルです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "PPP",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "RARP",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "SNMP",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "VRRP",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "PPP",
+      "meaning": "ピー・ピー・ピー",
+      "reading": "ピー・ピー・ピー"
+    },
+    {
+      "literal": "RARP",
+      "meaning": "アール・エー・アール・ピー",
+      "reading": "アール・エー・アール・ピー"
+    },
+    {
+      "literal": "SNMP",
+      "meaning": "エス・エヌ・エム・ピー",
+      "reading": "エス・エヌ・エム・ピー"
+    },
+    {
+      "literal": "VRRP",
+      "meaning": "ブイ・アール・アール・ピー",
+      "reading": "ブイ・アール・アール・ピー"
+    },
+    {
+      "literal": "IP",
+      "meaning": "アイ・ピー",
+      "reading": "アイ・ピー"
+    },
+    {
+      "literal": "MAC",
+      "meaning": "エム・エー・シー",
+      "reading": "エム・エー・シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "ネットワーク",
+      "rows": [
+        [
+          "エ",
+          "正しいです"
+        ],
+        [
+          "ア",
+          "誤りです"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1
+      }
+    }
+  ]
+}

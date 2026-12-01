@@ -1,0 +1,287 @@
+{
+  "question_id": "ap-2024h-am-q41",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_ap_am_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_ap_am_ans.pdf"
+  },
+  "original": {
+    "prompt": "WAF が防御が有効な攻撃として、最も適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "DNS サーバに対する DNS キャッシュポイズニング"
+      },
+      {
+        "label_official": "イ",
+        "text": "REST API サービスに対する API の脆弱性を狙った攻撃"
+      },
+      {
+        "label_official": "ウ",
+        "text": "SMTP サーバの第三者不正中継の脆弱性を悪用したフィッシングメールの配信"
+      },
+      {
+        "label_official": "エ",
+        "text": "電子メールサービスに対する大量,かつ,サイズの大きな電子メールの配信"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "ダブリュー・エー・エフが防御が有効な攻撃として、最も適切なものはどれですか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問41。ダブリュー・エー・エフが防御が有効な攻撃。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ダブリュー・エー・エフが防御が有効な攻撃として、最も適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。ディー・エヌ・エスサーバに対するディー・エヌ・エスキャッシュポイズニング。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。アール・イー・エス・ティー エー・ピー・アイサービスに対するエー・ピー・アイの脆弱性を狙った攻撃。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。エス・エム・ティー・ピー サーバの第三者不正中継の脆弱性を悪用したフィッシングメールの配信。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。電子メールサービスに対する大量、かつ、サイズの大きな電子メールの配信。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ダブリュー・エー・エフが防御が有効な攻撃として、最も適切なものはどれですか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。アール・イー・エス・ティー エー・ピー・アイサービスに対するエー・ピー・アイの脆弱性を狙った攻撃という選択肢です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、アール・イー・エス・ティー エー・ピー・アイサービスに対するエー・ピー・アイの脆弱性を狙った攻撃という内容でした。正しいです。アール・イー・エス・ティー エー・ピー・アイへの不正なエイチ・ティー・ティー・ピー要求はWeb通信の検査対象となり、ダブリュー・エー・エフで遮断できる場合があります。ダブリュー・エー・エフはエイチ・ティー・ティー・ピーなどのWebアプリケーション通信を検査し、不正な要求を遮断します。ディー・エヌ・エスやエス・エム・ティー・ピーの通信そのものへの攻撃は主な検査対象ではありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、ディー・エヌ・エスサーバに対するディー・エヌ・エスキャッシュポイズニングという内容でした。誤りです。ディー・エヌ・エスキャッシュへの偽情報の混入はディー・エヌ・エスの問題で、Webの要求を検査するダブリュー・エー・エフでは直接防げません。ダブリュー・エー・エフはエイチ・ティー・ティー・ピーなどのWebアプリケーション通信を検査し、不正な要求を遮断します。ディー・エヌ・エスやエス・エム・ティー・ピーの通信そのものへの攻撃は主な検査対象ではありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、エス・エム・ティー・ピー サーバの第三者不正中継の脆弱性を悪用したフィッシングメールの配信という内容でした。誤りです。エス・エム・ティー・ピーの不正中継はメールサーバの中継設定などで対処する問題で、ダブリュー・エー・エフの主対象ではありません。ダブリュー・エー・エフはエイチ・ティー・ティー・ピーなどのWebアプリケーション通信を検査し、不正な要求を遮断します。ディー・エヌ・エスやエス・エム・ティー・ピーの通信そのものへの攻撃は主な検査対象ではありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、電子メールサービスに対する大量、かつ、サイズの大きな電子メールの配信という内容でした。誤りです。大量メールでメール処理を圧迫する攻撃で、Webアプリケーションの要求検査とは対象が違います。ダブリュー・エー・エフはエイチ・ティー・ティー・ピーなどのWebアプリケーション通信を検査し、不正な要求を遮断します。ディー・エヌ・エスやエス・エム・ティー・ピーの通信そのものへの攻撃は主な検査対象ではありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ダブリュー・エー・エフ、Web Application Firewall、は、Webアプリケーションの脆弱性を狙った攻撃、エス・キュー・エルインジェクション、クロスサイトスクリプティング、ディレクトリトラバーサルなど、を検知・防御するセキュリティ対策です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "DNS サーバに対する DNS キャッシュポイズニング",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "REST API サービスに対する API の脆弱性を狙った攻撃",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "SMTP サーバの第三者不正中継の脆弱性を悪用したフィッシングメールの配信",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "電子メールサービスに対する大量,かつ,サイズの大きな電子メールの配信",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "WAF",
+      "meaning": "ダブリュー・エー・エフ",
+      "reading": "ダブリュー・エー・エフ"
+    },
+    {
+      "literal": "DNS",
+      "meaning": "ディー・エヌ・エス",
+      "reading": "ディー・エヌ・エス"
+    },
+    {
+      "literal": "REST",
+      "meaning": "アール・イー・エス・ティー",
+      "reading": "アール・イー・エス・ティー"
+    },
+    {
+      "literal": "API",
+      "meaning": "エー・ピー・アイ",
+      "reading": "エー・ピー・アイ"
+    },
+    {
+      "literal": "SMTP",
+      "meaning": "エス・エム・ティー・ピー",
+      "reading": "エス・エム・ティー・ピー"
+    },
+    {
+      "literal": "HTTP",
+      "meaning": "エイチ・ティー・ティー・ピー",
+      "reading": "エイチ・ティー・ティー・ピー"
+    },
+    {
+      "literal": "SQL",
+      "meaning": "エス・キュー・エル",
+      "reading": "エス・キュー・エル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "WAF が防御が有効な攻撃",
+      "rows": [
+        [
+          "イ",
+          "正しいです"
+        ],
+        [
+          "ア",
+          "誤りです"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1
+      }
+    }
+  ]
+}

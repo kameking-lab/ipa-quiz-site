@@ -1,0 +1,264 @@
+{
+  "question_id": "ap-2024h-am-q27",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_ap_am_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_ap_am_ans.pdf"
+  },
+  "original": {
+    "prompt": "トランザクションTはチェックポイント後にコミットしたが、その後にシステム障害が発生した。トランザクションTの更新内容をその終了直後の状態にするために用いられる復旧技法はどれか。ここで、トランザクションはWAL プロトコルに従い、チェックポイントの他に、トランザクションログを利用する。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "2相ロック"
+      },
+      {
+        "label_official": "イ",
+        "text": "シャドウページ"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ロールバック"
+      },
+      {
+        "label_official": "エ",
+        "text": "ロールフォワード"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "トランザクションティーの更新内容をその終了直後の状態にするために用いられる復旧技法はどれですか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問27。データベース。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "トランザクションティーはチェックポイント後にコミットしたが、その後にシステム障害が発生した。トランザクションティーの更新内容をその終了直後の状態にするために用いられる復旧技法はどれか。ここで、トランザクションはダブリュー・エー・エルプロトコルに従い、チェックポイントの他に、トランザクションログを利用する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。2相ロック。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。シャドウページ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。ロールバック。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。ロールフォワード。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "トランザクションティーの更新内容をその終了直後の状態にするために用いられる復旧技法はどれですか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。ロールフォワードです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、ロールフォワードという内容でした。正しいです。コミット済みのティーを更新後ログから再実行するので、確定した内容を復元するロールフォワードです。ロールフォワードはログの更新後情報で確定済みの処理を再適用します。チェックポイント後にコミットした内容を障害前の確定状態へ戻すときに使います。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、2相ロックという内容でした。誤りです。2相ロックはトランザクションの同時実行を制御する方式で、ログから確定更新を復元する技法ではありません。ロールフォワードはログの更新後情報で確定済みの処理を再適用します。チェックポイント後にコミットした内容を障害前の確定状態へ戻すときに使います。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、シャドウページという内容でした。誤りです。シャドウページは更新前のページを残す別の回復方式で、設問のログを使う再適用の名称ではありません。ロールフォワードはログの更新後情報で確定済みの処理を再適用します。チェックポイント後にコミットした内容を障害前の確定状態へ戻すときに使います。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、ロールバックという内容でした。誤りです。ロールバックは未確定などの更新を取り消す操作で、コミット済みの更新を復元する方向と逆です。ロールフォワードはログの更新後情報で確定済みの処理を再適用します。チェックポイント後にコミットした内容を障害前の確定状態へ戻すときに使います。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ダブリュー・エー・エル、Write-Ahead Logging、プロトコルとチェックポイントを利用するシステムで、チェックポイント後にコミットされたトランザクションの更新内容をシステムの終了直後の状態に戻すには、トランザクションログを用いて更新処理を再実行するロールフォワードが必要です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "2相ロック",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "シャドウページ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "ロールバック",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "ロールフォワード",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "T",
+      "meaning": "ティー",
+      "reading": "ティー"
+    },
+    {
+      "literal": "WAL",
+      "meaning": "ダブリュー・エー・エル",
+      "reading": "ダブリュー・エー・エル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "データベース",
+      "rows": [
+        [
+          "エ",
+          "正しいです"
+        ],
+        [
+          "ア",
+          "誤りです"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1
+      }
+    }
+  ]
+}

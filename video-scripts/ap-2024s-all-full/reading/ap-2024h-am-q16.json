@@ -1,0 +1,262 @@
+{
+  "question_id": "ap-2024h-am-q16",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_ap_am_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_ap_am_ans.pdf"
+  },
+  "original": {
+    "prompt": "ノンプリエンプティブ方式のタスクの状態遷移に関する記述として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "OS は実行中のタスクの優先度を他のタスクよりも上げることによって、実行中のタスクが終了するまでタスクが切り替えられるのを防ぐ。"
+      },
+      {
+        "label_official": "イ",
+        "text": "実行中のタスクが自らの中断を OS に要求することによってだけ、OS は実行中のタスクを中断し、動作可能な他のタスクを実行中に切り替えることができる。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "実行中のタスクが無限ループに陥っていることを OSが検知した場合、OS は実行中のタスクを終了させ、動作可能な他のタスクを実行中に切り替える。"
+      },
+      {
+        "label_official": "エ",
+        "text": "実行中のタスクより優先度が高い動作可能なタスクが実行待ち行列に追加された場合、OS は実行中のタスクを中断し、優先度が高い動作可能なタスクを実行中に切り替える。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "ノンプリエンプティブ方式のタスクの状態遷移に関する記述として、適切なものはどれですか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。コンピュータシステム。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ノンプリエンプティブ方式のタスクの状態遷移に関する記述として、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。オー・エスは実行中のタスクの優先度を他のタスクよりも上げることによって、実行中のタスクが終了するまでタスクが切り替えられるのを防ぐ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。実行中のタスクが自らの中断をオー・エスに要求することによってだけ、オー・エスは実行中のタスクを中断し、動作可能な他のタスクを実行中に切り替えることができる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。実行中のタスクが無限ループに陥っていることをオー・エスが検知した場合、オー・エスは実行中のタスクを終了させ、動作可能な他のタスクを実行中に切り替える。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。実行中のタスクより優先度が高い動作可能なタスクが実行待ち行列に追加された場合、オー・エスは実行中のタスクを中断し、優先度が高い動作可能なタスクを実行中に切り替える。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ノンプリエンプティブ方式のタスクの状態遷移に関する記述として、適切なものはどれですか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。オー・エスは実行中のタスクを中断しです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、オー・エスは実行中のタスクを中断しという内容でした。正しいです。タスク側の中断要求などによって実行権を返し、別タスクへ切り替えるので、非プリエンプトの説明に一致します。ノンプリエンプティブ方式ではオー・エスが通常のスケジューリングで実行権を強制的に奪いません。タスク自身の待ち要求や実行権の返却などが切替えの契機です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、オー・エスは実行中のタスクの優先度を他のタスクよりも上げることによってという内容でした。誤りです。優先度を上げて切替えを防ぐ方式ではなく、実行中タスクを強制的に中断しないという方式です。ノンプリエンプティブ方式ではオー・エスが通常のスケジューリングで実行権を強制的に奪いません。タスク自身の待ち要求や実行権の返却などが切替えの契機です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、オー・エスは実行中のタスクを終了させという内容でした。誤りです。オー・エスが無限ループを必ず検出してタスクを終える機能を意味せず、非プリエンプト方式の特徴ではありません。ノンプリエンプティブ方式ではオー・エスが通常のスケジューリングで実行権を強制的に奪いません。タスク自身の待ち要求や実行権の返却などが切替えの契機です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、オー・エスは実行中のタスクを中断しという内容でした。誤りです。高優先タスクの到着で強制切替えするのはプリエンプティブ方式で、設問とは逆の動作です。ノンプリエンプティブ方式ではオー・エスが通常のスケジューリングで実行権を強制的に奪いません。タスク自身の待ち要求や実行権の返却などが切替えの契機です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ノンプリエンプティブ方式では、タスクが一旦実行状態になると、そのタスクが自発的にシー・ピー・ユーを解放するか、処理が完了するまで実行を継続します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "OS は実行中のタスクの優先度を他のタスクよりも上げることによって、実行中のタスクが終了するまでタスクが切り替えられるのを防ぐ。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "実行中のタスクが自らの中断を OS に要求することによってだけ、OS は実行中のタスクを中断し、動作可能な他のタスクを実行中に切り替えることができる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "実行中のタスクが無限ループに陥っていることを OSが検知した場合、OS は実行中のタスクを終了させ、動作可能な他のタスクを実行中に切り替える。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "実行中のタスクより優先度が高い動作可能なタスクが実行待ち行列に追加された場合、OS は実行中のタスクを中断し、優先度が高い動作可能なタスクを実行中に切り替える。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "OS",
+      "meaning": "オー・エス",
+      "reading": "オー・エス"
+    },
+    {
+      "literal": "CPU",
+      "meaning": "シー・ピー・ユー",
+      "reading": "シー・ピー・ユー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "コンピュータシステム",
+      "rows": [
+        [
+          "イ",
+          "正しいです"
+        ],
+        [
+          "ア",
+          "誤りです"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1
+      }
+    }
+  ]
+}
