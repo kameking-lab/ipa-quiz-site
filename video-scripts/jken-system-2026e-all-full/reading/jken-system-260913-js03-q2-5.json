@@ -1,0 +1,212 @@
+{
+  "question_id": "jken-system-260913-js03-q2-5",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jken.sgec.or.jp/common/pdf/past_test/260913_mondaijs03.pdf#page=5",
+    "answer_url": "https://www.jken.sgec.or.jp/common/pdf/past_test/260913_kaitojs03.pdf"
+  },
+  "original": {
+    "prompt": "次の開発工数に関する記述中の              □   に入れるべき適切な字句を解答\n               群から選べ。\n\n                システム開発の見積りによく利用されるのが開発工数である。開発工数は，人時，\n               人日，人月などの単位が使われる。ここで１人月は，一人の開発者が１か月で行う作\n               業量を表す。なお，ここでは作業量は開発者全体の平均値であり，経験などによる個\n               人差は考慮しない。\n                FP 値を使うと，開発工数や開発費用，開発期間を次の式により見積ることができる。\n\n                開発工数（人月）         ＝   FP 値 ÷ １人月で開発できる FP 値\n                開発費用       ＝   開発工数 × １人月にかかる費用\n                開発期間       ＝   開発工数 ÷ 作業人数\n\n                                     表３   システム開発の見積り\n                                          項   目          値\n                                 システムの FP 値              600\n                                 1 人月で開発できる FP 値          12\n                                 1 人月あたりの費用(千円)          800\n                                 作業人数(人)                  10\n\n                表３の値から計算すると，開発工数は                 （4）    人月，開発費用は   （5）   千\n               円，開発期間は         （6）    か月となる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "32,000"
+      },
+      {
+        "label_official": "イ",
+        "text": "36,000"
+      },
+      {
+        "label_official": "ウ",
+        "text": "40,000"
+      }
+    ],
+    "answer_official_label": "ウ",
+    "question_label": "問題2 解答欄5"
+  },
+  "ask": {
+    "text": "空欄5に入れるべき適切な字句はどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問86。開発の工数と費用。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の開発工数に関する記述中の空欄に入れるべき適切な字句を解答群から選べ。システム開発の見積りによく利用されるのが開発工数である。開発工数は、人時、人日、人月などの単位が使われる。ここで1人月は、一人の開発者が1か月で行う作業量を表す。なお、ここでは作業量は開発者全体の平均値であり、経験などによる個人差は考慮しない。エフピー 値を使うと、開発工数や開発費用、開発期間を次の式により見積ることができる。開発工数、人月、 イコール 、エフピー 値 割る 1人月で開発できる エフピー 値。開発費用、 イコール 、開発工数 掛ける 1人月にかかる費用。開発期間、 イコール 、開発工数 割る 作業人数。表3です。システムのエフピー値は600。1人月で開発できるエフピー値は12。1人月当たりの費用は800千円。作業人数は10人です。表3の値から計算すると、開発工数は空欄4 人月、開発費用は空欄5 千円、開発期間は空欄6 か月となる。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。32000。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。36000。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。40000。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "空欄5に入れるべき適切な字句はどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。40000です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "費用は50人月 掛ける 800千円、人月 イコール 40000千円です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "費用は50人月 掛ける 800千円、人月 イコール 40000千円です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "32,000",
+      "error_span": "32,000",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "36,000",
+      "error_span": "36,000",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "40,000",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": "reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "÷",
+      "meaning": "原文の記号",
+      "reading": " 割る "
+    },
+    {
+      "literal": "×",
+      "meaning": "原文の記号",
+      "reading": " 掛ける "
+    },
+    {
+      "literal": "=",
+      "meaning": "原文の記号",
+      "reading": " イコール "
+    },
+    {
+      "literal": "(",
+      "meaning": "括弧による区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "括弧による区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "FP",
+      "meaning": "略語の読み",
+      "reading": "エフピー"
+    },
+    {
+      "literal": ",",
+      "meaning": "桁区切り",
+      "reading": ""
+    },
+    {
+      "literal": "/",
+      "meaning": "組合せの区切り",
+      "reading": "、"
+    }
+  ]
+}
