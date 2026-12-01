@@ -1,0 +1,249 @@
+{
+  "question_id": "dekyo-digital2-2022-first-kiso-q3-4",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/369/files36962ba6c8177252.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/369/files36962ba6c8c759c3.pdf",
+    "official_question_label": "問13",
+    "attribution": "出典：日本データ通信協会 2022年度第1回 第二級デジタル通信 電気通信技術の基礎 第3問（4）"
+  },
+  "original": {
+    "prompt": "論理関数X＝¬[(¬A＋¬B)·(¬A＋C)]＋¬(A＋¬B)＋¬(A＋C)を簡単にするとどの式になるか。¬は否定を表す。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "① B＋¬C"
+      },
+      {
+        "label_official": "2",
+        "text": "② ¬B＋C"
+      },
+      {
+        "label_official": "3",
+        "text": "③ A＋B＋¬C"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "ブール代数について、条件に合うものを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q13.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。ブール代数。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q13.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "論理関数エックスイコール¬、¬エー足す¬ビー、·、¬エー足すシー、足す¬括弧、エー足す¬ビー、括弧閉じ足す¬、エー足すシー、を簡単にするとどの式になるか。¬は否定を表す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.choice1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ビー足す¬シー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q13.choice2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。¬ビー足すシー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q13.choice3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エー足すビー足す¬シー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q13.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ブール代数について、条件に合うものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。ビー足す¬シー。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q13.reason1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、ビー足す¬シー、という内容でした。各項をド・モルガンの法則で変形するとエー·、ビー足す¬シー、¬エー·ビー、¬エー·¬シーとなる。まとめると、エー足す¬エー、·、ビー足す¬シー、イコールビー足す¬シーである。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "label",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q13.reason2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、¬ビー足すシー、という内容でした。ビーイコール0、シーイコール1では元の式は0だが、この選択肢の式は1となる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "label",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q13.reason3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、エー足すビー足す¬シー、という内容でした。エーイコール1、ビーイコール0、シーイコール1の場合にもこの式の値は1になるが、元の式の値は0である。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "label",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q13.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "各項をド・モルガンの法則で変形するとエー·、ビー足す¬シー、¬エー·ビー、¬エー·¬シーとなる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "label",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "① B＋¬C",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q13.reason1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "② ¬B＋C",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q13.reason2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "③ A＋B＋¬C",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q13.reason3"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q13.reason1",
+      "kind": "compare",
+      "title": "ブール代数",
+      "rows": [
+        [
+          "2 ¬B+C",
+          "B=0、C=1では元の式は0だが、この選択肢の式は1となる"
+        ]
+      ],
+      "progressive": false,
+      "caption": "各項をド・モルガンの法則で変形するとA·(B+¬C)、¬A·B、¬A·¬Cとなる"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(A+¬B)",
+      "meaning": "演算を先に行う範囲",
+      "reading": "括弧、A+¬B、括弧閉じ"
+    },
+    {
+      "literal": "X",
+      "meaning": "欧字・略語",
+      "reading": "エックス"
+    },
+    {
+      "literal": "A",
+      "meaning": "欧字・略語",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "欧字・略語",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "欧字・略語",
+      "reading": "シー"
+    },
+    {
+      "literal": "+",
+      "meaning": "演算、単位または原文記号",
+      "reading": "足す"
+    },
+    {
+      "literal": "=",
+      "meaning": "演算、単位または原文記号",
+      "reading": "イコール"
+    }
+  ]
+}

@@ -1,0 +1,297 @@
+{
+  "question_id": "dekyo-digital2-2022-first-kiso-q1-2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/369/files36962ba6c8177252.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/369/files36962ba6c8c759c3.pdf",
+    "official_question_label": "問2",
+    "attribution": "出典：日本データ通信協会 2022年度第1回 第二級デジタル通信 電気通信技術の基礎 第1問（2）"
+  },
+  "original": {
+    "prompt": "図2の回路に2 Aの交流電流が流れているとき、端子a–b間の電圧は何Vか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "① 15"
+      },
+      {
+        "label_official": "2",
+        "text": "② 26"
+      },
+      {
+        "label_official": "3",
+        "text": "③ 34"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "交流の直列回路について、当てはまる値を1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q2.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。交流の直列回路。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q2.notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図2の回路に2アンペアの交流電流が流れているとき、端子エーとビーの間の電圧は何ブイか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit",
+        "label",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.figure",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "第二級デジタル通信 電気通信技術の基礎 第1問、2、の原図。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.choice1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。15。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q2.choice2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。26。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q2.choice3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。34。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q2.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "交流の直列回路について、当てはまる値を1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。26。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q2.basis",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "直列は、電気の通り道が枝分かれせず、部品が順につながる形です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.reason2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、26、という内容でした。直列インピーダンスの大きさはルート、12の2乗足す5の2乗、イコール13オームである。電圧は2かける13イコール26ボルトとなる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "label",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q2.reason1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、15、という内容でした。抵抗器だけでも2かける12イコール24ボルトの電圧がかかる。コンデンサの電圧とは位相が90度異なるため、全体の大きさは24ボルトより大きい。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "label",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q2.reason3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、34、という内容でした。34ボルトは12オームと5オームをそのまま足して2アンペアを掛けた値である。抵抗と容量性リアクタンスは直角に合成する。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "label",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q2.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "直列インピーダンスの大きさはルート、12の2乗足す5の2乗、イコール13オームである。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "label",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "① 15",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q2.reason1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "② 26",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q2.reason2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "③ 34",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q2.reason3"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "imageUrls": [
+    "/questions/dekyo-digital2/2022-first/kiso-1-2.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "q2.reason2",
+      "kind": "compare",
+      "title": "交流の直列回路",
+      "rows": [
+        [
+          "判断の軸",
+          "直列インピーダンスの大きさは√(12²+5²)=13 Ωである"
+        ]
+      ],
+      "progressive": false,
+      "caption": "直列インピーダンスの大きさは√(12²+5²)=13 Ωである"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "単位",
+      "reading": "アンペア"
+    },
+    {
+      "literal": "a",
+      "meaning": "欧字・略語",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "欧字・略語",
+      "reading": "ビー"
+    },
+    {
+      "literal": "V",
+      "meaning": "単位",
+      "reading": "ボルト"
+    },
+    {
+      "literal": "²",
+      "meaning": "指数",
+      "reading": "の2乗"
+    },
+    {
+      "literal": "Ω",
+      "meaning": "単位",
+      "reading": "オーム"
+    },
+    {
+      "literal": "×",
+      "meaning": "演算、単位または原文記号",
+      "reading": "かける"
+    },
+    {
+      "literal": "+",
+      "meaning": "演算、単位または原文記号",
+      "reading": "足す"
+    },
+    {
+      "literal": "=",
+      "meaning": "演算、単位または原文記号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "√",
+      "meaning": "演算、単位または原文記号",
+      "reading": "ルート"
+    }
+  ]
+}

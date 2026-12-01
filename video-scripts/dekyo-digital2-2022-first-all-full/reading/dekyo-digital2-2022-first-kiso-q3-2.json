@@ -1,0 +1,213 @@
+{
+  "question_id": "dekyo-digital2-2022-first-kiso-q3-2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/369/files36962ba6c8177252.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/369/files36962ba6c8c759c3.pdf",
+    "official_question_label": "問11",
+    "attribution": "出典：日本データ通信協会 2022年度第1回 第二級デジタル通信 電気通信技術の基礎 第3問（2）"
+  },
+  "original": {
+    "prompt": "16進数6Eを2進数で表すとどうなるか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "① 1101110"
+      },
+      {
+        "label_official": "2",
+        "text": "② 1101111"
+      },
+      {
+        "label_official": "3",
+        "text": "③ 1110110"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "基数変換について、条件に合うものを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q11.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。基数変換。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q11.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "16進数6イーを2進数で表すとどうなるか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.choice1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。1101110。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q11.choice2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。1101111。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q11.choice3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。1110110。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q11.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "基数変換について、条件に合うものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。1101110。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q11.reason1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、1101110、という内容でした。6は0110、イーは1110なので合わせて01101110となる。先頭の0を除くと1101110である。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "label",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q11.reason2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、1101111、という内容でした。1101111の下位4ビットは1111で、16進数ではエフに対応する。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "label",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q11.reason3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、1110110、という内容でした。1110110を4桁ごとに区切ると0111と0110であり、16進数では76となる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q11.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "6は0110、イーは1110なので合わせて01101110となる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "label",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "① 1101110",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q11.reason1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "② 1101111",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q11.reason2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "③ 1110110",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q11.reason3"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q11.reason1",
+      "kind": "compare",
+      "title": "基数変換",
+      "rows": [
+        [
+          "2 1101111",
+          "1101111の下位4ビットは1111で、16進数ではFに対応する"
+        ]
+      ],
+      "progressive": false,
+      "caption": "6は0110、Eは1110なので合わせて01101110となる"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "E",
+      "meaning": "欧字・略語",
+      "reading": "イー"
+    },
+    {
+      "literal": "F",
+      "meaning": "欧字・略語",
+      "reading": "エフ"
+    }
+  ]
+}
