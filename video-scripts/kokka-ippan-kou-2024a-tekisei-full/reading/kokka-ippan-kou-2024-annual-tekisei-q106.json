@@ -1,0 +1,370 @@
+{
+  "question_id": "kokka-ippan-kou-2024-annual-tekisei-q106",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000010614.pdf#page=9",
+    "answer_url": "https://www.jinji.go.jp/content/000010614.pdf#page=12"
+  },
+  "original": {
+    "prompt": "手引に従い、与えられた記号と英字をその順に平仮名へ置き換えた組合せを選べ。\n与えられた組合せ：♠　t　◎　●\n\n【手引】平仮名（記号、英字）\nま（◎、e）｜ひ（★、m）｜き（●、h）｜つ（♠、a）｜え（△、k）｜ほ（○、b）｜お（□、t）｜ら（▼、f）｜ん（☆、q）｜み（■、s）",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "つえまひ"
+      },
+      {
+        "label_official": "2",
+        "text": "つおまき"
+      },
+      {
+        "label_official": "3",
+        "text": "つおらき"
+      },
+      {
+        "label_official": "4",
+        "text": "つきえら"
+      },
+      {
+        "label_official": "5",
+        "text": "つきまお"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "与えられた順に平仮名へ置き換えた組合せはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q106.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問106。記号と英字の変換。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q106.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "手引に従い、与えられた記号と英字をその順に平仮名へ置き換えた組合せを選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q106.c03",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "与えられた組合せは、黒スペード、ティー、二重丸、黒丸です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q106.c04",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "まに対応するのは、二重丸とイーです。ひに対応するのは、黒星とエムです。きに対応するのは、黒丸とエイチです。つに対応するのは、黒スペードとエーです。えに対応するのは、白い上向き三角とケーです。ほに対応するのは、白丸とビーです。おに対応するのは、白四角とティーです。らに対応するのは、黒い下向き三角とエフです。んに対応するのは、白星とキューです。みに対応するのは、黒四角とエスです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q106.c05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。つ、え、ま、ひ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q106.c06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。つ、お、ま、き。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q106.c07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。つ、お、ら、き。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q106.c08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。つ、き、え、ら。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q106.c09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。つ、き、ま、お。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q106.c10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "与えられた順に平仮名へ置き換えた組合せはどれか。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q106.c11",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は2番。つ、お、ま、き。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q106.c12",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "変換表では、記号と英字が一つずつ、同じ平仮名に対応します。黒スペードはつになります。ティーはおになります。二重丸はまになります。黒丸はきになります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q106.c13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、つ、お、ま、き。手引で与えられた記号と英字を順に照合すると、「黒スペード」、続いて、「つ」、「ティー」、続いて、「お」、「二重丸」、続いて、「ま」、「黒丸」、続いて、「き」になります。元の順のまま並べると「つおまき」になります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q106.c14",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、つ、え、ま、ひ。2文字目の「ティー」は、手引では「お」に対応する。選択肢の「え」とは異なる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q106.c15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、つ、お、ら、き。3文字目の「二重丸」は、手引では「ま」に対応する。選択肢の「ら」とは異なる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q106.c16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、つ、き、え、ら。2文字目の「ティー」は、手引では「お」に対応する。選択肢の「き」とは異なる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q106.c17",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、つ、き、ま、お。2文字目の「ティー」は、手引では「お」に対応する。選択肢の「き」とは異なる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q106.c18",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "記号は形と白黒を、英字はその文字を照合し、出てきた順に並べます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "つえまひ",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q106.c14"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "つおまき",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q106.c13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "つおらき",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q106.c15"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "つきえら",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q106.c16"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "つきまお",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q106.c17"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "t",
+      "meaning": "トン",
+      "reading": "トン"
+    },
+    {
+      "literal": "m",
+      "meaning": "メートル",
+      "reading": "メートル"
+    },
+    {
+      "literal": "h",
+      "meaning": "時間",
+      "reading": "時間"
+    },
+    {
+      "literal": "s",
+      "meaning": "秒",
+      "reading": "秒"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "記号と英字を平仮名に変換",
+      "rows": [
+        [
+          "♠",
+          "つ"
+        ],
+        [
+          "t",
+          "お"
+        ],
+        [
+          "◎",
+          "ま"
+        ],
+        [
+          "●",
+          "き"
+        ]
+      ],
+      "caption": "左から順に置き換える",
+      "after_segment": [
+        "q106.c12",
+        "q106.c13",
+        "q106.c14",
+        "q106.c15",
+        "q106.c16",
+        "q106.c17"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,370 @@
+{
+  "question_id": "kokka-ippan-kou-2024-annual-tekisei-q073",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000010614.pdf#page=7",
+    "answer_url": "https://www.jinji.go.jp/content/000010614.pdf#page=12"
+  },
+  "original": {
+    "prompt": "手引に従い、与えられた記号と英字をその順に平仮名へ置き換えた組合せを選べ。\n与えられた組合せ：A　◎　♣　◇\n\n【手引】平仮名（記号、英字）\nけ（□、N）｜と（♣、P）｜も（△、J）｜な（☆、L）｜う（◆、W）｜た（◎、K）｜や（▼、A）｜そ（●、G）｜す（◇、D）｜り（♤、Y）",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "やうとけ"
+      },
+      {
+        "label_official": "2",
+        "text": "やたとす"
+      },
+      {
+        "label_official": "3",
+        "text": "やたりす"
+      },
+      {
+        "label_official": "4",
+        "text": "やもけす"
+      },
+      {
+        "label_official": "5",
+        "text": "やもりす"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "与えられた順に平仮名へ置き換えた組合せはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q73.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問73。記号と英字の変換。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q73.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "手引に従い、与えられた記号と英字をその順に平仮名へ置き換えた組合せを選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q73.c03",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "与えられた組合せは、エー、二重丸、クラブ、白ひし形です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q73.c04",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "けに対応するのは、白四角とエヌです。とに対応するのは、クラブとピーです。もに対応するのは、白い上向き三角とジェーです。なに対応するのは、白星とエルです。うに対応するのは、黒ひし形とダブリューです。たに対応するのは、二重丸とケーです。やに対応するのは、黒い下向き三角とエーです。そに対応するのは、黒丸とジーです。すに対応するのは、白ひし形とディーです。りに対応するのは、白スペードとワイです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q73.c05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。や、う、と、け。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q73.c06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。や、た、と、す。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q73.c07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。や、た、り、す。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q73.c08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。や、も、け、す。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q73.c09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。や、も、り、す。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q73.c10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "与えられた順に平仮名へ置き換えた組合せはどれか。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q73.c11",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は2番。や、た、と、す。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q73.c12",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "変換表では、記号と英字が一つずつ、同じ平仮名に対応します。エーはやになります。二重丸はたになります。クラブはとになります。白ひし形はすになります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q73.c13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、や、た、と、す。手引で与えられた記号と英字を順に照合すると、「エー」、続いて、「や」、「二重丸」、続いて、「た」、「クラブ」、続いて、「と」、「白ひし形」、続いて、「す」になります。元の順のまま並べると「やたとす」になります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q73.c14",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、や、う、と、け。2文字目の「二重丸」は、手引では「た」に対応する。選択肢の「う」とは異なる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q73.c15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、や、た、り、す。3文字目の「クラブ」は、手引では「と」に対応する。選択肢の「り」とは異なる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q73.c16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、や、も、け、す。2文字目の「二重丸」は、手引では「た」に対応する。選択肢の「も」とは異なる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q73.c17",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、や、も、り、す。2文字目の「二重丸」は、手引では「た」に対応する。選択肢の「も」とは異なる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q73.c18",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "記号は形と白黒を、英字はその文字を照合し、出てきた順に並べます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "やうとけ",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q73.c14"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "やたとす",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q73.c13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "やたりす",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q73.c15"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "やもけす",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q73.c16"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "やもりす",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q73.c17"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "アンペア",
+      "reading": "アンペア"
+    },
+    {
+      "literal": "L",
+      "meaning": "リットル",
+      "reading": "リットル"
+    },
+    {
+      "literal": "W",
+      "meaning": "ワット",
+      "reading": "ワット"
+    },
+    {
+      "literal": "K",
+      "meaning": "ケルビン",
+      "reading": "ケルビン"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "記号と英字を平仮名に変換",
+      "rows": [
+        [
+          "A",
+          "や"
+        ],
+        [
+          "◎",
+          "た"
+        ],
+        [
+          "♣",
+          "と"
+        ],
+        [
+          "◇",
+          "す"
+        ]
+      ],
+      "caption": "左から順に置き換える",
+      "after_segment": [
+        "q73.c12",
+        "q73.c13",
+        "q73.c14",
+        "q73.c15",
+        "q73.c16",
+        "q73.c17"
+      ]
+    }
+  ]
+}

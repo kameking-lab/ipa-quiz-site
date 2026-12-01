@@ -1,0 +1,305 @@
+{
+  "question_id": "kokka-ippan-kou-2024-annual-tekisei-q098",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000010614.pdf#page=9",
+    "answer_url": "https://www.jinji.go.jp/content/000010614.pdf#page=12"
+  },
+  "original": {
+    "prompt": "表の数値を代入したときに等式が成り立つよう、空欄に入る値を選べ。\n等式：A－B×C＝15\n表：A＝［空欄］、B＝3、C＝4",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "11"
+      },
+      {
+        "label_official": "2",
+        "text": "15"
+      },
+      {
+        "label_official": "3",
+        "text": "19"
+      },
+      {
+        "label_official": "4",
+        "text": "23"
+      },
+      {
+        "label_official": "5",
+        "text": "27"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "等式が成り立つように空欄に入れる数値はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q98.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問98。数値と等式。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q98.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "表の数値を代入したときに等式が成り立つよう、空欄に入る値を選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q98.c03",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "等式は、エー引くビーかけるシー イコール 15です。表では、ビーは3、シーは4、エーは空欄です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q98.c04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。11。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q98.c05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。15。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q98.c06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。19。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q98.c07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。23。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q98.c08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。27。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q98.c09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "等式が成り立つように空欄に入れる数値はどれか。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q98.c10",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は5番。27。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q98.c11",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "表の条件は、ビーは3、シーは4です。エーに入る数を探します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q98.c12",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "表の値を入れると、エー引く3かける4 イコール 15です。エーだけを残すよう計算すると、エーは27です。代入し直すと、左右がどちらも15になります。",
+      "transform_codes": [
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q98.c13",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、27。計算した結果に対応する選択肢です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q98.c14",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "空欄に数値を入れ、等式の左と右が同じになるか確かめます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "11",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q98.c13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "15",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q98.c13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "19",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q98.c13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "23",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q98.c13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "27",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q98.c13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "アンペア",
+      "reading": "アンペア"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q98.c11",
+        "q98.c12"
+      ],
+      "kind": "calc",
+      "title": "数値と等式",
+      "rows": [
+        [
+          "数値を代入",
+          "A－3×4 = 15"
+        ],
+        [
+          "空欄の値",
+          "A = 27"
+        ],
+        [
+          "左右の値",
+          "15 = 15"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "B",
+          "3"
+        ],
+        [
+          "C",
+          "4"
+        ]
+      ],
+      "caption": "数値と等式"
+    }
+  ]
+}

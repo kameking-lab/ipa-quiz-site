@@ -1,0 +1,355 @@
+{
+  "question_id": "kokka-ippan-kou-2024-annual-tekisei-q047",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000010614.pdf#page=5",
+    "answer_url": "https://www.jinji.go.jp/content/000010614.pdf#page=12"
+  },
+  "original": {
+    "prompt": "手引に従い、与えられた記号と英字をその順に平仮名へ置き換えた組合せを選べ。\n与えられた組合せ：♪　i　r　■\n\n【手引】平仮名（記号、英字）\nせ（※、r）｜あ（★、i）｜へ（▽、d）｜い（●、n）｜こ（◇、y）｜わ（▲、p）｜つ（○、w）｜か（♪、c）｜よ（☆、g）｜ね（■、u）",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "かあいへ"
+      },
+      {
+        "label_official": "2",
+        "text": "かあせつ"
+      },
+      {
+        "label_official": "3",
+        "text": "かあせね"
+      },
+      {
+        "label_official": "4",
+        "text": "こあいへ"
+      },
+      {
+        "label_official": "5",
+        "text": "こあせつ"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "与えられた順に平仮名へ置き換えた組合せはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q47.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問47。記号と英字の変換。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q47.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "手引に従い、与えられた記号と英字をその順に平仮名へ置き換えた組合せを選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q47.c03",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "与えられた組合せは、音符、アイ、アール、黒四角です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q47.c04",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "せに対応するのは、こめじるしとアールです。あに対応するのは、黒星とアイです。へに対応するのは、白い下向き三角とディーです。いに対応するのは、黒丸とエヌです。こに対応するのは、白ひし形とワイです。わに対応するのは、黒い上向き三角とピーです。つに対応するのは、白丸とダブリューです。かに対応するのは、音符とシーです。よに対応するのは、白星とジーです。ねに対応するのは、黒四角とユーです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q47.c05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。か、あ、い、へ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q47.c06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。か、あ、せ、つ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q47.c07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。か、あ、せ、ね。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q47.c08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。こ、あ、い、へ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q47.c09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。こ、あ、せ、つ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q47.c10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "与えられた順に平仮名へ置き換えた組合せはどれか。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q47.c11",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は3番。か、あ、せ、ね。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q47.c12",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "変換表では、記号と英字が一つずつ、同じ平仮名に対応します。音符はかになります。アイはあになります。アールはせになります。黒四角はねになります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q47.c13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、か、あ、せ、ね。手引で与えられた記号と英字を順に照合すると、「音符」、続いて、「か」、「アイ」、続いて、「あ」、「アール」、続いて、「せ」、「黒四角」、続いて、「ね」になります。元の順のまま並べると「かあせね」になります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q47.c14",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、か、あ、い、へ。3文字目の「アール」は、手引では「せ」に対応する。選択肢の「い」とは異なる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q47.c15",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、か、あ、せ、つ。4文字目の「黒四角」は、手引では「ね」に対応する。選択肢の「つ」とは異なる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q47.c16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、こ、あ、い、へ。1文字目の「音符」は、手引では「か」に対応する。選択肢の「こ」とは異なる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q47.c17",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、こ、あ、せ、つ。1文字目の「音符」は、手引では「か」に対応する。選択肢の「こ」とは異なる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q47.c18",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "記号は形と白黒を、英字はその文字を照合し、出てきた順に並べます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "かあいへ",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q47.c14"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "かあせつ",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q47.c15"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "かあせね",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q47.c13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "こあいへ",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q47.c16"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "こあせつ",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q47.c17"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "g",
+      "meaning": "グラム",
+      "reading": "グラム"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "記号と英字を平仮名に変換",
+      "rows": [
+        [
+          "♪",
+          "か"
+        ],
+        [
+          "i",
+          "あ"
+        ],
+        [
+          "r",
+          "せ"
+        ],
+        [
+          "■",
+          "ね"
+        ]
+      ],
+      "caption": "左から順に置き換える",
+      "after_segment": [
+        "q47.c12",
+        "q47.c13",
+        "q47.c14",
+        "q47.c15",
+        "q47.c16",
+        "q47.c17"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,360 @@
+{
+  "question_id": "kokka-ippan-kou-2024-annual-tekisei-q012",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000010614.pdf#page=3",
+    "answer_url": "https://www.jinji.go.jp/content/000010614.pdf#page=12"
+  },
+  "original": {
+    "prompt": "手引に従い、与えられた記号と英字をその順に平仮名へ置き換えた組合せを選べ。\n与えられた組合せ：Q　▲　V　◎\n\n【手引】平仮名（記号、英字）\nゆ（◎、F）｜し（△、B）｜さ（■、E）｜は（◆、X）｜わ（☆、I）｜な（▽、V）｜て（○、S）｜あ（▲、Q）｜け（●、T）｜に（□、L）",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ああなゆ"
+      },
+      {
+        "label_official": "2",
+        "text": "あさにな"
+      },
+      {
+        "label_official": "3",
+        "text": "あしてさ"
+      },
+      {
+        "label_official": "4",
+        "text": "あなけゆ"
+      },
+      {
+        "label_official": "5",
+        "text": "あゆてけ"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "与えられた順に平仮名へ置き換えた組合せはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q12.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。記号と英字の変換。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "手引に従い、与えられた記号と英字をその順に平仮名へ置き換えた組合せを選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.c03",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "与えられた組合せは、キュー、黒い上向き三角、ブイ、二重丸です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.c04",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "ゆに対応するのは、二重丸とエフです。しに対応するのは、白い上向き三角とビーです。さに対応するのは、黒四角とイーです。はに対応するのは、黒ひし形とエックスです。わに対応するのは、白星とアイです。なに対応するのは、白い下向き三角とブイです。てに対応するのは、白丸とエスです。あに対応するのは、黒い上向き三角とキューです。けに対応するのは、黒丸とティーです。にに対応するのは、白四角とエルです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.c05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。あ、あ、な、ゆ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q12.c06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。あ、さ、に、な。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q12.c07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。あ、し、て、さ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q12.c08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。あ、な、け、ゆ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q12.c09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。あ、ゆ、て、け。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q12.c10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "与えられた順に平仮名へ置き換えた組合せはどれか。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.c11",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は1番。あ、あ、な、ゆ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q12.c12",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "変換表では、記号と英字が一つずつ、同じ平仮名に対応します。キューはあになります。黒い上向き三角はあになります。ブイはなになります。二重丸はゆになります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.c13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、あ、あ、な、ゆ。手引で与えられた記号と英字を順に照合すると、「キュー」、続いて、「あ」、「黒い上向き三角」、続いて、「あ」、「ブイ」、続いて、「な」、「二重丸」、続いて、「ゆ」になります。元の順のまま並べると「ああなゆ」になります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q12.c14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、あ、さ、に、な。2文字目の「黒い上向き三角」は、手引では「あ」に対応する。選択肢の「さ」とは異なる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q12.c15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、あ、し、て、さ。2文字目の「黒い上向き三角」は、手引では「あ」に対応する。選択肢の「し」とは異なる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q12.c16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、あ、な、け、ゆ。2文字目の「黒い上向き三角」は、手引では「あ」に対応する。選択肢の「な」とは異なる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q12.c17",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、あ、ゆ、て、け。2文字目の「黒い上向き三角」は、手引では「あ」に対応する。選択肢の「ゆ」とは異なる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q12.c18",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "記号は形と白黒を、英字はその文字を照合し、出てきた順に並べます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "ああなゆ",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q12.c13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "あさにな",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q12.c14"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "あしてさ",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q12.c15"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "あなけゆ",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q12.c16"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "あゆてけ",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q12.c17"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "V",
+      "meaning": "ボルト",
+      "reading": "ボルト"
+    },
+    {
+      "literal": "L",
+      "meaning": "リットル",
+      "reading": "リットル"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "記号と英字を平仮名に変換",
+      "rows": [
+        [
+          "Q",
+          "あ"
+        ],
+        [
+          "▲",
+          "あ"
+        ],
+        [
+          "V",
+          "な"
+        ],
+        [
+          "◎",
+          "ゆ"
+        ]
+      ],
+      "caption": "左から順に置き換える",
+      "after_segment": [
+        "q12.c12",
+        "q12.c13",
+        "q12.c14",
+        "q12.c15",
+        "q12.c16",
+        "q12.c17"
+      ]
+    }
+  ]
+}

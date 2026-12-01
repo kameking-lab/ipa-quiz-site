@@ -1,0 +1,364 @@
+{
+  "question_id": "kokka-ippan-kou-2024-annual-tekisei-q030",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000010614.pdf#page=4",
+    "answer_url": "https://www.jinji.go.jp/content/000010614.pdf#page=12"
+  },
+  "original": {
+    "prompt": "手引1と手引2を照合し、次の［空欄］に当てはまるものを選べ。\n出勤者：鳥海、班：3班、地区：A区、対応場所：［空欄］\n\n【手引1】行は出勤者、列は班、交点は曜日。列の順：1班｜2班｜3班｜4班｜5班\n林田：火｜月｜金｜木｜水\n小野：水｜金｜木｜月｜火\n寺内：木｜火｜水｜金｜月\n鳥海：金｜水｜月｜火｜木\n近藤：月｜木｜火｜水｜金\n\n【手引2】行は地区、列は曜日、交点は対応場所。列の順：月｜火｜水｜木｜金\nA区：学校前｜広場｜駅前｜商店街｜公園\nB区：駅前｜商店街｜公園｜学校前｜広場\nC区：公園｜学校前｜広場｜駅前｜商店街\nD区：広場｜駅前｜商店街｜公園｜学校前\nE区：商店街｜公園｜学校前｜広場｜駅前",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "駅前"
+      },
+      {
+        "label_official": "2",
+        "text": "学校前"
+      },
+      {
+        "label_official": "3",
+        "text": "公園"
+      },
+      {
+        "label_official": "4",
+        "text": "商店街"
+      },
+      {
+        "label_official": "5",
+        "text": "広場"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "二つの手引を照合し、空欄に入るものはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q30.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問30。二つの手引の照合。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "手引1と手引2を照合し、次の空欄に当てはまるものを選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.c03",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "出勤者、鳥海、班、3班、地区、エー区、対応場所、空欄。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.c04",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "手引1、行は出勤者、列は班、交点は曜日。列の順、1班、2班、3班、4班、5班。林田、火、月、金、木、水。小野、水、金、木、月、火。寺内、木、火、水、金、月。鳥海、金、水、月、火、木。近藤、月、木、火、水、金。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.c05",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "手引2、行は地区、列は曜日、交点は対応場所。列の順、月、火、水、木、金。エー区、学校前、広場、駅前、商店街、公園。ビー区、駅前、商店街、公園、学校前、広場。シー区、公園、学校前、広場、駅前、商店街。ディー区、広場、駅前、商店街、公園、学校前。イー区、商店街、公園、学校前、広場、駅前。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.c06",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。駅前。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q30.c07",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。学校前。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q30.c08",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。公園。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q30.c09",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。商店街。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q30.c10",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。広場。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q30.c11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "二つの手引を照合し、空欄に入るものはどれか。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.c12",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は2番。学校前。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q30.c13",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "二つの手引に共通する値を探します。手引1で「鳥海」の行と「3班」の列を照合すると、曜日は「月」である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.c14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、学校前。手引1で「鳥海」の行と「3班」の列を照合すると、曜日は「月」である。手引2で「エー区」と「月」が交わる欄は「学校前」で、設問の条件をすべて満たす。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q30.c15",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、駅前。手引1で「鳥海」の行と「3班」の列を照合すると、曜日は「月」である。手引2で「エー区」と「月」が交わる欄は「学校前」なので、「駅前」という組合せは成り立たない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q30.c16",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、公園。手引1で「鳥海」の行と「3班」の列を照合すると、曜日は「月」である。手引2で「エー区」と「月」が交わる欄は「学校前」なので、「公園」という組合せは成り立たない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q30.c17",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、商店街。手引1で「鳥海」の行と「3班」の列を照合すると、曜日は「月」である。手引2で「エー区」と「月」が交わる欄は「学校前」なので、「商店街」という組合せは成り立たない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q30.c18",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、広場。手引1で「鳥海」の行と「3班」の列を照合すると、曜日は「月」である。手引2で「エー区」と「月」が交わる欄は「学校前」なので、「広場」という組合せは成り立たない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q30.c19",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "手引に共通している値を先に決め、その値で残りの条件を照合します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "駅前",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q30.c15"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "学校前",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q30.c14"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "公園",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q30.c16"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "商店街",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q30.c17"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "広場",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q30.c18"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "アンペア",
+      "reading": "アンペア"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "手引1から手引2へ照合",
+      "rows": [
+        [
+          "与えられた条件",
+          "出勤者：鳥海、班：3班、地区：A区、対応場所：［空欄］"
+        ],
+        [
+          "手引1",
+          "曜日は「月」である"
+        ],
+        [
+          "空欄の値",
+          "学校前"
+        ]
+      ],
+      "caption": "共通する値で手引をつなぐ",
+      "after_segment": [
+        "q30.c13",
+        "q30.c14",
+        "q30.c15",
+        "q30.c16",
+        "q30.c17",
+        "q30.c18"
+      ]
+    }
+  ]
+}

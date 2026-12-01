@@ -1,0 +1,305 @@
+{
+  "question_id": "kokka-ippan-kou-2024-annual-tekisei-q007",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000010614.pdf#page=3",
+    "answer_url": "https://www.jinji.go.jp/content/000010614.pdf#page=12"
+  },
+  "original": {
+    "prompt": "表の数値を代入したときに等式が成り立つよう、空欄に入る値を選べ。\n等式：42÷A＋B＝C\n表：A＝7、B＝［空欄］、C＝14",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "2"
+      },
+      {
+        "label_official": "2",
+        "text": "4"
+      },
+      {
+        "label_official": "3",
+        "text": "6"
+      },
+      {
+        "label_official": "4",
+        "text": "8"
+      },
+      {
+        "label_official": "5",
+        "text": "10"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "等式が成り立つように空欄に入れる数値はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q7.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問7。数値と等式。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "表の数値を代入したときに等式が成り立つよう、空欄に入る値を選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.c03",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "等式は、42割るエー足すビー イコール シーです。表では、エーは7、シーは14、ビーは空欄です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.c04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。2。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q7.c05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。4。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q7.c06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。6。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q7.c07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。8。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q7.c08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。10。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q7.c09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "等式が成り立つように空欄に入れる数値はどれか。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.c10",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は4番。8。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q7.c11",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "表の条件は、エーは7、シーは14です。ビーに入る数を探します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.c12",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "表の値を入れると、42割る7足すビー イコール 14です。ビーだけを残すよう計算すると、ビーは8です。代入し直すと、左右がどちらも14になります。",
+      "transform_codes": [
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.c13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、8。計算した結果に対応する選択肢です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q7.c14",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "空欄に数値を入れ、等式の左と右が同じになるか確かめます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "2",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q7.c13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "4",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q7.c13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "6",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q7.c13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "8",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q7.c13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "10",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q7.c13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "アンペア",
+      "reading": "アンペア"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q7.c11",
+        "q7.c12"
+      ],
+      "kind": "calc",
+      "title": "数値と等式",
+      "rows": [
+        [
+          "数値を代入",
+          "42÷7＋B = 14"
+        ],
+        [
+          "空欄の値",
+          "B = 8"
+        ],
+        [
+          "左右の値",
+          "14 = 14"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "A",
+          "7"
+        ],
+        [
+          "C",
+          "14"
+        ]
+      ],
+      "caption": "数値と等式"
+    }
+  ]
+}
