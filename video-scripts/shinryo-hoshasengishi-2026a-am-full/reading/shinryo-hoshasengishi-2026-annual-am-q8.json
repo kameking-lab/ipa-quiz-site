@@ -130,7 +130,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。拡散強調像、高信号、ティーツー強調像、等信号。",
+      "say": "正解は、2番。拡散強調像、高信号、ティーツー強調像、等信号。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -141,61 +141,17 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "超急性期、発症1から6時間、の脳梗塞では、細胞毒性浮腫により水分子の拡散が制限され、拡散強調像で高信号になります。この時期は血管原性浮腫がまだ目立たず、ティーツー強調像では等信号のことが多い。",
+      "say": "2番の「拡散強調像が高信号、ティーツー強調像が等信号」です。血が届かなくなると脳の細胞が腫れて、水が動きにくくなります。その変化を捉える拡散強調像は、発症1時間から6時間で明るくなります。ティーツーでは、この時期は同じくらいの明るさのことが多いです。",
       "transform_codes": [
         "number_unit"
       ],
       "choice_label": null
     },
     {
-      "id": "s11",
-      "role": "reason",
-      "source_ref": "choices[1]",
-      "say": "1番について。拡散強調像は高信号だが、ティーツー強調像が低信号になる機序は超急性期の梗塞にはない。",
-      "transform_codes": [
-        "label",
-        "number_unit"
-      ],
-      "choice_label": "1"
-    },
-    {
-      "id": "s12",
-      "role": "reason",
-      "source_ref": "choices[3]",
-      "say": "3番について。拡散強調像は拡散制限により高信号となります。低信号ではありません。ティーツー強調像の高信号は発症から時間が経過した後に目立ってくる所見です。",
-      "transform_codes": [
-        "label",
-        "number_unit"
-      ],
-      "choice_label": "3"
-    },
-    {
-      "id": "s13",
-      "role": "reason",
-      "source_ref": "choices[4]",
-      "say": "4番について。拡散強調像が低信号となる点が誤り。ティーツー強調像低信号も典型的ではありません。",
-      "transform_codes": [
-        "label",
-        "number_unit"
-      ],
-      "choice_label": "4"
-    },
-    {
-      "id": "s14",
-      "role": "reason",
-      "source_ref": "choices[5]",
-      "say": "5番について。拡散強調像は低信号ではなく高信号になります。ティーツー強調像の等信号という点は合っているが、組合せとしては誤り。",
-      "transform_codes": [
-        "label",
-        "number_unit"
-      ],
-      "choice_label": "5"
-    },
-    {
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "発症からの時間によって、同じ病変でも撮像法ごとに見え方が異なります。",
+      "say": "発症直後の脳梗塞は、水の動きを捉える画像の方が先に変化を示します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -206,8 +162,8 @@
       "verdict": "incorrect",
       "judgement_span": "拡散強調像：高信号／T2強調像：低信号",
       "error_span": "拡散強調像：高信号／T2強調像：低信号",
-      "reason_mode": "detailed",
-      "covered_by": "s11"
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
     },
     {
       "choice_label": "2",
@@ -222,24 +178,24 @@
       "verdict": "incorrect",
       "judgement_span": "拡散強調像：低信号／T2強調像：高信号",
       "error_span": "拡散強調像：低信号／T2強調像：高信号",
-      "reason_mode": "detailed",
-      "covered_by": "s12"
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "拡散強調像：低信号／T2強調像：低信号",
       "error_span": "拡散強調像：低信号／T2強調像：低信号",
-      "reason_mode": "detailed",
-      "covered_by": "s13"
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "拡散強調像：低信号／T2強調像：等信号",
       "error_span": "拡散強調像：低信号／T2強調像：等信号",
-      "reason_mode": "detailed",
-      "covered_by": "s14"
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
     }
   ],
   "symbols": [
@@ -267,6 +223,24 @@
       "literal": "~",
       "meaning": "数量の範囲",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "compare",
+      "title": "発症1〜6時間の脳梗塞",
+      "rows": [
+        [
+          "拡散強調像",
+          "高信号・水が動きにくい"
+        ],
+        [
+          "T2強調像",
+          "等信号"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

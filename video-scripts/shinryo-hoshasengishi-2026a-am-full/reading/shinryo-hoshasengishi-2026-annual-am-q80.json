@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ケミカルシフトアーチファクト。",
+      "say": "正解は、4番。ケミカルシフトアーチファクト。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -129,7 +129,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ケミカルシフトは水と脂肪の共鳴周波数差に由来するエム・アール・アイのアーチファクトで、エックス線シー・ティーのものではありません。",
+      "say": "4番の「ケミカルシフトアーチファクト」です。アーチファクトは、本来存在しない像の乱れです。ケミカルシフトは水と脂肪の信号の周波数が違うために起き、エム・アール・アイに特有です。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。金属による強い吸収等がシー・ティーにメタルアーチファクトを生む。",
+      "say": "1番の「メタルアーチファクト」です。金属による強い吸収等がシー・ティーにメタルアーチファクトを生む。",
       "transform_codes": [
         "label"
       ],
@@ -149,7 +149,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。検出器の感度不均一等がシー・ティーのリングアーチファクトを生む。",
+      "say": "2番の「リングアーチファクト」です。検出器の感度不均一等がシー・ティーのリングアーチファクトを生む。",
       "transform_codes": [
         "label"
       ],
@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。高吸収物体や投影データの不足等でシー・ティーのストリークが生じる。",
+      "say": "3番の「ストリークアーチファクト」です。高吸収物体や投影データの不足等でシー・ティーのストリークが生じる。",
       "transform_codes": [
         "label"
       ],
@@ -169,7 +169,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。低エネルギー光子の選択的吸収による線質硬化がシー・ティーにアーチファクトを生む。",
+      "say": "5番の「ビームハードニングアーチファクト」です。低エネルギー光子の選択的吸収による線質硬化がシー・ティーにアーチファクトを生む。",
       "transform_codes": [
         "label"
       ],
@@ -179,7 +179,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "似たような画像の乱れでも、原因となる物理現象は装置ごとに異なります。",
+      "say": "不自然な像が出たら、エックス線の影響か、エム・アール・アイの信号の性質かを考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -189,7 +189,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "メタルアーチファクト",
-      "error_span": "メタルアーチファクト",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "s11"
     },
@@ -197,7 +197,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "リングアーチファクト",
-      "error_span": "リングアーチファクト",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "s12"
     },
@@ -205,7 +205,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ストリークアーチファクト",
-      "error_span": "ストリークアーチファクト",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "s13"
     },
@@ -221,7 +221,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ビームハードニングアーチファクト",
-      "error_span": "ビームハードニングアーチファクト",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "s14"
     }
@@ -241,6 +241,30 @@
       "literal": "MRI",
       "meaning": "エム・アール・アイ",
       "reading": "エム・アール・アイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "画像方式とアーチファクト",
+      "rows": [
+        [
+          "MRIの例",
+          "水と脂肪の周波数差によるケミカルシフト"
+        ],
+        [
+          "X線CTの例",
+          "リング・ストリークなど"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

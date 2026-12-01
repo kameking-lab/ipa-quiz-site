@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。散乱フラクションフッ素18点線源。",
+      "say": "正解は、5番。散乱フラクションフッ素18点線源。",
       "transform_codes": [
         "number_unit"
       ],
@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "ネマのエヌ・ユー2の2018年版では、空間分解能の評価には点線源を使います。一方、散乱フラクションと計数率特性は、散乱ファントム内の線線源を使って評価します。",
+      "say": "5番の「散乱フラクションにフッ素18点線源」です。散乱フラクションは、受けた信号のうち散乱したものの割合です。散乱を測るには、体の代わりになる模型に線状の線源を入れて評価します。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。球状インサートを持つネマアイ・イー・シー胴体ファントムを使います。",
+      "say": "1番の「画質と胴体ファントム」です。球状インサートを持つネマアイ・イー・シー胴体ファントムを使います。",
       "transform_codes": [
         "label"
       ],
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。線線源の周囲にアルミニウム管を重ね、減弱を外挿して感度を求める。",
+      "say": "2番の「感度とアルミニウム管」です。線線源の周囲にアルミニウム管を重ね、減弱を外挿して感度を求める。",
       "transform_codes": [
         "label"
       ],
@@ -162,7 +162,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。エヌ・ユー2から2018に沿った性能評価の一次研究ではナトリウム22点線源による空間分解能測定が報告されている。",
+      "say": "3番の「空間分解能とナトリウム22点線源」です。エヌ・ユー2から2018に沿った性能評価の一次研究ではナトリウム22点線源による空間分解能測定が報告されている。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -173,7 +173,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。散乱ファントム内のフッ素18線線源を用いて計数率特性を測定します。",
+      "say": "4番の「計数率特性と散乱ファントム」です。散乱ファントム内のフッ素18線線源を用いて計数率特性を測定します。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -184,7 +184,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "評価したい性能に応じて、線源とファントムの組合せを選びます。",
+      "say": "ペットの装置評価では、位置のぼけを測る点線源と、散乱の影響を見るファントムを区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -194,7 +194,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "画　質   NEMA IEC 胴体ファントム",
-      "error_span": "画　質   NEMA IEC 胴体ファントム",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "s11"
     },
@@ -202,7 +202,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "感　度   アルミニウム管",
-      "error_span": "感　度   アルミニウム管",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "s12"
     },
@@ -210,7 +210,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "空間分解能   ²²Na 点線源",
-      "error_span": "空間分解能   ²²Na 点線源",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "s13"
     },
@@ -218,7 +218,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "計数率特性   散乱ファントム",
-      "error_span": "計数率特性   散乱ファントム",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "s14"
     },
@@ -267,6 +267,34 @@
     {
       "claim": "ネマのエヌ・ユー2の2018年版では、空間分解能の評価には点線源を使います。一方、散乱フラクションと計数率特性は、散乱ファントム内の線線源を使って評価します。",
       "source": "https://d-nb.info/1216678499/34"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "PETの性能評価",
+      "rows": [
+        [
+          "画質",
+          "胴体ファントム"
+        ],
+        [
+          "空間分解能",
+          "点線源"
+        ],
+        [
+          "散乱フラクションと計数率",
+          "散乱ファントム"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

@@ -125,7 +125,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。30パーセント。",
+      "say": "正解は、3番。30パーセント。",
       "transform_codes": [
         "number_unit"
       ],
@@ -135,59 +135,15 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ヨウ化ナトリウム123を使った24時間後の甲状腺摂取率は、この設問ではおおむね10から40パーセントが正常範囲です。甲状腺機能亢進では高くなり、亜急性甲状腺炎やヨード過剰などでは低くなります。",
+      "say": "3番の「30パーセント」です。摂取率は、投与したヨウ素のうち甲状腺に集まった割合です。この問題での24時間後の正常の目安は約10から40パーセントなので、30パーセントが入ります。",
       "transform_codes": [],
       "choice_label": null
-    },
-    {
-      "id": "s11",
-      "role": "reason",
-      "source_ref": "choices[1]",
-      "say": "1番について。0.5パーセントは著明な低値で、破壊性甲状腺炎やヨード過剰、機能廃絶などを示唆します。",
-      "transform_codes": [
-        "label",
-        "number_unit"
-      ],
-      "choice_label": "1"
-    },
-    {
-      "id": "s12",
-      "role": "reason",
-      "source_ref": "choices[2]",
-      "say": "2番について。3パーセントは正常下限、約10パーセント、を下回る低値です。",
-      "transform_codes": [
-        "label",
-        "number_unit"
-      ],
-      "choice_label": "2"
-    },
-    {
-      "id": "s13",
-      "role": "reason",
-      "source_ref": "choices[4]",
-      "say": "4番について。60パーセントは正常上限を超える高値で、バセドウ病などで見られる。",
-      "transform_codes": [
-        "label",
-        "number_unit"
-      ],
-      "choice_label": "4"
-    },
-    {
-      "id": "s14",
-      "role": "reason",
-      "source_ref": "choices[5]",
-      "say": "5番について。80パーセントは明らかな高値で、機能亢進症が示唆される。",
-      "transform_codes": [
-        "label",
-        "number_unit"
-      ],
-      "choice_label": "5"
     },
     {
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "摂取率の値は、投与から何時間後に測定したかと合わせて読みます。",
+      "say": "甲状腺の摂取率は、投与してから何時間後かをそろえて正常範囲と比べます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -198,16 +154,16 @@
       "verdict": "incorrect",
       "judgement_span": "0.5％",
       "error_span": "0.5％",
-      "reason_mode": "detailed",
-      "covered_by": "s11"
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "3％",
       "error_span": "3％",
-      "reason_mode": "detailed",
-      "covered_by": "s12"
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
     },
     {
       "choice_label": "3",
@@ -222,16 +178,16 @@
       "verdict": "incorrect",
       "judgement_span": "60％",
       "error_span": "60％",
-      "reason_mode": "detailed",
-      "covered_by": "s13"
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "80％",
       "error_span": "80％",
-      "reason_mode": "detailed",
-      "covered_by": "s14"
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
     }
   ],
   "symbols": [
@@ -249,6 +205,28 @@
       "literal": "%",
       "meaning": "単位",
       "reading": "パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "甲状腺へのヨードの摂取率",
+      "rows": [
+        [
+          "測定時点",
+          "投与24時間後"
+        ],
+        [
+          "試験上の正常範囲",
+          "約10〜40％"
+        ],
+        [
+          "選択肢で範囲内",
+          "30％"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

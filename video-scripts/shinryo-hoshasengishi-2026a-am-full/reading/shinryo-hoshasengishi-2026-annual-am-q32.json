@@ -136,7 +136,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。68746。",
+      "say": "正解は、3番。68746。",
       "transform_codes": [
         "format"
       ],
@@ -146,7 +146,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エム・アイ・ピー、最大値投影は、投影方向に並ぶ値のうち最大のものを使います。縦に見て、各列の最大値を左から並べると、6、8、7、4、6です。",
+      "say": "3番は「6、8、7、4、6」です。条件は、縦方向に並んだ値を5列分調べることです。1列ずつ下まで見て、それぞれ最大だけを残します。左から6、8、7、4、6になります。足し算と平均は使いません。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -154,7 +154,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "投影する方向が変わると、最大値を選ぶ画素の組合せも変わります。",
+      "say": "最大値投影では、列ごとに一番大きな値を選んで順番に並べます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -233,6 +233,28 @@
     {
       "claim": "エム・アイ・ピー、最大値投影は、投影方向に並ぶ値のうち最大のものを使います。縦に見て、各列の最大値を左から並べると、6、8、7、4、6です。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-06a_01.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "table",
+      "title": "縦方向の最大値投影",
+      "rows": [
+        [
+          "比較する単位",
+          "同じ列の中"
+        ],
+        [
+          "操作",
+          "最大値を1個残す"
+        ],
+        [
+          "左から順に",
+          "6、8、7、4、6"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

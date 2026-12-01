@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。240。",
+      "say": "正解は、4番。240。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "この設問では、60日以内の半致死線量をおよそ4グレイとして考えます。1グレイは1キログラム当たり1ジュールです。4に体重60キログラムを掛けて、240ジュールです。",
+      "say": "4番は「240ジュール」です。設問の体重は60キログラムで、計算に使う線量は約4グレイです。1グレイは1キログラム当たり1ジュールを意味します。60キログラム全体なら、4に60を掛けます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "吸収線量は質量当たりの値なので、全体のエネルギーには体重を掛けます。",
+      "say": "グレイは体の重さ1キログラム当たりの吸収エネルギーなので、全体には体重を掛けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -181,6 +181,28 @@
       "error_span": "480",
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "calc",
+      "title": "吸収線量からエネルギーへ",
+      "rows": [
+        [
+          "1 Gy",
+          "1 J/kg"
+        ],
+        [
+          "全体",
+          "4 J/kg × 60 kg ＝ 240 J"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "体重 60 kg",
+        "計算に使う線量 約4 Gy"
+      ]
     }
   ]
 }

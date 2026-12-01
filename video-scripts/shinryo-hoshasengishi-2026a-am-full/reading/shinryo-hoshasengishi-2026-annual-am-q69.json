@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。空気と物質の吸収線量の比は質量エネルギー吸収係数の比に等しい。",
+      "say": "正解は、5番。空気と物質の吸収線量の比は質量エネルギー吸収係数の比に等しい。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "ブラッグ・グレイの小空洞理論は空洞が荷電粒子場を乱さないと仮定し、媒質と空洞の線量を質量衝突阻止能比で関係づける。5が誤り。",
+      "say": "5番の「線量の比は質量エネルギー吸収係数の比」です。この理論では、小さな空洞を入れても荷電粒子の流れが変わらないと考えます。空洞と物質の線量の関係には、電子が衝突でどれだけエネルギーを失うかの比を使います。",
       "transform_codes": [
         "label"
       ],
@@ -138,7 +138,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。空洞を横切る二次電子等の荷電粒子を扱う理論。",
+      "say": "1番の「荷電粒子に適用」です。空洞を横切る二次電子等の荷電粒子を扱う理論。",
       "transform_codes": [
         "label"
       ],
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。本問では周囲の電子平衡を前提とします。",
+      "say": "2番の「電子平衡で成立」です。本問では周囲の電子平衡を前提とします。",
       "transform_codes": [
         "label"
       ],
@@ -158,7 +158,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。小空洞内で電子フルエンスが一様とみなせることが前提。",
+      "say": "3番の「空洞内の電子フルエンスは一様」です。小空洞内で電子フルエンスが一様とみなせることが前提。",
       "transform_codes": [
         "label"
       ],
@@ -168,7 +168,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。空洞は二次電子の飛程に対して十分小さい必要があります。",
+      "say": "4番の「空洞は二次電子の最大飛程より小さい」です。空洞は二次電子の飛程に対して十分小さい必要があります。",
       "transform_codes": [
         "label"
       ],
@@ -178,7 +178,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "小空洞は、周囲の荷電粒子の流れを乱さないという前提で扱います。",
+      "say": "小さな空洞で測った線量を物質の線量に直すときは、電子がエネルギーを失う割合を比べます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -188,7 +188,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "荷電粒子に適用できる。",
-      "error_span": "荷電粒子に適用できる。",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "s11"
     },
@@ -196,7 +196,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "電子平衡状態で成立する。",
-      "error_span": "電子平衡状態で成立する。",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "s12"
     },
@@ -204,7 +204,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "空洞内の電子フルエンスは一様である。",
-      "error_span": "空洞内の電子フルエンスは一様である。",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "s13"
     },
@@ -212,7 +212,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "空洞の大きさは二次電子の最大飛程より小さい。",
-      "error_span": "空洞の大きさは二次電子の最大飛程より小さい。",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "s14"
     },
@@ -240,6 +240,30 @@
       "literal": "Gray",
       "meaning": "グレイ",
       "reading": "グレイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "小空洞の線量を比べる係数",
+      "rows": [
+        [
+          "ブラッグ・グレイの小空洞",
+          "質量衝突阻止能の比"
+        ],
+        [
+          "設問で誤り",
+          "質量エネルギー吸収係数の比"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

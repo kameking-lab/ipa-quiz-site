@@ -147,7 +147,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。エーとビーの和を、シーで割ったもの。",
+      "say": "正解は、1番。エーとビーの和を、シーで割ったもの。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -155,7 +155,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "心胸郭比は、心臓の影の最大の横幅を、胸郭の内側の最大の横幅で割った値です。エーとビーを足すと心臓の影の横幅になるので、その和を胸郭幅のシーで割ります。",
+      "say": "1番は「エーとビーを足してシーで割る」です。条件は、エーとビーが心臓の影の左右の幅、シーが胸の内側の幅です。先にエーとビーを足して心臓全体の幅にし、それを胸の幅で割ります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -163,7 +163,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "左右の心陰影幅を足してから、胸郭の内側の幅と比べます。",
+      "say": "心胸郭比は、胸の幅に対して心臓の影がどれだけ広いかを表します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -262,6 +262,32 @@
     {
       "claim": "心胸郭比は、心臓の影の最大の横幅を、胸郭の内側の最大の横幅で割った値です。エーとビーを足すと心臓の影の横幅になるので、その和を胸郭幅のシーで割ります。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-06a_02.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s12",
+      "kind": "calc",
+      "title": "心胸郭比を求める",
+      "rows": [
+        [
+          "心臓の幅",
+          "A ＋ B"
+        ],
+        [
+          "胸の内側の幅",
+          "C"
+        ],
+        [
+          "心胸郭比",
+          "(A ＋ B)/C"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "心臓の左右の幅 A・B",
+        "胸郭の内側の幅 C"
+      ]
     }
   ]
 }

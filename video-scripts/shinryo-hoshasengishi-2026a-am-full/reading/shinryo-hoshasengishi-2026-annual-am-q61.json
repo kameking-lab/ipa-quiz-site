@@ -128,7 +128,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。窒素15、酸素16。",
+      "say": "正解は、4番。窒素15、酸素16。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -139,7 +139,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "同中性子体は原子番号が異なり中性子数エー引くゼットが等しい核種。窒素15は15から7イコール8、酸素16は16から8イコール8なので4が正しい。",
+      "say": "4番の「窒素15と酸素16」です。質量数は陽子と中性子の合計です。窒素の陽子は7個なので15から7を引いて8です。酸素は陽子が8個なので16から8を引いて8です。どちらも中性子は8個です。",
       "transform_codes": [
         "formula",
         "label",
@@ -151,7 +151,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。炭素12は中性子6、酸素16は8で一致しません。",
+      "say": "1番の「炭素12と酸素16」です。炭素12は中性子6、酸素16は8で一致しません。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -162,7 +162,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。炭素13は7、炭素14は8。同位体の組合せ。",
+      "say": "2番の「炭素13と炭素14」です。炭素13は7、炭素14は8。同位体の組合せ。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -173,7 +173,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。窒素14は7、炭素14は8。質量数が等しい同重体。",
+      "say": "3番の「窒素14と炭素14」です。窒素14は7、炭素14は8。質量数が等しい同重体。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -184,7 +184,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。酸素16は8、窒素16は9。質量数が等しい同重体。",
+      "say": "5番の「酸素16と窒素16」です。酸素16は8、窒素16は9。質量数が等しい同重体。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -195,7 +195,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "元素記号から原子番号を確かめ、質量数との差で比べます。",
+      "say": "中性子数は、原子核の粒の総数から陽子の数を引いて求めます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -307,6 +307,34 @@
       "literal": "＝",
       "meaning": "イコール",
       "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "calc",
+      "title": "2種類の原子核の中性子数",
+      "rows": [
+        [
+          "窒素15",
+          "15 − 7 ＝ 8"
+        ],
+        [
+          "酸素16",
+          "16 − 8 ＝ 8"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "質量数 15・16",
+        "原子番号 窒素7・酸素8"
+      ]
     }
   ]
 }

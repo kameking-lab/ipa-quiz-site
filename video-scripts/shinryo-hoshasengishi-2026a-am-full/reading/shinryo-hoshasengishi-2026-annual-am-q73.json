@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。総ろ過はエックス線が透過する部分の取り外しできない物質による線質等価ろ過である。",
+      "say": "正解は、5番。総ろ過はエックス線が透過する部分の取り外しできない物質による線質等価ろ過である。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "取り外せない管壁・窓等によるろ過は固有ろ過。総ろ過は固有ろ過と付加ろ過等を合わせたものなので5が誤り。",
+      "say": "5番の「取り外せない物質によるろ過が総ろ過」です。ろ過は、材料で不要なエックス線の一部を除くことです。管や窓など外せないものによる分は固有ろ過です。総ろ過には付け加えた分も含みます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。放射口は有用エックス線束を取り出す開口部。",
+      "say": "1番の「放射口はエックス線を通す開口」です。放射口は有用エックス線束を取り出す開口部。",
       "transform_codes": [
         "label"
       ],
@@ -149,7 +149,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。焦点外エックス線は実焦点以外の部分へ電子が当たり発生するエックス線。",
+      "say": "2番の「焦点外エックス線は実焦点の外から出る」です。焦点外エックス線は実焦点以外の部分へ電子が当たり発生するエックス線。",
       "transform_codes": [
         "label"
       ],
@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。ターゲット角は実焦点面と基準軸のなす角。",
+      "say": "3番の「ターゲット角は実焦点面と基準軸の間」です。ターゲット角は実焦点面と基準軸のなす角。",
       "transform_codes": [
         "label"
       ],
@@ -169,7 +169,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。実焦点は加速粒子が当たるターゲット上の領域。",
+      "say": "4番の「実焦点は粒子が当たる表面」です。実焦点は加速粒子が当たるターゲット上の領域。",
       "transform_codes": [
         "label"
       ],
@@ -179,7 +179,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ろ過は、装置に元から含まれる分と、追加する分に分けられます。",
+      "say": "管に組み込まれた固有ろ過と、追加される分を合わせた総ろ過を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -189,7 +189,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "放射口はX 線を通過させる開口部である。",
-      "error_span": "放射口はX 線を通過させる開口部である。",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "s11"
     },
@@ -197,7 +197,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "焦点外X 線は実焦点外から放射されるX 線である。",
-      "error_span": "焦点外X 線は実焦点外から放射されるX 線である。",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "s12"
     },
@@ -205,7 +205,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ターゲット角は実焦点面と基準軸とがなす角である。",
-      "error_span": "ターゲット角は実焦点面と基準軸とがなす角である。",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "s13"
     },
@@ -213,7 +213,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "実焦点は加速粒子が当たるターゲットの表面部分である。",
-      "error_span": "実焦点は加速粒子が当たるターゲットの表面部分である。",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "s14"
     },
@@ -231,6 +231,30 @@
       "literal": "X",
       "meaning": "エックス",
       "reading": "エックス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "X線管のろ過",
+      "rows": [
+        [
+          "固有ろ過",
+          "管壁・窓など外せない部分"
+        ],
+        [
+          "総ろ過",
+          "固有ろ過と付加ろ過などの合計"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }
