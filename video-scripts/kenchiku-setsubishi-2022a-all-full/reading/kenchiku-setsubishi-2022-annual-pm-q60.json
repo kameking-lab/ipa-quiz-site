@@ -1,0 +1,239 @@
+{
+  "question_id": "kenchiku-setsubishi-2022-annual-pm-q60",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2022-1st-mondai2.pdf#page=23",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2022-1st-kijyun.pdf",
+    "law_reference_date": "2022-01-01"
+  },
+  "original": {
+    "prompt": "建築設備工事の積算に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "一般管理費等は、工事施工に当たる受注者の継続運営に必要な費用であり、一般管理費と付加利益等からなる。"
+      },
+      {
+        "label_official": "2",
+        "text": "現場管理費は、工事施工に当たり、工事現場を管理運営するために必要な費用であり、共通仮設費も含まれる。"
+      },
+      {
+        "label_official": "3",
+        "text": "共通仮設費には、環境安全費及び動力用水光熱費も含まれる。"
+      },
+      {
+        "label_official": "4",
+        "text": "直接工事費の算定において、｢材料価格等に個別の数量を乗じて算定する方法｣又は｢単位施工当たりの単価に数量を乗じて算定する方法」によりがたい場合は、施工に必要となる全ての費用を｢一式｣として算定する。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "工事積算について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "pm.q60.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問60。工事積算。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "pm.q60.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築設備工事の積算に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q60.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。一般管理費等は、工事施工に当たる受注者の継続運営に必要な費用であり、一般管理費と付加利益等からなる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q60.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。現場管理費は、工事施工に当たり、工事現場を管理運営するために必要な費用であり、共通仮設費も含まれる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q60.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。共通仮設費には、環境安全費及び動力用水光熱費も含まれる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q60.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。直接工事費の算定において、「材料価格等に個別の数量を乗じて算定する方法」又は「単位施工当たりの単価に数量を乗じて算定する方法」によりがたい場合は、施工に必要となる全ての費用を「一式」として算定する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q60.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "工事積算について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "pm.q60.c08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。現場管理費は、工事施工に当たり、工事現場を管理運営するために必要な費用であり、共通仮設費も含まれる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q60.c09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「現場管理費は、工事施工に当たり、工事現場を管理運営するために必要な費用であり、共通仮設費も含まれる」という内容でした。現場管理費は工事現場の管理運営に必要な費用です。共通仮設費は共通仮設に要する別の費目として扱います。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q60.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「一般管理費等は、工事施工に当たる受注者の継続運営に必要な費用であり、一般管理費と付加利益等からなる」という内容でした。一般管理費等は、企業の事業全体の運営と継続に必要な費用を含みます。会社としてかかる一般管理費と付加利益などが該当します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q60.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「共通仮設費には、環境安全費及び動力用水光熱費も含まれる」という内容でした。工事全体に共通して必要な仮設設備や安全対策に加え、工事に使う電力、水などの光熱費も共通仮設費に計上します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q60.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「直接工事費の算定において、「材料価格等に個別の数量を乗じて算定する方法」又は「単位施工当たりの単価に数量を乗じて算定する方法」によりがたい場合は、施工に必要となる全ての費用を「一式」として算定する」という内容でした。明細ごとや施工単位ごとに数量で積み上げられない部分では、必要な費用をまとめて一式として算定します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q60.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "現場管理費と、工事全体に共通する仮設の費用を別に見積もります。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "一般管理費等は、工事施工に当たる受注者の継続運営に必要な費用であり、一般管理費と付加利益等からなる。",
+      "error_span": null,
+      "covered_by": "pm.q60.c10",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "現場管理費は、工事施工に当たり、工事現場を管理運営するために必要な費用であり、共通仮設費も含まれる。",
+      "error_span": null,
+      "covered_by": "pm.q60.c09",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "共通仮設費には、環境安全費及び動力用水光熱費も含まれる。",
+      "error_span": null,
+      "covered_by": "pm.q60.c11",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "直接工事費の算定において、｢材料価格等に個別の数量を乗じて算定する方法｣又は｢単位施工当たりの単価に数量を乗じて算定する方法」によりがたい場合は、施工に必要となる全ての費用を｢一式｣として算定する。",
+      "error_span": null,
+      "covered_by": "pm.q60.c12",
+      "reason_mode": "brief"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "原文の読み",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "pm.q60.c09",
+        "pm.q60.c13"
+      ],
+      "kind": "table",
+      "title": "工事積算",
+      "rows": [
+        [
+          "現場管理費",
+          "工事現場の管理運営"
+        ],
+        [
+          "共通仮設費",
+          "共通で使う仮設"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,239 @@
+{
+  "question_id": "kenchiku-setsubishi-2022-annual-pm-q59",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2022-1st-mondai2.pdf#page=23",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2022-1st-kijyun.pdf",
+    "law_reference_date": "2022-01-01"
+  },
+  "original": {
+    "prompt": "建築設備工事の維持管理等に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ライフサイクルコストは、企画設計費、建設費、運用管理費、解体費等によって構成される。"
+      },
+      {
+        "label_official": "2",
+        "text": "改良保全は、故障が起こりにくい設備への改善、又は性能向上を目的とした保全活動であり、設備の構成要素・部品の材質や使用の改善等が該当する。"
+      },
+      {
+        "label_official": "3",
+        "text": "法定耐用年数とは、税法で定められた耐用年数のことであり、減価償却の基本となる数値である。"
+      },
+      {
+        "label_official": "4",
+        "text": "平均故障寿命とは、修理しながら使用するシステム・機器・部品等における故障発生から次の故障発生までの動作時間の平均値のことである。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "維持管理について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "pm.q59.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問59。維持管理。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "pm.q59.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築設備工事の維持管理等に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q59.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ライフサイクルコストは、企画設計費、建設費、運用管理費、解体費等によって構成される。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q59.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。改良保全は、故障が起こりにくい設備への改善、又は性能向上を目的とした保全活動であり、設備の構成要素、部品の材質や使用の改善等が該当する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q59.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。法定耐用年数とは、税法で定められた耐用年数のことであり、減価償却の基本となる数値である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q59.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。平均故障寿命とは、修理しながら使用するシステム、機器、部品等における故障発生から次の故障発生までの動作時間の平均値のことである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q59.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "維持管理について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "pm.q59.c08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。平均故障寿命とは、修理しながら使用するシステム、機器、部品等における故障発生から次の故障発生までの動作時間の平均値のことである。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q59.c09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「平均故障寿命とは、修理しながら使用するシステム、機器、部品等における故障発生から次の故障発生までの動作時間の平均値のことである」という内容でした。修理可能なシステムで故障から次の故障までの稼働時間を平均した指標は平均故障間隔です。平均故障寿命は修理しない機器などの故障までの時間を扱います。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q59.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「ライフサイクルコストは、企画設計費、建設費、運用管理費、解体費等によって構成される」という内容でした。建物の企画、設計から完成後の運用と保全、最終的な解体まで、各段階にかかる費用を含めて評価します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q59.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「改良保全は、故障が起こりにくい設備への改善、又は性能向上を目的とした保全活動であり、設備の構成要素、部品の材質や使用の改善等が該当する」という内容でした。故障しやすい部品の材質や構成を改めるなど、故障の低減や設備性能の向上を目的に改善する活動です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q59.c12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「法定耐用年数とは、税法で定められた耐用年数のことであり、減価償却の基本となる数値である」という内容でした。法定耐用年数は資産の種類に応じて税法上定め、減価償却費を計算する期間として用います。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q59.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "修理して使い続ける設備なら、故障と次の故障の間に稼働した時間を考えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ライフサイクルコストは、企画設計費、建設費、運用管理費、解体費等によって構成される。",
+      "error_span": null,
+      "covered_by": "pm.q59.c10",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "改良保全は、故障が起こりにくい設備への改善、又は性能向上を目的とした保全活動であり、設備の構成要素・部品の材質や使用の改善等が該当する。",
+      "error_span": null,
+      "covered_by": "pm.q59.c11",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "法定耐用年数とは、税法で定められた耐用年数のことであり、減価償却の基本となる数値である。",
+      "error_span": null,
+      "covered_by": "pm.q59.c12",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "平均故障寿命とは、修理しながら使用するシステム・機器・部品等における故障発生から次の故障発生までの動作時間の平均値のことである。",
+      "error_span": null,
+      "covered_by": "pm.q59.c09",
+      "reason_mode": "detailed"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "原文の読み",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "pm.q59.c09",
+        "pm.q59.c13"
+      ],
+      "kind": "table",
+      "title": "維持管理",
+      "rows": [
+        [
+          "平均故障間隔",
+          "修理可能な設備の故障間の稼働時間"
+        ],
+        [
+          "平均故障寿命",
+          "修理せず使う機器などの故障までの時間"
+        ]
+      ]
+    }
+  ]
+}

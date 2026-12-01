@@ -1,0 +1,219 @@
+{
+  "question_id": "kenchiku-setsubishi-2022-annual-pm-q14",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2022-1st-mondai2.pdf#page=7",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2022-1st-kijyun.pdf",
+    "law_reference_date": "2022-01-01"
+  },
+  "original": {
+    "prompt": "パッケージ型空調機に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "パッケージ型空調機に用いられているHFC冷媒は、地球温暖化係数が高い。"
+      },
+      {
+        "label_official": "2",
+        "text": "屋内機の選定に当たっては、屋内機の吸込み空気温度に応じて、冷暖房能力を補正する必要がある。"
+      },
+      {
+        "label_official": "3",
+        "text": "冷房能力は、空調機の使用可能な範囲において、屋外機と屋内機との高低差による影響を受けない。"
+      },
+      {
+        "label_official": "4",
+        "text": "ガスエンジンヒートポンプパッケージ型空調機は、エンジンの回転で圧縮機を駆動する。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "パッケージ空調機について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "pm.q14.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。パッケージ空調機。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "pm.q14.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "パッケージ型空調機に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q14.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。パッケージ型空調機に用いられているエイチエフシー冷媒は、地球温暖化係数が高い。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q14.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。屋内機の選定に当たっては、屋内機の吸込み空気温度に応じて、冷暖房能力を補正する必要がある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q14.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。冷房能力は、空調機の使用可能な範囲において、屋外機と屋内機との高低差による影響を受けない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q14.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ガスエンジンヒートポンプパッケージ型空調機は、エンジンの回転で圧縮機を駆動する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q14.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "パッケージ空調機について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "pm.q14.c08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。冷房能力は、空調機の使用可能な範囲において、屋外機と屋内機との高低差による影響を受けない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q14.c09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「冷房能力は、空調機の使用可能な範囲において、屋外機と屋内機との高低差による影響を受けない」という内容でした。許容配管条件の範囲でも、機器間の高低差や配管長によって圧力損失などが変わり、冷房能力に補正が必要になる場合があります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q14.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「パッケージ型空調機に用いられているエイチエフシー冷媒は、地球温暖化係数が高い」という内容でした。一般的なエイチエフシー冷媒には、大気に漏れたときの地球温暖化係数が高いものが多くあります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q14.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「屋内機の選定に当たっては、屋内機の吸込み空気温度に応じて、冷暖房能力を補正する必要がある」という内容でした。室内機の入口空気温度などが標準条件から外れると熱交換量が変わるため、メーカーの特性に従い能力を補正します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q14.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「ガスエンジンヒートポンプパッケージ型空調機は、エンジンの回転で圧縮機を駆動する」という内容でした。ガスエンジン式では、燃料を使うエンジンで冷媒圧縮機を駆動します。電動モータで圧縮機を駆動する方式と区別されます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q14.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "機器同士の高低差と配管の長さによって、冷房能力には補正が必要な場合があります。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "パッケージ型空調機に用いられているHFC冷媒は、地球温暖化係数が高い。",
+      "error_span": null,
+      "covered_by": "pm.q14.c10",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "屋内機の選定に当たっては、屋内機の吸込み空気温度に応じて、冷暖房能力を補正する必要がある。",
+      "error_span": null,
+      "covered_by": "pm.q14.c11",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "冷房能力は、空調機の使用可能な範囲において、屋外機と屋内機との高低差による影響を受けない。",
+      "error_span": null,
+      "covered_by": "pm.q14.c09",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ガスエンジンヒートポンプパッケージ型空調機は、エンジンの回転で圧縮機を駆動する。",
+      "error_span": null,
+      "covered_by": "pm.q14.c12",
+      "reason_mode": "detailed"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "HFC",
+      "meaning": "物理量の単位",
+      "reading": "エイチエフシー"
+    }
+  ]
+}

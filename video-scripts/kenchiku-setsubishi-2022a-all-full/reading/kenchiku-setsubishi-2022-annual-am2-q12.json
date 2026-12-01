@@ -1,0 +1,229 @@
+{
+  "question_id": "kenchiku-setsubishi-2022-annual-am2-q12",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2022-1st-mondai1.pdf#page=16",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2022-1st-kijyun.pdf",
+    "law_reference_date": "2022-01-01"
+  },
+  "original": {
+    "prompt": "建築設備に関する次の記述のうち、建築基準法上、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "２階建て、延べ面積 1,000 m²の老人福祉施設において、床面積 100 m²以内ごとに準耐火構造の床若しくは壁又は所定の防火設備で区画された部分には、排煙設備を設けなくてもよい。"
+      },
+      {
+        "label_official": "2",
+        "text": "各構えの床面積の合計が 1,000 m²を超える地下街における排煙設備の制御及び作動状態の監視は、中央管理室において行うことができるものとしなければならない。"
+      },
+      {
+        "label_official": "3",
+        "text": "地下街の各構えの接する地下道に設ける非常用の照明設備において、照明器具の光源（光の拡散のためのカバーその他これに類するものがある場合には、当該部分）の最下部は、天井（天井のない場合においては、床版）面から 50 cm以上下方の位置に設けなければならない。"
+      },
+      {
+        "label_official": "4",
+        "text": "防火区画に用いる防火設備で火災により煙が発生した場合に自動的に閉鎖するものは、熱感知器、連動制御器、自動閉鎖装置及び予備電源を備えたものでなければならない。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "建築基準法上、防火設備と非常照明について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am2.q12.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。防火設備と非常照明。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "am2.q12.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築設備に関する次の記述のうち、建築基準法上、誤っているものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "am2.q12.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。2階建て、延べ面積1000平方メートルの老人福祉施設において、床面積100平方メートル以内ごとに準耐火構造の床若しくは壁又は所定の防火設備で区画された部分には、排煙設備を設けなくてもよい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "am2.q12.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。各構えの床面積の合計が1000平方メートルを超える地下街における排煙設備の制御及び作動状態の監視は、中央管理室において行うことができるものとしなければならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "am2.q12.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。地下街の各構えの接する地下道に設ける非常用の照明設備において、照明器具の光源、光の拡散のためのカバーその他これに類するものがある場合には、当該部分、の最下部は、天井、天井のない場合においては、床版、面から50センチメートル以上下方の位置に設けなければならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "am2.q12.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。防火区画に用いる防火設備で火災により煙が発生した場合に自動的に閉鎖するものは、熱感知器、連動制御器、自動閉鎖装置及び予備電源を備えたものでなければならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "am2.q12.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築基準法上、防火設備と非常照明について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "am2.q12.c08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。防火区画に用いる防火設備で火災により煙が発生した場合に自動的に閉鎖するものは、熱感知器、連動制御器、自動閉鎖装置及び予備電源を備えたものでなければならない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "am2.q12.c09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「防火区画に用いる防火設備で火災により煙が発生した場合に自動的に閉鎖するものは、熱感知器、連動制御器、自動閉鎖装置及び予備電源を備えたものでなければならない」という内容でした。火災により煙が発生したときに閉鎖させるには、連動する感知器は煙感知器です。熱感知器とした点が誤りです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "am2.q12.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「2階建て、延べ面積1000平方メートルの老人福祉施設において、床面積100平方メートル以内ごとに準耐火構造の床若しくは壁又は所定の防火設備で区画された部分には、排煙設備を設けなくてもよい」という内容でした。小さな区画ごとに所定の床、壁や防火設備で仕切った老人福祉施設の部分には、排煙設備の設置を省ける場合があります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "am2.q12.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「各構えの床面積の合計が1000平方メートルを超える地下街における排煙設備の制御及び作動状態の監視は、中央管理室において行うことができるものとしなければならない」という内容でした。床面積の合計が1000平方メートルを超える地下街では、各部の排煙設備を一括して操作し、作動を把握できるよう中央管理室に制御、監視を設けます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "am2.q12.c12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「地下街の各構えの接する地下道に設ける非常用の照明設備において、照明器具の光源、光の拡散のためのカバーその他これに類するものがある場合には、当該部分、の最下部は、天井、天井のない場合においては、床版、面から50センチメートル以上下方の位置に設けなければならない」という内容でした。地下道の非常照明は天井付近の煙に遮られにくい下方の位置に設置します。設問では天井面から50センチメートル以上下方が基準です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "am2.q12.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "煙が出たときに区画を閉じる設備は、煙の発生を捉える感知器と連動させます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "２階建て、延べ面積 1,000 m²の老人福祉施設において、床面積 100 m²以内ごとに準耐火構造の床若しくは壁又は所定の防火設備で区画された部分には、排煙設備を設けなくてもよい。",
+      "error_span": null,
+      "covered_by": "am2.q12.c10",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "各構えの床面積の合計が 1,000 m²を超える地下街における排煙設備の制御及び作動状態の監視は、中央管理室において行うことができるものとしなければならない。",
+      "error_span": null,
+      "covered_by": "am2.q12.c11",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "地下街の各構えの接する地下道に設ける非常用の照明設備において、照明器具の光源（光の拡散のためのカバーその他これに類するものがある場合には、当該部分）の最下部は、天井（天井のない場合においては、床版）面から 50 cm以上下方の位置に設けなければならない。",
+      "error_span": null,
+      "covered_by": "am2.q12.c12",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "防火区画に用いる防火設備で火災により煙が発生した場合に自動的に閉鎖するものは、熱感知器、連動制御器、自動閉鎖装置及び予備電源を備えたものでなければならない。",
+      "error_span": null,
+      "covered_by": "am2.q12.c09",
+      "reason_mode": "detailed"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m2",
+      "meaning": "物理量の単位",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": "cm",
+      "meaning": "物理量の単位",
+      "reading": "センチメートル"
+    },
+    {
+      "literal": "・",
+      "meaning": "原文の読み",
+      "reading": "、"
+    }
+  ]
+}

@@ -1,0 +1,239 @@
+{
+  "question_id": "kenchiku-setsubishi-2022-annual-pm-q7",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2022-1st-mondai2.pdf#page=5",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2022-1st-kijyun.pdf",
+    "law_reference_date": "2022-01-01"
+  },
+  "original": {
+    "prompt": "空調設備の水配管システムに関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "リバースリターン方式は、ダイレクトリターン方式に比べて、配管スペースの縮小に有効である。"
+      },
+      {
+        "label_official": "2",
+        "text": "ダイヤフラム型密閉式膨張タンクは、開放式膨張タンクに比べて、タンクの容量が同じ場合、容積が大きくなる。"
+      },
+      {
+        "label_official": "3",
+        "text": "ダイヤフラム型密閉式膨張タンクの容量は、冷温水の有効膨張量、タンクの最低必要圧力及びタンクの最高使用圧力によって求められる。"
+      },
+      {
+        "label_official": "4",
+        "text": "遠心ポンプの軸動力は、水動力をポンプ効率で除することによって求められる。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "冷温水配管について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "pm.q7.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問7。冷温水配管。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "pm.q7.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "空調設備の水配管システムに関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q7.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。リバースリターン方式は、ダイレクトリターン方式に比べて、配管スペースの縮小に有効である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q7.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ダイヤフラム型密閉式膨張タンクは、開放式膨張タンクに比べて、タンクの容量が同じ場合、容積が大きくなる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q7.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ダイヤフラム型密閉式膨張タンクの容量は、冷温水の有効膨張量、タンクの最低必要圧力及びタンクの最高使用圧力によって求められる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q7.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。遠心ポンプの軸動力は、水動力をポンプ効率で除することによって求められる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q7.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "冷温水配管について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "pm.q7.c08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。リバースリターン方式は、ダイレクトリターン方式に比べて、配管スペースの縮小に有効である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q7.c09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「リバースリターン方式は、ダイレクトリターン方式に比べて、配管スペースの縮小に有効である」という内容でした。リバースリターンは各端末の往復配管長をそろえて流量を均等にしやすい一方、戻り配管が長くなるため、配管スペースは一般に増えます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q7.c10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「ダイヤフラム型密閉式膨張タンクは、開放式膨張タンクに比べて、タンクの容量が同じ場合、容積が大きくなる」という内容でした。密閉式では隔膜の反対側に圧縮される気体の空間を持たせます。扱う水の膨張量が同じなら、その空間を含めて容積が大きくなります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q7.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「ダイヤフラム型密閉式膨張タンクの容量は、冷温水の有効膨張量、タンクの最低必要圧力及びタンクの最高使用圧力によって求められる」という内容でした。使用圧力の上下限を満たしつつ水の膨張を受け入れる必要があるため、有効膨張量と最低、最高圧力を基に容積を決めます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q7.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「遠心ポンプの軸動力は、水動力をポンプ効率で除することによって求められる」という内容でした。水に与える仕事率が水動力です。機械内部の損失も考えると、軸には水動力を効率で割った動力が必要です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q7.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "往復の配管の長さをそろえる方式は、端末に水を均等に流しやすくする分、戻りの配管が長くなります。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "リバースリターン方式は、ダイレクトリターン方式に比べて、配管スペースの縮小に有効である。",
+      "error_span": null,
+      "covered_by": "pm.q7.c09",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ダイヤフラム型密閉式膨張タンクは、開放式膨張タンクに比べて、タンクの容量が同じ場合、容積が大きくなる。",
+      "error_span": null,
+      "covered_by": "pm.q7.c10",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ダイヤフラム型密閉式膨張タンクの容量は、冷温水の有効膨張量、タンクの最低必要圧力及びタンクの最高使用圧力によって求められる。",
+      "error_span": null,
+      "covered_by": "pm.q7.c11",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "遠心ポンプの軸動力は、水動力をポンプ効率で除することによって求められる。",
+      "error_span": null,
+      "covered_by": "pm.q7.c12",
+      "reason_mode": "detailed"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "原文の読み",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "pm.q7.c09",
+        "pm.q7.c13"
+      ],
+      "kind": "table",
+      "title": "冷温水配管",
+      "rows": [
+        [
+          "メリット",
+          "往復配管長をそろえやすい"
+        ],
+        [
+          "必要なスペース",
+          "戻り配管の分が増える"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,219 @@
+{
+  "question_id": "kenchiku-setsubishi-2022-annual-am2-q10",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2022-1st-mondai1.pdf#page=15",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2022-1st-kijyun.pdf",
+    "law_reference_date": "2022-01-01"
+  },
+  "original": {
+    "prompt": "建築物に設ける非常用の照明装置に関する次の記述のうち、建築基準法上、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "平家建て、延べ面積 3,000 m²のスケート場には、非常用の照明装置を設けなくてもよい。"
+      },
+      {
+        "label_official": "2",
+        "text": "電気配線の途中には、照明器具内に予備電源を有する場合であっても、コンセント、スイッチその他これらに類するものを設けてはならない。"
+      },
+      {
+        "label_official": "3",
+        "text": "予備電源は、充電を行うことなく 30 分間継続して非常用の照明装置を点灯させることができるものとしなければならない。"
+      },
+      {
+        "label_official": "4",
+        "text": "電気配線は、下地を不燃材料で造り、かつ、仕上げを不燃材料でした天井の裏面に鋼製電線管を用いて行う配線とすることができる。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "建築基準法上、非常用照明の配線について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am2.q10.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。非常用照明の配線。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "am2.q10.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築物に設ける非常用の照明装置に関する次の記述のうち、建築基準法上、誤っているものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "am2.q10.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。平家建て、延べ面積3000平方メートルのスケート場には、非常用の照明装置を設けなくてもよい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "am2.q10.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。電気配線の途中には、照明器具内に予備電源を有する場合であっても、コンセント、スイッチその他これらに類するものを設けてはならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "am2.q10.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。予備電源は、充電を行うことなく30分間継続して非常用の照明装置を点灯させることができるものとしなければならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "am2.q10.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。電気配線は、下地を不燃材料で造り、かつ、仕上げを不燃材料でした天井の裏面に鋼製電線管を用いて行う配線とすることができる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "am2.q10.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築基準法上、非常用照明の配線について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "am2.q10.c08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。電気配線の途中には、照明器具内に予備電源を有する場合であっても、コンセント、スイッチその他これらに類するものを設けてはならない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "am2.q10.c09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「電気配線の途中には、照明器具内に予備電源を有する場合であっても、コンセント、スイッチその他これらに類するものを設けてはならない」という内容でした。照明器具内に予備電源を備えている場合は、電気配線の途中にコンセントやスイッチを設けないという原則の例外があります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "am2.q10.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「平家建て、延べ面積3000平方メートルのスケート場には、非常用の照明装置を設けなくてもよい」という内容でした。スケート場などの用途に供する当該部分は、非常用の照明装置を一律に設置する規定の対象外となる用途に含まれます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "am2.q10.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「予備電源は、充電を行うことなく30分間継続して非常用の照明装置を点灯させることができるものとしなければならない」という内容でした。停電時に避難のための照度を保つため、予備電源は充電なしで30分間連続して点灯できる容量が必要です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "am2.q10.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「電気配線は、下地を不燃材料で造り、かつ、仕上げを不燃材料でした天井の裏面に鋼製電線管を用いて行う配線とすることができる」という内容でした。天井の仕上げと下地が不燃で、鋼製電線管を用いるなど所定の保護を確保すれば、その天井裏に非常照明の配線を設けられます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "am2.q10.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "非常用照明の配線の原則と、器具の中に予備電源を持つ場合の例外を確認します。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "平家建て、延べ面積 3,000 m²のスケート場には、非常用の照明装置を設けなくてもよい。",
+      "error_span": null,
+      "covered_by": "am2.q10.c10",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "電気配線の途中には、照明器具内に予備電源を有する場合であっても、コンセント、スイッチその他これらに類するものを設けてはならない。",
+      "error_span": null,
+      "covered_by": "am2.q10.c09",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "予備電源は、充電を行うことなく 30 分間継続して非常用の照明装置を点灯させることができるものとしなければならない。",
+      "error_span": null,
+      "covered_by": "am2.q10.c11",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "電気配線は、下地を不燃材料で造り、かつ、仕上げを不燃材料でした天井の裏面に鋼製電線管を用いて行う配線とすることができる。",
+      "error_span": null,
+      "covered_by": "am2.q10.c12",
+      "reason_mode": "brief"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m2",
+      "meaning": "物理量の単位",
+      "reading": "平方メートル"
+    }
+  ]
+}

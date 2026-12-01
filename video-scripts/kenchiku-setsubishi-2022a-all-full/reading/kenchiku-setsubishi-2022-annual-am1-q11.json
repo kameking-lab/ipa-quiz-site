@@ -1,0 +1,295 @@
+{
+  "question_id": "kenchiku-setsubishi-2022-annual-am1-q11",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2022-1st-mondai1.pdf#page=6",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2022-1st-kijyun.pdf",
+    "law_reference_date": "2022-01-01"
+  },
+  "original": {
+    "prompt": "複層壁の外壁において、定常伝熱状態である場合、イ～ニの条件によって計算した「複層壁を構成する材料のうちの一つ（以下｢材料Ａ｣という。）｣の熱伝導率として、最も適当なものは、次のうちどれか。",
+    "conditions": [
+      "条件",
+      "イ．複層壁の熱貫流抵抗：1.25 m²・Ｋ／Ｗ",
+      "ロ．材料Ａの厚さ：40 mm",
+      "ハ．室内外温度差：25 Ｋ",
+      "ニ．材料Ａの両面の温度差：６Ｋ"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "0.012 W／（m･K）"
+      },
+      {
+        "label_official": "2",
+        "text": "0.13 W／（m･K）"
+      },
+      {
+        "label_official": "3",
+        "text": "0.21 W／（m･K）"
+      },
+      {
+        "label_official": "4",
+        "text": "0.80 W／（m･K）"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "定常伝熱について、最も適当なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am1.q11.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。定常伝熱。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "am1.q11.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "複層壁の外壁で、定常伝熱状態にあります。壁を構成する材料のうちの1つを、以下では材料エーといいます。いからにの条件によって計算した材料エーの熱伝導率として、最も適当なものはどれですか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "am1.q11.c03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "条件。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "am1.q11.c04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "い。複層壁の熱貫流抵抗。1.25平方メートル掛けるケルビン毎ワット。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "am1.q11.c05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "ろ。材料エーの厚さ。40ミリメートル。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "am1.q11.c06",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "は。室内外温度差。25ケルビン。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "am1.q11.c07",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "に。材料エーの両面の温度差。6ケルビン。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "am1.q11.c08",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。0.012ワット毎メートル毎ケルビン。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "am1.q11.c09",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。0.13ワット毎メートル毎ケルビン。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "am1.q11.c10",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。0.21ワット毎メートル毎ケルビン。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "am1.q11.c11",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。0.80ワット毎メートル毎ケルビン。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "am1.q11.c12",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "定常伝熱について、最も適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "am1.q11.c13",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。0.13ワット毎メートル毎ケルビン。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "am1.q11.c14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「0.13ワット毎メートル毎ケルビン」という内容でした。定常とは、時間がたっても温度の分布が変わらない状態です。壁全体の温度差は25ケルビン、熱貫流抵抗は1.25です。25を1.25で割ると、壁を通る熱は1平方メートル当たり20ワットです。材料エーの厚さ40ミリメートルを、0.04メートルに直します。この材料の両面では6ケルビン下がります。20に0.04を掛けて6で割ると、約0.13ワット毎メートル毎ケルビンです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "am1.q11.c15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "壁を通る熱を先に求め、材料エーの厚さと両面の温度差を使います。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "0.012 W／（m･K）",
+      "error_span": null,
+      "covered_by": "am1.q11.c14",
+      "reason_mode": "omitted_trivial"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "0.13 W／（m･K）",
+      "error_span": null,
+      "covered_by": "am1.q11.c14",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "0.21 W／（m･K）",
+      "error_span": null,
+      "covered_by": "am1.q11.c14",
+      "reason_mode": "omitted_trivial"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "0.80 W／（m･K）",
+      "error_span": null,
+      "covered_by": "am1.q11.c14",
+      "reason_mode": "omitted_trivial"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m2・K/W",
+      "meaning": "物理量の単位",
+      "reading": "平方メートル掛けるケルビン毎ワット"
+    },
+    {
+      "literal": ":",
+      "meaning": "原文の読み",
+      "reading": "。"
+    },
+    {
+      "literal": "mm",
+      "meaning": "物理量の単位",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "A",
+      "meaning": "物理量の単位",
+      "reading": "エー"
+    },
+    {
+      "literal": "K",
+      "meaning": "物理量の単位",
+      "reading": "ケルビン"
+    },
+    {
+      "literal": "W/(m・K)",
+      "meaning": "物理量の単位",
+      "reading": "ワット毎メートル毎ケルビン"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "am1.q11.c14",
+      "kind": "calc",
+      "title": "定常伝熱",
+      "rows": [
+        [
+          "壁を通る熱",
+          "25 ÷ 1.25 ＝ 20 W/m²"
+        ],
+        [
+          "厚さの換算",
+          "40 mm ＝ 0.04 m"
+        ],
+        [
+          "熱伝導率",
+          "20 × 0.04 ÷ 6 ≈ 0.13 W/(m·K)"
+        ]
+      ],
+      "pinned_numbers": [
+        "壁全体の温度差 25 K",
+        "壁全体の熱貫流抵抗 1.25 m²·K/W",
+        "材料Aの厚さ 40 mm",
+        "材料Aの温度差 6 K"
+      ],
+      "progressive": true
+    }
+  ]
+}

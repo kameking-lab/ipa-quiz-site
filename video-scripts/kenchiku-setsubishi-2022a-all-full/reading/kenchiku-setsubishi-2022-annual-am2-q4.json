@@ -1,0 +1,244 @@
+{
+  "question_id": "kenchiku-setsubishi-2022-annual-am2-q4",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2022-1st-mondai1.pdf#page=12",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2022-1st-kijyun.pdf",
+    "law_reference_date": "2022-01-01"
+  },
+  "original": {
+    "prompt": "建築物の一般構造に関する次の記述のうち、建築基準法上、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "居室を有する建築物においては、クロルピリホスをあらかじめ添加した建築材料（国土交通大臣が定めたものを除く。）を使用してはならない。"
+      },
+      {
+        "label_official": "2",
+        "text": "劇場における客用の階段に代わる高さ 1.5 m、勾配 1/12の傾斜路において、その幅が４ mの場合には、中間に手すりを設けなくてもよい。"
+      },
+      {
+        "label_official": "3",
+        "text": "老人福祉施設における入所者用の床面積 50 m²の娯楽室において、窓その他の開口部で採光に有効な部分の面積は、原則として、５ m²以上としなければならない。"
+      },
+      {
+        "label_official": "4",
+        "text": "集会場の用途に供する床面積 200 m²の居室には、換気に有効な部分の面積が 10 m²の窓を設けた場合であっても、所定の技術的基準に従って、換気設備を設けなければならない。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "建築基準法上、一般構造と建材について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am2.q4.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。一般構造と建材。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "am2.q4.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築物の一般構造に関する次の記述のうち、建築基準法上、誤っているものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "am2.q4.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。居室を有する建築物においては、クロルピリホスをあらかじめ添加した建築材料、国土交通大臣が定めたものを除く、を使用してはならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "am2.q4.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。劇場における客用の階段に代わる高さ1.5メートル、勾配12分の1の傾斜路において、その幅が4メートルの場合には、中間に手すりを設けなくてもよい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "am2.q4.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。老人福祉施設における入所者用の床面積50平方メートルの娯楽室において、窓その他の開口部で採光に有効な部分の面積は、原則として、5平方メートル以上としなければならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "am2.q4.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。集会場の用途に供する床面積200平方メートルの居室には、換気に有効な部分の面積が10平方メートルの窓を設けた場合であっても、所定の技術的基準に従って、換気設備を設けなければならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "am2.q4.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築基準法上、一般構造と建材について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "am2.q4.c08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。劇場における客用の階段に代わる高さ1.5メートル、勾配12分の1の傾斜路において、その幅が4メートルの場合には、中間に手すりを設けなくてもよい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "am2.q4.c09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「劇場における客用の階段に代わる高さ1.5メートル、勾配12分の1の傾斜路において、その幅が4メートルの場合には、中間に手すりを設けなくてもよい」という内容でした。客用階段に代わる幅4メートルの傾斜路には、幅が3メートルを超える場合の中間手すりの規定が適用されます。12分の1の勾配のみで省略はできません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "am2.q4.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「居室を有する建築物においては、クロルピリホスをあらかじめ添加した建築材料、国土交通大臣が定めたものを除く、を使用してはならない」という内容でした。居室を有する建物では、クロルピリホスを添加した建材の使用は法令上制限されます。国土交通大臣が定めるものは例外です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "am2.q4.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「老人福祉施設における入所者用の床面積50平方メートルの娯楽室において、窓その他の開口部で採光に有効な部分の面積は、原則として、5平方メートル以上としなければならない」という内容でした。老人福祉施設の該当する娯楽室では、採光有効面積は原則として床面積の10分の1以上です。50平方メートルなら5平方メートル以上です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "am2.q4.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「集会場の用途に供する床面積200平方メートルの居室には、換気に有効な部分の面積が10平方メートルの窓を設けた場合であっても、所定の技術的基準に従って、換気設備を設けなければならない」という内容でした。集会場に使う居室では、換気に有効な開口だけによる一般規定とは別に、所定の技術基準に適合する換気設備が求められます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "am2.q4.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "広い傾斜路の手すりは、勾配だけでなく幅の条件も見て判断します。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "居室を有する建築物においては、クロルピリホスをあらかじめ添加した建築材料（国土交通大臣が定めたものを除く。）を使用してはならない。",
+      "error_span": null,
+      "covered_by": "am2.q4.c10",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "劇場における客用の階段に代わる高さ 1.5 m、勾配 1/12の傾斜路において、その幅が４ mの場合には、中間に手すりを設けなくてもよい。",
+      "error_span": null,
+      "covered_by": "am2.q4.c09",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "老人福祉施設における入所者用の床面積 50 m²の娯楽室において、窓その他の開口部で採光に有効な部分の面積は、原則として、５ m²以上としなければならない。",
+      "error_span": null,
+      "covered_by": "am2.q4.c11",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "集会場の用途に供する床面積 200 m²の居室には、換気に有効な部分の面積が 10 m²の窓を設けた場合であっても、所定の技術的基準に従って、換気設備を設けなければならない。",
+      "error_span": null,
+      "covered_by": "am2.q4.c12",
+      "reason_mode": "brief"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m",
+      "meaning": "物理量の単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "m2",
+      "meaning": "物理量の単位",
+      "reading": "平方メートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "am2.q4.c09",
+        "am2.q4.c13"
+      ],
+      "kind": "table",
+      "title": "一般構造と建材",
+      "rows": [
+        [
+          "設問の幅",
+          "4 m"
+        ],
+        [
+          "中間手すり",
+          "幅3 m超の条件を確認"
+        ]
+      ]
+    }
+  ]
+}

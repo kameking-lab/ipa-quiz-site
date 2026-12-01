@@ -1,0 +1,250 @@
+{
+  "question_id": "kenchiku-setsubishi-2022-annual-pm-q50",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2022-1st-mondai2.pdf#page=20",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2022-1st-kijyun.pdf",
+    "law_reference_date": "2022-01-01"
+  },
+  "original": {
+    "prompt": "低圧配線に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "電気使用場所内に設けた変圧器から電気を供給するに当たって、低圧配線中の電圧降下は、供給変圧器の二次側端子から最遠端の負荷に至る電線のこう長が 120 mを超え 200 m以下の場合には、標準電圧の６ %以下にできる。"
+      },
+      {
+        "label_official": "2",
+        "text": "住宅の屋内電路の対地電圧は、原則として、300 V以下とする。"
+      },
+      {
+        "label_official": "3",
+        "text": "がいし引き工事により施設する 600 Ｖビニル絶縁電線は、使用電圧が 300 Vを超える場合、弱電流電線等又は水管等との離隔距離を 10 cm以上とする。"
+      },
+      {
+        "label_official": "4",
+        "text": "フロアダクト工事は、乾燥した露出場所には施設できない。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "低圧配線について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "pm.q50.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問50。低圧配線。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "pm.q50.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "低圧配線に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q50.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。電気使用場所内に設けた変圧器から電気を供給するに当たって、低圧配線中の電圧降下は、供給変圧器の二次側端子から最遠端の負荷に至る電線のこう長が120メートルを超え200メートル以下の場合には、標準電圧の6パーセント以下にできる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q50.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。住宅の屋内電路の対地電圧は、原則として、300ボルト以下とする。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q50.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。がいし引き工事により施設する600ボルトビニル絶縁電線は、使用電圧が300ボルトを超える場合、弱電流電線等又は水管等との離隔距離を10センチメートル以上とする。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q50.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。フロアダクト工事は、乾燥した露出場所には施設できない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q50.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "低圧配線について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "pm.q50.c08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。住宅の屋内電路の対地電圧は、原則として、300ボルト以下とする。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q50.c09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「住宅の屋内電路の対地電圧は、原則として、300ボルト以下とする」という内容でした。対地電圧は、電線と大地の間の電圧です。住宅の屋内電路は、原則として対地電圧150ボルト以下です。300ボルトを原則とする説明は誤りです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q50.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「電気使用場所内に設けた変圧器から電気を供給するに当たって、低圧配線中の電圧降下は、供給変圧器の二次側端子から最遠端の負荷に至る電線のこう長が120メートルを超え200メートル以下の場合には、標準電圧の6パーセント以下にできる」という内容でした。需要場所の変圧器から長い配線で供給する場合、配線長に応じた電圧降下の制限値を用います。設問の120メートル超200メートル以下の範囲では6パーセント以下とできます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q50.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「がいし引き工事により施設する600ボルトビニル絶縁電線は、使用電圧が300ボルトを超える場合、弱電流電線等又は水管等との離隔距離を10センチメートル以上とする」という内容でした。300ボルトを超えるがいし引き工事では、弱電流電線や配管等との間隔を確保して、接触や誘導などの影響を防止します。設問の離隔は10センチメートル以上です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q50.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「フロアダクト工事は、乾燥した露出場所には施設できない」という内容でした。フロアダクトは床面に組み込んで施設する方式です。露出した場所には適用できません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q50.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "住宅の屋内電路では、電線と大地の間の電圧の原則的な上限を確認します。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "電気使用場所内に設けた変圧器から電気を供給するに当たって、低圧配線中の電圧降下は、供給変圧器の二次側端子から最遠端の負荷に至る電線のこう長が 120 mを超え 200 m以下の場合には、標準電圧の６ %以下にできる。",
+      "error_span": null,
+      "covered_by": "pm.q50.c10",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "住宅の屋内電路の対地電圧は、原則として、300 V以下とする。",
+      "error_span": null,
+      "covered_by": "pm.q50.c09",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "がいし引き工事により施設する 600 Ｖビニル絶縁電線は、使用電圧が 300 Vを超える場合、弱電流電線等又は水管等との離隔距離を 10 cm以上とする。",
+      "error_span": null,
+      "covered_by": "pm.q50.c11",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "フロアダクト工事は、乾燥した露出場所には施設できない。",
+      "error_span": null,
+      "covered_by": "pm.q50.c12",
+      "reason_mode": "detailed"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m",
+      "meaning": "物理量の単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "%",
+      "meaning": "物理量の単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "V",
+      "meaning": "物理量の単位",
+      "reading": "ボルト"
+    },
+    {
+      "literal": "cm",
+      "meaning": "物理量の単位",
+      "reading": "センチメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "pm.q50.c09",
+        "pm.q50.c13"
+      ],
+      "kind": "table",
+      "title": "低圧配線",
+      "rows": [
+        [
+          "住宅の屋内電路",
+          "原則として対地電圧150 V以下"
+        ]
+      ]
+    }
+  ]
+}

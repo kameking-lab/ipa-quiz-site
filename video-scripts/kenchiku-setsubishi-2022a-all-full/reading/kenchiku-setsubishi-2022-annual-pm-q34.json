@@ -1,0 +1,255 @@
+{
+  "question_id": "kenchiku-setsubishi-2022-annual-pm-q34",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2022-1st-mondai2.pdf#page=15",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2022-1st-kijyun.pdf",
+    "law_reference_date": "2022-01-01"
+  },
+  "original": {
+    "prompt": "電気設備の計画に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "使用電圧 400 Vの一般動力幹線には、漏電遮断器を施設した。"
+      },
+      {
+        "label_official": "2",
+        "text": "ガスタービン発電装置の冷却方式には、空気冷却方式を用いた。"
+      },
+      {
+        "label_official": "3",
+        "text": "出力 3.7 kWの水中ポンプの電動機の保護には、過負荷・欠相保護継電器（２ E）を用いた。"
+      },
+      {
+        "label_official": "4",
+        "text": "漏電遮断器で保護されている回路とそれ以外の回路における接地線及び接地極を共用したので、接地抵抗値は、２ Ω以下となるようにした。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "電動機の保護について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "pm.q34.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問34。電動機の保護。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "pm.q34.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "電気設備の計画に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q34.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。使用電圧400ボルトの一般動力幹線には、漏電遮断器を施設した。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q34.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ガスタービン発電装置の冷却方式には、空気冷却方式を用いた。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q34.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。出力3.7キロワットの水中ポンプの電動機の保護には、過負荷、欠相保護継電器、2イー、を用いた。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q34.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。漏電遮断器で保護されている回路とそれ以外の回路における接地線及び接地極を共用したので、接地抵抗値は、2オーム以下となるようにした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q34.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "電動機の保護について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "pm.q34.c08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。出力3.7キロワットの水中ポンプの電動機の保護には、過負荷、欠相保護継電器、2イー、を用いた。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q34.c09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「出力3.7キロワットの水中ポンプの電動機の保護には、過負荷、欠相保護継電器、2イー、を用いた」という内容でした。水中ポンプの三相電動機では過負荷、欠相だけでなく、逆相で逆回転することも防げる3イーの保護を用います。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q34.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「使用電圧400ボルトの一般動力幹線には、漏電遮断器を施設した」という内容でした。400ボルトの動力幹線では漏電時に電路を遮断する保護装置を設ける計画が適切です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q34.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「ガスタービン発電装置の冷却方式には、空気冷却方式を用いた」という内容でした。ガスタービン発電装置では空気で熱を運び、機関や装置の温度上昇を抑える方式を採用できます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q34.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「漏電遮断器で保護されている回路とそれ以外の回路における接地線及び接地極を共用したので、接地抵抗値は、2オーム以下となるようにした」という内容でした。漏電保護付きの回路とその他の回路で接地線、接地極を共用する場合、接地による電位の上昇を抑えるため、設問では2オーム以下とします。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q34.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "三相電動機の保護では、負荷が大き過ぎる場合や電線の欠落に加え、逆向きに回ることも防ぎます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "使用電圧 400 Vの一般動力幹線には、漏電遮断器を施設した。",
+      "error_span": null,
+      "covered_by": "pm.q34.c10",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ガスタービン発電装置の冷却方式には、空気冷却方式を用いた。",
+      "error_span": null,
+      "covered_by": "pm.q34.c11",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "出力 3.7 kWの水中ポンプの電動機の保護には、過負荷・欠相保護継電器（２ E）を用いた。",
+      "error_span": null,
+      "covered_by": "pm.q34.c09",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "漏電遮断器で保護されている回路とそれ以外の回路における接地線及び接地極を共用したので、接地抵抗値は、２ Ω以下となるようにした。",
+      "error_span": null,
+      "covered_by": "pm.q34.c12",
+      "reason_mode": "brief"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "V",
+      "meaning": "物理量の単位",
+      "reading": "ボルト"
+    },
+    {
+      "literal": "kW",
+      "meaning": "物理量の単位",
+      "reading": "キロワット"
+    },
+    {
+      "literal": "E",
+      "meaning": "物理量の単位",
+      "reading": "イー"
+    },
+    {
+      "literal": "・",
+      "meaning": "原文の読み",
+      "reading": "、"
+    },
+    {
+      "literal": "Ω",
+      "meaning": "物理量の単位",
+      "reading": "オーム"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "pm.q34.c09",
+        "pm.q34.c13"
+      ],
+      "kind": "table",
+      "title": "電動機の保護",
+      "rows": [
+        [
+          "3Eの保護",
+          "過負荷・欠相・逆相"
+        ]
+      ]
+    }
+  ]
+}

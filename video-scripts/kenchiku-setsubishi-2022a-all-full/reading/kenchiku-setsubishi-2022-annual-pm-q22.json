@@ -1,0 +1,239 @@
+{
+  "question_id": "kenchiku-setsubishi-2022-annual-pm-q22",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2022-1st-mondai2.pdf#page=10",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2022-1st-kijyun.pdf",
+    "law_reference_date": "2022-01-01"
+  },
+  "original": {
+    "prompt": "排水通気設備の計画に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "管径 65 mmの通気管の大気開口部が凍結によって閉塞されるおそれがあったので、通気管の管径は、貫通する屋根の内面から建築物の内側方向に 300 mm離れた位置で、75 mmに拡径した。"
+      },
+      {
+        "label_official": "2",
+        "text": "屋根に開口する通気管の大気開口部の位置は、屋根から 200 mm立ち上げた位置とした。"
+      },
+      {
+        "label_official": "3",
+        "text": "ボイラーに設ける管径 40 mmの間接排水管の排水口空間は、100 mmとした。"
+      },
+      {
+        "label_official": "4",
+        "text": "掃除流しに設ける排水トラップの口径は、50 mmとした。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "排水通気について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "pm.q22.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。排水通気。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "pm.q22.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "排水通気設備の計画に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q22.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。管径65ミリメートルの通気管の大気開口部が凍結によって閉塞されるおそれがあったので、通気管の管径は、貫通する屋根の内面から建築物の内側方向に300ミリメートル離れた位置で、75ミリメートルに拡径した。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q22.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。屋根に開口する通気管の大気開口部の位置は、屋根から200ミリメートル立ち上げた位置とした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q22.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ボイラーに設ける管径40ミリメートルの間接排水管の排水口空間は、100ミリメートルとした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q22.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。掃除流しに設ける排水トラップの口径は、50ミリメートルとした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q22.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "排水通気について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "pm.q22.c08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。掃除流しに設ける排水トラップの口径は、50ミリメートルとした。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q22.c09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「掃除流しに設ける排水トラップの口径は、50ミリメートルとした」という内容でした。掃除流しに用いる排水トラップの最小口径は65ミリメートルです。50ミリメートルでは排水能力が不足します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q22.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「管径65ミリメートルの通気管の大気開口部が凍結によって閉塞されるおそれがあったので、通気管の管径は、貫通する屋根の内面から建築物の内側方向に300ミリメートル離れた位置で、75ミリメートルに拡径した」という内容でした。寒冷地では外気に近い通気管の口径を75ミリメートル以上に広げて凍結閉塞を防ぎます。拡径位置を屋根の内側に取る方法は適切です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q22.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「屋根に開口する通気管の大気開口部の位置は、屋根から200ミリメートル立ち上げた位置とした」という内容でした。通気管の開口は、雨水等が浸入しないよう屋根面から所定の高さ以上立ち上げます。設問の200ミリメートルはこの条件に適合します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q22.c12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「ボイラーに設ける管径40ミリメートルの間接排水管の排水口空間は、100ミリメートルとした」という内容でした。設備への汚水の逆流を避けるため、間接排水管の吐出口とあふれ縁の間に空間を取ります。40ミリメートルの管に排水口空間100ミリメートルを設ける計画は適切です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q22.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "掃除流しのトラップには、必要な排水が通る大きさを確保します。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "管径 65 mmの通気管の大気開口部が凍結によって閉塞されるおそれがあったので、通気管の管径は、貫通する屋根の内面から建築物の内側方向に 300 mm離れた位置で、75 mmに拡径した。",
+      "error_span": null,
+      "covered_by": "pm.q22.c10",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "屋根に開口する通気管の大気開口部の位置は、屋根から 200 mm立ち上げた位置とした。",
+      "error_span": null,
+      "covered_by": "pm.q22.c11",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ボイラーに設ける管径 40 mmの間接排水管の排水口空間は、100 mmとした。",
+      "error_span": null,
+      "covered_by": "pm.q22.c12",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "掃除流しに設ける排水トラップの口径は、50 mmとした。",
+      "error_span": null,
+      "covered_by": "pm.q22.c09",
+      "reason_mode": "detailed"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mm",
+      "meaning": "物理量の単位",
+      "reading": "ミリメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "pm.q22.c09",
+        "pm.q22.c13"
+      ],
+      "kind": "table",
+      "title": "排水通気",
+      "rows": [
+        [
+          "最小口径",
+          "65 mm"
+        ],
+        [
+          "設問の口径",
+          "50 mm"
+        ]
+      ]
+    }
+  ]
+}

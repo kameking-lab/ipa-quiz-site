@@ -1,0 +1,311 @@
+{
+  "question_id": "kenchiku-setsubishi-2022-annual-pm-q5",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2022-1st-mondai2.pdf#page=4",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2022-1st-kijyun.pdf",
+    "law_reference_date": "2022-01-01"
+  },
+  "original": {
+    "prompt": "イ～ホの条件によって計算した蒸気加湿装置の加湿量として、最も適当なものは、次のうちどれか。",
+    "conditions": [
+      "条件",
+      "イ．加湿蒸気の比エンタルピー：2,700 kJ／ kg",
+      "ロ．入口空気と出口空気との比エンタルピー差：13.5 kJ／ kg （DA）",
+      "ハ．送風量：1,000 m³／ h",
+      "ニ．空気の密度：1.2 kg／ m³",
+      "ホ．この装置からの空気の漏れは、ないものとする。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "4.2 kg／ h"
+      },
+      {
+        "label_official": "2",
+        "text": "5.0 kg／ h"
+      },
+      {
+        "label_official": "3",
+        "text": "6.0 kg／ h"
+      },
+      {
+        "label_official": "4",
+        "text": "7.2 kg／ h"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "蒸気加湿について、最も適当なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "pm.q5.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。蒸気加湿。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "pm.q5.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "いからほの条件によって計算した蒸気加湿装置の加湿量として、最も適当なものは、次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q5.c03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "条件。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q5.c04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "い。加湿蒸気の比エンタルピー。2700キロジュール毎キログラム。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q5.c05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "ろ。入口空気と出口空気との比エンタルピー差。13.5キロジュール毎キログラム、乾き空気当たり。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q5.c06",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "は。送風量。1000立方メートル毎時。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q5.c07",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "に。空気の密度。1.2キログラム毎立方メートル。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q5.c08",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "ほ。この装置からの空気の漏れは、ないものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q5.c09",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。4.2キログラム毎時。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q5.c10",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。5.0キログラム毎時。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q5.c11",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。6.0キログラム毎時。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q5.c12",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。7.2キログラム毎時。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q5.c13",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "蒸気加湿について、最も適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "pm.q5.c14",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。6.0キログラム毎時。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q5.c15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「6.0キログラム毎時」という内容でした。比エンタルピーは、1キログラム当たりが持つ熱の量の目安です。送風量は毎時1000立方メートル、密度は1.2です。掛けると空気は毎時1200キログラムです。空気の前後の熱の差は1キログラム当たり13.5キロジュールです。毎時1200キログラムに掛けた熱が、必要な熱です。蒸気1キログラムは2700キロジュールを持ちます。必要な熱を2700で割ると、毎時6キログラムです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q5.c16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "空気に加わる熱を求め、蒸気1キログラムが持つ熱で割ります。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "4.2 kg／ h",
+      "error_span": null,
+      "covered_by": "pm.q5.c15",
+      "reason_mode": "omitted_trivial"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "5.0 kg／ h",
+      "error_span": null,
+      "covered_by": "pm.q5.c15",
+      "reason_mode": "omitted_trivial"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "6.0 kg／ h",
+      "error_span": null,
+      "covered_by": "pm.q5.c15",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "7.2 kg／ h",
+      "error_span": null,
+      "covered_by": "pm.q5.c15",
+      "reason_mode": "omitted_trivial"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "イ~ホ",
+      "meaning": "項目のラベル",
+      "reading": "いからほ"
+    },
+    {
+      "literal": "kJ/kg",
+      "meaning": "物理量の単位",
+      "reading": "キロジュール毎キログラム"
+    },
+    {
+      "literal": ":",
+      "meaning": "原文の読み",
+      "reading": "。"
+    },
+    {
+      "literal": "DA",
+      "meaning": "物理量の単位",
+      "reading": "乾き空気"
+    },
+    {
+      "literal": "m3/h",
+      "meaning": "物理量の単位",
+      "reading": "立方メートル毎時"
+    },
+    {
+      "literal": "kg/m3",
+      "meaning": "物理量の単位",
+      "reading": "キログラム毎立方メートル"
+    },
+    {
+      "literal": "kg/h",
+      "meaning": "物理量の単位",
+      "reading": "キログラム毎時"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "pm.q5.c15",
+      "kind": "calc",
+      "title": "蒸気加湿",
+      "rows": [
+        [
+          "空気の質量流量",
+          "1,000 × 1.2 ＝ 1,200 kg/h"
+        ],
+        [
+          "空気に加える熱",
+          "1,200 × 13.5 ＝ 16,200 kJ/h"
+        ],
+        [
+          "加湿量",
+          "16,200 ÷ 2,700 ＝ 6.0 kg/h"
+        ]
+      ],
+      "pinned_numbers": [
+        "蒸気 2,700 kJ/kg",
+        "空気の差 13.5 kJ/kg(DA)",
+        "送風量 1,000 m³/h",
+        "密度 1.2 kg/m³"
+      ],
+      "progressive": true
+    }
+  ]
+}

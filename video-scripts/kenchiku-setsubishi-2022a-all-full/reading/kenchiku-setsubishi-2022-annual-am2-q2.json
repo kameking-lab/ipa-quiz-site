@@ -1,0 +1,239 @@
+{
+  "question_id": "kenchiku-setsubishi-2022-annual-am2-q2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2022-1st-mondai1.pdf#page=11",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2022-1st-kijyun.pdf",
+    "law_reference_date": "2022-01-01"
+  },
+  "original": {
+    "prompt": "面積、高さ又は階数の算定に関する次の記述のうち、建築基準法上、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "建築物の容積率の算定の基礎となる延べ面積の算定において、宅配ボックス設置部分の床面積を当該延べ面積に算入しないとする規定については、当該敷地内の全ての建築物における各階の床面積の合計の和の 1/100 を限度として適用する。"
+      },
+      {
+        "label_official": "2",
+        "text": "建築物の高さを算定する場合の｢地盤面｣とは、建築物が周囲の地面と接する位置の高低差が３ mを超える場合においては、その高低差３ m以内ごとの平均の高さにおける水平面をいう。"
+      },
+      {
+        "label_official": "3",
+        "text": "前面道路の反対側の境界線からの水平距離により制限される建築物の各部分の高さは、原則として、地盤面からの高さにより算定する。"
+      },
+      {
+        "label_official": "4",
+        "text": "機械室及び倉庫からなる地階部分で、その水平投影面積の合計が当該建築物の建築面積の 1/8のものは、当該建築物の階数に算入しない。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "建築基準法上、面積・高さ・階数について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am2.q2.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。面積・高さ・階数。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "am2.q2.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "面積、高さ又は階数の算定に関する次の記述のうち、建築基準法上、誤っているものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "am2.q2.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。建築物の容積率の算定の基礎となる延べ面積の算定において、宅配ボックス設置部分の床面積を当該延べ面積に算入しないとする規定については、当該敷地内の全ての建築物における各階の床面積の合計の和の100分の1を限度として適用する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "am2.q2.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。建築物の高さを算定する場合の「地盤面」とは、建築物が周囲の地面と接する位置の高低差が3メートルを超える場合においては、その高低差3メートル以内ごとの平均の高さにおける水平面をいう。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "am2.q2.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。前面道路の反対側の境界線からの水平距離により制限される建築物の各部分の高さは、原則として、地盤面からの高さにより算定する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "am2.q2.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。機械室及び倉庫からなる地階部分で、その水平投影面積の合計が当該建築物の建築面積の8分の1のものは、当該建築物の階数に算入しない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "am2.q2.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築基準法上、面積・高さ・階数について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "am2.q2.c08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。前面道路の反対側の境界線からの水平距離により制限される建築物の各部分の高さは、原則として、地盤面からの高さにより算定する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "am2.q2.c09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「前面道路の反対側の境界線からの水平距離により制限される建築物の各部分の高さは、原則として、地盤面からの高さにより算定する」という内容でした。道路斜線制限に用いる高さは、原則として前面道路の路面の中心から測ります。建築物の一般的な高さの起点である地盤面を用いる説明は誤りです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "am2.q2.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「建築物の容積率の算定の基礎となる延べ面積の算定において、宅配ボックス設置部分の床面積を当該延べ面積に算入しないとする規定については、当該敷地内の全ての建築物における各階の床面積の合計の和の100分の1を限度として適用する」という内容でした。宅配ボックス設置部分の床面積については、敷地内の全ての建築物の各階床面積の合計の100分の1まで、容積率算定用の延べ面積から除外できます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "am2.q2.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「建築物の高さを算定する場合の「地盤面」とは、建築物が周囲の地面と接する位置の高低差が3メートルを超える場合においては、その高低差3メートル以内ごとの平均の高さにおける水平面をいう」という内容でした。敷地側で建物と接する地面の高低差が3メートルを超える場合は、3メートル以内ごとに区切り、それぞれの平均高さを地盤面とします。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "am2.q2.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「機械室及び倉庫からなる地階部分で、その水平投影面積の合計が当該建築物の建築面積の8分の1のものは、当該建築物の階数に算入しない」という内容でした。建築物の地階で機械室、倉庫などに使う部分は、水平投影面積が建築面積の8分の1以下なら階数から除外できます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "am2.q2.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "建物全体の高さの測り方と、道路に面する形を制限する高さの基準を区別します。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "建築物の容積率の算定の基礎となる延べ面積の算定において、宅配ボックス設置部分の床面積を当該延べ面積に算入しないとする規定については、当該敷地内の全ての建築物における各階の床面積の合計の和の 1/100 を限度として適用する。",
+      "error_span": null,
+      "covered_by": "am2.q2.c10",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "建築物の高さを算定する場合の｢地盤面｣とは、建築物が周囲の地面と接する位置の高低差が３ mを超える場合においては、その高低差３ m以内ごとの平均の高さにおける水平面をいう。",
+      "error_span": null,
+      "covered_by": "am2.q2.c11",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "前面道路の反対側の境界線からの水平距離により制限される建築物の各部分の高さは、原則として、地盤面からの高さにより算定する。",
+      "error_span": null,
+      "covered_by": "am2.q2.c09",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "機械室及び倉庫からなる地階部分で、その水平投影面積の合計が当該建築物の建築面積の 1/8のものは、当該建築物の階数に算入しない。",
+      "error_span": null,
+      "covered_by": "am2.q2.c12",
+      "reason_mode": "brief"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m",
+      "meaning": "物理量の単位",
+      "reading": "メートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "am2.q2.c09",
+        "am2.q2.c13"
+      ],
+      "kind": "table",
+      "title": "面積・高さ・階数",
+      "rows": [
+        [
+          "建物の一般的な高さ",
+          "地盤面から"
+        ],
+        [
+          "道路斜線制限",
+          "原則、前面道路の路面の中心"
+        ]
+      ]
+    }
+  ]
+}

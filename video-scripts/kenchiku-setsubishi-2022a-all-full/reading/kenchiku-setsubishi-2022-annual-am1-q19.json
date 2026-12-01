@@ -1,0 +1,233 @@
+{
+  "question_id": "kenchiku-setsubishi-2022-annual-am1-q19",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2022-1st-mondai1.pdf#page=8",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2022-1st-kijyun.pdf",
+    "law_reference_date": "2022-01-01"
+  },
+  "original": {
+    "prompt": "図のようなモーメントMを受ける単純梁の支点Ａにおける反力として、正しいものは、次のうちどれか。ただし、反力の方向は、上向きを｢＋｣、下向きを｢－｣とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "＋M/L"
+      },
+      {
+        "label_official": "2",
+        "text": "＋M/(2L)"
+      },
+      {
+        "label_official": "3",
+        "text": "−M/L"
+      },
+      {
+        "label_official": "4",
+        "text": "−M/(2L)"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "梁の反力について、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am1.q19.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。梁の反力。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "am1.q19.c02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "am1.q19.c03",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "水平なはりの左端が支点エー、右端が支点ビーです。支点の間はエルで、中央までの長さは左右ともエルの2分の1です。中央に、左回りに回そうとするモーメント、エムが作用します。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "am1.q19.c04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "支点エー、ビーの間がエルで、中央にモーメント、エムを受ける単純ばりです。支点エーにおける反力として、正しいものはどれですか。ただし、上向きをプラス、下向きをマイナスとします。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ]
+    },
+    {
+      "id": "am1.q19.c05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。プラス、エムをエルで割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "am1.q19.c06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。プラス、エムをエルの2倍で割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "am1.q19.c07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。マイナス、エムをエルで割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "am1.q19.c08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。マイナス、エムをエルの2倍で割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "am1.q19.c09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "梁の反力について、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "am1.q19.c10",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。プラス、エムをエルで割った値。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "am1.q19.c11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「プラス、エムをエルで割った値」という内容でした。条件は支点間がエル、中央に左回りのモーメント、エムがかかります。モーメントは、回転させようとする作用です。右の支点ビーを軸に考えます。左のエーを上向きに押すと、はりには右回りの作用が生じます。左の反力に距離エルを掛けた値が、エムとつり合います。エーの上向き反力は、エムをエルで割った値です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "am1.q19.c12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "右の支点を軸に左右の回転作用をつり合わせると、左の反力が求まります。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "＋M/L",
+      "error_span": null,
+      "covered_by": "am1.q19.c11",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "＋M/(2L)",
+      "error_span": null,
+      "covered_by": "am1.q19.c11",
+      "reason_mode": "omitted_trivial"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "−M/L",
+      "error_span": null,
+      "covered_by": "am1.q19.c11",
+      "reason_mode": "omitted_trivial"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "−M/(2L)",
+      "error_span": null,
+      "covered_by": "am1.q19.c11",
+      "reason_mode": "omitted_trivial"
+    }
+  ],
+  "symbols": [],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "水平なはりの左端が支点エー、右端が支点ビーです。支点の間はエルで、中央までの長さは左右ともエルの2分の1です。中央に、左回りに回そうとするモーメント、エムが作用します。"
+    }
+  ],
+  "imageUrls": [
+    "/questions/kenchiku-setsubishi/2022-annual/am1-q19.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "am1.q19.c11",
+      "kind": "calc",
+      "title": "梁の反力",
+      "rows": [
+        [
+          "B回りでつり合う",
+          "R_A × L ＝ M"
+        ],
+        [
+          "Aの反力",
+          "R_A ＝ ＋M/L"
+        ]
+      ],
+      "pinned_numbers": [
+        "支点間距離 L",
+        "外からのモーメント M",
+        "反力の正方向 上向き"
+      ],
+      "progressive": true
+    }
+  ]
+}

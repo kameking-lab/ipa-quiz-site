@@ -1,0 +1,244 @@
+{
+  "question_id": "kenchiku-setsubishi-2022-annual-pm-q42",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2022-1st-mondai2.pdf#page=18",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2022-1st-kijyun.pdf",
+    "law_reference_date": "2022-01-01"
+  },
+  "original": {
+    "prompt": "電動機に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "スターデルタ始動方式は、一次巻線がデルタ結線の電動機を、始動時にスター結線にし、加速完了後にデルタ結線に戻す方式である。"
+      },
+      {
+        "label_official": "2",
+        "text": "全電圧始動（直入れ始動）方式は、スターデルタ始動方式に比べて、始動電流及び始動トルクが小さくなる。"
+      },
+      {
+        "label_official": "3",
+        "text": "電動機の分岐回路に設ける過電流遮断器は、主として分岐回路の電線の短絡保護のための装置であり、電動機の過負荷保護を目的としたものではない。"
+      },
+      {
+        "label_official": "4",
+        "text": "定格出力が 3.7 kWを超える三相誘導電動機にスターデルタ始動器を使用する場合、始動器と電動機間の電線は、その許容電流が、当該電動機分岐回路の配線の許容電流の 60 %以上のものとする。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "電動機の始動について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "pm.q42.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問42。電動機の始動。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "pm.q42.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "電動機に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q42.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。スターデルタ始動方式は、一次巻線がデルタ結線の電動機を、始動時にスター結線にし、加速完了後にデルタ結線に戻す方式である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q42.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。全電圧始動、直入れ始動、方式は、スターデルタ始動方式に比べて、始動電流及び始動トルクが小さくなる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q42.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。電動機の分岐回路に設ける過電流遮断器は、主として分岐回路の電線の短絡保護のための装置であり、電動機の過負荷保護を目的としたものではない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q42.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。定格出力が3.7キロワットを超える三相誘導電動機にスターデルタ始動器を使用する場合、始動器と電動機間の電線は、その許容電流が、当該電動機分岐回路の配線の許容電流の60パーセント以上のものとする。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q42.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "電動機の始動について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "pm.q42.c08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。全電圧始動、直入れ始動、方式は、スターデルタ始動方式に比べて、始動電流及び始動トルクが小さくなる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q42.c09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「全電圧始動、直入れ始動、方式は、スターデルタ始動方式に比べて、始動電流及び始動トルクが小さくなる」という内容でした。直入れでは巻線に初めから全電圧を加えます。スターデルタ方式に比べて始動電流と始動トルクは大きくなります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q42.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「スターデルタ始動方式は、一次巻線がデルタ結線の電動機を、始動時にスター結線にし、加速完了後にデルタ結線に戻す方式である」という内容でした。始動時にスター結線とすることで各巻線にかかる電圧を下げ、加速後はデルタ結線に切り替えて定格電圧で運転します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q42.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「電動機の分岐回路に設ける過電流遮断器は、主として分岐回路の電線の短絡保護のための装置であり、電動機の過負荷保護を目的としたものではない」という内容でした。分岐回路の遮断器は短絡時に配線を保護します。電動機の過負荷には別途、適切な過負荷保護を設けます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q42.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「定格出力が3.7キロワットを超える三相誘導電動機にスターデルタ始動器を使用する場合、始動器と電動機間の電線は、その許容電流が、当該電動機分岐回路の配線の許容電流の60パーセント以上のものとする」という内容でした。スターデルタ始動器から電動機の各巻線に至る配線では、巻線電流を考慮した断面積を選びます。設問の条件下の許容電流は分岐線の60パーセント以上です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q42.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "始動方法で巻線にかかる電圧が変わると、始動電流と軸を回す力が変わります。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "スターデルタ始動方式は、一次巻線がデルタ結線の電動機を、始動時にスター結線にし、加速完了後にデルタ結線に戻す方式である。",
+      "error_span": null,
+      "covered_by": "pm.q42.c10",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "全電圧始動（直入れ始動）方式は、スターデルタ始動方式に比べて、始動電流及び始動トルクが小さくなる。",
+      "error_span": null,
+      "covered_by": "pm.q42.c09",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "電動機の分岐回路に設ける過電流遮断器は、主として分岐回路の電線の短絡保護のための装置であり、電動機の過負荷保護を目的としたものではない。",
+      "error_span": null,
+      "covered_by": "pm.q42.c11",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "定格出力が 3.7 kWを超える三相誘導電動機にスターデルタ始動器を使用する場合、始動器と電動機間の電線は、その許容電流が、当該電動機分岐回路の配線の許容電流の 60 %以上のものとする。",
+      "error_span": null,
+      "covered_by": "pm.q42.c12",
+      "reason_mode": "detailed"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "kW",
+      "meaning": "物理量の単位",
+      "reading": "キロワット"
+    },
+    {
+      "literal": "%",
+      "meaning": "物理量の単位",
+      "reading": "パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "pm.q42.c09",
+        "pm.q42.c13"
+      ],
+      "kind": "table",
+      "title": "電動機の始動",
+      "rows": [
+        [
+          "直入れ始動",
+          "最初から全電圧"
+        ],
+        [
+          "スターデルタ始動",
+          "始動時の巻線電圧を抑える"
+        ]
+      ]
+    }
+  ]
+}

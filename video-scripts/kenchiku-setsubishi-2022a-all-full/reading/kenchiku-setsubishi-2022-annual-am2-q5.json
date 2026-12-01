@@ -1,0 +1,249 @@
+{
+  "question_id": "kenchiku-setsubishi-2022-annual-am2-q5",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2022-1st-mondai1.pdf#page=12",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2022-1st-kijyun.pdf",
+    "law_reference_date": "2022-01-01"
+  },
+  "original": {
+    "prompt": "建築物の防火に関する次の記述のうち、建築基準法上、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "特殊建築物等の内装の規定において、天井の高さが６ mを超える居室は、内装の制限を受ける｢窓その他の開口部を有しない居室｣から除かれている。"
+      },
+      {
+        "label_official": "2",
+        "text": "３階建ての映画スタジオにおいて、３階を当該用途に供する場合には、耐火建築物としなければならない。"
+      },
+      {
+        "label_official": "3",
+        "text": "主要構造部を準耐火構造とした３階建て、延べ面積 200 m²の一戸建ての住宅においては、階段の部分とその他の部分とを防火区画しなければならない。"
+      },
+      {
+        "label_official": "4",
+        "text": "主要構造部を耐火構造とした５階建て、延べ面積 4,000 m²の百貨店においては、自動式のスプリンクラー設備を全館に設けた場合であっても、所定の床面積以内ごとに防火区画しなければならない。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "建築基準法上、防火区画と内装制限について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am2.q5.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。防火区画と内装制限。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "am2.q5.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築物の防火に関する次の記述のうち、建築基準法上、誤っているものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "am2.q5.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。特殊建築物等の内装の規定において、天井の高さが6メートルを超える居室は、内装の制限を受ける「窓その他の開口部を有しない居室」から除かれている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "am2.q5.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。3階建ての映画スタジオにおいて、3階を当該用途に供する場合には、耐火建築物としなければならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "am2.q5.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。主要構造部を準耐火構造とした3階建て、延べ面積200平方メートルの一戸建ての住宅においては、階段の部分とその他の部分とを防火区画しなければならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "am2.q5.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。主要構造部を耐火構造とした5階建て、延べ面積4000平方メートルの百貨店においては、自動式のスプリンクラー設備を全館に設けた場合であっても、所定の床面積以内ごとに防火区画しなければならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "am2.q5.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築基準法上、防火区画と内装制限について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "am2.q5.c08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。主要構造部を準耐火構造とした3階建て、延べ面積200平方メートルの一戸建ての住宅においては、階段の部分とその他の部分とを防火区画しなければならない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "am2.q5.c09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「主要構造部を準耐火構造とした3階建て、延べ面積200平方メートルの一戸建ての住宅においては、階段の部分とその他の部分とを防火区画しなければならない」という内容でした。階数3以下かつ延べ面積200平方メートル以内の一戸建て住宅の階段部分は、所定の竪穴区画の対象から除外されます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "am2.q5.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「特殊建築物等の内装の規定において、天井の高さが6メートルを超える居室は、内装の制限を受ける「窓その他の開口部を有しない居室」から除かれている」という内容でした。開口部を有しない居室に対する内装制限では、天井高が6メートルを超える居室はこの区分から除かれます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "am2.q5.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「3階建ての映画スタジオにおいて、3階を当該用途に供する場合には、耐火建築物としなければならない」という内容でした。映画スタジオの用途を3階に設ける場合、特殊建築物の用途、階に応じた耐火の要件がかかります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "am2.q5.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「主要構造部を耐火構造とした5階建て、延べ面積4000平方メートルの百貨店においては、自動式のスプリンクラー設備を全館に設けた場合であっても、所定の床面積以内ごとに防火区画しなければならない」という内容でした。スプリンクラーを全館に設けると面積区画の計算上の緩和を適用できる場合がありますが、必要とされる区画が全て不要になるわけではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "am2.q5.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "竪穴区画では、階段などを通じて火や煙が階を越えないようにします。小規模の一戸建てには除外があります。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "特殊建築物等の内装の規定において、天井の高さが６ mを超える居室は、内装の制限を受ける｢窓その他の開口部を有しない居室｣から除かれている。",
+      "error_span": null,
+      "covered_by": "am2.q5.c10",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "３階建ての映画スタジオにおいて、３階を当該用途に供する場合には、耐火建築物としなければならない。",
+      "error_span": null,
+      "covered_by": "am2.q5.c11",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "主要構造部を準耐火構造とした３階建て、延べ面積 200 m²の一戸建ての住宅においては、階段の部分とその他の部分とを防火区画しなければならない。",
+      "error_span": null,
+      "covered_by": "am2.q5.c09",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "主要構造部を耐火構造とした５階建て、延べ面積 4,000 m²の百貨店においては、自動式のスプリンクラー設備を全館に設けた場合であっても、所定の床面積以内ごとに防火区画しなければならない。",
+      "error_span": null,
+      "covered_by": "am2.q5.c12",
+      "reason_mode": "brief"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m",
+      "meaning": "物理量の単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "m2",
+      "meaning": "物理量の単位",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": "・",
+      "meaning": "原文の読み",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "am2.q5.c09",
+        "am2.q5.c13"
+      ],
+      "kind": "table",
+      "title": "防火区画と内装制限",
+      "rows": [
+        [
+          "設問の除外条件",
+          "一戸建て住宅"
+        ],
+        [
+          "階数と延べ面積",
+          "3以下かつ200 m²以内"
+        ]
+      ]
+    }
+  ]
+}

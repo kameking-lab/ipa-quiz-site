@@ -1,0 +1,270 @@
+{
+  "question_id": "kenchiku-setsubishi-2022-annual-pm-q30",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2022-1st-mondai2.pdf#page=14",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2022-1st-kijyun.pdf",
+    "law_reference_date": "2022-01-01"
+  },
+  "original": {
+    "prompt": "給排水衛生設備の機器・材料に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "水道用硬質塩化ビニルライニング鋼管のうち、SGP－VDは、管の内外面に硬質ポリ塩化ビニルを被覆したものである。"
+      },
+      {
+        "label_official": "2",
+        "text": "水道用耐熱性硬質塩化ビニルライニング鋼管における湯の連続使用許容温度は、85 ℃以下である。"
+      },
+      {
+        "label_official": "3",
+        "text": "配管用管及び水道用銅管の肉厚の数値の大小関係は、呼び径が同じ場合、Kタイプ＜ Lタイプ＜ Mタイプである。"
+      },
+      {
+        "label_official": "4",
+        "text": "弁を中間開度にして流量調整を行う場合には、玉形弁とバタフライ弁は適しており、仕切弁とボール弁は適していない。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "給排水配管について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "pm.q30.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問30。給排水配管。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "pm.q30.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "給排水衛生設備の機器、材料に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q30.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。水道用硬質塩化ビニルライニング鋼管のうち、エスジーピー-ブイディーは、管の内外面に硬質ポリ塩化ビニルを被覆したものである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q30.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。水道用耐熱性硬質塩化ビニルライニング鋼管における湯の連続使用許容温度は、85摂氏度以下である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q30.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。配管用管及び水道用銅管の肉厚の数値の大小関係は、呼び径が同じ場合、ケータイプ、エルタイプ、エムタイプの順に厚くなるである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q30.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。弁を中間開度にして流量調整を行う場合には、玉形弁とバタフライ弁は適しており、仕切弁とボール弁は適していない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q30.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "給排水配管について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "pm.q30.c08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。配管用管及び水道用銅管の肉厚の数値の大小関係は、呼び径が同じ場合、ケータイプ、エルタイプ、エムタイプの順に厚くなるである。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q30.c09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「配管用管及び水道用銅管の肉厚の数値の大小関係は、呼び径が同じ場合、ケータイプ、エルタイプ、エムタイプの順に厚くなるである」という内容でした。同じ呼び径ならケータイプが最も肉厚で、エルタイプ、エムタイプの順に薄くなります。設問は大小関係を逆にしています。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q30.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「水道用硬質塩化ビニルライニング鋼管のうち、エスジーピー-ブイディーは、管の内外面に硬質ポリ塩化ビニルを被覆したものである」という内容でした。エスジーピー-ブイディーは鋼管の内面と外面の両方を硬質塩化ビニルで被覆した管で、管の内外からの腐食を抑えます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q30.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「水道用耐熱性硬質塩化ビニルライニング鋼管における湯の連続使用許容温度は、85摂氏度以下である」という内容でした。耐熱性硬質塩化ビニルをライニングした鋼管では、湯の温度を連続使用できる範囲に保ちます。85摂氏度以下が設問で示す限度です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q30.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「弁を中間開度にして流量調整を行う場合には、玉形弁とバタフライ弁は適しており、仕切弁とボール弁は適していない」という内容でした。玉形弁やバタフライ弁は開度で流量を調整できます。標準の仕切弁やボール弁は主に全開と全閉の切替えに用います。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q30.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "同じ呼び径の銅管は、タイプで管の壁の厚さが違います。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "水道用硬質塩化ビニルライニング鋼管のうち、SGP－VDは、管の内外面に硬質ポリ塩化ビニルを被覆したものである。",
+      "error_span": null,
+      "covered_by": "pm.q30.c10",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "水道用耐熱性硬質塩化ビニルライニング鋼管における湯の連続使用許容温度は、85 ℃以下である。",
+      "error_span": null,
+      "covered_by": "pm.q30.c11",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "配管用管及び水道用銅管の肉厚の数値の大小関係は、呼び径が同じ場合、Kタイプ＜ Lタイプ＜ Mタイプである。",
+      "error_span": null,
+      "covered_by": "pm.q30.c09",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "弁を中間開度にして流量調整を行う場合には、玉形弁とバタフライ弁は適しており、仕切弁とボール弁は適していない。",
+      "error_span": null,
+      "covered_by": "pm.q30.c12",
+      "reason_mode": "detailed"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "原文の読み",
+      "reading": "、"
+    },
+    {
+      "literal": "SGP",
+      "meaning": "物理量の単位",
+      "reading": "エスジーピー"
+    },
+    {
+      "literal": "VD",
+      "meaning": "物理量の単位",
+      "reading": "ブイディー"
+    },
+    {
+      "literal": "°C",
+      "meaning": "物理量の単位",
+      "reading": "摂氏度"
+    },
+    {
+      "literal": "Kタイプ<Lタイプ<Mタイプ",
+      "meaning": "原文の読み",
+      "reading": "ケータイプ、エルタイプ、エムタイプの順に厚くなる"
+    },
+    {
+      "literal": "K",
+      "meaning": "物理量の単位",
+      "reading": "ケー"
+    },
+    {
+      "literal": "L",
+      "meaning": "物理量の単位",
+      "reading": "エル"
+    },
+    {
+      "literal": "M",
+      "meaning": "物理量の単位",
+      "reading": "エム"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "pm.q30.c09",
+        "pm.q30.c13"
+      ],
+      "kind": "table",
+      "title": "給排水配管",
+      "rows": [
+        [
+          "厚い順",
+          "Kタイプ、Lタイプ、Mタイプ"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,240 @@
+{
+  "question_id": "kenchiku-setsubishi-2022-annual-pm-q28",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2022-1st-mondai2.pdf#page=13",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2022-1st-kijyun.pdf",
+    "law_reference_date": "2022-01-01"
+  },
+  "original": {
+    "prompt": "ガスに関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "都市ガスの種類は、ウォッベ指数と燃焼速度の値によって区分されている。"
+      },
+      {
+        "label_official": "2",
+        "text": "都市ガスの分類において、中圧のガスとは、ガスによる圧力が 0.1 MPa以上１ MPa未満のガスのことである。"
+      },
+      {
+        "label_official": "3",
+        "text": "都市ガス用のガス漏れ警報器における検査合格の認証表示の有効期間は、７年である。"
+      },
+      {
+        "label_official": "4",
+        "text": "ガスこんろの上部に換気上有効な排気フードを設ける場合、火源から排気フードの下端までの高さは、原則として、100 cm以下とする。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "都市ガスについて、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "pm.q28.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問28。都市ガス。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "pm.q28.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ガスに関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q28.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。都市ガスの種類は、ウォッベ指数と燃焼速度の値によって区分されている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q28.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。都市ガスの分類において、中圧のガスとは、ガスによる圧力が0.1メガパスカル以上1メガパスカル未満のガスのことである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q28.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。都市ガス用のガス漏れ警報器における検査合格の認証表示の有効期間は、7年である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q28.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ガスこんろの上部に換気上有効な排気フードを設ける場合、火源から排気フードの下端までの高さは、原則として、100センチメートル以下とする。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q28.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "都市ガスについて、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "pm.q28.c08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。都市ガス用のガス漏れ警報器における検査合格の認証表示の有効期間は、7年である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q28.c09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「都市ガス用のガス漏れ警報器における検査合格の認証表示の有効期間は、7年である」という内容でした。都市ガス用ガス漏れ警報器の検査合格認証の有効期間は通常5年です。7年とした記述が不適当です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q28.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「都市ガスの種類は、ウォッベ指数と燃焼速度の値によって区分されている」という内容でした。都市ガスの種類を区分するとき、燃焼時の発熱特性を示すウォッベ指数と火炎の伝わる速さを示す燃焼速度を使います。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q28.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「都市ガスの分類において、中圧のガスとは、ガスによる圧力が0.1メガパスカル以上1メガパスカル未満のガスのことである」という内容でした。中圧は0.1メガパスカル以上1メガパスカル未満です。中圧の中でさらに区分を設ける場合もあります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q28.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「ガスこんろの上部に換気上有効な排気フードを設ける場合、火源から排気フードの下端までの高さは、原則として、100センチメートル以下とする」という内容でした。こんろの排気フードは燃焼排気を捕集するため、原則として火源からフード下端までを100センチメートル以下にします。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q28.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "都市ガス用のガス漏れ警報器では、検査合格認証の有効期間を確認します。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "都市ガスの種類は、ウォッベ指数と燃焼速度の値によって区分されている。",
+      "error_span": null,
+      "covered_by": "pm.q28.c10",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "都市ガスの分類において、中圧のガスとは、ガスによる圧力が 0.1 MPa以上１ MPa未満のガスのことである。",
+      "error_span": null,
+      "covered_by": "pm.q28.c11",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "都市ガス用のガス漏れ警報器における検査合格の認証表示の有効期間は、７年である。",
+      "error_span": null,
+      "covered_by": "pm.q28.c09",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ガスこんろの上部に換気上有効な排気フードを設ける場合、火源から排気フードの下端までの高さは、原則として、100 cm以下とする。",
+      "error_span": null,
+      "covered_by": "pm.q28.c12",
+      "reason_mode": "brief"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "MPa",
+      "meaning": "物理量の単位",
+      "reading": "メガパスカル"
+    },
+    {
+      "literal": "cm",
+      "meaning": "物理量の単位",
+      "reading": "センチメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "pm.q28.c09",
+        "pm.q28.c13"
+      ],
+      "kind": "table",
+      "title": "都市ガス",
+      "rows": [
+        [
+          "検査合格認証の有効期間",
+          "通常5年"
+        ]
+      ]
+    }
+  ]
+}

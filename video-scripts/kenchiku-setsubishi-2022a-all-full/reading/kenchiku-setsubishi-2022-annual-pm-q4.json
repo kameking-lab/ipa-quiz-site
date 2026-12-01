@@ -1,0 +1,213 @@
+{
+  "question_id": "kenchiku-setsubishi-2022-annual-pm-q4",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2022-1st-mondai2.pdf#page=4",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2022-1st-kijyun.pdf",
+    "law_reference_date": "2022-01-01"
+  },
+  "original": {
+    "prompt": "空調方式に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "蒸気暖房は、一般に、温水暖房に比べて、負荷変動に対する制御を行いやすい。"
+      },
+      {
+        "label_official": "2",
+        "text": "ペリメータファンコイルユニット方式を用いる場合は、一般に、スキンロード（外皮負荷）をファンコイルユニットに分担させ、外気負荷と室内負荷を別の空調機に分担させる。"
+      },
+      {
+        "label_official": "3",
+        "text": "外気処理空調機とターミナル空調機を組み合わせた方式においては、一般に、ターミナル空調機を空調対象室の直近に配置する。"
+      },
+      {
+        "label_official": "4",
+        "text": "放射空調方式は、吹出し気流によるドラフトや騒音が生じない方式である。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "空調方式について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "pm.q4.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。空調方式。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "pm.q4.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "空調方式に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q4.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。蒸気暖房は、一般に、温水暖房に比べて、負荷変動に対する制御を行いやすい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q4.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ペリメータファンコイルユニット方式を用いる場合は、一般に、スキンロード、外皮負荷、をファンコイルユニットに分担させ、外気負荷と室内負荷を別の空調機に分担させる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q4.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。外気処理空調機とターミナル空調機を組み合わせた方式においては、一般に、ターミナル空調機を空調対象室の直近に配置する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q4.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。放射空調方式は、吹出し気流によるドラフトや騒音が生じない方式である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q4.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "空調方式について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "pm.q4.c08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。蒸気暖房は、一般に、温水暖房に比べて、負荷変動に対する制御を行いやすい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q4.c09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「蒸気暖房は、一般に、温水暖房に比べて、負荷変動に対する制御を行いやすい」という内容でした。蒸気は凝縮するときに高温の潜熱を急速に放出する一方、負荷に応じきめ細かく暖房能力を調節するには温水方式が適しています。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q4.c10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「ペリメータファンコイルユニット方式を用いる場合は、一般に、スキンロード、外皮負荷、をファンコイルユニットに分担させ、外気負荷と室内負荷を別の空調機に分担させる」という内容でした。ペリメータのファンコイルで窓や外壁からの負荷を処理し、別系統の空調機で換気や室内発熱などの負荷を処理できます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q4.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「外気処理空調機とターミナル空調機を組み合わせた方式においては、一般に、ターミナル空調機を空調対象室の直近に配置する」という内容でした。対象室近くのターミナル空調機で各室の負荷に応じて調節し、別の外気処理空調機から処理した外気を供給します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q4.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「放射空調方式は、吹出し気流によるドラフトや騒音が生じない方式である」という内容でした。放射パネル等は主に表面からの熱放射で冷暖房するので、放射設備自体は吹出し風によるドラフトや騒音を生じません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q4.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "負荷の変化に合わせて暖房を細かく調整しやすいのは、蒸気より温水を使う方式です。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "蒸気暖房は、一般に、温水暖房に比べて、負荷変動に対する制御を行いやすい。",
+      "error_span": null,
+      "covered_by": "pm.q4.c09",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ペリメータファンコイルユニット方式を用いる場合は、一般に、スキンロード（外皮負荷）をファンコイルユニットに分担させ、外気負荷と室内負荷を別の空調機に分担させる。",
+      "error_span": null,
+      "covered_by": "pm.q4.c10",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "外気処理空調機とターミナル空調機を組み合わせた方式においては、一般に、ターミナル空調機を空調対象室の直近に配置する。",
+      "error_span": null,
+      "covered_by": "pm.q4.c11",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "放射空調方式は、吹出し気流によるドラフトや騒音が生じない方式である。",
+      "error_span": null,
+      "covered_by": "pm.q4.c12",
+      "reason_mode": "brief"
+    }
+  ],
+  "symbols": []
+}

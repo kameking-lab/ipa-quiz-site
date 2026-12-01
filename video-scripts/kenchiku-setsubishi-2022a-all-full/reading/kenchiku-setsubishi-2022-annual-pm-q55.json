@@ -1,0 +1,239 @@
+{
+  "question_id": "kenchiku-setsubishi-2022-annual-pm-q55",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2022-1st-mondai2.pdf#page=22",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2022-1st-kijyun.pdf",
+    "law_reference_date": "2022-01-01"
+  },
+  "original": {
+    "prompt": "建築設備の申請・届出書類に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "冷凍能力が 20 法定冷凍トン、冷媒が高圧で不活性なフルオロカーボンである遠心冷凍機を設置する場合は、｢高圧ガス製造事業届書｣を提出する必要がある。"
+      },
+      {
+        "label_official": "2",
+        "text": "同一の構内において、小出力発電設備が設置されていない一般用電気工作物に、電圧 200 V、出力 10 kWの太陽電池発電設備を設置する場合は、｢保安規程届出書｣を提出する必要がある。"
+      },
+      {
+        "label_official": "3",
+        "text": "燃料の燃焼能力が重油換算 50 L／ hのガスタービンを原動機とした常用発電設備を設置する場合は、電気事業法に基づく｢工事計画届出書｣を提出する必要がある。"
+      },
+      {
+        "label_official": "4",
+        "text": "バーナーの燃料の燃焼能力が重油換算 50 L／ hの炉筒煙管ボイラーを設置する場合は、大気汚染防止法に基づく｢ばい煙発生施設設置届出書｣を提出する必要がある。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "申請と届出について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "pm.q55.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問55。申請と届出。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "pm.q55.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築設備の申請、届出書類に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q55.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。冷凍能力が20法定冷凍トン、冷媒が高圧で不活性なフルオロカーボンである遠心冷凍機を設置する場合は、「高圧ガス製造事業届書」を提出する必要がある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q55.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。同一の構内において、小出力発電設備が設置されていない一般用電気工作物に、電圧200ボルト、出力10キロワットの太陽電池発電設備を設置する場合は、「保安規程届出書」を提出する必要がある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q55.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。燃料の燃焼能力が重油換算50リットル毎時のガスタービンを原動機とした常用発電設備を設置する場合は、電気事業法に基づく「工事計画届出書」を提出する必要がある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q55.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。バーナーの燃料の燃焼能力が重油換算50リットル毎時の炉筒煙管ボイラーを設置する場合は、大気汚染防止法に基づく「ばい煙発生施設設置届出書」を提出する必要がある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q55.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "申請と届出について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "pm.q55.c08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。同一の構内において、小出力発電設備が設置されていない一般用電気工作物に、電圧200ボルト、出力10キロワットの太陽電池発電設備を設置する場合は、「保安規程届出書」を提出する必要がある。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q55.c09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「同一の構内において、小出力発電設備が設置されていない一般用電気工作物に、電圧200ボルト、出力10キロワットの太陽電池発電設備を設置する場合は、「保安規程届出書」を提出する必要がある」という内容でした。試験年時点の制度では、この電圧、出力の太陽光設備は小出力発電設備です。一般用電気工作物の範囲にとどまるため、事業用設備の保安規程届出は不要です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q55.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「冷凍能力が20法定冷凍トン、冷媒が高圧で不活性なフルオロカーボンである遠心冷凍機を設置する場合は、「高圧ガス製造事業届書」を提出する必要がある」という内容でした。法定冷凍能力と冷媒の種類で許可、届出の適用が変わります。設問の不活性フルオロカーボンを用いた20法定冷凍トンの設備は届出の対象です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q55.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「燃料の燃焼能力が重油換算50リットル毎時のガスタービンを原動機とした常用発電設備を設置する場合は、電気事業法に基づく「工事計画届出書」を提出する必要がある」という内容でした。常用発電用のガスタービンは、電気事業法の所定の工事計画の届出の対象となります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q55.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「バーナーの燃料の燃焼能力が重油換算50リットル毎時の炉筒煙管ボイラーを設置する場合は、大気汚染防止法に基づく「ばい煙発生施設設置届出書」を提出する必要がある」という内容でした。一定の燃焼能力を持つボイラーはばい煙発生施設です。燃料の燃焼能力が重油換算で毎時50リットルである設問の設備は設置届の対象です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q55.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "太陽光の発電設備は、試験年の制度で電圧と出力に応じた区分を確かめます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "冷凍能力が 20 法定冷凍トン、冷媒が高圧で不活性なフルオロカーボンである遠心冷凍機を設置する場合は、｢高圧ガス製造事業届書｣を提出する必要がある。",
+      "error_span": null,
+      "covered_by": "pm.q55.c10",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "同一の構内において、小出力発電設備が設置されていない一般用電気工作物に、電圧 200 V、出力 10 kWの太陽電池発電設備を設置する場合は、｢保安規程届出書｣を提出する必要がある。",
+      "error_span": null,
+      "covered_by": "pm.q55.c09",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "燃料の燃焼能力が重油換算 50 L／ hのガスタービンを原動機とした常用発電設備を設置する場合は、電気事業法に基づく｢工事計画届出書｣を提出する必要がある。",
+      "error_span": null,
+      "covered_by": "pm.q55.c11",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "バーナーの燃料の燃焼能力が重油換算 50 L／ hの炉筒煙管ボイラーを設置する場合は、大気汚染防止法に基づく｢ばい煙発生施設設置届出書｣を提出する必要がある。",
+      "error_span": null,
+      "covered_by": "pm.q55.c12",
+      "reason_mode": "detailed"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "原文の読み",
+      "reading": "、"
+    },
+    {
+      "literal": "V",
+      "meaning": "物理量の単位",
+      "reading": "ボルト"
+    },
+    {
+      "literal": "kW",
+      "meaning": "物理量の単位",
+      "reading": "キロワット"
+    },
+    {
+      "literal": "L/h",
+      "meaning": "物理量の単位",
+      "reading": "リットル毎時"
+    },
+    {
+      "literal": "L",
+      "meaning": "物理量の単位",
+      "reading": "リットル"
+    }
+  ]
+}

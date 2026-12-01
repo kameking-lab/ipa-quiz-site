@@ -1,0 +1,219 @@
+{
+  "question_id": "kenchiku-setsubishi-2022-annual-pm-q39",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2022-1st-mondai2.pdf#page=17",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2022-1st-kijyun.pdf",
+    "law_reference_date": "2022-01-01"
+  },
+  "original": {
+    "prompt": "コージェネレーションシステムに関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "コージェネレーションシステムを商用電源と連系する場合は、供給信頼度、電力品質等の面でほかの電力需要家に悪影響を及ぼさないように、一般送配電事業者と協議を行う必要がある。"
+      },
+      {
+        "label_official": "2",
+        "text": "総合効率は、原動機がガスエンジンであっても、ガスタービンであっても、一般に、80 ％程度である。"
+      },
+      {
+        "label_official": "3",
+        "text": "原動機の熱電比は、ディーゼルエンジンよりガスタービンのほうが小さい。"
+      },
+      {
+        "label_official": "4",
+        "text": "電主熱従運転方式において、熱負荷が少ない場合は、余剰排熱を冷却設備によって放熱させる。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "コージェネレーションについて、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "pm.q39.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問39。コージェネレーション。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "pm.q39.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "コージェネレーションシステムに関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q39.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。コージェネレーションシステムを商用電源と連系する場合は、供給信頼度、電力品質等の面でほかの電力需要家に悪影響を及ぼさないように、一般送配電事業者と協議を行う必要がある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q39.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。総合効率は、原動機がガスエンジンであっても、ガスタービンであっても、一般に、80パーセント程度である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q39.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。原動機の熱電比は、ディーゼルエンジンよりガスタービンのほうが小さい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q39.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。電主熱従運転方式において、熱負荷が少ない場合は、余剰排熱を冷却設備によって放熱させる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q39.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "コージェネレーションについて、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "pm.q39.c08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。原動機の熱電比は、ディーゼルエンジンよりガスタービンのほうが小さい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q39.c09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「原動機の熱電比は、ディーゼルエンジンよりガスタービンのほうが小さい」という内容でした。ガスタービンは高温排ガスから回収できる熱が電力に比べて多く、一般にディーゼルエンジンより熱電比は大きくなります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q39.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「コージェネレーションシステムを商用電源と連系する場合は、供給信頼度、電力品質等の面でほかの電力需要家に悪影響を及ぼさないように、一般送配電事業者と協議を行う必要がある」という内容でした。系統連系によって逆潮流や電圧変動などが起こり得るため、系統への影響と保護の条件を一般送配電事業者と協議します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q39.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「総合効率は、原動機がガスエンジンであっても、ガスタービンであっても、一般に、80パーセント程度である」という内容でした。発電で使い切れない熱を回収することで、電力と熱を合わせた総合効率はガスエンジンでもガスタービンでも80パーセント程度になる場合があります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q39.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「電主熱従運転方式において、熱負荷が少ない場合は、余剰排熱を冷却設備によって放熱させる」という内容でした。電力需要に合わせて発電する方式では、同時に生じる熱が熱需要を上回ることがあります。その余剰分は冷却設備で放熱します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q39.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "熱電比は、発電した電気に対して、どれだけ熱を取り出せるかを表します。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "コージェネレーションシステムを商用電源と連系する場合は、供給信頼度、電力品質等の面でほかの電力需要家に悪影響を及ぼさないように、一般送配電事業者と協議を行う必要がある。",
+      "error_span": null,
+      "covered_by": "pm.q39.c10",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "総合効率は、原動機がガスエンジンであっても、ガスタービンであっても、一般に、80 ％程度である。",
+      "error_span": null,
+      "covered_by": "pm.q39.c11",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "原動機の熱電比は、ディーゼルエンジンよりガスタービンのほうが小さい。",
+      "error_span": null,
+      "covered_by": "pm.q39.c09",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "電主熱従運転方式において、熱負荷が少ない場合は、余剰排熱を冷却設備によって放熱させる。",
+      "error_span": null,
+      "covered_by": "pm.q39.c12",
+      "reason_mode": "detailed"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "物理量の単位",
+      "reading": "パーセント"
+    }
+  ]
+}

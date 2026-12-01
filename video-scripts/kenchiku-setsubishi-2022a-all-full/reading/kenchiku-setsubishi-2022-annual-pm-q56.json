@@ -1,0 +1,219 @@
+{
+  "question_id": "kenchiku-setsubishi-2022-annual-pm-q56",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2022-1st-mondai2.pdf#page=22",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2022-1st-kijyun.pdf",
+    "law_reference_date": "2022-01-01"
+  },
+  "original": {
+    "prompt": "空調設備の配管工事に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "空調機のドレン配管に設けるトラップの封水深さは、運転時の空調機内と室内との差圧を考慮して決定する。"
+      },
+      {
+        "label_official": "2",
+        "text": "HFCを冷媒として用いる場合、冷媒用銅管のろう付け接合時には、窒素置換による管内部の酸化防止対策が必要である。"
+      },
+      {
+        "label_official": "3",
+        "text": "蒸気配管の主管から分岐管を取り出す場合は、３個以上のエルボを使用して、配管の伸縮を吸収できるようにする必要がある。"
+      },
+      {
+        "label_official": "4",
+        "text": "冷温水配管に設ける自動空気抜き弁は、配管系の最上部で、かつ、負圧になる部分に設ける。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "空調配管について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "pm.q56.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問56。空調配管。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "pm.q56.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "空調設備の配管工事に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q56.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。空調機のドレン配管に設けるトラップの封水深さは、運転時の空調機内と室内との差圧を考慮して決定する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q56.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エイチエフシーを冷媒として用いる場合、冷媒用銅管のろう付け接合時には、窒素置換による管内部の酸化防止対策が必要である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q56.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。蒸気配管の主管から分岐管を取り出す場合は、3個以上のエルボを使用して、配管の伸縮を吸収できるようにする必要がある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q56.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。冷温水配管に設ける自動空気抜き弁は、配管系の最上部で、かつ、負圧になる部分に設ける。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q56.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "空調配管について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "pm.q56.c08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。冷温水配管に設ける自動空気抜き弁は、配管系の最上部で、かつ、負圧になる部分に設ける。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q56.c09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「冷温水配管に設ける自動空気抜き弁は、配管系の最上部で、かつ、負圧になる部分に設ける」という内容でした。空気抜き弁は気泡が集まる高所で、運転時にも正圧となる位置に設けます。負圧になると弁から外部の空気を吸い込むおそれがあります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q56.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「空調機のドレン配管に設けるトラップの封水深さは、運転時の空調機内と室内との差圧を考慮して決定する」という内容でした。空調機内が負圧の場合などは、差圧を上回る封水がないと空気を吸い込み、排水が妨げられます。運転時の差圧に応じて深さを決めます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q56.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「エイチエフシーを冷媒として用いる場合、冷媒用銅管のろう付け接合時には、窒素置換による管内部の酸化防止対策が必要である」という内容でした。加熱した銅管の内面に酸化物が生じて冷媒回路を汚染しないよう、管内に窒素を通しながらろう付けします。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q56.c12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「蒸気配管の主管から分岐管を取り出す場合は、3個以上のエルボを使用して、配管の伸縮を吸収できるようにする必要がある」という内容でした。蒸気管は運転時に大きく伸縮します。複数のエルボで配管に曲がりを設けると、分岐部分で伸縮を吸収できます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q56.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "空気抜き弁は、空気が集まる高い場所で、運転中に外から空気が入らない圧力となる位置に取り付けます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "空調機のドレン配管に設けるトラップの封水深さは、運転時の空調機内と室内との差圧を考慮して決定する。",
+      "error_span": null,
+      "covered_by": "pm.q56.c10",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "HFCを冷媒として用いる場合、冷媒用銅管のろう付け接合時には、窒素置換による管内部の酸化防止対策が必要である。",
+      "error_span": null,
+      "covered_by": "pm.q56.c11",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "蒸気配管の主管から分岐管を取り出す場合は、３個以上のエルボを使用して、配管の伸縮を吸収できるようにする必要がある。",
+      "error_span": null,
+      "covered_by": "pm.q56.c12",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "冷温水配管に設ける自動空気抜き弁は、配管系の最上部で、かつ、負圧になる部分に設ける。",
+      "error_span": null,
+      "covered_by": "pm.q56.c09",
+      "reason_mode": "detailed"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "HFC",
+      "meaning": "物理量の単位",
+      "reading": "エイチエフシー"
+    }
+  ]
+}
