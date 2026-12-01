@@ -1,0 +1,203 @@
+{
+  "question_id": "tobi1-2024-early-gakka-a-008",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-1-B58-%E3%81%A8%E3%81%B3%EF%BC%88%E3%81%A8%E3%81%B3%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-1-B58-%E3%81%A8%E3%81%B3%EF%BC%88%E3%81%A8%E3%81%B3%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "無筋コンクリート5m³のおよその質量は、約11.5トンである。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "無筋コンクリートの質量について、この記述は正しいですか、誤りですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q8.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。無筋コンクリートの質量。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "無筋コンクリート5立方メートルのおよその質量は、約11点5トンである。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q8.03",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q8.04",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q8.05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "無筋コンクリートの質量について、この記述は正しいですか、誤りですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.06",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる、正しいです。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q8.07",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "計算に使う条件を確認します。無筋コンクリートの体積は5立方メートルです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.08",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "記述のポイントは、無筋コンクリート5立方メートルのおよその質量は、約11点5トンであるという内容でした。この設問の無筋コンクリートは1立方メートル当たり約2点3トンとして計算できます。5かける2点3イコール11点5トンとなり、体積と質量の関係が一致します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q8.09",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "質量は、5、かける、2点3、イコール、約11点5トンです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "無筋コンクリート5m³のおよその質量は、約11.5トンである。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q8.08"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "無筋コンクリート5m³のおよその質量は、約11.5トンである。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q8.08"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m3",
+      "meaning": "面積または体積の単位",
+      "reading": "立方メートル"
+    },
+    {
+      "literal": "1.",
+      "meaning": "小数点または小数点を含む番号",
+      "reading": "1点"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "かける"
+    },
+    {
+      "literal": "=",
+      "meaning": "等式",
+      "reading": "イコール"
+    },
+    {
+      "literal": "2.",
+      "meaning": "小数点または小数点を含む番号",
+      "reading": "2点"
+    },
+    {
+      "literal": "t",
+      "meaning": "数値の単位",
+      "reading": "トン"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q8.07",
+        "q8.08",
+        "q8.09"
+      ],
+      "kind": "calc",
+      "title": "無筋コンクリートの質量",
+      "rows": [
+        [
+          "質量",
+          "5 × 2.3 = 約11.5t"
+        ]
+      ],
+      "pinned_numbers": [
+        "5m³",
+        "密度 約2.3t/m³"
+      ],
+      "progressive": true
+    }
+  ]
+}

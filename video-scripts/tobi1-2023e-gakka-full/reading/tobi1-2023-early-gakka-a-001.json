@@ -1,0 +1,182 @@
+{
+  "question_id": "tobi1-2023-early-gakka-a-001",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B59-%E3%81%A8%E3%81%B3%EF%BC%88%E3%81%A8%E3%81%B3%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B59-%E3%81%A8%E3%81%B3%EF%BC%88%E3%81%A8%E3%81%B3%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "単管足場において、高さ2m以上の作業場所に設けた作業床には、高さ85cm以上の手すり等及び高さ35〜50cmの中桟等を取り付ける。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "単管足場について、この記述は正しいですか、誤りですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q1.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。単管足場。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "単管足場において、高さ2メートル以上の作業場所に設けた作業床には、高さ85センチメートル以上の手すり等及び高さ35から50センチメートルの中桟等を取り付ける。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.03",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.04",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "単管足場について、この記述は正しいですか、誤りですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.06",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる、正しいです。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q1.07",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "単管足場は、鋼管を金具でつないで組む足場です。中桟は、手すりと床の間に入れる横材です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.08",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "記述のポイントは、単管足場において、高さ2メートル以上の作業場所に設けた作業床には、高さ85センチメートル以上の手すり等及び高さ35から50センチメートルの中桟等を取り付けるという内容でした。手すり等だけでなく、その下に中桟等も取り付けます。設問に示された85センチメートル以上、35から50センチメートルという二つの高さの対応は正しいものです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q1.09",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "設問に示された85センチメートル以上、35から50センチメートルという二つの高さの対応は正しいものです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "単管足場において、高さ2m以上の作業場所に設けた作業床には、高さ85cm以上の手すり等及び高さ35〜50cmの中桟等を取り付ける。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1.08"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "単管足場において、高さ2m以上の作業場所に設けた作業床には、高さ85cm以上の手すり等及び高さ35〜50cmの中桟等を取り付ける。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q1.08"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m",
+      "meaning": "数値の単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "cm",
+      "meaning": "数値の単位",
+      "reading": "センチメートル"
+    },
+    {
+      "literal": "〜",
+      "meaning": "範囲",
+      "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q1.08",
+        "q1.09"
+      ],
+      "kind": "compare",
+      "title": "単管足場",
+      "rows": [
+        [
+          "記述は正しい",
+          "手すり等だけでなく、その下に中桟等も取り付けます"
+        ]
+      ],
+      "active": {
+        "q1.08": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,202 @@
+{
+  "question_id": "tsukanshi-2023-annual-tsukan-practical-q8",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.customs.go.jp/tsukanshi/57_shiken/20231002tukanshi03.pdf",
+    "answer_url": "https://www.customs.go.jp/tsukanshi/57_shiken/57shiken_seikai.pdf",
+    "law_reference_date": "2023-10-01"
+  },
+  "original": {
+    "prompt": "外国貨物について輸入（納税）申告をしたが、納税後において、税関による関税についての調査に基づく指摘により、書面により備付け及び保存がされている関税関係帳簿に記載されている事項に関し、下表のとおり課税標準額及び適用税率に誤りがあることが判明し、修正申告をすることとなった。当該修正申告により納付すべき関税額には過少申告加算税が課されることとなった。その課されることとなった過少申告加算税の額を計算し、その額をマークしなさい。\n\n|  | 課税標準額 | 適用税率 |\n| --- | --- | --- |\n| 修正申告前（輸入（納税）申告時） | 3,745,029円 | 7.3％ |\n| 修正申告後 | 6,174,893円 | 8.1％ |",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "0022000"
+  },
+  "ask": {
+    "text": "過少申告加算税について、求める金額はいくらですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q8.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。過少申告加算税。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "外国貨物について輸入、納税、申告をしたが、納税後において、税関による関税についての調査に基づく指摘により、書面により備付け及び保存がされている関税関係帳簿に記載されている事項に関し、下表のとおり課税標準額及び適用税率に誤りがあることが判明し、修正申告をすることとなった。当該修正申告により納付すべき関税額には過少申告加算税が課されることとなった。その課されることとなった過少申告加算税の額を計算し、その額をマークしなさい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q8.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "修正申告前、輸入、納税、申告時。課税標準額、3745029円。適用税率、7点3パーセント。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q8.04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "修正申告後。課税標準額、6174893円。適用税率、8点1パーセント。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q8.05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "過少申告加算税について、求める金額はいくらですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.06",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "正解は22000円です。解答欄は左から、ゼロ、ゼロ、2、2、ゼロ、ゼロ、ゼロです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.07",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "過少申告加算税は、申告した税額が少なかった場合に課されることがある税です。課税標準額は、税率を掛ける土台となる金額です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.08",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "計算に使う条件を確認します。修正前の課税標準額は3745029円で税率7点3パーセント。修正後は6174893円で税率8点1パーセントです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "修正前の確定税額は3745000円かける7点3パーセントの百円未満を切り捨てた273300円、修正後は6174000円かける8点1パーセントの百円未満を切り捨てた500000円です。増差税額226700円は当初税額273300円及び50万円を超えず、計算基礎の1万円未満を切り捨てて220000円に10パーセントを掛けるため22000円です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "計算結果は、22000円です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "symbols": [
+    {
+      "literal": "(",
+      "meaning": "括弧の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "括弧の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "%",
+      "meaning": "百分率",
+      "reading": "パーセント"
+    },
+    {
+      "literal": ",",
+      "meaning": "桁区切り",
+      "reading": ""
+    },
+    {
+      "literal": "7.",
+      "meaning": "小数点または小数点を含む番号",
+      "reading": "7点"
+    },
+    {
+      "literal": "8.",
+      "meaning": "小数点または小数点を含む番号",
+      "reading": "8点"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "かける"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q8.08",
+        "q8.09",
+        "q8.10"
+      ],
+      "kind": "calc",
+      "title": "過少申告加算税",
+      "rows": [
+        [
+          "当初と修正後",
+          "273,300円 → 500,000円"
+        ],
+        [
+          "増差税額",
+          "500,000円 − 273,300円 = 226,700円"
+        ],
+        [
+          "加算税",
+          "220,000円 × 10% = 22,000円"
+        ]
+      ],
+      "pinned_numbers": [
+        "修正前7.3%",
+        "修正後8.1%",
+        "加算税10%"
+      ],
+      "progressive": true
+    }
+  ]
+}

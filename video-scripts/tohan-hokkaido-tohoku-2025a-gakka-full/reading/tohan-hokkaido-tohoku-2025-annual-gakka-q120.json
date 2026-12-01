@@ -1,0 +1,279 @@
+{
+  "question_id": "tohan-hokkaido-tohoku-2025-annual-gakka-q120",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.hokkaido.lg.jp/fs/1/2/2/2/4/9/0/0/_/%E3%80%90%E5%8D%88%E5%BE%8C%E3%80%91.pdf#page=30",
+    "answer_url": "https://www.pref.hokkaido.lg.jp/fs/1/2/2/2/4/9/0/1/_/%E3%80%90%E8%A7%A3%E7%AD%94%E3%80%91.pdf"
+  },
+  "original": {
+    "prompt": "一般用医薬品の添付文書の「相談すること」の項目中に、「次の診断を受けた人」と記載される基礎疾患等と主な成分の組み合わせのうち、誤っているものはどれか。基礎疾患等        主な成分",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "甲状腺疾患 ― ポビドンヨード"
+      },
+      {
+        "label_official": "2",
+        "text": "腎臓病　― プソイドエフェドリン塩酸塩"
+      },
+      {
+        "label_official": "3",
+        "text": "糖尿病　― グリチルリチン酸二カリウム"
+      },
+      {
+        "label_official": "4",
+        "text": "緑内障　― ジフェンヒドラミン塩酸塩"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "成分と基礎疾患の相談表示について、誤っている組合せを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q120.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問120。成分と基礎疾患の相談表示。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q120.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "一般用医薬品の添付文書の「相談すること」の項目中に、「次の診断を受けた人」と記載される基礎疾患等と主な成分の組み合わせのうち、誤っているものはどれか。基礎疾患等、主な成分。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q120.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。甲状腺疾患、ポビドンヨード。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q120.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。腎臓病、プソイドエフェドリン塩酸塩。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q120.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。糖尿病、グリチルリチン酸二カリウム。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q120.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。緑内障、ジフェンヒドラミン塩酸塩。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q120.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "成分と基礎疾患の相談表示について、誤っている組合せを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q120.08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。糖尿病、グリチルリチン酸二カリウム。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q120.09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "偽アルドステロン症は、ホルモンが過剰なときに似たむくみなどが起きる状態です。添付文書は、薬の効能や使い方、注意点をまとめた文書です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q120.10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、糖尿病、グリチルリチン酸二カリウムという内容でした。グリチルリチン酸二カリウムは偽アルドステロン症などに注意し、糖尿病との組み合わせは該当しない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q120.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、甲状腺疾患、ポビドンヨードという内容でした。ポビドンヨードを含む含嗽薬は、ヨウ素の影響を考慮し甲状腺疾患がある人の使用前相談を求める。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q120.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、腎臓病、プソイドエフェドリン塩酸塩という内容でした。腎臓病ではプソイドエフェドリンの排泄が遅れるおそれがあるため、使用前に相談します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q120.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、緑内障、ジフェンヒドラミン塩酸塩という内容でした。ジフェンヒドラミンは抗コリン作用により緑内障を悪化させるおそれがあるため、事前に相談します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q120.14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "グリチルリチン酸二カリウムは偽アルドステロン症などに注意し、糖尿病との組み合わせは該当しない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "甲状腺疾患 ― ポビドンヨード",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q120.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "腎臓病　― プソイドエフェドリン塩酸塩",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q120.12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "糖尿病　― グリチルリチン酸二カリウム",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q120.10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "緑内障　― ジフェンヒドラミン塩酸塩",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q120.13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "―",
+      "meaning": "引用・区切り・範囲などの書式",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q120.10",
+        "q120.11",
+        "q120.12",
+        "q120.13",
+        "q120.14"
+      ],
+      "kind": "compare",
+      "title": "成分と基礎疾患の相談表示",
+      "rows": [
+        [
+          "3番",
+          "グリチルリチン酸二カリウムは偽アルドステロン症などに注意し"
+        ],
+        [
+          "1番",
+          "ポビドンヨードを含む含嗽薬は"
+        ],
+        [
+          "2番",
+          "腎臓病ではプソイドエフェドリンの排泄が遅れるおそれがあるため、使用前に相談します"
+        ],
+        [
+          "4番",
+          "ジフェンヒドラミンは抗コリン作用により緑内障を悪化させるおそれがあるため"
+        ]
+      ],
+      "active": {
+        "q120.10": 0,
+        "q120.11": 1,
+        "q120.12": 2,
+        "q120.13": 3
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "成分と基礎疾患の相談表示の解説の参照資料",
+      "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    }
+  ]
+}

@@ -1,0 +1,289 @@
+{
+  "question_id": "tohan-tokai-hokuriku-2025-annual-gakka-q51",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.gifu.lg.jp/uploaded/attachment/468250.pdf#page=26",
+    "answer_url": "https://www.pref.gifu.lg.jp/uploaded/attachment/468252.pdf"
+  },
+  "original": {
+    "prompt": "歯や口中に用いる薬に関する記述のうち、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "歯痛薬は、歯の齲蝕（むし歯）による歯痛を応急的に鎮めることを目的とする一般用医薬品であり、歯の齲蝕が修復されることはない。"
+      },
+      {
+        "label_official": "2",
+        "text": "歯槽膿漏薬は、患部局所に適用する外用薬のほか、内服で用いるものもある。内服薬は、抗炎症成分、ビタミン成分等が配合されたもので、外用薬と併せて用いると効果的である。"
+      },
+      {
+        "label_official": "3",
+        "text": "歯槽膿漏薬には、歯周組織の血行を促す効果を期待して、カルバゾクロムが配合されている場合がある。"
+      },
+      {
+        "label_official": "4",
+        "text": "茵蔯蒿湯は、体力中等度以上で口渇があり、尿量少なく、便秘するものの口内炎に適すとされるが、体の虚弱な人（体力の衰えている人、体の弱い人）、胃腸が弱く下痢しやすい人では、激しい腹痛を伴う下痢等の副作用が現れやすい。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "歯や口中に用いる薬について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q51.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問51。歯や口中に用いる薬。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q51.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "歯や口中に用いる薬に関する記述のうち、誤っているものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q51.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。歯痛薬は、歯の齲蝕、むし歯、による歯痛を応急的に鎮めることを目的とする一般用医薬品であり、歯の齲蝕が修復されることはない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q51.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。歯槽膿漏薬は、患部局所に適用する外用薬のほか、内服で用いるものもある。内服薬は、抗炎症成分、ビタミン成分等が配合されたもので、外用薬と併せて用いると効果的である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q51.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。歯槽膿漏薬には、歯周組織の血行を促す効果を期待して、カルバゾクロムが配合されている場合がある。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q51.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。茵蔯蒿湯は、体力中等度以上で口渇があり、尿量少なく、便秘するものの口内炎に適すとされるが、体の虚弱な人、体力の衰えている人、体の弱い人、胃腸が弱く下痢しやすい人では、激しい腹痛を伴う下痢等の副作用が現れやすい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q51.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "歯や口中に用いる薬について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q51.08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。歯槽膿漏薬には、歯周組織の血行を促す効果を期待して、カルバゾクロムが配合されている場合がある。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q51.09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "副作用は、薬を使う目的とは別に起こる好ましくない反応です。口渇は、口が渇くことです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q51.10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、歯槽膿漏薬には、歯周組織の血行を促す効果を期待して、カルバゾクロムが配合されている場合があるという内容でした。カルバゾクロムは毛細血管を強くし、出血を抑える目的で配合される。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q51.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、歯痛薬は、歯の齲蝕、むし歯、による歯痛を応急的に鎮めることを目的とする一般用医薬品であり、歯の齲蝕が修復されることはないという内容でした。歯痛薬は歯痛を一時的に和らげるもので、齲蝕の修復には歯科治療が必要です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q51.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、歯槽膿漏薬は、患部局所に適用する外用薬のほか、内服で用いるものもあるという内容でした。歯槽膿漏薬には外用と内服の両方があり、併用が効果的な場合もある。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q51.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、茵蔯蒿湯は、体力中等度以上で口渇があり、尿量少なく、便秘するものの口内炎に適すとされるが、体の虚弱な人、体力の衰えている人、体の弱い人、胃腸が弱く下痢しやすい人では、激しい腹痛を伴う下痢等の副作用が現れやすいという内容でした。口渇や尿量減少、便秘を伴う口内炎に茵蔯蒿湯を使う場合、体が弱い人や下痢しやすい人では副作用に注意します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q51.14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "カルバゾクロムは毛細血管を強くし、出血を抑える目的で配合される。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "歯痛薬は、歯の齲蝕（むし歯）による歯痛を応急的に鎮めることを目的とする一般用医薬品であり、歯の齲蝕が修復されることはない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q51.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "歯槽膿漏薬は、患部局所に適用する外用薬のほか、内服で用いるものもある。内服薬は、抗炎症成分、ビタミン成分等が配合されたもので、外用薬と併せて用いると効果的である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q51.12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "歯槽膿漏薬には、歯周組織の血行を促す効果を期待して、カルバゾクロムが配合されている場合がある。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q51.10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "茵蔯蒿湯は、体力中等度以上で口渇があり、尿量少なく、便秘するものの口内炎に適すとされるが、体の虚弱な人（体力の衰えている人、体の弱い人）、胃腸が弱く下痢しやすい人では、激しい腹痛を伴う下痢等の副作用が現れやすい。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q51.13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(",
+      "meaning": "括弧の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "括弧の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "、、",
+      "meaning": "並列や点線の区切り",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q51.10",
+        "q51.11",
+        "q51.12",
+        "q51.13",
+        "q51.14"
+      ],
+      "kind": "compare",
+      "title": "歯や口中に用いる薬",
+      "rows": [
+        [
+          "3番",
+          "カルバゾクロムは毛細血管を強くし、出血を抑える目的で配合される"
+        ],
+        [
+          "1番",
+          "歯痛薬は歯痛を一時的に和らげるもので、齲蝕の修復には歯科治療が必要です"
+        ],
+        [
+          "2番",
+          "歯槽膿漏薬には外用と内服の両方があり、併用が効果的な場合もある"
+        ],
+        [
+          "4番",
+          "口渇や尿量減少、便秘を伴う口内炎に茵蔯蒿湯を使う場合"
+        ]
+      ],
+      "active": {
+        "q51.10": 0,
+        "q51.11": 1,
+        "q51.12": 2,
+        "q51.13": 3
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "歯や口中に用いる薬の解説の参照資料",
+      "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    }
+  ]
+}

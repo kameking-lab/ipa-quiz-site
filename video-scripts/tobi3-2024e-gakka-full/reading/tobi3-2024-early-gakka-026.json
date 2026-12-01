@@ -1,0 +1,173 @@
+{
+  "question_id": "tobi3-2024-early-gakka-026",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-1-D20-%E3%81%A8%E3%81%B3%EF%BC%88%E3%81%A8%E3%81%B3%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-1-D20-%E3%81%A8%E3%81%B3%EF%BC%88%E3%81%A8%E3%81%B3%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "建築基準法関係法令によれば、工事現場の周囲に設ける仮囲いの高さは、地盤面から1.0m以上としなければならない。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "建築基準法と工事現場の周囲に設ける仮囲いの高さについて、この記述は正しいですか、誤りですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q26.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問26。工事現場の周囲に設ける仮囲いの高さ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q26.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築基準法関係法令によれば、工事現場の周囲に設ける仮囲いの高さは、地盤面から1点0メートル以上としなければならない。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q26.03",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q26.04",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q26.05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築基準法と工事現場の周囲に設ける仮囲いの高さについて、この記述は正しいですか、誤りですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q26.06",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ、誤りです。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q26.07",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "記述のポイントは、建築基準法関係法令によれば、工事現場の周囲に設ける仮囲いの高さは、地盤面から1点0メートル以上としなければならないという内容でした。仮囲いの高さは、地盤面から1点8メートル以上とするのが基準です。設問の1点0メートル以上では、この基準に届きません。高さは地盤面から測る点も併せて確認します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q26.08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "高さは地盤面から測る点も併せて確認します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "建築基準法関係法令によれば、工事現場の周囲に設ける仮囲いの高さは、地盤面から1.0m以上としなければならない。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q26.07"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "建築基準法関係法令によれば、工事現場の周囲に設ける仮囲いの高さは、地盤面から1.0m以上としなければならない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q26.07"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m",
+      "meaning": "数値の単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "1.",
+      "meaning": "小数点または小数点を含む番号",
+      "reading": "1点"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q26.07",
+        "q26.08"
+      ],
+      "kind": "compare",
+      "title": "工事現場の周囲に設ける仮囲いの高さ",
+      "rows": [
+        [
+          "記述は誤り",
+          "仮囲いの高さは、地盤面から1.8m以上とするのが基準です"
+        ]
+      ],
+      "active": {
+        "q26.07": 0
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "工事現場の周囲に設ける仮囲いの高さの解説の参照資料",
+      "source": "https://www.kentei.javada.or.jp/pdf/R06-2-B42-%E5%BB%BA%E7%AF%89%E5%A4%A7%E5%B7%A5%EF%BC%88%E5%A4%A7%E5%B7%A5%E5%B7%A5%E4%BA%8B%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3"
+    }
+  ]
+}

@@ -1,0 +1,224 @@
+{
+  "question_id": "tsukanshi-2023-annual-tsukan-practical-q9",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.customs.go.jp/tsukanshi/57_shiken/20231002tukanshi03.pdf",
+    "answer_url": "https://www.customs.go.jp/tsukanshi/57_shiken/57shiken_seikai.pdf",
+    "law_reference_date": "2023-10-01"
+  },
+  "original": {
+    "prompt": "税関長の承認を受けて保税蔵置場に置かれた外国貨物であって、課税価格が6,944,911円のものを、下表の経緯で輸入する場合に、当該外国貨物について納付すべき関税の額を計算し、その額をマークしなさい。なお、当該外国貨物に適用される関税率は、経済連携協定Aに規定するものとし、同協定の規定により令和5年4月1日に下表のとおり変更されるものとする。\n\n| 輸入（納税）申告の日 | 輸入の許可前における貨物の引取りの承認の申請の日 | 輸入の許可前における貨物の引取りの承認の日 | 輸入の許可の日 |\n| --- | --- | --- | --- |\n| 令和5年3月29日 | 令和5年3月30日 | 令和5年4月3日 | 令和5年4月10日 |\n\n| 経済連携協定Aの関税率 | 令和5年3月31日以前 | 令和5年4月1日以後 |\n| --- | --- | --- |\n| 税率 | 7.5％ | 3.8％ |",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "0263800"
+  },
+  "ask": {
+    "text": "税率変更と関税額について、求める金額はいくらですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q9.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。税率変更と関税額。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "税関長の承認を受けて保税蔵置場に置かれた外国貨物であって、課税価格が6944911円のものを、下表の経緯で輸入する場合に、当該外国貨物について納付すべき関税の額を計算し、その額をマークしなさい。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q9.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "なお、当該外国貨物に適用される関税率は、経済連携協定エーに規定するものとし、同協定の規定により令和5年4月1日に下表のとおり変更されるものとする。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q9.04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "輸入、納税、申告の日、令和5年3月29日。輸入の許可前における貨物の引取りの承認の申請の日、令和5年3月30日。輸入の許可前における貨物の引取りの承認の日、令和5年4月3日。輸入の許可の日、令和5年4月10日。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q9.05",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "経済連携協定エーの関税率、税率。令和5年3月31日以前、7点5パーセント。令和5年4月1日以後、3点8パーセント。",
+      "transform_codes": [
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q9.06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "税率変更と関税額について、求める金額はいくらですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.07",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "正解は263800円です。解答欄は左から、ゼロ、2、6、3、8、ゼロ、ゼロです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.08",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "輸入の許可は、税関が貨物を国内に引き取れるよう認めることです。保税蔵置場は、輸入手続が済んでいない外国貨物などを置ける場所です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "計算に使う条件を確認します。課税価格は6944911円です。輸入申告は3月29日、引取りの承認は4月3日。税率は4月1日に切り替わります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.10",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "関税法第5条第2号により、保税蔵置場に置かれ、輸入申告から許可前引取承認までの間に適用法令が変わった貨物には、承認日の税率を用います。4月3日の税率は3点8パーセントで、6944000円かける3点8パーセントイコール263872円の百円未満を切り捨てて263800円です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "計算結果は、263800円です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "symbols": [
+    {
+      "literal": ",",
+      "meaning": "桁区切り",
+      "reading": ""
+    },
+    {
+      "literal": "A",
+      "meaning": "英字、略語または変数の読み",
+      "reading": "エー"
+    },
+    {
+      "literal": "(",
+      "meaning": "括弧の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "括弧の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "%",
+      "meaning": "百分率",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "7.",
+      "meaning": "小数点または小数点を含む番号",
+      "reading": "7点"
+    },
+    {
+      "literal": "3.",
+      "meaning": "小数点または小数点を含む番号",
+      "reading": "3点"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "かける"
+    },
+    {
+      "literal": "=",
+      "meaning": "等式",
+      "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q9.09",
+        "q9.10",
+        "q9.11"
+      ],
+      "kind": "calc",
+      "title": "税率変更と関税額",
+      "rows": [
+        [
+          "適用税率",
+          "承認日の3.8%"
+        ],
+        [
+          "税額",
+          "6,944,000円 × 3.8% = 263,872円"
+        ],
+        [
+          "100円未満切捨て",
+          "263,800円"
+        ]
+      ],
+      "pinned_numbers": [
+        "課税価格6,944,911円",
+        "申告3月29日",
+        "変更4月1日",
+        "承認4月3日"
+      ],
+      "progressive": true
+    }
+  ]
+}

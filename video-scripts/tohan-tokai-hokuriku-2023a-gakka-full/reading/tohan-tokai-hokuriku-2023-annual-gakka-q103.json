@@ -1,0 +1,284 @@
+{
+  "question_id": "tohan-tokai-hokuriku-2023-annual-gakka-q103",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/025/394/2023kouhan.pdf#page=23",
+    "answer_url": "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/025/394/2023seitou.pdf"
+  },
+  "original": {
+    "prompt": "一般用医薬品の添付文書の「使用上の注意」の「してはいけないこと」の項目に関する記述のうち、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "守らないと症状が悪化する事項、副作用又は事故等が起こりやすくなる事項について記載されている。"
+      },
+      {
+        "label_official": "2",
+        "text": "「次の人は使用（服用）しないこと」は、生活者が自らの判断で認識できる必要はないため、重篤な副作用を生じる危険性が特に高く、使用を避けるべき人について専門家向けに記載されている。"
+      },
+      {
+        "label_official": "3",
+        "text": "「次の部位には使用しないこと」には、局所に適用する一般用医薬品は、患部の状態によっては症状を悪化させたり、誤った部位に使用すると副作用を生じたりするおそれがあるため、それらに関して、使用を避けるべき患部の状態、適用部位等に分けて、簡潔に記載されている。"
+      },
+      {
+        "label_official": "4",
+        "text": "併用すると作用の増強、副作用等のリスクの増大が予測されるものについて注意を喚起し、使用を避ける等適切な対応を図るため、「本剤を使用（服用）している間は、次の医薬品を使用（服用）しないこと」が記載されている。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "添付文書のしてはいけないことについて、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q103.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問103。添付文書のしてはいけないこと。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q103.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "一般用医薬品の添付文書の「使用上の注意」の「してはいけないこと」の項目に関する記述のうち、誤っているものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q103.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。守らないと症状が悪化する事項、副作用又は事故等が起こりやすくなる事項について記載されている。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q103.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。「次の人は使用、服用、しないこと」は、生活者が自らの判断で認識できる必要はないため、重篤な副作用を生じる危険性が特に高く、使用を避けるべき人について専門家向けに記載されている。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q103.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。「次の部位には使用しないこと」には、局所に適用する一般用医薬品は、患部の状態によっては症状を悪化させたり、誤った部位に使用すると副作用を生じたりするおそれがあるため、それらに関して、使用を避けるべき患部の状態、適用部位等に分けて、簡潔に記載されている。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q103.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。併用すると作用の増強、副作用等のリスクの増大が予測されるものについて注意を喚起し、使用を避ける等適切な対応を図るため、「本剤を使用、服用、している間は、次の医薬品を使用、服用、しないこと」が記載されている。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q103.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "添付文書のしてはいけないことについて、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q103.08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。「次の人は使用、服用、しないこと」は、生活者が自らの判断で認識できる必要はないため、重篤な副作用を生じる危険性が特に高く、使用を避けるべき人について専門家向けに記載されている。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q103.09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "添付文書は、薬の効能や使い方、注意点をまとめた文書です。副作用は、薬を使う目的とは別に起こる好ましくない反応です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q103.10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「次の人は使用、服用、しないこと」は、生活者が自らの判断で認識できる必要はないため、重篤な副作用を生じる危険性が特に高く、使用を避けるべき人について専門家向けに記載されているという内容でした。使用を避けるべき人は、購入者や使用者自身が該当するか判断できるように記載される。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q103.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、守らないと症状が悪化する事項、副作用又は事故等が起こりやすくなる事項について記載されているという内容でした。守らないと症状悪化や事故などにつながる事項は「してはいけないこと」に記載される。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q103.12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「「次の部位には使用しないこと」には、局所に適用する一般用医薬品は、患部の状態によっては症状を悪化させたり」の部分という内容でした。誤った患部や部位への外用は症状の悪化や副作用につながるため、避けるべき患部の状態や部位が記載される。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q103.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、併用すると作用の増強、副作用等のリスクの増大が予測されるものについて注意を喚起し、使用を避ける等適切な対応を図るため、「本剤を使用、服用、している間は、次の医薬品を使用、服用、しないこと」が記載されているという内容でした。作用の増強や副作用などが予想される併用を防ぐため、併用を避ける医薬品が添付文書に示される。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q103.14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "使用を避けるべき人は、購入者や使用者自身が該当するか判断できるように記載される。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "守らないと症状が悪化する事項、副作用又は事故等が起こりやすくなる事項について記載されている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q103.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "「次の人は使用（服用）しないこと」は、生活者が自らの判断で認識できる必要はないため、重篤な副作用を生じる危険性が特に高く、使用を避けるべき人について専門家向けに記載されている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q103.10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "「次の部位には使用しないこと」には、局所に適用する一般用医薬品は、患部の状態によっては症状を悪化させたり、誤った部位に使用すると副作用を生じたりするおそれがあるため、それらに関して、使用を避けるべき患部の状態、適用部位等に分けて、簡潔に記載されている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q103.12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "併用すると作用の増強、副作用等のリスクの増大が予測されるものについて注意を喚起し、使用を避ける等適切な対応を図るため、「本剤を使用（服用）している間は、次の医薬品を使用（服用）しないこと」が記載されている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q103.13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(",
+      "meaning": "括弧の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "括弧の区切り",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q103.10",
+        "q103.11",
+        "q103.12",
+        "q103.13",
+        "q103.14"
+      ],
+      "kind": "compare",
+      "title": "添付文書のしてはいけないこと",
+      "rows": [
+        [
+          "2番",
+          "使用を避けるべき人は、購入者や使用者自身が該当するか判断できるように記載される"
+        ],
+        [
+          "1番",
+          "守らないと症状悪化や事故などにつながる事項は「してはいけないこと」に記載される"
+        ],
+        [
+          "3番",
+          "誤った患部や部位への外用は症状の悪化や副作用につながるため"
+        ],
+        [
+          "4番",
+          "作用の増強や副作用などが予想される併用を防ぐため"
+        ]
+      ],
+      "active": {
+        "q103.10": 0,
+        "q103.11": 1,
+        "q103.12": 2,
+        "q103.13": 3
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "添付文書のしてはいけないことの解説の参照資料",
+      "source": "https://www.mhlw.go.jp/content/001149204.pdf"
+    }
+  ]
+}

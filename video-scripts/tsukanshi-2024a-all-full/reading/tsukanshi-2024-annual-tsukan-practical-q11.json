@@ -1,0 +1,388 @@
+{
+  "question_id": "tsukanshi-2024-annual-tsukan-practical-q11",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.customs.go.jp/tsukanshi/58_shiken/20241006tukanshi03.pdf",
+    "answer_url": "https://www.customs.go.jp/tsukanshi/58_shiken/58shiken_seikai.pdf",
+    "law_reference_date": "2024-10-06"
+  },
+  "original": {
+    "prompt": "次の取引内容に係る輸入貨物の課税価格を計算し、その額をマークしなさい。\n\n１本邦の輸入者Ｍ（買手）は、Ａ国の輸出者Ｘ（売手）との間において、三輪車200台に係る売買契約を締結し、当該売買契約により当該三輪車200台のうち150台については本邦に輸入し、残り50台についてはＡ国から直接Ｂ国に輸出する。\n２当該売買契約には、次の事項が定められている。\nイ単価（ＣＩＦ価格）・・・・10,000円/台\nロ一契約当たりの購入数量に応じて、次の表のとおり値引きが与えられる旨\n\n| 購入（契約）数量 | 値引き率 | 値引き後の単価 |\n| --- | --- | --- |\n| 11台～50台 | 1％ | 9,900円/台 |\n| 51台～150台 | 5％ | 9,500円/台 |\n| 151台以上 | 10％ | 9,000円/台 |\n\nハ購入（契約）数量・・・・200台\nニ    Ｘは、当該輸入貨物が当該売買契約に定める品質に合致しているかを確認するため、出荷前に自己のために検査を行っている。Ｍは、当該検査に要する費用として、上記の単価とは別に、2,000円/台をＸに支払う。\n３    Ｍは、当該売買契約に係る本邦への輸入取引の成立のための仲介業務（買付業務を含まない。）について、Ａ国所在の仲介者Ｙに、当該業務の対価として80,000円の手数料を支払う。\n４過去の取引に関してＸがＭに対して支払うことになっていた損害賠償金200,000円について、当該三輪車の輸入に係る価格と相殺するため、ＭはＸに、当該損害賠償金の額を控除した残額を支払うこととする。\n５    Ｍ、Ｘ及びＹの間には、それぞれ特殊関係はない。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "1730000"
+  },
+  "ask": {
+    "text": "契約数量と割引単価について、求める金額はいくらですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q11.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。契約数量と割引単価。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の取引内容に係る輸入貨物の課税価格を計算し、その額をマークしなさい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q11.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "条件1。本邦の輸入者エム、買手、は、エー国の輸出者エックス、売手、との間において、三輪車200台に係る売買契約を締結し、当該売買契約により当該三輪車200台のうち150台については本邦に輸入し、残り50台についてはエー国から直接ビー国に輸出する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q11.04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "条件2。当該売買契約には、次の事項が定められている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q11.05",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "イ単価、シーアイエフ価格、10000円、台あたり。",
+      "transform_codes": [
+        "number_unit",
+        "label",
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q11.06",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ロ一契約当たりの購入数量に応じて、次の表のとおり値引きが与えられる旨。",
+      "transform_codes": [],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q11.07",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "購入、契約、数量、11台から50台。値引き率、1パーセント。値引き後の単価、9900円、台あたり。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q11.08",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "購入、契約、数量、51台から150台。値引き率、5パーセント。値引き後の単価、9500円、台あたり。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q11.09",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "購入、契約、数量、151台以上。値引き率、10パーセント。値引き後の単価、9000円、台あたり。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q11.10",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ハ購入、契約、数量、200台。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q11.11",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ニ、エックスは、当該輸入貨物が当該売買契約に定める品質に合致しているかを確認するため、出荷前に自己のために検査を行っている。エムは、当該検査に要する費用として、上記の単価とは別に、2000円、台をエックスに支払う。",
+      "transform_codes": [
+        "number_unit",
+        "label",
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q11.12",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "3、エムは、当該売買契約に係る本邦への輸入取引の成立のための仲介業務、買付業務を含まない。について、エー国所在の仲介者ワイに、当該業務の対価として80000円の手数料を支払う。",
+      "transform_codes": [
+        "number_unit",
+        "label",
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q11.13",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "4過去の取引に関してエックスがエムに対して支払うことになっていた損害賠償金200000円について、当該三輪車の輸入に係る価格と相殺するため、エムはエックスに、当該損害賠償金の額を控除した残額を支払うこととする。",
+      "transform_codes": [
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q11.14",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "5、エム、エックス及びワイの間には、それぞれ特殊関係はない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q11.15",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "契約数量と割引単価について、求める金額はいくらですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.16",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "正解は1730000円です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.17",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "課税価格は、関税を計算する土台になる貨物の価格です。値引きは、元の代金から一定の金額を差し引くことです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.18",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "計算に使う条件を確認します。契約は200台で、日本向けは150台です。値引き前の単価は10000円です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.19",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "値引きは一契約200台で判定するため、シーアイエフ単価は9000円です。日本向け150台について売手のための検査料2000円を単価に足し、仲介料80000円を加算します。過去取引の損害賠償金の相殺は値引きとして控除せず、150台かける11000円プラス80000円イコール1730000円です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.20",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "計算結果は、1730000円です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "symbols": [
+    {
+      "literal": "M",
+      "meaning": "英字、略語または変数の読み",
+      "reading": "エム"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字、略語または変数の読み",
+      "reading": "エー"
+    },
+    {
+      "literal": "X",
+      "meaning": "英字、略語または変数の読み",
+      "reading": "エックス"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字、略語または変数の読み",
+      "reading": "ビー"
+    },
+    {
+      "literal": "1",
+      "meaning": "条項や条件の番号",
+      "reading": "条件1。"
+    },
+    {
+      "literal": "(",
+      "meaning": "括弧の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "括弧の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "2",
+      "meaning": "条項や条件の番号",
+      "reading": "条件2。"
+    },
+    {
+      "literal": "/台",
+      "meaning": "分母の単位",
+      "reading": "、台あたり"
+    },
+    {
+      "literal": ",",
+      "meaning": "桁区切り",
+      "reading": ""
+    },
+    {
+      "literal": "CIF",
+      "meaning": "英字、略語または変数の読み",
+      "reading": "シーアイエフ"
+    },
+    {
+      "literal": "・",
+      "meaning": "引用・区切り・範囲などの書式",
+      "reading": "、"
+    },
+    {
+      "literal": "、、、、、",
+      "meaning": "並列や点線の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "%",
+      "meaning": "百分率",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "~",
+      "meaning": "引用・区切り・範囲などの書式",
+      "reading": "から"
+    },
+    {
+      "literal": "、、、、",
+      "meaning": "並列や点線の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "/",
+      "meaning": "引用・区切り・範囲などの書式",
+      "reading": "、"
+    },
+    {
+      "literal": "Y",
+      "meaning": "英字、略語または変数の読み",
+      "reading": "ワイ"
+    },
+    {
+      "literal": "+",
+      "meaning": "正の符号または加算",
+      "reading": "プラス"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "かける"
+    },
+    {
+      "literal": "=",
+      "meaning": "等式",
+      "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q11.18",
+        "q11.19",
+        "q11.20"
+      ],
+      "kind": "calc",
+      "title": "契約数量と割引単価",
+      "rows": [
+        [
+          "検査料込み単価",
+          "9,000円 + 2,000円 = 11,000円"
+        ],
+        [
+          "課税価格",
+          "150台 × 11,000円 + 80,000円 = 1,730,000円"
+        ]
+      ],
+      "pinned_numbers": [
+        "契約200台",
+        "日本向け150台",
+        "値引き前10,000円/台",
+        "検査料2,000円/台"
+      ],
+      "progressive": true
+    }
+  ]
+}
