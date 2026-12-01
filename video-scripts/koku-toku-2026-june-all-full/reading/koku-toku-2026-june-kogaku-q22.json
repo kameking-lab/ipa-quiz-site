@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番、エーエルティーの位置です。",
+      "say": "正解は1番。高度情報を送るときはエーエルティーです。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "エーエルティーの位置では、高度情報を含む応答を送ることができます。",
+      "say": "1番はエーエルティーでした。トランスポンダは、地上からの質問信号を受け取って、航空機の情報を返す装置です。この機種で高度情報も送る設定はエーエルティーです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。エスティービーワイは待機状態であり、通常の質問信号に対して高度情報を送信する運用位置ではない。",
+      "say": "2番はエスティービーワイでした。これはスタンバイ、つまり待機です。通常の運用で高度を返す設定ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。オーエヌではトランスポンダの通常応答は行えるが、高度情報を送信する設定として図が求める位置はエーエルティーである。",
+      "say": "3番はオンでした。この機種では通常の応答はできますが、高度も送るにはエーエルティーを選びます。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。ティーイーエスティーは装置の試験に用いる位置であり、高度情報を運用送信する位置ではない。",
+      "say": "4番はテストでした。装置が働くかを点検する位置で、高度情報を送る運用の位置ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -174,7 +174,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "高度情報を含む応答を送るには、高度の送信を選ぶ位置に合わせます。",
+      "say": "この機種のエーエルティーは、通常の応答に加えて航空機の高度を送る位置です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "「ON」の位置",
       "error_span": "「ON」の位置",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -209,7 +209,7 @@
       "verdict": "incorrect",
       "judgement_span": "「TEST」の位置",
       "error_span": "「TEST」の位置",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     }
   ],
@@ -246,6 +246,37 @@
       "literal": "TEST",
       "meaning": "原文の記号または識別子",
       "reading": "ティーイーエスティー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "高度を送るつまみの位置",
+      "rows": [
+        [
+          "ALT",
+          "高度情報も送る"
+        ],
+        [
+          "STBY",
+          "待機する"
+        ],
+        [
+          "ON",
+          "通常の応答を行う"
+        ],
+        [
+          "TEST",
+          "装置を点検する"
+        ]
+      ],
+      "caption": "この機種ではALTで高度を送る"
     }
   ]
 }

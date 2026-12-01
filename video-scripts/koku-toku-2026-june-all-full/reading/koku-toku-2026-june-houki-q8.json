@@ -112,7 +112,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番、3回以下です。",
+      "say": "正解は1番。自局の呼出符号や呼出名称は3回以下です。",
       "transform_codes": [
         "label"
       ],
@@ -122,7 +122,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "航空移動業務の無線電話通信における通常の呼出しでは、相手局の呼出符号又は呼出名称に続き、自局の呼出符号又は呼出名称も、3回以下、送信する形式であるため正しい。",
+      "say": "1番は3回以下でした。呼出符号や呼出名称は、どの局かを分かるようにする名前です。相手局を示した後で自局を示します。どちらも、3回を超えないようにします。",
       "transform_codes": [
         "format"
       ],
@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。自局の識別事項を2回以下に限定する形式ではなく、設問の通常呼出しに定められた送信回数と一致しない。",
+      "say": "2番は2回以下でした。2回で呼ぶことはできますが、選ぶべき上限は3回です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。2回、という固定回数ではない。通信状態に応じて所定の上限内で送信できる形式であり、この選択肢は回数と表現の双方が一致しない。",
+      "say": "3番は2回でした。必ず2回と決める規定ではなく、3回以下と上限を決める規定です。",
       "transform_codes": [
         "format"
       ],
@@ -150,7 +150,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。自局の呼出符号又は呼出名称を常に1回だけ送信する規定ではないため、空欄には適合しない。",
+      "say": "4番は1回でした。1回でも上限には収まりますが、1回に限られてはいません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -158,7 +158,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "航空移動業務の無線電話通信における通常の呼出しでは、相手局の呼出符号又は呼出名称に続き、自局の呼出符号又は呼出名称も、3回以下、送信する形式であるため正しい。",
+      "say": "航空移動業務の無線電話で呼び出すときは、相手局の名前も自局の名前も、それぞれ3回を上限とします。",
       "transform_codes": [
         "format"
       ],
@@ -179,7 +179,7 @@
       "verdict": "incorrect",
       "judgement_span": "２回以下",
       "error_span": "２回以下",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "２回",
       "error_span": "２回",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -195,8 +195,29 @@
       "verdict": "incorrect",
       "judgement_span": "１回",
       "error_span": "１回",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s11"
+      ],
+      "kind": "table",
+      "title": "航空無線電話で呼び出す順番",
+      "rows": [
+        [
+          "先に相手局",
+          "呼出符号または名称を3回以下"
+        ],
+        [
+          "次に自局",
+          "呼出符号または名称を3回以下"
+        ]
+      ],
+      "caption": "必ず3回ではなく、3回が上限"
     }
   ]
 }

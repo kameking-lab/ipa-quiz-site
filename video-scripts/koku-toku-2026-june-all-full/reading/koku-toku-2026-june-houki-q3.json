@@ -110,7 +110,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番、10日です。",
+      "say": "正解は1番。古い免許証を見つけた日から10日以内です。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "無線従事者規則第51条第1項により、再交付後に失った免許証を発見した場合も10日以内の返納が必要である。設問の起算点は発見日である。",
+      "say": "1番は10日でした。再交付は、失くした免許証の代わりを発行してもらうことです。後で古い免許証を見つけたら、発見の日から10日以内に総務大臣に返します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。公式正答は1であり、14日は当該返納手続の所定期限ではない。別手続の期限との混同に注意が必要である。",
+      "say": "2番は14日でした。2週間後まで待つと、発見の日から数えて10日を過ぎます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。公式正答は1であり、30日は再発見した旧免許証の返納期限としては長く、所定日数ではない。",
+      "say": "3番は30日でした。発見してから30日まで返納を待てる決まりではありません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。公式正答は1であり、7日は当該返納手続の所定期限ではない。",
+      "say": "4番は7日でした。7日目の返納は間に合いますが、法令が定める期限は10日以内です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -152,7 +152,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "設問の起算点は発見日である。",
+      "say": "再交付後に見つかった古い免許証は、発見日を起点にして返納の期限を数えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -171,7 +171,7 @@
       "verdict": "incorrect",
       "judgement_span": "１４日",
       "error_span": "１４日",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -179,7 +179,7 @@
       "verdict": "incorrect",
       "judgement_span": "３０日",
       "error_span": "３０日",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -189,6 +189,28 @@
       "error_span": "７日",
       "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "timeline",
+      "title": "再交付後の免許証の返納",
+      "rows": [
+        [
+          "再交付",
+          "代わりの免許証を受け取る"
+        ],
+        [
+          "古い免許証を発見",
+          "期限の起点"
+        ],
+        [
+          "発見の日から10日以内",
+          "総務大臣へ返納"
+        ]
+      ],
+      "caption": "返すのは見つかった古い免許証"
     }
   ]
 }

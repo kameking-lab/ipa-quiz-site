@@ -111,7 +111,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番、3点0ボルトです。",
+      "say": "正解は4番。負荷の両端の電圧は3.0ボルトです。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "消費電力は電圧かける電流です。電圧を求めるには電力を電流で割ります。15ワットを5アンペアで割ると3点0ボルトです。",
+      "say": "4番は3.0ボルトでした。条件は、抵抗で使う電力が15ワット、そこを流れる電流が5アンペアです。電力は電圧と電流を掛けた値です。そこで、15ワットを5アンペアで割ると、3.0ボルトになります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -129,7 +129,7 @@
       "id": "s10",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "抵抗負荷の電圧は、消費電力を電流で割って求めます。",
+      "say": "電力は電圧と電流を掛けた値なので、電圧を出すには電力を電流で割ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -188,6 +188,29 @@
       "literal": ".",
       "meaning": "数値または単位",
       "reading": "点"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "calc",
+      "title": "抵抗の両端にかかる電圧",
+      "rows": [
+        [
+          "関係",
+          "電力 ＝ 電圧 × 電流"
+        ],
+        [
+          "電圧",
+          "15 W ÷ 5 A ＝ 3.0 V"
+        ]
+      ],
+      "caption": "電力を電流で割ると電圧になる",
+      "pinned_numbers": [
+        "電力 15 W",
+        "電流 5 A"
+      ],
+      "progressive": true
     }
   ]
 }
