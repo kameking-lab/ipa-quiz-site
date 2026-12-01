@@ -181,7 +181,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。ビーとシーの記述です。",
+      "say": "正解は3番。必要な衛星数のビーと、2周波で減らせる誤差のシーが間違っています。",
       "transform_codes": [
         "label"
       ],
@@ -191,7 +191,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エーの準天頂衛星は、ジーピーエス衛星と同等に扱えます。ビーについて、10キロメートル以上のスタティック観測でグロナスも併用する場合は6衛星以上が必要です。シーについて、二周波の観測で軽減するのは、電離層による伝搬遅延です。ディーの通り、衛星の軌道情報は放送暦を標準とします。イーの通り、ピーシーブイ補正により、異機種アンテナ間の観測精度を改善できます。",
+      "say": "ビーは、10キロメートル以上の静止観測で、グロナスも併用するときに5衛星以上としています。ここで必要なのは6衛星以上です。シーは、2周波で対流圏の遅れを減らせるとしています。2種類の周波数で遅れ方が異なる電離層の影響を減らす方法です。地表に近い対流圏の遅れは、同じ方法では求められません。エーの準天頂衛星は、ジーピーエス衛星と同等に扱うことができます。ディーの放送暦は、衛星が送信する軌道の情報です。イーの補正は、型の異なるアンテナが信号を受ける点の違いを考慮し、測量の誤差を減らします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -201,7 +201,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "二周波で軽減するのは電離層による遅延で、そのまま対流圏の遅延を取り除くことはできません。",
+      "say": "2周波の観測で軽減できるのは、周波数によって遅れ方が変わる電離層の影響です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -213,7 +213,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "a",
-      "error_span": "a",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -221,7 +221,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "b",
-      "error_span": "b",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -229,7 +229,7 @@
       "choice_label": "3",
       "verdict": "correct",
       "judgement_span": "b、c",
-      "error_span": "b、c",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -237,7 +237,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "c、d",
-      "error_span": "c、d",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -245,7 +245,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "d、e",
-      "error_span": "d、e",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -321,6 +321,33 @@
     {
       "claim": "エーの準天頂衛星は、ジーピーエス衛星と同等に扱えます。ビーについて、10キロメートル以上のスタティック観測でグロナスも併用する場合は6衛星以上が必要です。シーについて、二周波の観測で軽減するのは、電離層による伝搬遅延です。ディーの通り、衛星の軌道情報は放送暦を標準とします。イーの通り、ピーシーブイ補正により、異機種アンテナ間の観測精度を改善できます。",
       "source": "https://www.gsi.go.jp/common/000258734.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "衛星測量で確認する条件と誤差",
+      "rows": [
+        [
+          "10 km以上の静止観測でGLONASSも併用",
+          "6衛星以上"
+        ],
+        [
+          "電離層の遅れ",
+          "2周波の観測で軽減"
+        ],
+        [
+          "衛星の軌道",
+          "放送暦を標準"
+        ],
+        [
+          "アンテナの特性差",
+          "PCV補正"
+        ]
+      ],
+      "progressive": true,
+      "caption": "電離層と対流圏の遅れを区別"
     }
   ]
 }

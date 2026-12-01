@@ -162,7 +162,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。48パーセントです。",
+      "say": "正解は2番。隣の撮影コースとの重複度は、最大48パーセントです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -173,7 +173,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "基準面での地上画素寸法20センチメートルを、撮像面の素子寸法10マイクロメートルで割り、画面距離10センチメートルを掛けると、基準面からの撮影高度は2000メートルです。標高700メートルの地点では対地高度が1600メートルになり、撮影幅が最も狭くなります。この地点で重複が35パーセントなら、コース間隔はそこでの撮影幅の65パーセントです。",
+      "say": "2番の48パーセントを求めます。条件は、土地が標高300から700メートル、最小の重複が35パーセントです。カメラの画面距離は10センチ、センサーの画素は10マイクロメートルです。標高300メートルで、地上の画素は20センチです。地上の画素はセンサーの2万倍なので、対地高度は画面距離の2万倍、2,000メートルです。標高700メートルでは地面が400メートル高く、対地高度は1,600メートルです。撮影範囲の幅は高さに比例し、この場所の幅は低い場所の0.8倍です。高い場所で重複が35パーセントなら、コースの間隔は撮影幅の65パーセントです。コースの間隔は変わらないので、低い場所の幅に対しては0.65掛ける0.8で52パーセントです。重なるのは残りの48パーセントです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "標高300メートルの基準面では、撮影幅のうち重複しない割合が52パーセントになり、重複度は48パーセントです。",
+      "say": "地面が低いほど同じコース間隔でも撮影幅が広がり、隣の写真と重なる割合が増えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -195,7 +195,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "44%",
-      "error_span": "44%",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -211,7 +211,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "52%",
-      "error_span": "52%",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -219,7 +219,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "56%",
-      "error_span": "56%",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -227,7 +227,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "58%",
-      "error_span": "58%",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -268,6 +268,51 @@
     {
       "claim": "基準面での地上画素寸法20センチメートルを、撮像面の素子寸法10マイクロメートルで割り、画面距離10センチメートルを掛けると、基準面からの撮影高度は2000メートルです。標高700メートルの地点では対地高度が1600メートルになり、撮影幅が最も狭くなります。この地点で重複が35パーセントなら、コース間隔はそこでの撮影幅の65パーセントです。",
       "source": "https://www.gsi.go.jp/common/000278970.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "航空写真の最大重複度",
+      "rows": [
+        [
+          "基準面からの撮影高度",
+          "0.1 m × (0.2 m ÷ 10 µm) ＝ 2,000 m"
+        ],
+        [
+          "標高700 mでの撮影幅の比",
+          "1,600 ÷ 2,000 ＝ 0.8"
+        ],
+        [
+          "低い場所で重ならない割合",
+          "65％ × 0.8 ＝ 52％"
+        ],
+        [
+          "最大の重複度",
+          "100％ − 52％ ＝ 48％"
+        ]
+      ],
+      "progressive": true,
+      "caption": "地面が低いほど撮影幅が広い",
+      "pinned_numbers": [
+        [
+          "土地の標高",
+          "300〜700 m、基準面300 m"
+        ],
+        [
+          "画面距離",
+          "10 cm"
+        ],
+        [
+          "地上画素・素子寸法",
+          "20 cm、10 µm"
+        ],
+        [
+          "最小重複度",
+          "35％"
+        ]
+      ]
     }
   ]
 }

@@ -163,7 +163,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。空欄アは6、空欄イは5方向、空欄ウは100ミリメートル、空欄エは200ミリメートルです。",
+      "say": "正解は5番。6分の1以下、5方向以下、水平100ミリメートル、標高200ミリメートルです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -174,7 +174,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "偏心距離は、測点間距離の6分の1以下を標準とします。対回内の観測方向数は、5方向以下です。",
+      "say": "5番は、器械を置く位置、角を測る方向、新しい点の精度に関する決まりをそろえています。偏心点は、測点そのものに器械を置けないときに使うずらした点です。ずらす距離は測点間距離の6分の1以下を標準とします。対回は、器械を反転させて角度を測るひと組です。その中の観測は5方向以下です。複数の観測を合わせて位置を計算した結果は、標準偏差でばらつきを確認します。新点の目安は、水平方向で100ミリメートル、標高で200ミリメートルです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -184,7 +184,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "厳密網平均計算における新点の標準偏差の許容範囲は、水平位置100ミリメートル、標高200ミリメートルが標準です。",
+      "say": "器械をずらす割合、観測方向数、計算結果の精度は、別々の基準です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -195,32 +195,32 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "6、6方向、100 mm、200 mm",
-      "error_span": "6、6方向、100 mm、200 mm",
+      "judgement_span": "6方向",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "4、5方向、100 mm、100 mm",
-      "error_span": "4、5方向、100 mm、100 mm",
+      "judgement_span": "4、5方向",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "4、6方向、200 mm、100 mm",
-      "error_span": "4、6方向、200 mm、100 mm",
+      "judgement_span": "4、6方向",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "6、6方向、200 mm、200 mm",
-      "error_span": "6、6方向、200 mm、200 mm",
+      "judgement_span": "6方向",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -274,6 +274,33 @@
     {
       "claim": "偏心距離は、測点間距離の6分の1以下を標準とします。対回内の観測方向数は、5方向以下です。",
       "source": "https://www.gsi.go.jp/common/000278970.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "基準点測量で確認する上限",
+      "rows": [
+        [
+          "偏心距離",
+          "測点間距離の1/6以下"
+        ],
+        [
+          "対回内の観測方向",
+          "5方向以下"
+        ],
+        [
+          "新点の水平位置",
+          "標準偏差100 mm"
+        ],
+        [
+          "新点の標高",
+          "標準偏差200 mm"
+        ]
+      ],
+      "progressive": true,
+      "caption": "偏心、方向数、標準偏差を区別"
     }
   ]
 }

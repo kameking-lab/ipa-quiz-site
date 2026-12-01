@@ -160,7 +160,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。空欄アは位相差、イは器械点、後視点法、ウは変えるという組合せです。",
+      "say": "正解は1番。位相差、器械点と後視点を使う方法、器械高を変える、の組み合わせです。",
       "transform_codes": [
         "label",
         "format"
@@ -171,7 +171,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "距離計測は、タイム、オブ、フライト方式又は位相差方式を用います。平面直角座標系では、器械点、後視点法が原則です。",
+      "say": "1番は、レーザで測る方式、点の座標の決め方、繰り返し観測を組み合わせています。アの位相差方式は、送った波と戻った波のずれから距離を求めます。タイム、オブ、フライトは、光が往復する時間で距離を求めます。イの器械点、後視点法では、機械を置く点と方向を合わせる目印を手がかりに、座標をそろえます。ウは、同じ場所で複数回測る場合の器械の高さです。原則として高さを変えて測ります。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -182,7 +182,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "同一箇所から複数回の計測を行うときは、地上レーザスキャナの器械高を変えるのが原則です。",
+      "say": "距離を求める方式と、測った点を共通の座標に結び付ける方法を分けて覚えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -201,32 +201,32 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "結合多角、相似変換法又は後方交会法、変えない",
-      "error_span": "結合多角、相似変換法又は後方交会法、変えない",
+      "judgement_span": "結合多角",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "結合多角、器械点・後視点法、変える",
-      "error_span": "結合多角、器械点・後視点法、変える",
+      "judgement_span": "結合多角",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "位相差、相似変換法又は後方交会法、変えない",
-      "error_span": "位相差、相似変換法又は後方交会法、変えない",
+      "judgement_span": "変えない",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "位相差、相似変換法又は後方交会法、変える",
-      "error_span": "位相差、相似変換法又は後方交会法、変える",
+      "judgement_span": "相似変換法又は後方交会法",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -267,6 +267,29 @@
     {
       "claim": "距離計測は、タイム・オブ・フライト方式又は位相差方式を用います。平面直角座標系では、器械点・後視点法が原則です。",
       "source": "https://www.gsi.go.jp/common/000278970.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "地上レーザ測量の方式と原則",
+      "rows": [
+        [
+          "距離の求め方",
+          "往復時間または位相差"
+        ],
+        [
+          "座標系との対応",
+          "器械点・後視点法が原則"
+        ],
+        [
+          "複数回計測",
+          "器械高を変えるのが原則"
+        ]
+      ],
+      "progressive": true,
+      "caption": "同じ場所から再計測するときは高さを変える"
     }
   ]
 }

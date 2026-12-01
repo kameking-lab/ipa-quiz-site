@@ -174,7 +174,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。空欄アは1秒以下、空欄イは2周波、空欄ウは45度以上、空欄エは標高値です。",
+      "say": "正解は3番。1秒以下、2周波、45度以上、標高値の組み合わせです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -185,7 +185,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ジーエヌエスエスの観測データは1秒以下の間隔で取得し、搬送波位相は2周波で観測できることを標準とします。計測対象への入射角は45度以上が標準です。",
+      "say": "3番は、ドローンの位置とレーザの測定結果を合わせる条件です。アは、衛星観測データを1秒以下の間隔で取るという条件です。イは、搬送波という衛星の信号の位相を2種類の周波数で測れるようにする条件です。ウは、地形などに当たる光の角度を45度以上とする標準です。エは、隣のコースと重なる場所で比べる標高値です。同じ土地を通ったコース同士で高さを比べると、計測結果にずれがあるか分かります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -195,7 +195,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "隣り合うコースの重複部では、コースごとの標高値を比較して点検、調整します。",
+      "say": "機体の位置を捉える条件と、隣のコースで同じ場所の高さを確認する点検を押さえます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -207,16 +207,16 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "30秒以下、2周波、30°以上、標高値",
-      "error_span": "30秒以下、2周波、30°以上、標高値",
+      "judgement_span": "30秒以下",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "30秒以下、1周波、45°以上、数値写真",
-      "error_span": "30秒以下、1周波、45°以上、数値写真",
+      "judgement_span": "1周波",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -231,16 +231,16 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "1秒以下、1周波、30°以上、標高値",
-      "error_span": "1秒以下、1周波、30°以上、標高値",
+      "judgement_span": "30°以上",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "1秒以下、2周波、30°以上、数値写真",
-      "error_span": "1秒以下、2周波、30°以上、数値写真",
+      "judgement_span": "数値写真",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -301,6 +301,33 @@
     {
       "claim": "ジーエヌエスエスの観測データは1秒以下の間隔で取得し、搬送波位相は2周波で観測できることを標準とします。計測対象への入射角は45度以上が標準です。",
       "source": "https://www.gsi.go.jp/common/000278970.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "UAVレーザ測量の観測と点検",
+      "rows": [
+        [
+          "GNSSの間隔",
+          "1秒以下"
+        ],
+        [
+          "搬送波の位相",
+          "2周波で観測"
+        ],
+        [
+          "レーザの入射角",
+          "45°以上が標準"
+        ],
+        [
+          "重複部の点検",
+          "同じ場所の標高値を比較"
+        ]
+      ],
+      "progressive": true,
+      "caption": "隣り合うコースの重複部で標高を比較"
     }
   ]
 }

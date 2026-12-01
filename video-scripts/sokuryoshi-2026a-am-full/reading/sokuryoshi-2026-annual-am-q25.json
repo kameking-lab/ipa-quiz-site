@@ -162,7 +162,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。366メートルです。",
+      "say": "正解は4番。点ピーから点キューまでの道の長さは、約366メートルです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -173,7 +173,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "片側のクロソイド長は、パラメータ150を二乗して半径270で割った約83点三三メートルです。両方の主接線の交角60度を、円周率三点一四二を使ってラジアンに直し、半径270を掛けると約282点七八メートルです。ここから緩和曲線による接線角の分を引いた中央の円弧は、さらに片側クロソイド長を引いた値です。",
+      "say": "4番の条件は、円の半径270メートル、交角60度、クロソイドパラメータ150メートル、円周率3.142です。クロソイドは、道路を直線から円のカーブへ滑らかにつなぐ曲線です。片側の長さは、150を二乗して270で割り、約83.33メートルです。次に、60度全部が半径270メートルの円弧だと仮定します。60度は1周の6分の1なので、円弧は282.78メートルです。両側のつなぎの曲線も向きを変えます。片側の曲がる角度は、その長さを半径の2倍で割った値です。両側で曲がった角度に半径を掛けると、円弧では片側の長さ分に当たります。中央の円弧は282.78メートルから83.33メートルを引いた、約199.45メートルです。中央に片側83.33メートルの曲線を2本足すと、全体は約366.11メートルです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "中央の円弧に両側のクロソイド長を足すと約366点一一メートルになり、最も近いのは366メートルです。",
+      "say": "道路全体の長さは、中央の円弧と、その両側にある緩和曲線を足して求めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -195,7 +195,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "167 m",
-      "error_span": "167 m",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -203,7 +203,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "199 m",
-      "error_span": "199 m",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -211,7 +211,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "283 m",
-      "error_span": "283 m",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -227,7 +227,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "408 m",
-      "error_span": "408 m",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -281,6 +281,51 @@
     {
       "claim": "片側のクロソイド長は、パラメータ150を二乗して半径270で割った約83点三三メートルです。両方の主接線の交角60度を、円周率三点一四二を使ってラジアンに直し、半径270を掛けると約282点七八メートルです。ここから緩和曲線による接線角の分を引いた中央の円弧は、さらに片側クロソイド長を引いた値です。",
       "source": "https://www.gsi.go.jp/common/000278970.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "左右対称なクロソイドの路線長",
+      "rows": [
+        [
+          "片側の緩和曲線",
+          "150² ÷ 270 ≈ 83.33 m"
+        ],
+        [
+          "60°すべてを円弧とした場合",
+          "2 × 3.142 × 270 ÷ 6 ＝ 282.78 m"
+        ],
+        [
+          "中央の円弧",
+          "282.78 − 83.33 ≈ 199.45 m"
+        ],
+        [
+          "路線全体",
+          "199.45 ＋ 2 × 83.33 ≈ 366 m"
+        ]
+      ],
+      "progressive": true,
+      "caption": "全体は中央の円弧と左右の緩和曲線",
+      "pinned_numbers": [
+        [
+          "円曲線の半径",
+          "270 m"
+        ],
+        [
+          "交角",
+          "60°"
+        ],
+        [
+          "クロソイドパラメータ",
+          "150 m"
+        ],
+        [
+          "円周率",
+          "3.142"
+        ]
+      ]
     }
   ]
 }

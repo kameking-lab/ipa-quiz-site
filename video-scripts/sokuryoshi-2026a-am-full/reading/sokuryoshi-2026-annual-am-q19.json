@@ -182,7 +182,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。零点四メートルです。",
+      "say": "正解は2番。飛行方向の標準的な点の間隔は0.4メートルです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -193,7 +193,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "レーザは往路と復路でそれぞれ中心を横切ります。1秒に100往復なので、中心を横切るのは1秒に200回です。",
+      "say": "2番を求める条件は、飛行速度が秒速80メートルで、レーザの走査が毎秒100往復です。往復するレーザは、行きと帰りに1回ずつ、飛行方向に沿う中央線を横切ります。そのため、中央線には1秒間に200点分の間隔ができます。飛行機はその1秒で80メートル進むので、80を200で割り、0.4メートルです。毎秒50万回の照射は走査全体の点の数で、ここで使うのは中央を通る回数です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -203,7 +203,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "対地飛行速度の毎秒80メートルを200で割ると、飛行方向の点間隔は零点四メートルです。",
+      "say": "飛行方向の点の間隔は、1秒に進む距離を、1秒に走査が中央を通る回数で割ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -215,7 +215,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "0.2 m",
-      "error_span": "0.2 m",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -231,7 +231,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "0.8 m",
-      "error_span": "0.8 m",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -239,7 +239,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "1.3 m",
-      "error_span": "1.3 m",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -247,7 +247,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "2.5 m",
-      "error_span": "2.5 m",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -311,6 +311,35 @@
     {
       "claim": "レーザは往路と復路でそれぞれ中心を横切ります。1秒に100往復なので、中心を横切るのは1秒に200回です。",
       "source": "https://www.gsi.go.jp/common/000278970.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "飛行方向での点の間隔",
+      "rows": [
+        [
+          "毎秒の中心の通過回数",
+          "100 × 2 ＝ 200回/秒"
+        ],
+        [
+          "飛行方向の点の間隔",
+          "80 ÷ 200 ＝ 0.4 m"
+        ]
+      ],
+      "progressive": true,
+      "caption": "1往復では中心を2回通過",
+      "pinned_numbers": [
+        [
+          "対地飛行速度",
+          "80 m/秒"
+        ],
+        [
+          "スキャンレート",
+          "100往復/秒"
+        ]
+      ]
     }
   ]
 }

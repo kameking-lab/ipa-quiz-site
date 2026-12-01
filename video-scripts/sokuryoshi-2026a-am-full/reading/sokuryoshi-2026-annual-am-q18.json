@@ -181,7 +181,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。エーとビーの記述です。",
+      "say": "正解は1番。橋の真下の高さを使うエーと、陸水面の標高を述べたビーが間違っています。",
       "transform_codes": [
         "label"
       ],
@@ -191,7 +191,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "エーについて、高架橋の正射変換には橋面に対応した高さが必要で、直下の地表高ではひずみを直せません。ビーについて、陸水面に一律で実在しない標高を割り当てるわけではありません。シーの通り、既存の数値地形モデルの品質や経年変化は点検します。ディーの通り、地上画素寸法8センチメートルの写真は、より粗い10センチメートルの写真地図に使えます。イーのように、モデルの標高点とステレオ計測で得た標高点を比較することで、標高の品質を確認できます。",
+      "say": "エーは、高架橋の下の地面の高さで、橋の写真のひずみを直すという記述です。写真を真上から見た形に直すには、橋そのものの高さを使います。ビーは、川や小さな湖に、マイナス9999メートルのような実在しない高さを入れるとしています。陸水面にそのような値を一律に与える扱いではありません。シーは、古い地形データを使う前に品質と地形の変化を調べる記述です。ディーは、地上で8センチの細かさを持つ写真で、10センチの少し粗い写真地図を作る記述です。イーは、地形モデルの標高を別に測った標高と比べて点検します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -201,7 +201,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "写真地図を作るときは、補正する地物に対応した高さを使い、既存データの状態も点検します。",
+      "say": "写真のひずみを直すときは、画像の対象と、補正に使う高さが対応しているか確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -213,7 +213,7 @@
       "choice_label": "1",
       "verdict": "correct",
       "judgement_span": "a、b",
-      "error_span": "a、b",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -221,7 +221,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "a、e",
-      "error_span": "a、e",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -229,7 +229,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "b、c",
-      "error_span": "b、c",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -237,7 +237,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "c、d",
-      "error_span": "c、d",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -245,7 +245,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "d、e",
-      "error_span": "d、e",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -302,5 +302,6 @@
       "claim": "エーについて、高架橋の正射変換には橋面に対応した高さが必要で、直下の地表高ではひずみを直せません。ビーについて、陸水面に一律で実在しない標高を割り当てるわけではありません。シーの通り、既存の数値地形モデルの品質や経年変化は点検します。ディーの通り、地上画素寸法8センチメートルの写真は、より粗い10センチメートルの写真地図に使えます。イーのように、モデルの標高点とステレオ計測で得た標高点を比較することで、標高の品質を確認できます。",
       "source": "https://www.gsi.go.jp/common/000258734.pdf"
     }
-  ]
+  ],
+  "visuals": []
 }

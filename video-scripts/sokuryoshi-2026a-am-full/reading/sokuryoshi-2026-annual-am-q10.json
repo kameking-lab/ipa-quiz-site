@@ -152,7 +152,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。65点零一メートルです。",
+      "say": "正解は4番。新点ビーの標高は65.01メートルになります。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -163,7 +163,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "既知点エーでは、楕円体高176点七五メートルから標高135点六六メートルを引き、ジオイド高は41点零九メートルです。新点ビーまで6000メートルで、1000メートル当たり零点零二メートルずつ低くなるため、ビーのジオイド高は40点九七メートルです。",
+      "say": "4番の65.01メートルを出すには、まず高さの基準をそろえます。楕円体高は、地球を丸くならした楕円体からの高さです。標高は、平均海面に対応するジオイドからの高さです。既知点エーの条件は楕円体高176.75メートル、標高135.66メートルです。引き算でエーのジオイド高は41.09メートルです。ビーまで6,000メートルあり、1,000メートルごとにジオイド高が0.02メートル下がります。合計0.12メートル下がるので、ビーのジオイド高は40.97メートルです。ビーの楕円体高105.98メートルから40.97メートルを引くと、標高は65.01メートルです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -173,7 +173,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ビーの楕円体高105点九八からジオイド高40点九七を引くと、標高は65点零一メートルです。",
+      "say": "楕円体高から、その地点のジオイド高を引くと標高が求まります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -185,7 +185,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "64.77 m",
-      "error_span": "64.77 m",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -193,7 +193,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "64.89 m",
-      "error_span": "64.89 m",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -201,7 +201,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "64.91 m",
-      "error_span": "64.91 m",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -217,7 +217,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "65.13 m",
-      "error_span": "65.13 m",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -308,6 +308,51 @@
     {
       "claim": "既知点エーでは、楕円体高176点七五メートルから標高135点六六メートルを引き、ジオイド高は41点零九メートルです。新点ビーまで6000メートルで、1000メートル当たり零点零二メートルずつ低くなるため、ビーのジオイド高は40点九七メートルです。",
       "source": "https://www.gsi.go.jp/common/000278970.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "楕円体高から標高を求める",
+      "rows": [
+        [
+          "Aのジオイド高",
+          "176.75 − 135.66 ＝ 41.09 m"
+        ],
+        [
+          "AからBへの変化",
+          "−0.02 × 6 ＝ −0.12 m"
+        ],
+        [
+          "Bのジオイド高",
+          "41.09 − 0.12 ＝ 40.97 m"
+        ],
+        [
+          "Bの標高",
+          "105.98 − 40.97 ＝ 65.01 m"
+        ]
+      ],
+      "progressive": true,
+      "caption": "Bでのジオイド高を先に求める",
+      "pinned_numbers": [
+        [
+          "Aの標高・楕円体高",
+          "135.66 m、176.75 m"
+        ],
+        [
+          "AからBまでの距離",
+          "6,000.00 m"
+        ],
+        [
+          "傾斜",
+          "1,000.00 mあたり−0.02 m"
+        ],
+        [
+          "Bの楕円体高",
+          "105.98 m"
+        ]
+      ]
     }
   ]
 }

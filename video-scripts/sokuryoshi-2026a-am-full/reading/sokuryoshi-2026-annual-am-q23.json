@@ -182,7 +182,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。ビーとディーの記述です。",
+      "say": "正解は3番。建物の高さを求めるビーと、格子間隔を広げるディーが間違っています。",
       "transform_codes": [
         "label"
       ],
@@ -192,7 +192,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エーのように、同色で示す標高の幅を狭くすれば、微細な起伏を表せます。ビーについて、地表高を表す数値地形モデルと建物の外周線からは、建物自体の高さが分かりません。シーの通り、地表高から傾斜を計算でき、危険箇所の推定に使えます。ディーは逆で、格子間隔を広げると地形の表現は粗くなります。イーの通り、写真の正射変換では数値地形モデルを使って地形の起伏によるひずみを補正できます。",
+      "say": "ビーは、数値地形モデルと建物の外周線から、高さ10メートル以上の建物を拾えるとしています。数値地形モデルが示すのは地面の高さです。外周線は建物を上から見た形なので、建物の上端の高さが必要です。ディーは、標高データを並べる格子の間隔を大きくすると、地形が詳しく分かるとしています。間隔が広がると、細かな起伏は省かれやすくなります。エーは、色を変える標高の幅を狭くして、細かな起伏を示す方法です。シーは、斜面の急な場所を求め、災害の可能性を検討する方法です。イーは、地形の高さを使って航空写真のひずみを直す方法です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -202,7 +202,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "地表面の起伏は数値地形モデルで表せますが、建物の高さを判定するには別の高さ情報が必要です。",
+      "say": "地表面の高さを集めたデータで何が分かるかを考え、建物の高さなどは別のデータで補います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -214,7 +214,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "a、c",
-      "error_span": "a、c",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -222,7 +222,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "a、d",
-      "error_span": "a、d",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -230,7 +230,7 @@
       "choice_label": "3",
       "verdict": "correct",
       "judgement_span": "b、d",
-      "error_span": "b、d",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -238,7 +238,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "b、e",
-      "error_span": "b、e",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -246,7 +246,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "c、e",
-      "error_span": "c、e",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -307,6 +307,29 @@
     {
       "claim": "エーのように、同色で示す標高の幅を狭くすれば、微細な起伏を表せます。ビーについて、地表高を表す数値地形モデルと建物の外周線からは、建物自体の高さが分かりません。シーの通り、地表高から傾斜を計算でき、危険箇所の推定に使えます。ディーは逆で、格子間隔を広げると地形の表現は粗くなります。イーの通り、写真の正射変換では数値地形モデルを使って地形の起伏によるひずみを補正できます。",
       "source": "https://www.gsi.go.jp/common/000258734.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "地形モデルで表せるもの",
+      "rows": [
+        [
+          "DTM",
+          "地面の標高"
+        ],
+        [
+          "建物の外周線",
+          "建物を上から見た形"
+        ],
+        [
+          "建物の高さに必要な情報",
+          "屋根などの高さと地面の標高"
+        ]
+      ],
+      "progressive": true,
+      "caption": "格子の間隔は小さいほど細かな起伏を表しやすい"
     }
   ]
 }

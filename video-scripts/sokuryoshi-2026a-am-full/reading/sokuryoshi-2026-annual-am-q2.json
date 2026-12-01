@@ -181,7 +181,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ビーとシーとディーの記述です。",
+      "say": "正解は4番。ビー、シー、ディーが間違っています。",
       "transform_codes": [
         "label"
       ],
@@ -191,7 +191,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ジーエヌエスエスの測地系のうち、我が国のジェージーディー2024は、国際地球基準座標系に基づきます。ビーは、測量法の基準となる回転楕円体がジーアールエス80であり、ダブリュージーエス84とした点が誤りです。シーについて、北海道と九州の緯度と経度を考慮すると、ワイ座標は北海道の方が小さくなります。ディーについて、日本は東経90度より東にあり、エックス座標は負になるので誤りです。イーの通り、座標がすべてゼロの点は地球の重心です。",
+      "say": "ビーは、日本の測量の基準となる楕円体をダブリュージーエス84としています。楕円体は地球を滑らかな形で近似したもので、日本の測量法で使うのはジーアールエス80です。シーは、北海道のワイ座標が九州より大きいという記述です。ワイ座標は、赤道面への影の長さと、経度の東向きの成分で決まります。北海道は緯度が高く、経度も九州より180度に近くなるので、その両方の効果でワイは小さくなります。ディーは日本のエックスを正としています。エックスの正側は赤道と経度0度が交わる方向です。日本は東経90度より東なので、エックスは負です。エーの日本測地系は国際地球基準座標系に基づきます。イーのように、原点は地球の重心です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -201,7 +201,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "日本の測地系が基づく座標系と、測量で用いる楕円体は分けて考えます。",
+      "say": "地球の中心を原点とする座標では、軸がどの方向を向くかから符号を判断します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -213,7 +213,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "a、b",
-      "error_span": "a、b",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -221,7 +221,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "a、d、e",
-      "error_span": "a、d、e",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -229,7 +229,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "b、c",
-      "error_span": "b、c",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -237,7 +237,7 @@
       "choice_label": "4",
       "verdict": "correct",
       "judgement_span": "b、c、d",
-      "error_span": "b、c、d",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -245,7 +245,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "d、e",
-      "error_span": "d、e",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -326,6 +326,33 @@
     {
       "claim": "ジーエヌエスエスの測地系のうち、我が国のジェージーディー2024は、国際地球基準座標系に基づきます。ビーは、測量法の基準となる回転楕円体がジーアールエス80であり、ダブリュージーエス84とした点が誤りです。シーについて、北海道と九州の緯度と経度を考慮すると、ワイ座標は北海道の方が小さくなります。ディーについて、日本は東経90度より東にあり、エックス座標は負になるので誤りです。イーの通り、座標がすべてゼロの点は地球の重心です。",
       "source": "https://www.gsi.go.jp/common/000258734.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "地球の中心を原点とする座標",
+      "rows": [
+        [
+          "楕円体",
+          "測量法の基準はGRS80"
+        ],
+        [
+          "Y座標",
+          "北海道は九州より小さい"
+        ],
+        [
+          "X座標",
+          "日本は負"
+        ],
+        [
+          "原点",
+          "地球の重心"
+        ]
+      ],
+      "progressive": true,
+      "caption": "測地系と基準の楕円体を区別"
     }
   ]
 }

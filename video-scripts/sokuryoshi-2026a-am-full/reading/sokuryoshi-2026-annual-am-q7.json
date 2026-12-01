@@ -203,7 +203,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。高低角の差の半分のコサインを使い、両地点の標高と器械高を平均して補正する式です。",
+      "say": "正解は3番。高低角を引いて半分にし、2地点の高さを平均して補正する式です。",
       "transform_codes": [
         "label"
       ],
@@ -213,7 +213,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "点ビーから見下ろす角が負なので、斜距離の水平成分を求めるときには、点エー側の角度からビー側の角度を引いて2で割った角度を用います。次いで両点の標高と器械高の和を平均し、平均ジオイド高を加えます。その高さを地球の平均曲率半径に加えた値を分母、平均曲率半径を分子とする比を、水平成分に掛けます。",
+      "say": "3番は、斜めに測った距離を、水平にしたあと基準面上の距離に直す式です。条件は、エーからビーへの角度が正で、ビーからエーへの角度が負です。二つの角度を同じ向きとして平均するため、エーの角度からビーの角度を引き、2で割ります。この角度のコサインを斜距離に掛けると、測った高さでの水平距離です。次に、標高に器械高を足した値をエーとビーで平均し、ジオイド高を加えます。この高さがある分、測った場所の曲率半径は基準面より大きくなります。地球の平均曲率半径を、高さを足した半径で割った比を掛けて補正します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -223,7 +223,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "角度は二つの観測角の差の半分を使い、標高と器械高は二地点で平均します。",
+      "say": "水平に直すときは観測角の符号に着目し、基準面に直すときは2地点の高さの平均を使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -234,23 +234,23 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "Dcos((α_A＋α_B)/2) × R/[R＋{(H_A＋i_A)＋(H_B＋i_B)}/2＋N]",
-      "error_span": "Dcos((α_A＋α_B)/2) × R/[R＋{(H_A＋i_A)＋(H_B＋i_B)}/2＋N]",
+      "judgement_span": "α_A＋α_B",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "Dcos((α_A＋α_B)/2) × R/[R＋{(H_A＋i_A)−(H_B＋i_B)}/2＋N]",
-      "error_span": "Dcos((α_A＋α_B)/2) × R/[R＋{(H_A＋i_A)−(H_B＋i_B)}/2＋N]",
+      "judgement_span": "α_A＋α_B",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "Dcos((α_A−α_B)/2) × R/[R＋{(H_A＋i_A)＋(H_B＋i_B)}/2＋N]",
+      "judgement_span": "α_A−α_B",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -258,16 +258,16 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "Dcos((α_A−α_B)/2) × R/[R＋{(H_A＋i_A)−(H_B＋i_B)}/2＋N]",
-      "error_span": "Dcos((α_A−α_B)/2) × R/[R＋{(H_A＋i_A)−(H_B＋i_B)}/2＋N]",
+      "judgement_span": "{(H_A＋i_A)−(H_B＋i_B)}",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "Dcos(√(α_A×α_B)) × R/[R＋√((H_A＋i_A)×(H_B＋i_B))＋N]",
-      "error_span": "Dcos(√(α_A×α_B)) × R/[R＋√((H_A＋i_A)×(H_B＋i_B))＋N]",
+      "judgement_span": "√(α_A×α_B)",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -306,6 +306,33 @@
     {
       "claim": "点ビーから見下ろす角が負なので、斜距離の水平成分を求めるときには、点エー側の角度からビー側の角度を引いて2で割った角度を用います。次いで両点の標高と器械高の和を平均し、平均ジオイド高を加えます。その高さを地球の平均曲率半径に加えた値を分母、平均曲率半径を分子とする比を、水平成分に掛けます。",
       "source": "https://www.gsi.go.jp/common/000278970.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "斜距離から基準面上の距離へ",
+      "rows": [
+        [
+          "高低角をそろえる",
+          "(αA − αB) ÷ 2"
+        ],
+        [
+          "水平距離にする",
+          "斜距離 × cos(そろえた角)"
+        ],
+        [
+          "観測地点の高さ",
+          "標高と器械高の平均 ＋ ジオイド高"
+        ],
+        [
+          "基準面に直す",
+          "水平距離 × R ÷ (R ＋ 高さ)"
+        ]
+      ],
+      "progressive": true,
+      "caption": "角度補正と高さの補正を順に行う"
     }
   ]
 }

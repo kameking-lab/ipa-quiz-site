@@ -179,7 +179,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。3点二ミリメートルです。",
+      "say": "正解は2番。高低差の標準偏差は約3.2ミリメートルです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -190,7 +190,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "距離100メートルを100000ミリメートルに直すと、距離の標準偏差は5点五ミリメートルです。角度の標準偏差5秒を200000で割ると、零点零零零零二五ラジアンです。距離で偏微分した係数は24度のサイン、角度で偏微分した係数は100000に24度のコサインを掛けた値です。それぞれに対応する標準偏差を掛けて二乗し、足し合わせます。",
+      "say": "2番の3.2ミリメートルは、距離と角度の測定のばらつきを合わせた値です。条件は、斜距離100メートル、高低角24度です。距離は10万ミリメートルに直します。5に100万分の5と距離の積を足すので、距離の標準偏差は5.5ミリメートルです。角度の標準偏差5秒は、1ラジアンの20万秒で割り、0.000025ラジアンです。高低差は距離に角度のサインを掛ける式です。距離の小さなずれが高低差に伝わる割合は、24度のサインです。角度の小さなずれの係数は、距離と24度のコサインの積です。各係数と標準偏差の積は、それぞれ約2.24と2.28ミリメートルです。二つの誤差は独立なので、それぞれを二乗して足し、平方根を取ると約3.2ミリメートルになります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -200,7 +200,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "得られた分散の平方根を取ると、高低差の標準偏差は約3点二ミリメートルです。",
+      "say": "独立な測定値のばらつきは、求めたい量への影響に直し、二乗してから足します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -212,7 +212,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "2.0 mm",
-      "error_span": "2.0 mm",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -228,7 +228,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "4.6 mm",
-      "error_span": "4.6 mm",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -236,7 +236,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "5.5 mm",
-      "error_span": "5.5 mm",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -244,7 +244,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "6.1 mm",
-      "error_span": "6.1 mm",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -305,6 +305,47 @@
     {
       "claim": "距離100メートルを100000ミリメートルに直すと、距離の標準偏差は5点五ミリメートルです。角度の標準偏差5秒を200000で割ると、零点零零零零二五ラジアンです。距離で偏微分した係数は24度のサイン、角度で偏微分した係数は100000に24度のコサインを掛けた値です。それぞれに対応する標準偏差を掛けて二乗し、足し合わせます。",
       "source": "https://www.gsi.go.jp/common/000278970.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "距離と角度のばらつきを合成",
+      "rows": [
+        [
+          "距離の影響",
+          "sin 24° × 5.5 ≈ 2.24 mm"
+        ],
+        [
+          "角度の影響",
+          "100,000 × cos 24° × 0.000025"
+        ],
+        [
+          "角度の寄与",
+          "約2.28 mm"
+        ],
+        [
+          "合成",
+          "√(2.24² ＋ 2.28²) ≈ 3.2 mm"
+        ]
+      ],
+      "progressive": true,
+      "caption": "それぞれの影響を高低差のmmに換算",
+      "pinned_numbers": [
+        [
+          "斜距離・高低角",
+          "100.000 m、24°"
+        ],
+        [
+          "距離の標準偏差",
+          "5 ＋ 5 × 10⁻⁶D mm、Dはmm"
+        ],
+        [
+          "角度の標準偏差",
+          "5秒、1ラジアン＝200,000秒"
+        ]
+      ]
     }
   ]
 }

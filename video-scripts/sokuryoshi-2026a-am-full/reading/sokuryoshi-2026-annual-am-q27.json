@@ -198,7 +198,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。33点一五三メートルです。",
+      "say": "正解は5番。面積を保って境界を直線にするには、エーからピーまで約33.153メートルです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -209,7 +209,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "面積を変えないので、三角形エー、ビー、シーと、三角形エー、ピー、シーの面積を等しくします。点ビーで直角なので、最初の面積は37かける74を2で割った1369平方メートルです。角アルファが150度なので、エーからピーとビーに向かう線の角度は30度です。この角度から、シーからエー、ピーの直線までの垂直距離を求めます。37に30度のサインを掛けた値と、74に30度のコサインを掛けた値の和です。",
+      "say": "5番を求める条件は、エーからビーが37メートル、ビーからシーが74メートルです。角ベータは90度、角アルファは150度です。元の折れ線を直線にしても土地の面積が変わらないように、三角形エー、ビー、シーと、エー、ピー、シーの面積を同じにします。元の三角形はビーで直角なので、37掛ける74を2で割った1,369平方メートルです。エーで、ピーへ進む辺とビーへ進む辺の角は、180度から150度を引いた30度です。新しい三角形の底辺をエー、ピーとすると、高さは、シーからその直線までの垂直距離です。37に30度のサインを掛けた値に、74に30度のコサインを掛けた値を足します。高さは約82.59メートルです。面積を2倍してこの高さで割ると、底辺は約33.153メートルになります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -219,7 +219,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "1369平方メートルを2倍し、その垂直距離で割ると、エーからピーまでは約33点一五三メートルです。",
+      "say": "区画の面積を変えない条件を、二つの三角形の面積が等しい式に直します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -231,7 +231,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "25.634 m",
-      "error_span": "25.634 m",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -239,7 +239,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "28.257 m",
-      "error_span": "28.257 m",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -247,7 +247,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "30.933 m",
-      "error_span": "30.933 m",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -255,7 +255,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "31.815 m",
-      "error_span": "31.815 m",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -367,6 +367,43 @@
     {
       "claim": "面積を変えないので、三角形エー、ビー、シーと、三角形エー、ピー、シーの面積を等しくします。点ビーで直角なので、最初の面積は37かける74を2で割った1369平方メートルです。角アルファが150度なので、エーからピーとビーに向かう線の角度は30度です。この角度から、シーからエー、ピーの直線までの垂直距離を求めます。37に30度のサインを掛けた値と、74に30度のコサインを掛けた値の和です。",
       "source": "https://www.gsi.go.jp/common/000278970.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "面積を保って境界を直線にする",
+      "rows": [
+        [
+          "元の三角形の面積",
+          "37 × 74 ÷ 2 ＝ 1,369 m²"
+        ],
+        [
+          "Aでの角度",
+          "180° − 150° ＝ 30°"
+        ],
+        [
+          "CからAPへの垂直距離",
+          "37 sin 30° ＋ 74 cos 30° ≈ 82.59 m"
+        ],
+        [
+          "APの長さ",
+          "2 × 1,369 ÷ 82.59 ≈ 33.153 m"
+        ]
+      ],
+      "progressive": true,
+      "caption": "新しい三角形の底辺を逆算",
+      "pinned_numbers": [
+        [
+          "ABとBCの距離",
+          "37.000 m、74.000 m"
+        ],
+        [
+          "水平角",
+          "α＝150°、β＝90°"
+        ]
+      ]
     }
   ]
 }

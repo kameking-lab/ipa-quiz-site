@@ -202,7 +202,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。ジー、ビー、エー、イー、ディー、エフ、シーの順です。",
+      "say": "正解は3番。作業計画と資料収集から始め、原稿作成、編集、ファイル作成、品質評価、成果の整理と進みます。",
       "transform_codes": [
         "label"
       ],
@@ -212,7 +212,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "まずジーの作業計画を立て、ビーの資料収集及び整理を行います。エーで編集原稿データを作成してから、イーの数値編集とディーの数値地形図データファイルの作成へ進みます。",
+      "say": "3番は、地図編集の準備、制作、確認の流れです。まずジーで作業の計画を立て、ビーで使う資料を集めて整理します。エーで数値編集のもとになる原稿データを作ります。その原稿を使ってイーの編集を行い、ディーで数値地形図のファイルにします。エフで出来上がったファイルの品質を確かめ、最後にシーで成果を整理します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -222,7 +222,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "作成したファイルをエフで品質評価し、最後にシーで成果等を整理します。",
+      "say": "資料を集めて編集の土台を作り、ファイルの品質を確かめてから成果をまとめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -233,16 +233,16 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "b → g → a → e → d → f → c",
-      "error_span": "b → g → a → e → d → f → c",
+      "judgement_span": "b → g",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "b → g → a → d → e → c → f",
-      "error_span": "b → g → a → d → e → c → f",
+      "judgement_span": "b → g",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -257,16 +257,16 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "g → b → e → a → d → f → c",
-      "error_span": "g → b → e → a → d → f → c",
+      "judgement_span": "e → a",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "g → b → e → d → a → c → f",
-      "error_span": "g → b → e → d → a → c → f",
+      "judgement_span": "d → a",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -332,6 +332,33 @@
     {
       "claim": "まずジーの作業計画を立て、ビーの資料収集及び整理を行います。エーで編集原稿データを作成してから、イーの数値編集とディーの数値地形図データファイルの作成へ進みます。",
       "source": "https://www.gsi.go.jp/common/000278970.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "地図編集の標準的な流れ",
+      "rows": [
+        [
+          "準備",
+          "作業計画 → 資料収集・整理"
+        ],
+        [
+          "編集",
+          "編集原稿データ作成 → 数値編集"
+        ],
+        [
+          "ファイル化",
+          "数値地形図データファイルを作成"
+        ],
+        [
+          "仕上げ",
+          "品質評価 → 成果等の整理"
+        ]
+      ],
+      "progressive": true,
+      "caption": "品質評価はデータファイルを作った後"
     }
   ]
 }
