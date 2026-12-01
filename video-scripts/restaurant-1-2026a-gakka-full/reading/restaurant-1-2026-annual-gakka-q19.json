@@ -1,0 +1,142 @@
+{
+  "question_id": "restaurant-1-2026-annual-gakka-q19",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://hrs.or.jp/restaurant/docs/kentei2026/gakkaq&a1.pdf#page=2",
+    "answer_url": "https://hrs.or.jp/restaurant/docs/kentei2026/gakkaq&a1.pdf#page=9"
+  },
+  "original": {
+    "prompt": "ポール・ボキューズは、フランスリヨン近郊にあるレストラン「ポール・ボキューズ」の３つ星シェフで、世界規模の料理コンクール「ボキューズ・ドール」の創設者である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "正",
+        "text": "正しい"
+      },
+      {
+        "label_official": "誤",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "正"
+  },
+  "ask": {
+    "text": "この記述は正しいか、誤りか。一つ選びなさい。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問19。ポール・ボキューズ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ポール・ボキューズは、フランスリヨン近郊にあるレストランポール・ボキューズの3つ星シェフで、世界規模の料理コンクールボキューズ・ドールの創設者である。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[正]",
+      "say": "まる。記述は正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[誤]",
+      "say": "ばつ。記述は誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "s05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいか、誤りか。一つ選びなさい。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はまる。記述は正しいです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "s07",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "ポール・ボキューズは、国際料理コンクールボキューズ・ドールの創設者です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "s08",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "原文の三つ星はシェフの歴史的な実績を述べたものとして読み、現在の店の格付けと混同しない。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "正",
+      "verdict": "correct",
+      "judgement_span": "ポール・ボキューズは、フランスリヨン近郊にあるレストラン「ポール・ボキューズ」の３つ星シェフで、世界規模の料理コンクール「ボキューズ・ドール」の創設者である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s06"
+    },
+    {
+      "choice_label": "誤",
+      "verdict": "incorrect",
+      "judgement_span": "ポール・ボキューズは、フランスリヨン近郊にあるレストラン「ポール・ボキューズ」の３つ星シェフで、世界規模の料理コンクール「ボキューズ・ドール」の創設者である。",
+      "error_span": "誤り",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s07"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "ポール・ボキューズは、国際料理コンクール「ボキューズ・ドール」の創設者です。",
+      "source": "https://bocuse.fr/media/original/67d28f34b81b8/livre-de-marque-bocuse.pdf"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "正",
+      "meaning": "記述の正誤を表す解答欄",
+      "reading": "まる"
+    },
+    {
+      "literal": "誤",
+      "meaning": "記述の正誤を表す解答欄",
+      "reading": "ばつ"
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "question_id": "restaurant-1-2026-annual-gakka-q71",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://hrs.or.jp/restaurant/docs/kentei2026/gakkaq&a1.pdf#page=6",
+    "answer_url": "https://hrs.or.jp/restaurant/docs/kentei2026/gakkaq&a1.pdf#page=9"
+  },
+  "original": {
+    "prompt": "ビールの酵母の性質による分類で、ペールエールやＩＰＡは、下面発酵ビールである。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "正",
+        "text": "正しい"
+      },
+      {
+        "label_official": "誤",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "誤"
+  },
+  "ask": {
+    "text": "この記述は正しいか、誤りか。一つ選びなさい。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問71。ビールの発酵方式。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ビールの酵母の性質による分類で、ペールエールやアイ・ピー・エーは、下面発酵ビールである。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[正]",
+      "say": "まる。記述は正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[誤]",
+      "say": "ばつ。記述は誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "s05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいか、誤りか。一つ選びなさい。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はばつ。記述は誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "s07",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "ペールエールやアイ・ピー・エーは上面発酵のエールに属する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "s08",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "下面発酵のラガーと入れ替えた説明であり、ビールの色や苦味だけでなく、使用酵母と発酵方式で分類する。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "正",
+      "verdict": "incorrect",
+      "judgement_span": "ビールの酵母の性質による分類で、ペールエールやＩＰＡは、下面発酵ビールである。",
+      "error_span": "正しい",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s07"
+    },
+    {
+      "choice_label": "誤",
+      "verdict": "correct",
+      "judgement_span": "ビールの酵母の性質による分類で、ペールエールやＩＰＡは、下面発酵ビールである。",
+      "error_span": "ビールの酵母の性質による分類で、ペールエールやＩＰＡは、下面発酵ビールである。",
+      "reason_mode": "detailed",
+      "covered_by": "s06"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "ペールエールやIPAは上面発酵のエールに属する。",
+      "source": "https://www.kirin.co.jp/alcohol/beer/daigaku/ZMG/dst/no76/"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "IPA",
+      "meaning": "略号または識別ラベル",
+      "reading": "アイ・ピー・エー"
+    },
+    {
+      "literal": "正",
+      "meaning": "記述の正誤を表す解答欄",
+      "reading": "まる"
+    },
+    {
+      "literal": "誤",
+      "meaning": "記述の正誤を表す解答欄",
+      "reading": "ばつ"
+    }
+  ]
+}

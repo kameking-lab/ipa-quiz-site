@@ -1,0 +1,138 @@
+{
+  "question_id": "restaurant-1-2026-annual-gakka-q77",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://hrs.or.jp/restaurant/docs/kentei2026/gakkaq&a1.pdf#page=6",
+    "answer_url": "https://hrs.or.jp/restaurant/docs/kentei2026/gakkaq&a1.pdf#page=9"
+  },
+  "original": {
+    "prompt": "地域保健法によれば、保健所は地方における食品衛生の向上および増進を図るために設置されたものであり、定められた事項について指導およびこれに必要な事業を行う機関である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "正",
+        "text": "正しい"
+      },
+      {
+        "label_official": "誤",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "誤"
+  },
+  "ask": {
+    "text": "この記述は正しいか、誤りか。一つ選びなさい。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問77。地域保健法と保健所。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "地域保健法によれば、保健所は地方における食品衛生の向上および増進を図るために設置されたものであり、定められた事項について指導およびこれに必要な事業を行う機関である。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[正]",
+      "say": "まる。記述は正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[誤]",
+      "say": "ばつ。記述は誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "s05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいか、誤りか。一つ選びなさい。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はばつ。記述は誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "s07",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "地域保健法に基づく保健所の役割は、食品衛生だけに限られない。",
+      "transform_codes": [],
+      "choice_label": "誤"
+    },
+    {
+      "id": "s08",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "地域住民の健康の保持増進のため、感染症対策や環境衛生なども含む広い地域保健活動を担う。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "正",
+      "verdict": "incorrect",
+      "judgement_span": "地域保健法によれば、保健所は地方における食品衛生の向上および増進を図るために設置されたものであり、定められた事項について指導およびこれに必要な事業を行う機関である。",
+      "error_span": "正しい",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s07"
+    },
+    {
+      "choice_label": "誤",
+      "verdict": "correct",
+      "judgement_span": "地域保健法によれば、保健所は地方における食品衛生の向上および増進を図るために設置されたものであり、定められた事項について指導およびこれに必要な事業を行う機関である。",
+      "error_span": "地域保健法によれば、保健所は地方における食品衛生の向上および増進を図るために設置されたものであり、定められた事項について指導およびこれに必要な事業を行う機関である。",
+      "reason_mode": "detailed",
+      "covered_by": "s06"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "地域保健法に基づく保健所の役割は、食品衛生だけに限られない。",
+      "source": "https://laws.e-gov.go.jp/law/322AC0000000101"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "正",
+      "meaning": "記述の正誤を表す解答欄",
+      "reading": "まる"
+    },
+    {
+      "literal": "誤",
+      "meaning": "記述の正誤を表す解答欄",
+      "reading": "ばつ"
+    }
+  ]
+}
