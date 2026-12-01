@@ -101,7 +101,7 @@
       "id": "s07",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ディーアールエーエムです。",
+      "say": "正解は2番。定期的に書き直すメモリはディーアールエーエムです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -112,7 +112,7 @@
       "id": "s08",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ディーアールエーエムは、コンデンサに蓄えた電荷を使って情報を保持するため、電荷の減少を補うリフレッシュが必要です。設問の繰り返し再書き込みに対応するメモリはディーアールエーエムであり、アールオーエムや回路の用途名とは区別します。",
+      "say": "2番のメモリは、電気をためる小さなコンデンサで値を保持します。電気は少しずつ漏れます。情報が失われる前に読み出して書き直します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -122,7 +122,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。読み出しを主とするメモリであり、ディーアールエーエムのようなリフレッシュを必要としません。",
+      "say": "1番のロムは読み出しを主に使うメモリです。電気を補うために周期的に書き直す方式ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -133,7 +133,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。特定用途向け集積回路を指し、この記憶方式の名称ではありません。",
+      "say": "3番のエーシックは、目的に合わせて作る集積回路を指します。特定の記憶方式の名前ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -144,7 +144,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "設問の繰り返し再書き込みに対応するメモリはディーアールエーエムであり、アールオーエムや回路の用途名とは区別します。",
+      "say": "電気が漏れて情報が消えるのを防ぐ書き直しを、リフレッシュといいます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -156,8 +156,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ROM",
-      "error_span": "ROM",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s09"
     },
     {
@@ -172,9 +172,31 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ASIC",
-      "error_span": "ASIC",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s08",
+      "kind": "table",
+      "title": "DRAMの記憶を保つ方法",
+      "rows": [
+        [
+          "何に記憶するか",
+          "コンデンサに蓄えた電荷"
+        ],
+        [
+          "なぜ書き直すか",
+          "蓄えた電荷が少しずつ減る"
+        ],
+        [
+          "どう保つか",
+          "定期的にリフレッシュする"
+        ]
+      ],
+      "caption": "ROMは読み出しを主とする。ASICは特定用途向け集積回路"
     }
   ]
 }

@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。四角い外枠の内側に円があり、円から下へ線が伸びます。",
+      "say": "正解は2番。四角の中の円から下へ線が伸びた記号です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "転換器の図記号は、四角形の中に円があり、円から下辺へ一本だけ線が伸びます。三番は円の左右に縦線があり、線の位置が異なります。",
+      "say": "2番の転換器は、電話などの接続先を切り替える機器です。構内の配線図では、四角の中に円を描き、円から下辺に線を引いた形で表します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -144,7 +144,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。二重の四角形であり、転換器の図記号ではありません。",
+      "say": "1番は四角の中にさらに四角があり、中央に円がありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -155,7 +155,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。円の左右に縦線のある別の記号で、転換器とは異なります。",
+      "say": "3番も円はありますが、左右に縦線があります。転換器で見分ける下への1本とは違います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -166,7 +166,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "配線用図記号は、外枠に加えて円と補助線の配置まで照合します。",
+      "say": "外側の四角だけでなく、円と線の位置まで見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -178,8 +178,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "図の①の図記号",
-      "error_span": "図の①の図記号",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -194,8 +194,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "図の③の図記号",
-      "error_span": "図の③の図記号",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     }
   ],
@@ -210,6 +210,31 @@
     {
       "claim": "公式の図、表、または式の読み方",
       "source": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a16292ca933d.pdf#page=11"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/dekyo-charge-2/2026-first/q38.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "電話・情報設備の転換器の図記号",
+      "rows": [
+        [
+          "図2",
+          "四角の中に円。円から下辺へ線1本"
+        ],
+        [
+          "図1",
+          "四角が二重"
+        ],
+        [
+          "図3",
+          "円の左右に縦線"
+        ]
+      ],
+      "caption": "円から伸びる線の向きに注目"
     }
   ]
 }

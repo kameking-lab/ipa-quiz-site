@@ -101,7 +101,7 @@
       "id": "s07",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。ティーディーエムエーです。",
+      "say": "正解は1番。時間を分けて使うティーディーエムエーです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -112,7 +112,7 @@
       "id": "s08",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ティーディーエムエーは、時間を区切ったタイムスロットをユーザに割り当てる方式です。同じ伝送路を時間で分けるという設問の条件に一致します。シーディーエムエーは符号、エフディーエムエーは周波数で分ける方式として区別します。",
+      "say": "1番のティーディーエムエーでは、同じ回線を使う人に短い時間の枠を割り当てます。各利用者は自分の番に送ります。2番のシーディーエムエーは符号で区別し、3番のエフディーエムエーは別々の周波数を割り当てます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -122,7 +122,7 @@
       "id": "s09",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "シーディーエムエーは符号、エフディーエムエーは周波数で分ける方式として区別します。",
+      "say": "回線を共有するとき、何を分けて利用者を区別するかを見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -142,17 +142,39 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "CDMA",
-      "error_span": "CDMA",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s08"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "FDMA",
-      "error_span": "FDMA",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s08"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s08",
+      "kind": "table",
+      "title": "利用者ごとに割り当てるもの",
+      "rows": [
+        [
+          "TDMA",
+          "時間の枠を割り当てる"
+        ],
+        [
+          "CDMA",
+          "符号で区別する"
+        ],
+        [
+          "FDMA",
+          "周波数を割り当てる"
+        ]
+      ],
+      "caption": "タイムスロットは送信できる時間の枠"
     }
   ]
 }

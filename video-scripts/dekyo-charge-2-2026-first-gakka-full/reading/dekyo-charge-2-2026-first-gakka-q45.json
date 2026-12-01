@@ -110,7 +110,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。公共の利益です。",
+      "say": "正解は2番。利用者の利益と並ぶのは、公共の利益です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "業務改善命令で確保するものとして、条文は利用者の利益又は公共の利益を挙げています。法律の目的を述べる文言と、個別の改善命令を定める文言は区別します。",
+      "say": "2番の公共の利益は、社会全体の人に関わる利益です。事業者が特定の人を不当に差別して扱う場合、総務大臣は必要な範囲で業務方法の改善などを命じられます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。国民の利便は法律の目的にも現れますが、この空欄の語句ではありません。",
+      "say": "1番の国民の利便は、サービスが使いやすいことです。利用者の利益と並べてこの規定に書く語は公共の利益です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。社会の秩序という語句への置換は、ここで問われる規定と一致しません。",
+      "say": "3番の社会の秩序は、社会の決まりが保たれることです。改善命令のこの条文の語句とは異なります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -153,7 +153,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "法律の目的を述べる文言と、個別の改善命令を定める文言は区別します。",
+      "say": "命令を出せる場面と、その範囲を決める利益を一緒に確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -165,8 +165,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "国民の利便",
-      "error_span": "国民の利便",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -181,8 +181,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "社会の秩序",
-      "error_span": "社会の秩序",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     }
   ],
@@ -190,6 +190,28 @@
     {
       "claim": "法規は 2026 年 5 月 24 日の試験実施日に施行されている法令に基づく。",
       "source": "https://www.dekyo.or.jp/shiken/charge/guide-supplement/1315"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "table",
+      "title": "不当な差別的取扱いに対する改善命令",
+      "rows": [
+        [
+          "誰が",
+          "総務大臣"
+        ],
+        [
+          "何を守る",
+          "利用者の利益または公共の利益"
+        ],
+        [
+          "命令の範囲",
+          "利益を確保するのに必要な限度"
+        ]
+      ],
+      "caption": "電気通信事業法の業務改善命令"
     }
   ]
 }

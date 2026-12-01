@@ -98,7 +98,7 @@
       "id": "s07",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。ベースです。",
+      "say": "正解は1番。ベース接地では入力と出力の電流がほぼ等しいです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -109,7 +109,7 @@
       "id": "s08",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ベース接地では、入力がエミッタ電流、出力がコレクタ電流です。エミッタ電流はコレクタ電流と小さいベース電流の和なので、入力電流と出力電流がほぼ等しいという条件に一致します。",
+      "say": "1番のベース接地では、エミッタからの入力電流の大半が、コレクタに流れます。エミッタの電流とコレクタの電流の差は、小さなベース電流だけです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -119,7 +119,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。入力はベース電流、出力はエミッタ電流となり、電流はほぼ等しくありません。",
+      "say": "2番のコレクタ接地は、小さいベース電流が入力です。出力側のエミッタには、それより大きな電流が流れます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。小さいベース電流を入力とし、コレクタ電流を出力とする方式です。",
+      "say": "3番のエミッタ接地も、入力はベースです。出力のコレクタ電流は入力より大きくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "エミッタ電流はコレクタ電流と小さいベース電流の和なので、入力電流と出力電流がほぼ等しいという条件に一致します。",
+      "say": "小さなベース電流が入出力のどちらかになっていないかを見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -161,17 +161,39 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "コレクタ",
-      "error_span": "コレクタ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s09"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "エミッタ",
-      "error_span": "エミッタ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s08",
+      "kind": "table",
+      "title": "トランジスタの入出力電流",
+      "rows": [
+        [
+          "ベース接地",
+          "入力：エミッタ。出力：コレクタ。ほぼ等しい"
+        ],
+        [
+          "コレクタ接地",
+          "入力：ベース。出力：エミッタ"
+        ],
+        [
+          "エミッタ接地",
+          "入力：ベース。出力：コレクタ"
+        ]
+      ],
+      "caption": "エミッタ電流 = コレクタ電流 + ベース電流"
     }
   ]
 }

@@ -103,7 +103,7 @@
       "id": "s07",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。4倍です。",
+      "say": "正解は2番。導線の直径を4倍にします。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -114,7 +114,7 @@
       "id": "s08",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "導線の抵抗は、抵抗率に長さを掛けて断面積で割った値です。長さを16倍にして抵抗を一定に保つには、断面積も16倍にします。断面積は直径の2乗に比例するため、直径は16の平方根である4倍にします。",
+      "say": "2番を求めます。材質は同じで、長さを16倍にして、抵抗は同じにします。長さが16倍なら、電気が通る断面積も16倍にします。断面は円なので、直径を4倍にすると面積は4かける4で16倍です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "長さと断面積を同じ倍率で増やすと、同じ材料の導線の抵抗は変わりません。",
+      "say": "太さの比を出すには、面積の比の平方根を取ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -136,7 +136,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "1/4",
-      "error_span": "1/4",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s08"
     },
@@ -152,7 +152,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "8",
-      "error_span": "8",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s08"
     }
@@ -168,6 +168,37 @@
     {
       "claim": "公式の図、表、または式の読み方",
       "source": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a16292ca933d.pdf#page=2"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/dekyo-charge-2/2026-first/q4.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "s08",
+      "kind": "calc",
+      "title": "長い導線の抵抗を変えない方法",
+      "rows": [
+        [
+          "抵抗",
+          "抵抗率 × 長さ ÷ 断面積"
+        ],
+        [
+          "長さを16倍",
+          "断面積も16倍にする"
+        ],
+        [
+          "直径",
+          "√16 = 4倍"
+        ]
+      ],
+      "caption": "同じ材質の円形断面で比べる",
+      "pinned_numbers": [
+        "長さ16倍",
+        "断面積16倍",
+        "直径4倍"
+      ],
+      "progressive": true
     }
   ]
 }

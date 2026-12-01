@@ -99,7 +99,7 @@
       "id": "s07",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。シンセサイザです。",
+      "say": "正解は3番。周波数を合成するシンセサイザ方式です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -110,7 +110,7 @@
       "id": "s08",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ピービー信号は二つの周波数の信号を組み合わせて作ります。デジタル処理で必要な周波数を合成する方式はシンセサイザ方式です。複数利用者の接続方式や信号の分析装置の名称と区別します。",
+      "say": "3番は、押した数字に対応する低い音と高い音を作り、重ねて1つの信号として送ります。指定された周波数の信号を作る仕組みがシンセサイザです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。複数の利用者が回線を利用する仕組みで、信号合成方式ではありません。",
+      "say": "1番のマルチプルアクセスは、複数の利用者が回線などを使う方式です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。信号を分析する装置を指し、合成を行う方式ではありません。",
+      "say": "2番のアナライザは、既にある信号を調べて成分などを知るための装置です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "複数利用者の接続方式や信号の分析装置の名称と区別します。",
+      "say": "必要な音を作って組み合わせるのか、できた音を調べるのかで区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -154,16 +154,16 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "マルチプルアクセス",
-      "error_span": "マルチプルアクセス",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s09"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "アナライザ",
-      "error_span": "アナライザ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -173,6 +173,28 @@
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s08"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s08",
+      "kind": "table",
+      "title": "押しボタンダイヤル信号を作る",
+      "rows": [
+        [
+          "必要な成分",
+          "低い周波数と高い周波数の2つ"
+        ],
+        [
+          "シンセサイザ",
+          "所定の周波数の信号を合成"
+        ],
+        [
+          "アナライザ",
+          "既にある信号の成分などを分析"
+        ]
+      ],
+      "caption": "ボタンの数字ごとに周波数の組が異なる"
     }
   ]
 }

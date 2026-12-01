@@ -140,7 +140,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。アノードは入力側、電源の正極は共通線側です。",
+      "say": "正解は3番。波がマイナスイーより下に行かない回路です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -151,7 +151,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "出力側の抵抗につながる電源端子が負極なので、ダイオードが遮断したときは出力がマイナスイーになります。入力がマイナスイーを上回る区間をそのまま出力するには、アノードを入力側に向けます。",
+      "say": "3番では、ダイオードは入力側から出力側へ電流を通す向きです。止まると出力は抵抗を通じてマイナスイーになります。入力がマイナスイーより高ければダイオードが通るので、入力の波形がそのまま出ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -161,7 +161,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。ダイオードと電源の向きが、負側を引くイーに制限する条件と合いません。",
+      "say": "1番はダイオードが出力から入力へ向き、抵抗はプラスイーにつながります。出力の上側をプラスイーで止めます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。正側の波形まで変えてしまい、示された出力と一致しません。",
+      "say": "2番はダイオードの向きが3番と同じですが、抵抗がプラスイーにつながります。そのプラスイーが下限です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -183,7 +183,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。負側を引くイーに制限して正側をそのまま通す構成ではありません。",
+      "say": "4番は抵抗がマイナスイーにつながりますが、ダイオードが逆です。マイナスイーが上限になります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -194,7 +194,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "波形の制限値は直流電源の極性で、どの側が制限されるかはダイオードの向きで決まります。",
+      "say": "下側をどの値で止めるかは、ダイオードの向きと電源の極性で決まります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -206,16 +206,16 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "図の①の回路",
-      "error_span": "図の①の回路",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "図の②の回路",
-      "error_span": "図の②の回路",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -230,8 +230,8 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "図の④の回路",
-      "error_span": "図の④の回路",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s14"
     }
   ],
@@ -258,6 +258,33 @@
     {
       "claim": "公式の図、表、または式の読み方",
       "source": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a16292ca933d.pdf#page=3"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/dekyo-charge-2/2026-first/q6.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "figure_marks",
+      "title": "4つのクリッパ回路で止まる電圧",
+      "rows": [
+        [
+          "3番",
+          "入力から出力へ通すダイオード。出力の下限は−E"
+        ]
+      ],
+      "caption": "ダイオードが遮断したときは−Eになる",
+      "marks": [
+        {
+          "box": [
+            0.52,
+            0.22,
+            0.73,
+            0.46
+          ]
+        }
+      ]
     }
   ]
 }

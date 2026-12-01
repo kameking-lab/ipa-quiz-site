@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。4オームです。",
+      "say": "正解は1番。端子間は4オームです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "右端の3オームと3オームは直列で6オームです。これを中央の6オームと並列にすると3オーム、上の1オームを加えると4オームです。左の4オームとの並列で2オームとなり、端子エー側の2オームを加えると合成抵抗は4オームです。",
+      "say": "1番を求めるため、一番奥からまとめます。右端の3オームが2個直列で6オーム。中央の6オームと並列なので、電気の道が2本に分かれ、合わせて3オームです。上の1オームが直列で4オーム。これが左の4オームと並列なので2オーム。端子側の2オームが直列で、合わせて4オームです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -144,7 +144,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "段を追って抵抗を直列と並列の小さなまとまりに分けて計算します。",
+      "say": "途中で枝分かれしない抵抗は足します。同じ抵抗が2本並列なら半分になります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -164,7 +164,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "5",
-      "error_span": "5",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -172,7 +172,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "6",
-      "error_span": "6",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     }
@@ -195,6 +195,39 @@
     {
       "claim": "公式の図、表、または式の読み方",
       "source": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a16292ca933d.pdf#page=2"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/dekyo-charge-2/2026-first/q1.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "calc",
+      "title": "抵抗を右端から順にまとめる",
+      "rows": [
+        [
+          "右端と中央",
+          "3 + 3 = 6 Ω。6 Ωと6 Ωの並列は3 Ω"
+        ],
+        [
+          "上側と左側",
+          "3 + 1 = 4 Ω。4 Ωと4 Ωの並列は2 Ω"
+        ],
+        [
+          "端子間",
+          "2 + 2 = 4 Ω"
+        ]
+      ],
+      "caption": "同じ抵抗が2本並列なら合成抵抗は1本の半分",
+      "pinned_numbers": [
+        "3 Ω×2",
+        "6 Ω",
+        "1 Ω",
+        "4 Ω",
+        "2 Ω"
+      ],
+      "progressive": true
     }
   ]
 }

@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。情報です。",
+      "say": "正解は1番。シーは最大260オクテットの情報フィールドです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "エルエーピーディーのフレームでは、アドレス、制御、情報の順にフィールドが並びます。図のシーは情報フィールドに相当します。最大260オクテットという長さも、この情報フィールドを指す条件として確認します。",
+      "say": "1番の情報フィールドは、フレームというひとまとまりの中で、実際に届けたい情報を入れる欄です。図のシーで、長さは最大260オクテットです。1オクテットは8ビットです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。制御フィールドは図のビーで、シーではありません。",
+      "say": "2番の制御フィールドは図のビーです。フレームの種類や順序などを制御します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。アドレスフィールドは図のエーで、シーではありません。",
+      "say": "3番のアドレスフィールドは先にあるエーです。どの宛先やサービスかを識別します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -163,7 +163,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "最大260オクテットという長さも、この情報フィールドを指す条件として確認します。",
+      "say": "宛先、制御、届けたい情報の順に並ぶと考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,16 +183,16 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "制御",
-      "error_span": "制御",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "アドレス",
-      "error_span": "アドレス",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     }
   ],
@@ -207,6 +207,31 @@
     {
       "claim": "公式の図、表、または式の読み方",
       "source": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a16292ca933d.pdf#page=9"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/dekyo-charge-2/2026-first/q31.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "LAPDフレームの3つの欄",
+      "rows": [
+        [
+          "A アドレス",
+          "宛先やサービスの識別"
+        ],
+        [
+          "B 制御",
+          "順序やフレーム種別など"
+        ],
+        [
+          "C 情報",
+          "届けたい内容。最大260オクテット"
+        ]
+      ],
+      "caption": "1オクテットは8ビット"
     }
   ]
 }

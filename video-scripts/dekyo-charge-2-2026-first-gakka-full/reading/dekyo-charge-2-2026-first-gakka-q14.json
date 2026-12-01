@@ -122,7 +122,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。40キロメートルです。",
+      "say": "正解は2番。回線は40キロメートルです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -133,7 +133,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "増幅後の15ミリワットは入力150ミリワットの10分の1なので、全体で10デシベルの損失です。途中の増幅器で50デシベル加わっているため、回線だけでは60デシベル落ちています。60を1点5で割ると40キロメートルです。",
+      "say": "2番を出す条件は、入力150ミリワット、受け取った電力15ミリワット、増幅50デシベルです。出力は入力の10分の1なので、全体で10デシベル減っています。途中で50デシベル増えた分を戻すと、回線の損失は60デシベルです。1キロにつき1点5デシベルなので、60を1点5で割って40キロです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -143,7 +143,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "回線だけの損失は、増幅器を含めた全体のレベル変化から求めます。",
+      "say": "測った電力の差には途中の増幅が入っています。回線の損失だけに戻して長さを出します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -155,7 +155,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "20",
-      "error_span": "20",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -171,7 +171,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "60",
-      "error_span": "60",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     }
@@ -204,6 +204,38 @@
     {
       "claim": "公式の図、表、または式の読み方",
       "source": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a16292ca933d.pdf#page=6"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/dekyo-charge-2/2026-first/q14.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "calc",
+      "title": "回線の損失から距離を求める",
+      "rows": [
+        [
+          "全体の損失",
+          "15/150 = 0.1 → 10 dB減少"
+        ],
+        [
+          "回線の損失",
+          "10 + 50 = 60 dB"
+        ],
+        [
+          "回線長",
+          "60 ÷ 1.5 = 40 km"
+        ]
+      ],
+      "caption": "回線の後ろに50 dBの増幅器",
+      "pinned_numbers": [
+        "150 mW",
+        "15 mW",
+        "50 dB",
+        "1.5 dB/km"
+      ],
+      "progressive": true
     }
   ]
 }

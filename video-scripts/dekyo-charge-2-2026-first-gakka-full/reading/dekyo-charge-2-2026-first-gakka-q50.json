@@ -110,7 +110,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。物件に損傷を与えないという選択肢です。",
+      "say": "正解は3番。人を傷つけたり、物を損傷したりしないようにします。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "有線電気通信法の技術基準は、人体への危害と物件への損傷を生じさせないことを確保すべき事項に含めます。",
+      "say": "3番の物件は建物や設備などの物です。有線電気通信設備の技術基準では、人に危害を及ぼさず、物も傷つけないようにすることを確保します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。この空欄は設備の物理的な安全性を表し、通信の秘密に関する文言ではありません。",
+      "say": "1番の通信の秘密は、通信内容を守る規定に関わります。ここは設備の物理的な安全を問います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。利用者の利益一般ではなく、人体・物件に対する安全性の規定です。",
+      "say": "2番は利用者の利益全体を挙げます。この条件は、人や物に被害を出さないことを定めています。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -153,7 +153,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "有線電気通信法の技術基準は、人体への危害と物件への損傷を生じさせないことを確保すべき事項に含めます。",
+      "say": "人体への危害と対で書かれているのは、物件への損傷です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -165,16 +165,16 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "通信の秘密を侵さない",
-      "error_span": "通信の秘密を侵さない",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "利用者の利益を阻害しない",
-      "error_span": "利用者の利益を阻害しない",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -190,6 +190,24 @@
     {
       "claim": "法規は 2026 年 5 月 24 日の試験実施日に施行されている法令に基づく。",
       "source": "https://www.dekyo.or.jp/shiken/charge/guide-supplement/1315"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "table",
+      "title": "有線電気通信設備の安全に関する技術基準",
+      "rows": [
+        [
+          "人",
+          "人体に危害を及ぼさない"
+        ],
+        [
+          "物",
+          "物件に損傷を与えない"
+        ]
+      ],
+      "caption": "有線電気通信法で確保すべき事項の例"
     }
   ]
 }

@@ -118,7 +118,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ビーのみ正しいという選択肢です。",
+      "say": "正解は2番。応答後に音を止めるビーだけが正しいです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エーは交流ループとした点が誤りで、応答は直流ループの形成によって検知されます。ビーのとおり、応答後は着信側への呼出信号と発信側への呼出音が停止します。したがってビーのみ正しい組合せです。",
+      "say": "2番のビーでは、相手が応答したら、相手の電話を鳴らす信号と、かけた人に聞こえる呼出音を止めます。エーは受話器を取ると交流の輪ができるとしています。交換機は直流の回路が閉じ、電流が流れたことで応答を検知します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -139,7 +139,7 @@
       "id": "s10",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "したがってビーのみ正しい組合せです。",
+      "say": "着信を知らせる信号と、相手が応答したことを検知する直流回路は別です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -151,7 +151,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "Aのみ正しい",
-      "error_span": "Aのみ正しい",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s09"
     },
@@ -167,7 +167,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "AもBも正しい",
-      "error_span": "AもBも正しい",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s09"
     },
@@ -175,9 +175,27 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "AもBも正しくない",
-      "error_span": "AもBも正しくない",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "table",
+      "title": "アナログ電話の相手が出たとき",
+      "rows": [
+        [
+          "A 応答の検知",
+          "着信側の直流回路が閉じる。交流ループではない"
+        ],
+        [
+          "B 呼び出しの停止",
+          "着信側への呼出信号と発信側への呼出音を止める"
+        ]
+      ],
+      "caption": "Bのみ正しい"
     }
   ]
 }

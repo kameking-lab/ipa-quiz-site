@@ -112,7 +112,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。電気通信とは、有線、無線その他の機械的方法により、符号、音響又は影像を送り、伝え、又は受けることをいうという選択肢です。",
+      "say": "正解は1番。電気通信は、電磁的方法で符号や音などを送ったり受けたりします。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "電気通信の定義は電磁的方法であり、機械的方法とする肢1が誤りです。有線か無線かではなく、信号等を電磁的方法で送受する点が定義の要点です。",
+      "say": "1番は機械的方法としていますが、法律の定義は電磁的方法です。有線でも無線でも、電気や電波を使って、符号、音響、影像を送ったり伝えたり受けたりします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -133,7 +133,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。音声伝送役務の帯域・用途とデータ伝送役務を除くという説明は、施行規則の定義に合います。",
+      "say": "2番の音声伝送役務は、主に4キロヘルツ帯域の音声などを運ぶ機能を、他人が通信に使えるようにするものです。データ伝送役務は除きます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -144,7 +144,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。登録を受けた者と届出をした者の両方を電気通信事業者とする説明です。",
+      "say": "3番の電気通信事業者は、総務大臣に登録された者と届出をした者の両方を含みます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -155,7 +155,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "有線か無線かではなく、信号等を電磁的方法で送受する点が定義の要点です。",
+      "say": "1番は、通信に使う方法を機械的としたところを直します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -167,7 +167,7 @@
       "choice_label": "1",
       "verdict": "correct",
       "judgement_span": "電気通信とは、有線、無線その他の機械的方法により、符号、音響又は影像を送り、伝え、又は受けることをいう。",
-      "error_span": null,
+      "error_span": "機械的方法",
       "reason_mode": "brief",
       "covered_by": "s09"
     },
@@ -176,7 +176,7 @@
       "verdict": "incorrect",
       "judgement_span": "音声伝送役務とは、おおむね4キロヘルツ帯域の音声その他の音響を伝送交換する機能を有する電気通信設備を他人の通信の用に供する電気通信役務であってデータ伝送役務以外のものをいう。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -184,7 +184,7 @@
       "verdict": "incorrect",
       "judgement_span": "電気通信事業者とは、電気通信事業を営むことについて、電気通信事業法の規定による総務大臣の登録を受けた者及び同法の規定により総務大臣への届出をした者をいう。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     }
   ],
@@ -192,6 +192,28 @@
     {
       "claim": "法規は 2026 年 5 月 24 日の試験実施日に施行されている法令に基づく。",
       "source": "https://www.dekyo.or.jp/shiken/charge/guide-supplement/1315"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "table",
+      "title": "電気通信事業法と施行規則の用語",
+      "rows": [
+        [
+          "電気通信",
+          "有線・無線などの電磁的方法で符号・音響・影像を送受"
+        ],
+        [
+          "音声伝送役務",
+          "おおむね4 kHz帯域の音声などを運ぶ。データ伝送役務は除く"
+        ],
+        [
+          "電気通信事業者",
+          "総務大臣の登録を受けた者、または届出をした者"
+        ]
+      ],
+      "caption": "機械的方法とした1番が誤り"
     }
   ]
 }

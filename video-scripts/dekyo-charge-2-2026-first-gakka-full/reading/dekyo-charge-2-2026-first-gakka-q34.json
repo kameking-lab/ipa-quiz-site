@@ -99,7 +99,7 @@
       "id": "s07",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。符号器です。",
+      "say": "正解は3番。アナログの音をデジタルの符号にする符号器です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -110,7 +110,7 @@
       "id": "s08",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "入力されたアナログ音声をピーシーエム信号にするのは符号器です。ピーシーエム化は音声をデジタルの符号として表す処理であり、搬送波を扱う変調回路や、加入者線そのものの終端回路の機能とは区別します。",
+      "say": "3番の符号器は、声の強さを一定間隔で取り、数字にして、ビットの並びに変えます。この方式がピーシーエムです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。搬送波の特性を変える回路で、音声のピーシーエム符号化を指しません。",
+      "say": "1番の変調回路は、情報に合わせて信号を運ぶ波を変える回路です。声を数字にする働きとは異なります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。加入者線を終端する回路で、ここでの音声符号化の機能名ではありません。",
+      "say": "2番の加入者線終端回路は、回線との電気的な接続部を担います。音声を符号に変える回路ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ピーシーエム化は音声をデジタルの符号として表す処理であり、搬送波を扱う変調回路や、加入者線そのものの終端回路の機能とは区別します。",
+      "say": "端末から入る声が、数字の並びになる部分を探します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -154,16 +154,16 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "変調回路",
-      "error_span": "変調回路",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s09"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "加入者線終端回路",
-      "error_span": "加入者線終端回路",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -173,6 +173,28 @@
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s08"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s08",
+      "kind": "table",
+      "title": "ターミナルアダプタ内の音声の変換",
+      "rows": [
+        [
+          "入力",
+          "アナログインタフェースから音声"
+        ],
+        [
+          "符号器",
+          "音声の値を読み、量子化して符号にする"
+        ],
+        [
+          "出力",
+          "PCMのデジタル信号"
+        ]
+      ],
+      "caption": "変調回路や加入者線終端回路とは役割が異なる"
     }
   ]
 }

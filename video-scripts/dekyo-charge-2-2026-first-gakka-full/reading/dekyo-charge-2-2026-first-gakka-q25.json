@@ -123,7 +123,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。1点9、ハイフン、ディーです。",
+      "say": "正解は1番。現品表示は1点9、ハイフン、ディーです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -134,7 +134,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "設問のディーイーシーティー方式を参考にしたデジタルコードレス電話の現品表示は1点9、ハイフン、ディーです。1点9、ハイフン、ピーや2点4ギガヘルツ帯の方式を表す記号を選ばず、エーアールアイビーエスティーディーとティー101に対応する表示を確認する問題です。",
+      "say": "1番はデクト方式を参考にした所定規格のデジタルコードレス電話の表示です。1点9は使う周波数の帯域を示し、後ろのディーで方式を見分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -144,7 +144,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。設問のディーイーシーティー方式の表示はピーではなくディーです。",
+      "say": "2番の1点9、ハイフン、ピーは周波数帯は合いますが、方式を表す文字が違います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -155,7 +155,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。2点4ギガヘルツ帯の表示で、1点9ギガヘルツ帯の設問とは異なります。",
+      "say": "3番の2点4で始まる表示は2点4ギガヘルツ帯で、ここで問う帯域とは異なります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -166,7 +166,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。2点4ギガヘルツ帯の表示で、設問の方式の記号ではありません。",
+      "say": "4番も2点4で始まります。デクト方式を参考にした設問の表示ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -177,7 +177,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "1点9、ハイフン、ピーや2点4ギガヘルツ帯の方式を表す記号を選ばず、エーアールアイビーエスティーディーとティー101に対応する表示を確認する問題です。",
+      "say": "最初の数字が表す周波数の帯域と、続く方式の表示の両方を確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -197,25 +197,47 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "1.9-P",
-      "error_span": "1.9-P",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "2.4DS/OF4",
-      "error_span": "2.4DS/OF4",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "2.4DS2",
-      "error_span": "2.4DS2",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "table",
+      "title": "デジタルコードレス電話の現品表示",
+      "rows": [
+        [
+          "規格",
+          "ARIB STD-T101。DECT方式を参考"
+        ],
+        [
+          "正答の表示",
+          "1.9-D"
+        ],
+        [
+          "区別",
+          "1.9-Pは別の表示。2.4で始まる肢は帯域が異なる"
+        ]
+      ],
+      "caption": "親機やステッカーの記号で確認"
     }
   ]
 }

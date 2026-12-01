@@ -102,7 +102,7 @@
       "id": "s07",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。パーセント・イーエスです。",
+      "say": "正解は3番。誤りがあった秒の割合を示すパーセントイーエスです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -113,7 +113,7 @@
       "id": "s08",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "パーセントイーエスは、符号誤りを生じた秒の割合を表し、誤りがどの時間帯に現れたかを捉える指標です。総ビット数に対する誤り数の比ビーイーアールや、音声などの主観品質を表すエムオーエスと使い分けます。",
+      "say": "3番では、測定中の各秒に誤りが1つでもあったかを数えます。同じ誤り数でも、短い時間に集中した場合と長く散った場合では、誤った秒の数が変わります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。全ビットに対する誤りビットの比で、誤りを生じた秒の割合ではありません。",
+      "say": "1番のビーイーアールは、全ビット数に対する誤ったビットの割合です。誤りの集中の仕方は区別できません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。主観評価による品質の尺度です。",
+      "say": "2番のエムオーエスは、人が聞いた品質などを評価した平均点です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -145,7 +145,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "総ビット数に対する誤り数の比ビーイーアールや、音声などの主観品質を表すエムオーエスと使い分けます。",
+      "say": "数えるものが誤りのあった秒か、誤ったビットか、評価の点数かを見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -157,16 +157,16 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "BER",
-      "error_span": "BER",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s09"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "MOS",
-      "error_span": "MOS",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -183,6 +183,28 @@
       "literal": "%",
       "meaning": "百分率",
       "reading": "パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s08",
+      "kind": "table",
+      "title": "伝送品質の指標で数えるもの",
+      "rows": [
+        [
+          "%ES",
+          "誤りのあった秒数 ÷ 測定対象の秒数 × 100"
+        ],
+        [
+          "BER",
+          "誤ったビット数 ÷ 総ビット数"
+        ],
+        [
+          "MOS",
+          "利用者などによる主観評価の平均"
+        ]
+      ],
+      "caption": "誤りが時間的に集中したかは秒単位のほうが見やすい"
     }
   ]
 }

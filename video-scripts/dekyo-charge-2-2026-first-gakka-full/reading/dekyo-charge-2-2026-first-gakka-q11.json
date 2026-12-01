@@ -114,7 +114,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。329です。",
+      "say": "正解は2番。十進数で329です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "同じ桁が両方とも1のときだけ1にすると、イチ、ゼロ、イチ、ゼロ、ゼロ、イチ、ゼロ、ゼロ、イチです。十進数では、256と64と8と1を足して329になります。",
+      "say": "2番を求めます。上の二進数はイチゼロイチイチゼロイチイチゼロイチです。下はイチイチイチゼロゼロイチゼロイチイチです。各桁で両方に1がある場所だけ残します。残る1は256の位、64の位、8の位、1の位です。合計は329です。3番の658は全部を左へ1桁ずらした値です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -135,7 +135,7 @@
       "id": "s10",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "先に同じ位置の桁の論理積を取り、そのあとで桁の重みを足します。",
+      "say": "先に同じ桁の1を残し、右端を1の位として十進数に直します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -147,7 +147,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "297",
-      "error_span": "297",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s09"
     },
@@ -163,8 +163,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "658",
-      "error_span": "658",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s09"
     }
   ],
@@ -191,6 +191,37 @@
     {
       "claim": "公式の図、表、または式の読み方",
       "source": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a16292ca933d.pdf#page=4"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/dekyo-charge-2/2026-first/q11.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "calc",
+      "title": "2進数の論理積を10進数に直す",
+      "rows": [
+        [
+          "入力",
+          "101101101 ／ 111001011"
+        ],
+        [
+          "同じ位置に1",
+          "101001001"
+        ],
+        [
+          "重みを足す",
+          "256 + 64 + 8 + 1 = 329"
+        ]
+      ],
+      "caption": "左に1桁ずれると結果が2倍になる",
+      "pinned_numbers": [
+        "101101101",
+        "111001011",
+        "329"
+      ],
+      "progressive": true
     }
   ]
 }

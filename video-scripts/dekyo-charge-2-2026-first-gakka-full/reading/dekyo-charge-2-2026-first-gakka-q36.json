@@ -99,7 +99,7 @@
       "id": "s07",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。ディーオーエスです。",
+      "say": "正解は1番。サービスを利用できなくするディーオーエス攻撃です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -110,7 +110,7 @@
       "id": "s08",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ディーオーエス、つまりサービス妨害攻撃は、利用者がサービスを使えない状態にすることが目的です。パスワードなどを総当たりで推測する攻撃や、未修正の脆弱性を狙う攻撃という分類とは着目点が異なります。",
+      "say": "1番のディーオーエスは、正規の利用者がサービスを使いにくくなったり、使えなくなったりすることを狙います。サービスの利用を妨げるという目的で分類します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。認証情報などを総当たりで試す手法です。",
+      "say": "2番のブルートフォースは、認証情報などの候補を総当たりする方式の呼び名です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。未修正の脆弱性を悪用するという分類で、設問のサービス妨害の名称ではありません。",
+      "say": "3番のゼロデイは、弱点への修正が利用できない段階に着目した呼び名です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "パスワードなどを総当たりで推測する攻撃や、未修正の脆弱性を狙う攻撃という分類とは着目点が異なります。",
+      "say": "何を妨げるか、どのような分類名を問うかを読みます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -162,17 +162,39 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ブルートフォース",
-      "error_span": "ブルートフォース",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s09"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ゼロデイ",
-      "error_span": "ゼロデイ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s08",
+      "kind": "table",
+      "title": "セキュリティの用語で着目する点",
+      "rows": [
+        [
+          "DoS",
+          "正規ユーザーがサービスを使うことを妨害"
+        ],
+        [
+          "ブルートフォース",
+          "認証情報などの候補を総当たり"
+        ],
+        [
+          "ゼロデイ",
+          "弱点への対策が提供される前の悪用"
+        ]
+      ],
+      "caption": "設問はサービスの利用を妨げる目的を問う"
     }
   ]
 }

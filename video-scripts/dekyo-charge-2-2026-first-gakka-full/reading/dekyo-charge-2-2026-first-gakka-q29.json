@@ -102,7 +102,7 @@
       "id": "s07",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。ディーです。",
+      "say": "正解は3番。つなぐ、切るという制御はディーチャネルで送ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -113,7 +113,7 @@
       "id": "s08",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "アイエスディーエヌの回線交換では、利用者の音声やデータと、呼を設定・解放する制御信号を別のチャネルで扱います。呼制御信号はディーチャネルで伝送されるため、利用者情報用のビーチャネルと区別します。",
+      "say": "3番のディーチャネルは、電話を始める準備や終わりの手続などを知らせます。相手とやりとりする音声は、別のチャネルで運びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。設問の基本インタフェースの呼制御信号に用いるチャネルではありません。",
+      "say": "1番のエイチチャネルは高速の情報を運ぶためのチャネルで、この基本インタフェースの呼制御用ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。音声やデータなど利用者情報を運ぶチャネルです。",
+      "say": "2番のビーチャネルは、利用者の音声やデータを運びます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -145,7 +145,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "呼制御信号はディーチャネルで伝送されるため、利用者情報用のビーチャネルと区別します。",
+      "say": "連絡を始めるための制御と、始まった後の音声やデータを区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -157,16 +157,16 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "H",
-      "error_span": "H",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s09"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "B",
-      "error_span": "B",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -176,6 +176,24 @@
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s08"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s08",
+      "kind": "table",
+      "title": "ISDN基本インタフェースのチャネル",
+      "rows": [
+        [
+          "Dチャネル",
+          "接続・解放などの呼制御信号"
+        ],
+        [
+          "Bチャネル",
+          "利用者がやりとりする音声やデータ"
+        ]
+      ],
+      "caption": "設問は呼制御信号を運ぶチャネル"
     }
   ]
 }

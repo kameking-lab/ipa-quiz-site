@@ -126,7 +126,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。2分です。",
+      "say": "正解は2番。選択信号を送り終えて、2分以内です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -137,7 +137,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "アナログ電話端末等が相手の応答を自動確認し、応答を確認できなければ、選択信号の送出終了後2分以内に直流回路を開きます。",
+      "say": "2番の選択信号は、相手の番号を指定する信号です。相手の応答を自動で確かめる端末で、応答が確認できなければ、使い続けないよう直流回路を開きます。番号を送り終えた時点から2分以内です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -147,7 +147,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "アナログ電話端末等が相手の応答を自動確認し、応答を確認できなければ、選択信号の送出終了後2分以内に直流回路を開きます。",
+      "say": "どの操作から時間を測るかが重要です。送出を始めた時点ではなく、終えた時点です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -159,7 +159,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "1分",
-      "error_span": "1分",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -175,7 +175,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "3分",
-      "error_span": "3分",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     }
@@ -184,6 +184,28 @@
     {
       "claim": "法規は 2026 年 5 月 24 日の試験実施日に施行されている法令に基づく。",
       "source": "https://www.dekyo.or.jp/shiken/charge/guide-supplement/1315"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "応答がない場合のアナログ電話端末",
+      "rows": [
+        [
+          "起点",
+          "選択信号の送出が終了"
+        ],
+        [
+          "条件",
+          "相手から応答を確認できない"
+        ],
+        [
+          "動作",
+          "2分以内に直流回路を開く"
+        ]
+      ],
+      "caption": "応答を自動的に確認する場合"
     }
   ]
 }

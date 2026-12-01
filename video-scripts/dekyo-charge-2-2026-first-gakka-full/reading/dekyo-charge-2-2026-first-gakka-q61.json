@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。光学的です。",
+      "say": "正解は2番。電気的条件と並ぶのは光学的条件です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "専用通信回線設備等端末では、告示する電気的条件又は光学的条件のいずれかへの適合が求められます。端末の接続に用いる方式に応じて、電気的又は光学的な条件を確認します。",
+      "say": "2番の光学的条件は、光の信号で設備につなぐときに関わる決まりです。専用通信回線設備等端末は、総務大臣が告示する電気的条件と光学的条件のどちらかに適合します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -144,7 +144,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。この規定で電気的条件と組にされるものは、磁気的条件ではありません。",
+      "say": "1番の磁気的条件は、ここで電気的条件と並ぶ語ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -155,7 +155,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。機械的条件への適合を選択肢とする条文ではありません。",
+      "say": "3番の機械的条件は端子の形状などに関係しますが、この規定で選ぶ条件ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -166,7 +166,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "端末の接続に用いる方式に応じて、電気的又は光学的な条件を確認します。",
+      "say": "接続で電気の信号を使う場合と、光を使う場合があることに注目します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -178,8 +178,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "磁気的",
-      "error_span": "磁気的",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -194,8 +194,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "機械的",
-      "error_span": "機械的",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     }
   ],
@@ -203,6 +203,24 @@
     {
       "claim": "法規は 2026 年 5 月 24 日の試験実施日に施行されている法令に基づく。",
       "source": "https://www.dekyo.or.jp/shiken/charge/guide-supplement/1315"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "専用通信回線設備等端末の接続条件",
+      "rows": [
+        [
+          "電気的条件",
+          "電気による接続の条件"
+        ],
+        [
+          "光学的条件",
+          "光による接続の条件"
+        ]
+      ],
+      "caption": "総務大臣が告示する条件のいずれかに適合"
     }
   ]
 }

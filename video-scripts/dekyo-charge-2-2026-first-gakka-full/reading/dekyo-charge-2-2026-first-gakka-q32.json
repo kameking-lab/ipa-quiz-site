@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。切断です。",
+      "say": "正解は2番。データ転送の後に送るエックスは切断です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "データ転送を終えて回線の解放へ進む際の、図中エックスに当たるメッセージは切断です。通信の開始に用いる呼設定とは段階が異なります。図の矢印の送信方向と、データ転送後という位置を確認します。",
+      "say": "2番の切断メッセージは、やりとりが終わった後、使っていた回線を解放する手順へ移る合図です。図ではデータを送り終えた直後に位置します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。図で問われている解放開始のメッセージ名ではありません。",
+      "say": "1番の中断は一時的に通話を保留するなど、解放の開始とは異なる段階を表します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。通信開始時のメッセージで、データ転送後の解放とは異なります。",
+      "say": "3番の呼設定は接続を始めるためのメッセージです。図で問うのは終了側です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -163,7 +163,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "呼制御のメッセージは、データ転送が終わってから解放完了するまでの順番で整理します。",
+      "say": "エックスがデータ転送の前か、後で解放に向かう所かを見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -175,8 +175,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "中断",
-      "error_span": "中断",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -191,8 +191,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "呼設定",
-      "error_span": "呼設定",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     }
   ],
@@ -207,6 +207,31 @@
     {
       "claim": "公式の図、表、または式の読み方",
       "source": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a16292ca933d.pdf#page=9"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/dekyo-charge-2/2026-first/q32.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "回線交換で通信を始めるときと終わるとき",
+      "rows": [
+        [
+          "開始",
+          "呼設定で接続を準備"
+        ],
+        [
+          "接続中",
+          "データを転送"
+        ],
+        [
+          "終了",
+          "Xの切断で解放に向かう"
+        ]
+      ],
+      "caption": "Xは転送の後に送る"
     }
   ]
 }

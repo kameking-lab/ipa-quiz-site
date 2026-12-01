@@ -102,7 +102,7 @@
       "id": "s07",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。25メートルです。",
+      "say": "正解は3番。延長接続コードは最長25メートルです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -113,7 +113,7 @@
       "id": "s08",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ポイント・ツー・ポイント構成で、配線ケーブルのジャックからアイエスディーエヌ標準端末までの延長接続コードは最長25メートルです。バス配線など別の構成の値と混ぜず、設問に示された配線構成と区間を確認します。",
+      "say": "3番は、1つの網側機器と1つの端末を結ぶポイント・ツー・ポイント構成です。固定配線のジャックから標準端末までに使う延長接続コードの上限が25メートルです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "バス配線など別の構成の値と混ぜず、設問に示された配線構成と区間を確認します。",
+      "say": "回線全体の長さを求めるのではなく、どの2点の間のコードかを確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -135,7 +135,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "5",
-      "error_span": "5",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s08"
     },
@@ -143,7 +143,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "15",
-      "error_span": "15",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s08"
     },
@@ -154,6 +154,28 @@
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s08"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s08",
+      "kind": "table",
+      "title": "ポイント・ツー・ポイントの延長コード",
+      "rows": [
+        [
+          "構成",
+          "網側機器と端末を1対1で接続"
+        ],
+        [
+          "測る区間",
+          "配線ケーブルのジャックからISDN標準端末まで"
+        ],
+        [
+          "最長",
+          "25 m"
+        ]
+      ],
+      "caption": "固定配線そのものの長さは別"
     }
   ]
 }

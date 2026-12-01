@@ -110,7 +110,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。技術基準です。",
+      "say": "正解は3番。接続が総務省令の技術基準に合わない場合です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "接続請求を拒める場合の一つは、端末設備の接続が総務省令で定める技術基準に適合しない場合です。端末設備の基準に適合しているかが、請求の取扱いを判断する要点です。",
+      "say": "3番の技術基準は、回線に端末をつなぐ方法に求められる技術上の決まりです。利用者が接続を求めたとき、技術基準に合わないなどの例外を除き、事業者は拒めません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。この接続の適否を判定する規定は、管理規程への適合を挙げていません。",
+      "say": "1番の管理規程は、事業者が設備の管理方法を定めるものです。端末の接続に適用する基準ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。検査規格という名称ではなく、技術基準への適合が規定されています。",
+      "say": "2番の検査規格は、空欄の法令上の名称とは異なります。接続の適合を判定するのは技術基準です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -153,7 +153,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "端末設備の基準に適合しているかが、請求の取扱いを判断する要点です。",
+      "say": "接続請求は原則拒めません。条文が認める例外の条件を読みます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -165,16 +165,16 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "管理規程",
-      "error_span": "管理規程",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "検査規格",
-      "error_span": "検査規格",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -190,6 +190,24 @@
     {
       "claim": "法規は 2026 年 5 月 24 日の試験実施日に施行されている法令に基づく。",
       "source": "https://www.dekyo.or.jp/shiken/charge/guide-supplement/1315"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "table",
+      "title": "端末設備を事業者の回線につなぐ請求",
+      "rows": [
+        [
+          "原則",
+          "事業者は接続請求を拒めない"
+        ],
+        [
+          "例外の例",
+          "接続が総務省令の技術基準に合わない"
+        ]
+      ],
+      "caption": "設備管理の規程と、接続の技術基準は別"
     }
   ]
 }

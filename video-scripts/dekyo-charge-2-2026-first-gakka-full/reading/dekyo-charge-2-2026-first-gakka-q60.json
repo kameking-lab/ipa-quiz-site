@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。電気通信回線です。",
+      "say": "正解は3番。電気通信回線に直流電圧を加えてはいけません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "総合デジタル通信端末等が直流電圧を加えてはならない対象は、電気通信回線です。電気通信回線と、利用者側の配線設備・他の端末設備を区別する問題です。",
+      "say": "3番の回線は、端末が通信するためにつながる線です。総合デジタル通信端末などが、そこに直流の電圧をかけることを規則が禁じます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -144,7 +144,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。この規定で直接挙げられている対象は、他の端末設備ではなく電気通信回線です。",
+      "say": "1番の他の端末設備は、利用者の別の機器です。ここで規則が挙げる対象は回線です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -155,7 +155,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。配線設備という名称を入れると、この条文の対象と一致しません。",
+      "say": "2番は利用者側の配線設備を挙げます。条文が指定する対象の名称は電気通信回線です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -166,7 +166,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "電気通信回線と、利用者側の配線設備・他の端末設備を区別する問題です。",
+      "say": "電圧をかける側の機器と、かけてはならない側の回線を分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -178,16 +178,16 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "他の端末設備",
-      "error_span": "他の端末設備",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "配線設備",
-      "error_span": "配線設備",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -203,6 +203,24 @@
     {
       "claim": "法規は 2026 年 5 月 24 日の試験実施日に施行されている法令に基づく。",
       "source": "https://www.dekyo.or.jp/shiken/charge/guide-supplement/1315"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "直流電圧の禁止が及ぶ先",
+      "rows": [
+        [
+          "機器",
+          "総合デジタル通信端末等"
+        ],
+        [
+          "禁止",
+          "電気通信回線に対して直流電圧を加える"
+        ]
+      ],
+      "caption": "他の端末や配線設備と置き換えない"
     }
   ]
 }

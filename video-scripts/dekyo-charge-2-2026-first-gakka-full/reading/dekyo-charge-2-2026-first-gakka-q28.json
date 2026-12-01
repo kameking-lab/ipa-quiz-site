@@ -106,7 +106,7 @@
       "id": "s07",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エヌティー2です。",
+      "say": "正解は3番。エヌティー2がなければエス点とティー点は同じ位置です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -117,7 +117,7 @@
       "id": "s08",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エス点とティー点の間にはエヌティー2が位置します。エヌティー2が存在しなければ両参照点が一致してエス、スラッシュ、ティー点になります。端末側のティーイー1や、加入者線を終端するエヌティー1がなくなることを意味するわけではありません。",
+      "say": "3番のエヌティー2は、自宅や事業所側で通信をまとめたり切り替えたりする機能です。エス点とティー点はその機能の両側です。間に機能がなければ、1か所になります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -127,7 +127,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。端末の機能群であり、エス点とティー点の間の機能群ではありません。",
+      "say": "1番のティーイー1は網に対応する端末です。エス点とティー点の間にある機能ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -138,7 +138,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。加入者線側の終端機能で、エス、スラッシュ、ティー点の一致により省略される機能群ではありません。",
+      "say": "2番のエヌティー1は加入者線を終端します。エヌティー2がない構成でも残ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "端末側のティーイー1や、加入者線を終端するエヌティー1がなくなることを意味するわけではありません。",
+      "say": "参照点は接続の境目です。境目の間にある機能が省かれると境目が一致します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -161,16 +161,16 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "TE1",
-      "error_span": "TE1",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s09"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "NT1",
-      "error_span": "NT1",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -180,6 +180,24 @@
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s08"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s08",
+      "kind": "table",
+      "title": "S点とT点の間にある機能",
+      "rows": [
+        [
+          "NT2あり",
+          "端末側 → S点 → NT2 → T点 → NT1"
+        ],
+        [
+          "NT2なし",
+          "端末側 → S/T点 → NT1"
+        ]
+      ],
+      "caption": "S点とT点の一致はNT2がない構成"
     }
   ]
 }

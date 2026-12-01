@@ -103,7 +103,7 @@
       "id": "s07",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。1ミリワットです。",
+      "say": "正解は1番。0デシベルミリワットは1ミリワットです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -114,7 +114,7 @@
       "id": "s08",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "デシベルミリワットは、1ミリワットを基準とした電力の絶対レベルです。電力を1ミリワットで割った比の常用対数を10倍します。電力が1ミリワットなら比が1なので、常用対数は0です。",
+      "say": "1番のデシベルミリワットは、1ミリワットと比べた電力を表します。電力を1ミリワットで割り、その比の常用対数、つまり10の何乗かを求め、10倍します。比が1なら10の0乗なので0です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "電力が1ミリワットなら比が1なので、常用対数は0です。",
+      "say": "0デシベルは電力がないという意味ではなく、基準と同じ大きさという意味です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -144,7 +144,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "10",
-      "error_span": "10",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s08"
     },
@@ -152,7 +152,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "100",
-      "error_span": "100",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s08"
     }
@@ -162,6 +162,33 @@
       "literal": "=",
       "meaning": "等式",
       "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s08",
+      "kind": "calc",
+      "title": "信号電力をdBmで表す",
+      "rows": [
+        [
+          "基準",
+          "1 mW"
+        ],
+        [
+          "電力が基準と同じ",
+          "10 × log₁₀(1 mW/1 mW) = 0 dBm"
+        ],
+        [
+          "対応",
+          "10 mWは10 dBm、100 mWは20 dBm"
+        ]
+      ],
+      "caption": "略号のmは基準の1 mWを示す",
+      "pinned_numbers": [
+        "0 dBm",
+        "1 mW"
+      ],
+      "progressive": true
     }
   ]
 }

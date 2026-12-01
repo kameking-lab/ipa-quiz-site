@@ -105,7 +105,7 @@
       "id": "s07",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。アールジェー、ハイフン11です。",
+      "say": "正解は1番。加入者線側に使うのはアールジェイ11です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -116,7 +116,7 @@
       "id": "s08",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "設問のディーエスユーでユー点またはエルアイ点に相当する加入者線側端子には、アールジェー、ハイフン11のモジュラジャックが使われます。宅内側のインタフェースや他の規格名を選ばず、どの参照点の端子を問うかを確認します。",
+      "say": "1番は回線を終端するディーエスユーのうち、事業者からの加入者線が来るユー点またはエルアイ点の端子です。ここではアールジェイ11のモジュラジャックを使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -126,7 +126,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。このユー点・エルアイ点の端子として問われた規格ではありません。",
+      "say": "2番のアールジェイ45は、ランなどで見る別の規格です。設問は加入者線側のジャックです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -137,7 +137,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。このディーエスユーの加入者線側端子に対応する規格ではありません。",
+      "say": "3番のアールジェイ48も、ここで示したユー点の端子の規格ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "宅内側のインタフェースや他の規格名を選ばず、どの参照点の端子を問うかを確認します。",
+      "say": "回線が来る側か、室内の端末をつなぐ側かを先に確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -168,17 +168,39 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "RJ-45",
-      "error_span": "RJ-45",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s09"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "RJ-48",
-      "error_span": "RJ-48",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s08",
+      "kind": "table",
+      "title": "DSUの加入者線側の端子",
+      "rows": [
+        [
+          "位置",
+          "U点またはLI点"
+        ],
+        [
+          "接続する線",
+          "ISDN基本アクセスのメタリック加入者線"
+        ],
+        [
+          "モジュラジャック",
+          "RJ-11"
+        ]
+      ],
+      "caption": "宅内端末側の端子とは区別"
     }
   ]
 }

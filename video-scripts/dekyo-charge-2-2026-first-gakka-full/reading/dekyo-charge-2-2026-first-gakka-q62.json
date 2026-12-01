@@ -128,7 +128,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。呼出信号受信時における直流回路の静電容量は、3マイクロファラド以下であり、インピーダンスは、75ボルト、16ヘルツの交流に対して1キロオーム以上であることという選択肢です。",
+      "say": "正解は3番。呼出信号を受けるときのインピーダンスは2キロオーム以上です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -139,7 +139,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "呼出信号受信時のインピーダンスは、75ボルト・16ヘルツの交流に対して2キロオーム以上です。肢3の1キロオームが誤りです。",
+      "say": "3番は、75ボルトで16ヘルツの交流に対して1キロオーム以上としています。インピーダンスは交流の流れにくさです。この条件では2キロオーム以上で、静電容量が3マイクロファラド以下という部分は合っています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -149,7 +149,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。直流回路を開いているときの直流抵抗1メガオーム以上という条件は正しい記述です。",
+      "say": "1番は直流回路そのものの抵抗です。回路を開いているときに1メガオーム以上で正しいです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。対地絶縁抵抗は、記載された測定条件で1メガオーム以上です。衝突防止回路についての条件も含めた記述です。",
+      "say": "2番は直流回路と大地の間に電気が漏れにくいかです。所定の測定条件で1メガオーム以上です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "肢3の1キロオームが誤りです。",
+      "say": "同じ抵抗の単位でも、直流の抵抗、対地絶縁抵抗、交流のインピーダンスを分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -184,7 +184,7 @@
       "verdict": "incorrect",
       "judgement_span": "直流回路の直流抵抗値は、1メガオーム以上であること。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -192,14 +192,14 @@
       "verdict": "incorrect",
       "judgement_span": "直流回路と大地の間の絶縁抵抗(複数の電気通信回線と接続され、かつ、回線切り替え機能を有するアナログ電話端末等であって衝突防止回路を有するものにおいては、衝突防止回路を取り外した状態における直流回路と大地の間の絶縁抵抗をいう。)は、直流200ボルト以上の一の電圧で測定した値で1メガオーム以上であること。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
       "judgement_span": "呼出信号受信時における直流回路の静電容量は、3マイクロファラド以下であり、インピーダンスは、75ボルト、16ヘルツの交流に対して1キロオーム以上であること。",
-      "error_span": null,
+      "error_span": "1キロオーム以上",
       "reason_mode": "brief",
       "covered_by": "s10"
     }
@@ -215,6 +215,32 @@
     {
       "claim": "法規は 2026 年 5 月 24 日の試験実施日に施行されている法令に基づく。",
       "source": "https://www.dekyo.or.jp/shiken/charge/guide-supplement/1315"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "直流回路を開いたときの端末条件",
+      "rows": [
+        [
+          "直流抵抗",
+          "1 MΩ以上"
+        ],
+        [
+          "対地絶縁抵抗",
+          "所定の測定条件で1 MΩ以上"
+        ],
+        [
+          "呼出時の静電容量",
+          "3 µF以下"
+        ],
+        [
+          "呼出時のインピーダンス",
+          "75 V・16 Hzの交流で2 kΩ以上"
+        ]
+      ],
+      "caption": "1 kΩ以上とした3番の数値が誤り"
     }
   ]
 }

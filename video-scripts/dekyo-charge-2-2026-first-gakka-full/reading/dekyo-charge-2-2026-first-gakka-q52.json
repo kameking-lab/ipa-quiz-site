@@ -110,7 +110,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。アクセス管理者です。",
+      "say": "正解は1番。法律上の呼び名はアクセス管理者です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "不正アクセス禁止法で、特定電子計算機の回線を通じた利用について動作を管理する者をアクセス管理者といいます。",
+      "say": "1番のアクセス管理者は、ネットワークにつながったコンピュータについて、回線を通じた特定の利用に関わる動作を管理する者です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。ネットワーク管理責任者は、この法律で示された定義の名称ではありません。",
+      "say": "2番のネットワーク管理責任者は、一般にはネットワークの担当者を指し得ますが、この法律の定義名ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。セキュリティ管理者という職名ではなく、法律上のアクセス管理者を問う空欄です。",
+      "say": "3番のセキュリティ管理者は安全対策全般の役割の呼び名です。この空欄はアクセス管理者です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -153,7 +153,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "不正アクセス禁止法で、特定電子計算機の回線を通じた利用について動作を管理する者をアクセス管理者といいます。",
+      "say": "職場での肩書きとは別に、法律がその役割を何と呼ぶかを確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -173,16 +173,16 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ネットワーク管理責任者",
-      "error_span": "ネットワーク管理責任者",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "セキュリティ管理者",
-      "error_span": "セキュリティ管理者",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     }
   ],
@@ -190,6 +190,24 @@
     {
       "claim": "法規は 2026 年 5 月 24 日の試験実施日に施行されている法令に基づく。",
       "source": "https://www.dekyo.or.jp/shiken/charge/guide-supplement/1315"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "table",
+      "title": "不正アクセス禁止法のアクセス管理者",
+      "rows": [
+        [
+          "管理の対象",
+          "電気通信回線に接続しているコンピュータ"
+        ],
+        [
+          "管理すること",
+          "回線を介した特定利用に関わる動作"
+        ]
+      ],
+      "caption": "法律で定義された名称はアクセス管理者"
     }
   ]
 }

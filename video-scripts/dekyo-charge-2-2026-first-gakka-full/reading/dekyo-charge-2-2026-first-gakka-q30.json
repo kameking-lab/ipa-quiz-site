@@ -106,7 +106,7 @@
       "id": "s07",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エヌティーからティーイー及びティーイーからエヌティーに伝送されるフレームの周期は、125マイクロ秒であるという選択肢です。",
+      "say": "正解は2番。周期は125マイクロ秒ではなく、250マイクロ秒です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -117,7 +117,7 @@
       "id": "s08",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "48ビットのフレームを192キロビット毎秒で送るので、1フレームの周期は192000分の48イコール250マイクロ秒です。肢2の125マイクロ秒が誤りです。フレーム長48ビットと伝送速度192キロビット毎秒の記述は正しいため、時間の値を照合します。",
+      "say": "2番は、ビットのまとまりであるフレームを送る時間を求めます。1番の通り、制御用のビットなどを含め1つが48ビットです。3番の通り、上りも下りも毎秒19万2000ビットです。48を19万2000で割ると、0点00025秒です。マイクロ秒に直すと250です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -127,7 +127,7 @@
       "id": "s09",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "フレーム長48ビットと伝送速度192キロビット毎秒の記述は正しいため、時間の値を照合します。",
+      "say": "時間は、送る量を1秒当たりの速さで割って求めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -140,14 +140,14 @@
       "verdict": "incorrect",
       "judgement_span": "NTとTE間のデータ伝送単位であるフレームは、各チャネルの情報ビット、制御用ビットなどを合わせた48ビットで構成されている。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "s08"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
       "judgement_span": "NTからTE及びTEからNTに伝送されるフレームの周期は、125マイクロ秒である。",
-      "error_span": null,
+      "error_span": "125マイクロ秒",
       "reason_mode": "brief",
       "covered_by": "s08"
     },
@@ -156,7 +156,7 @@
       "verdict": "incorrect",
       "judgement_span": "NTとTE間におけるデータ信号の伝送ビットレートは、上り下り方向とも192キロビット/秒である。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "s08"
     }
   ],
@@ -165,6 +165,34 @@
       "literal": "=",
       "meaning": "等式",
       "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s08",
+      "kind": "calc",
+      "title": "ISDNレイヤ1のフレーム周期",
+      "rows": [
+        [
+          "1フレーム",
+          "48 bit"
+        ],
+        [
+          "ビットレート",
+          "192,000 bit/s。上りも下りも同じ"
+        ],
+        [
+          "周期",
+          "48 ÷ 192,000 s = 250 µs"
+        ]
+      ],
+      "caption": "125 µsとした2番が誤り",
+      "pinned_numbers": [
+        "48 bit",
+        "192 kbit/s",
+        "250 µs"
+      ],
+      "progressive": true
     }
   ]
 }

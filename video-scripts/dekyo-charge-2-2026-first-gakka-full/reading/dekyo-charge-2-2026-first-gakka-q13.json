@@ -115,7 +115,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。否定エーとビーとシーの論理和です。",
+      "say": "正解は3番。エーの否定、ビー、シーのどれかが1のときに成り立ちます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -126,7 +126,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ド・モルガンの法則から、エーと否定ビーの論理積を否定した項は、否定エーまたはビーになります。すでに同じ二つの項があるので、重複をまとめると、否定エー、ビー、シーの論理和になります。",
+      "say": "3番へ変形します。エーとビーの否定の積に、全体を否定する印があります。積の否定はそれぞれを否定して、または、でつなぎます。否定エーまたはビーです。すでに同じ項が式にあるので重複を除くと、否定エー、ビー、シーが残ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -136,7 +136,7 @@
       "id": "s10",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "否定が掛かるのは、最後の論理積の全体です。",
+      "say": "全体の否定を内側に移すと、かつ、と、または、が入れ替わります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -148,7 +148,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "1",
-      "error_span": "1",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s09"
     },
@@ -156,7 +156,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "¬A・B＋C",
-      "error_span": "¬A・B＋C",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s09"
     },
@@ -192,6 +192,31 @@
     {
       "claim": "公式の図、表、または式の読み方",
       "source": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a16292ca933d.pdf#page=5"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/dekyo-charge-2/2026-first/q13.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "table",
+      "title": "ブール代数で論理式を整理",
+      "rows": [
+        [
+          "積の否定",
+          "¬(A・¬B) = ¬A ＋ B"
+        ],
+        [
+          "重複を除く",
+          "同じ項を論理和で足しても同じ"
+        ],
+        [
+          "結果",
+          "¬A ＋ B ＋ C"
+        ]
+      ],
+      "caption": "ド・モルガンの法則を使う"
     }
   ]
 }
