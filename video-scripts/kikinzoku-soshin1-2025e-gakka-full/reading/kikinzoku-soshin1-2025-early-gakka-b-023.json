@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。電気機器や配線等の絶縁物が破損して、目的とする電気回路以外に流れ出る電流です。",
+      "say": "正解はロ。絶縁が壊れ、回路の外へ電流が漏れることです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "絶縁の不良などによって、本来流れるべき回路の外へ電流が漏れることです。",
+      "say": "ロは、配線の絶縁が破損して電流が外へ流れるという説明でした。絶縁は、電気が意図しない場所へ流れないよう隔てることです。被覆などが傷むと、金属の外箱へ電流が漏れることがあります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。接触による別経路の成立だけでは、漏電の原因と状態を十分に説明していません。",
+      "say": "イは、接触で決められた回路を通らなくなる話でした。回路内の導体どうしが触れて近道ができる短絡もあるので、回路の外へ漏れるかが判断点です。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。人体を通る電流の説明は感電に関するもので、漏電そのものの定義とは異なります。",
+      "say": "ハは、電気が人の体を通る話でした。これは感電の説明です。漏電は、電流が本来の回路の外へ流れる現象です。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。乾燥時の火花は静電気の放電として考えられ、漏電の説明ではありません。",
+      "say": "ニは、乾いたときに金属に触れて起きる火花の話でした。体にたまった静電気が急に移動する放電です。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "絶縁の不良などによって、本来流れるべき回路の外へ電流が漏れることです。",
+      "say": "漏電は回路の外への流出、感電は人体を電流が通ることです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,8 +193,8 @@
       "verdict": "incorrect",
       "judgement_span": "接触があると、決められた回路を経ずに通る電気",
       "error_span": "接触があると、決められた回路を経ずに通る電気",
-      "reason_mode": "brief",
-      "covered_by": null
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "ロ",
@@ -202,23 +202,54 @@
       "judgement_span": "電気機器や配線等の絶縁物が破損して、目的とする電気回路以外に流れ出る電流",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "回路に触れた人体を通る電流",
       "error_span": "回路に触れた人体を通る電流",
-      "reason_mode": "brief",
-      "covered_by": null
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "乾燥しているとき、金属に触れると火花を発する電流",
       "error_span": "乾燥しているとき、金属に触れると火花を発する電流",
-      "reason_mode": "brief",
-      "covered_by": null
+      "reason_mode": "detailed",
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "term_list",
+      "title": "電気が流れる場所で見分ける",
+      "rows": [
+        [
+          "漏電",
+          "絶縁の異常で回路外へ"
+        ],
+        [
+          "短絡",
+          "導体間の近道に流れる"
+        ],
+        [
+          "感電",
+          "人体を通る"
+        ],
+        [
+          "静電気の放電",
+          "たまった電気が急に移動"
+        ]
+      ],
+      "caption": "漏電は目的の回路の外へ流れる",
+      "after_segment": [
+        "09",
+        "10",
+        "11",
+        "12"
+      ]
     }
   ]
 }

@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。プラチナ、パラジウム、オスミウムです。",
+      "say": "正解はロ。白金、パラジウム、オスミウムの組み合わせです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "プラチナは白金、パラジウムはパラジウム、オスミウムはオスミウムで、いずれも貴金属です。",
+      "say": "ロの白金、パラジウム、オスミウムは、すべて白金族です。白金族は、金や銀とともに貴金属に分類されます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。シーオーはコバルトで、貴金属元素だけの組合せにはなりません。",
+      "say": "イは金、コバルト、イリジウムでした。このうちコバルトは、貴金属には含まれません。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。銅は銅で、貴金属元素だけを並べた組合せではありません。",
+      "say": "ハはルテニウム、銅、ロジウムでした。銅が入るため、すべてが貴金属という条件を外れます。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。ピービーは鉛で、貴金属元素だけの組合せにはなりません。",
+      "say": "ニはルテニウム、鉛、銀でした。鉛が入るため、この組にも貴金属以外が含まれます。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "プラチナは白金、パラジウムはパラジウム、オスミウムはオスミウムで、いずれも貴金属です。",
+      "say": "全てを選ぶ組み合わせ問題では、各組に貴金属以外が含まれるかを確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,8 +193,8 @@
       "verdict": "incorrect",
       "judgement_span": "Au　Co　Ir",
       "error_span": "Au　Co　Ir",
-      "reason_mode": "brief",
-      "covered_by": null
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "ロ",
@@ -202,23 +202,23 @@
       "judgement_span": "Pt　Pd　Os",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "Ru　Cu　Rh",
       "error_span": "Ru　Cu　Rh",
-      "reason_mode": "brief",
-      "covered_by": null
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "Ru　Pb　Ag",
       "error_span": "Ru　Pb　Ag",
-      "reason_mode": "brief",
-      "covered_by": null
+      "reason_mode": "detailed",
+      "covered_by": "12"
     }
   ],
   "symbols": [
@@ -276,6 +276,37 @@
       "literal": "Pb",
       "meaning": "アルファベットの表記",
       "reading": "ピービー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "組み合わせに含まれる金属",
+      "rows": [
+        [
+          "イ",
+          "Co、コバルトを含む"
+        ],
+        [
+          "ロ",
+          "Pt・Pd・Osは全て白金族"
+        ],
+        [
+          "ハ",
+          "Cu、銅を含む"
+        ],
+        [
+          "ニ",
+          "Pb、鉛を含む"
+        ]
+      ],
+      "caption": "貴金属以外が1つでもあれば除く",
+      "after_segment": [
+        "09",
+        "10",
+        "11",
+        "12"
+      ]
     }
   ]
 }

@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。元素の濃度分布が不均一の状態である。",
+      "say": "正解はハ。元素の濃度が場所によって偏る状態です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "合金内の場所によって元素の濃度に偏りがある状態をいいます。",
+      "say": "ハは、元素の濃さが場所によって違うという説明でした。これが偏析です。合金が冷えて固まるとき、先に固まる部分と残る液体とで、元素の割合が違ってくることがあります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。異相が分離して成長する現象の説明で、偏析の定義ではありません。",
+      "say": "イは、別の種類の結晶が分かれて成長する話でした。これは析出と呼び、偏析は、どこにどの元素が多いかを表す言葉です。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。加熱で性質が変わるというだけでは、偏析の説明になりません。",
+      "say": "ロは、加熱で機械的な性質が変わる話でした。硬さなどが変わったことだけでは、元素に偏りがあるとは判断できません。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。融点の変化そのものではなく、成分の空間的な偏りを指します。",
+      "say": "ニは、合金にすると融点が変わる話でした。溶ける温度が変わることと、成分の分布が片寄ることは別です。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "合金内の場所によって元素の濃度に偏りがある状態をいいます。",
+      "say": "偏析の判断では、合金の中で場所ごとの成分の割合を比べます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,16 +193,16 @@
       "verdict": "incorrect",
       "judgement_span": "固溶体から異相の結晶が分離成長すること。",
       "error_span": "固溶体から異相の結晶が分離成長すること。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "加熱により機械的性質の一つが変化すること。",
       "error_span": "加熱により機械的性質の一つが変化すること。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "ハ",
@@ -210,15 +210,33 @@
       "judgement_span": "元素の濃度分布が不均一の状態である。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "合金にしたために融点が変化すること。",
       "error_span": "合金にしたために融点が変化すること。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "reason_mode": "detailed",
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "偏析と析出",
+      "rows": [
+        [
+          "偏析",
+          "元素の濃度が場所で異なる"
+        ],
+        [
+          "析出",
+          "別の結晶が現れて成長する"
+        ]
+      ],
+      "caption": "偏析は成分の場所による偏り",
+      "after_segment": "09"
     }
   ]
 }

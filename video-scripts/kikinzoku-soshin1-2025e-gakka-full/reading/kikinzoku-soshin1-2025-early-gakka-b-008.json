@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。凝固収縮率が大きいです。",
+      "say": "正解はニ。固まるときの縮みが大きい、という条件です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "収縮が大きいと寸法や形状の再現が難しくなるため、必要条件として不適切です。",
+      "say": "ニは、凝固収縮率が大きいことでした。凝固収縮率は、液体が固まるときに縮む割合です。ろうが大きく縮むと原型より小さくなるので、縮みは小さいほうが適しています。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。取り扱いや型からの取出しで形を保てる強さが求められます。",
+      "say": "イは、常温で強く硬いことでした。型から外した後に、ろうの模型が曲がらず形を保てます。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。細かな部分まで充塡するため、良好な流動性が必要です。",
+      "say": "ロは、流動性が良いことでした。溶けたろうが、型の細い部分にまで流れ込みます。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。焼成時に除去され、鋳型内に残留物を残さないことが必要です。",
+      "say": "ハは、焼いた後にろうが残らないことでした。模型がなくなった空間に、金属をきれいに流し込めます。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "収縮が大きいと寸法や形状の再現が難しくなるため、必要条件として不適切です。",
+      "say": "鋳造用のろうは、よく流れ、小さな縮みで形を保ち、焼くと消えるものが向いています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,32 +193,64 @@
       "verdict": "incorrect",
       "judgement_span": "常温では、強くて硬い。",
       "error_span": null,
-      "reason_mode": "brief",
-      "covered_by": null
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "流動性が良い。",
       "error_span": null,
-      "reason_mode": "brief",
-      "covered_by": null
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "焼成後に残らない。",
       "error_span": null,
-      "reason_mode": "brief",
-      "covered_by": null
+      "reason_mode": "detailed",
+      "covered_by": "12"
     },
     {
       "choice_label": "ニ",
       "verdict": "correct",
-      "judgement_span": "凝固収縮率が大きい。",
-      "error_span": "凝固収縮率が大きい。",
+      "judgement_span": "凝固収縮率が大きい",
+      "error_span": "凝固収縮率が大きい",
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "鋳造用のろうに求める性質",
+      "rows": [
+        [
+          "注入",
+          "細部まで流れる"
+        ],
+        [
+          "凝固",
+          "縮みが小さい"
+        ],
+        [
+          "取出し",
+          "硬さがあり形を保つ"
+        ],
+        [
+          "焼成",
+          "残留物を残さない"
+        ]
+      ],
+      "caption": "模型を正確に作って型に残さない",
+      "progressive": true,
+      "after_segment": [
+        "09",
+        "10",
+        "11",
+        "12"
+      ]
     }
   ]
 }

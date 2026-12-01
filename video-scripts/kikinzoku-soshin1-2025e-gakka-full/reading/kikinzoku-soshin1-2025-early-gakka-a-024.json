@@ -86,7 +86,7 @@
       "id": "06",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "正解はまる。火源なしで燃え始める最低温度が発火点です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -97,7 +97,7 @@
       "id": "07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "火花や炎を近付けなくても燃焼を始める温度が発火点です。",
+      "say": "空気中で加熱すると、炎や火花がなくても燃え始める最低温度の話でした。熱だけで燃焼が始まる境が、発火点です。火を近づけると着火する境は、引火点と呼び分けます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -109,7 +109,7 @@
       "id": "08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "火源を近付けたときに引火する温度である引火点と区別して理解します。",
+      "say": "発火点と引火点は、火を近づける必要があるかで区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -123,15 +123,33 @@
       "judgement_span": "発火点とは、物質を空気中で加熱するとき、火源がなくても自然燃焼を始める最低温度をいう。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "07"
     },
     {
       "choice_label": "×",
       "verdict": "incorrect",
       "judgement_span": "発火点とは、物質を空気中で加熱するとき、火源がなくても自然燃焼を始める最低温度をいう。",
-      "error_span": "発火点とは、物質を空気中で加熱するとき、火源がなくても自然燃焼を始める最低温度をいう。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "○"
+      "covered_by": "07"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "発火点と引火点",
+      "rows": [
+        [
+          "発火点",
+          "加熱だけで燃え始める"
+        ],
+        [
+          "引火点",
+          "火源を近づけると引火する"
+        ]
+      ],
+      "caption": "火源が必要かで区別する",
+      "after_segment": "07"
     }
   ]
 }

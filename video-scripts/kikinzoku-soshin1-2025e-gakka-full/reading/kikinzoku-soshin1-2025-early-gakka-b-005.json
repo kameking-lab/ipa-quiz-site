@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。冷間圧延された板材は、多くの場合、圧延方向に関係なく均質の材料を得られるです。",
+      "say": "正解はニ。冷間圧延で方向に関係なく均質になる、という記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "圧延によって方向による性質の違いが生じます。",
+      "say": "ニは、冷間圧延した板はどの方向でも均質になる、という話でした。圧延では、金属をロールで押して長く延ばします。内部の組織も延ばされるので、向きによって性質に差が出ます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。ロールで材料を押し延ばし、厚さや断面を変える加工の説明です。",
+      "say": "イは、逆向きに回るロールで厚さや断面を減らすという記述でした。二つのロールの間を通ると、金属が押しつぶされます。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。厚さが変化するため、材料が入る速度と出る速度も同じとは限りません。",
+      "say": "ロは、圧下率によって入口と出口の速さが違うという話でした。圧下率は厚さを減らした割合です。薄くなって長さが伸びると、通過時の速さも変わります。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。金合金を冷間で圧延するという記述は、この設問では適切です。",
+      "say": "ハは、金合金には冷間圧延を使うという記述でした。冷間とは、高温に熱して変形させる方法と区別する呼び方です。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "方向に関係なく均質、としている点が誤りです。",
+      "say": "冷間圧延した板では、ロールで延ばした向きも性質を考える条件になります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,32 +193,55 @@
       "verdict": "incorrect",
       "judgement_span": "互いに反対方向に回転するロールに金属材料を通して、断面積や厚さを減らす加工をいう。",
       "error_span": null,
-      "reason_mode": "brief",
-      "covered_by": null
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "挿入速度と繰り出し速度は、圧下率の比率で違いが生じる。",
       "error_span": null,
-      "reason_mode": "brief",
-      "covered_by": null
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "一般的な金合金の圧延加工には、冷間圧延が利用される。",
       "error_span": null,
-      "reason_mode": "brief",
-      "covered_by": null
+      "reason_mode": "detailed",
+      "covered_by": "12"
     },
     {
       "choice_label": "ニ",
       "verdict": "correct",
-      "judgement_span": "冷間圧延された板材は、多くの場合、圧延方向に関係なく均質の材料を得られる。",
-      "error_span": "冷間圧延された板材は、多くの場合、圧延方向に関係なく均質の材料を得られる。",
+      "judgement_span": "圧延方向に関係なく均質",
+      "error_span": "圧延方向に関係なく均質",
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "圧延で方向による差が生じる流れ",
+      "rows": [
+        [
+          "入口",
+          "厚い材料が入る"
+        ],
+        [
+          "ロール",
+          "材料を押して薄くする"
+        ],
+        [
+          "出口",
+          "組織が圧延方向へ伸びる"
+        ]
+      ],
+      "caption": "材料の内部も圧延方向へ伸びる",
+      "progressive": true,
+      "after_segment": "09"
     }
   ]
 }

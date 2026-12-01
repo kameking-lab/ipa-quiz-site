@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。透視図です。",
+      "say": "正解はニ。遠近感を表す透視図です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "視点から見た遠近を表し、奥行きを視覚的に伝える図です。",
+      "say": "ニは透視図でした。透視図は、近いものを大きく、遠いものを小さく描いて、目で見たような奥行きを表します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。展開図は立体の面を平面に開いて表すもので、遠近感を表す目的とは異なります。",
+      "say": "イの展開図は、箱などの各面を切り開いて平らに並べる図です。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。投影図という広い呼び方より、設問の遠近感を表す方法は透視図が適切です。",
+      "say": "ロの投影図は、物の形を面に写して描いた図の広い呼び名です。見たままの遠近感を表す場合は透視図が具体的です。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。外形を表すだけでは、目で見たような遠近感を伴う表現の名称になりません。",
+      "say": "ハの外形図は、物の外側の形を示す図です。目的は外形を伝えることで、遠近感が条件ではありません。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "視点から見た遠近を表し、奥行きを視覚的に伝える図です。",
+      "say": "奥行きに合わせて大きさを変え、目で見た印象を表すのが透視図です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -194,23 +194,23 @@
       "judgement_span": "展開図",
       "error_span": "展開図",
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "投影図",
       "error_span": "投影図",
-      "reason_mode": "brief",
-      "covered_by": null
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "外形図",
       "error_span": "外形図",
-      "reason_mode": "brief",
-      "covered_by": null
+      "reason_mode": "detailed",
+      "covered_by": "12"
     },
     {
       "choice_label": "ニ",
@@ -218,7 +218,38 @@
       "judgement_span": "透視図",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "図面の役割",
+      "rows": [
+        [
+          "展開図",
+          "各面を平面に開く"
+        ],
+        [
+          "投影図",
+          "形を面に写す図の広い呼び名"
+        ],
+        [
+          "外形図",
+          "物の外側の形を示す"
+        ],
+        [
+          "透視図",
+          "目で見たような奥行きを示す"
+        ]
+      ],
+      "caption": "見たままの遠近感には透視図",
+      "after_segment": [
+        "09",
+        "10",
+        "11",
+        "12"
+      ]
     }
   ]
 }

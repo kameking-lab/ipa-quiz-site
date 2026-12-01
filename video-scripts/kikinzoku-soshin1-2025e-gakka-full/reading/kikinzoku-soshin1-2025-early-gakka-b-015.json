@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。ルテニウム大なりプラチナ大なり金大なり銀です。",
+      "say": "正解はロ。ルテニウム、白金、金、銀の順です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ルテニウム、白金、金、銀の順に融点が低くなります。",
+      "say": "ロはルテニウム、白金、金、銀の順でした。融点は、固体の金属が溶ける温度です。この四つでは、白金族のルテニウムと白金が、金と銀より高い温度で溶けます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。ルテニウムとプラチナの順序が逆です。ルテニウムの方が高い融点を持ちます。",
+      "say": "イは、白金をルテニウムより前に置く順でした。二つのうち融点が高いのはルテニウムです。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。金をルテニウムや白金より高融点としている点が誤りです。",
+      "say": "ハは、金を最初に置く順でした。金はルテニウムや白金より先に溶けるので、融点は下です。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。金と銀の順序が逆で、金の方が高融点です。",
+      "say": "ニは、銀を金より前に置く順でした。この二つでは金の融点が高くなります。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "ルテニウム、白金、金、銀の順に融点が低くなります。",
+      "say": "高い順を判断するには、まずルテニウムと白金、次に金と銀の並びを比べます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -194,7 +194,7 @@
       "judgement_span": "Pt＞Ru＞Au＞Ag",
       "error_span": "Pt＞Ru＞Au＞Ag",
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "ロ",
@@ -202,23 +202,23 @@
       "judgement_span": "Ru＞Pt＞Au＞Ag",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "Au＞Ru＞Pt＞Ag",
       "error_span": "Au＞Ru＞Pt＞Ag",
-      "reason_mode": "brief",
-      "covered_by": null
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "Ru＞Pt＞Ag＞Au",
       "error_span": "Ru＞Pt＞Ag＞Au",
-      "reason_mode": "brief",
-      "covered_by": null
+      "reason_mode": "detailed",
+      "covered_by": "12"
     }
   ],
   "symbols": [
@@ -246,6 +246,32 @@
       "literal": ">",
       "meaning": "不等号",
       "reading": "大なり"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "融点の高い順",
+      "rows": [
+        [
+          "1",
+          "Ru、ルテニウム"
+        ],
+        [
+          "2",
+          "Pt、白金"
+        ],
+        [
+          "3",
+          "Au、金"
+        ],
+        [
+          "4",
+          "Ag、銀"
+        ]
+      ],
+      "caption": "ルテニウムが最も高い",
+      "after_segment": "09"
     }
   ]
 }

@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。アスベストの繊維状の板は、キャストの鋳型の吸湿材に用いてもよいです。",
+      "say": "正解はハ。石綿の板を鋳型の吸湿材に使ってよい、という記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "鋳型の吸湿材に用いてよいという記述が誤りです。",
+      "say": "ハは、石綿の板を鋳型の湿気取りに使ってよいという話でした。使用できません。空気中に出た石綿の細い繊維を吸い込むと、重い病気の原因になります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。石綿の鉱物としての特徴を述べたもので、設問では適切です。",
+      "say": "イは、アスベストが繊維状の鉱物で、石綿とも呼ばれるという説明でした。綿のように細い繊維を作る鉱物の総称です。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。微細な繊維の吸入による健康影響を述べたもので、誤りの選択肢ではありません。",
+      "say": "ロは、吸入してから時間がたって、中皮腫になる危険があるという話でした。中皮腫は、肺などを包む膜にできるがんです。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。虎目石の繊維構造と光学効果に関する記述で、設問では誤りの対象ではありません。",
+      "say": "ニは、虎目石の繊維とシャトヤンシー効果の話でした。繊維の並びで、光が猫の目のような帯になって見える効果です。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "用途上の便利さだけで、石綿を使用できると判断しません。",
+      "say": "石綿は粉じんを吸い込む危険があるため、鋳造の道具の材料として使えません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,32 +193,65 @@
       "verdict": "incorrect",
       "judgement_span": "アスベストは、角閃石質や蛇紋石質の繊維状の鉱物で、石綿ともいう。",
       "error_span": null,
-      "reason_mode": "brief",
-      "covered_by": null
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "アスベストの微細な繊維質片を吸入すると、潜伏期間をおいて中皮腫と呼ばれる癌を起こす危険がある。",
       "error_span": null,
-      "reason_mode": "brief",
-      "covered_by": null
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "ハ",
       "verdict": "correct",
-      "judgement_span": "アスベストの繊維状の板は、キャストの鋳型の吸湿材に用いてもよい。",
-      "error_span": "アスベストの繊維状の板は、キャストの鋳型の吸湿材に用いてもよい。",
+      "judgement_span": "吸湿材に用いてもよい",
+      "error_span": "吸湿材に用いてもよい",
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "アスベストの繊維結晶は、虎目石に含まれてシャトヤンシー効果を示す。",
       "error_span": null,
-      "reason_mode": "brief",
-      "covered_by": null
+      "reason_mode": "detailed",
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "石綿を使えない理由",
+      "rows": [
+        [
+          "飛散",
+          "細い繊維が空気中に出る"
+        ],
+        [
+          "吸入",
+          "呼吸で体に入る"
+        ],
+        [
+          "健康被害",
+          "長い時間を経て中皮腫など"
+        ]
+      ],
+      "caption": "細い繊維の吸入で健康被害が起こる",
+      "progressive": true,
+      "after_segment": "09"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "石綿含有製品の使用は原則禁止で、石綿粉じんの吸入は中皮腫などにつながる。",
+      "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/sekimen/jigyo/ryuijikou/index_00001.html"
+    },
+    {
+      "claim": "虎目石に繊維状鉱物が関わり、光の帯が現れる。",
+      "source": "https://www.gia.edu/gia-museum-exhibit-tigers-eye-quartz"
     }
   ]
 }

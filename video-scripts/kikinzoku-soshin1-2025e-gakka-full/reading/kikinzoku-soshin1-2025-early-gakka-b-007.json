@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。槌目は、鏨で削って幾つもの窪みを施したものである。",
+      "say": "正解はニ。槌目を、たがねで削ったくぼみとする記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "槌目は鎚で打った跡による模様です。",
+      "say": "ニは、たがねで削ってくぼみを作るという説明でした。槌目は、ハンマーで金属を打った跡を残す仕上げです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。一方向に並ぶ細い線が、ヘアーラインの特徴です。",
+      "say": "イのヘアーラインは、一方向に細い線を並べる仕上げでした。髪の毛のような筋が続きます。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。細かな凹凸を付け、光沢を抑える梨地の説明として適切です。",
+      "say": "ロの梨地荒らしは、硬い砂を当てて細かな傷を付ける仕上げでした。光が散るので、表面のつやが抑えられます。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。交差する細線で布のような表情をつくる説明です。",
+      "say": "ハの布目荒らしは、細い線を交差させる仕上げでした。布の糸が交わるような模様になります。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "鏨で削る方法としている点が誤りです。",
+      "say": "金属の表面仕上げは、打った跡、線、小さな傷の形で見分けられます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,32 +193,63 @@
       "verdict": "incorrect",
       "judgement_span": "ヘアーラインは、一定の方向に無数の細い線が入ったものである。",
       "error_span": null,
-      "reason_mode": "brief",
-      "covered_by": null
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "梨地荒らしは、金剛砂等を表面に打ちつけ、無数の小傷を付けて曇らせたものである。",
       "error_span": null,
-      "reason_mode": "brief",
-      "covered_by": null
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "布目荒らしは、筋目やヘアーラインをアレンジした、細かく交差する線でできたものである。",
       "error_span": null,
-      "reason_mode": "brief",
-      "covered_by": null
+      "reason_mode": "detailed",
+      "covered_by": "12"
     },
     {
       "choice_label": "ニ",
       "verdict": "correct",
-      "judgement_span": "槌目は、鏨で削って幾つもの窪みを施したものである。",
-      "error_span": "槌目は、鏨で削って幾つもの窪みを施したものである。",
+      "judgement_span": "鏨で削って",
+      "error_span": "鏨で削って",
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "金属表面の4つの仕上げ",
+      "rows": [
+        [
+          "ヘアーライン",
+          "1方向の細い線"
+        ],
+        [
+          "梨地",
+          "細かな傷でつやを抑える"
+        ],
+        [
+          "布目",
+          "細い線が交差"
+        ],
+        [
+          "槌目",
+          "槌の打撃跡"
+        ]
+      ],
+      "caption": "槌目は槌で打った跡",
+      "after_segment": [
+        "09",
+        "10",
+        "11",
+        "12"
+      ]
     }
   ]
 }

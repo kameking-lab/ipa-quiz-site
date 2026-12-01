@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。205グラムです。",
+      "say": "正解はハ。もっとも近いのは二百五グラムです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "添加量をエックス、ジーとすると、85プラス0.999エックス、割る、100プラスエックス、イコール0.950より、エックスは約204.1グラムです。",
+      "say": "ハは、二百五グラムでした。条件は、品位八百五十の白金合金が百グラム。品位九百九十九の材料を足して、品位九百五十にします。最初の百グラム中、白金は八十五グラムです。目標の九十五グラムには十グラム足りません。足す材料一グラムのうち、白金はゼロ点九九九グラムです。ただし全体も一グラム増えるので、目標の白金もゼロ点九五グラム増えます。差はゼロ点ゼロ四九グラムです。十をその差で割ると、約二百四グラム。いちばん近いのは二百五グラムです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。103グラムを加えても、白金の含有割合をプラチナ950まで上げるには足りません。",
+      "say": "イは、百三グラムでした。必要な約二百四グラムの半分ほどです。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。137グラムでは、設問の品位に達する添加量より少なくなります。",
+      "say": "ロは、百三十七グラムでした。この量でも、白金の割合は九十五パーセントに届きません。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。409グラムは、必要な添加量約204.1グラムを大きく超えています。",
+      "say": "ニは、四百九グラムでした。必要な量のほぼ二倍になります。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "最も近い値は205グラムです。",
+      "say": "混ぜた後の品位を求めるときは、増えた白金と増えた総重量の両方を数えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,16 +193,16 @@
       "verdict": "incorrect",
       "judgement_span": "103g",
       "error_span": "103g",
-      "reason_mode": "brief",
-      "covered_by": null
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "137g",
       "error_span": "137g",
-      "reason_mode": "brief",
-      "covered_by": null
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "ハ",
@@ -210,15 +210,15 @@
       "judgement_span": "205g",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "409g",
       "error_span": "409g",
-      "reason_mode": "brief",
-      "covered_by": null
+      "reason_mode": "detailed",
+      "covered_by": "12"
     }
   ],
   "symbols": [
@@ -256,6 +256,38 @@
       "literal": "/",
       "meaning": "除算又は列挙",
       "reading": "割る"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "白金の不足分から添加量を求める",
+      "rows": [
+        [
+          "最初の不足",
+          "95 − 85 ＝ 10 g"
+        ],
+        [
+          "添加材1 gで縮まる差",
+          "0.999 − 0.950 ＝ 0.049 g"
+        ],
+        [
+          "必要な添加量",
+          "10 ÷ 0.049 ≈ 204.1 g"
+        ],
+        [
+          "最も近い選択肢",
+          "205 g"
+        ]
+      ],
+      "caption": "添加材1 gで不足が0.049 g減る",
+      "progressive": true,
+      "after_segment": "09",
+      "pinned_numbers": [
+        "Pt850 100 g",
+        "目標 Pt950",
+        "添加材 Pt999"
+      ]
     }
   ]
 }
