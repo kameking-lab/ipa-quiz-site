@@ -1,0 +1,288 @@
+{
+  "question_id": "kogai-18-2026-annual-gakka-q17",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R08_18.pdf#page=10",
+    "answer_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "浮遊物質（SS）に関する記述中，下線を付した箇所のうち，誤っているものはどれか。\n\n浮遊物質（SS）は，網目1 mmのふるいを通過した試料の適量を孔径1 μmのガラス繊維ろ紙でろ過したときに，ろ紙上に捕捉される物質で，その物質を水洗後，105～110 ℃で2時間加熱乾燥し，デシケーター中で放冷した後の質量を測定し，試料1 L中のmgで表す。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "網目1 mm"
+      },
+      {
+        "label_official": "2",
+        "text": "孔径1 μm"
+      },
+      {
+        "label_official": "3",
+        "text": "ガラス繊維ろ紙"
+      },
+      {
+        "label_official": "4",
+        "text": "105～110 ℃"
+      },
+      {
+        "label_official": "5",
+        "text": "デシケーター"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "浮遊物質について、1番から5番の箇所のうち、誤っているものはどれですか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。浮遊物質の測定。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "浮遊物質、エスエスに関する記述です。これから番号を付けて読む箇所のうち、誤っているものはどれですか。浮遊物質は、1番、網目1ミリメートルのふるいを通過した試料の適量を、2番、孔径1マイクロメートルの、3番、ガラス繊維ろ紙でろ過したときに、ろ紙上に捕捉される物質です。その物質を水洗後、4番、105度から110度で2時間加熱乾燥し、5番、デシケーター中で放冷した後の質量を測定し、試料1リットル中のミリグラム数で表します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。網目1ミリメートル。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。孔径1マイクロメートル。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ガラス繊維ろ紙。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。105から110 度。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "07-choice",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。デシケーター。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "08-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "浮遊物質について、1番から5番の箇所のうち、誤っているものはどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "09-reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。網目1ミリメートルです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "浮遊物質の測定前に通すふるいについて、網目を1ミリメートルとしている項目1。が誤りです。原文の孔径1マイクロメートル、ガラス繊維ろ紙、加熱乾燥、デシケーターでの放冷という各手順と、前処理のふるいを区別して確認します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、孔径1マイクロメートルというろ紙の条件は、この設問では誤りの箇所ではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、ガラス繊維ろ紙を用いる点は適切です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "13-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、原文の105から110 度で加熱乾燥する条件は、この設問では適切です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "14-reason",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、乾燥後にデシケーター中で放冷してから質量を測定する手順は適切です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "15-summary",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "原文の孔径1マイクロメートル、ガラス繊維ろ紙、加熱乾燥、デシケーターでの放冷という各手順と、前処理のふるいを区別して確認します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "網目1 mm",
+      "error_span": "網目1 mm",
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "孔径1 μm",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ガラス繊維ろ紙",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "12-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "105～110 ℃",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "13-reason"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "デシケーター",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "14-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mm",
+      "meaning": "単位",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "μm",
+      "meaning": "単位",
+      "reading": "マイクロメートル"
+    },
+    {
+      "literal": "℃",
+      "meaning": "摂氏温度",
+      "reading": "度"
+    },
+    {
+      "literal": "~",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "⑴",
+      "meaning": "項目番号",
+      "reading": "項目1。"
+    }
+  ],
+  "figures": [
+    {
+      "id": "table-1",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ]
+}
