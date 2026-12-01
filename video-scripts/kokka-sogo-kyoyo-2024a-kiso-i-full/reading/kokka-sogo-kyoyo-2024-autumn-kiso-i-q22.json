@@ -1,0 +1,386 @@
+{
+  "question_id": "kokka-sogo-kyoyo-2024-autumn-kiso-i-q22",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/900035940.pdf#page=34",
+    "answer_url": "https://www.jinji.go.jp/content/900035940.pdf#page=39"
+  },
+  "original": {
+    "prompt": "図は、ある国の2022年における年齢階層別の完全失業者数を男女別に示したものである。これから確実にいえることとして最も妥当なのはどれか。",
+    "conditions": [
+      "なお、完全失業者とは、15歳以上の労働力人口のうち、就業者を除くものをいう。",
+      "年齢は15歳から24歳、25歳から34歳、35歳から44歳、45歳から54歳、55歳から64歳、65歳以上の順です。単位は万人です。",
+      "男性。170、290、220、240、230、140。",
+      "女性。130、210、170、180、150、40。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "年齢階層別に男性の完全失業者数に対する女性のそれの割合についてみると、「65歳以上」を除く全ての年齢階層で70％を上回っている。"
+      },
+      {
+        "label_official": "2",
+        "text": "男女別に、それぞれの完全失業者数全体に占める年齢階層別の完全失業者数の割合についてみると、割合が最も大きい年齢階層でも、男女共に20％を下回っている。"
+      },
+      {
+        "label_official": "3",
+        "text": "20歳代の完全失業者数についてみると、男性の方が女性よりも多い。"
+      },
+      {
+        "label_official": "4",
+        "text": "女性の完全失業者数全体に占める女性の年齢階層別の完全失業者数の割合（％）についてみると、「25～34歳」の割合は「45～54歳」の割合を10ポイント以上上回っている。"
+      },
+      {
+        "label_official": "5",
+        "text": "男女あわせた完全失業者数全体のうち、55歳以上の者が占める割合は20％を上回っている。"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "年齢別の完全失業者数について、最も妥当なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q22.title00",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。年齢別の完全失業者数。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.figure_notice01",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q22.prompt02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図は、ある国の2022年における年齢階層別の完全失業者数を男女別に示したものである。これから確実にいえることとして最も妥当なのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.condition03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "なお、完全失業者とは、15歳以上の労働力人口のうち、就業者を除くものをいう。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.condition04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "年齢は15歳から24歳、25歳から34歳、35歳から44歳、45歳から54歳、55歳から64歳、65歳以上の順です。単位は万人です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.condition05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "男性。170、290、220、240、230、140。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.condition06",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "女性。130、210、170、180、150、40。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.figure_overview07",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "年齢を6階級に分け、完全失業者数を男性と女性の折れ線で示した図です。縦軸は万人です。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.choice08",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。年齢階層別に男性の完全失業者数に対する女性のそれの割合についてみると、「65歳以上」を除く全ての年齢階層で70パーセントを上回っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q22.choice09",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。男女別に、それぞれの完全失業者数全体に占める年齢階層別の完全失業者数の割合についてみると、割合が最も大きい年齢階層でも、男女共に20パーセントを下回っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q22.choice10",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。20歳代の完全失業者数についてみると、男性の方が女性よりも多い。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q22.choice11",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。女性の完全失業者数全体に占める女性の年齢階層別の完全失業者数の割合、パーセント、についてみると、「25～34歳」の割合は「45～54歳」の割合を10ポイント以上上回っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q22.choice12",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。男女あわせた完全失業者数全体のうち、55歳以上の者が占める割合は20パーセントを上回っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q22.ask13",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "年齢別の完全失業者数について、最も妥当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.reveal14",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。男女あわせた完全失業者数全体のうち、55歳以上の者が占める割合は20パーセントを上回っている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q22.reason15",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "使う条件は、55歳以上、男性230、140万人、女性150、40万人です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q22.reason16",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は『男女あわせた完全失業者数全体のうち、55歳以上の者が占める割合は20パーセントを上回っている』という内容でした。55歳以上の人数は230プラス150プラス140プラス40イコール560万人である。全年齢での男女合計2170万人に対して約25.8パーセントを占める。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q22.reason17",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は『年齢階層別に男性の完全失業者数に対する女性のそれの割合についてみると』という内容でした。55～64歳では男性230万人に対して女性150万人であり、割合は約65パーセントと70パーセント以下である。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q22.reason18",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は『男女別に、それぞれの完全失業者数全体に占める年齢階層別の完全失業者数の割合についてみると、割合が最も大きい年齢階層でも、男女共に20パーセントを下回っている』という内容でした。最多の25～34歳は男性290万人、女性210万人である。それぞれの総数1290万人、880万人を分母にすると、男女とも20パーセントを超える。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q22.reason19",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は『20歳代の完全失業者数についてみると、男性の方が女性よりも多い』という内容でした。20歳代は二つの年齢区分の一部にまたがる。どちらの区分も20歳代だけを取り出せないため、男女の人数の大小は確定しない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q22.reason20",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は『女性の完全失業者数全体に占める女性の年齢階層別の完全失業者数の割合』という内容でした。女性の25～34歳は210万人、45～54歳は180万人で、差は30万人である。女性総数880万人に対して約3.4ポイントしか違わない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q22.summary21",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "全年齢での男女合計2170万人に対して約25.8パーセントを占める。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "年齢階層別に男性の完全失業者数に対する女性のそれの割合についてみると、「65歳以上」を除く全ての年齢階層で70％を上回っている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q22.reason17"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "男女別に、それぞれの完全失業者数全体に占める年齢階層別の完全失業者数の割合についてみると、割合が最も大きい年齢階層でも、男女共に20％を下回っている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q22.reason18"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "20歳代の完全失業者数についてみると、男性の方が女性よりも多い。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q22.reason19"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "女性の完全失業者数全体に占める女性の年齢階層別の完全失業者数の割合（％）についてみると、「25～34歳」の割合は「45～54歳」の割合を10ポイント以上上回っている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q22.reason20"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "男女あわせた完全失業者数全体のうち、55歳以上の者が占める割合は20％を上回っている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q22.reason16"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "imageUrls": [
+    "/questions/kokka-sogo-kyoyo/2024/autumn/kiso-i/q22-1.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q22.reason15",
+        "q22.reason16"
+      ],
+      "kind": "calc",
+      "title": "年齢別の完全失業者数",
+      "rows": [
+        [
+          "使う条件",
+          "55歳以上、男性230・140万人、女性150・40万人"
+        ],
+        [
+          "途中の考え方",
+          "55歳以上の人数は230プラス150プラス140プラス40イコール560万人である"
+        ],
+        [
+          "結論",
+          "全年齢での男女合計2170万人に対して約25.8パーセントを占める"
+        ]
+      ],
+      "progressive": true,
+      "caption": "年齢別の完全失業者数",
+      "pinned_numbers": [
+        "55歳以上",
+        "男性230・140万人",
+        "女性150・40万人"
+      ]
+    }
+  ]
+}
