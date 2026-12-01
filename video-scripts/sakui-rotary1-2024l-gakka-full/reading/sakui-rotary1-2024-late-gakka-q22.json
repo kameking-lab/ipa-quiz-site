@@ -1,0 +1,173 @@
+{
+  "question_id": "sakui-rotary1-2024-late-gakka-q22",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B02-さく井（ロータリー式さく井工事作業）-1級-学科試験問題.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B02-さく井（ロータリー式さく井工事作業）-1級-学科試験正解表.pdf"
+  },
+  "original": {
+    "prompt": "工業用水法関係法令において、井戸とは、動力を用いて地下水を採取するための施設であって、揚水機の吐出口の断面積（吐出口が2以上あるときは、その断面積の合計。）が6cm²を超えるものをいう。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "この記述は正しいですか。まるか、ばつで答えてください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。A群の工業用水法関係法令。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "工業用水法関係法令において、井戸とは、動力を用いて地下水を採取するための施設であって、揚水機の吐出口の断面積、吐出口が2以上あるときは、その断面積の合計。が6平方センチメートルを超えるものをいう。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "s05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいですか。まるか、ばつで答えてください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる。正しい。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "s07",
+      "role": "reason",
+      "source_ref": "choices[○]",
+      "say": "まると判断するのは、「工業用水法関係法令において、井戸とは、動力を用いて地下水を採取するための施設であって、揚水機の吐出口の断面積、吐出口が2以上あるときは、その断面積の合計」という記述です。揚水は、地下水などをくみ上げることです。工業用水法第2条の定義の主要部分に対応します。吐出口が複数なら断面積を合計して判定します。同条では温泉と所定の河川区域内の施設を除外している。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "s08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "工業用水法第2条の定義の主要部分に対応します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "工業用水法関係法令において、井戸とは、動力を用いて地下水を採取するための施設であって、揚水機の吐出口の断面積（吐出口が2以上あるときは、その断面積の合計。）が6cm²を超えるものをいう。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "工業用水法関係法令において、井戸とは、動力を用いて地下水を採取するための施設であって、揚水機の吐出口の断面積（吐出口が2以上あるときは、その断面積の合計。）が6cm²を超えるものをいう。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s07"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "cm²",
+      "meaning": "単位",
+      "reading": "平方センチメートル"
+    },
+    {
+      "literal": "(○)",
+      "meaning": "真偽記号",
+      "reading": "まる"
+    },
+    {
+      "literal": "(×)",
+      "meaning": "真偽記号",
+      "reading": "ばつ"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "工業用水法第2条の定義の主要部分に対応します",
+      "source": "https://laws.e-gov.go.jp/law/331AC0000000146"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "term_list",
+      "title": "A群の工業用水法関係法令",
+      "rows": [
+        [
+          "揚水",
+          "地下水などをくみ上げること"
+        ]
+      ]
+    }
+  ]
+}

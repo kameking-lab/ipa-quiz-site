@@ -1,0 +1,221 @@
+{
+  "question_id": "sakui-rotary1-2024-late-gakka-q43",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B02-さく井（ロータリー式さく井工事作業）-1級-学科試験問題.pdf#page=7",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B02-さく井（ロータリー式さく井工事作業）-1級-学科試験正解表.pdf"
+  },
+  "original": {
+    "prompt": "ポンプに関する記述として、適切でないものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "ピストン式ポンプは、一般に、同容量の吐出量のプランジャ式ポンプよりも大型で重量がある。"
+      },
+      {
+        "label_official": "ロ",
+        "text": "プランジャ式ポンプは、プランジャの1回の往復でプランジャの容積分の水量を吐出する。"
+      },
+      {
+        "label_official": "ハ",
+        "text": "遠心ポンプは、水に動的エネルギーを与えることによって働く遠心力を利用したポンプである。"
+      },
+      {
+        "label_official": "ニ",
+        "text": "エアリフトポンプは、一般に、水中モータポンプよりも揚水効率が低い。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "ポンプに関する記述として、適切でないものはどれですか。1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。B群のポンプ。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ポンプに関する記述として、適切でないものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ピストン式ポンプは、一般に、同容量の吐出量のプランジャ式ポンプよりも大型で重量がある。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。プランジャ式ポンプは、プランジャの1回の往復でプランジャの容積分の水量を吐出する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。遠心ポンプは、水に動的エネルギーを与えることによって働く遠心力を利用したポンプである。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。エアリフトポンプは、一般に、水中モータポンプよりも揚水効率が低い。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ポンプに関する記述として、適切でないものはどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。ピストン式ポンプは、一般に、同容量の吐出量のプランジャ式ポンプよりも大型で重量があるです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「ピストン式ポンプは、一般に、同容量の吐出量のプランジャ式ポンプよりも大型で重量がある」という内容でした。同容量という条件だけで、ピストン式を一般に大型、重量大とする比較は不適切。往復する部材や弁の構成を区別して捉える。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロは「プランジャ式ポンプは、プランジャの1回の往復でプランジャの容積分の水量を吐出する」という内容でした。往復するプランジャが水を押し出す容積式ポンプの特徴を述べている。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハは「遠心ポンプは、水に動的エネルギーを与えることによって働く遠心力を利用したポンプである」という内容でした。羽根車などで水にエネルギーを与えて送水する方式として適切。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニは「エアリフトポンプは、一般に、水中モータポンプよりも揚水効率が低い」という内容でした。空気を使うエアリフトは、一般に水中モータポンプより揚水効率が低い。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "要点は、同容量という条件だけで、ピストン式を一般に大型、重量大とする比較は不適切。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "ピストン式ポンプは、一般に、同容量の吐出量のプランジャ式ポンプよりも大型で重量がある。",
+      "error_span": "ピストン式ポンプは、一般に、同容量の吐出量のプランジャ式ポンプよりも大型で重量がある。",
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "プランジャ式ポンプは、プランジャの1回の往復でプランジャの容積分の水量を吐出する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "遠心ポンプは、水に動的エネルギーを与えることによって働く遠心力を利用したポンプである。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "エアリフトポンプは、一般に、水中モータポンプよりも揚水効率が低い。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "語句の区切り",
+      "reading": "、"
+    }
+  ]
+}

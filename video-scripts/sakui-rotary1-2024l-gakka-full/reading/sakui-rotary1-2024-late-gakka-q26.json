@@ -1,0 +1,225 @@
+{
+  "question_id": "sakui-rotary1-2024-late-gakka-q26",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B02-さく井（ロータリー式さく井工事作業）-1級-学科試験問題.pdf#page=4",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B02-さく井（ロータリー式さく井工事作業）-1級-学科試験正解表.pdf"
+  },
+  "original": {
+    "prompt": "観測井に関する記述として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "観測井は、資源の採取を目的としていないため、井戸に該当しない。"
+      },
+      {
+        "label_official": "ロ",
+        "text": "地盤沈下観測井は、一般に、地下水位観測井として使用できない。"
+      },
+      {
+        "label_official": "ハ",
+        "text": "観測井には、火山の観測を目的としたものもある。"
+      },
+      {
+        "label_official": "ニ",
+        "text": "地下水位観測井は、長期観測を目的として設置されるものではない。"
+      }
+    ],
+    "answer_official_label": "ハ"
+  },
+  "ask": {
+    "text": "観測井に関する記述として、適切なものはどれですか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。B群の観測井。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "観測井に関する記述として、適切なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。観測井は、資源の採取を目的としていないため、井戸に該当しない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。地盤沈下観測井は、一般に、地下水位観測井として使用できない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。観測井には、火山の観測を目的としたものもある。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。地下水位観測井は、長期観測を目的として設置されるものではない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "観測井に関する記述として、適切なものはどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ハ]",
+      "say": "正解はハ。観測井には、火山の観測を目的としたものもあるです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハは「観測井には、火山の観測を目的としたものもある」という内容でした。観測井は、地下の水位や地盤などの変化を調べるための井戸です。火山活動に関わる地下の状態を調べる観測井もある。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「観測井は、資源の採取を目的としていないため、井戸に該当しない」という内容でした。資源採取のための井戸だけでなく、観測を目的とした井戸もある。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロは「地盤沈下観測井は、一般に、地下水位観測井として使用できない」という内容でした。地盤沈下と地下水位の両方を観測する構成もあり、使用できないとの断定は不適切。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニは「地下水位観測井は、長期観測を目的として設置されるものではない」という内容でした。地下水位の長期的な変化を記録する目的でも設置される。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "要点は、火山活動に関わる地下の状態を調べる観測井もある。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "観測井は、資源の採取を目的としていないため、井戸に該当しない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "地盤沈下観測井は、一般に、地下水位観測井として使用できない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "correct",
+      "judgement_span": "観測井には、火山の観測を目的としたものもある。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "地下水位観測井は、長期観測を目的として設置されるものではない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "term_list",
+      "title": "B群の観測井",
+      "rows": [
+        [
+          "観測井",
+          "地下の水位や地盤などの変化を調べるための井戸"
+        ]
+      ]
+    }
+  ]
+}
