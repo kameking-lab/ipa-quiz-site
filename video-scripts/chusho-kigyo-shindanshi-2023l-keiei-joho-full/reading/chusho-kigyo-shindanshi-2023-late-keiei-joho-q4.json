@@ -1,0 +1,420 @@
+{
+  "question_id": "chusho-kigyo-shindanshi-2023-late-keiei-joho-q4",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jf-cmca.jp/attach/test/shikenmondai/1ji(sai)2023/F1JI2023-2.pdf",
+    "answer_url": "https://www.jf-cmca.jp/attach/test/r05/1ji(sai)_seikai/F.pdf"
+  },
+  "original": {
+    "prompt": "下表は、ある中小企業の「アルバイト」表と「店舗」表である。\n上の2つの表から、店舗ごとの年間給与支給額の総額を集計した「店舗別給与支給額」表を作成することを考える。\n以下のSQL文の空欄①～③に入る記述の組み合わせとして、最も適切なものを下記の解答群から選べ。\n\n【SQL 文】\nSELECT 店舗名，店舗所在地，店長名，① AS 総支給額\nFROM アルバイト，店舗\nWHERE アルバイト.店舗コード ＝ 店舗.店舗コード\nGROUP BY ②\nORDER BY ③;",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "①：AVG（年間給与支給額） ②：アルバイト . 店舗コード ③：総支給額 DESC"
+      },
+      {
+        "label_official": "イ",
+        "text": "①：MAX（年間給与支給額） ②：店舗 . 店舗コード ③：総支給額 ASC"
+      },
+      {
+        "label_official": "ウ",
+        "text": "①：MAX（年間給与支給額） ②：アルバイト . 住所 ③：総支給額 DESC"
+      },
+      {
+        "label_official": "エ",
+        "text": "①：SUM（年間給与支給額） ②：アルバイト . 店舗コード ③：総支給額 ASC"
+      },
+      {
+        "label_official": "オ",
+        "text": "①：SUM（年間給与支給額） ②：店舗 . 店舗コード ③：総支給額 DESC"
+      }
+    ],
+    "answer_official_label": "オ"
+  },
+  "ask": {
+    "text": "SQL文の空欄1から3に入る記述として、最も適切な組合せを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q4.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。SQL。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "続く表は、ある中小企業のアルバイト表と店舗表である。アルバイト表と店舗表から、店舗ごとの年間給与支給額の総額を集計した店舗別給与支給額表を作成することを考える。以下のエスキューエル文の空欄丸1から丸3、に入る記述の組み合わせとして、最も適切なものをこれから読む解答群から選べ。、エスキューエル文、エスイーエルイーシーティー店舗名、店舗所在地、店長名、丸1、エーエス総支給額。エフアールオーエムアルバイト、店舗。ダブリューエイチイーアールイーアルバイトの店舗コードイコール店舗の店舗コード。ジーアールオーユーピービーワイ丸2、オーアールディーイーアールビーワイ丸3、で文を終えます。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "アルバイト表は、番号、氏名、住所、年間給与支給額、店舗コードの順です。エーゼロイチ、経済一郎、目黒区、80万円、103。エーゼロニ、政策次郎、新宿区、80万円、102。エーゼロサン、財務三郎、品川区、50万円、103。エーゼロヨン、会計春香、墨田区、70万円、101。エーゼロゴ、経営夏美、大田区、60万円、103。エーゼロロク、運営秋子、豊島区、65万円、102。エーゼロナナ、法務冬美、中野区、60万円、102。店舗表は、店舗コード、店名、所在地、店長名の順です。101、浅草店、台東区、情報太郎。102、新宿店、新宿区、中小五郎。103、新橋店、港区、企業花子。店舗別給与支給額表は、店名、所在地、店長名、総支給額の順です。新宿店、新宿区、中小五郎、205万円。新橋店、港区、企業花子、190万円。浅草店、台東区、情報太郎、70万円。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア番、丸1、エーブイジー、年間給与支給額、丸2、アルバイトの店舗コード丸3、総支給額ディーイーエスシー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q4.c06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ番、丸1、エムエーエックス、年間給与支給額、丸2、店舗の店舗コード丸3、総支給額エーエスシー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q4.c07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番、丸1、エムエーエックス、年間給与支給額、丸2、アルバイトの住所丸3、総支給額ディーイーエスシー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q4.c08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ番、丸1、エスユーエム、年間給与支給額、丸2、アルバイトの店舗コード丸3、総支給額エーエスシー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q4.c09",
+      "role": "choice",
+      "source_ref": "choices[オ]",
+      "say": "オ番、丸1、エスユーエム、年間給与支給額、丸2、店舗の店舗コード丸3、総支給額ディーイーエスシー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "q4.c10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "SQL文の空欄1から3に入る記述として、最も適切な組合せを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c11",
+      "role": "reveal",
+      "source_ref": "choices[オ]",
+      "say": "正解はオ番です。オ番は、丸1、エスユーエム、年間給与支給額、丸2、店舗の店舗コード丸3、総支給額ディーイーエスシー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "q4.c12",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "エスキューエルは、表のデータを取り出して整理するための言語です。店舗コードは店を識別する番号です。同じ店舗の給与を足し、合計の大きい順に並べます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c13",
+      "role": "reason",
+      "source_ref": "choices[オ]",
+      "say": "オ番は、丸1、エスユーエム、年間給与支給額、丸2、店舗の店舗コード丸3、総支給額ディーイーエスシーという内容でした。店舗コードでグループ化し、エスユーエムで店ごとの給与支給額の合計を求める。結果は総支給額の降順なのでディーイーエスシーを指定する。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "q4.c14",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア番は、丸1、エーブイジー、年間給与支給額、丸2、アルバイトの店舗コード丸3、総支給額ディーイーエスシーという内容でした。店舗ごとの給与支給額の総額にはエーブイジーによる平均ではなく、エスユーエムによる合計を用いる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q4.c15",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ番は、丸1、エムエーエックス、年間給与支給額、丸2、店舗の店舗コード丸3、総支給額エーエスシーという内容でした。エムエーエックスは1人当たりの最大支給額を返すため総額にならない。総額の大きい店から並べるにはディーイーエスシーを指定する。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q4.c16",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ番は、丸1、エムエーエックス、年間給与支給額、丸2、アルバイトの住所丸3、総支給額ディーイーエスシーという内容でした。集計の単位は住所ではなく店舗です。また、エムエーエックスではなくエスユーエムで総額を求める。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q4.c17",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ番は、丸1、エスユーエム、年間給与支給額、丸2、アルバイトの店舗コード丸3、総支給額エーエスシーという内容でした。エスユーエムと店舗コードによる集計は合っている。表の総支給額は205万円から降順に並ぶため、並べ替えのエーエスシーが違う。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q4.c18",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "店舗コードでグループ化し、エスユーエムで店ごとの給与支給額の合計を求める。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "①：AVG（年間給与支給額） ②：アルバイト . 店舗コード ③：総支給額 DESC",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q4.c14"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "①：MAX（年間給与支給額） ②：店舗 . 店舗コード ③：総支給額 ASC",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q4.c15"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "①：MAX（年間給与支給額） ②：アルバイト . 住所 ③：総支給額 DESC",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q4.c16"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "①：SUM（年間給与支給額） ②：アルバイト . 店舗コード ③：総支給額 ASC",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q4.c17"
+      ]
+    },
+    {
+      "choice_label": "オ",
+      "verdict": "correct",
+      "judgement_span": "①：SUM（年間給与支給額） ②：店舗 . 店舗コード ③：総支給額 DESC",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q4.c13"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": ".",
+      "meaning": "テーブル名と列名の区切り",
+      "reading": "の"
+    },
+    {
+      "literal": "=",
+      "meaning": "演算または比較の記号",
+      "reading": "イコール"
+    },
+    {
+      "literal": ";",
+      "meaning": "演算または比較の記号",
+      "reading": "で文を終えます"
+    },
+    {
+      "literal": "SQL",
+      "meaning": "英字または英字ラベル",
+      "reading": "エスキューエル"
+    },
+    {
+      "literal": "SELECT",
+      "meaning": "英字または英字ラベル",
+      "reading": "エスイーエルイーシーティー"
+    },
+    {
+      "literal": "AS",
+      "meaning": "英字または英字ラベル",
+      "reading": "エーエス"
+    },
+    {
+      "literal": "FROM",
+      "meaning": "英字または英字ラベル",
+      "reading": "エフアールオーエム"
+    },
+    {
+      "literal": "WHERE",
+      "meaning": "英字または英字ラベル",
+      "reading": "ダブリューエイチイーアールイー"
+    },
+    {
+      "literal": "GROUP",
+      "meaning": "英字または英字ラベル",
+      "reading": "ジーアールオーユーピー"
+    },
+    {
+      "literal": "BY",
+      "meaning": "英字または英字ラベル",
+      "reading": "ビーワイ"
+    },
+    {
+      "literal": "ORDER",
+      "meaning": "英字または英字ラベル",
+      "reading": "オーアールディーイーアール"
+    },
+    {
+      "literal": "AVG",
+      "meaning": "英字または英字ラベル",
+      "reading": "エーブイジー"
+    },
+    {
+      "literal": "DESC",
+      "meaning": "英字または英字ラベル",
+      "reading": "ディーイーエスシー"
+    },
+    {
+      "literal": "MAX",
+      "meaning": "英字または英字ラベル",
+      "reading": "エムエーエックス"
+    },
+    {
+      "literal": "ASC",
+      "meaning": "英字または英字ラベル",
+      "reading": "エーエスシー"
+    },
+    {
+      "literal": "SUM",
+      "meaning": "英字または英字ラベル",
+      "reading": "エスユーエム"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "imageUrls": [
+        "/images/chusho-kigyo-shindanshi/2023-late-keiei-joho-q4-tables.png",
+        "/images/chusho-kigyo-shindanshi/2023-late-keiei-joho-q4-result.png"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "/images/chusho-kigyo-shindanshi/2023-late-keiei-joho-q4-tables.png",
+    "/images/chusho-kigyo-shindanshi/2023-late-keiei-joho-q4-result.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q4.c13"
+      ],
+      "kind": "calc",
+      "title": "SQL",
+      "pinned_numbers": [
+        [
+          "店舗102",
+          "80、65、60万円"
+        ],
+        [
+          "店舗103",
+          "80、50、60万円"
+        ],
+        [
+          "店舗101",
+          "70万円"
+        ]
+      ],
+      "rows": [
+        [
+          "新宿店",
+          "80 + 65 + 60 = 205万円"
+        ],
+        [
+          "新橋店",
+          "80 + 50 + 60 = 190万円"
+        ],
+        [
+          "浅草店",
+          "70万円"
+        ]
+      ],
+      "progressive": true,
+      "caption": "店舗コード別に年間給与を合計"
+    }
+  ]
+}
