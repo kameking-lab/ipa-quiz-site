@@ -1,0 +1,275 @@
+{
+  "question_id": "kokka-ippan-kou-2025-annual-tekisei-q044",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016206.pdf#page=5",
+    "answer_url": "https://www.jinji.go.jp/content/000016206.pdf#page=12"
+  },
+  "original": {
+    "prompt": "選手名の頭文字を分類表Aで分類し、続いて背番号を分類表Bで照合して、対応する文字又は記号を選べ。",
+    "conditions": [
+      "選手名：さとざき\n背番号：4",
+      "【分類表A】頭文字とロッカー\nさ行・ま行：廊下側\nあ行・や行：窓側\nか行・な行：教室側\nた行・は行：壁側",
+      "【分類表B】背番号の範囲とロッカー\n列の順：壁側｜廊下側｜窓側｜教室側\n36～62：ア｜イ｜ウ｜エ\n63～85：オ｜カ｜キ｜ク\n1～35：ケ｜コ｜サ｜シ"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ア"
+      },
+      {
+        "label_official": "2",
+        "text": "ウ"
+      },
+      {
+        "label_official": "3",
+        "text": "オ"
+      },
+      {
+        "label_official": "4",
+        "text": "キ"
+      },
+      {
+        "label_official": "5",
+        "text": "コ"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "二つの分類表を使うと、対応する文字又は記号はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問44。頭文字と分類表。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "選手名の頭文字を分類表エーで分類し、続いて背番号を分類表ビーで照合して、対応する文字又は記号を選べ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "選手名は、さとざき。背番号は、4です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "分類表エーです。頭文字の行とロッカーの対応です。さ行とま行は廊下側。あ行とや行は窓側。か行とな行は教室側。た行とは行は壁側。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-5",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "分類表ビーです。背番号の範囲ごとに、ロッカー別の値を読みます。36から62までは、壁側がア、廊下側がイ、窓側がウ、教室側がエ。63から85までは、壁側がオ、廊下側がカ、窓側がキ、教室側がク。1から35までは、壁側がケ、廊下側がコ、窓側がサ、教室側がシ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ア。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ウ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。オ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。キ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-10",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。コ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "二つの分類表を使うと、対応する文字又は記号はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-12",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。コです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "さとざきの最初の文字、さはさ行です。分類表エーでは廊下側に当たります。4は、分類表ビーの1から35までの範囲に入ります。この範囲で廊下側に対応するのはコです。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-14",
+      "role": "summary",
+      "source_ref": "choices[5]",
+      "say": "名前の頭文字で分類表ビーの列を決め、背番号が入る範囲で行を決めます。",
+      "transform_codes": [],
+      "choice_label": "5"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ア",
+      "error_span": "ア",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ウ",
+      "error_span": "ウ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "オ",
+      "error_span": "オ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "キ",
+      "error_span": "キ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "コ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "reading": "エー",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "B",
+      "reading": "ビー",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": ":",
+      "reading": "、",
+      "meaning": "記号の読み"
+    },
+    {
+      "literal": "【",
+      "reading": "、",
+      "meaning": "引用・括弧の区切り"
+    },
+    {
+      "literal": "】",
+      "reading": "、",
+      "meaning": "引用・括弧の区切り"
+    },
+    {
+      "literal": "~",
+      "reading": "から",
+      "meaning": "範囲"
+    },
+    {
+      "literal": "|",
+      "reading": "、",
+      "meaning": "記号の読み"
+    }
+  ]
+}

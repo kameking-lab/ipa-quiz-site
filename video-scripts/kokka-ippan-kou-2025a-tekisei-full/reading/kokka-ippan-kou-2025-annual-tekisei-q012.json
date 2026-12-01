@@ -1,0 +1,325 @@
+{
+  "question_id": "kokka-ippan-kou-2025-annual-tekisei-q012",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016206.pdf#page=3",
+    "answer_url": "https://www.jinji.go.jp/content/000016206.pdf#page=12"
+  },
+  "original": {
+    "prompt": "世帯主名の頭文字を分類表Aで分類し、続いて番地を分類表Bで照合して、対応する文字又は記号を選べ。",
+    "conditions": [
+      "世帯主名：みずしま\n番地：5",
+      "【分類表A】頭文字とファイル\nか行・や行：青\nあ行・な行：黄\nは行・ま行：赤\nさ行・た行：白",
+      "【分類表B】番地の範囲とファイル\n列の順：黄｜白｜赤｜青\n158～345：A｜B｜C｜D\n1～157：E｜F｜G｜H\n346～512：I｜J｜K｜L"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "C"
+      },
+      {
+        "label_official": "2",
+        "text": "F"
+      },
+      {
+        "label_official": "3",
+        "text": "G"
+      },
+      {
+        "label_official": "4",
+        "text": "J"
+      },
+      {
+        "label_official": "5",
+        "text": "K"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "二つの分類表を使うと、対応する文字又は記号はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。頭文字と分類表。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "世帯主名の頭文字を分類表エーで分類し、続いて番地を分類表ビーで照合して、対応する文字又は記号を選べ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "世帯主名は、みずしま。番地は、5です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "分類表エーです。頭文字の行とファイルの対応です。か行とや行は青。あ行とな行は黄。は行とま行は赤。さ行とた行は白。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-5",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "分類表ビーです。番地の範囲ごとに、ファイル別の値を読みます。158から345までは、黄がエー、白がビー、赤がシー、青がディー。1から157までは、黄がイー、白がエフ、赤がジー、青がエイチ。346から512までは、黄がアイ、白がジェイ、赤がケー、青がエル。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。シー。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エフ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ジー。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ジェイ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-10",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ケー。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "二つの分類表を使うと、対応する文字又は記号はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-12",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。ジーです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "みずしまの最初の文字、みはま行です。分類表エーでは赤に当たります。5は、分類表ビーの1から157までの範囲に入ります。この範囲で赤に対応するのはジーです。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-14",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "名前の頭文字で分類表ビーの列を決め、番地が入る範囲で行を決めます。",
+      "transform_codes": [],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "C",
+      "error_span": "C",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "F",
+      "error_span": "F",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "G",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "J",
+      "error_span": "J",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "K",
+      "error_span": "K",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-13"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "reading": "エー",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "B",
+      "reading": "ビー",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": ":",
+      "reading": "、",
+      "meaning": "記号の読み"
+    },
+    {
+      "literal": "【",
+      "reading": "、",
+      "meaning": "引用・括弧の区切り"
+    },
+    {
+      "literal": "】",
+      "reading": "、",
+      "meaning": "引用・括弧の区切り"
+    },
+    {
+      "literal": "~",
+      "reading": "から",
+      "meaning": "範囲"
+    },
+    {
+      "literal": "C",
+      "reading": "シー",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "D",
+      "reading": "ディー",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "E",
+      "reading": "イー",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "F",
+      "reading": "エフ",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "G",
+      "reading": "ジー",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "H",
+      "reading": "エイチ",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "I",
+      "reading": "アイ",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "J",
+      "reading": "ジェイ",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "K",
+      "reading": "ケー",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "L",
+      "reading": "エル",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "|",
+      "reading": "、",
+      "meaning": "記号の読み"
+    }
+  ]
+}
