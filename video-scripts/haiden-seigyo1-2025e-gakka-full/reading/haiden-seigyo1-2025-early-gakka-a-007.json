@@ -1,0 +1,201 @@
+{
+  "question_id": "haiden-seigyo1-2025-early-gakka-a-007",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B39-%E9%9B%BB%E6%B0%97%E6%A9%9F%E5%99%A8%E7%B5%84%E7%AB%8B%E3%81%A6%EF%BC%88%E9%85%8D%E9%9B%BB%E7%9B%A4%E3%83%BB%E5%88%B6%E5%BE%A1%E7%9B%A4%E7%B5%84%E7%AB%8B%E3%81%A6%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B39-%E9%9B%BB%E6%B0%97%E6%A9%9F%E5%99%A8%E7%B5%84%E7%AB%8B%E3%81%A6%EF%BC%88%E9%85%8D%E9%9B%BB%E7%9B%A4%E3%83%BB%E5%88%B6%E5%BE%A1%E7%9B%A4%E7%B5%84%E7%AB%8B%E3%81%A6%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "丸鋼材を図のように①、②の形状で切欠き、両端を引張った場合、引張強度が大きいのは①である。ただし、丸鋼材のサイズ・材質、切欠き底部曲率半径r、及びa寸法（直径）は同一とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×",
+    "official_question_label": "A群 7"
+  },
+  "ask": {
+    "text": "切欠き丸鋼の引張強度について、記述は正しいですか。まるかばつで答えてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問7。切欠き丸鋼の引張強度。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "丸鋼を軸に沿って描いた図です。1番は幅が狭く急な切欠き、2番は幅が広く傾斜が緩い切欠きです。アールは切欠き底部の曲率半径、小文字のエーは切欠き底の直径です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "丸鋼材を1番と2番の形状で切欠き、両端を引張った場合、引張強度が大きいのは1番である。ただし、丸鋼材のサイズと材質、切欠き底部の曲率半径アール、及び小文字のエーで表す直径は同一とする。",
+      "transform_codes": [
+        "oral_reference",
+        "number_unit",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "正しいなら、まる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "誤りなら、ばつ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "切欠き丸鋼の引張強度について、記述は正しいですか。まるかばつで答えてください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。記述は誤りです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "切欠き底部では、引っ張る力による応力が集中します。1番は切欠き側面の傾斜が急なので、2番より応力が集中しやすく、1番の方が強いという記述は誤りです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "切欠き底部の応力集中は、底部半径だけでなく切欠きの形状にも左右されます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "丸鋼材を図のように①、②の形状で切欠き、両端を引張った場合、引張強度が大きいのは①である。ただし、丸鋼材のサイズ・材質、切欠き底部曲率半径r、及びa寸法（直径）は同一とする。",
+      "error_span": "丸鋼材を図のように①、②の形状で切欠き、両端を引張った場合、引張強度が大きいのは①である。ただし、丸鋼材のサイズ・材質、切欠き底部曲率半径r、及びa寸法（直径）は同一とする。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-2"
+      ]
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "丸鋼材を図のように①、②の形状で切欠き、両端を引張った場合、引張強度が大きいのは①である。ただし、丸鋼材のサイズ・材質、切欠き底部曲率半径r、及びa寸法（直径）は同一とする。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-2"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "正しい記述のラベル",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "誤った記述のラベル",
+      "reading": "ばつ"
+    },
+    {
+      "literal": "①",
+      "meaning": "形状の番号",
+      "reading": "1番"
+    },
+    {
+      "literal": "②",
+      "meaning": "形状の番号",
+      "reading": "2番"
+    },
+    {
+      "literal": "r",
+      "meaning": "切欠き底部の曲率半径",
+      "reading": "小文字のアール"
+    },
+    {
+      "literal": "a",
+      "meaning": "切欠き底の直径",
+      "reading": "小文字のエー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "asset_path": "/questions/haiden-seigyo1/2025-early/a07.png"
+    }
+  ]
+}
