@@ -1,0 +1,236 @@
+{
+  "question_id": "chori-hokkaido-2026-annual-gakka-q37",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.hokkaido.lg.jp/fs/1/3/2/2/4/0/7/1/_/R8%20%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=9",
+    "answer_url": "https://www.pref.hokkaido.lg.jp/fs/1/3/2/2/4/0/7/2/_/R8%20%E8%A7%A3%E7%AD%94.pdf#page=1",
+    "law_reference_date": "2026-08-25"
+  },
+  "original": {
+    "prompt": "大量調理施設衛生管理マニュアルに関する記述のうち、正しいものを1つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "同一メニューを1日50食以上提供する調理施設に適用される。"
+      },
+      {
+        "label_official": "2",
+        "text": "すべての原材料について、1回で使い切る量を調理当日に仕入れなければならない。"
+      },
+      {
+        "label_official": "3",
+        "text": "二枚貝等のノロウイルス汚染のおそれがある食品は、中心温度75℃で1分間以上加熱されていることを確認する。"
+      },
+      {
+        "label_official": "4",
+        "text": "検食は、原材料及び調理済み食品を食品ごとに50ｇ程度ずつ清潔な容器に入れ、密封し、－20℃以下で2週間以上保存する。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "大量調理施設衛生管理マニュアルについて、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問37。大量調理施設の衛生管理。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "大量調理施設衛生管理マニュアルに関する記述のうち、正しいものを1つ選びなさい。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。同一メニューを1日50食以上提供する調理施設に適用される。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。すべての原材料について、1回で使い切る量を調理当日に仕入れなければならない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。二枚貝等のノロウイルス汚染のおそれがある食品は、中心温度75度で1分間以上加熱されていることを確認する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。検食は、原材料及び調理済み食品を食品ごとに50グラム程度ずつ清潔な容器に入れ、密封し、マイナス20度以下で2週間以上保存する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "大量調理施設衛生管理マニュアルについて、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。検食は、原材料及び調理済み食品を食品ごとに50グラム程度ずつ清潔な容器に入れ、密封し、マイナス20度以下で2週間以上保存する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "原材料と調理済み食品を約50グラムずつ密封して、マイナス20度以下で2週間以上保存する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。対象は同一メニューを1回300食以上または1日750食以上提供する施設です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。調理当日の使い切りを求めるものは、生鮮食品などの原材料である。調味料など全原材料に同じ条件を課すわけではありません。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。汚染のおそれのある二枚貝などは、中心部85から90度で90秒以上の加熱条件を確認する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "調味料など全原材料に同じ条件を課すわけではありません。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "同一メニューを1日50食以上提供する調理施設に適用される。",
+      "error_span": "同一メニューを1日50食以上提供する調理施設に適用される。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "すべての原材料について、1回で使い切る量を調理当日に仕入れなければならない。",
+      "error_span": "すべての原材料について、1回で使い切る量を調理当日に仕入れなければならない。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "二枚貝等のノロウイルス汚染のおそれがある食品は、中心温度75℃で1分間以上加熱されていることを確認する。",
+      "error_span": "二枚貝等のノロウイルス汚染のおそれがある食品は、中心温度75℃で1分間以上加熱されていることを確認する。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "検食は、原材料及び調理済み食品を食品ごとに50ｇ程度ずつ清潔な容器に入れ、密封し、－20℃以下で2週間以上保存する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "℃",
+      "meaning": "単位",
+      "reading": "度"
+    },
+    {
+      "literal": "g",
+      "meaning": "単位",
+      "reading": "グラム"
+    },
+    {
+      "literal": "-",
+      "meaning": "負符号または減算",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "−",
+      "meaning": "負符号または減算",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "~",
+      "meaning": "範囲",
+      "reading": "から"
+    }
+  ]
+}
