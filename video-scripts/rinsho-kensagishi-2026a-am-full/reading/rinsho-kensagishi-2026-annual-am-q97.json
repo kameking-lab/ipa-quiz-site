@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。60。",
+      "say": "答えは4番の60デシベルです。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "正解は60デシベルです。本問の信号の振幅利得として、利得を20 log10、出力振幅、入力振幅、で表します。1000は10の3乗なので、20、掛ける、3、イコール、60デシベルです。",
+      "say": "増幅器の出力振幅は、入力の1000倍です。振幅の利得では10を底とする対数に20を掛けます。1000は10を3回掛けた数なので、対数は3です。20に3を掛けて、4番の60デシベルです。",
       "transform_codes": [
         "format",
         "formula",
@@ -145,7 +145,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、10デシベルは本問の振幅比1000に対応しません。20 log10、1000、の計算では20、掛ける、3となり、60デシベルです。",
+      "say": "1番の10デシベルは、振幅の1000倍を表す値にはなりません。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -156,7 +156,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、20デシベルは振幅比10に対応する値です。本問では振幅比が1000なので、対数の値を1ではなく3として計算します。",
+      "say": "2番の20デシベルなら振幅は10倍です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -166,7 +166,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、40デシベルは振幅比100に対応する値です。本問の振幅比1000に対しては20、掛ける、3、イコール、60デシベルと計算します。",
+      "say": "3番の40デシベルなら振幅は100倍です。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -177,7 +177,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、80デシベルは振幅比10000に対応する値です。本問の1000倍では対数は3であり、80デシベルとはなりません。",
+      "say": "5番の80デシベルなら振幅は1万倍です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -187,7 +187,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "振幅比に用いる20と、電力比に用いる10の違いを区別します。",
+      "say": "振幅が10倍になるごとに20デシベル増えます。1000倍は10倍を3回です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -284,6 +284,39 @@
       "literal": "80 dB",
       "meaning": "数値・単位",
       "reading": "80デシベル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "振幅1000倍をデシベルへ変える",
+      "rows": [
+        [
+          "10を何回掛けるか",
+          "1,000 = 10³"
+        ],
+        [
+          "10を底とする対数",
+          "log₁₀(1,000) = 3"
+        ],
+        [
+          "利得",
+          "20 × 3 = 60 dB"
+        ]
+      ],
+      "progressive": true,
+      "caption": "振幅の比なので対数に20を掛ける",
+      "pinned_numbers": [
+        [
+          "出力振幅と入力振幅の比",
+          "1,000倍"
+        ],
+        [
+          "振幅利得の係数",
+          "20"
+        ]
+      ]
     }
   ]
 }

@@ -126,7 +126,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。ブアン液。",
+      "say": "答えは1番のブアン液です。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "正解はブアン液です。ブアン液はピクリン酸を含む複合固定液です。",
+      "say": "1番のブアン液は、標本の組織の形を保つ複合固定液で、成分にピクリン酸があります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -144,7 +144,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、カルノア液はエタノール、クロロホルム、酢酸を主な構成成分とする固定液です。ピクリン酸を含むブアン液とは区別します。",
+      "say": "2番のカルノア液はエタノールなどを使う別の固定液です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -152,7 +152,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ホルマリンはホルムアルデヒドを用いる固定液です。提示されたホルマリンを、ピクリン酸を含む固定液としては選びません。",
+      "say": "3番のホルマリンの主成分はホルムアルデヒドです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -160,7 +160,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、オスミウム酸液は四酸化オスミウムを用いる固定液です。ピクリン酸を含むブアン液とは構成成分が異なります。",
+      "say": "4番のオスミウム酸液には、名前のとおりオスミウムの化合物を使います。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -168,7 +168,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、ピーエルピーは過ヨウ素酸、リジン、パラホルムアルデヒドを組み合わせた固定液です。ピクリン酸を含むブアン液とは異なります。",
+      "say": "5番のPLP液は名前の3つの成分に対応し、ピクリン酸は含みません。",
       "transform_codes": [
         "label"
       ],
@@ -178,7 +178,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "カルノア液やホルマリン、オスミウム酸液、ピーエルピー固定液は主な構成成分が異なるため、名称と組成を対応させて判断します。",
+      "say": "ピクリン酸を含むという手がかりから、候補の固定液をブアン液に絞れます。",
       "transform_codes": [
         "label"
       ],
@@ -191,7 +191,7 @@
       "verdict": "correct",
       "judgement_span": "ブアン液",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
@@ -205,7 +205,7 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "20％ホルマリン",
+      "judgement_span": "ホルマリン",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
@@ -213,7 +213,7 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "2 ％オスミウム酸液",
+      "judgement_span": "オスミウム酸液",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
@@ -221,7 +221,7 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "Periodate-lysine-paraformaldehyde〈PLP〉液",
+      "judgement_span": "PLP",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
@@ -248,5 +248,6 @@
       "meaning": "式または演算",
       "reading": "、マイナス、"
     }
-  ]
+  ],
+  "visuals": []
 }

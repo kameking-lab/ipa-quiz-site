@@ -127,7 +127,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。アデニン。4番。グアニン。",
+      "say": "答えは2番のアデニンと、4番のグアニンです。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "核酸塩基のうちプリン塩基、二環構造、はアデニンとグアニンである。",
+      "say": "2番のアデニンと4番のグアニンは、DNAなどの情報を並べる文字に当たる物質です。形を見ると輪が2つつながり、プリン塩基に分かれます。",
       "transform_codes": [
         "format"
       ],
@@ -147,7 +147,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、チミンはディーエヌエーに含まれるピリミジン塩基であり、プリン塩基ではない。",
+      "say": "1番のチミンはDNAに使われる輪が1つの塩基です。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ウラシルはアールエヌエーに含まれるピリミジン塩基であり、プリン塩基ではない。",
+      "say": "3番のウラシルはRNAで使われ、輪が1つです。",
       "transform_codes": [
         "label"
       ],
@@ -167,7 +167,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、シトシンはピリミジン塩基であり、プリン塩基ではない。",
+      "say": "5番のシトシンはDNAにもRNAにも使われ、輪が1つです。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -175,7 +175,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "チミン、ウラシル、シトシンは単環のピリミジン塩基である。",
+      "say": "輪が2つのアデニンとグアニンを、輪が1つのピリミジン塩基と区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "チミン",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -194,7 +194,7 @@
       "verdict": "correct",
       "judgement_span": "アデニン",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
@@ -202,7 +202,7 @@
       "verdict": "incorrect",
       "judgement_span": "ウラシル",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -210,7 +210,7 @@
       "verdict": "correct",
       "judgement_span": "グアニン",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
@@ -218,7 +218,7 @@
       "verdict": "incorrect",
       "judgement_span": "シトシン",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -232,6 +232,25 @@
       "literal": "RNA",
       "meaning": "ラベルまたは略号",
       "reading": "アールエヌエー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "塩基の輪の数",
+      "rows": [
+        [
+          "プリン、輪が2つ",
+          "アデニン、グアニン"
+        ],
+        [
+          "ピリミジン、輪が1つ",
+          "チミン、ウラシル、シトシン"
+        ]
+      ],
+      "progressive": true,
+      "caption": "DNAやRNAの情報を担う物質"
     }
   ]
 }

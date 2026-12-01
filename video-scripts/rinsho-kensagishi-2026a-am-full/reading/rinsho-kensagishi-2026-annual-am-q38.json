@@ -124,7 +124,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。日本臨床化学会、ジェイエスシーシー、勧告法である。",
+      "say": "答えは5番です。この血糖の測り方は日本臨床化学会の勧告法です。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "正解は5です。ジェイエスシーシー勧告法はヘキソキナーゼでグルコースをリン酸化し、グルコース、6、リン酸脱水素酵素反応で生成するエヌエーディーピーエイチの340ナノメートルにおける吸光度増加を測定します。",
+      "say": "5番の方法は、グルコースを酵素で2回反応させます。最初にヘキソキナーゼでリン酸を付け、次に脱水素酵素で、紫外線を吸うNADPHを作ります。増えた分から血糖を求めます。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -145,7 +145,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、本法は生成したエヌエーディーピーエイチの紫外吸光度を測定する酵素法です。電流などを測る酵素電極法と測定原理を区別します。",
+      "say": "1番の酵素電極法は電気の変化を、ここでは光を使います。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ジェイエスシーシー勧告法で測定するのはエヌエーディーピー、プラス、から生成したエヌエーディーピーエイチの340ナノメートルの吸光度増加です。エヌエーディー、プラス、の吸光度ではありません。",
+      "say": "2番のNADプラスの吸光度ではなく、反応でできるNADPHを測ります。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -166,7 +166,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、アスコルビン酸の還元作用は過酸化水素を用いる呈色法などで問題となります。本法の正しい特徴として本肢を選ぶことはできません。",
+      "say": "3番のアスコルビン酸は過酸化水素を使う発色法などで影響します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -174,7 +174,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ヘキソキナーゼはグルコースの両アノマーに作用するため、本法にムタロターゼを必須の補助酵素として加える必要はありません。",
+      "say": "4番のムタロターゼで糖の形を変える必要はありません。ヘキソキナーゼは両方の形の糖に作用します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -182,7 +182,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "酸化型補酵素を測る方法ではありません。",
+      "say": "反応の終わりに増えるNADPHに光を当てて、もとのグルコースの量を求めます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -191,39 +191,39 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "酵素電極法で使用される。",
-      "error_span": "酵素電極法で使用される",
+      "judgement_span": "酵素電極法",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "NAD＋の吸光度を測定する。",
-      "error_span": "NAD＋の吸光度を測定する",
+      "judgement_span": "NAD＋の吸光度",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "アスコルビン酸の影響を受ける。",
-      "error_span": "アスコルビン酸の影響を受ける",
+      "judgement_span": "アスコルビン酸の影響",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "試薬にはムタロターゼが必要である。",
-      "error_span": "試薬にはムタロターゼが必要である",
+      "judgement_span": "ムタロターゼが必要",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "日本臨床化学会〈JSCC〉勧告法である。",
+      "judgement_span": "日本臨床化学会",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -254,6 +254,29 @@
       "literal": "NADPH",
       "meaning": "ラベルまたは略号",
       "reading": "エヌエーディーピーエイチ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "steps",
+      "title": "血糖を測る2段階の反応",
+      "rows": [
+        [
+          "ヘキソキナーゼ",
+          "グルコースにリン酸を付ける"
+        ],
+        [
+          "脱水素酵素",
+          "NADPHが増える"
+        ],
+        [
+          "検出",
+          "340 nmの光の吸収を測る"
+        ]
+      ],
+      "progressive": true,
+      "caption": "日本臨床化学会の勧告法"
     }
   ]
 }

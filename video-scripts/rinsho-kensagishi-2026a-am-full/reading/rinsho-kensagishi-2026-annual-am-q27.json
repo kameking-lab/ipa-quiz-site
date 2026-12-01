@@ -144,7 +144,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。前壁中隔と下壁。",
+      "say": "答えは4番の前壁中隔と下壁です。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "正解は前壁中隔と下壁です。原図にはブイいち、から、ブイよんのアール波減高・キューエス型と、アイアイアイ・aVFの異常キュー波に相当する所見があります。",
+      "say": "4番の前壁中隔は、心臓の前と、左右の心室を隔てる壁です。図の胸の前の誘導V1からV4には正常なR波が減った所があります。下から心臓を見るIIIやaVFにも異常なQ波があり、下壁にも梗塞があると読みます。",
       "transform_codes": [
         "formula",
         "label"
@@ -165,7 +165,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、下壁の所見はありますが、ブイいち、から、ブイよんの主要所見は前壁中隔の障害を示します。後壁だけではこの組合せを説明できません。",
+      "say": "1番の下壁は合いますが、胸の前の信号は後壁でなく前壁中隔を示します。",
       "transform_codes": [
         "formula",
         "label"
@@ -176,7 +176,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、下壁はアイアイアイ・aVFなどから考えますが、原図では側壁よりも前壁中隔の所見が目立ちます。側壁との組合せを選ぶ図ではありません。",
+      "say": "2番の側壁では主に左寄りの誘導を見ます。図の特徴は前壁中隔です。",
       "transform_codes": [
         "label"
       ],
@@ -186,7 +186,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、後壁・側壁の組合せでは、前胸部誘導のキューエス型と下壁誘導の異常キュー波の組合せに対応しません。",
+      "say": "3番の後壁と側壁では、前からと下から見た2つの異常を説明できません。",
       "transform_codes": [
         "label"
       ],
@@ -196,7 +196,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、前壁中隔の所見には合いますが、原図で加わる領域は下壁です。側壁のみを追加する組合せは適切ではありません。",
+      "say": "5番の前壁中隔に加わるのは、図の下からの信号が示す下壁です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -204,7 +204,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "胸部前壁中隔誘導と下壁誘導を対応させて判断します。",
+      "say": "心電図のどの方向から異常が見えるかを、心臓の前と下の壁に当てはめます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -231,7 +231,7 @@
       "verdict": "incorrect",
       "judgement_span": "後壁と側壁",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -302,6 +302,25 @@
       "source_images": [
         "/images/exams/rinsho-kensagishi/partial75-20261011/72-am-no6.png"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "心電図の異常と壁の場所",
+      "rows": [
+        [
+          "V1〜V4",
+          "前壁中隔、正常なR波が減る"
+        ],
+        [
+          "III、aVF",
+          "下壁、異常なQ波"
+        ]
+      ],
+      "progressive": true,
+      "caption": "違う方向から見た波を比べる"
     }
   ]
 }

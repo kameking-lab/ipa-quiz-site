@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。プラスミノゲン。",
+      "say": "答えは3番のプラスミノゲンです。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "正解はプラスミノゲンです。プラスミノゲンは活性化されるとプラスミンとなり、フィブリンを分解する線溶に働きます。",
+      "say": "3番のプラスミノゲンは、血のかたまりを溶かすプラスミンのもとです。働く形に変わると、血のかたまりを支えるフィブリンを切ります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -141,7 +141,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、エフディーピーはフィブリンやフィブリノゲンの分解によって生じた産物です。線溶の指標になりますが、線溶を担う酵素の前駆体とは異なります。",
+      "say": "1番のFDPは、切られた後にできるかけらです。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、フィブリノゲンは凝固でフィブリンへ変化する基質です。線溶に働くプラスミンの前駆体ではありません。",
+      "say": "2番のフィブリノゲンは、固めるときのフィブリンの材料です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -159,7 +159,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、プロトロンビンは凝固反応でトロンビンへ変化する前駆体です。線溶系のプラスミノゲンとは区別します。",
+      "say": "4番のプロトロンビンは、固める反応のトロンビンのもとです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -167,7 +167,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、アンチトロンビンはトロンビンなどの凝固酵素を抑える蛋白です。線溶の中心となるプラスミンの前駆体とは異なります。",
+      "say": "5番のアンチトロンビンは、固める酵素を抑えます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -175,7 +175,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "凝固で働くフィブリノゲンやプロトロンビン、凝固を抑えるアンチトロンビン、分解産物のエフディーピーと区別します。",
+      "say": "かたまりを作る働きと、できたかたまりを分解する働きを区別します。",
       "transform_codes": [
         "label"
       ],
@@ -229,6 +229,29 @@
       "literal": "FDP",
       "meaning": "ラベルまたは略号",
       "reading": "エフディーピー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "steps",
+      "title": "血のかたまりを分解する順序",
+      "rows": [
+        [
+          "プラスミノゲン",
+          "働く形のプラスミンに変わる"
+        ],
+        [
+          "プラスミン",
+          "かたまりのフィブリンを切る"
+        ],
+        [
+          "切った後",
+          "分解産物ができる"
+        ]
+      ],
+      "progressive": true,
+      "caption": "線溶ではフィブリンを切る"
     }
   ]
 }

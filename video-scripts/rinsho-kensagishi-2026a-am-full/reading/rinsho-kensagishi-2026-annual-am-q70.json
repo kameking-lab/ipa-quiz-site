@@ -127,7 +127,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。コロナウイルス。4番。インフルエンザウイルス。",
+      "say": "答えは1番のコロナウイルスと、4番のインフルエンザウイルスです。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "正解はコロナウイルスとインフルエンザウイルスです。どちらもアールエヌエーをゲノムとして持ちます。",
+      "say": "1番のコロナと4番のインフルエンザは、粒の中の遺伝情報をRNAとして持ちます。",
       "transform_codes": [
         "label"
       ],
@@ -147,7 +147,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ビー型肝炎ウイルスはディーエヌエーウイルスです。複製過程でアールエヌエーと逆転写を利用することと、粒子のゲノムがディーエヌエーであることを区別します。",
+      "say": "2番のB型肝炎では、増える途中でRNAが関わりますが、粒の中の遺伝情報はDNAです。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、サイトメガロウイルスはヘルペスウイルスの仲間で、二本鎖ディーエヌエーをゲノムとして持ちます。アールエヌエーウイルスとしては選びません。",
+      "say": "3番のサイトメガロは、ヘルペスウイルスの仲間でDNAを持ちます。",
       "transform_codes": [
         "label"
       ],
@@ -167,7 +167,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、ヒトパピローマウイルスは二本鎖ディーエヌエーをゲノムとして持ちます。本問のアールエヌエーウイルスとしては選びません。",
+      "say": "5番のヒトパピローマもDNAを持ちます。",
       "transform_codes": [
         "label"
       ],
@@ -177,7 +177,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ビー型肝炎ウイルス、サイトメガロウイルス、ヒトパピローマウイルスはディーエヌエーウイルスで、増殖にアールエヌエーが関わることとゲノムの種類を区別します。",
+      "say": "分類では、ウイルスの粒が遺伝情報をDNAとRNAのどちらで持つかを見ます。",
       "transform_codes": [
         "label"
       ],
@@ -241,6 +241,25 @@
       "literal": "DNA",
       "meaning": "ラベルまたは略号",
       "reading": "ディーエヌエー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "ウイルスの遺伝情報の種類",
+      "rows": [
+        [
+          "RNA",
+          "コロナ、インフルエンザ"
+        ],
+        [
+          "DNA",
+          "B型肝炎、サイトメガロ、ヒトパピローマ"
+        ]
+      ],
+      "progressive": true,
+      "caption": "粒が持つ情報の形で分類"
     }
   ]
 }

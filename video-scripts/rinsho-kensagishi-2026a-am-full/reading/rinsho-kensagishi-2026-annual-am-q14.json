@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。洞不全症候群。",
+      "say": "答えは4番の洞不全症候群です。心拍の合図が遅くなったり止まったりします。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "徐脈性不整脈は心拍数が低下する不整脈で、洞不全症候群や房室ブロックが代表である。",
+      "say": "4番の洞不全では、心臓のリズムを作る洞結節が十分に働かず、脈が遅くなります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -141,7 +141,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、心室細動は致死的な頻脈性、心室性、不整脈で、心停止に至る。",
+      "say": "1番の心室細動では心室が細かく震え、血を送れません。",
       "transform_codes": [
         "format"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、心房粗動は心房が高頻度に興奮する頻脈性不整脈である。",
+      "say": "2番の心房粗動は心房の電気が速く回る不整脈です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -159,7 +159,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、心室期外収縮は早期に心室が興奮する不整脈で、徐脈性不整脈には分類されない。",
+      "say": "3番の心室期外収縮とは、予定より早く心室が1回縮むことです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -167,7 +167,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、発作性上室頻拍は突然始まり突然止まる頻脈性不整脈である。",
+      "say": "5番の発作性上室頻拍では、急に脈が速くなります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -175,7 +175,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "他の選択肢は頻脈性または期外収縮に分類される。",
+      "say": "リズムを始める場所が十分に合図を出せず、脈が遅くなるのが洞不全です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "心室細動",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -194,7 +194,7 @@
       "verdict": "incorrect",
       "judgement_span": "心房粗動",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -202,7 +202,7 @@
       "verdict": "incorrect",
       "judgement_span": "心室期外収縮",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -218,8 +218,9 @@
       "verdict": "incorrect",
       "judgement_span": "発作性上室頻拍",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
-  ]
+  ],
+  "visuals": []
 }

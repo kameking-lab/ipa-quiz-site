@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。コミュニケーションは医療事故防止対策となる。",
+      "say": "答えは1番です。医療者どうしの情報共有は事故を防ぎます。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "医療事故の多くはヒューマンファクターやコミュニケーション不足に関連し、情報共有やチーム内の意思疎通は事故防止に有効である。",
+      "say": "1番のコミュニケーションでは、誰の何を調べるかを声に出し、相手も確認します。思い違いに早く気付くと、患者や検体の取り違えを防げます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -141,7 +141,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、インシデントレポートの目的は個人の特定・処罰ではなく、システムの問題点の把握と再発防止であり、誤り。",
+      "say": "2番の報告書は個人を特定するためではなく、原因を分析して手順を直すために使います。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -149,7 +149,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、臨床検査領域では、検体取り違えなど検査前プロセス、採血・検体取扱い、でのインシデントが多いとされ、検査後が最多とは言えず誤り。",
+      "say": "3番は検査の後が最多としています。採血や検体の取扱いなど、検査する前の段階でも多く起こります。",
       "transform_codes": [
         "format"
       ],
@@ -159,7 +159,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ハインリッヒの法則は重大事故1件に対し軽微な事故29件、ヒヤリ・ハット300件であり、約10件ではないため誤り。",
+      "say": "4番の法則では、重大事故1件に対し、軽い事故29件と、事故寸前の事例300件です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -167,7 +167,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、事故の多くは、コミュニケーションやチームワークなどのノンテクニカルスキルの不足が関与するとされ、記述は逆で誤り。",
+      "say": "5番は操作の技術不足が主としていますが、引き継ぎや協力の不足も大きく関わります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -175,7 +175,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "インシデントレポートは個人の責任追及でなく、システム改善のために原因を分析する目的で行う。",
+      "say": "検査技術とともに、声を掛け合うことと、報告を仕組みの改善につなげることが事故を減らします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -184,7 +184,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "コミュニケーションは医療事故防止対策となる。",
+      "judgement_span": "コミュニケーション",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -192,34 +192,57 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "インシデントレポートは原因となった個人を同定することが目的である。",
-      "error_span": "インシデントレポートは原因となった個人を同定することが目的である",
+      "judgement_span": "個人を同定",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "臨床検査関連の業務では、検査後プロセスでのインシデントが一番多い。",
-      "error_span": "臨床検査関連の業務では、検査後プロセスでのインシデントが一番多い",
+      "judgement_span": "検査後プロセス",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ハインリッヒの法則によれば1 件の重大事故の裏には約10 件のヒヤリ・ ハット事例がある。",
-      "error_span": "ハインリッヒの法則によれば1 件の重大事故の裏には約10 件のヒヤリ・ ハット事例がある",
+      "judgement_span": "約10 件",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "医療現場の事故の大部分はノンテクニカルスキルよりテクニカルスキルの不 足が原因で発生する。",
-      "error_span": "医療現場の事故の大部分はノンテクニカルスキルよりテクニカルスキルの不 足が原因で発生する",
+      "judgement_span": "テクニカルスキルの不 足",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "ハインリッヒの法則の件数",
+      "rows": [
+        [
+          "重大事故",
+          "1件"
+        ],
+        [
+          "軽微な事故",
+          "29件"
+        ],
+        [
+          "ヒヤリ・ハット",
+          "300件"
+        ]
+      ],
+      "progressive": true,
+      "caption": "小さな事例の共有も事故予防に役立つ"
     }
   ]
 }

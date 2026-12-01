@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。心尖部四腔像で計測する。",
+      "say": "答えは2番です。心尖部四腔像で、僧帽弁の輪の動きを測ります。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "e'波は組織ドプラ法で心尖部四腔像から僧帽弁輪の運動速度を記録したときの、拡張早期の波である。",
+      "say": "2番の心尖部四腔像は、心臓の先から4つの部屋を見る断面です。左側の2部屋を仕切る僧帽弁の付け根が、心臓が広がるときに動く速さを測れます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -141,7 +141,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、e'波は拡張早期の波で、拡張末期、心房収縮期、にみられるのはa'波である。",
+      "say": "1番の拡張末期に出るのはエー・プライム波です。イー・プライム波は広がり始めに出ます。",
       "transform_codes": [
         "format"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、弁輪速度は組織ドプラ法、パルスドプラ、で計測する。連続波ドプラ法は高速血流の測定に用いる。",
+      "say": "3番の連続波ではなく、組織の動きの速さを測るパルス式の組織ドプラを使います。",
       "transform_codes": [
         "format"
       ],
@@ -161,7 +161,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、弁輪は拡張早期に心尖部から遠ざかる、探触子から離れる、ため、基線より下向きの波形となる。",
+      "say": "4番の基線より上向きではなく、心臓の先に当てた探触子から離れるので通常は下向きに出ます。",
       "transform_codes": [
         "format"
       ],
@@ -171,7 +171,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、e'波は拡張早期の弁輪の心基部方向への動きを表す。心尖部方向への動きは収縮期のs'波に対応する。",
+      "say": "5番の心尖部方向への動きは、心室が縮むときの波です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -179,7 +179,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "弁輪は心尖部から遠ざかる方向に動くため基線より下向きに記録される。",
+      "say": "イー・プライム波は、左心室が広がり始め、弁の輪が心臓の先から離れる動きです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -188,15 +188,15 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "左室拡張末期にみられる。",
-      "error_span": "左室拡張末期にみられる",
-      "reason_mode": "brief",
+      "judgement_span": "左室拡張末期",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "心尖部四腔像で計測する。",
+      "judgement_span": "心尖部四腔像",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -204,26 +204,49 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "連続波ドプラ法を使用する。",
-      "error_span": "連続波ドプラ法を使用する",
+      "judgement_span": "連続波ドプラ法",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "基線より上向きの波形である。",
-      "error_span": "基線より上向きの波形である",
-      "reason_mode": "brief",
+      "judgement_span": "基線より上向き",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "僧帽弁輪部の心尖部方向への運動を表す。",
-      "error_span": "僧帽弁輪部の心尖部方向への運動を表す",
+      "judgement_span": "心尖部方向への運動",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "僧帽弁輪のe’波の測り方",
+      "rows": [
+        [
+          "断面",
+          "心尖部四腔像"
+        ],
+        [
+          "動く時期",
+          "左心室が広がり始めたとき"
+        ],
+        [
+          "動く向き",
+          "心尖から離れ、波は基線より下"
+        ]
+      ],
+      "progressive": true,
+      "caption": "心臓の先から動きを捉える"
     }
   ]
 }

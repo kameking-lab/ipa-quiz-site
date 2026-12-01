@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。老年化指数。",
+      "say": "答えは4番の老年化指数です。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "正解は老年化指数です。国勢調査による年齢別人口から、65歳以上人口を15歳未満人口で割り100を掛けて求められます。",
+      "say": "4番の老年化指数は、65歳以上の人が、15歳未満の子どもに対してどのくらいいるかです。国勢調査で両方の人口が分かるので、65歳以上の人数を15歳未満の人数で割り、100を掛けます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -141,7 +141,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、粗死亡率には死亡数の情報が必要です。人口を調べる国勢調査の年齢別人口だけから、直接求める指標とは異なります。",
+      "say": "1番の粗死亡率には何人亡くなったか、死亡数が必要です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -149,7 +149,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、平均寿命は生命表などの死亡に関する情報から求めます。国勢調査の人口の年齢構造だけで直接求めるものではありません。",
+      "say": "2番の平均寿命にも、年齢ごとの死亡の情報が必要です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -157,7 +157,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、総再生産率は女性の年齢別の女児出生に関する情報を必要とします。国勢調査による年齢別人口だけで直接求める指標ではありません。",
+      "say": "3番の総再生産率には、年齢別の女の子の出生の情報が必要です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -165,7 +165,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、合計特殊出生率は女性の年齢別出生率を合計する指標です。出生数に関する情報が必要で、国勢調査の人口だけから直接求めません。",
+      "say": "5番の合計特殊出生率にも、年齢ごとの女性の出生率が必要です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -173,7 +173,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "出生数、死亡数や年齢別の出生・死亡に関する情報を必要とする指標と、人口の年齢構造から求める指標を区別します。",
+      "say": "国勢調査で年齢別の人数が分かれば、その人数だけで老年化指数を求められます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -218,6 +218,29 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "年齢別人口から求める老年化指数",
+      "rows": [
+        [
+          "1つ目の人口",
+          "65歳以上"
+        ],
+        [
+          "2つ目の人口",
+          "15歳未満"
+        ],
+        [
+          "計算",
+          "65歳以上人口 ÷ 15歳未満人口 × 100"
+        ]
+      ],
+      "progressive": true,
+      "caption": "子ども100人あたりの高齢者数"
     }
   ]
 }

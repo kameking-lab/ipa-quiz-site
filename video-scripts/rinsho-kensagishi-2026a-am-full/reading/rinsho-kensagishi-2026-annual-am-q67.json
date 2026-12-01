@@ -125,7 +125,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。t、15、17、q22、q12、― ピーエムエル、アールエーアールエー。",
+      "say": "答えは4番です。15番と17番の染色体の転座で、PMLとRARAがつながります。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "正解はt、15、17、とピーエムエル、アールエーアールエーの組合せです。代表的な骨髄性腫瘍の染色体異常では、t、8、21、はアールユーエヌエックスいち、アールユーエヌエックスいちテスラ1、t、9、22、はビーシーアール、エービーエルいち、inv、16、はシービーエフビー、エムワイエイチいちいちと対応させます。公式原文の細胞遺伝学的表記はそのまま確認します。",
+      "say": "4番の転座は、異なる番号の染色体の一部が入れ替わることです。15番と17番では、その境目でPMLとRARAがつながります。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -146,7 +146,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、t、8、21、に代表的に対応する融合遺伝子はアールユーエヌエックスいち、アールユーエヌエックスいちテスラ1です。シービーエフビー、エムワイエイチいちいちを組み合わせた本問の記述は適切ではありません。",
+      "say": "1番の8番と21番ではRUNX1とRUNX1T1です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -157,7 +157,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、t、9、11、はケーエムティーにアンペアとエムエルエルティーさんに関わる再構成の代表です。ビーシーアール、エービーエルいちに代表的に対応するのはt、9、22、です。",
+      "say": "2番の9番と11番では、KMT2AとMLLT3が関係します。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -168,7 +168,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、t、9、22、に代表的に対応するのはビーシーアール、エービーエルいちです。エムエルエルティーさんとケーエムティーにアンペアの組合せを対応させた本問の記述は適切ではありません。",
+      "say": "3番の9番と22番ではBCRとABL1です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -179,7 +179,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、inv、16、に代表的に対応する融合遺伝子はシービーエフビー、エムワイエイチいちいちです。アールユーエヌエックスいち、アールユーエヌエックスいちテスラ1を対応させた本問の記述は適切ではありません。",
+      "say": "5番の16番の異常は、1本の染色体の一部が逆向きになる逆位で、CBFBとMYH11に対応します。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -190,7 +190,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "公式原文の細胞遺伝学的表記はそのまま確認します。",
+      "say": "染色体の番号と、つなぎ替わった境目にある遺伝子を対応させます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -199,31 +199,31 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "t（8；21）（q22；q22） ― CBFB：：MYH11",
-      "error_span": "t（8；21）（q22；q22） ― CBFB：：MYH11",
+      "judgement_span": "CBFB：：MYH11",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "t（9；11）（p21.3；q23.3） ― BCR：：ABL1",
-      "error_span": "t（9；11）（p21.3；q23.3） ― BCR：：ABL1",
+      "judgement_span": "BCR：：ABL1",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "t（9；22）（q34；q11.2） ― MLLT3：：KMT2A",
-      "error_span": "t（9；22）（q34；q11.2） ― MLLT3：：KMT2A",
+      "judgement_span": "MLLT3：：KMT2A",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "t（15；17）（q22；q12） ― PML：：RARA",
+      "judgement_span": "PML：：RARA",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -231,8 +231,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "inv（16）（p13.1；q22） ― RUNX1：：RUNX1T1",
-      "error_span": "inv（16）（p13.1；q22） ― RUNX1：：RUNX1T1",
+      "judgement_span": "RUNX1：：RUNX1T1",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
@@ -292,6 +292,33 @@
       "literal": "RUNX1",
       "meaning": "ラベルまたは略号",
       "reading": "アールユーエヌエックスいち"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "染色体のつなぎ替わりと融合遺伝子",
+      "rows": [
+        [
+          "15番と17番の転座",
+          "PMLとRARA"
+        ],
+        [
+          "8番と21番の転座",
+          "RUNX1とRUNX1T1"
+        ],
+        [
+          "9番と22番の転座",
+          "BCRとABL1"
+        ],
+        [
+          "16番の逆位",
+          "CBFBとMYH11"
+        ]
+      ],
+      "progressive": true,
+      "caption": "異常の番号から読み分ける"
     }
   ]
 }

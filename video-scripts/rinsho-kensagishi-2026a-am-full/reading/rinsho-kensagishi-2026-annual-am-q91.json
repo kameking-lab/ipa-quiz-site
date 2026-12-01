@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。焼き魚。",
+      "say": "答えは4番の焼き魚です。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "正解は焼き魚です。食事バランスガイドの主菜は、魚、肉、卵、大豆や大豆製品を主な材料とする料理です。",
+      "say": "4番は魚が主な材料です。食事バランスガイドでは、魚、肉、卵、大豆などを主に使う料理を主菜とします。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -141,7 +141,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ごはんは米などの穀類を主な材料とする主食に分類されます。魚や肉などを主な材料とする主菜とは区別します。",
+      "say": "1番のごはんは穀物なので主食です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -149,7 +149,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、チーズは牛乳・乳製品のグループです。たんぱく質を含むという理由だけで、主菜のグループへ分類するものではありません。",
+      "say": "2番のチーズは牛乳・乳製品です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -157,7 +157,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、みかんは果物のグループです。食事バランスガイドでは、果物と魚・肉・卵などの主菜を別に扱います。",
+      "say": "3番のみかんは果物です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -165,7 +165,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、野菜サラダは野菜を主な材料とする副菜に分類されます。魚などを主な材料とする主菜とは区別します。",
+      "say": "5番の野菜サラダは野菜が主なので副菜です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -173,7 +173,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ごはんは主食、野菜サラダは副菜、チーズは牛乳・乳製品、みかんは果物という料理グループに対応させます。",
+      "say": "献立の分類では、料理の主な材料を見て、焼き魚を主菜に入れます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -218,6 +218,33 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "食事バランスガイドの料理の区分",
+      "rows": [
+        [
+          "主菜",
+          "焼き魚"
+        ],
+        [
+          "主食",
+          "ごはん"
+        ],
+        [
+          "副菜",
+          "野菜サラダ"
+        ],
+        [
+          "その他の区分",
+          "チーズは乳製品、みかんは果物"
+        ]
+      ],
+      "progressive": true,
+      "caption": "主な材料で分ける"
     }
   ]
 }

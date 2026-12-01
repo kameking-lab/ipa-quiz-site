@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。マクロライド系。",
+      "say": "答えは3番のマクロライド系です。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "正解はマクロライド系です。マクロライド系は細菌のリボソームに作用して蛋白合成を阻害します。",
+      "say": "3番は細菌のリボソームに働きます。ここは遺伝情報を読んでたんぱくを組み立てる場所で、薬はこの作業を止めます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -141,7 +141,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、キノロン系はディーエヌエージャイレースなどに作用してディーエヌエー複製を阻害します。リボソームでの蛋白合成阻害とは区別します。",
+      "say": "1番のキノロン系はDNAを複製する仕組みに働きます。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ペニシリン系は細胞壁のペプチドグリカンの架橋形成を阻害します。本問の蛋白合成阻害薬ではありません。",
+      "say": "2番のペニシリン系は細菌の壁を組み立てる反応を妨げます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -159,7 +159,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、グリコペプチド系はペプチドグリカン前駆体に作用し、細胞壁の形成を阻害します。蛋白合成阻害とは異なります。",
+      "say": "4番のグリコペプチド系も、壁の材料に作用して組立てを止めます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -167,7 +167,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、ホスホマイシン系は細胞壁合成の初期段階に関わる酵素を阻害します。リボソームでの蛋白合成を阻害する薬とは区別します。",
+      "say": "5番のホスホマイシン系は壁の材料を作る初期の反応を止めます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -175,7 +175,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "キノロン系はディーエヌエー複製に、ペニシリン系、グリコペプチド系、ホスホマイシン系は細胞壁の形成に関わる作用を示します。",
+      "say": "細菌のどの仕事を止める薬かを見ます。マクロライド系はたんぱくを作る仕事を止めます。",
       "transform_codes": [
         "label"
       ],
@@ -229,6 +229,29 @@
       "literal": "DNA",
       "meaning": "ラベルまたは略号",
       "reading": "ディーエヌエー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "抗菌薬が止める細菌の仕事",
+      "rows": [
+        [
+          "マクロライド系",
+          "リボソームでのたんぱく合成"
+        ],
+        [
+          "キノロン系",
+          "DNAの複製"
+        ],
+        [
+          "ペニシリン系など",
+          "細胞壁の形成"
+        ]
+      ],
+      "progressive": true,
+      "caption": "薬の系統と標的を対応させる"
     }
   ]
 }

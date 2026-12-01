@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。新鮮凍結血漿 ― スワーリング。",
+      "say": "答えは4番です。スワーリングは血小板製剤で確認します。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "誤っている組合せは新鮮凍結血漿とスワーリングです。スワーリングは良好な形態の血小板が示す渦巻き状の光学的パターンで、血小板製剤の外観確認に用います。",
+      "say": "4番のスワーリングは、形を保った血小板が光を散らし、袋の中で渦のように見える現象です。新鮮凍結血漿の検査項目ではありません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -141,7 +141,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、血小板製剤では凝固物の有無を外観で確認します。凝固物は製剤の異常を示すことがあり、本問の誤った組合せではありません。",
+      "say": "1番の血小板製剤では、固まった物がないかを見ます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -149,7 +149,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、血小板製剤では色調の変化も外観確認の項目です。色調を確認すること自体は適切で、本問で選ぶ誤った組合せではありません。",
+      "say": "2番は同じ製剤の色の変化を確認します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -157,7 +157,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、赤血球製剤では溶血の有無が確認項目になります。赤血球からヘモグロビンが漏れる変化を観察するため、適切な組合せです。",
+      "say": "3番の赤血球製剤は細胞が壊れ、中の色が漏れていないかを見ます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -165,7 +165,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、新鮮凍結血漿を融解した際は異物などの異常を確認します。融解時の異物を外観検査項目とする本問の組合せは適切です。",
+      "say": "5番の凍結血漿は、解けたときに異物がないかを見ます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -173,7 +173,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "各製剤に応じた色調、凝固物、溶血や異物の観察と区別します。",
+      "say": "渦のような光は血小板の形から生じます。血漿を解かすときに見るのは異物などです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -182,7 +182,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "血小板製剤 ― 凝固物",
+      "judgement_span": "凝固物",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -190,7 +190,7 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "血小板製剤 ― 色　調",
+      "judgement_span": "色　調",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
@@ -198,7 +198,7 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "赤血球製剤 ― 溶　血",
+      "judgement_span": "溶　血",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
@@ -206,18 +206,41 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "新鮮凍結血漿 ― スワーリング",
-      "error_span": "新鮮凍結血漿 ― スワーリング",
+      "judgement_span": "スワーリング",
+      "error_span": "スワーリング",
       "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "新鮮凍結血漿 ― 融解時の異物",
+      "judgement_span": "融解時の異物",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "血液の製剤で見た目を確認する点",
+      "rows": [
+        [
+          "血小板製剤",
+          "渦のような光、凝固物や色"
+        ],
+        [
+          "赤血球製剤",
+          "赤血球が壊れていないか"
+        ],
+        [
+          "新鮮凍結血漿",
+          "解けたときの異物"
+        ]
+      ],
+      "progressive": true,
+      "caption": "製剤の中身によって点検項目が違う"
     }
   ]
 }

@@ -128,7 +128,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。血清補体価、シーエイチごゼロ、測定。5番。Donath、マイナス、Landsteiner 試験。",
+      "say": "答えは4番の血清補体価の測定と、5番のドナート・ランドシュタイナー試験です。",
       "transform_codes": [
         "formula",
         "label"
@@ -139,7 +139,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "正解は血清補体価、シーエイチごゼロ、測定とDonath、マイナス、Landsteiner試験です。補体による溶解反応や、二相性の溶血素による赤血球の溶血を原理とする検査です。",
+      "say": "4番は免疫を助けるたんぱく質、補体が赤血球を壊す能力を測ります。5番は温度を変えたときに、抗体と補体によって赤血球が壊れる反応を見ます。",
       "transform_codes": [
         "formula",
         "label"
@@ -150,7 +150,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、寒冷凝集反応では低温での赤血球凝集を観察します。赤血球が集まる凝集反応と、赤血球が壊れる溶血反応は区別します。",
+      "say": "1番の寒冷凝集は、冷やすと細胞が集まる反応です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -158,7 +158,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、アールピーアールカードテストは脂質抗原に対する反応を粒子の凝集として観察します。本問で選ぶ補体価測定や二相性溶血試験とは原理が異なります。",
+      "say": "2番のRPRカードテストは粒子が集まる反応を見ます。",
       "transform_codes": [
         "label"
       ],
@@ -168,7 +168,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、直接抗グロブリン試験は赤血球に結合した免疫グロブリンや補体成分を抗グロブリン試薬による凝集で検出する検査です。",
+      "say": "3番の直接抗グロブリン試験も、赤血球についた抗体などを、塊ができる反応で見ます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -176,7 +176,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "赤血球の凝集、粒子の凝集、溶血という観察する反応の違いを区別します。",
+      "say": "赤血球が壊れて中身が出る溶血と、細胞などが集まる凝集を分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -209,7 +209,7 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "血清補体価〈CH50〉測定",
+      "judgement_span": "血清補体価",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -238,6 +238,25 @@
       "literal": "-",
       "meaning": "式または演算",
       "reading": "、マイナス、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "溶血と凝集の違い",
+      "rows": [
+        [
+          "溶血",
+          "赤血球が壊れる"
+        ],
+        [
+          "凝集",
+          "赤血球などが集まる"
+        ]
+      ],
+      "progressive": true,
+      "caption": "検査で見る変化を区別"
     }
   ]
 }

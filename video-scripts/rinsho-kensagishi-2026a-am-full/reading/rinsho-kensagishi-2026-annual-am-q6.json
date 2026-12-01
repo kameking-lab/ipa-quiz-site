@@ -145,7 +145,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。シスチン尿症。",
+      "say": "答えは1番のシスチン尿症です。透明な六角形の結晶が手がかりです。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "正解はシスチン尿症です。矢印部には無色の六角形板状結晶が重なっており、シスチン結晶の特徴です。",
+      "say": "1番のシスチン尿症では、腎臓でシスチンという物質を回収しにくく、尿に多く出ます。図の無色の六角形の薄い板は、固まったシスチンです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -163,7 +163,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ファブリー病はアルファ、マイナス、ガラクトシダーゼエーの異常による糖脂質蓄積症です。尿沈渣では脂質を含む細胞などが手掛かりとなり、六角形シスチン結晶とは異なります。",
+      "say": "2番のファブリー病では、脂質を含む細胞などが尿に見えることがあります。",
       "transform_codes": [
         "formula",
         "label"
@@ -174,7 +174,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、フェニルケトン尿症はフェニルアラニン代謝の異常です。六角形板状のシスチン結晶を特徴とする疾患ではありません。",
+      "say": "3番のフェニルケトン尿症は、別のアミノ酸であるフェニルアラニンを処理しにくい病気です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -182,7 +182,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、アルファ1、アンチトリプシン欠損症は肺・肝障害を生じうる蛋白質の異常です。原図のシスチン結晶を説明する選択肢ではありません。",
+      "say": "4番のアルファ1アンチトリプシン欠損症は主に肺や肝臓に関わります。",
       "transform_codes": [
         "formula",
         "label"
@@ -193,7 +193,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、エーピーアールティー欠損症では2,8、ジヒドロキシアデニン結晶や結石が問題となります。典型的には褐色調の円形結晶で、原図の無色六角形結晶とは異なります。",
+      "say": "5番のAPRT欠損症では別の結晶が生じ、典型的には褐色で丸く見えます。",
       "transform_codes": [
         "label"
       ],
@@ -203,7 +203,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "尿細管でのシスチンなどの再吸収障害によって結石を生じます。",
+      "say": "尿に出た結晶の形と色から、腎臓で回収できていない物質を推定できます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -236,7 +236,7 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "α1-アンチトリプシン欠損症",
+      "judgement_span": "アンチトリプシン欠損症",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
@@ -244,7 +244,7 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "アデニンホスホリボシルトランスフェラーゼ〈APRT〉欠損症",
+      "judgement_span": "欠損症",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
@@ -286,6 +286,25 @@
       "source_images": [
         "/images/exams/rinsho-kensagishi/partial75-20261011/72-am-no2.png"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "尿の結晶の見分け方",
+      "rows": [
+        [
+          "シスチン",
+          "無色の六角形の板"
+        ],
+        [
+          "APRT欠損で出る結晶",
+          "典型的には褐色で丸い"
+        ]
+      ],
+      "progressive": true,
+      "caption": "形と色を確認"
     }
   ]
 }

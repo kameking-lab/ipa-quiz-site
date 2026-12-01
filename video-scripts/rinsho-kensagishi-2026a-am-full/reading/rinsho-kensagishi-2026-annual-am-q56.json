@@ -124,7 +124,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。家族性大腸腺腫症 ― エーピーシー。",
+      "say": "答えは2番の、家族性大腸腺腫症とAPCです。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "正解は家族性大腸腺腫症とエーピーシーの組合せです。",
+      "say": "2番のAPCは細胞が増えすぎないようにする遺伝子です。生まれつき病的な変化があると、大腸に多くのポリープができる病気に関わります。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、遺伝性乳がん卵巣がん症候群ではビーアールシーエーいちやビーアールシーエーにの病的変異が代表的です。アールビーとする本問の組合せは適切ではありません。",
+      "say": "1番の遺伝性乳がん卵巣がん症候群にはBRCA1やBRCA2が関わります。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、網膜芽細胞腫に代表的に関わるのはアールビーいちです。アールイーティーを対応させた本問の組合せは適切ではありません。",
+      "say": "3番の網膜芽細胞腫は目の奥のがんで、代表はRB1です。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、Cowden症候群に代表的に関わるのはピーティーイーエヌです。ビーアールシーエーいちを対応させた本問の組合せは適切ではありません。",
+      "say": "4番のカウデン病にはPTENが関わります。",
       "transform_codes": [
         "label"
       ],
@@ -174,7 +174,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、エルアイ、マイナス、Fraumeni症候群に代表的に関わるのはティーピーごさんです。ピーティーイーエヌを対応させた本問の組合せは適切ではありません。",
+      "say": "5番のリーフラウメニ症候群の代表はTP53です。",
       "transform_codes": [
         "formula",
         "label"
@@ -185,7 +185,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "代表的な遺伝性腫瘍では、遺伝性乳がん卵巣がん症候群はビーアールシーエーいちやビーアールシーエーに、網膜芽細胞腫はアールビーいち、Cowden症候群はピーティーイーエヌ、エルアイ、マイナス、Fraumeni症候群はティーピーごさんと対応させます。",
+      "say": "家族性大腸腺腫症では、細胞が増えすぎるのを抑えるAPCが目印です。",
       "transform_codes": [
         "formula",
         "label"
@@ -197,40 +197,40 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "遺伝性乳癌卵巣癌症候群 ― RB",
-      "error_span": "遺伝性乳癌卵巣癌症候群 ― RB",
+      "judgement_span": "RB",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "家族性大腸腺腫症 ― APC",
+      "judgement_span": "APC",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "網膜芽細胞腫 ― RET",
-      "error_span": "網膜芽細胞腫 ― RET",
+      "judgement_span": "RET",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "Cowden 病 ― BRCA1",
-      "error_span": "Cowden 病 ― BRCA1",
+      "judgement_span": "BRCA1",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "Li-Fraumeni 症候群 ― PTEN",
-      "error_span": "Li-Fraumeni 症候群 ― PTEN",
+      "judgement_span": "PTEN",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
@@ -285,6 +285,33 @@
       "literal": "TP53",
       "meaning": "ラベルまたは略号",
       "reading": "ティーピーごさん"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "遺伝性腫瘍と代表的な遺伝子",
+      "rows": [
+        [
+          "家族性大腸腺腫症",
+          "APC"
+        ],
+        [
+          "遺伝性乳がん卵巣がん症候群",
+          "BRCA1、BRCA2"
+        ],
+        [
+          "網膜芽細胞腫",
+          "RB1"
+        ],
+        [
+          "リーフラウメニ症候群",
+          "TP53"
+        ]
+      ],
+      "progressive": true,
+      "caption": "病気の名前と対応させる"
     }
   ]
 }

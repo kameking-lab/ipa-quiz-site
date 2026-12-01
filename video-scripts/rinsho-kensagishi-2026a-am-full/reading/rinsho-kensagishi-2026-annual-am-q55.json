@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。平滑筋細胞。",
+      "say": "答えは4番の平滑筋細胞です。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "正解は平滑筋細胞です。肉芽組織は創傷の修復に伴って形成され、新生毛細血管、線維芽細胞や炎症細胞などからなります。",
+      "say": "4番の平滑筋細胞は、腸や血管の壁で縮む細胞です。傷を埋める肉芽組織には、傷を縮める筋線維芽細胞はいますが、通常の平滑筋は主要な構成に入りません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -141,7 +141,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、好中球は損傷部の炎症に関わる細胞で、修復部に認められます。肉芽組織の構成要素ではないものとしては選びません。",
+      "say": "1番の好中球は傷の炎症に集まります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -149,7 +149,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、リンパ球などの炎症細胞は肉芽組織に認められます。修復に伴う炎症細胞と、通常の平滑筋細胞を区別します。",
+      "say": "2番のリンパ球も炎症に関わります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -157,7 +157,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、線維芽細胞は細胞外基質や膠原線維の形成に関わり、肉芽組織の主要な構成細胞です。",
+      "say": "3番の線維芽細胞は傷を埋める繊維を作ります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -165,7 +165,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、肉芽組織では新生毛細血管が発達します。血管内皮細胞はその構成要素であり、本問の除外対象ではありません。",
+      "say": "5番の内皮細胞は新しい毛細血管の内側を作ります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -173,7 +173,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "収縮に関わる筋線維芽細胞は存在しますが、それを通常の平滑筋細胞と同一視しないことが判断の要点です。",
+      "say": "修復を進める肉芽組織には、炎症の細胞、繊維を作る細胞、新しい毛細血管が集まります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -200,7 +200,7 @@
       "verdict": "incorrect",
       "judgement_span": "線維芽細胞",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -218,6 +218,29 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "傷を埋める肉芽組織の構成",
+      "rows": [
+        [
+          "炎症細胞",
+          "好中球やリンパ球"
+        ],
+        [
+          "線維芽細胞",
+          "組織を支える繊維を作る"
+        ],
+        [
+          "血管内皮細胞",
+          "新しい毛細血管を作る"
+        ]
+      ],
+      "progressive": true,
+      "caption": "それぞれの細胞が修復を支える"
     }
   ]
 }

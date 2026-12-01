@@ -145,7 +145,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。ろう様円柱。",
+      "say": "答えは5番のろう様円柱です。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "正解はろう様円柱です。原図の円柱は幅広く、輪郭が明瞭で切れ込みを伴い、ステルンハイマー染色でも一様な基質が目立ちます。",
+      "say": "5番の円柱は、腎臓の細い管の中で材料が固まり、尿に流れ出たものです。この標本では太く、縁がくっきりし、切れ込みがあります。全体がろうのように均一に見えます。",
       "transform_codes": [
         "label"
       ],
@@ -165,7 +165,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、硝子円柱は透明で屈折率が低く、輪郭が見えにくい円柱です。原図の幅広く明瞭な輪郭とろう様の質感とは異なります。",
+      "say": "1番の硝子円柱は透明で、縁が見えにくいのが特徴です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -173,7 +173,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、顆粒円柱では基質内の粗大または微細な顆粒が主要所見です。原図は顆粒を主とする像ではなく、ろう様の基質と切れ込みが識別点です。",
+      "say": "2番の顆粒円柱には小さな粒が多くあります。標本では均一な部分が目立ちます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -181,7 +181,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、上皮円柱には尿細管上皮細胞が円柱基質の中に取り込まれます。細胞の核や細胞輪郭の集まりを確認するものですが、原図の主要所見ではありません。",
+      "say": "3番の上皮円柱には、管の内側から落ちた細胞が含まれ、核が見えます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -189,7 +189,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、赤血球円柱では赤血球が円柱内に認められます。原図には赤血球を多数内包する構造がなく、この選択肢は合いません。",
+      "say": "4番の赤血球円柱なら、丸い赤血球が内部に並びます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -197,7 +197,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "円柱内に赤血球や上皮細胞が集まった像ではありません。",
+      "say": "太い形、はっきりした縁、切れ込み、均一な中身を合わせて、ろう様円柱と判断します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -270,6 +270,29 @@
       "source_images": [
         "/images/exams/rinsho-kensagishi/partial75-20261011/72-am-no1.png"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "尿の中で見える円柱の特徴",
+      "rows": [
+        [
+          "ろう様",
+          "太く、縁が明瞭で切れ込みがある"
+        ],
+        [
+          "硝子",
+          "透明で縁が分かりにくい"
+        ],
+        [
+          "顆粒",
+          "中に細かな粒が目立つ"
+        ]
+      ],
+      "progressive": true,
+      "caption": "縁と中身を合わせて見る"
     }
   ]
 }

@@ -144,7 +144,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。四角形の中にハート形があり、四角形の左右の外側に短い線があります。",
+      "say": "答えは5番の記号です。四角の中に心臓があり、左右に耐除細動の印が付きます。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "正答は5です。原図の5には四角で囲まれた心臓の図と、その左右に耐除細動を示す付加記号があります。心臓の図はシーエフ形装着部を識別し、左右の付加記号を合わせて耐除細動形シーエフ形装着部を表します。4の人物の図はビーエフ形で、シーエフ形とは区別します。",
+      "say": "5番の心臓は、心臓へ直接つなげられるCF形を示します。左右の印は、心臓に強い電気をかける除細動に耐える装着部の目印です。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、1は円で囲まれた接地の記号で、保護接地を示します。シーエフ形装着部を識別する心臓の図や耐除細動の付加記号ではありません。",
+      "say": "1番は接地で、地面へ電気を逃がす安全の接続です。",
       "transform_codes": [
         "label"
       ],
@@ -174,7 +174,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、2は二重の四角で、クラスアイアイ機器の記号です。二重絶縁又は強化絶縁による保護の分類を表し、耐除細動形シーエフ形装着部の記号とは異なります。",
+      "say": "2番の二重の四角は、二重や強化された絶縁の印です。",
       "transform_codes": [
         "label"
       ],
@@ -184,7 +184,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、3は円と三角形の中に感嘆符を含む注意喚起の図です。シーエフ形を識別する心臓の図も、耐除細動を示す左右の付加記号もないため、本問の指定する記号ではありません。",
+      "say": "3番の感嘆符は注意を促す印です。",
       "transform_codes": [
         "label"
       ],
@@ -194,7 +194,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、4は四角で囲まれた人物の図で、ビーエフ形装着部を表します。心臓の図で識別するシーエフ形とは異なり、この図には耐除細動の左右の付加記号もありません。",
+      "say": "4番の四角の中の人はBF形で、心臓の図を使うCF形とは区別します。",
       "transform_codes": [
         "label"
       ],
@@ -204,7 +204,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "各選択肢は文字に置き換えて描き直さず、公式問題の図記号を添付原図で確認します。",
+      "say": "心臓の形でCF形を、左右の付加記号で耐除細動形を見分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -213,7 +213,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "選択肢1の図記号（添付原図）",
+      "judgement_span": "選択肢1の図記号",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -221,7 +221,7 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "選択肢2の図記号（添付原図）",
+      "judgement_span": "選択肢2の図記号",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
@@ -229,7 +229,7 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "選択肢3の図記号（添付原図）",
+      "judgement_span": "選択肢3の図記号",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
@@ -237,7 +237,7 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "選択肢4の図記号（添付原図）",
+      "judgement_span": "選択肢4の図記号",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
@@ -245,7 +245,7 @@
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "選択肢5の図記号（添付原図）",
+      "judgement_span": "選択肢5の図記号",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -296,6 +296,29 @@
     {
       "claim": "解説の判断に用いる法令・制度等の参照資料",
       "source": "https://media.fluke.com/080bccab-5c8c-4480-8576-b10800bebaeb_original%20file.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "装着部の記号から読み取ること",
+      "rows": [
+        [
+          "四角の中の心臓",
+          "CF形"
+        ],
+        [
+          "左右の付加記号",
+          "耐除細動形"
+        ],
+        [
+          "四角の中の人の図",
+          "BF形"
+        ]
+      ],
+      "progressive": true,
+      "caption": "公式図の図形と付加記号を確認"
     }
   ]
 }

@@ -124,7 +124,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。170。",
+      "say": "答えは3番の170ミリグラム毎デシリットルです。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "正解は170ミリグラム毎デシリットルです。フリーデワルドの計算式では、エルディーエルコレステロールを総コレステロール、エイチディーエルコレステロール、トリグリセライド、5で求めます。本問では250、マイナス、50、マイナス、5分の150、イコール、170ミリグラム毎デシリットルです。",
+      "say": "空腹時の総コレステロールは250、中性脂肪は150、HDLは50です。単位はすべてミリグラム毎デシリットルです。まず中性脂肪150を5で割って、VLDLに含まれるコレステロールを30と見積もります。次に総量250からHDLの50を引いて200です。これは4番ですが、まだVLDLの分が残ります。200から30を引くと、3番の170になります。",
       "transform_codes": [
         "format",
         "formula",
@@ -147,7 +147,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "本問では250、マイナス、50、マイナス、5分の150、イコール、170ミリグラム毎デシリットルです。",
+      "say": "総量から、HDLの分と、中性脂肪から推定したVLDLの分を引きます。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -185,7 +185,7 @@
       "verdict": "incorrect",
       "judgement_span": "200",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -257,6 +257,43 @@
       "literal": "=",
       "meaning": "式または演算",
       "reading": "、イコール、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "総量からLDLコレステロールを求める",
+      "rows": [
+        [
+          "VLDL分を推定",
+          "150 ÷ 5 = 30 mg/dL"
+        ],
+        [
+          "総量からHDL分を引く",
+          "250 − 50 = 200 mg/dL"
+        ],
+        [
+          "VLDL分も引く",
+          "200 − 30 = 170 mg/dL"
+        ]
+      ],
+      "progressive": true,
+      "caption": "フリーデワルド式",
+      "pinned_numbers": [
+        [
+          "総コレステロール",
+          "250 mg/dL"
+        ],
+        [
+          "中性脂肪",
+          "150 mg/dL"
+        ],
+        [
+          "HDLコレステロール",
+          "50 mg/dL"
+        ]
+      ]
     }
   ]
 }

@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。偽痛風。",
+      "say": "答えは2番の偽痛風です。関節にたまる結晶の種類が痛風と違います。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "関節液中にピロリン酸カルシウム二水和物、シーピーピーディー、結晶が認められるのは偽痛風である。結晶は偏光顕微鏡で弱い正の複屈折を示す。",
+      "say": "2番の偽痛風では、ピロリン酸カルシウムの結晶が関節にたまり、炎症を起こします。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、痛風では尿酸ナトリウム結晶、針状、強い負の複屈折、が認められ、ピロリン酸カルシウムではない。",
+      "say": "1番の痛風でたまるのは、針の形に見える尿酸の結晶です。",
       "transform_codes": [
         "format"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、化膿性関節炎は細菌感染症で、好中球増多や菌の検出が特徴であり、特定の結晶は認められない。",
+      "say": "3番の化膿性関節炎は、関節に細菌が入って起き、菌や白血球などを調べます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -161,7 +161,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、変形性関節症は軟骨の変性が主体で、関節液は通常、炎症性が軽度であり、特徴的な結晶はない。",
+      "say": "4番の変形性関節症は軟骨が傷む病気です。この結晶の有無で定義されません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -169,7 +169,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、関節リウマチは自己免疫性の炎症性関節炎で、結晶ではなく炎症性の関節液所見、リウマトイド因子など、が特徴である。",
+      "say": "5番の関節リウマチは、免疫が自分の組織を攻撃して起きる関節の炎症です。",
       "transform_codes": [
         "format"
       ],
@@ -179,7 +179,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "痛風は尿酸ナトリウム結晶、強い負の複屈折、が特徴である。",
+      "say": "関節の痛みが似ていても、関節液の結晶を調べれば痛風と偽痛風を見分けられます。",
       "transform_codes": [
         "format"
       ],
@@ -208,7 +208,7 @@
       "verdict": "incorrect",
       "judgement_span": "化膿性関節炎",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -216,13 +216,13 @@
       "verdict": "incorrect",
       "judgement_span": "変形性関節症",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "関節リウマチ〈RA〉",
+      "judgement_span": "関節リウマチ",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
@@ -238,6 +238,25 @@
       "literal": "CPPD",
       "meaning": "ラベルまたは略号",
       "reading": "シーピーピーディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "痛風と偽痛風の結晶",
+      "rows": [
+        [
+          "痛風",
+          "尿酸ナトリウム"
+        ],
+        [
+          "偽痛風",
+          "ピロリン酸カルシウム"
+        ]
+      ],
+      "progressive": true,
+      "caption": "痛む関節から採った液を調べる"
     }
   ]
 }

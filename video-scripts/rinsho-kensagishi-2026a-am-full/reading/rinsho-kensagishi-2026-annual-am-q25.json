@@ -149,7 +149,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。アルファ、波。2番。瞬、目。",
+      "say": "答えは1番のアルファ波と、2番のまばたきです。",
       "transform_codes": [
         "formula",
         "label"
@@ -160,7 +160,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "正解はアルファ波と瞬目です。原図では後頭部優位の律動性活動と、前頭極で大きい瞬目による緩徐な電位変動が認められます。",
+      "say": "1番のアルファ波は、目を閉じて休むと頭の後ろに出る規則的な波です。2番の瞬目はまばたきで、目に近い額の電極に大きなゆっくりした波が出ます。図ではこの両方が見えます。",
       "transform_codes": [
         "formula"
       ],
@@ -170,7 +170,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、紡錘波は主に睡眠時に認める、振幅が増減する紡錘形の速い律動です。原図で選ぶべき所見は後頭部のアルファ波と瞬目です。",
+      "say": "3番の紡錘波は、睡眠中に出て、真ん中だけ幅広く見える波です。",
       "transform_codes": [
         "formula"
       ],
@@ -180,7 +180,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、徐波群発は低周波の脳波がまとまって出現する所見です。原図の前頭側の大きな変動は瞬目によるもので、これと区別します。",
+      "say": "4番の徐波群発は、遅い脳の波がまとまって出ます。図の額の大きな波は目の動きで説明できます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -188,7 +188,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、原図の後頭部律動はアルファ帯域の活動として評価します。高振幅速波を示す所見として選ぶのは適切ではありません。",
+      "say": "5番の高振幅速波は、大きく細かく揺れる波です。後頭部の波はこの図ではアルファ波の速さです。",
       "transform_codes": [
         "formula"
       ],
@@ -198,7 +198,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "睡眠紡錘波や徐波群発として読む図ではありません。",
+      "say": "後頭部の規則的な波と、額のまばたきによる波を、出る場所で見分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -266,6 +266,25 @@
       "source_images": [
         "/images/exams/rinsho-kensagishi/partial75-20261011/72-am-no5.png"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "図の脳波に見える2つの波",
+      "rows": [
+        [
+          "後頭部",
+          "規則的なアルファ波"
+        ],
+        [
+          "額に近い電極",
+          "まばたきによる大きな変化"
+        ]
+      ],
+      "progressive": true,
+      "caption": "電極の位置が手がかり"
     }
   ]
 }

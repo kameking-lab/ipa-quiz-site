@@ -126,7 +126,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。血清の屈折率は総蛋白濃度に反比例する。",
+      "say": "答えは4番です。総たんぱくが増えると、血清の屈折率は大きくなります。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "誤っているのは4です。血清の屈折率は総蛋白濃度の増加に伴って増加し、反比例ではありません。",
+      "say": "4番の屈折率は、光が血清に入るときに曲がる程度の目安です。たんぱくが増えると屈折率も増えます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -144,7 +144,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、脱水では血液が濃縮され、総蛋白濃度が上昇しえます。蛋白の絶対量が増えなくても濃度が上がるので、正しい記述です。",
+      "say": "1番の脱水では、水が減って血液が濃くなります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -152,7 +152,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、蛋白質中の芳香族アミノ酸などは280ナノメートル付近の紫外線吸収に関わります。蛋白の測定原理として正しい記述です。",
+      "say": "2番の280ナノメートルでは、たんぱくを作る一部のアミノ酸が紫外線を吸います。",
       "transform_codes": [
         "number_unit"
       ],
@@ -162,7 +162,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、本問で示す座位の基準範囲6.6、から、8.1グラム毎デシリットルは正しい記述です。採血時の姿勢で血漿量が変化するため、検査室の採血条件と基準範囲を合わせます。",
+      "say": "3番の座位の基準範囲は、6.6から8.1グラム毎デシリットルです。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -173,7 +173,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、ビウレット反応は2つ以上のペプチド結合をもつ物質で起こります。トリペプチドには2つのペプチド結合があり、この記述は正しいものです。",
+      "say": "5番のトリペプチドはアミノ酸が3つつながり、結合が2つあります。ビウレット反応はこの2つの結合で起きます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -181,7 +181,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "屈折率法には蛋白以外の溶質の影響もあるため、総蛋白測定の原理と限界を分けて理解します。",
+      "say": "血清のたんぱくが濃いほど屈折率も大きくなります。ほかの溶けた物質も屈折率には影響します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -190,7 +190,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "脱水状態で上昇する。",
+      "judgement_span": "脱水状態で上昇",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -198,7 +198,7 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "蛋白質は280 nm に極大吸収を持つ。",
+      "judgement_span": "280 nm",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
@@ -206,7 +206,7 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "座位の基準範囲は6.6～8.1 g/dL である。",
+      "judgement_span": "6.6～8.1 g/dL",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
@@ -214,15 +214,15 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "血清の屈折率は総蛋白濃度に反比例する。",
-      "error_span": "血清の屈折率は総蛋白濃度に反比例する",
+      "judgement_span": "総蛋白濃度に反比例",
+      "error_span": "総蛋白濃度に反比例",
       "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ビウレット反応はトリペプチドで起こる。",
+      "judgement_span": "トリペプチド",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
@@ -253,6 +253,29 @@
       "literal": "8.1g/dL",
       "meaning": "数値・単位",
       "reading": "8.1グラム毎デシリットル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "総たんぱく量と測定に使う性質",
+      "rows": [
+        [
+          "屈折率",
+          "たんぱくが増えると上がる"
+        ],
+        [
+          "紫外線の吸収",
+          "280 nm付近で見られる"
+        ],
+        [
+          "ビウレット反応",
+          "ペプチド結合が2つ以上"
+        ]
+      ],
+      "progressive": true,
+      "caption": "濃度と屈折率は同じ方向に変化"
     }
   ]
 }

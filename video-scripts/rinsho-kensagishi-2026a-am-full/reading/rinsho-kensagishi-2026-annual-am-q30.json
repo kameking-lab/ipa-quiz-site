@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。抱合型ビリルビンはアルブミンと結合してシャントビリルビンとなる。",
+      "say": "答えは5番です。抱合型ビリルビンがアルブミンにしっかり結び付いた分は、デルタビリルビンです。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "誤っているのは5です。抱合型ビリルビンがアルブミンに共有結合した分画はデルタビリルビンであり、シャントビリルビンとは別の用語です。",
+      "say": "5番は、血液のたんぱく質であるアルブミンと強く結び付いた分の名前です。デルタビリルビンと呼びます。シャントビリルビンはでき方に関わる別の名前です。",
       "transform_codes": [
         "formula"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、遊離型・非抱合型のビリルビンは水に溶けにくく、血中では主にアルブミンに結合して運ばれます。この記述は正しいものです。",
+      "say": "1番の遊離型は水に溶けにくく、血中ではアルブミンで運ばれます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -151,7 +151,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、アルブミンに結合していない非抱合型ビリルビンは細胞毒性をもち、特に神経系への毒性が問題となります。この記述は正しいものです。",
+      "say": "2番でいう非抱合型のうち、結合していない分は細胞に害を与えます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -159,7 +159,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ビリルビンは生体内で抗酸化作用も示します。高濃度での毒性とは別に、還元性物質としての働きがあるので正しい記述です。",
+      "say": "3番は、ビリルビンが酸化を抑えることもある、という性質です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -167,7 +167,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、間接ビリルビンは通常のジアゾ反応では反応しにくいため、反応促進剤を加えて測定します。この記述は正しいものです。",
+      "say": "4番の間接ビリルビンは水に溶けにくく、ジアゾ反応で測るときに反応を助ける試薬を使います。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -175,7 +175,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "水溶性やジアゾ反応の性質も分画ごとに区別します。",
+      "say": "アルブミンに強く結び付いた抱合型の名前はデルタビリルビンです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -184,7 +184,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "遊離型ビリルビンは水に不溶性である。",
+      "judgement_span": "水に不溶性",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -192,7 +192,7 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "非抱合型ビリルビンは細胞毒性を有する。",
+      "judgement_span": "細胞毒性",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
@@ -200,7 +200,7 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ビリルビンは抗酸化物質として機能する。",
+      "judgement_span": "抗酸化物質",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
@@ -208,7 +208,7 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "間接ビリルビンはジアゾ反応に反応促進剤を必要とする。",
+      "judgement_span": "反応促進剤",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
@@ -216,8 +216,8 @@
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "抱合型ビリルビンはアルブミンと結合してシャントビリルビンとなる。",
-      "error_span": "抱合型ビリルビンはアルブミンと結合してシャントビリルビンとなる",
+      "judgement_span": "シャントビリルビン",
+      "error_span": "シャントビリルビン",
       "reason_mode": "detailed",
       "covered_by": "reason-main"
     }
@@ -227,6 +227,25 @@
       "literal": "δ",
       "meaning": "式または演算",
       "reading": "デルタ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "ビリルビンの形と検査",
+      "rows": [
+        [
+          "デルタビリルビン",
+          "抱合型がアルブミンに強く結合"
+        ],
+        [
+          "間接ビリルビン",
+          "ジアゾ反応には反応促進剤が必要"
+        ]
+      ],
+      "progressive": true,
+      "caption": "呼び名と測定の性質を区別"
     }
   ]
 }

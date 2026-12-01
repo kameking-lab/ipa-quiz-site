@@ -125,7 +125,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。鉄。",
+      "say": "答えは1番の鉄です。採血管の薬剤の影響で、実際より低く出ます。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "イーディーティーエーは二価・三価の金属イオンをキレートする抗凝固薬で、金属を測定対象とする鉄は見かけ上低値となる、シーエー、エムジー、エーエルピーなども同様。イーディーティーエー、マイナス、2ケルビンのカリウム塩により、カリウムは異常高値となる。",
+      "say": "1番の鉄は金属です。この採血管に入るEDTAは金属と結び付き、血を固まりにくくします。測りたい鉄にも結び付くため、鉄の測定が妨げられます。",
       "transform_codes": [
         "formula",
         "label",
@@ -147,7 +147,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、リンはイーディーティーエーによるキレートの影響を受けにくく、異常低値とはならない。",
+      "say": "2番のリンは、この金属を抱え込む作用で目立って低くなる項目ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、クロールは陰イオンでイーディーティーエーの影響を受けず、異常低値とならない。",
+      "say": "3番のクロールは負の電荷を持つイオンで、鉄と同じようには結び付きません。",
       "transform_codes": [
         "label"
       ],
@@ -167,7 +167,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、グルコースの測定はイーディーティーエーの影響を受けにくく、異常低値とはならない、解糖阻害にはNaFを用いる。",
+      "say": "4番のグルコースは糖です。鉄のような金属との結合による低下は出ません。",
       "transform_codes": [
         "label"
       ],
@@ -177,7 +177,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、イーディーティーエー、マイナス、2ケルビンの混入でナトリウムは異常低値を示さない。",
+      "say": "5番のナトリウムは電荷が1つの金属イオンで、鉄のような影響を受けません。",
       "transform_codes": [
         "formula",
         "label",
@@ -189,7 +189,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "リン、クロール、グルコース、ナトリウムは大きな低下を示さない。",
+      "say": "測る物質に応じて採血管を選ばないと、管の薬剤によって見かけの値が変わります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -208,7 +208,7 @@
       "verdict": "incorrect",
       "judgement_span": "リ　ン",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -216,7 +216,7 @@
       "verdict": "incorrect",
       "judgement_span": "クロール",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -232,7 +232,7 @@
       "verdict": "incorrect",
       "judgement_span": "ナトリウム",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -271,6 +271,25 @@
       "literal": "ALP",
       "meaning": "ラベルまたは略号",
       "reading": "エーエルピー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "steps",
+      "title": "採血管の薬剤で鉄が低く出る理由",
+      "rows": [
+        [
+          "EDTA",
+          "鉄などの金属イオンと結び付く"
+        ],
+        [
+          "鉄を測る",
+          "管の薬剤の影響で見かけ上低い"
+        ]
+      ],
+      "progressive": true,
+      "caption": "EDTA入りの管を使った場合"
     }
   ]
 }

@@ -124,7 +124,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。心拍出量は左室1回拍出量と心拍数の積で決まる。",
+      "say": "答えは4番です。心拍出量は、1回に出る血液の量と、1分あたりの拍数を掛けた値です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -135,7 +135,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "心拍出量は1回拍出量と心拍数の積で決まる。",
+      "say": "4番の左室1回拍出量は、左の心室が1回縮んで送る血液の量です。これを1分の心拍数だけ繰り返すので、掛けると1分に送る血液の量が分かります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -143,7 +143,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、肺動脈圧は大動脈圧より著しく低い、肺循環は低圧系。",
+      "say": "1番の肺動脈の圧は、全身へ運ぶ大動脈より低くなっています。",
       "transform_codes": [
         "format"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、三尖弁は右房と右室の間にある。左房と左室の間は僧帽弁である。",
+      "say": "2番の三尖弁は心臓の右の部屋の間にあります。左は僧帽弁です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -161,7 +161,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、肺静脈は左房に血液を送る。右房には上・下大静脈が流入する。",
+      "say": "3番の肺静脈は肺で酸素を受け取った血液を左心房へ戻します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -169,7 +169,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、肺動脈には全身から戻った酸素飽和度の低い静脈血が流れる。",
+      "say": "5番の肺動脈は、全身で酸素を使った後の血液を肺へ運びます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -177,7 +177,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "肺循環は低圧系で、肺動脈には静脈血が流れ、肺静脈は左房に注ぐ。",
+      "say": "血液が左室から全身へ1分間に送られる量は、1回の量と拍数で決まります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -186,41 +186,41 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "肺動脈圧と大動脈圧は等しい。",
-      "error_span": "肺動脈圧と大動脈圧は等しい",
-      "reason_mode": "brief",
+      "judgement_span": "肺動脈圧と大動脈圧は等しい",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "三尖弁は左房と左室の間にある。",
-      "error_span": "三尖弁は左房と左室の間にある",
+      "judgement_span": "左房と左室の間",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "肺静脈から右房に血液が流入する。",
-      "error_span": "肺静脈から右房に血液が流入する",
+      "judgement_span": "肺静脈から右房",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "心拍出量は左室1 回拍出量と心拍数の積で決まる。",
+      "judgement_span": "左室1 回拍出量と心拍数の積",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "肺動脈には酸素飽和度の高い動脈血が流れている。",
-      "error_span": "肺動脈には酸素飽和度の高い動脈血が流れている",
-      "reason_mode": "brief",
+      "judgement_span": "酸素飽和度の高い動脈血",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -229,6 +229,29 @@
       "literal": "1 回",
       "meaning": "数値・単位",
       "reading": "1回"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "心拍出量をつくる2つの量",
+      "rows": [
+        [
+          "左室の1回拍出量",
+          "1拍で送り出す血液量"
+        ],
+        [
+          "心拍数",
+          "1分あたりの拍数"
+        ],
+        [
+          "心拍出量",
+          "拍出量 × 心拍数"
+        ]
+      ],
+      "progressive": true,
+      "caption": "量に回数を掛ける"
     }
   ]
 }

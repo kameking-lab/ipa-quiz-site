@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。日本脳炎。",
+      "say": "答えは4番の日本脳炎です。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "正解は日本脳炎です。日本の予防接種で用いる日本脳炎ワクチンは不活化ワクチンとして整理します。",
+      "say": "4番の日本脳炎の予防接種には、日本では不活化ワクチンを使います。不活化は、病原体を増えない状態にして、その特徴を免疫に覚えさせる方式です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -141,7 +141,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、黄熱ワクチンは弱毒生ワクチンです。本問で問われた不活化ワクチンに該当する日本脳炎とは区別します。",
+      "say": "1番の黄熱は、病原性を弱めた生ワクチンです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -149,7 +149,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、風疹ワクチンは弱毒生ワクチンに分類されます。麻疹風疹混合ワクチンでの使用も、不活化ワクチンを意味するものではありません。",
+      "say": "2番の風疹は、麻疹との混合でも生ワクチンです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -157,7 +157,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、麻疹ワクチンは弱毒生ワクチンに分類されます。本問で問う日本脳炎の不活化ワクチンとは種類が異なります。",
+      "say": "3番の麻疹も生ワクチンです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -165,7 +165,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、流行性耳下腺炎のワクチンは弱毒生ワクチンに分類されます。不活化ワクチンに該当するものとして本問では選びません。",
+      "say": "5番の流行性耳下腺炎はおたふくかぜと呼ばれ、使うのは生ワクチンです。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -173,7 +173,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "提示された黄熱、風疹、麻疹、流行性耳下腺炎のワクチンは生ワクチンに分類され、病名とワクチンの種類を対応させます。",
+      "say": "病原体を増えない状態にした不活化と、弱めた状態で使う生ワクチンを分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -218,6 +218,25 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "ワクチンの方式と対象の病気",
+      "rows": [
+        [
+          "不活化",
+          "日本脳炎"
+        ],
+        [
+          "弱毒生",
+          "黄熱、風疹、麻疹、おたふくかぜ"
+        ]
+      ],
+      "progressive": true,
+      "caption": "設問に出る予防接種"
     }
   ]
 }

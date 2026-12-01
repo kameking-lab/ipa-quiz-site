@@ -125,7 +125,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ウラ検査は血漿、血清、を2滴滴下する。",
+      "say": "答えは4番です。試験管法のウラ検査では、患者の血漿や血清を2滴使います。",
       "transform_codes": [
         "format",
         "label"
@@ -136,7 +136,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "正解はウラ検査で血漿、血清、を2滴滴下するという記述です。本問では標準的な試験管法の条件を整理します。",
+      "say": "4番のウラ検査では、血液の液体部分に、A型やB型の赤血球に結び付く抗体があるかを見ます。設問の標準法では患者の液を2滴入れます。",
       "transform_codes": [
         "format"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、本問で整理する標準的なウラ検査は試験管法です。スライド法を標準手順とする記述は選びません。試薬別の別法が存在することとは区別します。",
+      "say": "1番のスライド法ではなく、設問では試験管法を扱います。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -154,7 +154,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、エービーオーのウラ検査は通常、室温条件で反応を判定します。抗体検査の加温条件と混同して、一律に37度とする記述は適切ではありません。",
+      "say": "2番の37度ではなく、通常は室温で反応させます。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -165,7 +165,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、標準的な試験管法のオモテ検査では、抗エー・抗ビー試薬は各1滴として整理します。患者血漿を加えるウラ検査の2滴と混同しません。",
+      "say": "3番のオモテ検査では、患者の赤血球に加える抗A、抗Bの試薬は通常それぞれ1滴です。",
       "transform_codes": [
         "label"
       ],
@@ -175,7 +175,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、標準的なオモテ検査の試験管法では3、から、5パーセントの赤血球浮遊液を用います。本問の10パーセントという条件とは異なります。",
+      "say": "5番のオモテ検査では10パーセントより薄い、3から5パーセントの赤血球浮遊液を用います。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -186,7 +186,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "オモテ検査では患者の赤血球を、ウラ検査では血漿や血清中の抗体を調べるため、検体と試薬の量を混同しないことが大切です。",
+      "say": "オモテは患者の赤血球の目印を、ウラは患者の血漿や血清の抗体を調べます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -195,31 +195,31 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ウラ検査はスライド法で行う。",
-      "error_span": "ウラ検査はスライド法で行う",
+      "judgement_span": "スライド法",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ウラ検査は37 ℃で反応させる。",
-      "error_span": "ウラ検査は37 ℃で反応させる",
+      "judgement_span": "37 ℃",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "オモテ検査の試薬は2 滴滴下する。",
-      "error_span": "オモテ検査の試薬は2 滴滴下する",
+      "judgement_span": "試薬は2 滴",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "ウラ検査は血漿（血清）を2 滴滴下する。",
+      "judgement_span": "血漿（血清）を2 滴",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -227,8 +227,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "オモテ検査の試験管法は10％赤血球浮遊液を作製する。",
-      "error_span": "オモテ検査の試験管法は10％赤血球浮遊液を作製する",
+      "judgement_span": "10％赤血球浮遊液",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
@@ -273,6 +273,25 @@
       "literal": "～",
       "meaning": "式または演算",
       "reading": "、から、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "血液型のオモテ検査とウラ検査",
+      "rows": [
+        [
+          "オモテ",
+          "赤血球の表面の抗原"
+        ],
+        [
+          "ウラ",
+          "血漿や血清にある抗体"
+        ]
+      ],
+      "progressive": true,
+      "caption": "患者から採った何を調べるか"
     }
   ]
 }

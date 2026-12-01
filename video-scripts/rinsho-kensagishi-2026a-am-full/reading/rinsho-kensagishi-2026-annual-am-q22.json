@@ -124,7 +124,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。補正キューティー 時間、キューティーシー。0.42秒。",
+      "say": "答えは4番です。補正QT時間の0.42秒は、成人の基準の範囲内です。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "正解はキューティーシー 0.42秒です。成人の通常の判定ではこの値は基準範囲内です。",
+      "say": "4番のQTは心室の電気が興奮し、その後元に戻るまでの時間です。脈の速さの影響を補正した0.42秒は通常の範囲に入ります。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ピー波幅0.20秒は延長しています。通常の成人ではピー波幅はおおむね0.12秒未満であり、基準範囲内とはいえません。",
+      "say": "1番のP波幅0.20秒は長く、心房の興奮は通常0.12秒未満です。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ピーアール時間0.26秒は延長しています。通常の成人の目安は0.12、から、0.20秒で、0.26秒は房室伝導時間の延長に相当します。",
+      "say": "2番のPR時間0.26秒は長く、心房から心室へ合図が届く時間は通常0.20秒までです。",
       "transform_codes": [
         "formula",
         "label"
@@ -165,7 +165,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、キューアールエス時間0.16秒は幅が広い状態です。通常の成人では0.12秒未満が目安であり、正常範囲の値ではありません。",
+      "say": "3番のQRS時間0.16秒は長く、心室の興奮は通常0.12秒未満です。",
       "transform_codes": [
         "label"
       ],
@@ -175,7 +175,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、アール、マイナス、アール間隔0.40秒から計算した心拍数は60、割る、0.40、イコール、150回、分です。成人安静時の通常の心拍数の範囲を超えています。",
+      "say": "5番は心拍どうしの間隔が0.40秒です。1分の60秒を0.40秒で割ると1分に150回で、安静時として速すぎます。",
       "transform_codes": [
         "format",
         "formula"
@@ -186,7 +186,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "他の選択肢はピー波・ピーアール・キューアールエスの延長、またはアール、マイナス、アール間隔0.40秒に相当する頻脈を示します。",
+      "say": "電気が伝わる時間と、拍と拍の間隔を区別して、心電図の数値を判定します。",
       "transform_codes": [
         "formula",
         "label"
@@ -198,7 +198,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "P 波幅  \n 0.20 秒",
+      "judgement_span": "0.20 秒",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -206,7 +206,7 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "PR 時間  \n 0.26 秒",
+      "judgement_span": "0.26 秒",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
@@ -214,7 +214,7 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "QRS 時間  \n 0.16 秒",
+      "judgement_span": "0.16 秒",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
@@ -222,15 +222,15 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "補正QT 時間〈QTc〉  \n 0.42 秒",
+      "judgement_span": "0.42 秒",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "R-R 間隔  \n 0.40 秒",
+      "judgement_span": "0.40 秒",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
@@ -291,6 +291,56 @@
       "literal": "=",
       "meaning": "式または演算",
       "reading": "、イコール、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "心電図の時間を判定する",
+      "rows": [
+        [
+          "P波 0.20秒",
+          "0.12秒未満が目安"
+        ],
+        [
+          "PR 0.26秒",
+          "0.12〜0.20秒が目安"
+        ],
+        [
+          "QRS 0.16秒",
+          "0.12秒未満が目安"
+        ],
+        [
+          "補正QT 0.42秒",
+          "通常の範囲内"
+        ]
+      ],
+      "progressive": true,
+      "caption": "P、PR、QRSは延長"
+    },
+    {
+      "after_segment": "reason-5",
+      "kind": "calc",
+      "title": "拍の間隔から心拍数を出す",
+      "rows": [
+        [
+          "1分あたりの拍数",
+          "60 ÷ 0.40 = 150回/分"
+        ]
+      ],
+      "progressive": true,
+      "caption": "安静時として速いかを確認",
+      "pinned_numbers": [
+        [
+          "拍の間隔",
+          "0.40秒"
+        ],
+        [
+          "1分の長さ",
+          "60秒"
+        ]
+      ]
     }
   ]
 }

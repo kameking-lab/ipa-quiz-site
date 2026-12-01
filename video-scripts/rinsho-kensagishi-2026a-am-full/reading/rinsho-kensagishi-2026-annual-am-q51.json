@@ -124,7 +124,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ケトン体の産生が亢進する。",
+      "say": "答えは4番です。インスリンの働きが不足すると、ケトン体が増えやすくなります。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "正解はケトン体の産生が亢進するという記述です。インスリン作用が不足すると糖の利用が低下し、脂肪の分解と肝でのケトン体産生が進みます。",
+      "say": "4番のケトン体は脂肪を燃料にするときに肝臓でできる物質です。インスリンが足りず糖を使いにくくなると、脂肪が分解され、ケトン体が増えます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -142,7 +142,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、インスリン作用が不足した糖尿病では、糖の利用が低下します。解糖系が一律に促進するとする本問の記述は適切ではありません。",
+      "say": "1番の解糖は糖を分解する反応です。インスリン不足では糖の利用は低下します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -150,7 +150,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、インスリン作用の不足では肝での糖新生が増え、高血糖に関わります。糖新生が抑制されるという記述とは逆です。",
+      "say": "2番の糖新生は肝臓で糖を作ることです。インスリンが十分働かないとむしろ進みます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -158,7 +158,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、高血糖による尿糖と浸透圧利尿で、多尿が生じることがあります。早期から尿量が減少することを一般的な特徴とはしません。",
+      "say": "3番は尿が減るとしていますが、尿に糖が出ると水も引き込まれ、尿が増えます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -166,7 +166,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、自己免疫などによる膵島ベータ細胞の破壊は1型糖尿病の代表的な機序です。2型ではインスリン抵抗性や分泌低下が主に関わります。",
+      "say": "5番のインスリンを作る細胞の破壊は主に1型で、2型では効きにくさや分泌の低下が関わります。",
       "transform_codes": [
         "formula"
       ],
@@ -176,7 +176,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "とくに著しいインスリン不足で問題となる変化であり、すべての糖尿病で同程度に起こるという意味ではありません。",
+      "say": "糖が使いにくくなると、脂肪を使う割合が高まり、特にインスリンが大きく不足したときにケトン体が増えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -185,31 +185,31 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "解糖系が促進する。",
-      "error_span": "解糖系が促進する",
+      "judgement_span": "解糖系が促進",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "糖新生は抑制される。",
-      "error_span": "糖新生は抑制される",
+      "judgement_span": "糖新生は抑制",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "早期から尿量が減少する。",
-      "error_span": "早期から尿量が減少する",
+      "judgement_span": "尿量が減少",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "ケトン体の産生が亢進する。",
+      "judgement_span": "ケトン体の産生が亢進",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -217,8 +217,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "2 型糖尿病は膵島β 細胞の破壊に起因する。",
-      "error_span": "2 型糖尿病は膵島β 細胞の破壊に起因する",
+      "judgement_span": "膵島β 細胞の破壊",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
@@ -228,6 +228,25 @@
       "literal": "β",
       "meaning": "式または演算",
       "reading": "ベータ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "steps",
+      "title": "インスリン不足からケトン体が増えるまで",
+      "rows": [
+        [
+          "糖が使いにくい",
+          "脂肪の分解が進む"
+        ],
+        [
+          "脂肪が肝臓で処理される",
+          "ケトン体が増える"
+        ]
+      ],
+      "progressive": true,
+      "caption": "糖の代わりに脂肪を燃料にする"
     }
   ]
 }
