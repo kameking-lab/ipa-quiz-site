@@ -142,7 +142,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。鉛及びその化合物、ソーダガラス溶解炉です。",
+      "say": "正解は四番。鉛及びその化合物と、ソーダガラス溶解炉の組み合わせです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -154,7 +154,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ソーダガラス溶解炉と鉛及びその化合物の発生源としての対応が合わないため、この組合せが誤り。物質の種類と製造工程を組み合わせて整理する。",
+      "say": "有害物質は、物質の名前と、それを出す工程を組にして確認します。四番は鉛の発生施設としてソーダガラス溶解炉を挙げています。ソーダガラスを溶かす炉という説明だけでは、鉛の化合物を扱う工程に当たりません。この組み合わせが誤りです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番は、亜鉛製錬の工程は、カドミウム及びその化合物の発生源に対応する。",
+      "say": "一番はカドミウムと亜鉛製錬、つまり亜鉛を取り出す工程の組み合わせです。その焼結炉や焙焼炉、溶解炉が対象です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番は、塩素化炭化水素の製造、処理工程は、塩素及び塩化水素の発生源に対応する。",
+      "say": "二番は塩素や塩化水素が、塩素を含む炭化水素をつくったり処理したりする工程に対応する、という説明です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -188,7 +188,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "三番は、りん酸肥料の製造工程は、ふっ素化合物の発生源に対応する。",
+      "say": "三番は、ふっ素やその化合物と、りん酸肥料の製造工程を結び付けており、合っています。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -199,7 +199,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "五番は、これらの製造工程は窒素酸化物の発生源として対応する。",
+      "say": "五番の窒素酸化物は、肥料や薬品などの製造工程からも出る物質として扱われます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -210,7 +210,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "有害物質と発生源は、原料や工程の種類と対応付けて押さえます。",
+      "say": "炉という設備名だけで決めず、何を原料にして何をつくる工程かを見ましょう。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -222,7 +222,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "カドミウム及びその化合物：亜鉛製錬（焼結炉、焙焼炉、溶解炉）",
+      "judgement_span": "亜鉛製錬",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-11"
@@ -230,15 +230,15 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "塩素及び塩化水素：塩素化炭化水素の製造・処理工程",
+      "judgement_span": "塩素化炭化水素の製造・処理工程",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ふっ素、ふっ化水素及びふっ化けい素：りん酸肥料製造工程（焼成炉、溶解炉）",
+      "judgement_span": "りん酸肥料製造工程",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-13"
@@ -246,15 +246,15 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "鉛及びその化合物：ソーダガラス溶解炉",
-      "error_span": "鉛及びその化合物：ソーダガラス溶解炉",
+      "judgement_span": "ソーダガラス溶解炉",
+      "error_span": "ソーダガラス溶解炉",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "窒素酸化物（NOₓ）：肥料、爆薬、薬品の製造工程",
+      "judgement_span": "肥料、爆薬、薬品の製造工程",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-14"

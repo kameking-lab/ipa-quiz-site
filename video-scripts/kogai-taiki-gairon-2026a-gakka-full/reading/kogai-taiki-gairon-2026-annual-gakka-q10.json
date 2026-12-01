@@ -140,7 +140,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。一般粉じん発生施設、次いで、水銀排出施設、次いで、ブイオーシー排出施設です。",
+      "say": "正解は二番。多い順に、一般粉じん発生施設、水銀排出施設、揮発性有機化合物の排出施設です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -152,7 +152,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "出題の対象時点では、一般粉じん発生施設、水銀排出施設、ブイオーシー排出施設の順に多い。",
+      "say": "届出施設の数は、法律に基づいて届け出られた設備の数です。二番は、一般粉じん、水銀、揮発性有機化合物の順だとしています。令和五年度末では、一般粉じん発生施設が最多です。残る二つを比べると、水銀排出施設の方が多くなります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -164,7 +164,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "届出施設の順位を答えるときは、調査年度と集計時点をそろえます。",
+      "say": "一般粉じんが最多で、次が水銀、最後がブイ・オー・シーです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -184,7 +184,7 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "一般粉じん発生施設 ＞ 水銀排出施設 ＞ VOC排出施設",
+      "judgement_span": "水銀排出施設 ＞ VOC排出施設",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-10"
@@ -235,6 +235,28 @@
     {
       "claim": "令和５年度末の届出施設数は、一般粉じん発生施設、水銀排出施設、揮発性有機化合物排出施設の順。",
       "source": "https://www.env.go.jp/content/000314500.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "steps",
+      "title": "届出施設数が多い順",
+      "rows": [
+        [
+          "1位",
+          "一般粉じん発生施設"
+        ],
+        [
+          "2位",
+          "水銀排出施設"
+        ],
+        [
+          "3位",
+          "VOC排出施設"
+        ]
+      ],
+      "caption": "令和5年度末の施設数"
     }
   ]
 }
