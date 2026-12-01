@@ -1,0 +1,250 @@
+{
+  "question_id": "kikai-hozen-denki1-2024-round2-gakka-040",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kikaihozenshi.jp/pdf/2024/2024_1kyu_denki_mondai.pdf#page=11",
+    "answer_url": "https://www.kikaihozenshi.jp/pdf/2024/2024_1kyu_denki_kaitou.pdf",
+    "attribution": "出典：日本プラントメンテナンス協会 2024年度 第2回 機械保全技能検定 1級 電気系保全作業 学科 問40。解説は過去問AIの独自作成。"
+  },
+  "original": {
+    "prompt": "電気設備の技術基準の解釈において、配線の接地抵抗測定検査に関する記述のうち、適切でないものはどれか。ただし、電路に漏電遮断器は施設していないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "C種接地工事を施し接地抵抗値を測定したところ、10Ωであったので合格とした。"
+      },
+      {
+        "label_official": "イ",
+        "text": "C種接地工事の接地線には、直径1.6mm以上の軟銅線を使用する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "D種接地工事を施し接地抵抗値を測定したところ、100Ωであったので合格とした。"
+      },
+      {
+        "label_official": "エ",
+        "text": "A種接地工事の接地線には、直径1.6mm以上の軟銅線を使用する。"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "接地について、適切でないものを一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問40。接地。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "電気設備の技術基準の解釈において、配線の接地抵抗測定検査に関する記述のうち、適切でないものはどれか。ただし、電路に漏電遮断器は施設していないものとする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。シー種接地工事を施し接地抵抗値を測定したところ、10オームであったので合格とした。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。シー種接地工事の接地線には、直径1.6ミリメートル以上の軟銅線を使用する。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。ディー種接地工事を施し接地抵抗値を測定したところ、100オームであったので合格とした。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。エー種接地工事の接地線には、直径1.6ミリメートル以上の軟銅線を使用する。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "接地について、適切でないものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。エー種接地工事の接地線には、直径1.6ミリメートル以上の軟銅線を使用するです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは「エー種接地工事の接地線には、直径1.6ミリメートル以上の軟銅線を使用する」でした。エー種接地工事の軟銅線は原則として直径2.6ミリメートル以上が必要です。1.6ミリメートル以上という説明は、シー種、ディー種とエー種の基準を混同しています。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは「シー種接地工事を施し接地抵抗値を測定したところ、10オームであったので合格とした」でした。漏電遮断器による緩和を適用しないシー種接地工事の接地抵抗値は10オーム以下です。測定値10オームは基準以下なので、この判定は適切です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは「シー種接地工事の接地線には、直径1.6ミリメートル以上の軟銅線を使用する」でした。シー種接地工事では、規定の強度を持つ金属線または直径1.6ミリメートル以上の軟銅線などを用います。1.6ミリメートル以上という記述は適切です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは「ディー種接地工事を施し接地抵抗値を測定したところ、100オームであったので合格とした」でした。漏電遮断器による緩和を適用しないディー種接地工事の接地抵抗値は100オーム以下です。測定値100オームは基準以下なので、この判定は適切です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[エ]",
+      "say": "1.6ミリメートル以上という説明は、シー種、ディー種とエー種の基準を混同しています。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "C種接地工事を施し接地抵抗値を測定したところ、10Ωであったので合格とした",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "C種接地工事の接地線には、直径1.6mm以上の軟銅線を使用する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "D種接地工事を施し接地抵抗値を測定したところ、100Ωであったので合格とした",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "A種接地工事の接地線には、直径1.6mm以上の軟銅線を使用する",
+      "error_span": "A種接地工事の接地線には、直径1.6mm以上の軟銅線を使用する",
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Ω",
+      "meaning": "単位",
+      "reading": "オーム"
+    },
+    {
+      "literal": "mm",
+      "meaning": "単位",
+      "reading": "ミリメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "接地",
+      "rows": [
+        [
+          "判断の軸",
+          "1.6mm以上という説明は、C種・D種とA種の基準を混同しています"
+        ]
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題時点の法令上の判断",
+      "source": "https://www.meti.go.jp/policy/safety_security/industrial_safety/sangyo/electric/files/20231226-2.pdf"
+    }
+  ]
+}
