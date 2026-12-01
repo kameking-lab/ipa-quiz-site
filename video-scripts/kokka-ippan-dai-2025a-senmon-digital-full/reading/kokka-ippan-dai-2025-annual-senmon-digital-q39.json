@@ -1,0 +1,354 @@
+{
+  "question_id": "kokka-ippan-dai-2025-annual-senmon-digital-q39",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016345.pdf#page=34",
+    "answer_url": "https://www.jinji.go.jp/content/000016345.pdf#page=38"
+  },
+  "original": {
+    "prompt": "次に示すC言語で定義される関数について、target＝42、a＝{0, 1, 2, 3, …… , 97, 98, 99}（0から99までの数字が順に並んでいる配列）を引数として与えたとき、表示される数値として最も妥当なのはどれか。\nただし、プログラムの動作に必要なヘッダーファイルは適切に読み込まれるものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "3"
+      },
+      {
+        "label_official": "2",
+        "text": "4"
+      },
+      {
+        "label_official": "3",
+        "text": "6"
+      },
+      {
+        "label_official": "4",
+        "text": "7"
+      },
+      {
+        "label_official": "5",
+        "text": "9"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "二分探索の比較回数の記述で、最も妥当ものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q39.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問39。二分探索の比較回数。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q39.c02",
+      "role": "figure_notice",
+      "source_ref": "fig1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q39.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次に示すシー言語で定義される関数について、targetイコール42、エーイコール、0、 1、 2、 3、 。 、 97、 98、 99。0から99までの数字が順に並んでいる配列、を引数として与えたとき、表示される数値として最も妥当なのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q39.c04",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "ただし、プログラムの動作に必要なヘッダーファイルは適切に読み込まれるものとする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q39.c05",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "関数サーチでは、下限0、上限99、回数0から始めます。繰返しのたびに回数を1増やします。中央の添字は下限と上限の和を2で整数除算した値です。ターゲットが中央の値より大きければ、下限を中央足す1にします。そうでなければ上限を中央引く1にします。一致したか、上限が下限未満なら繰返しを抜けます。回数を整数で表示し、0を返します。",
+      "transform_codes": [
+        "figure",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q39.c06",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。3。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q39.c07",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。4。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q39.c08",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。6。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q39.c09",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。7。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q39.c10",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。9。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q39.c11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "二分探索の比較回数の記述で、最も妥当ものはどれか。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q39.c12",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は2番。4。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q39.c13",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "二分探索は、並んだ数の真ん中を使い、調べる範囲を毎回ほぼ半分にする方法です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q39.c14",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "探す値は42です。配列には0から99がこの順で入っています。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q39.c15",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "真ん中の添字は、下限と上限を足し2で割って、小数を切り捨てます。最初は49で、探す値より大きいので上限が48になります。次は24で下限が25です。その次は36で下限が37になります。4回目の真ん中は42で一致します。",
+      "transform_codes": [
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q39.c16",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、4。計算した結果に対応する選択肢です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q39.c17",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "条件をそろえ、途中の値を順に求めると、答えの4が得られます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "3",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q39.c16"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "4",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q39.c16"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "6",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q39.c16"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "7",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q39.c16"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "9",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q39.c16"
+    }
+  ],
+  "imageUrls": [
+    "/questions/kokka-ippan-dai/2025/senmon-digital/q39.webp"
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "imageUrl": "/questions/kokka-ippan-dai/2025/senmon-digital/q39.webp"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q39.c14",
+        "q39.c15"
+      ],
+      "kind": "calc",
+      "title": "二分探索の比較回数",
+      "rows": [
+        [
+          "比較1・2",
+          "49 → 24"
+        ],
+        [
+          "比較3・4",
+          "36 → 42"
+        ],
+        [
+          "表示する回数",
+          "4回"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "探す値",
+          "42"
+        ],
+        [
+          "初期の添字範囲",
+          "0～99"
+        ],
+        [
+          "回数",
+          "0から加算"
+        ]
+      ],
+      "caption": "二分探索の比較回数"
+    }
+  ]
+}

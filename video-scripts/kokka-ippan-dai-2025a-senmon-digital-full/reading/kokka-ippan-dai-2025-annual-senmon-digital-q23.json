@@ -1,0 +1,368 @@
+{
+  "question_id": "kokka-ippan-dai-2025-annual-senmon-digital-q23",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016345.pdf#page=17",
+    "answer_url": "https://www.jinji.go.jp/content/000016345.pdf#page=38"
+  },
+  "original": {
+    "prompt": "図のような論理回路において、入力A、Bと出力Zの関係が以下の真理値表で示されるとき、図の㋐に当てはまる図記号として最も妥当なのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "図1"
+      },
+      {
+        "label_official": "2",
+        "text": "図2"
+      },
+      {
+        "label_official": "3",
+        "text": "図3"
+      },
+      {
+        "label_official": "4",
+        "text": "図4"
+      },
+      {
+        "label_official": "5",
+        "text": "図5"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "排他的論理和の構成の記述で、最も妥当ものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q23.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問23。排他的論理和の構成。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.c02",
+      "role": "figure_notice",
+      "source_ref": "fig1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図のような論理回路において、入力エー、ビーと出力ゼットの関係が以下の真理値表で示されるとき、図のアに当てはまる図記号として最も妥当なのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.c04",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "入力エーとビーが両方0なら出力ゼットは0です。エー0、ビー1ではゼット1、エー1、ビー0でもゼット1です。両方1ならゼット0です。上のアンド回路にエーの否定とビーが入り、空欄にはエーとビーの否定が入ります。上下の出力はオア回路でまとめます。",
+      "transform_codes": [
+        "figure",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.c05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。オア。少なくとも一方が1なら1です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q23.c06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。アンド。両方が1のとき1です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q23.c07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ナンド。アンドの反対の値を出します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q23.c08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ノア。オアの反対の値を出します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q23.c09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。排他的オア。値が異なるとき1です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q23.c10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "排他的論理和の構成の記述で、最も妥当ものはどれか。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.c11",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は2番。アンド。両方が1のとき1です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q23.c12",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "アンドは両方が1なら1、オアは少なくとも一方が1なら1を出す回路です。ノットは0と1を入れ替えます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.c13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、アンド。両方が1のとき1です。上段の出力は、エヌオーティー エー、エーエヌディー ビーなので、下段でエー エーエヌディー、エヌオーティー ビー、を作ってオーアールで合わせる。二つの入力が異なるときだけゼットが1になります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q23.c14",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、オア。少なくとも一方が1なら1です。空欄の入力はエーとエヌオーティー ビーである。オーアールではエーイコールビーイコール0のときにエヌオーティー ビーが1なので、指定に反してゼットが1になります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q23.c15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、ナンド。アンドの反対の値を出します。エヌエーエヌディーを選ぶと、エーイコール0かつビーイコール0の場合に下段が1、上段が0になります。真理値表ではこのときゼットは0でなければならない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q23.c16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、ノア。オアの反対の値を出します。エヌオーアールは空欄への入力が両方0のときだけ1を出す。エーイコール1、ビーイコール0の場合は下段も上段も0となり、要求されるゼットイコール1を得られない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q23.c17",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、排他的オア。値が異なるとき1です。エックスオーアールを下段に置くと、エーイコールビーイコール0で下段の入力が0と1になって出力が1になります。真理値表のゼットイコール0と合いません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q23.c18",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "上段の出力は、エヌオーティー エー、エーエヌディー ビーなので、下段でエー エーエヌディー、エヌオーティー ビー、を作ってオーアールで合わせる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "図1",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q23.c14"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "図2",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q23.c13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "図3",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q23.c15"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "図4",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q23.c16"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "図5",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q23.c17"
+    }
+  ],
+  "imageUrls": [
+    "/questions/kokka-ippan-dai/2025/senmon-digital/q23.webp"
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "imageUrl": "/questions/kokka-ippan-dai/2025/senmon-digital/q23.webp"
+    },
+    {
+      "kind": "figure",
+      "path": "figures/q23-options.png"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "アンペア",
+      "reading": "アンペア"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q23.c12",
+        "q23.c13",
+        "q23.c14",
+        "q23.c15",
+        "q23.c16",
+        "q23.c17"
+      ],
+      "kind": "compare",
+      "title": "排他的論理和の構成",
+      "rows": [
+        [
+          "アンド。両方が1のとき1です。",
+          "上段の出力は(NOT A)AND Bなので、下段でA AND(NOT B)を作ってORで合わせる"
+        ],
+        [
+          "オア。少なくとも一方が1なら1です。",
+          "空欄の入力はAとNOT Bである"
+        ],
+        [
+          "ナンド。アンドの反対の値を出します。",
+          "NANDを選ぶと、A=0かつB=0の場合に下段が1、上段が0になります"
+        ]
+      ],
+      "caption": "排他的論理和の構成"
+    }
+  ]
+}

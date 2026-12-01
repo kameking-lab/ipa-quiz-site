@@ -1,0 +1,317 @@
+{
+  "question_id": "kokka-ippan-dai-2025-annual-senmon-digital-q24",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016345.pdf#page=18",
+    "answer_url": "https://www.jinji.go.jp/content/000016345.pdf#page=38"
+  },
+  "original": {
+    "prompt": "演算装置に関する次の記述の㋐、㋑、㋒に当てはまるものの組合せとして最も妥当なのはどれか。\n「中央処理演算装置がコンピュータの制御や汎用的な演算機能を有するのに対し、画像処理装置は［㋐］とも呼ばれ、画像処理を目的として開発された演算装置である。特に、［㋐］は3次元グラフィックスにおける頂点計算や陰影処理で使用される大量の［㋑］を高速に行うことを得意とし、［㋒］能力が高い。最近は、その演算能力を生かし、［㋐］は機械学習にも応用される。」",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ASIC、行列演算、逐次処理"
+      },
+      {
+        "label_official": "2",
+        "text": "ASIC、分岐処理、並列処理"
+      },
+      {
+        "label_official": "3",
+        "text": "GPU、行列演算、並列処理"
+      },
+      {
+        "label_official": "4",
+        "text": "GPU、行列演算、逐次処理"
+      },
+      {
+        "label_official": "5",
+        "text": "GPU、分岐処理、並列処理"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "演算装置に関する次の記述の㋐、㋑、㋒に当てはまるものの組合せとして最も妥当なのはどれか",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q24.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。GPUの並列処理。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "演算装置に関する次の記述のア、イ、ウに当てはまるものの組合せとして最も妥当なのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.c03",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "「中央処理演算装置がコンピュータの制御や汎用的な演算機能を有するのに対し、画像処理装置は、ア、とも呼ばれ、画像処理を目的として開発された演算装置である。特に。ア、は3次元グラフィックスにおける頂点計算や陰影処理で使用される大量の、イ、を高速に行うことを得意とし。ウ、能力が高い。最近は、その演算能力を生かし。ア、は機械学習にも応用される。」。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.c04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーエスアイシー、行列演算、逐次処理。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q24.c05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エーエスアイシー、分岐処理、並列処理。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q24.c06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ジーピーユー、行列演算、並列処理。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q24.c07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ジーピーユー、行列演算、逐次処理。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q24.c08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ジーピーユー、分岐処理、並列処理。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q24.c09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "演算装置に関する次の記述のア、イ、ウに当てはまるものの組合せとして最も妥当なのはどれか。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.c10",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は3番。ジーピーユー、行列演算、並列処理。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q24.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、ジーピーユー、行列演算、並列処理。画像処理装置はジーピーユーと呼ばれ、行列演算を多く含む画像処理を並列に実行するのが得意です。この能力は機械学習で用いる行列演算にも生かせる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q24.c12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、エーエスアイシー、行列演算、逐次処理。エーエスアイシーは特定用途向け集積回路の総称で、画像処理装置を指す名称はジーピーユーである。行列演算を多数同時にこなす並列処理が特徴になります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q24.c13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、エーエスアイシー、分岐処理、並列処理。エーエスアイシーは画像処理装置に固有の名称ではありません。ジーピーユーが多くの要素を高速に処理できるのは、分岐の多さよりも行列などに対する並列処理に強いためです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q24.c14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、ジーピーユー、行列演算、逐次処理。ジーピーユーと行列演算は合っている。多数の演算要素を同時に動かすのがジーピーユーの利点であり、空欄に入るのは逐次処理より並列処理です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q24.c15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、ジーピーユー、分岐処理、並列処理。ジーピーユーは並列処理に強いが、頂点の座標変換などで多用されるのは行列演算です。多数の分岐で処理内容がばらつくと並列実行の効率が下がる場合があります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q24.c16",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "画像処理装置はジーピーユーと呼ばれ、行列演算を多く含む画像処理を並列に実行するのが得意です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ASIC、行列演算、逐次処理",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q24.c12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ASIC、分岐処理、並列処理",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q24.c13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "GPU、行列演算、並列処理",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q24.c11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "GPU、行列演算、逐次処理",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q24.c14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "GPU、分岐処理、並列処理",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q24.c15"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q24.c11",
+        "q24.c12",
+        "q24.c13",
+        "q24.c14",
+        "q24.c15"
+      ],
+      "kind": "compare",
+      "title": "GPUの並列処理",
+      "rows": [
+        [
+          "GPU、行列演算、並列処理",
+          "画像処理装置はGPUと呼ばれ、行列演算を多く含む画像処理を並列に実行するのが得意です"
+        ],
+        [
+          "ASIC、行列演算、逐次処理",
+          "ASICは特定用途向け集積回路の総称で、画像処理装置を指す名称はGPUである"
+        ],
+        [
+          "ASIC、分岐処理、並列処理",
+          "ASICは画像処理装置に固有の名称ではありません"
+        ]
+      ],
+      "caption": "GPUの並列処理"
+    }
+  ]
+}

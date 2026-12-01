@@ -1,0 +1,302 @@
+{
+  "question_id": "kokka-ippan-dai-2025-annual-senmon-digital-q21",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016345.pdf#page=15",
+    "answer_url": "https://www.jinji.go.jp/content/000016345.pdf#page=38"
+  },
+  "original": {
+    "prompt": "次の記述の㋐、㋑、㋒に当てはまるものの組合せとして最も妥当なのはどれか。\n「表面に1から13までの数字が一つずつ書かれ、数字が1～5の裏面が赤色、6～10の裏面が青色、11～13の裏面が黄色の13枚のカードが箱の中にある。このとき、箱の中からカードを2枚取り出す組合せの数は［㋐］通りであり、取り出した2枚の数字の和が20以下になる確率は［㋑］である。また、取り出した2枚の数字の和が20以下のとき、2枚とも裏面が青色以外の色である確率は［㋒］である。」",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "156、23/26、25/69"
+      },
+      {
+        "label_official": "2",
+        "text": "156、67/78、34/67"
+      },
+      {
+        "label_official": "3",
+        "text": "78、23/26、34/69"
+      },
+      {
+        "label_official": "4",
+        "text": "78、23/26、25/69"
+      },
+      {
+        "label_official": "5",
+        "text": "78、67/78、34/67"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "次の記述の㋐、㋑、㋒に当てはまるものの組合せとして最も妥当なのはどれか",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q21.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。組合せと条件付き確率。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述のア、イ、ウに当てはまるものの組合せとして最も妥当なのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.c03",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "「表面に1から13までの数字が一つずつ書かれ、数字が1から5の裏面が赤色、6から10の裏面が青色、11から13の裏面が黄色の13枚のカードが箱の中にある。このとき、箱の中からカードを2枚取り出す組合せの数は、ア、通りであり、取り出した2枚の数字の和が20以下になる確率は、イ、である。また、取り出した2枚の数字の和が20以下のとき、2枚とも裏面が青色以外の色である確率は、ウ、である。」。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.c04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。156、26分の23、69分の25。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q21.c05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。156、78分の67、67分の34。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q21.c06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。78、26分の23、69分の34。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q21.c07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。78、26分の23、69分の25。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q21.c08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。78、78分の67、67分の34。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q21.c09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "次の記述のア、イ、ウに当てはまるものの組合せとして最も妥当なのはどれか。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.c10",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は4番。78、26分の23、69分の25。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q21.c11",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "数字1から13の13枚から2枚取ります。1から5が赤、6から10が青、11から13が黄です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.c12",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "2枚の選び方は13かける12を2で割って78通りです。和が20を超える9通りを引くと69通りです。青を含まないのは、条件を満たす赤2枚が10通り、赤と黄が15通りです。求める割合は順に69割る78、25割る69です。",
+      "transform_codes": [
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.c13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、78、26分の23、69分の25。計算した結果に対応する選択肢です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q21.c14",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "条件をそろえ、途中の値を順に求めると、答えの78、26分の23、69分の25が得られます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "156、23/26、25/69",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q21.c13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "156、67/78、34/67",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q21.c13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "78、23/26、34/69",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q21.c13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "78、23/26、25/69",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q21.c13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "78、67/78、34/67",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q21.c13"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q21.c11",
+        "q21.c12"
+      ],
+      "kind": "calc",
+      "title": "組合せと条件付き確率",
+      "rows": [
+        [
+          "全部",
+          "13 × 12 ÷ 2 = 78通り"
+        ],
+        [
+          "和が20以下",
+          "78 − 9 = 69通り"
+        ],
+        [
+          "青を含まない",
+          "10 + 15 = 25通り"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "数字",
+          "1～13"
+        ],
+        [
+          "赤、青、黄",
+          "各1～5、6～10、11～13"
+        ],
+        [
+          "取る枚数",
+          "2枚"
+        ]
+      ],
+      "caption": "組合せと条件付き確率"
+    }
+  ]
+}

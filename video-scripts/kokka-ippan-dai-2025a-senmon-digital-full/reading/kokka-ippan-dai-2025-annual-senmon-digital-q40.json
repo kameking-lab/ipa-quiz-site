@@ -1,0 +1,354 @@
+{
+  "question_id": "kokka-ippan-dai-2025-annual-senmon-digital-q40",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016345.pdf#page=35",
+    "answer_url": "https://www.jinji.go.jp/content/000016345.pdf#page=38"
+  },
+  "original": {
+    "prompt": "次に示すC言語のプログラムには、引数priceで示された価格を支払うために、配列として与えられる引数coin_valuesで示される価値をもつ硬貨をそれぞれ何枚支払えばよいか表示する関数payと、硬貨の種類を示す配列c1、c2が含まれている。関数payの動作に関する次の記述の㋐、㋑、㋒に当てはまるものの組合せとして最も妥当なのはどれか。\nただし、プログラムの動作に必要なヘッダーファイルは適切に読み込まれるものとする。\n「この関数payに価格171と配列c2を与えたとき『価値100の硬貨を1枚、価値50の硬貨を1枚、価値［㋐］の硬貨を［㋑］枚、価値［㋒］の硬貨を1枚、支払います。』と表示される。」",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1、11、10"
+      },
+      {
+        "label_official": "2",
+        "text": "5、2、10"
+      },
+      {
+        "label_official": "3",
+        "text": "5、4、1"
+      },
+      {
+        "label_official": "4",
+        "text": "10、2、1"
+      },
+      {
+        "label_official": "5",
+        "text": "10、2、6"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "再帰関数の整数除算と剰余の記述で、妥当ものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q40.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問40。再帰関数の整数除算と剰余。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q40.c02",
+      "role": "figure_notice",
+      "source_ref": "fig1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q40.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次に示すシー言語のプログラムには、引数priceで示された価格を支払うために、配列として与えられる引数coinのvaluesで示される価値をもつ硬貨をそれぞれ何枚支払えばよいか表示する関数payと、硬貨の種類を示す配列シー1、シー2が含まれている。関数payの動作に関する次の記述のア、イ、ウに当てはまるものの組合せとして最も妥当なのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q40.c04",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "ただし、プログラムの動作に必要なヘッダーファイルは適切に読み込まれるものとする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q40.c05",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "「この関数payに価格171と配列シー2を与えたとき『価値100の硬貨を1枚、価値50の硬貨を1枚、価値、ア、の硬貨を、イ、枚、価値、ウ、の硬貨を1枚、支払います。』と表示される。」。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q40.c06",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "シー1の配列は500、100、50、10、5、1。シー2の配列は100、50、5、10、1です。関数ペイは、価格を配列の先頭の硬貨の価値で割り、余りを記憶します。整数の商が0より大きければ、その価値の硬貨の枚数を表示します。余りが0でなければ、余りを新しい価格とし、配列を一つ進めて同じ関数を呼びます。余りが0なら、支払います、と表示して改行します。",
+      "transform_codes": [
+        "figure",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q40.c07",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。1、11、10。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q40.c08",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。5、2、10。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q40.c09",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。5、4、1。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q40.c10",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。10、2、1。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q40.c11",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。10、2、6。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q40.c12",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "再帰関数の整数除算と剰余の記述で、妥当ものはどれか。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q40.c13",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は3番。5、4、1。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q40.c14",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "代金は171です。配列シー2で、硬貨の順は100、50、5、10、1です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q40.c15",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "最初に100で割って1枚、残りは71です。次は50で割って1枚、残りは21です。次は5で割って4枚、残りは1です。10で割ると商が0なので表示されません。最後の1を1枚と表示します。",
+      "transform_codes": [
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q40.c16",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、5、4、1。計算した結果に対応する選択肢です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q40.c17",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "条件をそろえ、途中の値を順に求めると、答えの5、4、1が得られます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1、11、10",
+      "error_span": "1、11、10",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q40.c16"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "5、2、10",
+      "error_span": "5、2、10",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q40.c16"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "5、4、1",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q40.c16"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "10、2、1",
+      "error_span": "10、2、1",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q40.c16"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "10、2、6",
+      "error_span": "10、2、6",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q40.c16"
+    }
+  ],
+  "imageUrls": [
+    "/questions/kokka-ippan-dai/2025/senmon-digital/q40.webp"
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "imageUrl": "/questions/kokka-ippan-dai/2025/senmon-digital/q40.webp"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q40.c14",
+        "q40.c15"
+      ],
+      "kind": "calc",
+      "title": "再帰関数の整数除算と剰余",
+      "rows": [
+        [
+          "100と50の後",
+          "171 − 100 − 50 = 21"
+        ],
+        [
+          "価値5の硬貨",
+          "21 ÷ 5で商4、余り1"
+        ],
+        [
+          "価値1の硬貨",
+          "最後に1枚"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "代金",
+          "171"
+        ],
+        [
+          "使う配列",
+          "c2"
+        ],
+        [
+          "硬貨の並び",
+          "100、50、5、10、1"
+        ]
+      ],
+      "caption": "再帰関数の整数除算と剰余"
+    }
+  ]
+}

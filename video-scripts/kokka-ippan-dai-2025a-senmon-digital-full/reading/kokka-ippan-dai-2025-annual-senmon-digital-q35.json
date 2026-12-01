@@ -1,0 +1,390 @@
+{
+  "question_id": "kokka-ippan-dai-2025-annual-senmon-digital-q35",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016345.pdf#page=29",
+    "answer_url": "https://www.jinji.go.jp/content/000016345.pdf#page=38"
+  },
+  "original": {
+    "prompt": "変圧器の損失に関する次の記述の㋐、㋑、㋒に当てはまるものの組合せとして最も妥当なのはどれか。\n「変圧器における損失には、主に、巻線に電流が流れることによるジュール熱である［㋐］や、ヒステリシス損や渦電流損から成る［㋑］がある。図のような簡易等価回路で表される変圧器においては、［㋐］は［㋒］の式で表される。\nただし、r₁は一次巻線抵抗、x₁は一次漏れリアクタンス、g₀は励磁コンダクタンス、b₀は励磁サセプタンス、r₂′、x₂′、I₂′はそれぞれ二次巻線抵抗、二次漏れリアクタンス、二次電流を一次換算したものである。」",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "鉄損、銅損、(r₁＋r₂′)I₂′²"
+      },
+      {
+        "label_official": "2",
+        "text": "鉄損、銅損、(1/g₀＋r₁＋r₂′)I₂′²"
+      },
+      {
+        "label_official": "3",
+        "text": "鉄損、銅損、(1/g₀＋r₁＋r₂′＋1/b₀＋x₁＋x₂′)I₂′²"
+      },
+      {
+        "label_official": "4",
+        "text": "銅損、鉄損、(r₁＋r₂′)I₂′²"
+      },
+      {
+        "label_official": "5",
+        "text": "銅損、鉄損、(1/g₀＋r₁＋r₂′＋1/b₀＋x₁＋x₂′)I₂′²"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "変圧器の損失に関する次の記述の㋐、㋑、㋒に当てはまるものの組合せとして最も妥当なのはどれか",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q35.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問35。変圧器の銅損と鉄損。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q35.c02",
+      "role": "figure_notice",
+      "source_ref": "fig1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q35.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "変圧器の損失に関する次の記述のア、イ、ウに当てはまるものの組合せとして最も妥当なのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q35.c04",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "「変圧器における損失には、主に、巻線に電流が流れることによるジュール熱である、ア、や、ヒステリシス損や渦電流損から成る、イ、がある。図のような簡易等価回路で表される変圧器においては。ア、は、ウ、の式で表される。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q35.c05",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "ただし、アールの添字1は一次巻線抵抗、エックスの添字1は一次漏れリアクタンス、ジーの添字0は励磁コンダクタンス、ビーの添字0は励磁サセプタンス、アールの添字2プライム、エックスの添字2プライム、アイの添字2プライムはそれぞれ二次巻線抵抗、二次漏れリアクタンス、二次電流を一次換算したものである。」。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q35.c06",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "変圧器の一次換算した簡易等価回路。励磁分路と巻線抵抗、漏れリアクタンスが描かれる。",
+      "transform_codes": [
+        "figure",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q35.c07",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。鉄損、銅損。アールの添字1プラスアールの添字2プライム、アイの添字2プライムの2乗。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q35.c08",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。鉄損、銅損。1割るジーの添字0プラスアールの添字1プラスアールの添字2プライム、アイの添字2プライムの2乗。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q35.c09",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。鉄損、銅損。1割るジーの添字0プラスアールの添字1プラスアールの添字2プライムプラス1割るビーの添字0プラスエックスの添字1プラスエックスの添字2プライム、アイの添字2プライムの2乗。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q35.c10",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。銅損、鉄損。アールの添字1プラスアールの添字2プライム、アイの添字2プライムの2乗。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q35.c11",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。銅損、鉄損。1割るジーの添字0プラスアールの添字1プラスアールの添字2プライムプラス1割るビーの添字0プラスエックスの添字1プラスエックスの添字2プライム、アイの添字2プライムの2乗。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q35.c12",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "変圧器の損失に関する次の記述のア、イ、ウに当てはまるものの組合せとして最も妥当なのはどれか。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q35.c13",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は4番。銅損、鉄損。アールの添字1プラスアールの添字2プライム、アイの添字2プライムの2乗。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q35.c14",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "巻線は変圧器の中に巻いた導線です。鉄心は、その巻線の間で磁気を通す部分です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q35.c15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、銅損、鉄損。アールの添字1プラスアールの添字2プライム、アイの添字2プライムの2乗。巻線のジュール損失を銅損、鉄心のヒステリシス損と渦電流損を鉄損という。図の簡易等価回路の銅損は一次換算した直列抵抗アールの添字1プラスアールの添字2プライムにアイの添字2プライムの2乗を掛けた値です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q35.c16",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、鉄損、銅損。アールの添字1プラスアールの添字2プライム、アイの添字2プライムの2乗。巻線抵抗による損失は銅損で、鉄心のヒステリシスや渦電流による損失は鉄損です。巻線抵抗を使う式は銅損を表す。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q35.c17",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、鉄損、銅損。1割るジーの添字0プラスアールの添字1プラスアールの添字2プライム、アイの添字2プライムの2乗。励磁コンダクタンスは励磁分路の実電力損失に関わり、巻線とは別の枝にある。1割るジーの添字0を等価直列巻線抵抗に足して二次換算電流の二乗を掛ける式は合いません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q35.c18",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、鉄損、銅損。1割るジーの添字0プラスアールの添字1プラスアールの添字2プライムプラス1割るビーの添字0プラスエックスの添字1プラスエックスの添字2プライム、アイの添字2プライムの2乗。鉄損と銅損の名称が逆です。理想的なリアクタンスやサセプタンスは実電力を消費する巻線抵抗と同じ扱いにはならない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q35.c19",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、銅損、鉄損。1割るジーの添字0プラスアールの添字1プラスアールの添字2プライムプラス1割るビーの添字0プラスエックスの添字1プラスエックスの添字2プライム、アイの添字2プライムの2乗。銅損と鉄損の順は合っている。銅損には一次換算した巻線の抵抗だけを使い、励磁分路の成分や漏れリアクタンスは加えない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q35.c20",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "巻線のジュール損失を銅損、鉄心のヒステリシス損と渦電流損を鉄損という。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "鉄損、銅損、(r₁＋r₂′)I₂′²",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q35.c16"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "鉄損、銅損、(1/g₀＋r₁＋r₂′)I₂′²",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q35.c17"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "鉄損、銅損、(1/g₀＋r₁＋r₂′＋1/b₀＋x₁＋x₂′)I₂′²",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q35.c18"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "銅損、鉄損、(r₁＋r₂′)I₂′²",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q35.c15"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "銅損、鉄損、(1/g₀＋r₁＋r₂′＋1/b₀＋x₁＋x₂′)I₂′²",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q35.c19"
+    }
+  ],
+  "imageUrls": [
+    "/questions/kokka-ippan-dai/2025/senmon-digital/q35.webp"
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "imageUrl": "/questions/kokka-ippan-dai/2025/senmon-digital/q35.webp"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "g",
+      "meaning": "グラム",
+      "reading": "グラム"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q35.c14",
+        "q35.c15",
+        "q35.c16",
+        "q35.c17",
+        "q35.c18",
+        "q35.c19"
+      ],
+      "kind": "compare",
+      "title": "変圧器の銅損と鉄損",
+      "rows": [
+        [
+          "銅損、鉄損、(r₁+r₂′)I₂′²",
+          "巻線のジュール損失を銅損、鉄心のヒステリシス損と渦電流損を鉄損という"
+        ],
+        [
+          "鉄損、銅損、(r₁+r₂′)I₂′²",
+          "巻線抵抗による損失は銅損で、鉄心のヒステリシスや渦電流による損失は鉄損です"
+        ],
+        [
+          "鉄損、銅損、(1/g₀+r₁+r₂′)I₂′²",
+          "励磁コンダクタンスは励磁分路の実電力損失に関わり、巻線とは別の枝にある"
+        ]
+      ],
+      "caption": "変圧器の銅損と鉄損"
+    }
+  ]
+}

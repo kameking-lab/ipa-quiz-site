@@ -1,0 +1,298 @@
+{
+  "question_id": "kokka-ippan-dai-2025-annual-senmon-digital-q01",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016345.pdf#page=2",
+    "answer_url": "https://www.jinji.go.jp/content/000016345.pdf#page=38"
+  },
+  "original": {
+    "prompt": "x⁴＋2x²＋1をx²−4x−21で割った余りとして正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "−158x＋26"
+      },
+      {
+        "label_official": "2",
+        "text": "−57x＋168"
+      },
+      {
+        "label_official": "3",
+        "text": "32x＋74"
+      },
+      {
+        "label_official": "4",
+        "text": "126x−115"
+      },
+      {
+        "label_official": "5",
+        "text": "240x＋820"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "多項式の除法の記述で、正しいものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q1.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。多項式の除法。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エックスの4乗プラス2エックスの2乗プラス1をエックスの2乗マイナス4エックスマイナス21で割った余りとして正しいのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。マイナス158エックスプラス26。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q1.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。マイナス57エックスプラス168。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q1.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。32エックスプラス74。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q1.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。126エックスマイナス115。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q1.c07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。240エックスプラス820。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q1.c08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "多項式の除法の記述で、正しいものはどれか。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c09",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は5番。240エックスプラス820。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q1.c10",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "多項式は、エックスの何乗かを足し合わせた式です。割り算の余りは、割る式より次数の小さい部分です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c11",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "割られる式はエックスの4乗足す2エックスの2乗足す1です。割る式はエックスの2乗引く4エックス引く21です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c12",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "余りの計算では、割る式の倍数を引いても余りは変わりません。エックスの2乗を4エックス足す21に置き換えます。4乗はこの値を2乗し、再びエックスの2乗を置き換えます。すると232エックス足す777です。残りの2エックスの2乗足す1を同じように処理して足すと、240エックス足す820になります。",
+      "transform_codes": [
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c13",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、240エックスプラス820。計算した結果に対応する選択肢です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q1.c14",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "条件をそろえ、途中の値を順に求めると、答えの240エックスプラス820が得られます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "−158x＋26",
+      "error_span": "−158x＋26",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q1.c13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "−57x＋168",
+      "error_span": "−57x＋168",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q1.c13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "32x＋74",
+      "error_span": "32x＋74",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q1.c13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "126x−115",
+      "error_span": "126x−115",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q1.c13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "240x＋820",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q1.c13"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q1.c11",
+        "q1.c12"
+      ],
+      "kind": "calc",
+      "title": "多項式の除法",
+      "rows": [
+        [
+          "x²を置き換え",
+          "x² ≡ 4x + 21"
+        ],
+        [
+          "x⁴の余り",
+          "232x + 777"
+        ],
+        [
+          "余りの合計",
+          "(232x + 777) + (8x + 43) = 240x + 820"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "割られる式",
+          "x⁴ + 2x² + 1"
+        ],
+        [
+          "割る式",
+          "x² − 4x − 21"
+        ]
+      ],
+      "caption": "多項式の除法"
+    }
+  ]
+}
