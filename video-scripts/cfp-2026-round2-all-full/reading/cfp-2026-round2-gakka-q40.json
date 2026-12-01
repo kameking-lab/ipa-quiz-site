@@ -1,0 +1,321 @@
+{
+  "question_id": "cfp-2026-round2-gakka-q40",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jafp.or.jp/aim/cfp/cfp_exam/files/2026_02_CFP01_q.pdf#page=33",
+    "answer_url": "https://www.jafp.or.jp/aim/cfp/cfp_exam/files/2026_02_CFP01_a.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "（設問Ｄ）２０２７年７月に満期を迎える以下の米ドル建て外貨定期預金の税引後の円ベースの年利回りが１０.００％となる満期時の為替レート（ＴＴＢレート）として、正しいものはどれか。",
+    "conditions": [
+      "<米ドル建て外貨定期預金取引の明細>預入金額:50,000米ドル預入時の為替レート:1米ドル=159.00円(仲値)預入期間:2026年7月から2027年7月(1年定期)利率:年2.50%(税引前)為替手数料:預入時、満期時ともに片道1.00円",
+      "<計算に際しての留意点>\n・ 利息については、便宜上、日割りではなく、月単位で計算すること。\n・ 利息に対する税金は、便宜上、外貨建ての利息額の20%(所得税15%、住民税5%の合計)が源泉徴収されるものとする。また、為替差益に対する税金は、便宜上、30%(所得税20%、住民税10%の合計)の税率が適用されるものとする。\n・ 計算過程は小数点以下第5位を四捨五入、解答は小数点以下第3位を四捨五入すること。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "１７２.５５円"
+      },
+      {
+        "label_official": "2",
+        "text": "１７６.５５円"
+      },
+      {
+        "label_official": "3",
+        "text": "１７７.７８円"
+      },
+      {
+        "label_official": "4",
+        "text": "１７９.２７円"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "外貨預金の満期受取額について、正しいものはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問40。外貨預金の満期受取額。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "設問ディー、2027年7月に満期を迎える以下の米ドル建て外貨定期預金の税引後の円ベースの年利回りが10.00パーセントとなる満期時の為替レート、ティー・ティー・ビーレート、として、正しいものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "米ドル建て外貨定期預金取引の明細預入金額、50000米ドル預入時の為替レート、1米ドルイコール159.00円、仲値、預入期間、2026年7月から2027年7月、1年定期、利率、年2.50パーセント、税引前、為替手数料、預入時、満期時ともに片道1.00円。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "計算に際しての留意点。・利息については、便宜上、日割りではなく、月単位で計算すること。・利息に対する税金は、便宜上、外貨建ての利息額の20パーセント、所得税15パーセント、住民税5パーセントの合計、が源泉徴収されるものとする。また、為替差益に対する税金は、便宜上、30パーセント、所得税20パーセント、住民税10パーセントの合計、の税率が適用されるものとする。・計算過程は小数点以下第5位を四捨五入、解答は小数点以下第3位を四捨五入すること。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。172.55円。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。176.55円。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。177.78円。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。179.27円。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-9",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "外貨預金の満期受取額について、正しいものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-10",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。177.78円です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "税引後外貨元利金は51000米ドル。ティー・ティー・ビーをエックス円とし、51000エックス引く0.30掛ける50000掛ける、エックス引く160、イコール8800000より177.78円。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "満期時の利息だけでなく、為替差益に対する課税を控除する。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "目標は円で8800000円の税引後受取であり、これを満たすティー・ティー・ビーを逆算する。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "ティー・ティー・ビーには満期時の為替手数料が既に含まれているため、その分をさらに控除しない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "判断の基準は、外貨預金の満期受取額で問われた条件です。",
+      "transform_codes": [],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "１７２.５５円",
+      "error_span": "１７２.５５円",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "１７６.５５円",
+      "error_span": "１７６.５５円",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "１７７.７８円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "１７９.２７円",
+      "error_span": "１７９.２７円",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-14"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "0%",
+      "reading": "0パーセント",
+      "meaning": "数値の単位"
+    },
+    {
+      "literal": "TTB",
+      "reading": "ティー・ティー・ビー",
+      "meaning": "アルファベット表記"
+    },
+    {
+      "literal": "D",
+      "reading": "ディー",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "(",
+      "reading": "、",
+      "meaning": "補足・括弧の区切り"
+    },
+    {
+      "literal": ")",
+      "reading": "、",
+      "meaning": "補足・括弧の区切り"
+    },
+    {
+      "literal": "50,000",
+      "reading": "50000",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "<米ドル建て外貨定期預金取引の明細>",
+      "reading": "米ドル建て外貨定期預金取引の明細",
+      "meaning": "資料や表の名称"
+    },
+    {
+      "literal": "=",
+      "reading": "イコール",
+      "meaning": "演算子または関係記号"
+    },
+    {
+      "literal": ":",
+      "reading": "、",
+      "meaning": "記号の読み"
+    },
+    {
+      "literal": "5%",
+      "reading": "5パーセント",
+      "meaning": "数値の単位"
+    },
+    {
+      "literal": "<計算に際しての留意点>",
+      "reading": "計算に際しての留意点",
+      "meaning": "資料や表の名称"
+    },
+    {
+      "literal": "51,000",
+      "reading": "51000",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "8,800,000",
+      "reading": "8800000",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "−",
+      "reading": "引く",
+      "meaning": "差を求める演算子"
+    },
+    {
+      "literal": "x",
+      "reading": "エックス",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "×",
+      "reading": "掛ける",
+      "meaning": "演算子または関係記号"
+    }
+  ]
+}

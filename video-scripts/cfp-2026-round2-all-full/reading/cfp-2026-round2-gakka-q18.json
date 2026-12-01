@@ -1,0 +1,311 @@
+{
+  "question_id": "cfp-2026-round2-gakka-q18",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jafp.or.jp/aim/cfp/cfp_exam/files/2026_02_CFP01_q.pdf#page=15",
+    "answer_url": "https://www.jafp.or.jp/aim/cfp/cfp_exam/files/2026_02_CFP01_a.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "（設問Ｃ）大下さんは、相続により取得した上場会社であるＯＡ社の株式（以下「ＯＡ株式」という）の取得費について、税理士でもあるＣＦＰ認定者に相談した。下記＜資料＞に対するＣＦＰ認定者の説明のうち、売却益が最も少なくなる１株当たりの取得費として、最も適切なものはどれか。なお、委託手数料および相続財産を譲渡した場合の取得費加算の特例は考慮しないものとする。",
+    "conditions": [
+      "<資料>",
+      "・ 大下さんの父は、1985年にOA株式1,000株を1株当たり300円で購入したが、その後OA株式は1:3の株式分割を行ったため、保有株式数は3,000株となった。\n・ 大下さんは、2025年8月12日にOA株式3,000株を父の相続により取得した。\n・ OA株式の相続税評価額は、1株当たり1,800円であった。\n・ 大下さんは、2026年10月9日に、OA株式3,000株のうち1,500株を1株当たり2,200円で売却した。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "「相続した株式は、被相続人の取得費を引き継ぎますが、１：３の株式分割を行っているので、取得費は１００円となります。」"
+      },
+      {
+        "label_official": "2",
+        "text": "「いわゆる概算取得費として売却代金の５％相当額を取得費とできますので、取得費は１１０円となります。」"
+      },
+      {
+        "label_official": "3",
+        "text": "「相続した株式は、被相続人の購入した価額を引き継ぎますので、取得費は３００円となります。」"
+      },
+      {
+        "label_official": "4",
+        "text": "「相続した株式は、相続税評価額が取得費となりますので、取得費は１,８００円となります。」"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "下記資料に対するシーエフピー認定者の説明のうち、売却益が最も少なくなる1株当たりの取得費として、最も適切なものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。相続した株式の取得費。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "設問シー、大下さんは、相続により取得した上場会社であるオー・エー社の株式、以下、オー・エー株式、という、の取得費について、税理士でもあるシーエフピー認定者に相談した。下記資料に対するシーエフピー認定者の説明のうち、売却益が最も少なくなる1株当たりの取得費として、最も適切なものはどれか。なお、委託手数料および相続財産を譲渡した場合の取得費加算の特例は考慮しないものとする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "資料。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "・大下さんの父は、1985年にオー・エー株式1000株を1株当たり300円で購入したが、その後オー・エー株式は1、3の株式分割を行ったため、保有株式数は3000株となった。・大下さんは、2025年8月12日にオー・エー株式3000株を父の相続により取得した。・オー・エー株式の相続税評価額は、1株当たり1800円であった。・大下さんは、2026年10月9日に、オー・エー株式3000株のうち1500株を1株当たり2200円で売却した。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。相続した株式は、被相続人の取得費を引き継ぎますが、1、3の株式分割を行っているので、取得費は100円となります。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。いわゆる概算取得費として売却代金の5パーセント相当額を取得費とできますので、取得費は110円となります。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。相続した株式は、被相続人の購入した価額を引き継ぎますので、取得費は300円となります。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。相続した株式は、相続税評価額が取得費となりますので、取得費は1800円となります。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-9",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "下記資料に対するシーエフピー認定者の説明のうち、売却益が最も少なくなる1株当たりの取得費として、最も適切なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-10",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。いわゆる概算取得費として売却代金の5パーセント相当額を取得費とできますので、取得費は110円となります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "売却単価2200円の5パーセントは110円。分割後の実額100円より大きいため譲渡益が小さい。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "株式分割を調整した取得費は100円。概算取得費を使う場合はこの額より大きい。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "300円は分割前の1株当たり取得費です。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "相続税の評価額で、被相続人から引き継ぐ取得費を置き換えない。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "判断の基準は、相続した株式の取得費で問われた条件です。",
+      "transform_codes": [],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "「相続した株式は、被相続人の取得費を引き継ぎますが、１：３の株式分割を行っているので、取得費は１００円となります。」",
+      "error_span": "「相続した株式は、被相続人の取得費を引き継ぎますが、１：３の株式分割を行っているので、取得費は１００円となります。」",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "「いわゆる概算取得費として売却代金の５％相当額を取得費とできますので、取得費は１１０円となります。」",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "「相続した株式は、被相続人の購入した価額を引き継ぎますので、取得費は３００円となります。」",
+      "error_span": "「相続した株式は、被相続人の購入した価額を引き継ぎますので、取得費は３００円となります。」",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "「相続した株式は、相続税評価額が取得費となりますので、取得費は１,８００円となります。」",
+      "error_span": "「相続した株式は、相続税評価額が取得費となりますので、取得費は１,８００円となります。」",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-14"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "<資料>",
+      "reading": "資料",
+      "meaning": "資料や表の名称"
+    },
+    {
+      "literal": "CFP",
+      "reading": "シーエフピー",
+      "meaning": "略語・用語の読み"
+    },
+    {
+      "literal": "OA",
+      "reading": "オー・エー",
+      "meaning": "アルファベット表記"
+    },
+    {
+      "literal": "C",
+      "reading": "シー",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "「",
+      "reading": "、",
+      "meaning": "引用・括弧の区切り"
+    },
+    {
+      "literal": "」",
+      "reading": "、",
+      "meaning": "引用・括弧の区切り"
+    },
+    {
+      "literal": "(",
+      "reading": "、",
+      "meaning": "補足・括弧の区切り"
+    },
+    {
+      "literal": ")",
+      "reading": "、",
+      "meaning": "補足・括弧の区切り"
+    },
+    {
+      "literal": "1,000",
+      "reading": "1000",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "3,000",
+      "reading": "3000",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "1,800",
+      "reading": "1800",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "1,500",
+      "reading": "1500",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "2,200",
+      "reading": "2200",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": ":",
+      "reading": "、",
+      "meaning": "記号の読み"
+    },
+    {
+      "literal": "5%",
+      "reading": "5パーセント",
+      "meaning": "数値の単位"
+    }
+  ]
+}

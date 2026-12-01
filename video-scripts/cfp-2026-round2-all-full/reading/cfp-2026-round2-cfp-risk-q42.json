@@ -1,0 +1,284 @@
+{
+  "question_id": "cfp-2026-round2-cfp-risk-q42",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jafp.or.jp/aim/cfp/cfp_exam/files/2026_02_CFP04_q.pdf#page=54",
+    "answer_url": "https://www.jafp.or.jp/aim/cfp/cfp_exam/files/2026_02_CFP04_a.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "(設問C)SY社が契約している下記の自動車保険に関する次の記述のうち、最も不適切なものはどれか。",
+    "conditions": [
+      "[SY社の概要]事業内容:精密機械器具製造業資本金:5,000万円従業員数:120名(うち、パートタイマー・アルバイト70名)所有建物:製造工場(鉄骨サイディング造平屋建て 8,000m2)本社ビル(鉄筋コンクリート造3階建て 800m2)所有車両:9台(自家用普通乗用車1台、自家用小型貨物車8台)",
+      "保険種類:自動車保険保険契約者・記名被保険者:SY社保険金額:対人賠償責任保険金額 無制限(免責金額:0円)対物賠償責任保険金額 無制限(免責金額:0円)人身傷害保険金額 3,000万円一般車両保険金額 250万円(免責金額:0円)"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "従業員が業務で社有車を運転中に、SY社の構内で作業中の他の従業員に誤って接触して負傷させた場合、対人賠償責任保険の補償の対象となる。"
+      },
+      {
+        "label_official": "2",
+        "text": "従業員が業務で社有車を運転中に、交差点の信号機に誤って衝突して破損させた場合、対物賠償責任保険の補償の対象となる。"
+      },
+      {
+        "label_official": "3",
+        "text": "従業員が業務で社有車を運転中に、ガードレールに誤って接触して運転者が負傷した場合、人身傷害保険の補償の対象となる。"
+      },
+      {
+        "label_official": "4",
+        "text": "従業員が社有車を有料駐車場に駐車中に、当て逃げされて車体が損傷した場合、相手が特定できなくとも車両保険の補償の対象となる。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "エス・ワイ社が契約している下記の自動車保険に関する次の記述のうち、最も不適切なものはどれか。一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問42。法人の自動車保険。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "設問シー、エス・ワイ社が契約している下記の自動車保険に関する次の記述のうち、最も不適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エス・ワイ社の概要、事業内容、精密機械器具製造業資本金、5000万円従業員数、120名、うち、パートタイマー・アルバイト70名、所有建物、製造工場、鉄骨サイディング造平屋建て8000メートル2、本社ビル、鉄筋コンクリート造3階建て800メートル2、所有車両、9台、自家用普通乗用車1台、自家用小型貨物車8台。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "保険種類、自動車保険保険契約者・記名被保険者、エス・ワイ社保険金額、対人賠償責任保険金額無制限、免責金額、0円、対物賠償責任保険金額無制限、免責金額、0円、人身傷害保険金額3000万円一般車両保険金額250万円、免責金額、0円。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。従業員が業務で社有車を運転中に、エス・ワイ社の構内で作業中の他の従業員に誤って接触して負傷させた場合、対人賠償責任保険の補償の対象となる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。従業員が業務で社有車を運転中に、交差点の信号機に誤って衝突して破損させた場合、対物賠償責任保険の補償の対象となる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。従業員が業務で社有車を運転中に、ガードレールに誤って接触して運転者が負傷した場合、人身傷害保険の補償の対象となる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。従業員が社有車を有料駐車場に駐車中に、当て逃げされて車体が損傷した場合、相手が特定できなくとも車両保険の補償の対象となる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-9",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エス・ワイ社が契約している下記の自動車保険に関する次の記述のうち、最も不適切なものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-10",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。従業員が業務で社有車を運転中に、エス・ワイ社の構内で作業中の他の従業員に誤って接触して負傷させた場合、対人賠償責任保険の補償の対象となるです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "業務中の同僚の負傷は対人賠償の免責となる場面で、労災等と分けて考えます。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "第三者所有の信号機の破損は対物賠償の対象です。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "運転していた従業員自身のケガは人身傷害の対象です。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "一般車両保険では、相手不明の当て逃げによる車両損害も対象となります。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "業務中の社有車で、同じ使用者の業務に従事する他の従業員を負傷させた場合は、対人賠償の同僚災害の免責に該当します。",
+      "transform_codes": [],
+      "choice_label": "1"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "従業員が業務で社有車を運転中に、SY社の構内で作業中の他の従業員に誤って接触して負傷させた場合、対人賠償責任保険の補償の対象となる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "従業員が業務で社有車を運転中に、交差点の信号機に誤って衝突して破損させた場合、対物賠償責任保険の補償の対象となる。",
+      "error_span": "従業員が業務で社有車を運転中に、交差点の信号機に誤って衝突して破損させた場合、対物賠償責任保険の補償の対象となる。",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "従業員が業務で社有車を運転中に、ガードレールに誤って接触して運転者が負傷した場合、人身傷害保険の補償の対象となる。",
+      "error_span": "従業員が業務で社有車を運転中に、ガードレールに誤って接触して運転者が負傷した場合、人身傷害保険の補償の対象となる。",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "従業員が社有車を有料駐車場に駐車中に、当て逃げされて車体が損傷した場合、相手が特定できなくとも車両保険の補償の対象となる。",
+      "error_span": "従業員が社有車を有料駐車場に駐車中に、当て逃げされて車体が損傷した場合、相手が特定できなくとも車両保険の補償の対象となる。",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-14"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "SY",
+      "reading": "エス・ワイ",
+      "meaning": "アルファベット表記"
+    },
+    {
+      "literal": "C",
+      "reading": "シー",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "(",
+      "reading": "、",
+      "meaning": "補足・括弧の区切り"
+    },
+    {
+      "literal": ")",
+      "reading": "、",
+      "meaning": "補足・括弧の区切り"
+    },
+    {
+      "literal": "5,000",
+      "reading": "5000",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "8,000",
+      "reading": "8000",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "0m",
+      "reading": "0メートル",
+      "meaning": "数値の単位"
+    },
+    {
+      "literal": ":",
+      "reading": "、",
+      "meaning": "記号の読み"
+    },
+    {
+      "literal": "[",
+      "reading": "、",
+      "meaning": "引用・括弧の区切り"
+    },
+    {
+      "literal": "]",
+      "reading": "、",
+      "meaning": "引用・括弧の区切り"
+    },
+    {
+      "literal": "3,000",
+      "reading": "3000",
+      "meaning": "数字の桁区切り"
+    }
+  ]
+}

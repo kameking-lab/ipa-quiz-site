@@ -1,0 +1,345 @@
+{
+  "question_id": "cfp-2026-round2-cfp-risk-q37",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jafp.or.jp/aim/cfp/cfp_exam/files/2026_02_CFP04_q.pdf#page=52",
+    "answer_url": "https://www.jafp.or.jp/aim/cfp/cfp_exam/files/2026_02_CFP04_a.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "(設問A)最上さんは、住宅向け火災保険<契約①>に地震保険を付帯することを検討している。住宅向け火災保険および地震保険に関する次の記述のうち、最も不適切なものはどれか。",
+    "conditions": [
+      "[家族構成]最上さん(52歳):個人事業主\n妻｜(49歳)\n:パートタイマー(最上さんと同居・同一生計)\n長女｜(21歳)\n:大学生(両親と同居・同一生計)",
+      "[最上さんが契約している損害保険の内容]\n<契約①>保険種類:住宅向け火災保険保険契約者=被保険者:最上さん保険期間:2019年7月27日から10年間保険の対象:木造2階建て専用住宅1棟保険価額:2,100万円保険金額:2,100万円",
+      "<契約②>保険種類:自動車保険保険契約者=記名被保険者・車両所有者:最上さん保険期間:2026年2月5日から1年間被保険自動車:自家用小型乗用車保険金額:対人賠償責任保険金額 無制限(1名につき)対物賠償責任保険金額 無制限(1事故につき)人身傷害保険金額 5,000万円(1名につき)一般車両保険金額 200万円ノンフリート等級:15等級特約:ファミリーバイク特約運転者年齢条件特約(21歳以上補償)他車運転危険担保特約(自動付帯)自動車損害賠償責任保険も同じ保険会社と契約している。",
+      "<契約③>保険種類:所得補償保険保険契約者=被保険者:最上さん保険期間:2026年3月5日から1年間保険金額:月額24万円(就業不能期間1ヵ月についての金額)てん補期間:1年間免責期間:7日間"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "近隣の工場で爆発事故が発生し、住宅建物の外壁が損壊した場合、住宅向け火災保険の損害保険金の支払い対象となる。"
+      },
+      {
+        "label_official": "2",
+        "text": "盗難事故により自宅の窓ガラスが損壊した場合、住宅向け火災保険の損害保険金の支払い対象となる。"
+      },
+      {
+        "label_official": "3",
+        "text": "住宅向け火災保険の保険の対象に門と塀が含まれている場合でも、地震保険では保険の対象とならない。"
+      },
+      {
+        "label_official": "4",
+        "text": "住宅建物内に保管している業務用の什器・備品は、地震保険の保険の対象にできない。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "住宅向け火災保険および地震保険に関する次の記述のうち、最も不適切なものはどれか。一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問37。火災保険と地震保険。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "設問エー、最上さんは、住宅向け火災保険契約1番に地震保険を付帯することを検討している。住宅向け火災保険および地震保険に関する次の記述のうち、最も不適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "家族構成、最上さん、52歳、個人事業主。妻、49歳。パートタイマー、最上さんと同居・同一生計。長女、21歳。大学生、両親と同居・同一生計。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "最上さんが契約している損害保険の内容。契約1番保険種類、住宅向け火災保険保険契約者イコール被保険者、最上さん保険期間、2019年7月27日から10年間保険の対象、木造2階建て専用住宅1棟保険価額、2100万円保険金額、2100万円。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-5",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "契約2番保険種類、自動車保険保険契約者イコール記名被保険者・車両所有者、最上さん保険期間、2026年2月5日から1年間被保険自動車、自家用小型乗用車保険金額、対人賠償責任保険金額無制限、1名につき、対物賠償責任保険金額無制限、1事故につき、人身傷害保険金額5000万円、1名につき、一般車両保険金額200万円ノンフリート等級、15等級特約、ファミリーバイク特約運転者年齢条件特約、21歳以上補償、他車運転危険担保特約、自動付帯、自動車損害賠償責任保険も同じ保険会社と契約している。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-6",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "契約3番保険種類、所得補償保険保険契約者イコール被保険者、最上さん保険期間、2026年3月5日から1年間保険金額、月額24万円、就業不能期間1ヵ月についての金額、てん補期間、1年間免責期間、7日間。",
+      "transform_codes": [
+        "format",
+        "label",
+        "formula",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。近隣の工場で爆発事故が発生し、住宅建物の外壁が損壊した場合、住宅向け火災保険の損害保険金の支払い対象となる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。盗難事故により自宅の窓ガラスが損壊した場合、住宅向け火災保険の損害保険金の支払い対象となる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。住宅向け火災保険の保険の対象に門と塀が含まれている場合でも、地震保険では保険の対象とならない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-10",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。住宅建物内に保管している業務用の什器・備品は、地震保険の保険の対象にできない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "住宅向け火災保険および地震保険に関する次の記述のうち、最も不適切なものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-12",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。住宅向け火災保険の保険の対象に門と塀が含まれている場合でも、地震保険では保険の対象とならないです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "門・塀を対象から一律に除外する記述が誤りです。主要構造部の損害による支払判定とは分けます。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "近隣での爆発による住宅建物の損害は火災保険の対象となります。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "盗難に伴う窓ガラスの損壊も対象となります。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "地震保険の家財は生活用動産であり、業務用の什器・備品は含みません。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-17",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "火災保険に含まれる門や塀等は地震保険の対象にも含まれ得ます。",
+      "transform_codes": [],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "近隣の工場で爆発事故が発生し、住宅建物の外壁が損壊した場合、住宅向け火災保険の損害保険金の支払い対象となる。",
+      "error_span": "近隣の工場で爆発事故が発生し、住宅建物の外壁が損壊した場合、住宅向け火災保険の損害保険金の支払い対象となる。",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-14"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "盗難事故により自宅の窓ガラスが損壊した場合、住宅向け火災保険の損害保険金の支払い対象となる。",
+      "error_span": "盗難事故により自宅の窓ガラスが損壊した場合、住宅向け火災保険の損害保険金の支払い対象となる。",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-15"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "住宅向け火災保険の保険の対象に門と塀が含まれている場合でも、地震保険では保険の対象とならない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "住宅建物内に保管している業務用の什器・備品は、地震保険の保険の対象にできない。",
+      "error_span": "住宅建物内に保管している業務用の什器・備品は、地震保険の保険の対象にできない。",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-16"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "<契約①>",
+      "reading": "契約①",
+      "meaning": "資料や表の名称"
+    },
+    {
+      "literal": "①",
+      "reading": "1番",
+      "meaning": "丸数字の番号"
+    },
+    {
+      "literal": "A",
+      "reading": "エー",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "(",
+      "reading": "、",
+      "meaning": "補足・括弧の区切り"
+    },
+    {
+      "literal": ")",
+      "reading": "、",
+      "meaning": "補足・括弧の区切り"
+    },
+    {
+      "literal": "|",
+      "reading": "、",
+      "meaning": "記号の読み"
+    },
+    {
+      "literal": ":",
+      "reading": "、",
+      "meaning": "記号の読み"
+    },
+    {
+      "literal": "[",
+      "reading": "、",
+      "meaning": "引用・括弧の区切り"
+    },
+    {
+      "literal": "]",
+      "reading": "、",
+      "meaning": "引用・括弧の区切り"
+    },
+    {
+      "literal": "2,100",
+      "reading": "2100",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "=",
+      "reading": "イコール",
+      "meaning": "演算子または関係記号"
+    },
+    {
+      "literal": "5,000",
+      "reading": "5000",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "<契約②>",
+      "reading": "契約②",
+      "meaning": "資料や表の名称"
+    },
+    {
+      "literal": "②",
+      "reading": "2番",
+      "meaning": "丸数字の番号"
+    },
+    {
+      "literal": "<契約③>",
+      "reading": "契約③",
+      "meaning": "資料や表の名称"
+    },
+    {
+      "literal": "③",
+      "reading": "3番",
+      "meaning": "丸数字の番号"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正答の判断に用いる制度または統計",
+      "source": "https://www.sompo-direct.co.jp/eraberu/ins_detail/jisin/"
+    }
+  ]
+}

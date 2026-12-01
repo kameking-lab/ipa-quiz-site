@@ -1,0 +1,348 @@
+{
+  "question_id": "cfp-2026-round2-gakka-q15",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jafp.or.jp/aim/cfp/cfp_exam/files/2026_02_CFP01_q.pdf#page=11",
+    "answer_url": "https://www.jafp.or.jp/aim/cfp/cfp_exam/files/2026_02_CFP01_a.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "（設問Ｂ）ＰＦ社が「利益配分に関する基本方針」のとおり、２０２６年度中に自己株式取得を行うことを前提とした、２０２７年３月期の親会社株主に帰属する当期純利益の予想値として、正しいものはどれか。なお、自己株式の取得を行う条件は下表のとおりとする。",
+    "conditions": [
+      "PF社の2027年3月期の予想は、年間配当金60円、配当性向50.00パーセントです。利益配分の方針では、2026年度に総額6000億円の自己株式を取得する予定です。",
+      "発行済株式数自己株式の取得価格\n(2026年3月期末・自己株式を除く)\n26億株｜1株当たり2,000円",
+      "<計算に際しての留意点>\n・ 発行済株式数は、自己株式の取得以外の異動はないものとし、配当金総額を計算する際は、自己株式を除いた発行済株式数を利用すること。\n・ 金額の計算については、計算過程、計算結果とも百万円未満を切り捨てること。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "２７６,０００百万円"
+      },
+      {
+        "label_official": "2",
+        "text": "３１０,８１０百万円"
+      },
+      {
+        "label_official": "3",
+        "text": "３１２,０００百万円"
+      },
+      {
+        "label_official": "4",
+        "text": "３４８,０００百万円"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "自己株式取得と利益予想について、正しいものはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。自己株式取得と利益予想。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "設問ビー、ピー・エフ社が、利益配分に関する基本方針、のとおり、2026年度中に自己株式取得を行うことを前提とした、2027年3月期の親会社株主に帰属する当期純利益の予想値として、正しいものはどれか。なお、自己株式の取得を行う条件は下表のとおりとする。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ピー・エフ社の2027年3月期の予想は、年間配当金60円、配当性向50.00パーセントです。利益配分の方針では、2026年度に総額6000億円の自己株式を取得する予定です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "2026年3月期末の発行済株式数は自己株式を除いて26億株で、自己株式の取得価格は1株当たり2000円です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-5",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "計算に際しての留意点。・発行済株式数は、自己株式の取得以外の異動はないものとし、配当金総額を計算する際は、自己株式を除いた発行済株式数を利用すること。・金額の計算については、計算過程、計算結果とも百万円未満を切り捨てること。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。276000百万円。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。310810百万円。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。312000百万円。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。348000百万円。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "自己株式取得と利益予想について、正しいものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-11",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。276000百万円です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "取得株式は6000億円割る2000円で3億株。配当は残る23億株掛ける60円で1380億円。その配当性向50パーセントから純利益は2760億円。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "配当総額は取得後の株式数に1株配当60円を掛けて整数の前提で求める。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "取得前の26億株すべてを使うと3120億円となり、自己株式を除けていない。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "取得後は配当対象株式が減るため、26億株を使った金額より大きくなりません。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-16",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "判断の基準は、自己株式取得と利益予想で問われた条件です。",
+      "transform_codes": [],
+      "choice_label": "1"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "２７６,０００百万円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "３１０,８１０百万円",
+      "error_span": "３１０,８１０百万円",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "３１２,０００百万円",
+      "error_span": "３１２,０００百万円",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-14"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "３４８,０００百万円",
+      "error_span": "３４８,０００百万円",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-15"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "PF",
+      "reading": "ピー・エフ",
+      "meaning": "アルファベット表記"
+    },
+    {
+      "literal": "B",
+      "reading": "ビー",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "「",
+      "reading": "、",
+      "meaning": "引用・括弧の区切り"
+    },
+    {
+      "literal": "」",
+      "reading": "、",
+      "meaning": "引用・括弧の区切り"
+    },
+    {
+      "literal": "(",
+      "reading": "、",
+      "meaning": "補足・括弧の区切り"
+    },
+    {
+      "literal": ")",
+      "reading": "、",
+      "meaning": "補足・括弧の区切り"
+    },
+    {
+      "literal": "2,000",
+      "reading": "2000",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "|",
+      "reading": "、",
+      "meaning": "記号の読み"
+    },
+    {
+      "literal": "<計算に際しての留意点>",
+      "reading": "計算に際しての留意点",
+      "meaning": "資料や表の名称"
+    },
+    {
+      "literal": "276,000",
+      "reading": "276000",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "310,810",
+      "reading": "310810",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "312,000",
+      "reading": "312000",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "348,000",
+      "reading": "348000",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "6,000",
+      "reading": "6000",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "1,380",
+      "reading": "1380",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "2,760",
+      "reading": "2760",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "0%",
+      "reading": "0パーセント",
+      "meaning": "数値の単位"
+    },
+    {
+      "literal": "×",
+      "reading": "掛ける",
+      "meaning": "演算子または関係記号"
+    },
+    {
+      "literal": "÷",
+      "reading": "割る",
+      "meaning": "演算子または関係記号"
+    },
+    {
+      "literal": "3,120",
+      "reading": "3120",
+      "meaning": "数字の桁区切り"
+    }
+  ]
+}

@@ -1,0 +1,273 @@
+{
+  "question_id": "cfp-2026-round2-gakka-q5",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jafp.or.jp/aim/cfp/cfp_exam/files/2026_02_CFP01_q.pdf#page=5",
+    "answer_url": "https://www.jafp.or.jp/aim/cfp/cfp_exam/files/2026_02_CFP01_a.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "（設問Ａ）下表は、日本の２０２６年度一般会計予算を示したものである。下表を基に計算した基礎的財政収支（プライマリーバランス）の金額として、最も適切なものはどれか。",
+    "conditions": [
+      "2026年度一般会計予算。単位は億円。歳出は一般歳出701557で、その内訳は社会保障関係費390559と、それ以外310998。地方交付税交付金等208778。国債費312758で、その内訳は債務償還費182086、利払費等130672。歳出総額は1223092です。歳入は租税および印紙収入837350で、その内訳は所得税253250、法人税206960、消費税266880、その他110260。その他収入89902。公債金収入295840で、その内訳は特例公債228680、建設公債67160。歳入総額は1223092です。出所は財務省ホームページ。端数処理の関係上、表中の計が合わないことがあります。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "３７,２７６億円"
+      },
+      {
+        "label_official": "2",
+        "text": "１６,９１８億円"
+      },
+      {
+        "label_official": "3",
+        "text": "▲７２,９８４億円"
+      },
+      {
+        "label_official": "4",
+        "text": "▲１６５,１６８億円"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "下表を基に計算した基礎的財政収支、プライマリーバランス、の金額として、最も適切なものはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。一般会計の財政収支。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "設問エー、下表は、日本の2026年度一般会計予算を示したものである。下表を基に計算した基礎的財政収支、プライマリーバランス、の金額として、最も適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "2026年度一般会計予算。単位は億円。歳出は一般歳出701557で、その内訳は社会保障関係費390559と、それ以外310998。地方交付税交付金等208778。国債費312758で、その内訳は債務償還費182086、利払費等130672。歳出総額は1223092です。歳入は租税および印紙収入837350で、その内訳は所得税253250、法人税206960、消費税266880、その他110260。その他収入89902。公債金収入295840で、その内訳は特例公債228680、建設公債67160。歳入総額は1223092です。出所は財務省ホームページ。端数処理の関係上、表中の計が合わないことがあります。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。37276億円。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。16918億円。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。マイナス72984億円。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。マイナス165168億円。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "下表を基に計算した基礎的財政収支、プライマリーバランス、の金額として、最も適切なものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。16918億円です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "公債金収入を除く927252億円から、国債費を除く910334億円を引くと16918億円。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "政策的経費を算出する際、地方交付税交付金等も含める。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "税収だけから歳出と比較するのではなく、その他収入も含める。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "借入額や利払費を含めた別の収支概念と区別する。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-14",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "判断の基準は、一般会計の財政収支で問われた条件です。",
+      "transform_codes": [],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "３７,２７６億円",
+      "error_span": "３７,２７６億円",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "１６,９１８億円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "▲７２,９８４億円",
+      "error_span": "▲７２,９８４億円",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "▲１６５,１６８億円",
+      "error_span": "▲１６５,１６８億円",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-13"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "reading": "エー",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "(",
+      "reading": "、",
+      "meaning": "補足・括弧の区切り"
+    },
+    {
+      "literal": ")",
+      "reading": "、",
+      "meaning": "補足・括弧の区切り"
+    },
+    {
+      "literal": "37,276",
+      "reading": "37276",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "16,918",
+      "reading": "16918",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "72,984",
+      "reading": "72984",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "▲7",
+      "reading": "マイナス7",
+      "meaning": "負の数"
+    },
+    {
+      "literal": "165,168",
+      "reading": "165168",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "▲1",
+      "reading": "マイナス1",
+      "meaning": "負の数"
+    },
+    {
+      "literal": "927,252",
+      "reading": "927252",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "910,334",
+      "reading": "910334",
+      "meaning": "数字の桁区切り"
+    }
+  ]
+}

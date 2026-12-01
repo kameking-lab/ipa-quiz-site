@@ -1,0 +1,357 @@
+{
+  "question_id": "cfp-2026-round2-cfp-risk-q39",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jafp.or.jp/aim/cfp/cfp_exam/files/2026_02_CFP04_q.pdf#page=52",
+    "answer_url": "https://www.jafp.or.jp/aim/cfp/cfp_exam/files/2026_02_CFP04_a.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "(設問C)最上さんが、ハイキング中の滑落事故で負傷したため2026年4月15日から13日間入院し、退院後も医師の治療を受けながら18日間自宅療養をし、その間まったく働くことができなかった。所得補償保険<契約③>から支払われる保険金の額として、正しいものはどれか。なお、最上さんの休業前12ヵ月間の平均月間所得は36万円であるものとし、過去に保険金を受け取ったことはない。また、就業不能期間が1ヵ月に満たない場合または1ヵ月未満の端日数が生じた場合は、1ヵ月を30日として日割り計算により保険金の額を算定するものとする。",
+    "conditions": [
+      "[家族構成]最上さん(52歳):個人事業主\n妻｜(49歳)\n:パートタイマー(最上さんと同居・同一生計)\n長女｜(21歳)\n:大学生(両親と同居・同一生計)",
+      "[最上さんが契約している損害保険の内容]\n<契約①>保険種類:住宅向け火災保険保険契約者=被保険者:最上さん保険期間:2019年7月27日から10年間保険の対象:木造2階建て専用住宅1棟保険価額:2,100万円保険金額:2,100万円",
+      "<契約②>保険種類:自動車保険保険契約者=記名被保険者・車両所有者:最上さん保険期間:2026年2月5日から1年間被保険自動車:自家用小型乗用車保険金額:対人賠償責任保険金額 無制限(1名につき)対物賠償責任保険金額 無制限(1事故につき)人身傷害保険金額 5,000万円(1名につき)一般車両保険金額 200万円ノンフリート等級:15等級特約:ファミリーバイク特約運転者年齢条件特約(21歳以上補償)他車運転危険担保特約(自動付帯)自動車損害賠償責任保険も同じ保険会社と契約している。",
+      "<契約③>保険種類:所得補償保険保険契約者=被保険者:最上さん保険期間:2026年3月5日から1年間保険金額:月額24万円(就業不能期間1ヵ月についての金額)てん補期間:1年間免責期間:7日間"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "192,000円"
+      },
+      {
+        "label_official": "2",
+        "text": "248,000円"
+      },
+      {
+        "label_official": "3",
+        "text": "288,000円"
+      },
+      {
+        "label_official": "4",
+        "text": "372,000円"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "所得補償保険契約3番から支払われる保険金の額として、正しいものはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問39。所得補償保険。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "設問シー、最上さんが、ハイキング中の滑落事故で負傷したため2026年4月15日から13日間入院し、退院後も医師の治療を受けながら18日間自宅療養をし、その間まったく働くことができなかった。所得補償保険契約3番から支払われる保険金の額として、正しいものはどれか。なお、最上さんの休業前12ヵ月間の平均月間所得は36万円であるものとし、過去に保険金を受け取ったことはない。また、就業不能期間が1ヵ月に満たない場合または1ヵ月未満の端日数が生じた場合は、1ヵ月を30日として日割り計算により保険金の額を算定するものとする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "家族構成、最上さん、52歳、個人事業主。妻、49歳。パートタイマー、最上さんと同居・同一生計。長女、21歳。大学生、両親と同居・同一生計。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "最上さんが契約している損害保険の内容。契約1番保険種類、住宅向け火災保険保険契約者イコール被保険者、最上さん保険期間、2019年7月27日から10年間保険の対象、木造2階建て専用住宅1棟保険価額、2100万円保険金額、2100万円。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-5",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "契約2番保険種類、自動車保険保険契約者イコール記名被保険者・車両所有者、最上さん保険期間、2026年2月5日から1年間被保険自動車、自家用小型乗用車保険金額、対人賠償責任保険金額無制限、1名につき、対物賠償責任保険金額無制限、1事故につき、人身傷害保険金額5000万円、1名につき、一般車両保険金額200万円ノンフリート等級、15等級特約、ファミリーバイク特約運転者年齢条件特約、21歳以上補償、他車運転危険担保特約、自動付帯、自動車損害賠償責任保険も同じ保険会社と契約している。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-6",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "契約3番保険種類、所得補償保険保険契約者イコール被保険者、最上さん保険期間、2026年3月5日から1年間保険金額、月額24万円、就業不能期間1ヵ月についての金額、てん補期間、1年間免責期間、7日間。",
+      "transform_codes": [
+        "format",
+        "label",
+        "formula",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。192000円。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。248000円。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。288000円。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-10",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。372000円。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "所得補償保険契約3番から支払われる保険金の額として、正しいものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-12",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。192000円です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "就業不能期間は13足す18イコール31日です。免責7日を除いた24日分について、保険金月額24万円割る30日掛ける24日イコール192000円となります。実際の所得月額36万円を基礎額に置き換えません。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "summary-14",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "判断の基準は、所得補償保険で問われた条件です。",
+      "transform_codes": [],
+      "choice_label": "1"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "192,000円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "248,000円",
+      "error_span": "248,000円",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "288,000円",
+      "error_span": "288,000円",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "372,000円",
+      "error_span": "372,000円",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-13"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "<契約③>",
+      "reading": "契約③",
+      "meaning": "資料や表の名称"
+    },
+    {
+      "literal": "③",
+      "reading": "3番",
+      "meaning": "丸数字の番号"
+    },
+    {
+      "literal": "C",
+      "reading": "シー",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "(",
+      "reading": "、",
+      "meaning": "補足・括弧の区切り"
+    },
+    {
+      "literal": ")",
+      "reading": "、",
+      "meaning": "補足・括弧の区切り"
+    },
+    {
+      "literal": "|",
+      "reading": "、",
+      "meaning": "記号の読み"
+    },
+    {
+      "literal": ":",
+      "reading": "、",
+      "meaning": "記号の読み"
+    },
+    {
+      "literal": "[",
+      "reading": "、",
+      "meaning": "引用・括弧の区切り"
+    },
+    {
+      "literal": "]",
+      "reading": "、",
+      "meaning": "引用・括弧の区切り"
+    },
+    {
+      "literal": "2,100",
+      "reading": "2100",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "<契約①>",
+      "reading": "契約①",
+      "meaning": "資料や表の名称"
+    },
+    {
+      "literal": "①",
+      "reading": "1番",
+      "meaning": "丸数字の番号"
+    },
+    {
+      "literal": "=",
+      "reading": "イコール",
+      "meaning": "演算子または関係記号"
+    },
+    {
+      "literal": "5,000",
+      "reading": "5000",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "<契約②>",
+      "reading": "契約②",
+      "meaning": "資料や表の名称"
+    },
+    {
+      "literal": "②",
+      "reading": "2番",
+      "meaning": "丸数字の番号"
+    },
+    {
+      "literal": "192,000",
+      "reading": "192000",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "248,000",
+      "reading": "248000",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "288,000",
+      "reading": "288000",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "372,000",
+      "reading": "372000",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "+",
+      "reading": "足す",
+      "meaning": "演算子または関係記号"
+    },
+    {
+      "literal": "×",
+      "reading": "掛ける",
+      "meaning": "演算子または関係記号"
+    },
+    {
+      "literal": "÷",
+      "reading": "割る",
+      "meaning": "演算子または関係記号"
+    }
+  ]
+}

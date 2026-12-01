@@ -1,0 +1,249 @@
+{
+  "question_id": "cfp-2026-round2-gakka-q9",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jafp.or.jp/aim/cfp/cfp_exam/files/2026_02_CFP01_q.pdf#page=7",
+    "answer_url": "https://www.jafp.or.jp/aim/cfp/cfp_exam/files/2026_02_CFP01_a.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "（設問Ａ）飯田さんは、ゆうちょ銀行の定期貯金５年物に３００万円を預け入れようと考えている。適用利率が年０.７０％の場合、満期時の税引後の受取額として、正しいものはどれか。なお、計算過程は円未満、解答は１０円未満を切り捨てること。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "３,０８５,１８０円"
+      },
+      {
+        "label_official": "2",
+        "text": "３,０８５,３３０円"
+      },
+      {
+        "label_official": "3",
+        "text": "３,１０６,４８０円"
+      },
+      {
+        "label_official": "4",
+        "text": "３,１０６,６６０円"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "適用利率が年0.70パーセントの場合、満期時の税引後の受取額として、正しいものはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。定期貯金の満期受取額。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "設問エー、飯田さんは、ゆうちょ銀行の定期貯金5年物に300万円を預け入れようと考えている。適用利率が年0.70パーセントの場合、満期時の税引後の受取額として、正しいものはどれか。なお、計算過程は円未満、解答は10円未満を切り捨てること。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。3085180円。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。3085330円。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。3106480円。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。3106660円。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "適用利率が年0.70パーセントの場合、満期時の税引後の受取額として、正しいものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。3085330円です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "半年複利で5年間運用した利子を求め、源泉徴収税額を引いて元金に加える。指定の切捨て後は3085330円。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "所定の複利計算と各税額の切捨てで求めた税引後金額を下回ります。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "税込みの利子に近い。満期の受取額は税額を除いて計算する。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "税引前の元利合計額をそのまま満期受取額としない。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "判断の基準は、定期貯金の満期受取額で問われた条件です。",
+      "transform_codes": [],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "３,０８５,１８０円",
+      "error_span": "３,０８５,１８０円",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "３,０８５,３３０円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-9"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "３,１０６,４８０円",
+      "error_span": "３,１０６,４８０円",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "３,１０６,６６０円",
+      "error_span": "３,１０６,６６０円",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "0%",
+      "reading": "0パーセント",
+      "meaning": "数値の単位"
+    },
+    {
+      "literal": "A",
+      "reading": "エー",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "(",
+      "reading": "、",
+      "meaning": "補足・括弧の区切り"
+    },
+    {
+      "literal": ")",
+      "reading": "、",
+      "meaning": "補足・括弧の区切り"
+    },
+    {
+      "literal": "3,085,180",
+      "reading": "3085180",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "3,085,330",
+      "reading": "3085330",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "3,106,480",
+      "reading": "3106480",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "3,106,660",
+      "reading": "3106660",
+      "meaning": "数字の桁区切り"
+    }
+  ]
+}

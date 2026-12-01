@@ -1,0 +1,320 @@
+{
+  "question_id": "cfp-2026-round2-gakka-q33",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jafp.or.jp/aim/cfp/cfp_exam/files/2026_02_CFP01_q.pdf#page=24",
+    "answer_url": "https://www.jafp.or.jp/aim/cfp/cfp_exam/files/2026_02_CFP01_a.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "(設問B)ポートフォリオGAとGBの運用実績は下表のとおりであった。これらポートフォリオのパフォーマンス評価指標に関する次の記述の空欄(ア)、(イ)にあてはまる数値の組み合わせとして、正しいものはどれか。なお、計算過程および解答は小数点以下第4位を四捨五入すること。",
+    "conditions": [
+      "<ポートフォリオの運用実績>\nリターン｜ベータ(β)｜標準偏差\nポートフォリオGA｜8.8%｜0.85｜9.0%\nポートフォリオGB｜15.0%｜1.25｜13.0%\n市場ポートフォリオ｜10.0%｜1.00｜11.0%\n無リスクレート｜1.5%｜-｜-",
+      "・ ポートフォリオGAのトレイナー尺度は( ア )である。\n・ ポートフォリオGBのジェンセンのαは( イ )である。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "(ア)0.073(イ)0.029"
+      },
+      {
+        "label_official": "2",
+        "text": "(ア)0.073(イ)0.050"
+      },
+      {
+        "label_official": "3",
+        "text": "(ア)0.086(イ)0.029"
+      },
+      {
+        "label_official": "4",
+        "text": "(ア)0.086(イ)0.050"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "ポートフォリオの運用評価について、正しいものはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問33。ポートフォリオの運用評価。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "設問ビー、ポートフォリオジー・エーとジー・ビーの運用実績は下表のとおりであった。これらポートフォリオのパフォーマンス評価指標に関する次の記述の空欄ア、空欄イにあてはまる数値の組み合わせとして、正しいものはどれか。なお、計算過程および解答は小数点以下第4位を四捨五入すること。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ポートフォリオの運用実績。リターン、ベータ、ベータ、標準偏差。ポートフォリオジー・エー、8.8パーセント、0.85、9.0パーセント。ポートフォリオジー・ビー、15.0パーセント、1.25、13.0パーセント。市場ポートフォリオ、10.0パーセント、1.00、11.0パーセント。無リスクレート、1.5パーセント、該当なし、該当なし。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "・ポートフォリオジー・エーのトレイナー尺度は空欄アである。・ポートフォリオジー・ビーのジェンセンのアルファは空欄イである。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。項目ア0.073項目イ0.029。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。項目ア0.073項目イ0.050。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。項目ア0.086項目イ0.029。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。項目ア0.086項目イ0.050。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-9",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ポートフォリオの運用評価について、正しいものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-10",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。項目ア0.086項目イ0.029です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "資産ジーエーのリターン0.088から無リスクレート0.015を引き、ベータ0.85で割ります。第4位を四捨五入して0.086です。資産ジービーは市場リターン0.10から0.015を引いた差を1.25倍し、0.015を足した値が基準です。その基準を実績0.15から引き、第4位を四捨五入すると0.029です。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "項目アは無リスク利子率との差を取るだけでなく、ベータで割る。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "項目アのベータによるリスク調整と、項目イの比較基準の両方を確認する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "項目イの比較対象は市場収益率そのものではなく、ベータで調整した期待収益率。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "トレイナー尺度は超過リターンをベータで割り、ジェンセンのアルファはベータに見合う基準と実績との差を取ります。",
+      "transform_codes": [],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "(ア)0.073(イ)0.029",
+      "error_span": "(ア)0.073(イ)0.029",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "(ア)0.073(イ)0.050",
+      "error_span": "(ア)0.073(イ)0.050",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "(ア)0.086(イ)0.029",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "(ア)0.086(イ)0.050",
+      "error_span": "(ア)0.086(イ)0.050",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-14"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(ア)",
+      "reading": "項目ア",
+      "meaning": "空欄または項目のラベル"
+    },
+    {
+      "literal": "(イ)",
+      "reading": "項目イ",
+      "meaning": "空欄または項目のラベル"
+    },
+    {
+      "literal": "GA",
+      "reading": "ジー・エー",
+      "meaning": "アルファベット表記"
+    },
+    {
+      "literal": "GB",
+      "reading": "ジー・ビー",
+      "meaning": "アルファベット表記"
+    },
+    {
+      "literal": "B",
+      "reading": "ビー",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "(",
+      "reading": "、",
+      "meaning": "補足・括弧の区切り"
+    },
+    {
+      "literal": ")",
+      "reading": "、",
+      "meaning": "補足・括弧の区切り"
+    },
+    {
+      "literal": "8%",
+      "reading": "8パーセント",
+      "meaning": "数値の単位"
+    },
+    {
+      "literal": "0%",
+      "reading": "0パーセント",
+      "meaning": "数値の単位"
+    },
+    {
+      "literal": "5%",
+      "reading": "5パーセント",
+      "meaning": "数値の単位"
+    },
+    {
+      "literal": "<ポートフォリオの運用実績>",
+      "reading": "ポートフォリオの運用実績",
+      "meaning": "資料や表の名称"
+    },
+    {
+      "literal": "-",
+      "reading": "該当なし",
+      "meaning": "表の空欄"
+    },
+    {
+      "literal": "β",
+      "reading": "ベータ",
+      "meaning": "ギリシャ文字または単位"
+    },
+    {
+      "literal": "|",
+      "reading": "、",
+      "meaning": "記号の読み"
+    },
+    {
+      "literal": "( ア )",
+      "reading": "空欄ア",
+      "meaning": "空欄または項目のラベル"
+    },
+    {
+      "literal": "( イ )",
+      "reading": "空欄イ",
+      "meaning": "空欄または項目のラベル"
+    },
+    {
+      "literal": "α",
+      "reading": "アルファ",
+      "meaning": "ギリシャ文字または単位"
+    }
+  ]
+}

@@ -1,0 +1,241 @@
+{
+  "question_id": "cfp-2026-round2-gakka-q41",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jafp.or.jp/aim/cfp/cfp_exam/files/2026_02_CFP01_q.pdf#page=34",
+    "answer_url": "https://www.jafp.or.jp/aim/cfp/cfp_exam/files/2026_02_CFP01_a.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "(設問E)給与所得者である青山さんの2026年における給与所得以外の所得等の明細は下表のとおりである。青山さんの2026年分の確定申告において、給与所得に加算して申告すべき総合課税の対象となる所得金額として、正しいものはどれか。なお、2026年において、青山さんには給与所得と下記以外に申告すべき所得はない。",
+    "conditions": [
+      "外貨建て個人年金保険エー。解約返戻金は一時金で330万円、払込保険料の総額は250万円です。保険料は一時払いで、加入後4年8か月を経過した時点で解約しました。年金の受取方法は5年確定年金を指定していましたが、解約返戻金は一括で受け取りました。外貨建て終身保険ビー。解約返戻金は一時金で200万円、払込保険料の総額は210万円です。保険料は一時払いで、加入後3年6か月を経過した時点で解約しました。外貨建て個人年金保険シー。年金額は100万円、必要経費は60万円です。どちらも保険会社から送付された明細書の額です。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "30万円"
+      },
+      {
+        "label_official": "2",
+        "text": "40万円"
+      },
+      {
+        "label_official": "3",
+        "text": "45万円"
+      },
+      {
+        "label_official": "4",
+        "text": "50万円"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "外貨建て保険の所得区分について、正しいものはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問41。外貨建て保険の所得区分。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "設問イー、給与所得者である青山さんの2026年における給与所得以外の所得等の明細は下表のとおりである。青山さんの2026年分の確定申告において、給与所得に加算して申告すべき総合課税の対象となる所得金額として、正しいものはどれか。なお、2026年において、青山さんには給与所得と下記以外に申告すべき所得はない。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "外貨建て個人年金保険エー。解約返戻金は一時金で330万円、払込保険料の総額は250万円です。保険料は一時払いで、加入後4年8か月を経過した時点で解約しました。年金の受取方法は5年確定年金を指定していましたが、解約返戻金は一括で受け取りました。外貨建て終身保険ビー。解約返戻金は一時金で200万円、払込保険料の総額は210万円です。保険料は一時払いで、加入後3年6か月を経過した時点で解約しました。外貨建て個人年金保険シー。年金額は100万円、必要経費は60万円です。どちらも保険会社から送付された明細書の額です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。30万円。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。40万円。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。45万円。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。50万円。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "外貨建て保険の所得区分について、正しいものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。40万円です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "一時払い年金エーの短期解約に係る利益は源泉分離の扱い。給与に加算するのはシーの年金100万円から必要経費60万円を引いた40万円。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "終身保険の解約損を個人年金シーの雑所得から差し引かない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "解約返戻金と年金による雑所得を分け、総合課税に入るものだけを合計する。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "受取年金の総額から必要経費60万円を控除する。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-14",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "判断の基準は、外貨建て保険の所得区分で問われた条件です。",
+      "transform_codes": [],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "30万円",
+      "error_span": "30万円",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "40万円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "45万円",
+      "error_span": "45万円",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "50万円",
+      "error_span": "50万円",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-13"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "E",
+      "reading": "イー",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "(",
+      "reading": "、",
+      "meaning": "補足・括弧の区切り"
+    },
+    {
+      "literal": ")",
+      "reading": "、",
+      "meaning": "補足・括弧の区切り"
+    },
+    {
+      "literal": "A",
+      "reading": "エー",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "C",
+      "reading": "シー",
+      "meaning": "アルファベットのラベルまたは変数"
+    }
+  ]
+}

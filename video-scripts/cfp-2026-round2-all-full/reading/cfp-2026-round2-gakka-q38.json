@@ -1,0 +1,444 @@
+{
+  "question_id": "cfp-2026-round2-gakka-q38",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jafp.or.jp/aim/cfp/cfp_exam/files/2026_02_CFP01_q.pdf#page=31",
+    "answer_url": "https://www.jafp.or.jp/aim/cfp/cfp_exam/files/2026_02_CFP01_a.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "（設問Ｂ）下表は、山岸さんがＰＺ証券の特定口座（源泉徴収選択口座）で行った米国株式の購入、売却の取引報告書の一部である。下表の空欄（ア）～（ウ）にあてはまる数値の組み合わせとして、正しいものはどれか。",
+    "conditions": [
+      "<購入時>\n銘柄名｜取引の種類｜市場｜取引区分 口座｜約定日｜受渡日\nVT｜外国取引｜2021年｜2021年\n購入｜NYSE｜特定\nCorp.｜(委託)｜6月15日｜6月17日\n数量｜為替レート｜単価約定金額｜諸経費(※)｜受渡金額\n1米ドル=｜38.00米ドル\n500株｜6,000円｜(｜ウ )円\n( ア )円｜( イ )円",
+      "<売却時>\n銘柄名｜取引の種類｜市場｜取引区分 口座｜約定日｜受渡日\nVT｜外国取引｜2026年 2026年\n売却｜NYSE｜特定\nCorp.｜(委託)｜10月13日 10月14日\n数量｜為替レート｜単価約定金額｜諸経費(※)｜受渡金額(税引前)\n1米ドル=｜29.00米ドル\n500株｜11,500円｜2,279,500円\n158.00円 2,291,000円\n譲渡益税(源泉徴収):34,800円",
+      "※諸経費には委託手数料、SEC Fee(売却時のみ)などが含まれる。",
+      "<計算に際しての留意点>\n・ 譲渡益に対する税金は、現地で課税されず、国内で便宜上、20%(所得税15%、住民税5%の合計)相当額が源泉徴収され、特定口座内で損益通算が行われるものとし、確定申告は行わない。また、山岸さんには、2026年初から上記売却までの間において、合算すべき譲渡損益は発生していない。\n・ 金額の計算については、米ドルは計算過程、計算結果とも小数点以下第3位を四捨五入、円は計算過程、計算結果とも円未満を切り捨てること。\n・ 為替手数料およびその他記載のない事項は考慮しないものとする。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "（ア）１１０.５０ （イ）２,０９９,５００ （ウ）２,１０５,５００"
+      },
+      {
+        "label_official": "2",
+        "text": "（ア）１１１.１３ （イ）２,１１１,５００ （ウ）２,１０５,５００"
+      },
+      {
+        "label_official": "3",
+        "text": "（ア）１１１.４２ （イ）２,１１７,０００ （ウ）２,１２３,０００"
+      },
+      {
+        "label_official": "4",
+        "text": "（ア）１１１.４２ （イ）２,１１７,０００ （ウ）２,１１１,０００"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "下表の空欄アから空欄ウにあてはまる数値の組み合わせとして、正しいものはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問38。外貨建て商品の取得レート。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "設問ビー、下表は、山岸さんがピー・ゼット証券の特定口座、源泉徴収選択口座、で行った米国株式の購入、売却の取引報告書の一部である。下表の空欄アから空欄ウにあてはまる数値の組み合わせとして、正しいものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "購入時。銘柄名、取引の種類、市場、取引区分口座、約定日、受渡日。ブイ・ティー、外国取引、2021年、2021年。購入、エヌ・ワイ・エス・イー、特定。Corp。委託、6月15日、6月17日。数量、為替レート、単価約定金額、諸経費、注。受渡金額。1米ドルイコール、38.00米ドル。500株、6000円、空欄ウ円。空欄ア円、空欄イ円。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "売却時。銘柄名、取引の種類、市場、取引区分口座、約定日、受渡日。ブイ・ティー、外国取引、2026年2026年。売却、エヌ・ワイ・エス・イー、特定。Corp。委託、10月13日10月14日。数量、為替レート、単価約定金額、諸経費、注。受渡金額、税引前。1米ドルイコール、29.00米ドル。500株、11500円、2279500円。158.00円2291000円。譲渡益税、源泉徴収、34800円。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-5",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "注。諸経費には委託手数料、エス・イー・シーFee、売却時のみ、などが含まれる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-6",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "計算に際しての留意点。・譲渡益に対する税金は、現地で課税されず、国内で便宜上、20パーセント、所得税15パーセント、住民税5パーセントの合計、相当額が源泉徴収され、特定口座内で損益通算が行われるものとし、確定申告は行わない。また、山岸さんには、2026年初から上記売却までの間において、合算すべき譲渡損益は発生していない。・金額の計算については、米ドルは計算過程、計算結果とも小数点以下第3位を四捨五入、円は計算過程、計算結果とも円未満を切り捨てること。・為替手数料およびその他記載のない事項は考慮しないものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。項目ア110.50項目イ2099500項目ウ2105500。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。項目ア111.13項目イ2111500項目ウ2105500。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。項目ア111.42項目イ2117000項目ウ2123000。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-10",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。項目ア111.42項目イ2117000項目ウ2111000。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "下表の空欄アから空欄ウにあてはまる数値の組み合わせとして、正しいものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-12",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。項目ア110.50項目イ2099500項目ウ2105500です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "源泉徴収34800円を税率20パーセントで割り、売却手取額から譲渡益174000円を差し引く。取得額は2105500円で、手数料を除いた約定金額からレートを求めます。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2105500円から6000円を引くと2099500円であり、約定金額は2111500円になりません。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "税額から逆算した取得額は2123000円となりません。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "購入時の諸経費は円の約定金額に加える。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-17",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "判断の基準は、外貨建て商品の取得レートで問われた条件です。",
+      "transform_codes": [],
+      "choice_label": "1"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "（ア）１１０.５０ （イ）２,０９９,５００ （ウ）２,１０５,５００",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "（ア）１１１.１３ （イ）２,１１１,５００ （ウ）２,１０５,５００",
+      "error_span": "（ア）１１１.１３ （イ）２,１１１,５００ （ウ）２,１０５,５００",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-14"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "（ア）１１１.４２ （イ）２,１１７,０００ （ウ）２,１２３,０００",
+      "error_span": "（ア）１１１.４２ （イ）２,１１７,０００ （ウ）２,１２３,０００",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-15"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "（ア）１１１.４２ （イ）２,１１７,０００ （ウ）２,１１１,０００",
+      "error_span": "（ア）１１１.４２ （イ）２,１１７,０００ （ウ）２,１１１,０００",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-16"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "~",
+      "reading": "から",
+      "meaning": "範囲"
+    },
+    {
+      "literal": "(ア)",
+      "reading": "項目ア",
+      "meaning": "空欄または項目のラベル"
+    },
+    {
+      "literal": "(ウ)",
+      "reading": "項目ウ",
+      "meaning": "空欄または項目のラベル"
+    },
+    {
+      "literal": "PZ",
+      "reading": "ピー・ゼット",
+      "meaning": "アルファベット表記"
+    },
+    {
+      "literal": "B",
+      "reading": "ビー",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "(",
+      "reading": "、",
+      "meaning": "補足・括弧の区切り"
+    },
+    {
+      "literal": ")",
+      "reading": "、",
+      "meaning": "補足・括弧の区切り"
+    },
+    {
+      "literal": "6,000",
+      "reading": "6000",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "( ア )",
+      "reading": "空欄ア",
+      "meaning": "空欄または項目のラベル"
+    },
+    {
+      "literal": "( イ )",
+      "reading": "空欄イ",
+      "meaning": "空欄または項目のラベル"
+    },
+    {
+      "literal": "<購入時>",
+      "reading": "購入時",
+      "meaning": "資料や表の名称"
+    },
+    {
+      "literal": "(|ウ )",
+      "reading": "空欄ウ",
+      "meaning": "空欄または項目のラベル"
+    },
+    {
+      "literal": "VT",
+      "reading": "ブイ・ティー",
+      "meaning": "アルファベット表記"
+    },
+    {
+      "literal": "NYSE",
+      "reading": "エヌ・ワイ・エス・イー",
+      "meaning": "アルファベット表記"
+    },
+    {
+      "literal": "=",
+      "reading": "イコール",
+      "meaning": "演算子または関係記号"
+    },
+    {
+      "literal": "|",
+      "reading": "、",
+      "meaning": "記号の読み"
+    },
+    {
+      "literal": "※",
+      "reading": "注。",
+      "meaning": "記号の読み"
+    },
+    {
+      "literal": "11,500",
+      "reading": "11500",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "2,279,500",
+      "reading": "2279500",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "2,291,000",
+      "reading": "2291000",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "34,800",
+      "reading": "34800",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "<売却時>",
+      "reading": "売却時",
+      "meaning": "資料や表の名称"
+    },
+    {
+      "literal": ":",
+      "reading": "、",
+      "meaning": "記号の読み"
+    },
+    {
+      "literal": "SEC",
+      "reading": "エス・イー・シー",
+      "meaning": "アルファベット表記"
+    },
+    {
+      "literal": "0%",
+      "reading": "0パーセント",
+      "meaning": "数値の単位"
+    },
+    {
+      "literal": "5%",
+      "reading": "5パーセント",
+      "meaning": "数値の単位"
+    },
+    {
+      "literal": "<計算に際しての留意点>",
+      "reading": "計算に際しての留意点",
+      "meaning": "資料や表の名称"
+    },
+    {
+      "literal": "2,099,500",
+      "reading": "2099500",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "2,105,500",
+      "reading": "2105500",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "(イ)",
+      "reading": "項目イ",
+      "meaning": "空欄または項目のラベル"
+    },
+    {
+      "literal": "2,111,500",
+      "reading": "2111500",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "2,117,000",
+      "reading": "2117000",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "2,123,000",
+      "reading": "2123000",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "2,111,000",
+      "reading": "2111000",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "174,000",
+      "reading": "174000",
+      "meaning": "数字の桁区切り"
+    }
+  ]
+}

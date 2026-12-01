@@ -1,0 +1,219 @@
+{
+  "question_id": "cfp-2026-round2-gakka-q30",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jafp.or.jp/aim/cfp/cfp_exam/files/2026_02_CFP01_q.pdf#page=22",
+    "answer_url": "https://www.jafp.or.jp/aim/cfp/cfp_exam/files/2026_02_CFP01_a.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "（設問Ｅ）投資信託のディスクロージャーに関する次の記述のうち、最も不適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "投資信託説明書（交付目論見書）とは、投資家が投資信託を取得する場合に、販売会社があらかじめまたは同時に提供しなくてはならないもので、購入時手数料やファンドの状況等の基本的な事項が記載されている。"
+      },
+      {
+        "label_official": "2",
+        "text": "投資信託説明書（請求目論見書）とは、投資家から請求があった場合に、販売会社が直ちに提供しなくてはならないもので、ファンドの沿革や経理状況等の追加的な詳細情報が記載されている。"
+      },
+      {
+        "label_official": "3",
+        "text": "トータルリターンとは、投資信託の購入時点から現在までの投資期間全体における累積分配金を含む損益金額をいい、販売会社は、原則として、年１回以上、投資家にトータルリターンを通知しなければならない。"
+      },
+      {
+        "label_official": "4",
+        "text": "騰落率とは、ある一定期間の期首と期末でどれだけ価格が変化したかを表すもので、期中に支払われた分配金や手数料、税金を考慮していないため、実際の運用損益とは異なる。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "投資信託のディスクロージャーに関する次の記述のうち、最も不適切なものはどれか。一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問30。投資信託の情報開示。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "設問イー、投資信託のディスクロージャーに関する次の記述のうち、最も不適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。投資信託説明書、交付目論見書、とは、投資家が投資信託を取得する場合に、販売会社があらかじめまたは同時に提供しなくてはならないもので、購入時手数料やファンドの状況等の基本的な事項が記載されている。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。投資信託説明書、請求目論見書、とは、投資家から請求があった場合に、販売会社が直ちに提供しなくてはならないもので、ファンドの沿革や経理状況等の追加的な詳細情報が記載されている。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。トータルリターンとは、投資信託の購入時点から現在までの投資期間全体における累積分配金を含む損益金額をいい、販売会社は、原則として、年1回以上、投資家にトータルリターンを通知しなければならない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。騰落率とは、ある一定期間の期首と期末でどれだけ価格が変化したかを表すもので、期中に支払われた分配金や手数料、税金を考慮していないため、実際の運用損益とは異なる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "投資信託のディスクロージャーに関する次の記述のうち、最も不適切なものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。騰落率とは、ある一定期間の期首と期末でどれだけ価格が変化したかを表すもので、期中に支払われた分配金や手数料、税金を考慮していないため、実際の運用損益とは異なるです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "公表する騰落率では、分配金を再投資したと仮定して計算する場合があります。分配金を考慮しないと一概にはいえない。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "交付目論見書は取得手続の前または同時に交付する。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "請求目論見書には、ファンドの沿革や経理状況のような詳しい情報が載る。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "トータルリターンには累積受取分配金を含めて通知する。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "判断の基準は、投資信託の情報開示で問われた条件です。",
+      "transform_codes": [],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "投資信託説明書（交付目論見書）とは、投資家が投資信託を取得する場合に、販売会社があらかじめまたは同時に提供しなくてはならないもので、購入時手数料やファンドの状況等の基本的な事項が記載されている。",
+      "error_span": "投資信託説明書（交付目論見書）とは、投資家が投資信託を取得する場合に、販売会社があらかじめまたは同時に提供しなくてはならないもので、購入時手数料やファンドの状況等の基本的な事項が記載されている。",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "投資信託説明書（請求目論見書）とは、投資家から請求があった場合に、販売会社が直ちに提供しなくてはならないもので、ファンドの沿革や経理状況等の追加的な詳細情報が記載されている。",
+      "error_span": "投資信託説明書（請求目論見書）とは、投資家から請求があった場合に、販売会社が直ちに提供しなくてはならないもので、ファンドの沿革や経理状況等の追加的な詳細情報が記載されている。",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "トータルリターンとは、投資信託の購入時点から現在までの投資期間全体における累積分配金を含む損益金額をいい、販売会社は、原則として、年１回以上、投資家にトータルリターンを通知しなければならない。",
+      "error_span": "トータルリターンとは、投資信託の購入時点から現在までの投資期間全体における累積分配金を含む損益金額をいい、販売会社は、原則として、年１回以上、投資家にトータルリターンを通知しなければならない。",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "騰落率とは、ある一定期間の期首と期末でどれだけ価格が変化したかを表すもので、期中に支払われた分配金や手数料、税金を考慮していないため、実際の運用損益とは異なる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-9"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "E",
+      "reading": "イー",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "(",
+      "reading": "、",
+      "meaning": "補足・括弧の区切り"
+    },
+    {
+      "literal": ")",
+      "reading": "、",
+      "meaning": "補足・括弧の区切り"
+    }
+  ]
+}

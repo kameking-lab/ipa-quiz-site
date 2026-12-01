@@ -1,0 +1,348 @@
+{
+  "question_id": "cfp-2026-round2-cfp-risk-q7",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jafp.or.jp/aim/cfp/cfp_exam/files/2026_02_CFP04_q.pdf#page=7",
+    "answer_url": "https://www.jafp.or.jp/aim/cfp/cfp_exam/files/2026_02_CFP04_a.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "(設問C)長岡さん(68歳・男性)の2026年分の収入は、下記<資料>のとおりである。長岡さんの2026年分の所得税の雑所得の金額として、正しいものはどれか。なお、必要経費の計算過程については小数点以下第3位を切り上げ、第2位まで算出することとする。また、他に雑所得はないものとする。",
+    "conditions": [
+      "<資料>",
+      "① 老齢厚生年金および老齢基礎年金:170万円② 企業年金:150万円(受取期間10年)企業型確定拠出年金(企業型DC)に基づく年金であり、在職中、長岡さんがマッチング拠出により600万円拠出している。\n③ 個人年金保険(受取期間10年、有期年金):50万円(内訳:基本年金および増額年金合計で50万円、配当0円)長岡さん本人が保険料負担者かつ被保険者であり、年金支給開始当時は65歳であった。\n既払込正味保険料総額:400万円④ 相続した個人年金保険(10年確定年金):45万円長岡さんの父が2020年9月に死亡したことにより年金受給権を相続しており、2020年10月分から長岡さんが年金を受け取っている。\n既払込正味保険料総額:380万円(契約当初より長岡さんの父が全額を負担)年金受給権の相続税評価額:429万円総収入金額算入額(課税部分):1.2万円",
+      "<公的年金等控除額の速算表>公的年金等控除額公的年金等に係る雑所得以外の所得\n納税者区分｜公的年金等の収入金額(A)\nに係る合計所得金額1,000万円 以下\n130万円 以下｜60万円\n130万円 超｜410万円 以下｜(A)×25%+ 27.5万円\n65歳未満の者｜410万円 超｜770万円 以下｜(A)×15%+ 68.5万円\n770万円 超 1,000万円 以下｜(A)× 5%+145.5万円\n1,000万円 超｜195.5万円\n330万円 以下｜110万円\n330万円 超｜410万円 以下｜(A)×25%+ 27.5万円\n65歳以上の者｜410万円 超｜770万円 以下｜(A)×15%+ 68.5万円\n770万円 超 1,000万円 以下｜(A)× 5%+145.5万円\n1,000万円 超｜195.5万円",
+      "<余命年数表(抜粋)>\n年金の支給｜余命年数｜年金の支給｜余命年数\n開始日にお｜開始日にお\n男｜女｜男｜女\nける年齢｜ける年齢\n60歳｜19年｜23年｜66歳｜14年｜18年\n61｜18｜22｜67｜14｜17\n62｜17｜21｜68｜13｜16\n63｜17｜20｜69｜12｜15\n64｜16｜19｜70｜12｜14\n65｜15｜18｜71｜11｜14"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "160.18万円"
+      },
+      {
+        "label_official": "2",
+        "text": "220.18万円"
+      },
+      {
+        "label_official": "3",
+        "text": "222.68万円"
+      },
+      {
+        "label_official": "4",
+        "text": "233.18万円"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "長岡さんの2026年分の所得税の雑所得の金額として、正しいものはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問7。年金の雑所得。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "設問シー、長岡さん、68歳・男性、の2026年分の収入は、下記資料のとおりである。長岡さんの2026年分の所得税の雑所得の金額として、正しいものはどれか。なお、必要経費の計算過程については小数点以下第3位を切り上げ、第2位まで算出することとする。また、他に雑所得はないものとする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "資料。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "1番老齢厚生年金および老齢基礎年金、170万円2番企業年金、150万円、受取期間10年、企業型確定拠出年金、企業型ディー・シー、に基づく年金であり、在職中、長岡さんがマッチング拠出により600万円拠出している。3番個人年金保険、受取期間10年、有期年金、50万円、内訳、基本年金および増額年金合計で50万円、配当0円、長岡さん本人が保険料負担者かつ被保険者であり、年金支給開始当時は65歳であった。既払込正味保険料総額、400万円4番相続した個人年金保険、10年確定年金、45万円長岡さんの父が2020年9月に死亡したことにより年金受給権を相続しており、2020年10月分から長岡さんが年金を受け取っている。既払込正味保険料総額、380万円、契約当初より長岡さんの父が全額を負担、年金受給権の相続税評価額、429万円総収入金額算入額、課税部分、1.2万円。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-5",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "公的年金等控除額の速算表公的年金等控除額公的年金等に係る雑所得以外の所得。納税者区分、公的年金等の収入金額、エー。に係る合計所得金額1000万円以下。130万円以下、60万円。130万円超、410万円以下、エー、掛ける25パーセント足す27.5万円。65歳未満の者、410万円超、770万円以下、エー、掛ける15パーセント足す68.5万円。770万円超1000万円以下、エー、掛ける5パーセント足す145.5万円。1000万円超、195.5万円。330万円以下、110万円。330万円超、410万円以下、エー、掛ける25パーセント足す27.5万円。65歳以上の者、410万円超、770万円以下、エー、掛ける15パーセント足す68.5万円。770万円超1000万円以下、エー、掛ける5パーセント足す145.5万円。1000万円超、195.5万円。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-6",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "余命年数表、抜粋。年金の支給、余命年数、年金の支給、余命年数。開始日にお、開始日にお。男、女、男、女。ける年齢、ける年齢。60歳、19年、23年、66歳、14年、18年。61、18、22、67、14、17。62、17、21、68、13、16。63、17、20、69、12、15。64、16、19、70、12、14。65、15、18、71、11、14。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。160.18万円。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。220.18万円。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。222.68万円。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-10",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。233.18万円。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "長岡さんの2026年分の所得税の雑所得の金額として、正しいものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-12",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。220.18万円です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "公的年金等は170足す150引く110イコール210万円です。個人年金3番は50引く400割る10イコール10万円、相続年金4番は課税収入1.2万円から必要経費1.02万円を引いて0.18万円となり、合計220.18万円です。",
+      "transform_codes": [
+        "label",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary-14",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "判断の基準は、年金の雑所得で問われた条件です。",
+      "transform_codes": [],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "160.18万円",
+      "error_span": "160.18万円",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "220.18万円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "222.68万円",
+      "error_span": "222.68万円",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "233.18万円",
+      "error_span": "233.18万円",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-13"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "<資料>",
+      "reading": "資料",
+      "meaning": "資料や表の名称"
+    },
+    {
+      "literal": "C",
+      "reading": "シー",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "(",
+      "reading": "、",
+      "meaning": "補足・括弧の区切り"
+    },
+    {
+      "literal": ")",
+      "reading": "、",
+      "meaning": "補足・括弧の区切り"
+    },
+    {
+      "literal": "①",
+      "reading": "1番",
+      "meaning": "丸数字の番号"
+    },
+    {
+      "literal": "②",
+      "reading": "2番",
+      "meaning": "丸数字の番号"
+    },
+    {
+      "literal": "③",
+      "reading": "3番",
+      "meaning": "丸数字の番号"
+    },
+    {
+      "literal": "④",
+      "reading": "4番",
+      "meaning": "丸数字の番号"
+    },
+    {
+      "literal": "DC",
+      "reading": "ディー・シー",
+      "meaning": "アルファベット表記"
+    },
+    {
+      "literal": ":",
+      "reading": "、",
+      "meaning": "記号の読み"
+    },
+    {
+      "literal": "1,000",
+      "reading": "1000",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "5%",
+      "reading": "5パーセント",
+      "meaning": "数値の単位"
+    },
+    {
+      "literal": "<公的年金等控除額の速算表>",
+      "reading": "公的年金等控除額の速算表",
+      "meaning": "資料や表の名称"
+    },
+    {
+      "literal": "A",
+      "reading": "エー",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "+",
+      "reading": "足す",
+      "meaning": "演算子または関係記号"
+    },
+    {
+      "literal": "×",
+      "reading": "掛ける",
+      "meaning": "演算子または関係記号"
+    },
+    {
+      "literal": "|",
+      "reading": "、",
+      "meaning": "記号の読み"
+    },
+    {
+      "literal": "<余命年数表(抜粋)>",
+      "reading": "余命年数表(抜粋)",
+      "meaning": "資料や表の名称"
+    },
+    {
+      "literal": "−",
+      "reading": "引く",
+      "meaning": "差を求める演算子"
+    },
+    {
+      "literal": "=",
+      "reading": "イコール",
+      "meaning": "演算子または関係記号"
+    },
+    {
+      "literal": "÷",
+      "reading": "割る",
+      "meaning": "演算子または関係記号"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正答の判断に用いる制度または統計",
+      "source": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1610.htm"
+    },
+    {
+      "claim": "正答の判断に用いる制度または統計",
+      "source": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1620.htm"
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "question_id": "cfp-2026-round2-cfp-risk-q17",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jafp.or.jp/aim/cfp/cfp_exam/files/2026_02_CFP04_q.pdf#page=21",
+    "answer_url": "https://www.jafp.or.jp/aim/cfp/cfp_exam/files/2026_02_CFP04_a.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "(設問B)淳一さんは、生命保険の見直しに際し、かんぽ生命の商品も候補の一つと考え、CFP認定者に相談した。かんぽ生命の特徴に関する次の記述のうち、最も不適切なものはどれか。",
+    "conditions": [
+      "[家族構成]\n氏名｜続柄｜年齢｜備考\n山岸 淳一｜本人｜64歳｜会社員\n山岸 久美子｜妻｜62歳｜専業主婦"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "65歳時に死亡保障に加入するとき、契約日を含めて4年以上経過した別の契約がある場合は、被保険者1人について累計で2,000万円まで加入できる。"
+      },
+      {
+        "label_official": "2",
+        "text": "加入する場合、医師による診査はなく、告知書扱いでの申込みとなる。"
+      },
+      {
+        "label_official": "3",
+        "text": "医療保障を準備する場合、かんぽ生命には病気・ケガだけに備える医療保険商品はないため、医療特約を付加することになる。"
+      },
+      {
+        "label_official": "4",
+        "text": "かんぽ生命の保険契約は、生命保険契約者保護機構による補償の対象となっている。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "かんぽ生命の特徴に関する次の記述のうち、最も不適切なものはどれか。一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。かんぽ生命の契約。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "設問ビー、淳一さんは、生命保険の見直しに際し、かんぽ生命の商品も候補の一つと考え、シーエフピー認定者に相談した。かんぽ生命の特徴に関する次の記述のうち、最も不適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "家族構成。氏名、続柄、年齢、備考。山岸淳一、本人、64歳、会社員。山岸久美子、妻、62歳、専業主婦。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。65歳時に死亡保障に加入するとき、契約日を含めて4年以上経過した別の契約がある場合は、被保険者1人について累計で2000万円まで加入できる。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。加入する場合、医師による診査はなく、告知書扱いでの申込みとなる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。医療保障を準備する場合、かんぽ生命には病気・ケガだけに備える医療保険商品はないため、医療特約を付加することになる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。かんぽ生命の保険契約は、生命保険契約者保護機構による補償の対象となっている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "かんぽ生命の特徴に関する次の記述のうち、最も不適切なものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。65歳時に死亡保障に加入するとき、契約日を含めて4年以上経過した別の契約がある場合は、被保険者1人について累計で2000万円まで加入できるです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "加入後4年以上の契約がある場合の2000万円の取扱いは、満20歳以上満55歳以下などの条件があります。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "医師の診査によらず告知書で申し込む方式です。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "本問の医療保障は死亡保障の基本契約に医療特約を付加して準備します。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "かんぽ生命も生命保険契約者保護機構の会員で、対象契約は補償対象です。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-14",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "かんぽ生命の累計2000万円の取扱いは年齢等の条件付きであり、65歳での新規加入にそのまま適用できません。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "1"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "65歳時に死亡保障に加入するとき、契約日を含めて4年以上経過した別の契約がある場合は、被保険者1人について累計で2,000万円まで加入できる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "加入する場合、医師による診査はなく、告知書扱いでの申込みとなる。",
+      "error_span": "加入する場合、医師による診査はなく、告知書扱いでの申込みとなる。",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "医療保障を準備する場合、かんぽ生命には病気・ケガだけに備える医療保険商品はないため、医療特約を付加することになる。",
+      "error_span": "医療保障を準備する場合、かんぽ生命には病気・ケガだけに備える医療保険商品はないため、医療特約を付加することになる。",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "かんぽ生命の保険契約は、生命保険契約者保護機構による補償の対象となっている。",
+      "error_span": "かんぽ生命の保険契約は、生命保険契約者保護機構による補償の対象となっている。",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-13"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "CFP",
+      "reading": "シーエフピー",
+      "meaning": "略語・用語の読み"
+    },
+    {
+      "literal": "B",
+      "reading": "ビー",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "(",
+      "reading": "、",
+      "meaning": "補足・括弧の区切り"
+    },
+    {
+      "literal": ")",
+      "reading": "、",
+      "meaning": "補足・括弧の区切り"
+    },
+    {
+      "literal": "|",
+      "reading": "、",
+      "meaning": "記号の読み"
+    },
+    {
+      "literal": "[",
+      "reading": "、",
+      "meaning": "引用・括弧の区切り"
+    },
+    {
+      "literal": "]",
+      "reading": "、",
+      "meaning": "引用・括弧の区切り"
+    },
+    {
+      "literal": "2,000",
+      "reading": "2000",
+      "meaning": "数字の桁区切り"
+    }
+  ]
+}

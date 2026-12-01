@@ -1,0 +1,429 @@
+{
+  "question_id": "cfp-2026-round2-cfp-risk-q19",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jafp.or.jp/aim/cfp/cfp_exam/files/2026_02_CFP04_q.pdf#page=24",
+    "answer_url": "https://www.jafp.or.jp/aim/cfp/cfp_exam/files/2026_02_CFP04_a.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "(設問A)現時点で史郎さんが死亡した場合に生命保険会社から支払われる死亡保険金のうち、幸子さんの相続税の課税対象額(非課税金額控除後の金額)として、正しいものはどれか。",
+    "conditions": [
+      "[親族関係図]",
+      "長女 志穂(48歳)孫 文哉(23歳)",
+      "近藤 史郎(73歳)｜夫 弘道(すでに死亡)",
+      "長男 元太(45歳)孫 香織(17歳)妻 幸子(70歳)妻 涼子(43歳)",
+      "孫 文哉(普通養子)",
+      "[状況等]\n・ 史郎さんは現在個人事業主として不動産賃貸業を営んでおり、妻の幸子さんと長女の志穂さんが従業員として働いている。\n・ 志穂さんの夫はすでに死亡し、志穂さんと文哉さんは現在史郎さん夫婦と同居している。\n・ 近藤さん夫婦は孫の文哉さんと養子縁組をしている。\n・ 史郎さんの相続発生時には、法定相続人以外で相続等により財産を取得する者はおらず、すべての相続人は相続放棄をしないものとする。",
+      "[史郎さんの主な資産内容(相続税評価額であり、生命保険契約を除く)]自宅(土地・建物):8,000万円※土地は小規模宅地等の特例適用後賃貸用不動産:20,000万円預貯金:5,000万円有価証券等:3,000万円その他の財産:2,000万円※史郎さんの住所および保有する財産は、日本国内にあるものとする。",
+      "[生命保険契約一覧]保険契約者\n契約｜被保険者｜死亡保険金受取人｜死亡保険金額\n(保険料負担者)\n①｜幸子さん｜1,700万円\n②｜志穂さん｜1,000万円\n③｜史郎さん｜元太さん｜1,000万円\n史郎さん\n④｜文哉さん｜1,000万円\n⑤｜香織さん｜300万円\n⑥｜幸子さん｜幸子さん｜1,000万円",
+      "[少額短期保険契約一覧]保険契約者\n契約｜被保険者｜死亡保険金受取人｜死亡保険金額\n(保険料負担者)\n⑦｜史郎さん｜史郎さん｜幸子さん｜300万円"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "850万円"
+      },
+      {
+        "label_official": "2",
+        "text": "1,200万円"
+      },
+      {
+        "label_official": "3",
+        "text": "1,250万円"
+      },
+      {
+        "label_official": "4",
+        "text": "2,000万円"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "死亡保険金と相続税について、正しいものはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。死亡保険金と相続税。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "設問エー、現時点で史郎さんが死亡した場合に生命保険会社から支払われる死亡保険金のうち、幸子さんの相続税の課税対象額、非課税金額控除後の金額、として、正しいものはどれか。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "親族関係図。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "長女志穂、48歳、孫文哉、23歳。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-5",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "近藤史郎、73歳、夫弘道、すでに死亡。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-6",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "長男元太、45歳、孫香織、17歳、妻幸子、70歳、妻涼子、43歳。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-7",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "孫文哉、普通養子。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-8",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "状況等。・史郎さんは現在個人事業主として不動産賃貸業を営んでおり、妻の幸子さんと長女の志穂さんが従業員として働いている。・志穂さんの夫はすでに死亡し、志穂さんと文哉さんは現在史郎さん夫婦と同居している。・近藤さん夫婦は孫の文哉さんと養子縁組をしている。・史郎さんの相続発生時には、法定相続人以外で相続等により財産を取得する者はおらず、すべての相続人は相続放棄をしないものとする。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-9",
+      "role": "condition",
+      "source_ref": "conditions[6]",
+      "say": "史郎さんの主な資産内容、相続税評価額であり、生命保険契約を除く、自宅、土地・建物、8000万円注。土地は小規模宅地等の特例適用後賃貸用不動産、20000万円預貯金、5000万円有価証券等、3000万円その他の財産、2000万円注。史郎さんの住所および保有する財産は、日本国内にあるものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-10",
+      "role": "condition",
+      "source_ref": "conditions[7]",
+      "say": "生命保険契約一覧、保険契約者。契約、被保険者、死亡保険金受取人、死亡保険金額。保険料負担者。1番、幸子さん、1700万円。2番、志穂さん、1000万円。3番、史郎さん、元太さん、1000万円。史郎さん。4番、文哉さん、1000万円。5番、香織さん、300万円。6番、幸子さん、幸子さん、1000万円。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-11",
+      "role": "condition",
+      "source_ref": "conditions[8]",
+      "say": "少額短期保険契約一覧、保険契約者。契約、被保険者、死亡保険金受取人、死亡保険金額。保険料負担者。7番、史郎さん、史郎さん、幸子さん、300万円。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-12",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。850万円。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-13",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。1200万円。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-14",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。1250万円。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-15",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。2000万円。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-16",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "死亡保険金と相続税について、正しいものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-17",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。1200万円です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-18",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "契約7番も合算した場合、2000引く800イコール1200万円です。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary-19",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "公式正答は2です。",
+      "transform_codes": [],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "850万円",
+      "error_span": "850万円",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-18"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "1,200万円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-18"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "1,250万円",
+      "error_span": "1,250万円",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-18"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "2,000万円",
+      "error_span": "2,000万円",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-18"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "reading": "エー",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "(",
+      "reading": "、",
+      "meaning": "補足・括弧の区切り"
+    },
+    {
+      "literal": ")",
+      "reading": "、",
+      "meaning": "補足・括弧の区切り"
+    },
+    {
+      "literal": "[",
+      "reading": "、",
+      "meaning": "引用・括弧の区切り"
+    },
+    {
+      "literal": "]",
+      "reading": "、",
+      "meaning": "引用・括弧の区切り"
+    },
+    {
+      "literal": "|",
+      "reading": "、",
+      "meaning": "記号の読み"
+    },
+    {
+      "literal": "8,000",
+      "reading": "8000",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "20,000",
+      "reading": "20000",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "5,000",
+      "reading": "5000",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "3,000",
+      "reading": "3000",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "2,000",
+      "reading": "2000",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "※",
+      "reading": "注。",
+      "meaning": "記号の読み"
+    },
+    {
+      "literal": ":",
+      "reading": "、",
+      "meaning": "記号の読み"
+    },
+    {
+      "literal": "1,700",
+      "reading": "1700",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "1,000",
+      "reading": "1000",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "①",
+      "reading": "1番",
+      "meaning": "丸数字の番号"
+    },
+    {
+      "literal": "②",
+      "reading": "2番",
+      "meaning": "丸数字の番号"
+    },
+    {
+      "literal": "③",
+      "reading": "3番",
+      "meaning": "丸数字の番号"
+    },
+    {
+      "literal": "④",
+      "reading": "4番",
+      "meaning": "丸数字の番号"
+    },
+    {
+      "literal": "⑤",
+      "reading": "5番",
+      "meaning": "丸数字の番号"
+    },
+    {
+      "literal": "⑥",
+      "reading": "6番",
+      "meaning": "丸数字の番号"
+    },
+    {
+      "literal": "⑦",
+      "reading": "7番",
+      "meaning": "丸数字の番号"
+    },
+    {
+      "literal": "1,200",
+      "reading": "1200",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "1,250",
+      "reading": "1250",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "−",
+      "reading": "引く",
+      "meaning": "差を求める演算子"
+    },
+    {
+      "literal": "=",
+      "reading": "イコール",
+      "meaning": "演算子または関係記号"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正答の判断に用いる制度または統計",
+      "source": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4114.htm"
+    },
+    {
+      "claim": "正答の判断に用いる制度または統計",
+      "source": "https://laws.e-gov.go.jp/law/325CO0000000071"
+    }
+  ]
+}

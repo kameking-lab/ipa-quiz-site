@@ -1,0 +1,367 @@
+{
+  "question_id": "cfp-2026-round2-gakka-q27",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jafp.or.jp/aim/cfp/cfp_exam/files/2026_02_CFP01_q.pdf#page=20",
+    "answer_url": "https://www.jafp.or.jp/aim/cfp/cfp_exam/files/2026_02_CFP01_a.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "（設問Ｂ）目黒さんは、国内公募追加型株式投資信託ＨＹファンドを＜表１＞の条件により特定口座（源泉徴収選択口座）で購入し、その後＜表２＞のとおり収益分配金を受け取った後、＜表３＞の条件ですべて解約した。目黒さんのＨＹファンドの解約に係る譲渡所得の金額として、正しいものはどれか。なお、目黒さんは、＜表１＞の条件で購入したＨＹファンド以外保有しておらず、追加購入はしていないものとする。",
+    "conditions": [
+      "<表1>購入時の条件\n購入日｜2025年2月20日\n口数(当初1口=1円)｜100万口\n基準価額(1万口当たり)｜10,000円\n購入時手数料率(消費税込み、外枠)｜3.3%",
+      "<表2>収益分配金等の状況(1万口当たり)\n決算日｜収益分配金落ち後の\n収益分配金\n(原則として9月25日)｜基準価額\n2025年9月25日｜500円｜9,700円",
+      "<表3>解約時の条件\n解約日｜2026年3月25日\n口数(当初1口=1円)｜100万口\n基準価額(1万口当たり)｜10,500円\n信託財産留保額｜基準価額に対して1.0%\n解約時手数料｜なし"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "６,５００円"
+      },
+      {
+        "label_official": "2",
+        "text": "２６,５００円"
+      },
+      {
+        "label_official": "3",
+        "text": "３６,５００円"
+      },
+      {
+        "label_official": "4",
+        "text": "６９,５００円"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "目黒さんのエイチ・ワイファンドの解約に係る譲渡所得の金額として、正しいものはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問27。投資信託の解約と譲渡所得。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "設問ビー、目黒さんは、国内公募追加型株式投資信託エイチ・ワイファンドを表1の条件により特定口座、源泉徴収選択口座、で購入し、その後表2のとおり収益分配金を受け取った後、表3の条件ですべて解約した。目黒さんのエイチ・ワイファンドの解約に係る譲渡所得の金額として、正しいものはどれか。なお、目黒さんは、表1の条件で購入したエイチ・ワイファンド以外保有しておらず、追加購入はしていないものとする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "表1購入時の条件。購入日、2025年2月20日。口数、当初1口イコール1円、100万口。基準価額、1万口当たり、10000円。購入時手数料率、消費税込み、外枠、3.3パーセント。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "表2収益分配金等の状況、1万口当たり。決算日、収益分配金落ち後の。収益分配金。原則として9月25日、基準価額。2025年9月25日、500円、9700円。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-5",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "表3解約時の条件。解約日、2026年3月25日。口数、当初1口イコール1円、100万口。基準価額、1万口当たり、10500円。信託財産留保額、基準価額に対して1.0パーセント。解約時手数料、なし。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。6500円。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。26500円。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。36500円。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。69500円。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "目黒さんのエイチ・ワイファンドの解約に係る譲渡所得の金額として、正しいものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-11",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。36500円です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "解約額は10500円掛ける99パーセント掛ける100イコール1039500円。購入額1033000円から元本払戻金30000円を引いた額との差は36500円。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "購入時の手数料と元本払戻金による取得費の修正を考慮する。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "分配落ち後の基準価額との差に基づく元本払戻金を取得費から控除する。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "解約の対価から、修正後の購入金額と留保額を正しく差し引く。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-16",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "判断の基準は、投資信託の解約と譲渡所得で問われた条件です。",
+      "transform_codes": [],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "６,５００円",
+      "error_span": "６,５００円",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "２６,５００円",
+      "error_span": "２６,５００円",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-14"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "３６,５００円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "６９,５００円",
+      "error_span": "６９,５００円",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-15"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "<表1>",
+      "reading": "表1",
+      "meaning": "資料や表の名称"
+    },
+    {
+      "literal": "<表2>",
+      "reading": "表2",
+      "meaning": "資料や表の名称"
+    },
+    {
+      "literal": "<表3>",
+      "reading": "表3",
+      "meaning": "資料や表の名称"
+    },
+    {
+      "literal": "HY",
+      "reading": "エイチ・ワイ",
+      "meaning": "アルファベット表記"
+    },
+    {
+      "literal": "B",
+      "reading": "ビー",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "(",
+      "reading": "、",
+      "meaning": "補足・括弧の区切り"
+    },
+    {
+      "literal": ")",
+      "reading": "、",
+      "meaning": "補足・括弧の区切り"
+    },
+    {
+      "literal": "10,000",
+      "reading": "10000",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "3%",
+      "reading": "3パーセント",
+      "meaning": "数値の単位"
+    },
+    {
+      "literal": "=",
+      "reading": "イコール",
+      "meaning": "演算子または関係記号"
+    },
+    {
+      "literal": "|",
+      "reading": "、",
+      "meaning": "記号の読み"
+    },
+    {
+      "literal": "9,700",
+      "reading": "9700",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "10,500",
+      "reading": "10500",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "0%",
+      "reading": "0パーセント",
+      "meaning": "数値の単位"
+    },
+    {
+      "literal": "6,500",
+      "reading": "6500",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "26,500",
+      "reading": "26500",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "36,500",
+      "reading": "36500",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "69,500",
+      "reading": "69500",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "1,039,500",
+      "reading": "1039500",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "1,033,000",
+      "reading": "1033000",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "30,000",
+      "reading": "30000",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "9%",
+      "reading": "9パーセント",
+      "meaning": "数値の単位"
+    },
+    {
+      "literal": "×",
+      "reading": "掛ける",
+      "meaning": "演算子または関係記号"
+    }
+  ]
+}

@@ -1,0 +1,357 @@
+{
+  "question_id": "cfp-2026-round2-gakka-q26",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jafp.or.jp/aim/cfp/cfp_exam/files/2026_02_CFP01_q.pdf#page=19",
+    "answer_url": "https://www.jafp.or.jp/aim/cfp/cfp_exam/files/2026_02_CFP01_a.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "（設問Ａ）米田さんは、国内公募追加型株式投資信託ＨＸファンドを＜表１＞の条件により特定口座（源泉徴収選択口座）で購入し、その後＜表２＞の条件により同口座で一部売却した。また、＜表３＞のとおり収益分配金を受け取った。この場合に、米田さんが受け取った普通分配金の合計額として、正しいものはどれか。なお、米田さんはこれ以外にＨＸファンドの取引はない。また、税金は考慮しないものとする。",
+    "conditions": [
+      "<表1>当初購入時の条件\n購入日｜2025年3月10日\n口数(当初1口=1円)｜200万口\n基準価額(1万口当たり)｜10,500円\n購入時手数料率(消費税込み、外枠)｜0.44%",
+      "<表2>一部売却時の条件\n売却日｜2026年2月20日\n口数(当初1口=1円)｜100万口\n基準価額(1万口当たり)｜11,500円",
+      "<表3>収益分配金等の状況(1万口当たり)\n決算日｜収益分配金落ち後の\n収益分配金\n(原則として9月10日)｜基準価額\n2025年9月10日｜400円｜10,300円\n2026年9月10日｜700円｜11,000円"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "９０,０００円"
+      },
+      {
+        "label_official": "2",
+        "text": "１１０,０００円"
+      },
+      {
+        "label_official": "3",
+        "text": "１５０,０００円"
+      },
+      {
+        "label_official": "4",
+        "text": "１８０,０００円"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "この場合に、米田さんが受け取った普通分配金の合計額として、正しいものはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問26。投資信託の普通分配金。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "設問エー、米田さんは、国内公募追加型株式投資信託エイチ・エックスファンドを表1の条件により特定口座、源泉徴収選択口座、で購入し、その後表2の条件により同口座で一部売却した。また、表3のとおり収益分配金を受け取った。この場合に、米田さんが受け取った普通分配金の合計額として、正しいものはどれか。なお、米田さんはこれ以外にエイチ・エックスファンドの取引はない。また、税金は考慮しないものとする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "表1当初購入時の条件。購入日、2025年3月10日。口数、当初1口イコール1円、200万口。基準価額、1万口当たり、10500円。購入時手数料率、消費税込み、外枠、0.44パーセント。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "表2一部売却時の条件。売却日、2026年2月20日。口数、当初1口イコール1円、100万口。基準価額、1万口当たり、11500円。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-5",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "表3収益分配金等の状況、1万口当たり。決算日、収益分配金落ち後の。収益分配金。原則として9月10日、基準価額。2025年9月10日、400円、10300円。2026年9月10日、700円、11000円。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。90000円。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。110000円。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。150000円。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。180000円。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この場合に、米田さんが受け取った普通分配金の合計額として、正しいものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-11",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。110000円です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "最初の普通分配金は1万口当たり200円掛ける200イコール40000円。2回目は700円掛ける100イコール70000円で合計110000円。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "最初の分配の一部は普通分配金に該当するため、これを外さない。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "初回の分配の全額を普通分配金とせず、分配落ち後の基準価額と比較する。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "2回目まで当初の200万口を保有したとして計算しない。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-16",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "判断の基準は、投資信託の普通分配金で問われた条件です。",
+      "transform_codes": [],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "９０,０００円",
+      "error_span": "９０,０００円",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "１１０,０００円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "１５０,０００円",
+      "error_span": "１５０,０００円",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-14"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "１８０,０００円",
+      "error_span": "１８０,０００円",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-15"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "<表1>",
+      "reading": "表1",
+      "meaning": "資料や表の名称"
+    },
+    {
+      "literal": "<表2>",
+      "reading": "表2",
+      "meaning": "資料や表の名称"
+    },
+    {
+      "literal": "<表3>",
+      "reading": "表3",
+      "meaning": "資料や表の名称"
+    },
+    {
+      "literal": "HX",
+      "reading": "エイチ・エックス",
+      "meaning": "アルファベット表記"
+    },
+    {
+      "literal": "A",
+      "reading": "エー",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "(",
+      "reading": "、",
+      "meaning": "補足・括弧の区切り"
+    },
+    {
+      "literal": ")",
+      "reading": "、",
+      "meaning": "補足・括弧の区切り"
+    },
+    {
+      "literal": "10,500",
+      "reading": "10500",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "4%",
+      "reading": "4パーセント",
+      "meaning": "数値の単位"
+    },
+    {
+      "literal": "=",
+      "reading": "イコール",
+      "meaning": "演算子または関係記号"
+    },
+    {
+      "literal": "|",
+      "reading": "、",
+      "meaning": "記号の読み"
+    },
+    {
+      "literal": "11,500",
+      "reading": "11500",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "10,300",
+      "reading": "10300",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "11,000",
+      "reading": "11000",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "90,000",
+      "reading": "90000",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "110,000",
+      "reading": "110000",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "150,000",
+      "reading": "150000",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "180,000",
+      "reading": "180000",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "40,000",
+      "reading": "40000",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "70,000",
+      "reading": "70000",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "×",
+      "reading": "掛ける",
+      "meaning": "演算子または関係記号"
+    }
+  ]
+}

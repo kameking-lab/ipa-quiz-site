@@ -1,0 +1,361 @@
+{
+  "question_id": "cfp-2026-round2-cfp-risk-q18",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jafp.or.jp/aim/cfp/cfp_exam/files/2026_02_CFP04_q.pdf#page=22",
+    "answer_url": "https://www.jafp.or.jp/aim/cfp/cfp_exam/files/2026_02_CFP04_a.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "(設問C)淳一さんは老後の医療の備えとして少額短期保険も検討しており、CFP認定者に相談した。少額短期保険業制度に関する<資料>の空欄(ア)~(ウ)にあてはまる語句の組み合わせとして、正しいものはどれか。",
+    "conditions": [
+      "[家族構成]\n氏名｜続柄｜年齢｜備考\n山岸 淳一｜本人｜64歳｜会社員\n山岸 久美子｜妻｜62歳｜専業主婦",
+      "<資料>",
+      "○保険期間の上限\n区分｜保険期間の上限\n第一分野商品｜1年\n第二分野商品｜2年\n第三分野商品｜( ア )",
+      "○保険金額の上限(1被保険者当たり)\n区分｜保険金額の上限\n疾病による死亡・重度障害｜300万円\n疾病・傷害による入院給付金等｜( イ )\n傷害による死亡｜300万円\n調整規定付傷害死亡｜600万円\n傷害を原因とする特定重度障害｜600万円\n損害保険｜1,000万円\n低発生率保険｜1,000万円\n※1人の被保険者につき加入できる保険金額の限度額は、低発生率保険を除いて( ウ )である。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "(ア)1年(イ)80万円(ウ)1,000万円"
+      },
+      {
+        "label_official": "2",
+        "text": "(ア)1年(イ)100万円(ウ)1,300万円"
+      },
+      {
+        "label_official": "3",
+        "text": "(ア)2年(イ)100万円(ウ)1,000万円"
+      },
+      {
+        "label_official": "4",
+        "text": "(ア)2年(イ)80万円(ウ)1,300万円"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "少額短期保険業制度に関する資料の空欄アから空欄ウにあてはまる語句の組み合わせとして、正しいものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。少額短期保険。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "設問シー、淳一さんは老後の医療の備えとして少額短期保険も検討しており、シーエフピー認定者に相談した。少額短期保険業制度に関する資料の空欄アから空欄ウにあてはまる語句の組み合わせとして、正しいものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "家族構成。氏名、続柄、年齢、備考。山岸淳一、本人、64歳、会社員。山岸久美子、妻、62歳、専業主婦。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "資料。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-5",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "白丸保険期間の上限。区分、保険期間の上限。第一分野商品、1年。第二分野商品、2年。第三分野商品、空欄ア。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-6",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "白丸保険金額の上限、1被保険者当たり。区分、保険金額の上限。疾病による死亡・重度障害、300万円。疾病・傷害による入院給付金等、空欄イ。傷害による死亡、300万円。調整規定付傷害死亡、600万円。傷害を原因とする特定重度障害、600万円。損害保険、1000万円。低発生率保険、1000万円。注。1人の被保険者につき加入できる保険金額の限度額は、低発生率保険を除いて空欄ウである。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。項目ア1年項目イ80万円項目ウ1000万円。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。項目ア1年項目イ100万円項目ウ1300万円。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。項目ア2年項目イ100万円項目ウ1000万円。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-10",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。項目ア2年項目イ80万円項目ウ1300万円。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "少額短期保険業制度に関する資料の空欄アから空欄ウにあてはまる語句の組み合わせとして、正しいものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-12",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。項目ア1年項目イ80万円項目ウ1000万円です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1年・80万円・1000万円の3条件が一致します。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "医療保障の上限と総額上限が異なります。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "第三分野の保険期間は2年ではなく1年、医療保障は80万円です。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "医療保障80万円は合っていますが、期間と総額上限が違います。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-17",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "第三分野商品の保険期間は1年、疾病・傷害による入院給付金等は80万円、低発生率保険を除く1被保険者の総額は1000万円が上限です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "1"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "(ア)1年(イ)80万円(ウ)1,000万円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "(ア)1年(イ)100万円(ウ)1,300万円",
+      "error_span": "(ア)1年(イ)100万円(ウ)1,300万円",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-14"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "(ア)2年(イ)100万円(ウ)1,000万円",
+      "error_span": "(ア)2年(イ)100万円(ウ)1,000万円",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-15"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "(ア)2年(イ)80万円(ウ)1,300万円",
+      "error_span": "(ア)2年(イ)80万円(ウ)1,300万円",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-16"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "~",
+      "reading": "から",
+      "meaning": "範囲"
+    },
+    {
+      "literal": "(ア)",
+      "reading": "項目ア",
+      "meaning": "空欄または項目のラベル"
+    },
+    {
+      "literal": "(ウ)",
+      "reading": "項目ウ",
+      "meaning": "空欄または項目のラベル"
+    },
+    {
+      "literal": "<資料>",
+      "reading": "資料",
+      "meaning": "資料や表の名称"
+    },
+    {
+      "literal": "CFP",
+      "reading": "シーエフピー",
+      "meaning": "略語・用語の読み"
+    },
+    {
+      "literal": "C",
+      "reading": "シー",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "(",
+      "reading": "、",
+      "meaning": "補足・括弧の区切り"
+    },
+    {
+      "literal": ")",
+      "reading": "、",
+      "meaning": "補足・括弧の区切り"
+    },
+    {
+      "literal": "|",
+      "reading": "、",
+      "meaning": "記号の読み"
+    },
+    {
+      "literal": "[",
+      "reading": "、",
+      "meaning": "引用・括弧の区切り"
+    },
+    {
+      "literal": "]",
+      "reading": "、",
+      "meaning": "引用・括弧の区切り"
+    },
+    {
+      "literal": "( ア )",
+      "reading": "空欄ア",
+      "meaning": "空欄または項目のラベル"
+    },
+    {
+      "literal": "○",
+      "reading": "白丸",
+      "meaning": "記号の読み"
+    },
+    {
+      "literal": "1,000",
+      "reading": "1000",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "( イ )",
+      "reading": "空欄イ",
+      "meaning": "空欄または項目のラベル"
+    },
+    {
+      "literal": "( ウ )",
+      "reading": "空欄ウ",
+      "meaning": "空欄または項目のラベル"
+    },
+    {
+      "literal": "※",
+      "reading": "注。",
+      "meaning": "記号の読み"
+    },
+    {
+      "literal": "(イ)",
+      "reading": "項目イ",
+      "meaning": "空欄または項目のラベル"
+    },
+    {
+      "literal": "1,300",
+      "reading": "1300",
+      "meaning": "数字の桁区切り"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正答の判断に用いる制度または統計",
+      "source": "https://www.fsa.go.jp/ordinary/syougaku/index.html"
+    }
+  ]
+}

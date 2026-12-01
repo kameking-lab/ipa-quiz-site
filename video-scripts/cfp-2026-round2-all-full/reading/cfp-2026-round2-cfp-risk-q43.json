@@ -1,0 +1,266 @@
+{
+  "question_id": "cfp-2026-round2-cfp-risk-q43",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jafp.or.jp/aim/cfp/cfp_exam/files/2026_02_CFP04_q.pdf#page=54",
+    "answer_url": "https://www.jafp.or.jp/aim/cfp/cfp_exam/files/2026_02_CFP04_a.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "(設問D)SY社は、新たに自家用小型貨物車を1台購入する予定である。自動車保険のフリート契約に関する次の記述のうち、最も不適切なものはどれか。なお、SY社が所有する車両はすべて損害保険会社が扱う自動車保険に加入するものとする。",
+    "conditions": [
+      "[SY社の概要]事業内容:精密機械器具製造業資本金:5,000万円従業員数:120名(うち、パートタイマー・アルバイト70名)所有建物:製造工場(鉄骨サイディング造平屋建て 8,000m2)本社ビル(鉄筋コンクリート造3階建て 800m2)所有車両:9台(自家用普通乗用車1台、自家用小型貨物車8台)"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "フリート契約では、所有権留保条項付売買契約により購入し、かつ自ら使用する車両は、契約台数に含める。"
+      },
+      {
+        "label_official": "2",
+        "text": "フリート契約では、所有・使用する車両1台ごとの事故歴により、それぞれの車両に保険料の割増引が決定される。"
+      },
+      {
+        "label_official": "3",
+        "text": "フリート契約に全車両一括付保特約を付帯した場合、増車、減車による追加・返還保険料は、日割りにより計算される。"
+      },
+      {
+        "label_official": "4",
+        "text": "フリート契約に全車両一括付保特約を付帯した場合、保険料を分割払いにしても割増保険料が加算されない。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "自動車保険のフリート契約に関する次の記述のうち、最も不適切なものはどれか。一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問43。フリート契約。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "設問ディー、エス・ワイ社は、新たに自家用小型貨物車を1台購入する予定である。自動車保険のフリート契約に関する次の記述のうち、最も不適切なものはどれか。なお、エス・ワイ社が所有する車両はすべて損害保険会社が扱う自動車保険に加入するものとする。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エス・ワイ社の概要、事業内容、精密機械器具製造業資本金、5000万円従業員数、120名、うち、パートタイマー・アルバイト70名、所有建物、製造工場、鉄骨サイディング造平屋建て8000メートル2、本社ビル、鉄筋コンクリート造3階建て800メートル2、所有車両、9台、自家用普通乗用車1台、自家用小型貨物車8台。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。フリート契約では、所有権留保条項付売買契約により購入し、かつ自ら使用する車両は、契約台数に含める。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。フリート契約では、所有・使用する車両1台ごとの事故歴により、それぞれの車両に保険料の割増引が決定される。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。フリート契約に全車両一括付保特約を付帯した場合、増車、減車による追加・返還保険料は、日割りにより計算される。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。フリート契約に全車両一括付保特約を付帯した場合、保険料を分割払いにしても割増保険料が加算されない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "自動車保険のフリート契約に関する次の記述のうち、最も不適切なものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。フリート契約では、所有・使用する車両1台ごとの事故歴により、それぞれの車両に保険料の割増引が決定されるです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "契約者全体で扱う制度であり、ノンフリート等級のように車両単位で割増引を決めません。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "所有権留保付きで購入して自ら使用する車両も台数に含めます。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "全車両一括付保特約では、増減車の保険料を日割り精算します。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "この特約では分割払いによる割増保険料を加算しません。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-14",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "フリート契約では、個々の車両の事故歴ごとではなく、契約者全体の損害率等に基づいて割増引を決めます。",
+      "transform_codes": [],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "フリート契約では、所有権留保条項付売買契約により購入し、かつ自ら使用する車両は、契約台数に含める。",
+      "error_span": "フリート契約では、所有権留保条項付売買契約により購入し、かつ自ら使用する車両は、契約台数に含める。",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "フリート契約では、所有・使用する車両1台ごとの事故歴により、それぞれの車両に保険料の割増引が決定される。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "フリート契約に全車両一括付保特約を付帯した場合、増車、減車による追加・返還保険料は、日割りにより計算される。",
+      "error_span": "フリート契約に全車両一括付保特約を付帯した場合、増車、減車による追加・返還保険料は、日割りにより計算される。",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "フリート契約に全車両一括付保特約を付帯した場合、保険料を分割払いにしても割増保険料が加算されない。",
+      "error_span": "フリート契約に全車両一括付保特約を付帯した場合、保険料を分割払いにしても割増保険料が加算されない。",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-13"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "SY",
+      "reading": "エス・ワイ",
+      "meaning": "アルファベット表記"
+    },
+    {
+      "literal": "D",
+      "reading": "ディー",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "(",
+      "reading": "、",
+      "meaning": "補足・括弧の区切り"
+    },
+    {
+      "literal": ")",
+      "reading": "、",
+      "meaning": "補足・括弧の区切り"
+    },
+    {
+      "literal": "5,000",
+      "reading": "5000",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "8,000",
+      "reading": "8000",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "0m",
+      "reading": "0メートル",
+      "meaning": "数値の単位"
+    },
+    {
+      "literal": ":",
+      "reading": "、",
+      "meaning": "記号の読み"
+    },
+    {
+      "literal": "[",
+      "reading": "、",
+      "meaning": "引用・括弧の区切り"
+    },
+    {
+      "literal": "]",
+      "reading": "、",
+      "meaning": "引用・括弧の区切り"
+    }
+  ]
+}

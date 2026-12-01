@@ -1,0 +1,277 @@
+{
+  "question_id": "cfp-2026-round2-gakka-q2",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jafp.or.jp/aim/cfp/cfp_exam/files/2026_02_CFP01_q.pdf#page=2",
+    "answer_url": "https://www.jafp.or.jp/aim/cfp/cfp_exam/files/2026_02_CFP01_a.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "（設問Ｂ）日本銀行の全国企業短期経済観測調査（日銀短観）で使用されている「ＤＩ（ディフュージョン・インデックス）」は、各判断項目について３つの選択肢を用意し、選択肢ごとの回答社数を集計して求められている。業況判断についての回答結果が以下のとおりである場合、業況判断ＤＩの値として、正しいものはどれか。",
+    "conditions": [
+      "業況判断の回答社数と構成百分比です。良いは2790社、31パーセント。さほど良くないは4410社、49パーセント。悪いは1800社、20パーセント。合計は9000社、100パーセントです。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "▲３８％ポイント"
+      },
+      {
+        "label_official": "2",
+        "text": "１１％ポイント"
+      },
+      {
+        "label_official": "3",
+        "text": "３１％ポイント"
+      },
+      {
+        "label_official": "4",
+        "text": "５５％ポイント"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "業況判断についての回答結果が以下のとおりである場合、業況判断ディー・アイの値として、正しいものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。日銀短観の業況判断。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "設問ビー、日本銀行の全国企業短期経済観測調査、日銀短観、で使用されている、ディー・アイ、ディフュージョン・インデックス、は、各判断項目について3つの選択肢を用意し、選択肢ごとの回答社数を集計して求められている。業況判断についての回答結果が以下のとおりである場合、業況判断ディー・アイの値として、正しいものはどれか。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "業況判断の回答社数と構成百分比です。良いは2790社、31パーセント。さほど良くないは4410社、49パーセント。悪いは1800社、20パーセント。合計は9000社、100パーセントです。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。マイナス38パーセントポイント。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。11パーセントポイント。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。31パーセントポイント。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。55パーセントポイント。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "業況判断についての回答結果が以下のとおりである場合、業況判断ディー・アイの値として、正しいものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。11パーセントポイントです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "良い、31パーセントから、悪い、20パーセントを引いた差は11パーセントポイント。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "中立回答の構成比を差し引かない。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "31パーセントは、良い、の構成比で、差引き前の値。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "三つの区分を平均・加算する計算ではありません。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-14",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "判断の基準は、日銀短観の業況判断で問われた条件です。",
+      "transform_codes": [],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "▲３８％ポイント",
+      "error_span": "▲３８％ポイント",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "１１％ポイント",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "３１％ポイント",
+      "error_span": "３１％ポイント",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "５５％ポイント",
+      "error_span": "５５％ポイント",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-13"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "DI",
+      "reading": "ディー・アイ",
+      "meaning": "アルファベット表記"
+    },
+    {
+      "literal": "B",
+      "reading": "ビー",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "「",
+      "reading": "、",
+      "meaning": "引用・括弧の区切り"
+    },
+    {
+      "literal": "」",
+      "reading": "、",
+      "meaning": "引用・括弧の区切り"
+    },
+    {
+      "literal": "(",
+      "reading": "、",
+      "meaning": "補足・括弧の区切り"
+    },
+    {
+      "literal": ")",
+      "reading": "、",
+      "meaning": "補足・括弧の区切り"
+    },
+    {
+      "literal": "▲3",
+      "reading": "マイナス3",
+      "meaning": "負の数"
+    },
+    {
+      "literal": "8%",
+      "reading": "8パーセント",
+      "meaning": "数値の単位"
+    },
+    {
+      "literal": "1%",
+      "reading": "1パーセント",
+      "meaning": "数値の単位"
+    },
+    {
+      "literal": "5%",
+      "reading": "5パーセント",
+      "meaning": "数値の単位"
+    },
+    {
+      "literal": "0%",
+      "reading": "0パーセント",
+      "meaning": "数値の単位"
+    }
+  ]
+}

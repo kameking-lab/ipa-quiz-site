@@ -1,0 +1,246 @@
+{
+  "question_id": "cfp-2026-round2-gakka-q3",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jafp.or.jp/aim/cfp/cfp_exam/files/2026_02_CFP01_q.pdf#page=2",
+    "answer_url": "https://www.jafp.or.jp/aim/cfp/cfp_exam/files/2026_02_CFP01_a.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "（設問Ｃ）財Ａおよび財Ｂの２つの財のみから構成される経済において、財の価格と数量が下表のように推移した。基準時の物価指数を１００とした場合、パーシェ式により計算した比較時の物価指数として、正しいものはどれか。なお、解答は小数点以下第２位を四捨五入すること。",
+    "conditions": [
+      "財エーの基準時の価格は1500円で数量は20、比較時の価格は2000円で数量は25です。財ビーの基準時の価格は1000円で数量は60、比較時の価格は800円で数量は50です。",
+      "パーシェ式の物価指数では、分子に、各財について比較時の価格と比較時の数量を掛けた値の総合計を置きます。分母に、各財について基準時の価格と比較時の数量を掛けた値の総合計を置きます。この分数に基準時の物価指数を掛けたものが比較時の物価指数です。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "９７.８"
+      },
+      {
+        "label_official": "2",
+        "text": "１００.０"
+      },
+      {
+        "label_official": "3",
+        "text": "１００.６"
+      },
+      {
+        "label_official": "4",
+        "text": "１０２.９"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "基準時の物価指数を100とした場合、パーシェ式により計算した比較時の物価指数として、正しいものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。物価指数。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "設問シー、財エーおよび財ビーの2つの財のみから構成される経済において、財の価格と数量が下表のように推移した。基準時の物価指数を100とした場合、パーシェ式により計算した比較時の物価指数として、正しいものはどれか。なお、解答は小数点以下第2位を四捨五入すること。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "財エーの基準時の価格は1500円で数量は20、比較時の価格は2000円で数量は25です。財ビーの基準時の価格は1000円で数量は60、比較時の価格は800円で数量は50です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "パーシェ式の物価指数では、分子に、各財について比較時の価格と比較時の数量を掛けた値の総合計を置きます。分母に、各財について基準時の価格と比較時の数量を掛けた値の総合計を置きます。この分数に基準時の物価指数を掛けたものが比較時の物価指数です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。97.8。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。100.0。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。100.6。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。102.9。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-9",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "基準時の物価指数を100とした場合、パーシェ式により計算した比較時の物価指数として、正しいものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-10",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。102.9です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "分子は比較時の価格と数量を使い、2000掛ける25と800掛ける50を足して90000です。分母は基準時の価格と比較時の数量を使い、1500掛ける25と1000掛ける50を足して87500です。分子を分母で割って100を掛け、小数点以下第2位を四捨五入すると102.9になります。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "基準時の数量を重みにすると、指定されたパーシェ式と異なります。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "価格の上下を単純に相殺せず、比較時の数量で重み付けする。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "価格と数量を財ごとに乗じて合算してから比を求めます。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "パーシェ式では、価格だけが基準時と比較時で異なり、数量は両方とも比較時です。",
+      "transform_codes": [],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "９７.８",
+      "error_span": "９７.８",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "１００.０",
+      "error_span": "１００.０",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "１００.６",
+      "error_span": "１００.６",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-14"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "１０２.９",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "C",
+      "reading": "シー",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "A",
+      "reading": "エー",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "B",
+      "reading": "ビー",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "(",
+      "reading": "、",
+      "meaning": "補足・括弧の区切り"
+    },
+    {
+      "literal": ")",
+      "reading": "、",
+      "meaning": "補足・括弧の区切り"
+    }
+  ]
+}

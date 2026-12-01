@@ -1,0 +1,284 @@
+{
+  "question_id": "cfp-2026-round2-cfp-risk-q5",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jafp.or.jp/aim/cfp/cfp_exam/files/2026_02_CFP04_q.pdf#page=5",
+    "answer_url": "https://www.jafp.or.jp/aim/cfp/cfp_exam/files/2026_02_CFP04_a.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "(設問A)鶴見さんが、(1)2026年中に支払った医療費等、(2)2026年中に受け取った給付金等は、下記<資料>のとおりである。鶴見さんの2026年分の所得税の医療費控除の金額として、正しいものはどれか。なお、鶴見さんの2026年分の総所得金額等は600万円であり、セルフメディケーション税制については考慮しないものとする。",
+    "conditions": [
+      "<資料>",
+      "(1)2026年中に支払った医療費等\n治療等を受けた人｜内容｜支払金額｜備考\n病気の治療に係る入院治療等の費用｜38万円 (注1)\n(うち差額ベッド代)｜(10万円) (注2)\n①｜鶴見さんの妻\n(うち医師への謝礼品購入費用)｜(3万円)\n(うち治療等を受けるための通院費用)｜(2万円) (注3)\n人間ドック費用｜4.5万円\n②｜鶴見さん本人\n人間ドック費用とは別に支払った費用｜3万円 (注4)\n薬局で購入した病気予防のためのビタミ\n③｜鶴見さん本人｜0.5万円\nン剤、マスクの費用\n④｜鶴見さんの長男｜ケガの治療費｜4万円｜(注5)\n(注1)鶴見さんの妻は、鶴見さんと生計を一にしている。\n(注2)鶴見さんの妻の希望により個室に入院した。\n(注3)電車、バスなどの公共交通機関での移動が困難なため利用したタクシー代。\n(注4)人間ドックの結果、重大な疾病が発見され、その治療費として支払った費用。\n(注5)鶴見さんの長男は、鶴見さんと生計を一にしているが、大学進学のため別居している。",
+      "(2)2026年中に受け取った給付金等生命保険からの入院給付金等:23万円(上記(1)①の鶴見さんの妻の治療費に係るもの)"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "0円"
+      },
+      {
+        "label_official": "2",
+        "text": "1.5万円"
+      },
+      {
+        "label_official": "3",
+        "text": "3.5万円"
+      },
+      {
+        "label_official": "4",
+        "text": "4.0万円"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "鶴見さんの2026年分の所得税の医療費控除の金額として、正しいものはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。医療費控除。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "設問エー、鶴見さんが、1、2026年中に支払った医療費等、2、2026年中に受け取った給付金等は、下記資料のとおりである。鶴見さんの2026年分の所得税の医療費控除の金額として、正しいものはどれか。なお、鶴見さんの2026年分の総所得金額等は600万円であり、セルフメディケーション税制については考慮しないものとする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "資料。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "2026年中に支払った医療費等。1番、鶴見さんの妻。病気の入院治療等に38万円。そのうち差額ベッド代10万円、医師への謝礼品購入費用3万円、治療等を受けるための通院費用2万円です。妻は鶴見さんと生計を一にしています。個室は妻の希望で、通院費用は電車やバスなどでの移動が困難なため利用したタクシー代です。2番、鶴見さん本人。人間ドックに4.5万円。人間ドックで重大な疾病が発見され、その治療費として別に3万円を支払いました。3番、本人が薬局で購入した病気予防のためのビタミン剤とマスクに0.5万円。4番、長男のけがの治療費に4万円。長男は生計を一にしていますが、大学進学のため別居しています。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-5",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "2、2026年中に受け取った給付金等生命保険からの入院給付金等、23万円、上記、1、1番の鶴見さんの妻の治療費に係るもの。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。0円。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。1.5万円。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。3.5万円。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。4.0万円。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "鶴見さんの2026年分の所得税の医療費控除の金額として、正しいものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-11",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。3.5万円です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "妻の対象医療費は38引く10引く3イコール25万円で、対応する給付金23万円を差し引くと2万円です。治療につながった人間ドック4.5万円、治療費3万円、長男の治療費4万円を加え、10万円を引くと3.5万円です。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "判断の基準は、医療費控除で問われた条件です。",
+      "transform_codes": [],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "0円",
+      "error_span": "0円",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "1.5万円",
+      "error_span": "1.5万円",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "3.5万円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "4.0万円",
+      "error_span": "4.0万円",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "<資料>",
+      "reading": "資料",
+      "meaning": "資料や表の名称"
+    },
+    {
+      "literal": "A",
+      "reading": "エー",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "(",
+      "reading": "、",
+      "meaning": "補足・括弧の区切り"
+    },
+    {
+      "literal": ")",
+      "reading": "、",
+      "meaning": "補足・括弧の区切り"
+    },
+    {
+      "literal": "①",
+      "reading": "1番",
+      "meaning": "丸数字の番号"
+    },
+    {
+      "literal": "②",
+      "reading": "2番",
+      "meaning": "丸数字の番号"
+    },
+    {
+      "literal": "③",
+      "reading": "3番",
+      "meaning": "丸数字の番号"
+    },
+    {
+      "literal": "④",
+      "reading": "4番",
+      "meaning": "丸数字の番号"
+    },
+    {
+      "literal": "|",
+      "reading": "、",
+      "meaning": "記号の読み"
+    },
+    {
+      "literal": ":",
+      "reading": "、",
+      "meaning": "記号の読み"
+    },
+    {
+      "literal": "−",
+      "reading": "引く",
+      "meaning": "差を求める演算子"
+    },
+    {
+      "literal": "=",
+      "reading": "イコール",
+      "meaning": "演算子または関係記号"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正答の判断に用いる制度または統計",
+      "source": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1120.htm"
+    }
+  ]
+}
