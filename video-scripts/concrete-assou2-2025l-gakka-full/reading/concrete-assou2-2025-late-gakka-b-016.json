@@ -133,7 +133,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。50パーセントです。",
+      "say": "正解はロ。水セメント比は50パーセントです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -145,7 +145,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "水175キログラムをセメント350キログラムで割ると0.5です。百分率で50パーセントになります。",
+      "say": "ロの50パーセントは、水の質量をセメントの質量で割った割合です。条件は、コンクリート1立方メートルに、水175キロ、セメント350キロです。175は350の半分です。半分を百分率に直すと、50パーセントになります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -156,7 +156,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "水セメント比の分子は水の質量、分母はセメントの質量です。",
+      "say": "水セメント比は、水を分子にして、セメントで割ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -217,6 +217,39 @@
       "literal": "%",
       "meaning": "百分率の単位",
       "reading": "パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "calc",
+      "title": "水セメント比を求める",
+      "rows": [
+        [
+          "質量の比",
+          "175 ÷ 350 ＝ 0.5"
+        ],
+        [
+          "百分率",
+          "0.5 × 100 ＝ 50%"
+        ]
+      ],
+      "caption": "質量どうしの比を百分率にする",
+      "pinned_numbers": [
+        [
+          "コンクリートの体積",
+          "1 m³"
+        ],
+        [
+          "水",
+          "175 kg"
+        ],
+        [
+          "セメント",
+          "350 kg"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

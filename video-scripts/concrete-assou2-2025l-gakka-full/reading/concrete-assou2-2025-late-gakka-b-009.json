@@ -114,7 +114,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。一般に、軽量コンクリートは、普通コンクリートに比べて、ケー値が小さいという選択肢です。",
+      "say": "正解はロ。軽量コンクリートなら、普通コンクリートよりケー値が小さいという記述が不適切です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "軽量コンクリートの方が普通コンクリートよりケー値が小さいとする比較が不適切である。",
+      "say": "ロは、コンクリートが軽ければ、管の中の抵抗も小さいとしました。軽量骨材は圧力がかかると水を吸う場合があり、材料が流れにくくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "スランプが小さいほど管内圧力損失が大きくなるという基本的傾向は適切である。",
+      "say": "イは、型を外したときに沈みにくい材料ほど、流すために失う圧力が多いという話です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "一般に配管径を大きくすると単位長さ当たりの管内圧力損失は小さくなるので適切である。",
+      "say": "ハは、同じ量を送るなら、広い管の方が流れに逆らう力が小さい傾向を示します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "高強度コンクリートは普通コンクリートよりケー値が大きいという本問の比較は適切である。",
+      "say": "ニの高強度コンクリートは、一般に粘りが強く、圧送で失う圧力が増える傾向です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -165,7 +165,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "軽量コンクリートの方が普通コンクリートよりケー値が小さいとする比較が不適切である。",
+      "say": "ケー値は、材料の軽さだけで決めず、流れやすさ、粘り、管径などを見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -176,33 +176,33 @@
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "一般に、スランプが小さいほど、K値は大きい。",
+      "judgement_span": "スランプが小さいほど、K値は大きい",
       "error_span": "",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "ロ",
       "verdict": "correct",
-      "judgement_span": "一般に、軽量コンクリートは、普通コンクリートに比べて、K値が小さい。",
-      "error_span": "一般に、軽量コンクリートは、普通コンクリートに比べて、K値が小さい。",
+      "judgement_span": "軽量コンクリートは、普通コンクリートに比べて、K値が小さい",
+      "error_span": "軽量コンクリートは、普通コンクリートに比べて、K値が小さい",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
-      "judgement_span": "一般に、配管径が大きいほど、K値は小さい。",
+      "judgement_span": "配管径が大きいほど、K値は小さい",
       "error_span": "",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
-      "judgement_span": "一般に、高強度コンクリートは、普通コンクリートに比べて、K値が大きい。",
+      "judgement_span": "高強度コンクリートは、普通コンクリートに比べて、K値が大きい",
       "error_span": "",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     }
   ],
@@ -226,6 +226,37 @@
       "literal": ")",
       "meaning": "括りまたは引用の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09",
+        "reason-10",
+        "reason-11",
+        "reason-12"
+      ],
+      "kind": "compare",
+      "title": "水平管のK値を変える条件",
+      "rows": [
+        [
+          "スランプが小さい",
+          "K値が大きい傾向"
+        ],
+        [
+          "配管径が大きい",
+          "K値が小さい傾向"
+        ],
+        [
+          "高強度・粘性が高い",
+          "K値が大きい傾向"
+        ],
+        [
+          "軽量骨材",
+          "圧力による吸水にも注意"
+        ]
+      ],
+      "caption": "管1 mあたりの圧力損失"
     }
   ]
 }

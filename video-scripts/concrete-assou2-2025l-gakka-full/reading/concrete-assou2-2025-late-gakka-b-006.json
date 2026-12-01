@@ -113,7 +113,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。座付きベント管、曲り管、は、高所圧送時の鉛直配管の最上部に使用するという選択肢です。",
+      "say": "正解はニ。座付きベント管を、鉛直配管のいちばん上に使うという説明が不適切です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,7 +124,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "座付きベント管を鉛直配管の最上部に使用するとした位置の説明が不適切である。",
+      "say": "ニは、土台で支えられる曲り管を、縦の配管の最上部に使うとしました。この管は、下部で横から縦へ向きを変え、配管にかかる力を受ける位置などで使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "テーパ管で管径を変更するという用途の説明は適切である。急激な径変更を避けるための部品である。",
+      "say": "イのテーパ管は、太さを少しずつ変える形で、異なる径の輸送管をつなぎます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "クリーナ受けは空気洗浄と水洗浄のいずれにも使用するという記述は適切である。",
+      "say": "ロのクリーナ受けは、管を洗い終わったときに、出てくるクリーナを受け止めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "スポンジなどのクリーナを配管洗浄の詰め物に使用するという記述は適切である。",
+      "say": "ハのクリーナは、スポンジなどを管の中に通し、内側の材料を取り除くときに使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -164,7 +164,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "座付きベント管を鉛直配管の最上部に使用するとした位置の説明が不適切である。",
+      "say": "テーパ管は太さの変化、座付きの曲り管は向きの変化と支持に使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -175,33 +175,33 @@
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "テーパ管(絞り管)は、輸送管の管径を変更する場合に使用する。",
+      "judgement_span": "輸送管の管径を変更",
       "error_span": "",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
-      "judgement_span": "クリーナ受けは、空気洗浄及び水洗浄のいずれにおいても使用する。",
+      "judgement_span": "空気洗浄及び水洗浄のいずれにおいても",
       "error_span": "",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
-      "judgement_span": "クリーナ(スポンジ)は、一般に、輸送管の洗浄作業の詰め物として使用する。",
+      "judgement_span": "輸送管の洗浄作業の詰め物",
       "error_span": "",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "ニ",
       "verdict": "correct",
-      "judgement_span": "座付きベント管(曲り管)は、高所圧送時の鉛直配管の最上部に使用する。",
-      "error_span": "座付きベント管(曲り管)は、高所圧送時の鉛直配管の最上部に使用する。",
-      "reason_mode": "brief",
+      "judgement_span": "鉛直配管の最上部に使用する",
+      "error_span": "鉛直配管の最上部に使用する",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     }
   ],
@@ -215,6 +215,37 @@
       "literal": ")",
       "meaning": "括りまたは引用の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09",
+        "reason-10",
+        "reason-11",
+        "reason-12"
+      ],
+      "kind": "table",
+      "title": "配管部材と洗浄用具の用途",
+      "rows": [
+        [
+          "座付きベント管",
+          "向きを変えて支持"
+        ],
+        [
+          "テーパ管",
+          "管径を変える"
+        ],
+        [
+          "クリーナ",
+          "管の内部を洗浄"
+        ],
+        [
+          "クリーナ受け",
+          "出てくるクリーナを受ける"
+        ]
+      ],
+      "caption": "部品の形と使う場所を確認"
     }
   ]
 }

@@ -124,7 +124,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。所轄警察署長です。",
+      "say": "正解はロ。道路で工事や作業をする場合の道路使用許可は、所轄の警察署長から受けます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -135,7 +135,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "道路交通法の道路使用許可は、所轄警察署長から受ける。",
+      "say": "ロは、工事の場所を受け持つ地域の警察署長という答えでした。道路使用許可は、工事などが道路の通行や安全に影響することから、道路交通法が定めています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "道路使用許可の権限者は本問では所轄警察署長であり、都道府県知事ではない。",
+      "say": "イは都道府県の長です。ここで問われた道路使用許可は、所轄の警察署長が扱います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "道路使用許可を国土交通大臣から受けるという説明は、本問の制度と合わない。",
+      "say": "ハは国の行政機関の長です。工事現場の交通に関するこの許可は、現場を所轄する警察署へ申請します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -165,7 +165,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "道路使用許可を市町村長から受けるという説明は、本問の制度と合わない。",
+      "say": "ニは市町村の長です。道路の管理者を調べる手続きと、警察による道路使用許可は区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -175,7 +175,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "道路占用など別制度と区別する。",
+      "say": "道路交通法上の道路使用許可では、工事場所を受け持つ警察署を確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -196,7 +196,7 @@
       "verdict": "correct",
       "judgement_span": "所轄警察署長",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -212,7 +212,7 @@
       "verdict": "incorrect",
       "judgement_span": "市町村長",
       "error_span": "市町村長",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-13"
     }
   ],
@@ -227,6 +227,24 @@
     {
       "claim": "道路交通法の道路使用許可は、所轄警察署長から受ける",
       "source": "https://laws.e-gov.go.jp/law/335AC0000000105"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "table",
+      "title": "工事の道路使用許可",
+      "rows": [
+        [
+          "対象",
+          "道路上の工事や作業"
+        ],
+        [
+          "許可する人",
+          "所轄警察署長"
+        ]
+      ],
+      "caption": "道路交通法による許可"
     }
   ]
 }

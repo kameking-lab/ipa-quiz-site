@@ -113,7 +113,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。ベント管、曲り管、の本数を、できるだけ多く使用するという選択肢です。",
+      "say": "正解はハ。曲り管をできるだけ多く使う、という方針が不適切です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,7 +124,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ベント管を増やすと余分な圧送抵抗や閉塞の要因が増える。",
+      "say": "ハは、管が曲がる箇所を増やすという話でした。コンクリートが方向を変える場所では、流れに逆らう力が大きくなり、詰まる原因になります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "強度を満たし、変形、損傷のない輸送管を選ぶという基本的な点検、選定方針は適切である。",
+      "say": "イは、圧力に耐える強さがあり、曲がりや傷みなどのない輸送管を選ぶ話です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "テーパ管は径の変化を緩やかにするため、できるだけ長いものを用いるという記述は適切である。",
+      "say": "ロは、太さを変える部分を長くとる話でした。径が急に変わらず、材料の流れを保ちやすくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "直接接続しにくい配管の中間部分にドッキングホースを用いるという用途は適切である。",
+      "say": "ニは、管を直接つなげない中間部分に、ドッキングホースを使う話でした。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -164,7 +164,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "できるだけ多くする方針は不適切である。",
+      "say": "必要な経路を確保しつつ、不要な曲がりや急な径の変化を抑えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -175,15 +175,15 @@
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "輸送管は、十分な強度を有し、かつ、変形や損傷などがないものを使用する。",
+      "judgement_span": "十分な強度を有し",
       "error_span": "",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
-      "judgement_span": "テーパ管(絞り管)は、できるだけ長いものを使用する。",
+      "judgement_span": "テーパ管(絞り管)は、できるだけ長い",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-11"
@@ -191,17 +191,17 @@
     {
       "choice_label": "ハ",
       "verdict": "correct",
-      "judgement_span": "ベント管(曲り管)の本数を、できるだけ多く使用する。",
-      "error_span": "ベント管(曲り管)の本数を、できるだけ多く使用する。",
-      "reason_mode": "brief",
+      "judgement_span": "ベント管(曲り管)の本数を、できるだけ多く",
+      "error_span": "ベント管(曲り管)の本数を、できるだけ多く",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
-      "judgement_span": "ドッキングホース(中間ホース)は、輸送管同士を直接接続しにくい中間部分に使用する。",
+      "judgement_span": "直接接続しにくい中間部分",
       "error_span": "",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     }
   ],
@@ -220,6 +220,37 @@
       "literal": "・",
       "meaning": "原文の区切りまたは記号",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09",
+        "reason-10",
+        "reason-11",
+        "reason-12"
+      ],
+      "kind": "table",
+      "title": "圧送の配管を計画するとき",
+      "rows": [
+        [
+          "輸送管",
+          "強度・変形・損傷を確認"
+        ],
+        [
+          "曲り管",
+          "不要な本数を増やさない"
+        ],
+        [
+          "絞り管",
+          "径を緩やかに変える"
+        ],
+        [
+          "中間ホース",
+          "直接つなぎにくい箇所に使用"
+        ]
+      ],
+      "caption": "抵抗や閉塞を増やさない"
     }
   ]
 }
