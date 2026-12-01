@@ -1,0 +1,216 @@
+{
+  "question_id": "jidosha-2026-first-3-diesel-q21",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_3d.pdf#page=6",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_kai.pdf"
+  },
+  "original": {
+    "prompt": "次に示す諸元のエンジンの圧縮比について、適切なものは次のうちどれか。ただし、円周率は3.14として計算しなさい。シリンダ内径：140mm、ピストンのストローク：200mm、燃焼室容積：196cm³。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "14.7"
+      },
+      {
+        "label_official": "2",
+        "text": "15.7"
+      },
+      {
+        "label_official": "3",
+        "text": "16.7"
+      },
+      {
+        "label_official": "4",
+        "text": "23.4"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "次に示す諸元のエンジンの圧縮比について、適切なものは次のうちどれか。一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問21。エンジンの圧縮比。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次に示す諸元のエンジンの圧縮比について、適切なものは次のうちどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ただし、円周率は3.14として計算しなさい。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-1",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "シリンダの内径は140ミリメートル、ピストンのストロークは200ミリメートル、燃焼室容積は196立方センチメートルです。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。14.7。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。15.7。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。16.7。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。23.4。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "次に示す諸元のエンジンの圧縮比について、適切なものは次のうちどれか。一つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-3",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。16.7です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "140ミリメートルは14センチメートル、200ミリメートルは20センチメートルです。半径7センチメートルの2乗に円周率3.14とストローク20センチメートルを掛けると、行程容積は3077.2立方センチメートルです。この値に燃焼室容積196立方センチメートルを足してから196で割ると、圧縮比は16.7です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "圧縮比は、行程容積と燃焼室容積の合計を、燃焼室容積で割った値です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "14.7",
+      "error_span": "14.7",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "15.7",
+      "error_span": "15.7",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "16.7",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "23.4",
+      "error_span": "23.4",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mm",
+      "meaning": "数量の単位",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "cm³",
+      "meaning": "数量の単位",
+      "reading": "立方センチメートル"
+    },
+    {
+      "literal": "cm",
+      "meaning": "数量の単位",
+      "reading": "センチメートル"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": ""
+    }
+  ]
+}
