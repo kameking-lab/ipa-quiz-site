@@ -130,7 +130,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は一番。総合点検を六か月ごと、機器点検を一年ごととする記述です。",
+      "say": "正解は一番。消防用設備の総合点検と機器点検の間隔が逆です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -143,7 +143,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番は誤った記述です。周期が逆です。外観や簡単な操作で状態を確認する機器点検は六か月ごと、設備を実際に動かして総合的に確認する総合点検は一年ごとです。点検の周期と、消防署への報告の周期も分けて覚えます。",
+      "say": "一番では、設備全体を動かす総合点検を六か月、機器の点検を一年としています。機器点検は、外観などから一つずつ機能を確かめる六か月ごとの点検です。設備を実際に動かして全体を確認する総合点検は、一年ごとです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -155,7 +155,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番は正しい記述です。高圧受電の自家用電気工作物には保安管理が必要で、主任技術者の選任や承認を受けた外部委託で対応する。",
+      "say": "二番は、高圧で電気を受ける建物の保安管理です。高圧の設備には安全を管理する人が必要です。電気主任技術者を選ぶか、要件を満たした外部の業者などに任せます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -167,7 +167,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "三番は正しい記述です。簡易専用水道は毎年一回以上、地方公共団体の機関又は登録検査機関による管理状況の検査を受ける。",
+      "say": "三番は、簡易専用水道を設置した人の検査です。受水槽などに水をためて供給する対象施設は、定められた検査機関などで毎年一回以上、管理状況の検査を受けます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -179,7 +179,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "四番は正しい記述です。浄化槽法の定期検査は都道府県知事の指定検査機関が行うもので、通常の保守点検とは区別する。",
+      "say": "四番は、浄化槽の定期検査です。汚れた水を処理する浄化槽が適切に使われているかは、都道府県知事の指定する検査機関が調べます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -191,7 +191,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": null,
-      "say": "消防用設備の機器点検は半年ごと、総合点検は一年ごとです。",
+      "say": "消防設備の機器点検は六か月ごと、設備を動かす総合点検は一年ごとです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -213,7 +213,7 @@
       "verdict": "correct",
       "judgement_span": "自家用受変電設備を設置した自家用電気室を設け、高圧で受電して共用部\n分やテナントへ電力を供給する場合は、電気主任技術者を選任するか、保安\n管理業務を外部委託する必要がある。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -221,7 +221,7 @@
       "verdict": "correct",
       "judgement_span": "簡易専用水道設置者は、毎年１回以上、定期に、地方公共団体の機関又は\n国土交通大臣及び環境大臣の登録を受けた者に依頼して検査を受けなければ\nならない。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -229,7 +229,7 @@
       "verdict": "correct",
       "judgement_span": "浄化槽の定期検査は、都道府県知事の指定する指定検査機関が行わなけれ\nばならない。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
   ],
@@ -274,6 +274,27 @@
       "literal": "4",
       "meaning": "公式選択肢の番号",
       "reading": "四番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09",
+        "reason-10",
+        "reason-11"
+      ],
+      "kind": "table",
+      "title": "消防用設備の点検周期",
+      "rows": [
+        [
+          "機器点検",
+          "6か月ごと。外観・機能などを確認"
+        ],
+        [
+          "総合点検",
+          "1年ごと。実際に動かして全体を確認"
+        ]
+      ]
     }
   ]
 }

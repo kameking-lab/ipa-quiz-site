@@ -128,7 +128,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。委任事務の終了の際の報告は不要であるという記述です。",
+      "say": "正解は二番。途中で報告していれば委任が終わったときの報告は不要、という記述が誤りです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番は誤った記述です。随時の報告とは別に、委任終了後には遅滞なく経過、結果を報告する義務がある。",
+      "say": "二番は、頼まれた事務の途中経過を何度も報告した場合です。委任は、自分の事務を人に頼む契約です。頼まれた人は、求められたときに処理状況を伝えます。契約が終われば、それとは別に、これまでの経過と最後の結果を遅れず報告します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -153,7 +153,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番は正しい記述です。受任者は委任事務の処理に当たって受け取った金銭とその果実を委任者に引き渡す。無償委任でも同じである。",
+      "say": "一番は、報酬をもらわない委任でも、受け取った金銭に付いた利息を返すという記述です。事務のために受け取った金銭と、そこから生じた利息などは、頼んだ人に渡します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -165,7 +165,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "三番は正しい記述です。必要な債務を負担した受任者は、委任者に自己に代わる弁済を請求できる。弁済期前なら担保を求めることができる。",
+      "say": "三番は、事務に必要な支払いを約束した受任者が、頼んだ人に代わりに払うよう求められるという記述です。仕事に必要だった債務だからです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -177,7 +177,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "四番は正しい記述です。受任者が支出した必要費は、支出の日以後の利息とともに償還請求できる。",
+      "say": "四番は、すでに必要な費用を立て替えた場合です。受任者は、払った日の後に付く利息と合わせて、費用の返還を求められます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -189,7 +189,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": null,
-      "say": "委任の終了時の報告は、途中での報告とは別に必要です。",
+      "say": "委任では、途中と最後の報告を行い、受け取った金銭や使った費用も整理します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -203,7 +203,7 @@
       "verdict": "correct",
       "judgement_span": "無償で委任事務の処理の委託を受けた場合、委任事務を処理するに当たっ\nて受け取った金銭に利息が発生したときは、その利息は委任者に返還しなけ\nればならない。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -219,7 +219,7 @@
       "verdict": "correct",
       "judgement_span": "受任者が委任事務を処理するために必要と認められる債務を負担した場合、\n委任者に対して、自己に代わってその弁済をすることを請求することができ\nる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -227,7 +227,7 @@
       "verdict": "correct",
       "judgement_span": "受任者が委任事務を処理するために必要な費用を支出したときは、委任者\nに対し、その費用に支出の日以後の利息を付して請求することができる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
   ],
@@ -272,6 +272,31 @@
       "literal": "4",
       "meaning": "公式選択肢の番号",
       "reading": "四番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09",
+        "reason-10",
+        "reason-11"
+      ],
+      "kind": "table",
+      "title": "委任の報告とお金",
+      "rows": [
+        [
+          "途中の報告",
+          "委任者から求められたときに処理状況を報告"
+        ],
+        [
+          "終了時の報告",
+          "経過と結果を遅れずに報告"
+        ],
+        [
+          "立替え",
+          "必要費と支出日以後の利息を請求可能"
+        ]
+      ]
     }
   ]
 }

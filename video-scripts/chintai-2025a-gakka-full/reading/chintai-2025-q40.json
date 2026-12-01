@@ -128,7 +128,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。登記を信頼して購入すれば、無権利者からでも所有権を取得するという記述です。",
+      "say": "正解は二番。登記を信じて買えば、売った人に所有権がなくても所有権を得られる、という記述が誤りです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番は誤った記述です。日本の不動産登記には公信力がなく、登記を信じただけで無権利者から所有権を取得できるわけではない。",
+      "say": "二番は、登記に名前があった人が本当の持ち主ではない場合です。不動産登記は、誰にどんな権利があるかを示す公の記録です。日本では、記録を信じただけで権利が手に入る力は認められていません。この力を公信力といいます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -153,7 +153,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番は正しい記述です。借地借家法三十一条により、建物の引渡しは賃借権の対抗要件となり、新所有者にも賃借権を主張できる。",
+      "say": "一番は、引渡しを受けて住んでいる借主が、新しい持ち主に賃借権を主張する場合です。建物の引渡しを受けていれば、借りる権利を登記していなくても主張できます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -165,7 +165,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "三番は正しい記述です。登記には権利の存在を推定させる力があるが、その推定は反証で覆り得る。公信力とは異なる。",
+      "say": "三番は、登記の名義人が権利を持つと推定されるという記述です。通常はそうだと考えられますが、別の証拠で本当の所有者が違うと示せます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -177,7 +177,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "四番は正しい記述です。未登記不動産の所有者の相続人は、相続を証する情報等を用いて所有権保存登記を申請できる。",
+      "say": "四番は、まだ登記のない建物を相続した場合です。相続したことを証明できれば、相続人が最初の所有権の登記を申請できます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -189,7 +189,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": null,
-      "say": "登記には権利の推定力がありますが、公信力はありません。",
+      "say": "登記で権利があると推定されることと、登記を信じて権利を取得できることを区別します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -203,7 +203,7 @@
       "verdict": "correct",
       "judgement_span": "賃貸住宅の引渡しを受けて居住している賃借人は、賃借権の登記をしてい\nなくても、当該賃貸住宅を購入した者に対し、自らの賃借権の存在を主張す\nることができる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -219,7 +219,7 @@
       "verdict": "correct",
       "judgement_span": "賃貸住宅の所有権者として登記されている者が、実際はその所有権を有し\nていなかった場合でも、その者が所有権者であるものと推定される。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -227,7 +227,7 @@
       "verdict": "correct",
       "judgement_span": "相続財産である賃貸住宅の所有権が未登記であった場合には、相続人が、\nその所有権の保存登記をすることができる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
   ],
@@ -280,6 +280,27 @@
       "literal": "4",
       "meaning": "公式選択肢の番号",
       "reading": "四番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09",
+        "reason-10",
+        "reason-11"
+      ],
+      "kind": "compare",
+      "title": "不動産登記の働き",
+      "rows": [
+        [
+          "権利の推定",
+          "名義人が権利を持つと考えられるが、反証で覆る"
+        ],
+        [
+          "公信力",
+          "記録を信じただけで権利を得る力は認められない"
+        ]
+      ]
     }
   ]
 }

@@ -131,7 +131,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。第一次診断法で、壁の少ない建物の耐力が過大評価されるという記述です。",
+      "say": "正解は三番。第一次診断で壁の少ない建物の耐力が過大評価される、という記述が不適切です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -144,7 +144,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "三番は誤った記述です。第一次診断法は壁の多い建物に向く簡略法で、壁の少ない建物は一般に耐力が過小評価される。過大評価という点が逆である。",
+      "say": "三番は、壁が少ない建物の耐力が、実際より大きく評価されるという記述です。耐力は、地震などの力にどれだけ耐えられるかです。第一次診断は、壁の量などから簡単に評価する方法です。壁が少ない建物では、柱などの働きを細かく見ないため、耐力は過小に評価されやすくなります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -156,7 +156,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番は正しい記述です。まず建物の状態を調査し、構造耐震指標等を算定してから耐震性能を判定する。",
+      "say": "一番は、建物を調べ、耐震の指標を計算してから性能を判定する順です。まず実際の状態を確かめ、その情報を計算に反映します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -168,7 +168,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番は正しい記述です。既存鉄筋コンクリート造の診断には詳細さの異なる第一次、第二次、第三次診断法がある。",
+      "say": "二番は、第一次から第三次までの診断法があるという記述です。数字が大きいほど、建物の部材の働きなどを詳しく調べます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -180,7 +180,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "四番は正しい記述です。診断で耐震性能が不足すれば、補強の方法、範囲を検討する補強計画につなげる。",
+      "say": "四番は、診断で補強が必要になった場合、補強計画を立てるという記述です。足りない性能を調べたうえで、どこをどのように補うか考えます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -192,7 +192,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": null,
-      "say": "第一次耐震診断は、壁の少ない建物では過小評価になりやすい点に注意します。",
+      "say": "第一次診断は簡略法なので、壁の少ない構造では、計算が耐力を小さく見積もり得ます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -206,7 +206,7 @@
       "verdict": "correct",
       "judgement_span": "耐震診断の大きな流れは、建物調査、構造耐震指標の算定、耐震性能の判\n定の順となる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -214,7 +214,7 @@
       "verdict": "correct",
       "judgement_span": "耐震診断には、第１次診断法、第２次診断法、第３次診断法がある。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -230,7 +230,7 @@
       "verdict": "correct",
       "judgement_span": "耐震診断の結果、補強が必要と診断された場合には、補強計画を立案する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
   ],
@@ -280,6 +280,35 @@
       "literal": "（ ）",
       "meaning": "括弧内の補足条件や定義",
       "reading": "文の区切りとして読む"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09",
+        "reason-10",
+        "reason-11"
+      ],
+      "kind": "steps",
+      "title": "耐震診断から補強まで",
+      "rows": [
+        [
+          "建物調査",
+          "現地と図面で状態を確かめる"
+        ],
+        [
+          "指標の算定",
+          "構造が地震に耐える力を見積もる"
+        ],
+        [
+          "判定",
+          "補強が必要か決める"
+        ],
+        [
+          "補強が必要",
+          "内容を計画する"
+        ]
+      ]
     }
   ]
 }

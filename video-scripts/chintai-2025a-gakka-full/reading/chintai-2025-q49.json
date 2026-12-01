@@ -128,7 +128,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。発電と同時に生じる熱の回収をヒートポンプ給湯機とする記述です。",
+      "say": "正解は四番。発電するときに出る熱を回収するという説明は、ヒートポンプ給湯機の説明として不適切です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "四番は誤った記述です。発電と同時に生じる排熱を回収して給湯に使うのは、コージェネレーションです。ヒートポンプは、電力を使って空気などの熱をくみ上げ、お湯を作る仕組みです。熱を得る仕組みが入れ替わっています。",
+      "say": "四番は、電気と一緒に生まれた熱を使うという説明です。ヒートポンプは、電気を使って空気などから熱を集め、水を温める機械です。発電と同時に生じた熱を回収して使う仕組みは、コージェネレーションといいます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -153,7 +153,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番は正しい記述です。飲用給湯ではガス、電気等を用いる小型貯湯式機器を必要な場所に個別設置する方式がある。",
+      "say": "一番は、飲用の湯をためておく給湯機を必要な場所に個別に置く方式です。機器ごとにガスや電気で水を温めます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -165,7 +165,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番は正しい記述です。中央給湯は熱源機器、貯湯槽等をまとめ、配管、循環ポンプで各所に湯を供給する。",
+      "say": "二番は、熱をつくる機器と、湯をためるタンクをまとめて置く中央給湯方式です。温めた湯をポンプで循環させ、建物の各所に送ります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -177,7 +177,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "三番は正しい記述です。瞬間式は通水時に熱交換器で加熱し、直ちに温水を供給する方式である。",
+      "say": "三番は、流れてきた水をガスの火の熱で温めてすぐ出す、瞬間式の給湯機です。水を温める場所が機器にあり、貯めた湯を先に用意する方式とは違います。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -189,7 +189,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": null,
-      "say": "ヒートポンプの熱のくみ上げと、発電時の排熱利用を区別します。",
+      "say": "給湯の方式を見分けるときは、熱をどこから得て、どの段階で水を温めるかを確認します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -203,7 +203,7 @@
       "verdict": "correct",
       "judgement_span": "飲用給湯方式は、ガスや電気を熱源とする貯湯式給湯機を必要箇所に個別\nに設置する方式である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -211,7 +211,7 @@
       "verdict": "correct",
       "judgement_span": "中央（セントラル）給湯方式は、熱源機器、貯湯タンク、循環ポンプを設\nけ、建物各所へ供給する方式である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -219,7 +219,7 @@
       "verdict": "correct",
       "judgement_span": "瞬間式給湯機は、給湯機内の熱交換器に通水し、ガスバーナーで加熱する\nことによって機器に取り込んだ水を直ちに湯として供給する構造となってい\nる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
@@ -277,6 +277,35 @@
       "literal": "（ ）",
       "meaning": "括弧内の補足条件や定義",
       "reading": "文の区切りとして読む"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09",
+        "reason-10",
+        "reason-11"
+      ],
+      "kind": "compare",
+      "title": "水を温める仕組み",
+      "rows": [
+        [
+          "ヒートポンプ",
+          "空気などの熱をくみ上げる"
+        ],
+        [
+          "コージェネレーション",
+          "発電で出る熱を利用"
+        ],
+        [
+          "瞬間式給湯機",
+          "流れてきた水をすぐ加熱"
+        ],
+        [
+          "中央給湯",
+          "まとめて温めた湯を各所へ送る"
+        ]
+      ]
     }
   ]
 }

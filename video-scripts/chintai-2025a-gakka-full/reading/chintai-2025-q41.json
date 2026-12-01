@@ -130,7 +130,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。固定資産税評価額を都道府県知事が決定するという記述です。",
+      "say": "正解は四番。固定資産税評価額を都道府県知事が決める、という記述が誤りです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -143,7 +143,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "四番は誤った記述です。固定資産税評価額を原則として決定するのは市町村長であり、都道府県知事ではない。三年ごとの評価替えと宅地七割水準の部分とは区別する。",
+      "say": "四番は、固定資産税の評価額を都道府県知事が決めるとしています。固定資産税は、土地や建物について市町村がかける税です。そのため評価額を決めるのは、原則として市町村長です。この選択肢の三年ごとの評価替えと、宅地が公示価格の七割程度という部分は区別します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -155,7 +155,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番は正しい記述です。公示価格は地価公示法に基づき、一般取引の指標や公共用地取得等の基準として公表される。",
+      "say": "一番の公示価格は、地価公示法で調査し、発表する土地の価格です。土地を売買するときや、公共用地を取得するときの基準になります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -167,7 +167,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番は正しい記述です。都道府県の地価調査による基準地価格は、土地取引の価格審査等に利用される。",
+      "say": "二番の基準地価格は、都道府県の地価調査で示されます。土地取引を規制する場合などの価格の審査に使います。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -179,7 +179,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "三番は正しい記述です。相続税路線価は相続税、贈与税評価に用い、公示価格の八割程度を目途とする。",
+      "say": "三番の相続税路線価は、相続税や贈与税を計算するときの宅地の目安です。公示価格の八割程度の水準で設定されます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -191,7 +191,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": null,
-      "say": "固定資産税評価額を原則として決定するのは、市町村長です。",
+      "say": "土地の価格は、誰が決めるかと、取引や税の何に使うかを組にします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -205,7 +205,7 @@
       "verdict": "correct",
       "judgement_span": "公示価格は、一般の土地の取引価格に対する指標の提供、公共用地の取得\n価格の算定規準、収用委員会による補償金額の算定などのため、地価公示法\nに基づいて地価について調査決定し、公表される価格である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -213,7 +213,7 @@
       "verdict": "correct",
       "judgement_span": "基準地価格は、都道府県知事が地価調査を行い、公表される価格で、国土\n利用計画法による土地取引規制に際しての価格審査などのために用いられる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -221,7 +221,7 @@
       "verdict": "correct",
       "judgement_span": "相続税路線価は、相続税・贈与税の課税における宅地等の評価を行うため\nに設定される価格で、評価水準は公示価格の８割程度とされている。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
@@ -274,6 +274,35 @@
       "literal": "4",
       "meaning": "公式選択肢の番号",
       "reading": "四番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09",
+        "reason-10",
+        "reason-11"
+      ],
+      "kind": "table",
+      "title": "土地価格の使い分け",
+      "rows": [
+        [
+          "公示価格",
+          "一般の取引や公共用地取得の基準"
+        ],
+        [
+          "基準地価格",
+          "都道府県の地価調査"
+        ],
+        [
+          "相続税路線価",
+          "相続税・贈与税の評価。公示価格の約8割"
+        ],
+        [
+          "固定資産税評価額",
+          "原則、市町村長が決定。宅地は公示価格の約7割"
+        ]
+      ]
     }
   ]
 }

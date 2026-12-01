@@ -130,7 +130,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。エレベーターの定期検査を三年に一回とする記述です。",
+      "say": "正解は四番。共同住宅のエレベーターの定期検査を三年に一回とする記述が不適切です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -143,7 +143,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "四番は誤った記述です。対象のエレベーターの定期検査報告は通常一年ごとであり、共同住宅だから三年に一回となるものではない。",
+      "say": "四番は、三年に一回、安全を調べて行政へ報告するとしています。対象となるエレベーターは、通常は一年ごとに検査を受け、その結果を特定行政庁へ報告します。特定行政庁とは、建築基準法の事務を担当する自治体の長です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -155,7 +155,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番は正しい記述です。機械式駐車場は消耗、経年部品の交換費用を見込み、維持管理費を計画する必要がある。",
+      "say": "一番の機械式駐車場には、使ううちに減ったり、年数で取り替えが必要になったりする部品があります。その費用を見込んで維持管理の予算を組みます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -167,7 +167,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番は正しい記述です。駐車場の方式、規模等に応じた消防用設備等の設置が必要になる。",
+      "say": "二番は、機械式駐車場の構造や大きさによって、ガスや泡を使う消火設備などが必要になるという記述です。設置する設備は、駐車場の条件に応じて決まります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -179,7 +179,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "三番は正しい記述です。フルメンテナンスは部品交換、修理を含む契約、ピーオージーは点検、給油、調整や消耗部品交換等を中心とする契約である。",
+      "say": "三番は、エレベーターの二つの保守契約です。フルメンテナンスは修理や部品交換まで含みます。ピーオージーは、点検、給油、調整と消耗部品の交換などに範囲を限ります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -191,7 +191,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": null,
-      "say": "エレベーターの定期検査報告は、建物自体の三年周期の調査と混同しないようにします。",
+      "say": "エレベーターの定期検査と、契約に含む点検や修理の範囲は別々に確認します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -205,7 +205,7 @@
       "verdict": "correct",
       "judgement_span": "立体駐車場設備には、一定の経過年数に応じて交換が必要な部品があり、\nメンテナンス費用の予算化が求められる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -213,7 +213,7 @@
       "verdict": "correct",
       "judgement_span": "機械式駐車場は、その構造や規模により不活性ガス消火設備、泡消火設備、\nハロゲン化物消火設備等の設置が義務づけられている。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -221,7 +221,7 @@
       "verdict": "correct",
       "judgement_span": "エレベーターの保守契約は、部品取替えや機器の修理を状況にあわせて行\nうフルメンテナンス契約と、機器や装置の点検、給油、調整や消耗部品の交\n換などに限り行うＰＯＧ契約がある。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
@@ -283,6 +283,31 @@
       "literal": "ＰＯＧ",
       "meaning": "点検・給油・調整を中心とする保守契約の略称",
       "reading": "ピーオージー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09",
+        "reason-10",
+        "reason-11"
+      ],
+      "kind": "compare",
+      "title": "エレベーターの検査と契約",
+      "rows": [
+        [
+          "法定の定期検査と報告",
+          "対象設備は通常1年ごと"
+        ],
+        [
+          "フルメンテナンス契約",
+          "部品取替え・修理を含む"
+        ],
+        [
+          "POG契約",
+          "点検・給油・調整や消耗部品交換など"
+        ]
+      ]
     }
   ]
 }

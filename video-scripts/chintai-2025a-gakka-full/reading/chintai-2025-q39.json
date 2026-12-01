@@ -128,7 +128,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。急な止水による衝撃と高水圧を、逆サイホンとする記述です。",
+      "say": "正解は二番。急に水を止めて衝撃が起きる現象は、逆サイホンではなくウォーターハンマーです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番は誤った記述です。急に水を止めたときの慣性で衝撃や高水圧が生じるのは、ウォーターハンマーです。逆サイホンは、給水管内に負圧が生じ、汚水などが給水管側へ逆流する現象です。衝撃と逆流で区別します。",
+      "say": "二番は、水を急に止めたときの衝撃を逆サイホンと呼んでいます。流れていた水が急に止まると、流れ続けようとする力で、管内の圧力が上がり衝撃が起きます。これがウォーターハンマーです。逆サイホンは、管の圧力が下がり、汚れた水などが給水管へ逆流する現象です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -153,7 +153,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番は正しい記述です。用途や耐食性に応じ、ライニング鋼管、ステンレス管、銅管、合成樹脂管等が用いられる。",
+      "say": "一番は、給水の管に鋼、ステンレス、銅、樹脂などを使うという記述です。水で傷みにくいか、設置する場所に合うかで使い分けます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -165,7 +165,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "三番は正しい記述です。さや管ヘッダー方式は樹脂製の管を用い、曲げやすく軽量で、金属管のようなねじ切りが不要である。",
+      "say": "三番は、さや管ヘッダー方式では、管が軽く曲げやすく、ねじを刻む加工が要らないという記述です。内側に水を通す樹脂の管と、それを守る外側の管を使います。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -177,7 +177,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "四番は正しい記述です。加圧給水方式は受水槽の水をポンプで加圧し、各住戸に供給する。",
+      "say": "四番は、受水槽の水をポンプで押し、各住戸に直接送る方式です。加圧とは、水を送るために圧力をかけることです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -189,7 +189,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": null,
-      "say": "急な止水による衝撃はウォーターハンマー、負圧による逆流は逆サイホンです。",
+      "say": "ウォーターハンマーは停止直後の衝撃、逆サイホンは圧力が下がった側への逆流です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -203,7 +203,7 @@
       "verdict": "correct",
       "judgement_span": "給水配管には、各種の樹脂ライニング鋼管・ステンレス鋼鋼管・銅管・合\n成樹脂管などが使用されている。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -219,7 +219,7 @@
       "verdict": "correct",
       "judgement_span": "室内の配管方式の一つであるさや管ヘッダー方式は、内管・さや管ともに\n樹脂管のため、軽量でフレキシビリティが高く、ねじ切り加工が不要である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -227,7 +227,7 @@
       "verdict": "correct",
       "judgement_span": "加圧給水方式は、水道本管から分岐して引き込んだ上水をいったん受水槽\nに蓄え、加圧ポンプによって加圧した水を直接、各住戸へ給水する方式であ\nる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
   ],
@@ -272,6 +272,27 @@
       "literal": "4",
       "meaning": "公式選択肢の番号",
       "reading": "四番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09",
+        "reason-10",
+        "reason-11"
+      ],
+      "kind": "compare",
+      "title": "給水管で起こる現象",
+      "rows": [
+        [
+          "ウォーターハンマー",
+          "流れを急に止める → 圧力が上がり衝撃"
+        ],
+        [
+          "逆サイホン",
+          "管内の圧力が下がる → 水が逆流"
+        ]
+      ]
     }
   ]
 }
