@@ -1,0 +1,322 @@
+{
+  "question_id": "jidosha-2024-second-2-diesel-q30",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2024/20250323_2d.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2024/20250323_kai.pdf"
+  },
+  "original": {
+    "prompt": "図のライト消し忘れ警報装置で、イグニションOFF、ライトON、運転席カーテシ・スイッチONでもブザーが鳴らない。Eを基準にA・B・Cが12 V、Dが10 Vの場合、不具合要因はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "リレー1のAとB間の接点不良"
+      },
+      {
+        "label_official": "2",
+        "text": "ヒューズ1の断線"
+      },
+      {
+        "label_official": "3",
+        "text": "リレー1のCとD間のコイル断線"
+      },
+      {
+        "label_official": "4",
+        "text": "運転席カーテシ・スイッチの抵抗増大"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "Eを基準にA・B・Cが12 V、Dが10 Vの場合、不具合要因はどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q30.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問30。ライトの警報回路。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.02",
+      "role": "figure_notice",
+      "source_ref": "f1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図のライト消し忘れ警報装置で、イグニションOFF、ライトON、運転席カーテシ、スイッチONでもブザーが鳴らない。Eを基準にA、ビー、Cが12ボルト、Dが10Vの場合、不具合要因はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.04",
+      "role": "figure_overview",
+      "source_ref": "f1",
+      "say": "12ボルトの回路です。リレー1の接点の両端がAとB、コイルの両端がCとDです。Eは基準にするアースです。各スイッチの信号を受けたメーターの制御装置がブザーを鳴らします。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、リレー1のAとB間の接点不良。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q30.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、ヒューズ1の断線。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q30.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、リレー1のCとD間のコイル断線。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q30.08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、運転席カーテシ、スイッチの抵抗増大。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q30.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "Eを基準にA、ビー、Cが12ボルト、Dが10Vの場合、不具合要因はどれか。1つ選んでください。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.10",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。運転席カーテシ、スイッチの抵抗増大。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q30.11",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "条件は、エー、ビー、シー 12ボルト、ディー 10ボルト、イー 0Vです。閉じたスイッチでDとアースEは同じ電圧に近づきます。ところがDとEの差が10ボルトあります。コイル側のCとDの差は2ボルトしかありません。Dからアースへ向かう運転席のスイッチの抵抗増大が疑われます。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q30.12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、運転席カーテシ、スイッチの抵抗増大、という内容でした。閉じたカーテシ、スイッチではDはEとほぼ同電位になるはずだが、実測は10Vもある。スイッチ経路の抵抗増大が考えられる。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q30.13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、リレー1のAとB間の接点不良、という内容でした。AとBはともにEに対して12Vであり、ON時の接点の両端に不良を示す大きな電圧降下は見られない。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "q30.14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、ヒューズ1の断線、という内容でした。ヒューズから電源が供給されなければ入力点で12Vを保つ結果になりません。エー、ビー、Cに電源電圧が確認できている。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q30.15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、リレー1のCとD間のコイル断線、という内容でした。コイルが断線していればD側は閉じたスイッチを介して低電位となる。この測定ではDに対するEとの差が10Vある。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "q30.16",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "スイッチ経路の抵抗増大が考えられる。",
+      "transform_codes": [],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "リレー1のAとB間の接点不良",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q30.13"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ヒューズ1の断線",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q30.14"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "リレー1のCとD間のコイル断線",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q30.15"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "運転席カーテシ・スイッチの抵抗増大",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q30.12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "V",
+      "meaning": "単位",
+      "reading": "ボルト"
+    },
+    {
+      "literal": "B",
+      "meaning": "原文の表記「B」",
+      "reading": "ビー"
+    },
+    {
+      "literal": "・",
+      "meaning": "原文の表記「・」",
+      "reading": "、"
+    },
+    {
+      "literal": "A",
+      "meaning": "原文の表記「A」",
+      "reading": "エー"
+    },
+    {
+      "literal": "C",
+      "meaning": "原文の表記「C」",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "原文の表記「D」",
+      "reading": "ディー"
+    },
+    {
+      "literal": "E",
+      "meaning": "原文の表記「E」",
+      "reading": "イー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "f1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "imageUrls": [
+        "/images/questions/jidosha/2024-second-2-diesel/q30.webp"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/jidosha/2024-second-2-diesel/q30.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q30.11",
+        "q30.12"
+      ],
+      "kind": "calc",
+      "title": "ライトの警報回路",
+      "rows": [
+        [
+          "コイルの電圧",
+          "12 − 10 ＝ 2 V"
+        ],
+        [
+          "Dとアースの差",
+          "10 − 0 ＝ 10 V"
+        ],
+        [
+          "判定",
+          "運転席スイッチの抵抗が増大"
+        ]
+      ],
+      "pinned_numbers": [
+        "A・B・C 12 V",
+        "D 10 V",
+        "E 0 V"
+      ],
+      "progressive": true
+    }
+  ]
+}
