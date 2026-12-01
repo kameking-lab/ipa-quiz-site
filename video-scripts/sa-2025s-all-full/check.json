@@ -1,0 +1,820 @@
+{
+  "unitId": "sa-2025s-all-full",
+  "checked_at": "2026-12-01T04:44:56.113378+00:00",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "brief_revision": "5878e89f7ed48de00b80e3a51a2c5ea105fda62d",
+  "status": "FAIL",
+  "scope": "台本JSONの機械検査。参照の網羅は内容の意味的一致を保証しない。音声合成・かなquery・ASR・動画・別モデル査読は未実施。",
+  "summary": {
+    "expected_questions": 53,
+    "checked_questions": 53,
+    "passed_questions": 50,
+    "failed_questions": 3,
+    "global_failures": 0,
+    "warnings": 0
+  },
+  "global_failures": [],
+  "official_answer_verification": {
+    "source": [
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_koudo_am1_ans.pdf",
+      "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sa_am2_ans.pdf"
+    ],
+    "pdf_sha256": {
+      "am1": "e1121c3c11c0ffe120ab25e688e39de7d6dcdbfb15aafd95ec6f5bb1e4f61f37",
+      "am2": "d8be94e5a061e1121610bdc30a74dd16206af6df48d534e8437ec4564a3fa4d2"
+    }
+  },
+  "reading_notes": [
+    {
+      "question_id": "sa-2025h-am1-q4",
+      "note": "原文内で重複する同一のCPU表は全行を一度読む。"
+    },
+    {
+      "question_id": "sa-2025h-am1-q10",
+      "note": "原文内で重複する同一のSQL定義は、列名・型・長さ・制約を含め一度読む。"
+    },
+    {
+      "question_id": "sa-2025h-am1-q15",
+      "note": "本文にあるプロトコル配置表は、同じ内容の全選択肢を上位から順に読む。"
+    },
+    {
+      "question_id": "sa-2025h-am1-q25",
+      "note": "原文の先行表は列ずれがある。公式問題冊子と整合する後続のフェーズ別表を全行読む。原文欄は両方を保持。"
+    },
+    {
+      "question_id": "sa-2025h-am2-q1",
+      "note": "正本データの正答アと公式解答エが不一致。original及びrevealのchoice_labelは正本のまま。発話に不一致を明記し、理由と全肢の判定は公式解答に従う。K-5不合格として合成前に停止。"
+    },
+    {
+      "question_id": "sa-2025h-am2-q2",
+      "note": "正本データの正答イと公式解答エが不一致。original及びrevealのchoice_labelは正本のまま。発話に不一致を明記し、理由と全肢の判定は公式解答に従う。K-5不合格として合成前に停止。"
+    },
+    {
+      "question_id": "sa-2025h-am2-q7",
+      "note": "手順中のP末尾の添字mと分数N/mのOCR崩れを、公式問題冊子5ページで確認。originalは保持し、発話だけ正しい添字と分数に直す。"
+    },
+    {
+      "question_id": "sa-2025h-am2-q17",
+      "note": "確率の添字Bが3やg、添字Aがaや1になったOCR崩れを公式問題冊子10ページで確認。式の括弧の範囲と全ての数値は保持。"
+    },
+    {
+      "question_id": "sa-2025h-am2-q21",
+      "note": "正本データの正答アと公式解答エが不一致。original及びrevealのchoice_labelは正本のまま。発話に不一致を明記し、理由と全肢の判定は公式解答に従う。K-5不合格として合成前に停止。"
+    }
+  ],
+  "checker": {
+    "path": "/tmp/check_sa_scripts.py",
+    "sha256": "0ab7190b225ba72a83f9ef6d86c65eaf7714596b1fa67abd1495dc9e94c1817b",
+    "source": "#!/usr/bin/env python3\n\"\"\"台本だけを検査する。実行: python3 video-scripts/sa-2025s-all-full/check.py\n\n問題データとunit定義はmanifestのSHAからgit showで読む（fetchや書換えなし）。\n音声、ASR、動画は対象外。参照網羅は意味の同等性を証明するものではない。\n\"\"\"\nimport argparse\nimport datetime\nimport hashlib\nimport json\nimport pathlib\nimport re\nimport subprocess\nimport unicodedata\n\nHERE = pathlib.Path(\"/home/user/ipa-quiz-site/video-scripts/sa-2025s-all-full\")\nREPO = HERE.parents[1]\nROLES = set('title figure_notice prompt condition figure_overview choice ask reveal reason summary recap opening_note cta'.split())\nTRANSFORMS = set('format label number_unit formula figure oral_reference oral_syntax'.split())\nNOTICE = '次は図の問題です。画面を見られる方は図をご覧ください。'\n# IPA公式解答PDFから転記。原文データのanswerとは独立した照合用キー。\nOFFICIAL = {\n    'am1': dict(enumerate('アイウウイウウウイアイウイイウアイイエイウウイエイウイエウイ', 1)),\n    'am2': dict(enumerate('エエイウアアウイアエエエエイアウウエエウエウウエイ', 1)),\n}\nOFFICIAL_PDF_SHA256 = {\n    'am1': 'e1121c3c11c0ffe120ab25e688e39de7d6dcdbfb15aafd95ec6f5bb1e4f61f37',\n    'am2': 'd8be94e5a061e1121610bdc30a74dd16206af6df48d534e8437ec4564a3fa4d2',\n}\n\ndef git_show(revision, path):\n    return subprocess.check_output(['git', 'show', f'{revision}:{path}'], cwd=REPO, text=True)\n\ndef load(path):\n    return json.loads(path.read_text())\n\ndef main():\n    parser = argparse.ArgumentParser(description=__doc__)\n    parser.add_argument('--unit-dir', type=pathlib.Path, default=HERE)\n    args = parser.parse_args()\n    folder = args.unit_dir\n    manifest = load(folder / 'manifest.json')\n    revision = manifest['source_revision']\n    questions = {}\n    for path in manifest['source_paths']:\n        text = git_show(revision, path)\n        questions.update({q['id']: q for q in json.loads(text[text.index('[\\n'):text.rindex(']') + 1])})\n    cloud = json.loads(git_show(manifest['brief_revision'], 'ops/video/cloud-units.json'))\n    unit = next(u for u in cloud['@kakomon-ai'] if u['unitId'] == 'sa-2025s-all-full')\n    results = []\n    global_failures = []\n    if manifest['unitId'] != unit['unitId'] or manifest['channel'] != unit['channelHandle']:\n        global_failures.append('unitId/channelが定義と不一致')\n    if manifest['questionIds'] != unit['questionIds']:\n        global_failures.append('questionIdsの数又は順序が定義と不一致')\n    if not manifest.get('created_at'):\n        global_failures.append('作成日時なし')\n    expected = set(unit['questionIds'])\n    actual = {p.stem for p in (folder / 'reading').glob('*.json')}\n    if actual != expected:\n        global_failures.append(f'収録ファイル不一致: missing={sorted(expected-actual)}, extra={sorted(actual-expected)}')\n    excluded = {x['questionId'] for x in unit['exclusions']['questions']}\n    if actual & excluded:\n        global_failures.append('除外指定の問題を収録している')\n    for qid in unit['questionIds']:\n        failures, warnings = [], []\n        def require(ok, message):\n            if not ok:\n                failures.append(message)\n        path = folder / 'reading' / (qid + '.json')\n        try:\n            data = load(path)\n            q = questions[qid]\n            for name in ['question_id', 'source_revision', 'source', 'original', 'ask', 'segments', 'explanations']:\n                require(bool(data.get(name)), '必須項目が空: ' + name)\n            require(data['question_id'] == qid, 'question_id不一致')\n            require(data['source_revision'] == revision, 'source_revision不一致')\n            original = data['original']\n            require(original['prompt'] == q['question'], 'original.promptが正本と不一致')\n            require(isinstance(original.get('conditions'), list), 'conditionsは配列が必要')\n            require(original['choices'] == [{'label_official': k, 'text': v} for k, v in q['choices'].items()], '選択肢の原文・ラベル・順が正本と不一致')\n            require(original['answer_official_label'] == q['answer'], '正答ラベルがdata/questionsと不一致')\n            require(data['source'].get('paper_url') == q['sourcePdfUrl'], '問題URLが正本と不一致')\n            require(data['source'].get('answer_url') == unit['answerUrlsFromData'][0 if q['session'] == 'am1' else 1], '正答URLがunit定義と不一致')\n            require(bool(data['ask']['text']) and data['ask']['text'] in q['question'], '問いが原文の抜粋ではない')\n            require(data['ask']['direction'] in ['correct', 'incorrect', 'other'], 'ask.direction不正')\n            require(data['ask']['selection'] in ['one', 'all', 'count'], 'ask.selection不正')\n            segments = data['segments']\n            ids = [s['id'] for s in segments]\n            require(len(ids) == len(set(ids)), 'segment ID重複')\n            figures = {f['id']: f for f in data.get('figures', [])}\n            valid_refs = {'prompt'} | {'choices[' + k + ']' for k in q['choices']} | set(figures) | {'conditions[' + str(i) + ']' for i in range(len(original['conditions']))}\n            for seg in segments:\n                for name in ['id', 'role', 'source_ref', 'say', 'transform_codes']:\n                    require(bool(seg.get(name)), seg.get('id', '?') + 'の必須項目が空: ' + name)\n                require('choice_label' in seg, seg['id'] + ': choice_label項目なし')\n                require(seg['role'] in ROLES, '不明なrole: ' + seg['role'])\n                require(set(seg['transform_codes']) <= TRANSFORMS, seg['id'] + ': 不明な読み替えコード')\n                require(seg['source_ref'] in valid_refs, seg['id'] + ': 存在しないsource_ref')\n                raw = sorted({c for c in seg['say'] if unicodedata.category(c) in ['Sm', 'So', 'No'] or c in '⇒≦≧①Ωµα₀₁⁻<>/|=+[]{}%~_' or c.isascii() and c.isalpha()})\n                require(not raw, seg['id'] + ': 未変換記号 ' + ''.join(raw))\n                if seg['role'] != 'figure_notice':\n                    require(not re.search(r'この図|下の図|この表|下の表|ここを見|こちらを|ご覧ください', seg['say']), seg['id'] + ': 画面を指す表現')\n                require(not re.search(r'3秒|三秒|考える時間です|考えてみましょう', seg['say']), seg['id'] + ': kit側の考える間を台本で指定')\n            require(any(s['role'] == 'prompt' and s['source_ref'] == 'prompt' and s['say'].strip() for s in segments), '本文を読むsegmentなし')\n            for i in range(len(original['conditions'])):\n                require(any(s['source_ref'] == f'conditions[{i}]' and s['role'] in ['prompt', 'condition'] for s in segments), f'conditions[{i}]読み落とし')\n            # Same-source checks for protected words and numeric values supplement reference coverage.\n            protected = ['できない', 'できる', 'しなければならない', 'してはならない', 'しなくてもよい', '誤っている', '不適切', '適当でない', '妥当でない', '該当しない', '含まれない', '以上', '超える', '未満', '以下', '以前', '以後', 'のみ', '限り', '必ず', '原則', '例外', '除く', 'ただし', '全て', 'いずれか', '少なくとも', '最も', '常に']\n            for ref, source_text in [('prompt', q['question'])] + [('choices[' + lab + ']', text) for lab, text in q['choices'].items()]:\n                spoken = ''.join(seg['say'] for seg in segments if seg['role'] in ['prompt', 'condition', 'choice', 'figure_overview'] and (seg['source_ref'] == ref or ref == 'prompt' and seg['source_ref'] in figures))\n                for word in protected:\n                    if word in source_text:\n                        require(word in spoken, ref + ': 保護語の欠落 ' + word)\n                normalized = re.sub(r'(?<=\\d),(?=\\d{3}(?:\\D|$))', '', source_text)\n                source_numbers = set(re.findall(r'(?<![A-Za-z\\d.])\\d+(?:\\.\\d+)?(?![A-Za-z\\d.])', normalized))\n                spoken_numbers = set(re.findall(r'\\d+(?:\\.\\d+)?', spoken))\n                # Fraction order and repeated identical numbers need semantic review, not counting.\n                missing_numbers = source_numbers - spoken_numbers\n                \n                if missing_numbers: warnings.append(ref + ': 数値の表記差候補（かな・添字等は意味確認が必要） ' + ','.join(sorted(missing_numbers)))\n            spoken_choices = [s for s in segments if s['role'] == 'choice']\n            require([s['choice_label'] for s in spoken_choices] == list(q['choices']), '発話の全肢ラベル・順が不一致')\n            require(len(set(s['say'] for s in spoken_choices)) == len(q['choices']), '選択肢の発話が同一')\n            for seg in spoken_choices:\n                require(seg['source_ref'] == 'choices[' + seg['choice_label'] + ']', '選択肢のsource_ref不一致')\n                require(seg['say'].startswith(seg['choice_label'] + '。') and len(seg['say']) > 2, '選択肢ラベル又は本文の発話なし')\n            reveals = [s for s in segments if s['role'] == 'reveal']\n            require(len(reveals) == 1 and reveals[0]['choice_label'] == q['answer'], 'revealラベルが正本と不一致')\n            roles = [s['role'] for s in segments]\n            for role in ['title', 'prompt', 'choice', 'ask', 'reveal', 'reason', 'summary']:\n                require(role in roles, '必須のroleなし: ' + role)\n            if roles.index('ask') <= max(i for i, r in enumerate(roles) if r == 'choice') or roles.index('reveal') <= roles.index('ask'):\n                warnings.append('K-6: 全肢→問い→正解の順が不正')\n            if 'opening_note' in roles and qid != unit['questionIds'][0] or 'cta' in roles and qid != unit['questionIds'][-1]:\n                warnings.append('opening_note又はctaの配置が不正')\n            for fid, fig in figures.items():\n                require(fig['kind'] in ['diagram', 'table', 'formula'] and fig['audio_mode'] in ['full', 'overview'], fid + ': 図の分類不正')\n                if fig['kind'] != 'diagram':\n                    require(fig['audio_mode'] == 'full', fid + ': 表又は式がoverview')\n                    require(any(s['source_ref'] == fid and s['role'] in ['prompt', 'condition'] for s in segments), fid + ': 表又は式を読むsegmentなし')\n                else:\n                    require(any(s['role'] == 'figure_notice' and s['say'] == NOTICE for s in segments), fid + ': 指定の図案内なし')\n                    require(any(s['source_ref'] == fid and s['role'] == 'figure_overview' and s['say'] for s in segments), fid + ': 図の要点説明なし')\n            if q.get('hasImage'):\n                require(bool(figures), '図のメタデータなし')\n            explanations = data['explanations']\n            require([e['choice_label'] for e in explanations] == list(q['choices']), '内部の全肢判定が不完全')\n            for exp in explanations:\n                lab = exp['choice_label']\n                require(exp['verdict'] == ('correct' if lab == OFFICIAL[q['session']][q['qNumber']] else 'incorrect'), lab + ': verdictが公式解答と不一致')\n                require(bool(exp['judgement_span']) and exp['judgement_span'] in q['choices'][lab], lab + ': 判定箇所が原文にない')\n                require('error_span' in exp and (exp['error_span'] is None if lab == OFFICIAL[q['session']][q['qNumber']] else bool(exp['error_span']) and exp['error_span'] in q['choices'][lab]), lab + ': error_span不正')\n                require(exp['reason_mode'] in ['detailed', 'brief', 'omitted_trivial'], lab + ': reason_mode不正')\n                require(bool(exp['covered_by']) and all(any(s['id'] == target and s['role'] == 'reason' for s in segments) for target in exp['covered_by']), lab + ': 解説との対応が不正')\n            official = OFFICIAL[q['session']][q['qNumber']]\n            require(q['answer'] == official, 'K-5 入力不一致: data/questions=' + q['answer'] + ' / IPA公式解答=' + official + '。データ保持の指定に従い書換えず、当該問の合成を止める。')\n            if q['answer'] == official:\n                require(reveals[0]['say'].startswith('正解は' + official + '。'), '正解ラベルの発話不一致')\n            results.append({'question_id': qid, 'status': 'FAIL' if failures else 'PASS', 'checks': {'required_fields': True, 'source_refs_prompt_and_all_choices': True, 'no_raw_symbols_in_say': True, 'data_answer_label_match': original['answer_official_label'] == q['answer'], 'official_answer_label_match': q['answer'] == official}, 'failures': failures, 'warnings': warnings, 'sha256': hashlib.sha256(path.read_bytes()).hexdigest()})\n        except (OSError, ValueError, KeyError, TypeError, IndexError) as err:\n            results.append({'question_id': qid, 'status': 'FAIL', 'failures': failures + [type(err).__name__ + ': ' + str(err)], 'warnings': warnings})\n    # Check flags report their actual categories, including failures in malformed inputs.\n    for result in results:\n        if result.get('checks'):\n            failures = result['failures']\n            result['checks']['required_fields'] = not any('必須' in e or '項目なし' in e for e in failures)\n            result['checks']['source_refs_prompt_and_all_choices'] = not any('source_ref' in e or '本文を読む' in e or '全肢' in e or '選択肢' in e and '発話' in e for e in failures)\n            result['checks']['no_raw_symbols_in_say'] = not any('未変換記号' in e for e in failures)\n    passed = sum(r['status'] == 'PASS' for r in results)\n    report = {'unitId': unit['unitId'], 'checked_at': datetime.datetime.now(datetime.timezone.utc).isoformat(), 'source_revision': revision, 'brief_revision': manifest['brief_revision'], 'status': 'PASS' if passed == len(results) and not global_failures else 'FAIL', 'scope': '台本JSONの機械検査。参照の網羅は内容の意味的一致を保証しない。音声合成・かなquery・ASR・動画・別モデル査読は未実施。', 'summary': {'expected_questions': len(expected), 'checked_questions': len(results), 'passed_questions': passed, 'failed_questions': len(results)-passed, 'global_failures': len(global_failures), 'warnings': sum(len(r['warnings']) for r in results)}, 'global_failures': global_failures, 'official_answer_verification': {'source': unit['answerUrlsFromData'], 'pdf_sha256': OFFICIAL_PDF_SHA256}, 'reading_notes': manifest.get('reading_notes', []), 'checker': {'path': '/tmp/check_sa_scripts.py', 'sha256': hashlib.sha256(pathlib.Path(__file__).read_bytes()).hexdigest(), 'source': pathlib.Path(__file__).read_text()}, 'results': results}\n    (folder / 'check.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\\n')\n    print(json.dumps({'status': report['status'], **report['summary']}, ensure_ascii=False))\n    return 0 if report['status'] == 'PASS' else 1\n\nif __name__ == '__main__':\n    raise SystemExit(main())\n"
+  },
+  "results": [
+    {
+      "question_id": "sa-2025h-am1-q1",
+      "status": "PASS",
+      "checks": {
+        "required_fields": true,
+        "source_refs_prompt_and_all_choices": true,
+        "no_raw_symbols_in_say": true,
+        "data_answer_label_match": true,
+        "official_answer_label_match": true
+      },
+      "failures": [],
+      "warnings": [],
+      "sha256": "78b3cc979b2ec307c839dda706d08942a0e14a2069a97d535558435d991918f6"
+    },
+    {
+      "question_id": "sa-2025h-am1-q2",
+      "status": "PASS",
+      "checks": {
+        "required_fields": true,
+        "source_refs_prompt_and_all_choices": true,
+        "no_raw_symbols_in_say": true,
+        "data_answer_label_match": true,
+        "official_answer_label_match": true
+      },
+      "failures": [],
+      "warnings": [],
+      "sha256": "9c36769953e413c14240e79545dfdc590b4fa16d153e68d2caba0a8cc2ccf9cc"
+    },
+    {
+      "question_id": "sa-2025h-am1-q3",
+      "status": "PASS",
+      "checks": {
+        "required_fields": true,
+        "source_refs_prompt_and_all_choices": true,
+        "no_raw_symbols_in_say": true,
+        "data_answer_label_match": true,
+        "official_answer_label_match": true
+      },
+      "failures": [],
+      "warnings": [],
+      "sha256": "b27c358864c2395e3c0cd272b04301fc2425dd962ce2cda4951d2bd0a174f99d"
+    },
+    {
+      "question_id": "sa-2025h-am1-q4",
+      "status": "PASS",
+      "checks": {
+        "required_fields": true,
+        "source_refs_prompt_and_all_choices": true,
+        "no_raw_symbols_in_say": true,
+        "data_answer_label_match": true,
+        "official_answer_label_match": true
+      },
+      "failures": [],
+      "warnings": [],
+      "sha256": "c83881e0e5d3757268192df24bfa6f31cb3188eeb1589d741f59d6c544ac75a6"
+    },
+    {
+      "question_id": "sa-2025h-am1-q5",
+      "status": "PASS",
+      "checks": {
+        "required_fields": true,
+        "source_refs_prompt_and_all_choices": true,
+        "no_raw_symbols_in_say": true,
+        "data_answer_label_match": true,
+        "official_answer_label_match": true
+      },
+      "failures": [],
+      "warnings": [],
+      "sha256": "63fd0ea476d4c9ad3c73fe7a6609f1e1bfa4586b1da8ed208038812ab2bd94f8"
+    },
+    {
+      "question_id": "sa-2025h-am1-q6",
+      "status": "PASS",
+      "checks": {
+        "required_fields": true,
+        "source_refs_prompt_and_all_choices": true,
+        "no_raw_symbols_in_say": true,
+        "data_answer_label_match": true,
+        "official_answer_label_match": true
+      },
+      "failures": [],
+      "warnings": [],
+      "sha256": "347080facbd854743caf7a7c201988d1ec901f8a029bccbcbcfe5bc32773192e"
+    },
+    {
+      "question_id": "sa-2025h-am1-q7",
+      "status": "PASS",
+      "checks": {
+        "required_fields": true,
+        "source_refs_prompt_and_all_choices": true,
+        "no_raw_symbols_in_say": true,
+        "data_answer_label_match": true,
+        "official_answer_label_match": true
+      },
+      "failures": [],
+      "warnings": [],
+      "sha256": "6a0235ee4d42062c953142b609bf3fbd8c3f3079136484588a372636aa1e3c67"
+    },
+    {
+      "question_id": "sa-2025h-am1-q8",
+      "status": "PASS",
+      "checks": {
+        "required_fields": true,
+        "source_refs_prompt_and_all_choices": true,
+        "no_raw_symbols_in_say": true,
+        "data_answer_label_match": true,
+        "official_answer_label_match": true
+      },
+      "failures": [],
+      "warnings": [],
+      "sha256": "7fa1e3ba28499b2d395949066e1974c41e9161214280e61acbe4303a47a48325"
+    },
+    {
+      "question_id": "sa-2025h-am1-q9",
+      "status": "PASS",
+      "checks": {
+        "required_fields": true,
+        "source_refs_prompt_and_all_choices": true,
+        "no_raw_symbols_in_say": true,
+        "data_answer_label_match": true,
+        "official_answer_label_match": true
+      },
+      "failures": [],
+      "warnings": [],
+      "sha256": "96af34d7127e897027661acfed4f657ef587018a69ed9a7f51aa36b12570d743"
+    },
+    {
+      "question_id": "sa-2025h-am1-q10",
+      "status": "PASS",
+      "checks": {
+        "required_fields": true,
+        "source_refs_prompt_and_all_choices": true,
+        "no_raw_symbols_in_say": true,
+        "data_answer_label_match": true,
+        "official_answer_label_match": true
+      },
+      "failures": [],
+      "warnings": [],
+      "sha256": "c7dfab2e39d4f534ee12cd240ffc6b27a056d175293a33b69e8425e86e666c34"
+    },
+    {
+      "question_id": "sa-2025h-am1-q11",
+      "status": "PASS",
+      "checks": {
+        "required_fields": true,
+        "source_refs_prompt_and_all_choices": true,
+        "no_raw_symbols_in_say": true,
+        "data_answer_label_match": true,
+        "official_answer_label_match": true
+      },
+      "failures": [],
+      "warnings": [],
+      "sha256": "90e4224efb53fe58cb884c9845d04dacf6a8cfcca5835496665d9d1ce5301a1f"
+    },
+    {
+      "question_id": "sa-2025h-am1-q12",
+      "status": "PASS",
+      "checks": {
+        "required_fields": true,
+        "source_refs_prompt_and_all_choices": true,
+        "no_raw_symbols_in_say": true,
+        "data_answer_label_match": true,
+        "official_answer_label_match": true
+      },
+      "failures": [],
+      "warnings": [],
+      "sha256": "783c65ebcfab21d1c13f12e39cd8f2c9b4fd212424779c5b62914e1ca543a755"
+    },
+    {
+      "question_id": "sa-2025h-am1-q13",
+      "status": "PASS",
+      "checks": {
+        "required_fields": true,
+        "source_refs_prompt_and_all_choices": true,
+        "no_raw_symbols_in_say": true,
+        "data_answer_label_match": true,
+        "official_answer_label_match": true
+      },
+      "failures": [],
+      "warnings": [],
+      "sha256": "f6e8d25507154b70f301b0fed34006fad538219e776672d1239f5852ed60238f"
+    },
+    {
+      "question_id": "sa-2025h-am1-q14",
+      "status": "PASS",
+      "checks": {
+        "required_fields": true,
+        "source_refs_prompt_and_all_choices": true,
+        "no_raw_symbols_in_say": true,
+        "data_answer_label_match": true,
+        "official_answer_label_match": true
+      },
+      "failures": [],
+      "warnings": [],
+      "sha256": "3f1ec5499ffb2334f8f8c6bc9f0bd6ae4eecf05b9e4bc7cdf7959d9f5555c950"
+    },
+    {
+      "question_id": "sa-2025h-am1-q15",
+      "status": "PASS",
+      "checks": {
+        "required_fields": true,
+        "source_refs_prompt_and_all_choices": true,
+        "no_raw_symbols_in_say": true,
+        "data_answer_label_match": true,
+        "official_answer_label_match": true
+      },
+      "failures": [],
+      "warnings": [],
+      "sha256": "cb87abf9bd1031a035ccd9ae2706843ef0d9b6dbcf5843229ebc4614e57fdc0d"
+    },
+    {
+      "question_id": "sa-2025h-am1-q16",
+      "status": "PASS",
+      "checks": {
+        "required_fields": true,
+        "source_refs_prompt_and_all_choices": true,
+        "no_raw_symbols_in_say": true,
+        "data_answer_label_match": true,
+        "official_answer_label_match": true
+      },
+      "failures": [],
+      "warnings": [],
+      "sha256": "280a705724dbfee2ba3d35649f4176e5f7e91bf3c273668f8de70f264a4593ef"
+    },
+    {
+      "question_id": "sa-2025h-am1-q17",
+      "status": "PASS",
+      "checks": {
+        "required_fields": true,
+        "source_refs_prompt_and_all_choices": true,
+        "no_raw_symbols_in_say": true,
+        "data_answer_label_match": true,
+        "official_answer_label_match": true
+      },
+      "failures": [],
+      "warnings": [],
+      "sha256": "b401300082dde19875fe4ac2d9f8dc1a8a6d40acc10f3ff24055be296cc5492b"
+    },
+    {
+      "question_id": "sa-2025h-am1-q18",
+      "status": "PASS",
+      "checks": {
+        "required_fields": true,
+        "source_refs_prompt_and_all_choices": true,
+        "no_raw_symbols_in_say": true,
+        "data_answer_label_match": true,
+        "official_answer_label_match": true
+      },
+      "failures": [],
+      "warnings": [],
+      "sha256": "aba4a651e842cdf94186a181b0909b72c884256577ffb5790f32bbcc7c7c4469"
+    },
+    {
+      "question_id": "sa-2025h-am1-q19",
+      "status": "PASS",
+      "checks": {
+        "required_fields": true,
+        "source_refs_prompt_and_all_choices": true,
+        "no_raw_symbols_in_say": true,
+        "data_answer_label_match": true,
+        "official_answer_label_match": true
+      },
+      "failures": [],
+      "warnings": [],
+      "sha256": "8e6191d2b7342f3082d865060b6ae6066a3fb96ed8204e14d673aebd63599128"
+    },
+    {
+      "question_id": "sa-2025h-am1-q20",
+      "status": "PASS",
+      "checks": {
+        "required_fields": true,
+        "source_refs_prompt_and_all_choices": true,
+        "no_raw_symbols_in_say": true,
+        "data_answer_label_match": true,
+        "official_answer_label_match": true
+      },
+      "failures": [],
+      "warnings": [],
+      "sha256": "9505a86d44360a8b95a073e7806a6630cb09c2f1bc26b08d9d2eb4028c8bfc68"
+    },
+    {
+      "question_id": "sa-2025h-am1-q21",
+      "status": "PASS",
+      "checks": {
+        "required_fields": true,
+        "source_refs_prompt_and_all_choices": true,
+        "no_raw_symbols_in_say": true,
+        "data_answer_label_match": true,
+        "official_answer_label_match": true
+      },
+      "failures": [],
+      "warnings": [],
+      "sha256": "82eacfcd957378331fa10eb3c44cad8fb255558f20480d656f97b0e5d005c4cc"
+    },
+    {
+      "question_id": "sa-2025h-am1-q22",
+      "status": "PASS",
+      "checks": {
+        "required_fields": true,
+        "source_refs_prompt_and_all_choices": true,
+        "no_raw_symbols_in_say": true,
+        "data_answer_label_match": true,
+        "official_answer_label_match": true
+      },
+      "failures": [],
+      "warnings": [],
+      "sha256": "8b6b8a4ba3a69bfe6789913fd12691acc98f16aa6427c2d31844817d7ec21bbc"
+    },
+    {
+      "question_id": "sa-2025h-am1-q23",
+      "status": "PASS",
+      "checks": {
+        "required_fields": true,
+        "source_refs_prompt_and_all_choices": true,
+        "no_raw_symbols_in_say": true,
+        "data_answer_label_match": true,
+        "official_answer_label_match": true
+      },
+      "failures": [],
+      "warnings": [],
+      "sha256": "65b645f9e2e6d52ebb8f142f88dc625968adaa786307509219909498f2b35fa0"
+    },
+    {
+      "question_id": "sa-2025h-am1-q24",
+      "status": "PASS",
+      "checks": {
+        "required_fields": true,
+        "source_refs_prompt_and_all_choices": true,
+        "no_raw_symbols_in_say": true,
+        "data_answer_label_match": true,
+        "official_answer_label_match": true
+      },
+      "failures": [],
+      "warnings": [],
+      "sha256": "689cfd73fc692e40086b50858a30e92113c9311d76554deaf34b3f7ebf7b8977"
+    },
+    {
+      "question_id": "sa-2025h-am1-q25",
+      "status": "PASS",
+      "checks": {
+        "required_fields": true,
+        "source_refs_prompt_and_all_choices": true,
+        "no_raw_symbols_in_say": true,
+        "data_answer_label_match": true,
+        "official_answer_label_match": true
+      },
+      "failures": [],
+      "warnings": [],
+      "sha256": "8662aad4010900fd9f22dae23b0687a59d89cc73af849700a156720ed20067e5"
+    },
+    {
+      "question_id": "sa-2025h-am1-q26",
+      "status": "PASS",
+      "checks": {
+        "required_fields": true,
+        "source_refs_prompt_and_all_choices": true,
+        "no_raw_symbols_in_say": true,
+        "data_answer_label_match": true,
+        "official_answer_label_match": true
+      },
+      "failures": [],
+      "warnings": [],
+      "sha256": "7c25368e99d3a0f2f5db8b996ced32a32a9a25a6d2e275c399a7630ba1109a7f"
+    },
+    {
+      "question_id": "sa-2025h-am1-q27",
+      "status": "PASS",
+      "checks": {
+        "required_fields": true,
+        "source_refs_prompt_and_all_choices": true,
+        "no_raw_symbols_in_say": true,
+        "data_answer_label_match": true,
+        "official_answer_label_match": true
+      },
+      "failures": [],
+      "warnings": [],
+      "sha256": "098b81ea6f0a131c72e07b334ffe76ffbdc6ed021cc55a33d415875440e726b5"
+    },
+    {
+      "question_id": "sa-2025h-am1-q28",
+      "status": "PASS",
+      "checks": {
+        "required_fields": true,
+        "source_refs_prompt_and_all_choices": true,
+        "no_raw_symbols_in_say": true,
+        "data_answer_label_match": true,
+        "official_answer_label_match": true
+      },
+      "failures": [],
+      "warnings": [],
+      "sha256": "fd2a98f083c399a85842d78105dcecc3e000d11217d6458347de6799fc4e427d"
+    },
+    {
+      "question_id": "sa-2025h-am1-q29",
+      "status": "PASS",
+      "checks": {
+        "required_fields": true,
+        "source_refs_prompt_and_all_choices": true,
+        "no_raw_symbols_in_say": true,
+        "data_answer_label_match": true,
+        "official_answer_label_match": true
+      },
+      "failures": [],
+      "warnings": [],
+      "sha256": "32126d149cd91cf65aa6d39d47d668e1e3a1deb48483447c13320f6169f9731b"
+    },
+    {
+      "question_id": "sa-2025h-am1-q30",
+      "status": "PASS",
+      "checks": {
+        "required_fields": true,
+        "source_refs_prompt_and_all_choices": true,
+        "no_raw_symbols_in_say": true,
+        "data_answer_label_match": true,
+        "official_answer_label_match": true
+      },
+      "failures": [],
+      "warnings": [],
+      "sha256": "915659185605f513ef57b6346ffe67940a72c4b9bbb6e65a7ae712df075bb5a2"
+    },
+    {
+      "question_id": "sa-2025h-am2-q1",
+      "status": "FAIL",
+      "checks": {
+        "required_fields": true,
+        "source_refs_prompt_and_all_choices": true,
+        "no_raw_symbols_in_say": true,
+        "data_answer_label_match": true,
+        "official_answer_label_match": false
+      },
+      "failures": [
+        "K-5 入力不一致: data/questions=ア / IPA公式解答=エ。データ保持の指定に従い書換えず、当該問の合成を止める。"
+      ],
+      "warnings": [],
+      "sha256": "0ca4cf75aaace968aeafef8deb44fdef2335341fc33118ca8e891a1f8ccef54b"
+    },
+    {
+      "question_id": "sa-2025h-am2-q2",
+      "status": "FAIL",
+      "checks": {
+        "required_fields": true,
+        "source_refs_prompt_and_all_choices": true,
+        "no_raw_symbols_in_say": true,
+        "data_answer_label_match": true,
+        "official_answer_label_match": false
+      },
+      "failures": [
+        "K-5 入力不一致: data/questions=イ / IPA公式解答=エ。データ保持の指定に従い書換えず、当該問の合成を止める。"
+      ],
+      "warnings": [],
+      "sha256": "7efdd7648c9ea8ce428a7a5375b6b9668d412affcf0485897b7c51f6f3690072"
+    },
+    {
+      "question_id": "sa-2025h-am2-q3",
+      "status": "PASS",
+      "checks": {
+        "required_fields": true,
+        "source_refs_prompt_and_all_choices": true,
+        "no_raw_symbols_in_say": true,
+        "data_answer_label_match": true,
+        "official_answer_label_match": true
+      },
+      "failures": [],
+      "warnings": [],
+      "sha256": "829e0ead89011b3c34c39625efa3da94d166abe1b06e6cb025cbbd9422e3e324"
+    },
+    {
+      "question_id": "sa-2025h-am2-q4",
+      "status": "PASS",
+      "checks": {
+        "required_fields": true,
+        "source_refs_prompt_and_all_choices": true,
+        "no_raw_symbols_in_say": true,
+        "data_answer_label_match": true,
+        "official_answer_label_match": true
+      },
+      "failures": [],
+      "warnings": [],
+      "sha256": "dc0a85b4264a99426dcc3677442270c846ad95c0748773237e2cb8d1abd44ca0"
+    },
+    {
+      "question_id": "sa-2025h-am2-q5",
+      "status": "PASS",
+      "checks": {
+        "required_fields": true,
+        "source_refs_prompt_and_all_choices": true,
+        "no_raw_symbols_in_say": true,
+        "data_answer_label_match": true,
+        "official_answer_label_match": true
+      },
+      "failures": [],
+      "warnings": [],
+      "sha256": "4245b8848a67ca40d8bde4772ab6d62df88de98eea8abaa9cead7985ef99604f"
+    },
+    {
+      "question_id": "sa-2025h-am2-q6",
+      "status": "PASS",
+      "checks": {
+        "required_fields": true,
+        "source_refs_prompt_and_all_choices": true,
+        "no_raw_symbols_in_say": true,
+        "data_answer_label_match": true,
+        "official_answer_label_match": true
+      },
+      "failures": [],
+      "warnings": [],
+      "sha256": "be937d017d929a951672c8ef2ebd0aba1dd7185bacd371c05087a15ee04cb9a6"
+    },
+    {
+      "question_id": "sa-2025h-am2-q7",
+      "status": "PASS",
+      "checks": {
+        "required_fields": true,
+        "source_refs_prompt_and_all_choices": true,
+        "no_raw_symbols_in_say": true,
+        "data_answer_label_match": true,
+        "official_answer_label_match": true
+      },
+      "failures": [],
+      "warnings": [],
+      "sha256": "8d5df6b9c03a9f85c5cd59b6cb15aacc9935b81a31975818d0b50eedaca028ef"
+    },
+    {
+      "question_id": "sa-2025h-am2-q9",
+      "status": "PASS",
+      "checks": {
+        "required_fields": true,
+        "source_refs_prompt_and_all_choices": true,
+        "no_raw_symbols_in_say": true,
+        "data_answer_label_match": true,
+        "official_answer_label_match": true
+      },
+      "failures": [],
+      "warnings": [],
+      "sha256": "92050d7cd39497ee442c07f54ee2a34e4ace2419779f1dd5f2724594dd26eb4a"
+    },
+    {
+      "question_id": "sa-2025h-am2-q10",
+      "status": "PASS",
+      "checks": {
+        "required_fields": true,
+        "source_refs_prompt_and_all_choices": true,
+        "no_raw_symbols_in_say": true,
+        "data_answer_label_match": true,
+        "official_answer_label_match": true
+      },
+      "failures": [],
+      "warnings": [],
+      "sha256": "b308a7d38390b87905c6fbd97d5897d19ac9179077b601fde0726b78346b591a"
+    },
+    {
+      "question_id": "sa-2025h-am2-q11",
+      "status": "PASS",
+      "checks": {
+        "required_fields": true,
+        "source_refs_prompt_and_all_choices": true,
+        "no_raw_symbols_in_say": true,
+        "data_answer_label_match": true,
+        "official_answer_label_match": true
+      },
+      "failures": [],
+      "warnings": [],
+      "sha256": "c0c5033f004b43ecb4b64bafe8dedcac97cecaa870a1400af5c99a530b8b7072"
+    },
+    {
+      "question_id": "sa-2025h-am2-q12",
+      "status": "PASS",
+      "checks": {
+        "required_fields": true,
+        "source_refs_prompt_and_all_choices": true,
+        "no_raw_symbols_in_say": true,
+        "data_answer_label_match": true,
+        "official_answer_label_match": true
+      },
+      "failures": [],
+      "warnings": [],
+      "sha256": "8504df0e33382359bd11554c11966ff737de46458223bed963825ca36bfd04f0"
+    },
+    {
+      "question_id": "sa-2025h-am2-q13",
+      "status": "PASS",
+      "checks": {
+        "required_fields": true,
+        "source_refs_prompt_and_all_choices": true,
+        "no_raw_symbols_in_say": true,
+        "data_answer_label_match": true,
+        "official_answer_label_match": true
+      },
+      "failures": [],
+      "warnings": [],
+      "sha256": "b1eb7685d3e9b649d9f61a6e368dbcfa521740f5660946ef18f1e5e12cd276b2"
+    },
+    {
+      "question_id": "sa-2025h-am2-q14",
+      "status": "PASS",
+      "checks": {
+        "required_fields": true,
+        "source_refs_prompt_and_all_choices": true,
+        "no_raw_symbols_in_say": true,
+        "data_answer_label_match": true,
+        "official_answer_label_match": true
+      },
+      "failures": [],
+      "warnings": [],
+      "sha256": "c47fc44bd3f5e37b3bf64412871752048190f6548af3d23427aefdb9aef153cf"
+    },
+    {
+      "question_id": "sa-2025h-am2-q15",
+      "status": "PASS",
+      "checks": {
+        "required_fields": true,
+        "source_refs_prompt_and_all_choices": true,
+        "no_raw_symbols_in_say": true,
+        "data_answer_label_match": true,
+        "official_answer_label_match": true
+      },
+      "failures": [],
+      "warnings": [],
+      "sha256": "1a420f08636c5b3413c6e4ad604ccd76311a0a84fc1eea62d77b5da6f2f73afc"
+    },
+    {
+      "question_id": "sa-2025h-am2-q16",
+      "status": "PASS",
+      "checks": {
+        "required_fields": true,
+        "source_refs_prompt_and_all_choices": true,
+        "no_raw_symbols_in_say": true,
+        "data_answer_label_match": true,
+        "official_answer_label_match": true
+      },
+      "failures": [],
+      "warnings": [],
+      "sha256": "05ba065993370202a4ec6a3c4eeeeea4988cfdd5bf069cdd050c7c7b2dcddf9b"
+    },
+    {
+      "question_id": "sa-2025h-am2-q17",
+      "status": "PASS",
+      "checks": {
+        "required_fields": true,
+        "source_refs_prompt_and_all_choices": true,
+        "no_raw_symbols_in_say": true,
+        "data_answer_label_match": true,
+        "official_answer_label_match": true
+      },
+      "failures": [],
+      "warnings": [],
+      "sha256": "1d9e73552be4675a477fd5b6637904186dc1885858aced62ebf0ecb15daa6205"
+    },
+    {
+      "question_id": "sa-2025h-am2-q18",
+      "status": "PASS",
+      "checks": {
+        "required_fields": true,
+        "source_refs_prompt_and_all_choices": true,
+        "no_raw_symbols_in_say": true,
+        "data_answer_label_match": true,
+        "official_answer_label_match": true
+      },
+      "failures": [],
+      "warnings": [],
+      "sha256": "334c5e9356686ba285d94805b67a23dc77244019c2f41a0117776a75af08013c"
+    },
+    {
+      "question_id": "sa-2025h-am2-q19",
+      "status": "PASS",
+      "checks": {
+        "required_fields": true,
+        "source_refs_prompt_and_all_choices": true,
+        "no_raw_symbols_in_say": true,
+        "data_answer_label_match": true,
+        "official_answer_label_match": true
+      },
+      "failures": [],
+      "warnings": [],
+      "sha256": "5b2daa68020083272c89cef70fd13a954e2209ab649093b1cf22d7bcf48a5cc2"
+    },
+    {
+      "question_id": "sa-2025h-am2-q20",
+      "status": "PASS",
+      "checks": {
+        "required_fields": true,
+        "source_refs_prompt_and_all_choices": true,
+        "no_raw_symbols_in_say": true,
+        "data_answer_label_match": true,
+        "official_answer_label_match": true
+      },
+      "failures": [],
+      "warnings": [],
+      "sha256": "c382f21d55267e2f3e43299484e6240cb5659e74238649c8aa3acf0380beec34"
+    },
+    {
+      "question_id": "sa-2025h-am2-q21",
+      "status": "FAIL",
+      "checks": {
+        "required_fields": true,
+        "source_refs_prompt_and_all_choices": true,
+        "no_raw_symbols_in_say": true,
+        "data_answer_label_match": true,
+        "official_answer_label_match": false
+      },
+      "failures": [
+        "K-5 入力不一致: data/questions=ア / IPA公式解答=エ。データ保持の指定に従い書換えず、当該問の合成を止める。"
+      ],
+      "warnings": [],
+      "sha256": "6e0095d6a35a7441bfd5d6eda57bbf223e3cbaff5fed639ac04faab81e7acf5d"
+    },
+    {
+      "question_id": "sa-2025h-am2-q22",
+      "status": "PASS",
+      "checks": {
+        "required_fields": true,
+        "source_refs_prompt_and_all_choices": true,
+        "no_raw_symbols_in_say": true,
+        "data_answer_label_match": true,
+        "official_answer_label_match": true
+      },
+      "failures": [],
+      "warnings": [],
+      "sha256": "0954c9c7e65b9166230a135f6d5ebf975e7f0d8e853022866736a88961567089"
+    },
+    {
+      "question_id": "sa-2025h-am2-q23",
+      "status": "PASS",
+      "checks": {
+        "required_fields": true,
+        "source_refs_prompt_and_all_choices": true,
+        "no_raw_symbols_in_say": true,
+        "data_answer_label_match": true,
+        "official_answer_label_match": true
+      },
+      "failures": [],
+      "warnings": [],
+      "sha256": "8cb7c088a6c721ca7b5eb1a2c85b60554f6825e4dd191a2fc06a44d1d535dd25"
+    },
+    {
+      "question_id": "sa-2025h-am2-q25",
+      "status": "PASS",
+      "checks": {
+        "required_fields": true,
+        "source_refs_prompt_and_all_choices": true,
+        "no_raw_symbols_in_say": true,
+        "data_answer_label_match": true,
+        "official_answer_label_match": true
+      },
+      "failures": [],
+      "warnings": [],
+      "sha256": "207771b85b38514aac5066d287e385772d7e0e0477cb816fa25aede8fe211e8c"
+    }
+  ]
+}
