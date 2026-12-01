@@ -1,0 +1,249 @@
+{
+  "question_id": "emkohyo-EM20261806-q3",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.exam.or.jp/wp-content/uploads/2026/08/EM20261806.pdf#page=3",
+    "answer_url": "https://www.exam.or.jp/wp-content/uploads/2026/08/EM20261806.pdf#page=3"
+  },
+  "original": {
+    "prompt": "密度2.65g・cm⁻³、粒径10.0µmの球形粒子について、18.0℃の水中において10cmの距離を沈降する時間として、正しい値に最も近いものは次のうちどれか。",
+    "conditions": [
+      "ただし、粒子の沈降時間はストークスの式に従い、水の密度と粘性係数は、15℃と20℃ではそれぞれ以下のとおりとする。また、重力加速度は980cm・s⁻²とする。温度 水の密度（g・cm⁻³） 水の粘性係数（g・cm⁻¹・s⁻¹）\n15℃ 0.99913 0.01138\n20℃ 0.99823 0.01006"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "18分40秒"
+      },
+      {
+        "label_official": "2",
+        "text": "19分10秒"
+      },
+      {
+        "label_official": "3",
+        "text": "19分40秒"
+      },
+      {
+        "label_official": "4",
+        "text": "20分10秒"
+      },
+      {
+        "label_official": "5",
+        "text": "20分40秒"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "球形粒子の沈降時間として、正しい値に最も近いものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。球形粒子の沈降時間。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "密度2点65グラム毎立方センチメートル、粒径10点0マイクロメートルの球形粒子について、18点0度の水中において10センチメートルの距離を沈降する時間として、正しい値に最も近いものは選択肢のうちどれか。",
+      "transform_codes": [
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ただし、粒子の沈降時間はストークスの式に従い、水の密度と粘性係数は、15度と20度ではそれぞれ以下のとおりとします。15度では水の密度が1立方センチメートルあたり0点99913グラム、粘性係数が0点01138グラム毎センチメートル毎秒です。20度では、水の密度が1立方センチメートルあたり0点99823グラム、粘性係数が0点01006グラム毎センチメートル毎秒です。また、重力加速度は毎秒毎秒980センチメートルとします。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s4",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、18分40秒。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s5",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、19分10秒。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s6",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、19分40秒。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s7",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、20分10秒。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s8",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、20分40秒。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s9",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "球形粒子の沈降時間として、正しい値に最も近いものはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。19分40秒です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "18度は15度から20度までの区間の5分の3です。直線で補間すると、水の密度は約0点99859グラム毎立方センチメートル、粘性係数は約0点010588グラム毎センチメートル毎秒です。ストークスの式で求める沈降速度は毎秒約0点00849センチメートルです。10センチメートルをこの速度で割ると約1178秒、つまり19分38秒です。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "沈降時間は、距離を指定温度での沈降速度で割って求めます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "18分40秒",
+      "error_span": "18分40秒",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "19分10秒",
+      "error_span": "19分10秒",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "19分40秒",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "20分10秒",
+      "error_span": "20分10秒",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "20分40秒",
+      "error_span": "20分40秒",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "次のうち",
+      "meaning": "選択肢を指す参照",
+      "reading": "選択肢のうち"
+    },
+    {
+      "literal": "g・cm⁻³",
+      "meaning": "逆数を含む単位",
+      "reading": "グラム毎立方センチメートル"
+    },
+    {
+      "literal": "µm",
+      "meaning": "数値に付く単位",
+      "reading": "マイクロメートル"
+    },
+    {
+      "literal": "℃",
+      "meaning": "数値に付く単位",
+      "reading": "度"
+    },
+    {
+      "literal": "cm",
+      "meaning": "数値に付く単位",
+      "reading": "センチメートル"
+    },
+    {
+      "literal": "2.6",
+      "meaning": "小数点",
+      "reading": "2点6"
+    },
+    {
+      "literal": "0.0",
+      "meaning": "小数点",
+      "reading": "0点0"
+    },
+    {
+      "literal": "8.0",
+      "meaning": "小数点",
+      "reading": "8点0"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "18℃の密度と粘性係数を線形補間しストークス式で計算すると約1178秒、つまり19分38秒で、19分40秒が最も近い。",
+      "source": "https://www.nra.go.jp/data/000447909.pdf"
+    }
+  ]
+}
