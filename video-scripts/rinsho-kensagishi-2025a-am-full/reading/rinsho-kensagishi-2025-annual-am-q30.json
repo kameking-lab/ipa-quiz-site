@@ -1,0 +1,289 @@
+{
+  "question_id": "rinsho-kensagishi-2025-annual-am-q30",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-07a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-07seitou.pdf"
+  },
+  "original": {
+    "prompt": "蛋白で誤っているのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "セルロプラスミンは銅を運搬する。"
+      },
+      {
+        "label_official": "2",
+        "text": "フェリチンは肝臓に多く分布している。"
+      },
+      {
+        "label_official": "3",
+        "text": "トランスサイレチンはビタミンA の代謝に関与する。"
+      },
+      {
+        "label_official": "4",
+        "text": "レチノール結合蛋白の血中半減期は約12 時間である。"
+      },
+      {
+        "label_official": "5",
+        "text": "トランスフェリンは1 分子に約3,000 個の鉄原子を含有する。"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "蛋白で誤っているのはどれか。1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q30.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問30。臨床検査の基礎。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "蛋白で誤っているのはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q30.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。セルロプラスミンは銅を運搬する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q30.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。フェリチンは肝臓に多く分布している。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q30.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。トランスサイレチンはビタミンA の代謝に関与する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q30.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。レチノール結合蛋白の血中半減期は約12 時間である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q30.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。トランスフェリンは1 分子に約3000 個の鉄原子を含有する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q30.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "蛋白で誤っているのはどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.09",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は、5番。トランスフェリンは1 分子に約3000 個の鉄原子を含有する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q30.10",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、トランスフェリンは1 分子に約3000 個の鉄原子を含有するという内容でした。誤っている選択肢です。トランスフェリンは1分子に2個の鉄イオンを結合します。約3000個という多数の鉄の貯蔵を、トランスフェリンの機能とするのは誤りです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q30.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、セルロプラスミンは銅を運搬するという内容でした。セルロプラスミンは銅を結合する血漿蛋白です。血中の銅の運搬と、鉄の酸化に関わる作用をもち、この記述は正しい内容です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q30.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、フェリチンは肝臓に多く分布しているという内容でした。フェリチンは鉄の貯蔵蛋白で、肝臓などに多く分布します。鉄を血中で運ぶトランスフェリンとは役割が異なります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q30.13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、トランスサイレチンはビタミンA の代謝に関与するという内容でした。トランスサイレチンはレチノール結合蛋白と複合体を形成し、ビタミンAの輸送・代謝に関与します。甲状腺ホルモンを運ぶ作用もあります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q30.14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、レチノール結合蛋白の血中半減期は約12 時間であるという内容でした。レチノール結合蛋白の血中半減期は約12時間と短く、この記述は正しい内容です。アルブミンなど長い半減期の蛋白と区別します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q30.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "約3000個という多数の鉄の貯蔵を、トランスフェリンの機能とするのは誤りです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "セルロプラスミンは銅を運搬する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q30.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "フェリチンは肝臓に多く分布している",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q30.12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "トランスサイレチンはビタミンA の代謝に関与する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q30.13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "レチノール結合蛋白の血中半減期は約12 時間である",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q30.14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "トランスフェリンは1 分子に約3,000 個の鉄原子を含有する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q30.10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q30.10",
+        "q30.11",
+        "q30.12",
+        "q30.13"
+      ],
+      "kind": "compare",
+      "title": "臨床検査の基礎",
+      "rows": [
+        [
+          "5番",
+          "誤っている選択肢です"
+        ],
+        [
+          "1番",
+          "セルロプラスミンは銅を結合する血漿蛋白です"
+        ],
+        [
+          "2番",
+          "フェリチンは鉄の貯蔵蛋白で、肝臓などに多く分布します"
+        ],
+        [
+          "3番",
+          "トランスサイレチンはレチノール結合蛋白と複合体を形成し、ビタミンAの輸送・代謝に関与します"
+        ]
+      ],
+      "active": {
+        "q30.10": 0,
+        "q30.11": 1,
+        "q30.12": 2,
+        "q30.13": 3
+      }
+    }
+  ]
+}

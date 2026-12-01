@@ -1,0 +1,292 @@
+{
+  "question_id": "rinsho-kensagishi-2025-annual-am-q86",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-07a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-07seitou.pdf"
+  },
+  "original": {
+    "prompt": "緊急輸血あるいは患者と同じABO 血液型の赤血球液が不足した場合、患者と輸血する赤血球液のABO 血液型で輸血可能な組合せはどれか。2 つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "A 型の患者 ― B 型"
+      },
+      {
+        "label_official": "2",
+        "text": "B 型の患者 ― A 型"
+      },
+      {
+        "label_official": "3",
+        "text": "O 型の患者 ― AB 型"
+      },
+      {
+        "label_official": "4",
+        "text": "AB 型の患者 ― B 型"
+      },
+      {
+        "label_official": "5",
+        "text": "血液型不明の患者 ― O 型"
+      }
+    ],
+    "answer_official_label": [
+      "4",
+      "5"
+    ]
+  },
+  "ask": {
+    "text": "緊急輸血あるいについて、当てはまる組合せはどれか。2つ選んでください。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "q86.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問86。緊急輸血あるい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q86.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "緊急輸血あるいは患者と同じABO 血液型の赤血球液が不足した場合、患者と輸血する赤血球液のABO 血液型で輸血可能な組合せはどれか。2 つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q86.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。A 型の患者 、 B 型。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q86.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。B 型の患者 、 A 型。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q86.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。O 型の患者 、 AB 型。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q86.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。AB 型の患者 、 B 型。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q86.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。血液型不明の患者 、 O 型。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q86.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "緊急輸血あるいについて、当てはまる組合せはどれか。2つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q86.09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は、4番と5番。AB 型の患者 、 B 型。血液型不明の患者 、 O 型です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q86.10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、AB 型の患者 、 B 型という内容でした。正しい選択肢です。AB型患者は通常、抗A・抗Bをもたないため、ABOの関係ではB型赤血球液を用いる組合せが可能です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q86.11",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、血液型不明の患者 、 O 型という内容でした。正しい選択肢です。血液型不明の緊急時には、赤血球上にA・B抗原をもたないO型赤血球液がABO不適合を避ける選択肢になります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q86.12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、A 型の患者 、 B 型という内容でした。A型患者には通常、抗B抗体があります。B抗原をもつB型赤血球液を輸血する組合せはABO不適合になります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q86.13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、B 型の患者 、 A 型という内容でした。B型患者には通常、抗A抗体があります。A抗原をもつA型赤血球液を輸血する組合せはABO不適合になります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q86.14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、O 型の患者 、 AB 型という内容でした。O型患者には通常、抗A抗体と抗B抗体があります。両方の抗原をもつAB型赤血球液を輸血する組合せは不適合です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q86.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "AB型患者は通常、抗A・抗Bをもたないため、ABOの関係ではB型赤血球液を用いる組合せが可能です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "A 型の患者 ― B 型",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q86.12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "B 型の患者 ― A 型",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q86.13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "O 型の患者 ― AB 型",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q86.14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "AB 型の患者 ― B 型",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q86.10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "血液型不明の患者 ― O 型",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q86.11"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q86.10",
+        "q86.11",
+        "q86.12",
+        "q86.13"
+      ],
+      "kind": "compare",
+      "title": "緊急輸血あるい",
+      "rows": [
+        [
+          "4番",
+          "正しい選択肢です"
+        ],
+        [
+          "5番",
+          "正しい選択肢です"
+        ],
+        [
+          "1番",
+          "A型患者には通常、抗B抗体があります"
+        ],
+        [
+          "2番",
+          "B型患者には通常、抗A抗体があります"
+        ]
+      ],
+      "active": {
+        "q86.10": 0,
+        "q86.11": 1,
+        "q86.12": 2,
+        "q86.13": 3
+      }
+    }
+  ]
+}

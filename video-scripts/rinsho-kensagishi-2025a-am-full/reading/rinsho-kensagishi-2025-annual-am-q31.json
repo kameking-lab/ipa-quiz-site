@@ -1,0 +1,289 @@
+{
+  "question_id": "rinsho-kensagishi-2025-annual-am-q31",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-07a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-07seitou.pdf"
+  },
+  "original": {
+    "prompt": "ホルモンで正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "TSH はBasedow 病で高値を示す。"
+      },
+      {
+        "label_official": "2",
+        "text": "ACTH はCushing 病で低値を示す。"
+      },
+      {
+        "label_official": "3",
+        "text": "C-ペプチドはインスリノーマで低値を示す。"
+      },
+      {
+        "label_official": "4",
+        "text": "ガストリンはZollinger-Ellison 症候群で高値を示す。"
+      },
+      {
+        "label_official": "5",
+        "text": "ADH は抗利尿ホルモン不適合分泌症候群〈SIADH〉で低値を示す。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "ホルモンで正しいのはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q31.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問31。臨床検査の基礎。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q31.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ホルモンで正しいのはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q31.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。TSH はBasedow 病で高値を示す。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q31.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ACTH はCushing 病で低値を示す。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q31.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。C-ペプチドはインスリノーマで低値を示す。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q31.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ガストリンはZollinger-Ellison 症候群で高値を示す。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q31.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ADH は抗利尿ホルモン不適合分泌症候群〈SIADH〉で低値を示す。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q31.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ホルモンで正しいのはどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q31.09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は、4番。ガストリンはZollinger-Ellison 症候群で高値を示す。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q31.10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、ガストリンはZollinger-Ellison 症候群で高値を示すという内容でした。正しい。ガストリノーマから多量のガストリンが分泌され、高ガストリン血症と胃酸分泌亢進を生じる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q31.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、TSH はBasedow 病で高値を示すという内容でした。Basedow病では甲状腺ホルモンが過剰となり、負のフィードバックによって下垂体のTSH分泌は抑制される。通常、TSHは低値を示す。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q31.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、ACTH はCushing 病で低値を示すという内容でした。Cushing病はACTHを分泌する下垂体腺腫による病態で、ACTHの過剰または高コルチゾール血症に対して不適切に抑制されない分泌がみられる。副腎性Cushing症候群のACTH低値と区別する。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q31.13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、C-ペプチドはインスリノーマで低値を示すという内容でした。インスリノーマは膵ベータ細胞由来の腫瘍で、内因性インスリン分泌が増える。インスリンとともに分泌されるC-ペプチドは低血糖時にも不適切に高値を示す。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q31.14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、ADH は抗利尿ホルモン不適合分泌症候群〈SIADH〉で低値を示すという内容でした。SIADHでは体液の浸透圧などに対して不適切なADH作用が持続し、水が過剰に保持される。ADH低値を特徴とする病態ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q31.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ガストリノーマから多量のガストリンが分泌され、高ガストリン血症と胃酸分泌亢進を生じる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "TSH はBasedow 病で高値を示す",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q31.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ACTH はCushing 病で低値を示す",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q31.12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "C-ペプチドはインスリノーマで低値を示す",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q31.13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "ガストリンはZollinger-Ellison 症候群で高値を示す",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q31.10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "ADH は抗利尿ホルモン不適合分泌症候群〈SIADH〉で低値を示す",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q31.14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q31.10",
+        "q31.11",
+        "q31.12",
+        "q31.13"
+      ],
+      "kind": "compare",
+      "title": "臨床検査の基礎",
+      "rows": [
+        [
+          "4番",
+          "正しい"
+        ],
+        [
+          "1番",
+          "Basedow病では甲状腺ホルモンが過剰となり、負のフィードバックによって下垂体のTSH分泌は抑制される"
+        ],
+        [
+          "2番",
+          "副腎性Cushing症候群のACTH低値と区別する"
+        ],
+        [
+          "3番",
+          "インスリノーマは膵ベータ細胞由来の腫瘍で、内因性インスリン分泌が増える"
+        ]
+      ],
+      "active": {
+        "q31.10": 0,
+        "q31.11": 1,
+        "q31.12": 2,
+        "q31.13": 3
+      }
+    }
+  ]
+}

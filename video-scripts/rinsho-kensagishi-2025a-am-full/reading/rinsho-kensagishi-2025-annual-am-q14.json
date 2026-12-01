@@ -1,0 +1,289 @@
+{
+  "question_id": "rinsho-kensagishi-2025-annual-am-q14",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-07a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-07seitou.pdf"
+  },
+  "original": {
+    "prompt": "ネフローゼ症候群で誤っているのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "浮　腫"
+      },
+      {
+        "label_official": "2",
+        "text": "乏　尿"
+      },
+      {
+        "label_official": "3",
+        "text": "蛋白尿"
+      },
+      {
+        "label_official": "4",
+        "text": "血清アルブミン低下"
+      },
+      {
+        "label_official": "5",
+        "text": "LDL-コレステロール低下"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "ネフローゼ症候群で誤っているのはどれか。1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q14.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。臨床検査の基礎。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ネフローゼ症候群で誤っているのはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q14.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。浮 腫。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q14.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。乏 尿。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q14.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。蛋白尿。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q14.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。血清アルブミン低下。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q14.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。LDL-コレステロール低下。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q14.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ネフローゼ症候群で誤っているのはどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.09",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は、5番。LDL-コレステロール低下です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q14.10",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、LDL-コレステロール低下という内容でした。誤り。LDL-コレステロールは上昇する。低下するという記述が誤りで、これが正答です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q14.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、浮 腫という内容でした。正しい、誤りではありません。低アルブミン血症による膠質浸透圧低下で浮腫を生じる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q14.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、乏 尿という内容でした。正しい、誤りではありません。高度の浮腫で循環血漿量が減少する場合や腎機能低下例では乏尿がみられうる。公式正答は5のみで、本肢は誤りとされていない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q14.13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、蛋白尿という内容でした。正しい、誤りではありません。糸球体係蹄壁の透過性亢進による高度蛋白尿が診断の中心です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q14.14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、血清アルブミン低下という内容でした。正しい、誤りではありません。尿中への蛋白喪失により血清アルブミンは低下する。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q14.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "低下するという記述が誤りで、これが正答です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "浮　腫",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q14.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "乏　尿",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q14.12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "蛋白尿",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q14.13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "血清アルブミン低下",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q14.14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "LDL-コレステロール低下",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q14.10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q14.10",
+        "q14.11",
+        "q14.12",
+        "q14.13"
+      ],
+      "kind": "compare",
+      "title": "臨床検査の基礎",
+      "rows": [
+        [
+          "5番",
+          "誤り"
+        ],
+        [
+          "1番",
+          "正しい、誤りではありません"
+        ],
+        [
+          "2番",
+          "正しい、誤りではありません"
+        ],
+        [
+          "3番",
+          "正しい、誤りではありません"
+        ]
+      ],
+      "active": {
+        "q14.10": 0,
+        "q14.11": 1,
+        "q14.12": 2,
+        "q14.13": 3
+      }
+    }
+  ]
+}
