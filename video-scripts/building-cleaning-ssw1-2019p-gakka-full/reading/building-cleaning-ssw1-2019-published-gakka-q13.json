@@ -93,7 +93,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番、開始位置から左へ進む経路です。",
+      "say": "正解は1番。上側から左へ進み、左端と下端を通ってから、机の周りを含めて床を磨く経路です。",
       "transform_codes": [
         "label"
       ],
@@ -103,7 +103,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、上側の開始位置から左へ出て左端と下端を通り、机の周りを含めて作業を進める経路です。進行方向と電源コードの位置関係も意識します。",
+      "say": "1番は、上側の開始位置から左へ進み、左端と下端を回る経路でした。作業動線とは、作業する人や道具が進む道筋です。端に沿って進んだあと、机の周りを含めて床を磨きます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -111,7 +111,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は開始位置から右へ進み、上側を何度も往復します。開始後に進む方向と外周を通る順番が異なります。",
+      "say": "2番は、上側の開始位置から右に進み、上側を繰り返し往復する経路でした。1番のように早い段階で左端と下端を通る順番とは違います。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -119,7 +119,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "床磨き機の動線は、開始位置からの最初の向きと、外周や机の周りを通る順序に注目します。",
+      "say": "床磨き機の経路は、開始後の進む向きと、端を通る順番を追って判断します。",
       "transform_codes": []
     }
   ],
@@ -137,7 +137,7 @@
       "verdict": "incorrect",
       "judgement_span": "イラスト2",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     }
   ],
@@ -147,5 +147,28 @@
       "kind": "diagram",
       "audio_mode": "overview"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "床磨き機の出発直後の経路",
+      "rows": [
+        [
+          "1番",
+          "左へ進み左端から下端へ"
+        ],
+        [
+          "2番",
+          "右へ進み上側を往復"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/building-cleaning-ssw1/2019-polisher-route.png"
   ]
 }

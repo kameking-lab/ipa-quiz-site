@@ -87,7 +87,7 @@
       "id": "s07",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番「しつれいします」という選択肢です。",
+      "say": "正解は2番。入室する前に、しつれいします、と声をかけます。",
       "transform_codes": [
         "format",
         "label"
@@ -98,7 +98,7 @@
       "id": "s08",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、利用している人がいる可能性に配慮し、声をかけてから入る。入室を知らせる最も丁寧な言い方です。",
+      "say": "2番は、しつれいします、という言葉でした。利用中かもしれない場所に入ることを、短い声かけで前もって知らせられます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -106,7 +106,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、利用者を確認する意図はあるが、入室を知らせる接客表現としては「しつれいします。」の方が丁寧です。",
+      "say": "3番は、だれか、いますか、と尋ねる言い方でした。人を探す質問にはなりますが、これから入るという知らせは含まれません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -114,7 +114,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、入室前に利用者の有無を確かめる場面で、利用者に退出を求める必要はない。",
+      "say": "1番は、清掃するので外に出てください、と求める言い方でした。入室前の段階では、退出を求めるより、まず声かけで相手に配慮します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -122,7 +122,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "利用者がいる可能性のある場所では、丁寧な声掛けで入室を知らせます。",
+      "say": "使用中かもしれない場所に入るときは、丁寧な一言で入室を知らせます。",
       "transform_codes": []
     }
   ],
@@ -140,7 +140,7 @@
       "verdict": "correct",
       "judgement_span": "しつれいします。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s08"
     },
     {
@@ -148,8 +148,33 @@
       "verdict": "incorrect",
       "judgement_span": "だれか、いますか？",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s08",
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "入る前の声かけ",
+      "rows": [
+        [
+          "2番",
+          "丁寧に入室を知らせる"
+        ],
+        [
+          "3番",
+          "人がいるか尋ねる"
+        ],
+        [
+          "1番",
+          "退出を求める"
+        ]
+      ]
     }
   ]
 }

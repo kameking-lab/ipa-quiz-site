@@ -288,7 +288,7 @@
       "id": "s21",
       "role": "reveal",
       "source_ref": "choices[10]",
-      "say": "正解は10番、青い円盤で、中央に丸い穴が開いていますです。",
+      "say": "正解は10番。取り付け用の穴が中央に開いた、青い円板です。",
       "transform_codes": [
         "label"
       ],
@@ -298,7 +298,7 @@
       "id": "s22",
       "role": "reason",
       "source_ref": "choices[10]",
-      "say": "10番は、中央に取り付け用の穴が開いた青色のパッドで、床磨き機などのパッド台に取り付ける。",
+      "say": "10番は、中心に穴のある青い円板でした。パッドは、機械と床の間に入るこすり材です。丸い形なので、取り付けると本体と一緒に回ります。",
       "transform_codes": [],
       "choice_label": "10"
     },
@@ -306,7 +306,7 @@
       "id": "s23",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、円形の回転部を持つ床磨き機、ポリッシャー、の本体で、洗浄用のパッドなどを取り付けて使う。",
+      "say": "2番は、長い柄と回転部を持つ機械そのものでした。パッドは、その機械の下に付ける部品です。",
       "transform_codes": [
         "format"
       ],
@@ -316,7 +316,7 @@
       "id": "s24",
       "role": "reason",
       "source_ref": "choices[7]",
-      "say": "7番は、布そのものの清掃用クロスで、柄に取り付けるモップ本体やポリッシャーのパッドとは形が異なります。",
+      "say": "7番は、四角い清掃用の布でした。布は手などで動かして拭く道具です。青い円板のような取り付け穴はありません。",
       "transform_codes": [],
       "choice_label": "7"
     },
@@ -324,7 +324,7 @@
       "id": "s25",
       "role": "reason",
       "source_ref": "choices[11]",
-      "say": "11番は、平らな台にダストクロスを固定して使う乾式のモップで、床の細かなほこりを除去する。",
+      "say": "11番は、柄の先に平たい台があるモップでした。ほこりを集める布を台に付けて使う道具です。床磨き機の円板とは形が違います。",
       "transform_codes": [],
       "choice_label": "11"
     },
@@ -332,7 +332,7 @@
       "id": "s26",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "パッドを探すときは、厚みのある円盤と、中央の取り付け穴に注目しましょう。",
+      "say": "パッドは、床磨き機の下に取り付けて、床に直接当てる部品です。",
       "transform_codes": []
     }
   ],
@@ -350,7 +350,7 @@
       "verdict": "incorrect",
       "judgement_span": "写真2",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s23"
     },
     {
@@ -464,5 +464,38 @@
       "kind": "diagram",
       "audio_mode": "overview"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s22",
+        "s23",
+        "s24",
+        "s25"
+      ],
+      "kind": "compare",
+      "title": "床を拭く用具と取り付け部品",
+      "rows": [
+        [
+          "10番",
+          "床磨き機に付ける青い円板"
+        ],
+        [
+          "2番",
+          "円板を回す機械"
+        ],
+        [
+          "7番",
+          "清掃用の布"
+        ],
+        [
+          "11番",
+          "乾いた布を付ける台と柄"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/building-cleaning-ssw1/2019-tools.png"
   ]
 }

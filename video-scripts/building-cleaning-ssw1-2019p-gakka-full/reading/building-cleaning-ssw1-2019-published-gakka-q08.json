@@ -108,7 +108,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、緑色で、尺度の中央に近い位置にある容器です。",
+      "say": "正解は2番。ピーエイチの目盛りの中央付近にある容器です。",
       "transform_codes": [
         "label"
       ],
@@ -118,7 +118,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、0から14までのピーエイチの尺度で、7付近は中性です。2番の容器は尺度の中央に近い位置にあります。",
+      "say": "2番は、目盛りの中央付近の容器でした。ピーエイチとは、液体が酸性かアルカリ性かを表す値です。0から14までの目盛りでは、7のあたりが中性です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -126,7 +126,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、図のピーエイチが0に近い位置にあり、酸性を示します。",
+      "say": "1番は、ピーエイチ0に近い容器でした。値が7より大きく下がる方向なので、酸性の側です。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、図のピーエイチが14に近い位置にあり、アルカリ性を示します。",
+      "say": "3番は、ピーエイチ14に近い容器でした。値が7より大きく上がる方向なので、アルカリ性の側です。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ピーエイチは、7付近が中性で、そこから値が小さいと酸性、大きいとアルカリ性です。",
+      "say": "洗剤の液性を読むときは、ピーエイチが7付近なら中性、小さければ酸性、大きければアルカリ性です。",
       "transform_codes": []
     }
   ],
@@ -189,5 +189,33 @@
       "kind": "diagram",
       "audio_mode": "overview"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "pHと洗剤の液性",
+      "rows": [
+        [
+          "1番・0に近い",
+          "酸性"
+        ],
+        [
+          "2番・7付近",
+          "中性"
+        ],
+        [
+          "3番・14に近い",
+          "アルカリ性"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/building-cleaning-ssw1/2019-ph.png"
   ]
 }

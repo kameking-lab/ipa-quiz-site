@@ -288,7 +288,7 @@
       "id": "s21",
       "role": "reveal",
       "source_ref": "choices[12]",
-      "say": "正解は12番、車輪が付いた縦長のタンクに、押し手と床に接する幅広い吸い口が付いた写真です。",
+      "say": "正解は12番。ホースと、吸い取った水をためるタンクがある機械です。",
       "transform_codes": [
         "label"
       ],
@@ -298,7 +298,7 @@
       "id": "s22",
       "role": "reason",
       "source_ref": "choices[12]",
-      "say": "12番は、床の水を吸い込む吸水バキュームで、本体に汚水を回収するタンクが付いている。",
+      "say": "12番は、タンクの付いた本体にホースがつながっていました。吸水は、床の水を吸い取ることです。吸い寄せた水はホースを通り、タンクにたまります。",
       "transform_codes": [],
       "choice_label": "12"
     },
@@ -306,7 +306,7 @@
       "id": "s23",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、羽根を回して床へ風を送る送風機で、洗浄後の乾燥を促す。",
+      "say": "3番は、羽根の付いた送風機でした。床に風を当てて乾かします。タンクに水を回収する機能とは別です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -314,7 +314,7 @@
       "id": "s24",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、毛束の幅が狭いほうきで、すき間や狭い所のごみを掃き集める。",
+      "say": "4番は、先の細い毛束で掃くほうきでした。毛先で動かせるのは、床に落ちたごみです。水を吸うホースはありません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -322,7 +322,7 @@
       "id": "s25",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "吸水バキュームには、水を吸う経路と回収した水をためるタンクがあります。",
+      "say": "吸水バキュームは、床の水を吸い口から取り込み、タンクにためる機械です。",
       "transform_codes": []
     }
   ],
@@ -348,7 +348,7 @@
       "verdict": "incorrect",
       "judgement_span": "写真3",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s23"
     },
     {
@@ -356,7 +356,7 @@
       "verdict": "incorrect",
       "judgement_span": "写真4",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s24"
     },
     {
@@ -454,5 +454,33 @@
       "kind": "diagram",
       "audio_mode": "overview"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s22",
+        "s23",
+        "s24"
+      ],
+      "kind": "steps",
+      "title": "床の水がタンクに入るまで",
+      "rows": [
+        [
+          "1. 吸う",
+          "床の水が吸い口に入る"
+        ],
+        [
+          "2. 運ぶ",
+          "水がホースを通る"
+        ],
+        [
+          "3. ためる",
+          "回収した水がタンクに入る"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/building-cleaning-ssw1/2019-tools.png"
   ]
 }

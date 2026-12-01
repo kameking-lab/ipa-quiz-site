@@ -95,7 +95,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番、保護手袋を装着する。次に、便器ボウルの洗浄。次に、便器の外側を拭く。次に、便座を拭くです。",
+      "say": "正解は1番。手袋を着け、便器の内側を洗ってから、外側と便座を拭く順です。",
       "transform_codes": [
         "format",
         "label",
@@ -107,7 +107,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、まず汚れや洗剤から手を保護する。問題の手順ではボウルの洗浄後に、別の清掃用具で外側と便座を拭く。",
+      "say": "1番は、保護手袋を着けてから便器を洗う手順でした。手袋で、手に汚れや洗剤が直接付くのを防ぎます。便器ボウルは水のたまる内側です。この手順では内側を洗い、次に外側と便座を拭きます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -115,7 +115,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、便座の清掃を始めてから手袋を装着している。保護具の装着は清掃前に行います。",
+      "say": "2番は、便座を拭いたあとで手袋を着ける手順でした。便座を拭く時点で汚れに触れる可能性があるので、手袋は最初に着けます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -123,7 +123,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "保護手袋を最初に装着してから、衛生陶器の清掃に進みます。",
+      "say": "便器を清掃するときは、清掃を始める前に保護手袋を着けます。",
       "transform_codes": []
     }
   ],
@@ -141,7 +141,7 @@
       "verdict": "incorrect",
       "judgement_span": "便座を拭く → 保護手袋を装着する → 便器の外側を拭く → 便器ボウルの洗浄",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     }
   ],
@@ -157,6 +157,40 @@
       "id": "fig1",
       "kind": "diagram",
       "audio_mode": "overview"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10"
+      ],
+      "kind": "steps",
+      "title": "手袋を着けてから清掃",
+      "rows": [
+        [
+          "1. 準備",
+          "手袋を着ける"
+        ],
+        [
+          "2. 洗う",
+          "便器の内側"
+        ],
+        [
+          "3. 拭く",
+          "便器の外側"
+        ],
+        [
+          "4. 拭く",
+          "便座"
+        ]
+      ]
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "video-scripts/building-cleaning-ssw1-2019p-gakka-full/figures/q11.png"
     }
   ]
 }

@@ -288,7 +288,7 @@
       "id": "s21",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番、車輪付きの四角い枠の中に、丸いカバーと複数の羽根がある写真です。",
+      "say": "正解は3番。羽根が回り、床へ風を送る機械です。",
       "transform_codes": [
         "label"
       ],
@@ -298,7 +298,7 @@
       "id": "s22",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、羽根を回して床へ風を送る送風機で、洗浄後の乾燥を促す。",
+      "say": "3番は、羽根を収めた機械の写真でした。羽根が回ると空気が流れます。ぬれた床に風を送ると、水分が蒸発しやすくなります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -306,7 +306,7 @@
       "id": "s23",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、円形の回転部を持つ床磨き機、ポリッシャー、の本体で、洗浄用のパッドなどを取り付けて使う。",
+      "say": "2番は、柄の下に丸い回転部がある機械でした。床磨き機の回転は、床に接する部品を動かしてこするために使います。",
       "transform_codes": [
         "format"
       ],
@@ -316,7 +316,7 @@
       "id": "s24",
       "role": "reason",
       "source_ref": "choices[12]",
-      "say": "12番は、床の水を吸い込む吸水バキュームで、本体に汚水を回収するタンクが付いている。",
+      "say": "12番は、ホースとタンクを持つ機械でした。吸水バキュームは水を吸い、タンクに集めます。床の水を減らす仕組みが送風機と違います。",
       "transform_codes": [],
       "choice_label": "12"
     },
@@ -324,7 +324,7 @@
       "id": "s25",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "送風機は羽根で空気を動かし、清掃後の床の乾燥を促します。",
+      "say": "送風機は、床の上の空気を動かして、清掃後の乾燥を助けます。",
       "transform_codes": []
     }
   ],
@@ -342,7 +342,7 @@
       "verdict": "incorrect",
       "judgement_span": "写真2",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s23"
     },
     {
@@ -456,5 +456,33 @@
       "kind": "diagram",
       "audio_mode": "overview"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s22",
+        "s23",
+        "s24"
+      ],
+      "kind": "compare",
+      "title": "床に対する3つの働き",
+      "rows": [
+        [
+          "3番",
+          "風を当てて乾かす"
+        ],
+        [
+          "2番",
+          "回転する部品でこする"
+        ],
+        [
+          "12番",
+          "水を吸い取ってためる"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/building-cleaning-ssw1/2019-tools.png"
   ]
 }

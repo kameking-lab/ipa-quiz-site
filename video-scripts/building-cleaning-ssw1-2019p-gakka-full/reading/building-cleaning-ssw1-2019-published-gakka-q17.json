@@ -87,7 +87,7 @@
       "id": "s07",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番「清掃中なので、となりの個室をお使いください」という選択肢です。",
+      "say": "正解は3番。清掃中と伝え、利用できるとなりの個室へ案内します。",
       "transform_codes": [
         "format",
         "label"
@@ -98,7 +98,7 @@
       "id": "s08",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、清掃中であることを伝え、使えるとなりの個室を具体的に案内している。",
+      "say": "3番は、清掃中なのでとなりの個室を使ってください、という案内でした。使える場所が分かれば、お客様はそのまま移動できます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -106,7 +106,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、利用できる個室がある場合、外で待たせるより、そちらを案内する方が適切です。",
+      "say": "1番は、清掃中なので外で待ってください、という言い方でした。使える個室がある場面では、待つ必要のない方法を伝えられます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -114,7 +114,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、使用できないと伝えるだけでは、利用できる場所への案内にならない。",
+      "say": "2番は、清掃中なので使えません、という言い方でした。使えない事情は伝わりますが、次にどこへ行けばよいかが分かりません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -122,7 +122,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "清掃していることを伝え、利用できる場所を具体的に案内します。",
+      "say": "清掃中にお客様が来たら、事情を伝え、使える場所があれば具体的に案内します。",
       "transform_codes": []
     }
   ],
@@ -132,7 +132,7 @@
       "verdict": "incorrect",
       "judgement_span": "清掃中なので、外で待っていてください。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s09"
     },
     {
@@ -148,8 +148,33 @@
       "verdict": "correct",
       "judgement_span": "清掃中なので、となりの個室をお使いください。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s08"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s08",
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "清掃中のお客様への案内",
+      "rows": [
+        [
+          "3番",
+          "使える個室へ案内"
+        ],
+        [
+          "1番",
+          "外で待つよう依頼"
+        ],
+        [
+          "2番",
+          "使えないと伝えるだけ"
+        ]
+      ]
     }
   ]
 }
