@@ -104,7 +104,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[〇]",
-      "say": "正解はまる。この記述は正しいです。",
+      "say": "正解はまる。興行主の同意なく、定価を超えて業として転売する場合が対象です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -115,7 +115,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[〇]",
-      "say": "法の要件を満たす入場券について、興行主の同意なく販売価格を超えて業として転売する行為が不正転売となります。",
+      "say": "対象は、法律の条件を満たすチケットです。興行主の事前同意を得ず、繰り返し行う意思で有償で譲り、興行主側の販売価格を超えると、不正転売に当たります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -126,7 +126,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[〇]",
-      "say": "特定興行入場券の不正転売では、事前同意、反復継続の意思、販売価格との関係が要件です。",
+      "say": "チケットが法の対象か、同意があるか、業として行うか、販売価格を超えるかを確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -149,6 +149,35 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "summary-1"
+      ],
+      "kind": "table",
+      "title": "チケット不正転売の要件",
+      "rows": [
+        [
+          "対象",
+          "特定興行入場券"
+        ],
+        [
+          "同意",
+          "興行主の事前同意なし"
+        ],
+        [
+          "業として",
+          "反復継続の意思で有償譲渡"
+        ],
+        [
+          "価格",
+          "興行主側の販売価格を超える"
+        ]
+      ],
+      "caption": "複数の要件を合わせて判断"
     }
   ]
 }

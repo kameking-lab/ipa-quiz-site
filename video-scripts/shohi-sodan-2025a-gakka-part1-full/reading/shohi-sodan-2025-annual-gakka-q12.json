@@ -104,7 +104,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[〇]",
-      "say": "正解はまる。この記述は正しいです。",
+      "say": "正解はまる。2024年度に通知された重大事故等では、火災の件数が上回ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -115,7 +115,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[〇]",
-      "say": "令和7年版消費者白書の2024年度の重大事故等の通知内訳では、火災の件数が転落、転倒、不安定の件数を上回る。",
+      "say": "白書が比べているのは、消費者庁に通知された重大事故等の2つの分類です。2024年度は、火災の通知件数が、転落、転倒、不安定の分類の件数より多くなっています。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -126,7 +126,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[〇]",
-      "say": "件数の大小関係が正しい。",
+      "say": "令和7年版消費者白書では、重大事故等の通知件数は火災のほうが多いです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -149,6 +149,27 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "summary-1"
+      ],
+      "kind": "compare",
+      "title": "2024年度の重大事故等の通知",
+      "rows": [
+        [
+          "件数が多い分類",
+          "火災"
+        ],
+        [
+          "比較対象",
+          "転落・転倒・不安定"
+        ]
+      ],
+      "caption": "令和7年版消費者白書の比較"
     }
   ]
 }

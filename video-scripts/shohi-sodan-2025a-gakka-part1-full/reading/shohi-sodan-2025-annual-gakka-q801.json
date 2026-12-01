@@ -117,7 +117,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[〇]",
-      "say": "正解はまる。この記述は正しいです。",
+      "say": "正解はまる。本人以外が代理権付与を申し立てる場合、本人の同意が必要です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -128,7 +128,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[〇]",
-      "say": "補助の代理権付与の審判を本人以外が請求するには、本人の同意が必要です。",
+      "say": "補助人は、判断を支えるため家庭裁判所が選ぶ人です。本人に代わって特定の法律行為をする代理権を持つには、家庭裁判所の審判が必要です。本人以外の人が請求するなら、本人の同意を得ます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -139,7 +139,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[〇]",
-      "say": "補助人の代理権は審判で与えられ、本人以外の申立てでは本人の同意が関わります。",
+      "say": "補助人を選ぶことと、補助人に代理権を与えることは、それぞれ確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -152,7 +152,7 @@
       "verdict": "correct",
       "judgement_span": "法定後見制度において、補助人に代理権が認められるためには、代理権付与についての審判が必要となるが、本人以外の者が家庭裁判所にその審判を請求するには、本人の同意を得なければならない。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -162,6 +162,31 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "summary-1"
+      ],
+      "kind": "steps",
+      "title": "補助人への代理権付与",
+      "rows": [
+        [
+          "本人以外が請求",
+          "本人の同意を得る"
+        ],
+        [
+          "家庭裁判所",
+          "代理権を与えるか審判"
+        ],
+        [
+          "代理権",
+          "審判で定められた行為を代理"
+        ]
+      ],
+      "caption": "本人の意思を尊重する仕組み"
     }
   ]
 }

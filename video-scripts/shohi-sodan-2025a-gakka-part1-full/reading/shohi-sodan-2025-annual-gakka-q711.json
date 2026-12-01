@@ -104,7 +104,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[〇]",
-      "say": "正解はまる。この記述は正しいです。",
+      "say": "正解はまる。対象となる医薬品を買う若年者について、販売担当者が氏名と年齢を確認します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -115,7 +115,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[〇]",
-      "say": "濫用等のおそれのある医薬品を若年者に販売する際は、氏名、年齢等を確認する必要があります。",
+      "say": "出題時の制度では、使い過ぎなどのおそれのある医薬品を若年者が買おうとする場合です。薬局の開設者は、販売する薬剤師か登録販売者に、購入者の氏名と年齢を確認させます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -126,7 +126,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[〇]",
-      "say": "対象医薬品の購入者が若年者なら、販売時に名前や年齢の確認が必要です。",
+      "say": "確認をさせるのは薬局の開設者で、実際に確認するのは薬剤師か登録販売者です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -139,7 +139,7 @@
       "verdict": "correct",
       "judgement_span": "医薬品医療機器等法に基づく「薬局」開設者は、濫用等のおそれのある医薬品を販売する場合において、当該医薬品を購入しようとする者が若年者であるときは、その氏名及び年齢を当該医薬品の販売に従事する薬剤師又は登録販売者に確認させなければならない。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -149,6 +149,31 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "summary-1"
+      ],
+      "kind": "steps",
+      "title": "若年者への対象医薬品の販売",
+      "rows": [
+        [
+          "指示",
+          "薬局開設者が確認させる"
+        ],
+        [
+          "確認する人",
+          "薬剤師または登録販売者"
+        ],
+        [
+          "確認事項",
+          "購入しようとする人の氏名・年齢"
+        ]
+      ],
+      "caption": "2025年度の出題時点の取扱い"
     }
   ]
 }

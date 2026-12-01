@@ -104,7 +104,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。この記述は誤っています。",
+      "say": "正解はばつ。アルバイトも、公益通報者保護法で保護される労働者に含まれます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -115,7 +115,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "保護対象の労働者にはアルバイトも含まれ、雇用形態だけを理由に除外されない。",
+      "say": "勤務先の法令違反を公益のために通報した人を、解雇などから守る制度です。アルバイトを保護対象から外すという部分が誤りです。雇用形態にかかわらず、法律の要件を満たす通報が保護されます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -126,7 +126,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[×]",
-      "say": "公益通報者保護法の労働者には、働き方がアルバイトの人も入ります。",
+      "say": "アルバイトかどうかだけで対象外にはなりません。通報の内容と法律の要件を確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -137,7 +137,7 @@
     {
       "choice_label": "〇",
       "verdict": "incorrect",
-      "judgement_span": "公益通報者保護法は、労働者等が、勤務先の法令違反行為を公益通報したことを理由とした解雇その他不利益な取扱いから保護されるための要件を定めているが、アルバイトは、その保護の対象には含まれない。",
+      "judgement_span": "アルバイトは、その保護の対象には含まれない",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
@@ -145,10 +145,35 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "公益通報者保護法は、労働者等が、勤務先の法令違反行為を公益通報したことを理由とした解雇その他不利益な取扱いから保護されるための要件を定めているが、アルバイトは、その保護の対象には含まれない。",
-      "error_span": "公益通報者保護法は、労働者等が、勤務先の法令違反行為を公益通報したことを理由とした解雇その他不利益な取扱いから保護されるための要件を定めているが、アルバイトは、その保護の対象には含まれない。",
-      "reason_mode": "brief",
+      "judgement_span": "アルバイトは、その保護の対象には含まれない",
+      "error_span": "アルバイトは、その保護の対象には含まれない",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "summary-1"
+      ],
+      "kind": "table",
+      "title": "公益通報者保護法の対象",
+      "rows": [
+        [
+          "通報者",
+          "労働者等。アルバイトも含む"
+        ],
+        [
+          "守るもの",
+          "通報を理由とする解雇などからの保護"
+        ],
+        [
+          "条件",
+          "法律が定める通報の要件を満たす"
+        ]
+      ],
+      "caption": "雇用形態だけで対象外にならない"
     }
   ]
 }

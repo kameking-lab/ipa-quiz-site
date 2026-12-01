@@ -104,7 +104,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[〇]",
-      "say": "正解はまる。この記述は正しいです。",
+      "say": "正解はまる。建設工事の請負では、契約事項を記載し、双方が署名などをして交付し合うのが原則です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -115,7 +115,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[〇]",
-      "say": "建設工事の契約事項は書面に記載して署名又は記名押印し、相互に交付するのが原則です。",
+      "say": "請負は、業者が工事を完成させることを約束する契約です。締結時には、工事内容や代金など法律が指定する事項を書面に記載し、署名か記名押印をして、双方で渡し合うのが原則です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -126,7 +126,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[〇]",
-      "say": "建設工事の請負契約では、当事者の双方が契約内容を確認できるように書面を交わします。",
+      "say": "契約事項を書面にまとめ、当事者双方が契約内容を確認できるようにします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -139,7 +139,7 @@
       "verdict": "correct",
       "judgement_span": "建設業法は、建設工事の請負契約の当事者が、契約の締結に際し、書面に記載しなければならない事項を定めるとともに、署名又は記名押印して相互に交付しなければならないとしている。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -149,6 +149,31 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "summary-1"
+      ],
+      "kind": "steps",
+      "title": "建設工事の請負契約",
+      "rows": [
+        [
+          "記載",
+          "工事内容や請負代金など"
+        ],
+        [
+          "確認",
+          "署名または記名押印"
+        ],
+        [
+          "交付",
+          "契約書を互いに渡す"
+        ]
+      ],
+      "caption": "書面で行う場合の原則"
     }
   ]
 }

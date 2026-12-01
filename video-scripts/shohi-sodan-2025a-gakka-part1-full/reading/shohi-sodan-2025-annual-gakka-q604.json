@@ -173,7 +173,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。イの箇所が誤りです。",
+      "say": "正解はイ。抱っこひもを特定製品に含めた部分が誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -184,7 +184,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "登山用ロープは特定製品だが、乳幼児用抱っこひもは特定製品ではありません。",
+      "say": "特定製品は、特に安全を確保するため法令の指定を受けた製品です。アの登山用ロープは、落下を防いで体を支える用途のものが指定されています。イの乳幼児用抱っこひもは、この指定に入りません。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -195,7 +195,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "法令の特定製品に当たるかは、指定されている品目ごとに確認します。",
+      "say": "個々の品名を、法令の特定製品の一覧に照らして判断します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -206,7 +206,7 @@
     {
       "choice_label": "〇",
       "verdict": "incorrect",
-      "judgement_span": "ある と ある",
+      "judgement_span": "登山中の身体確保に用いられる登山用ロープは、消費生活用製品安全法における「特定製品」で㋐ **ある** 。乳幼児用の抱っこひもは、消費生活用製品安全法における「特定製品」で㋑ **ある** 。",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
@@ -224,7 +224,7 @@
       "verdict": "correct",
       "judgement_span": "ある",
       "error_span": "ある",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     }
   ],
@@ -248,6 +248,27 @@
       "literal": "㋑",
       "meaning": "誤りの有無を判定する原文の範囲",
       "reading": "イの箇所"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "summary-1"
+      ],
+      "kind": "compare",
+      "title": "特定製品の指定",
+      "rows": [
+        [
+          "ア　登山用ロープ",
+          "指定あり"
+        ],
+        [
+          "イ　乳幼児用抱っこひも",
+          "指定なし"
+        ]
+      ],
+      "caption": "消費生活用製品安全法の区分"
     }
   ]
 }

@@ -179,7 +179,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。イの箇所が誤りです。",
+      "say": "正解はイ。盗まれた製品について、製造業者が製造物責任を負うとした点が誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -190,7 +190,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "表示製造業者は製造業者等に含まれます。",
+      "say": "イの製品は、製造業者の倉庫から盗まれ、業者が引き渡していません。製造物責任法の責任には業者の引渡しが必要です。アでは、製造業者だと思わせる表示をした者も、製造業者等に含まれます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -201,7 +201,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "一方、倉庫から盗まれた製品は通常の引渡しがなく、当該製造業者は製造物責任を負わない。",
+      "say": "名前などの表示で対象となる場合も、責任には製造物を引き渡したことが必要です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -212,7 +212,7 @@
     {
       "choice_label": "〇",
       "verdict": "incorrect",
-      "judgement_span": "該当する と 負う",
+      "judgement_span": "製造物にその製造業者と誤認させるような氏名等の表示をした者は、製造物責任法の「製造業者等」に㋐ **該当する** 。製造業者の倉庫から盗まれた製造物の欠陥により生じた損害について、当該製造業者は、製造物責任を㋑ **負う** 。",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
@@ -254,6 +254,27 @@
       "literal": "㋑",
       "meaning": "誤りの有無を判定する原文の範囲",
       "reading": "イの箇所"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "summary-1"
+      ],
+      "kind": "compare",
+      "title": "製造物責任の対象と要件",
+      "rows": [
+        [
+          "ア　製造業者と思わせる表示",
+          "表示した者も製造業者等に含む"
+        ],
+        [
+          "イ　倉庫から盗まれた製品",
+          "製造業者が引き渡していない"
+        ]
+      ],
+      "caption": "引渡しが責任の要件"
     }
   ]
 }

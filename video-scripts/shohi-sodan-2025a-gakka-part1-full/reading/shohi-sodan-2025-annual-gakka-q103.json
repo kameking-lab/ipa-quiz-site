@@ -173,7 +173,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。アの箇所が誤りです。",
+      "say": "正解はア。試験合格と同等の能力でも指定できる、という部分が誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -184,7 +184,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "指定消費生活相談員には試験合格が必要で、同等以上の能力と認められた者を含める一般の相談員要件とは異なる。",
+      "say": "一般の相談員には、試験合格者に加え、同等以上の能力を認められた人もなれます。指定消費生活相談員には試験合格と所定の実務経験が必要です。イのとおり、指定するのは都道府県知事です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -195,7 +195,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "指定主体は都道府県知事です。",
+      "say": "一般の相談員の資格と、知事が指定する相談員の要件を分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -206,7 +206,7 @@
     {
       "choice_label": "〇",
       "verdict": "incorrect",
-      "judgement_span": "又はこれと同等以上の専門的な知識及び技術を有すると都道府県知事若しくは市町村長が認める者 と 都道府県知事",
+      "judgement_span": "指定消費生活相談員は、消費生活相談員資格試験に合格した者㋐ **又はこれと同等以上の専門的な知識及び技術を有すると都道府県知事若しくは市町村長が認める者** であって、かつ、所定の実務経験を有する都道府県の消費生活相談員の中から、㋑ **都道府県知事** により指定される。",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
@@ -248,6 +248,31 @@
       "literal": "㋑",
       "meaning": "誤りの有無を判定する原文の範囲",
       "reading": "イの箇所"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "summary-1"
+      ],
+      "kind": "compare",
+      "title": "相談員と指定相談員の違い",
+      "rows": [
+        [
+          "一般の相談員",
+          "試験合格または同等以上の能力"
+        ],
+        [
+          "指定相談員",
+          "試験合格と所定の実務経験"
+        ],
+        [
+          "指定する人",
+          "都道府県知事"
+        ]
+      ],
+      "caption": "指定には試験合格が必要"
     }
   ]
 }

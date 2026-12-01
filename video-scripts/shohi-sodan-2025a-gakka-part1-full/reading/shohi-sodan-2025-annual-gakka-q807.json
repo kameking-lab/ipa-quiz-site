@@ -117,7 +117,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。この記述は誤っています。",
+      "say": "正解はばつ。法律上の利害がない第三者でも、条件によっては代わりに支払えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -128,7 +128,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "正当な利益のない第三者でも、債務者の意思に反しないなどの要件の下で弁済できます。",
+      "say": "債務者が同意していても、第三者は弁済できないとする説明が誤りです。弁済とは、借金を払うなどの約束を果たすことです。正当な利益のない人でも、債務者の意思に反しないなど、必要な条件を満たせば弁済できます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -139,7 +139,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[×]",
-      "say": "第三者弁済では、その第三者の利益の有無と債務者の意思が関係します。",
+      "say": "支払うことに正当な利益があるかと、債務者などの意思を確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -150,7 +150,7 @@
     {
       "choice_label": "〇",
       "verdict": "incorrect",
-      "judgement_span": "債権が消滅する事由として弁済があるが、弁済をするについて正当な利益を有する者でない第三者が弁済をすることは、債務者の同意がある場合でも認められない。",
+      "judgement_span": "債務者の同意がある場合でも認められない",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
@@ -158,10 +158,35 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "債権が消滅する事由として弁済があるが、弁済をするについて正当な利益を有する者でない第三者が弁済をすることは、債務者の同意がある場合でも認められない。",
-      "error_span": "債権が消滅する事由として弁済があるが、弁済をするについて正当な利益を有する者でない第三者が弁済をすることは、債務者の同意がある場合でも認められない。",
-      "reason_mode": "brief",
+      "judgement_span": "債務者の同意がある場合でも認められない",
+      "error_span": "債務者の同意がある場合でも認められない",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "summary-1"
+      ],
+      "kind": "steps",
+      "title": "正当な利益のない第三者による弁済",
+      "rows": [
+        [
+          "意味",
+          "第三者が債務者に代わって支払う"
+        ],
+        [
+          "主な確認",
+          "債務者・債権者の意思など"
+        ],
+        [
+          "結論",
+          "法の要件を満たせば可能"
+        ]
+      ],
+      "caption": "第三者の弁済が常に禁止されるわけではない"
     }
   ]
 }
