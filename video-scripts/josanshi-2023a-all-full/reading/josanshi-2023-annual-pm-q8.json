@@ -1,0 +1,225 @@
+{
+  "question_id": "josanshi-2023-annual-pm-q8",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-04b_01.pdf#page=9",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-04seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "生後6 か月の女児。これまで健康で、身体発育、精神運動発達に問題は指摘されていない。\n児の食事の内容で適切なのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "軟飯"
+      },
+      {
+        "label_official": "2",
+        "text": "はちみつ"
+      },
+      {
+        "label_official": "3",
+        "text": "つぶした豆腐"
+      },
+      {
+        "label_official": "4",
+        "text": "フォローアップミルク"
+      }
+    ],
+    "answer_official_label": "3",
+    "question_label_official": "午後 問8"
+  },
+  "ask": {
+    "text": "児の食事の内容で適切なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "pmq8.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。乳児の食事。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "pmq8.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "生後6か月の女児。これまで健康で、身体発育、精神運動発達に問題は指摘されていない。児の食事の内容で適切なのはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "pmq8.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。軟飯。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pmq8.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。はちみつ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pmq8.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。つぶした豆腐。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pmq8.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。フォローアップミルク。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pmq8.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "児の食事の内容で適切なものを1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "pmq8.c08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番です。3番、つぶした豆腐。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pmq8.c09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「つぶした豆腐」という内容でした。離乳初期には、なめらかで飲み込みやすい形に整える。つぶした豆腐はその形にしやすく、軟飯は舌で処理できるようになった後の段階で用いる。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "pmq8.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「軟飯」という内容でした。軟飯は、つぶしてなめらかにした離乳初期の食品より後の段階で用いる。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "pmq8.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「はちみつ」という内容でした。乳児ボツリヌス症を予防するため、1歳未満に与えない。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "pmq8.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「フォローアップミルク」という内容でした。離乳初期に母乳や乳児用ミルクから切り替える食品ではない。",
+      "transform_codes": [],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "軟飯",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "pmq8.c10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "はちみつ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "pmq8.c11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "つぶした豆腐",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "pmq8.c09"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "フォローアップミルク",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "pmq8.c12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "pmq8.c09",
+        "pmq8.c10",
+        "pmq8.c11",
+        "pmq8.c12"
+      ],
+      "kind": "compare",
+      "title": "乳児の食事",
+      "rows": [
+        [
+          "1番",
+          "軟飯"
+        ],
+        [
+          "2番",
+          "はちみつ"
+        ],
+        [
+          "3番",
+          "つぶした豆腐"
+        ],
+        [
+          "4番",
+          "フォローアップミルク"
+        ]
+      ],
+      "active": {
+        "pmq8.c09": 2,
+        "pmq8.c10": 0,
+        "pmq8.c11": 1,
+        "pmq8.c12": 3
+      }
+    }
+  ]
+}

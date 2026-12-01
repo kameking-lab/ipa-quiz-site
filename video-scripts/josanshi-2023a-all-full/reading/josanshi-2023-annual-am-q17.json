@@ -1,0 +1,231 @@
+{
+  "question_id": "josanshi-2023-annual-am-q17",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-04a_01.pdf#page=14",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-04seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "日齢2の正期産児。\n\n医師に報告すべき症状はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "周期性呼吸を認める。"
+      },
+      {
+        "label_official": "2",
+        "text": "心雑音が聴取される。"
+      },
+      {
+        "label_official": "3",
+        "text": "新生児中毒性紅斑が出現する。"
+      },
+      {
+        "label_official": "4",
+        "text": "排気とともに哺乳したものを嘔吐する。"
+      }
+    ],
+    "answer_official_label": "2",
+    "question_label_official": "午前 問17"
+  },
+  "ask": {
+    "text": "医師に報告すべき症状を1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "amq17.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。新生児の状態の報告。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq17.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "日齢2の正期産児。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq17.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "医師に報告すべき症状はどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq17.c04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。周期性呼吸を認める。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "amq17.c05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。心雑音が聴取される。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq17.c06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。新生児中毒性紅斑が出現する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq17.c07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。排気とともに哺乳したものを嘔吐する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "amq17.c08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "医師に報告すべき症状を1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq17.c09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番です。2番、心雑音が聴取される。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq17.c10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「心雑音が聴取される」という内容でした。心雑音には一過性のものもありますが、聴診だけで先天性心疾患などを除外できません。日齢2の児に心雑音を認めたという所見は、医師と共有して評価につなげます。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq17.c11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「周期性呼吸を認める」という内容でした。短い呼吸休止を伴う周期性呼吸は新生児でもみられます。設問には持続する無呼吸や色調の変化がありません。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "amq17.c12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「新生児中毒性紅斑が出現する」という内容でした。新生児中毒性紅斑は、新生児期にみられる一過性の皮疹です。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq17.c13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「排気とともに哺乳したものを嘔吐する」という内容でした。排気に伴う少量の乳汁の逆流はよくみられます。繰り返す嘔吐や性状の異常とは区別します。",
+      "transform_codes": [],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "周期性呼吸を認める。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq17.c11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "心雑音が聴取される。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "amq17.c10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "新生児中毒性紅斑が出現する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq17.c12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "排気とともに哺乳したものを嘔吐する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq17.c13"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "amq17.c10",
+        "amq17.c11",
+        "amq17.c12",
+        "amq17.c13"
+      ],
+      "kind": "compare",
+      "title": "新生児の状態の報告",
+      "rows": [
+        [
+          "1番",
+          "周期性呼吸を認める"
+        ],
+        [
+          "2番",
+          "心雑音が聴取される"
+        ],
+        [
+          "3番",
+          "新生児中毒性紅斑が出現する"
+        ],
+        [
+          "4番",
+          "排気とともに哺乳したものを嘔吐する"
+        ]
+      ],
+      "active": {
+        "amq17.c10": 1,
+        "amq17.c11": 0,
+        "amq17.c12": 2,
+        "amq17.c13": 3
+      }
+    }
+  ]
+}
