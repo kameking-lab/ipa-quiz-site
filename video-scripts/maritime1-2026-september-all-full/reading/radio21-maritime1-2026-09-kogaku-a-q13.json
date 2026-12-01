@@ -159,7 +159,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q13-11",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。2000です。",
+      "say": "正解は2番。計数回路が数えたのは約2000個です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -171,7 +171,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q13-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "入力2000メガヘルツを分周器1で10分の1にすると200メガヘルツです。基準の10メガヘルツを分周器2で100分の1にした信号は100キロヘルツで、1周期は10マイクロ秒です。200メガヘルツのパルスをその時間だけ数えると2000個になります。",
+      "say": "2番は2000個でした。条件は入力2000メガヘルツ、基準10メガヘルツで、分周比は10と100です。入力は10分の1で200メガヘルツになります。基準は100分の1で100キロヘルツ、1周期は10マイクロ秒です。200メガヘルツをその時間だけ数えると2000個です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -183,7 +183,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q13-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。1000は入力分周後周波数とゲート時間の積の半分。",
+      "say": "1番は1000個でした。計数時間は5マイクロ秒ではなく、100キロヘルツの1周期です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -195,7 +195,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q13-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。2500は基準分周比100に合わない。",
+      "say": "3番は2500個でした。200メガヘルツのパルスを10マイクロ秒間数えると2000個です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -207,7 +207,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q13-15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。3000はゲート開時間10マイクロ秒に合わない。",
+      "say": "4番は3000個でした。元の入力ではなく、分周した200メガヘルツを数えます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -220,7 +220,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q13-16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。4000は計数パルスを二倍した値。",
+      "say": "5番は4000個でした。時間を2周期分にせず、基準側の1周期だけ数えます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -232,7 +232,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q13-17",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "計数値は、分周後のパルスの周波数にゲートの開く時間をかけた値です。",
+      "say": "計数回路では、入力を分周した周波数に、基準側で決めた計数時間を掛けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -305,6 +305,38 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "radio21-maritime1-2026-09-kogaku-a-q13-12",
+      "kind": "calc",
+      "title": "周波数計が数えるパルス",
+      "rows": [
+        [
+          "入力側",
+          "2,000 MHz ÷ 10 ＝ 200 MHz"
+        ],
+        [
+          "基準側",
+          "10 MHz ÷ 100 ＝ 100 kHz"
+        ],
+        [
+          "数える時間",
+          "1 ÷ 100 kHz ＝ 10 μs"
+        ],
+        [
+          "個数",
+          "200 MHz × 10 μs ＝ 2,000個"
+        ]
+      ],
+      "caption": "基準側の1周期だけ数える",
+      "pinned_numbers": [
+        "入力 2,000 MHz",
+        "基準 10 MHz",
+        "分周比 10・100"
+      ],
+      "progressive": true
     }
   ]
 }

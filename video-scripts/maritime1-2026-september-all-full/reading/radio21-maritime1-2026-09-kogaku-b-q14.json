@@ -137,7 +137,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-b-q14-09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。大気中に温度などの逆転層によって形成されるフレネルゾーンにより、電波が見通し距離外まで伝搬することがある、という記述です。",
+      "say": "正解は2番。気温の逆転層がフレネルゾーンを作る、という説明が誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -149,7 +149,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-b-q14-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "フレネルゾーンは送受信地点と電波の経路から幾何学的に定まる領域です。逆転層が形成する伝搬現象とする説明は誤りです。",
+      "say": "2番の逆転層では高さとともに気温が上がります。電波がある層に閉じ込められることはありますが、経路差で定義するフレネルゾーンの成因ではありません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-b-q14-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。電子密度の高いスポラジックイー層が発生するとブイエイチエフが反射され、見通し外へ届くことがあるので正しい。",
+      "say": "1番のスポラディックイー層は、電離圏のE層付近に一時的に現れます。通常より高い周波数の電波が遠くで受かることがあり、説明は成立します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -173,7 +173,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-b-q14-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。大気屈折率の局所的不規則性による対流圏散乱で見通し外へ伝わるので正しい。",
+      "say": "3番の大気の屈折率のむらでは、電波の一部が別の方向へ散らばります。その散乱を利用すると、直接見通せないところにも波が届きます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -185,7 +185,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-b-q14-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。球面大地や山岳の縁での回折によって見通し外へ回り込むので正しい。",
+      "say": "4番の回折は電波が山の頂上や地表の輪郭を回り込む現象です。直進する波が遮られても、回り込んだ波が届く場合があります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -197,7 +197,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-b-q14-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。流星が作る電離した飛跡で電波が反射され、見通し外通信に利用できるので正しい。",
+      "say": "5番の流星痕は流星が通った後の電離した細い領域です。電波が一時的に散乱され、短い時間だけ遠距離で受信できることがあります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -209,7 +209,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-b-q14-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "伝搬経路の幾何学と、大気の屈折率による現象を区別します。",
+      "say": "フレネルゾーンは送信点と受信点への経路の長さで決まる領域です。逆転層は電波ダクトに関わることがあります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -223,7 +223,7 @@
       "verdict": "incorrect",
       "judgement_span": "スポラジック E 層(Es)が発生すると電波が反射され、見通し距離外まで伝搬することがある。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "radio21-maritime1-2026-09-kogaku-b-q14-11"
     },
     {
@@ -239,7 +239,7 @@
       "verdict": "incorrect",
       "judgement_span": "大気屈折率の不規則性により電波が散乱され、見通し距離外まで伝搬することがある。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "radio21-maritime1-2026-09-kogaku-b-q14-12"
     },
     {
@@ -255,7 +255,7 @@
       "verdict": "incorrect",
       "judgement_span": "流星が大気圏に突入したときに電離層(E 層)の下部に生じる電離域により電波が反射され、見通し距離外まで伝搬することがある。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "radio21-maritime1-2026-09-kogaku-b-q14-14"
     }
   ],
@@ -274,6 +274,27 @@
       "literal": "Es",
       "meaning": "単位、略語、または原文の変数・ラベル",
       "reading": "イーエス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "radio21-maritime1-2026-09-kogaku-b-q14-10",
+        "radio21-maritime1-2026-09-kogaku-b-q14-12"
+      ],
+      "kind": "compare",
+      "title": "フレネルゾーンと電波ダクト",
+      "rows": [
+        [
+          "フレネルゾーン",
+          "送受信点への経路差で決まる"
+        ],
+        [
+          "電波ダクト",
+          "大気の屈折率の変化で波が閉じ込められる"
+        ]
+      ],
+      "caption": "別々の仕組みを指す"
     }
   ]
 }

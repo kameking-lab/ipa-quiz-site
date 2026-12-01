@@ -162,7 +162,7 @@
       "id": "radio21-maritime1-2026-09-kiso-q07-11",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。空欄エー、ブイをアールで割る。空欄ビー、アールをエルで割る。空欄シー、ブイをルート2かけるアールで割るです。",
+      "say": "正解は4番。点エーの電流は電圧を抵抗で割り、点ビーは角周波数がアールをエルで割った値です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -175,7 +175,7 @@
       "id": "radio21-maritime1-2026-09-kiso-q07-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "点エーではオメガが0なので、電流は電源電圧ブイを抵抗アールで割った値です。点ビーでは実部と虚部の大きさが等しく、オメガとエルの積はアールに等しくなります。この点でインピーダンスの大きさはルート2かけるアールです。",
+      "say": "4番は電圧をアールで割る、アールをエルで割る、電圧をルート2かけるアールで割るでした。点エーは角周波数がゼロで、コイルの影響はありません。点ビーでは電流の実部と虚部の大きさが等しくなります。コイルの流れにくさが抵抗と等しく、直角に足して大きさはルート2倍です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -188,7 +188,7 @@
       "id": "radio21-maritime1-2026-09-kiso-q07-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。点エーをブイ、2アール、としており、ωイコール0のインダクタンス短絡に合わない。",
+      "say": "1番は点エーの電流で抵抗を2倍し、点ビーの角周波数でもエルを2倍しました。エーでは抵抗はそのままです。ビーではコイルと抵抗の効果が等しくなります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -202,7 +202,7 @@
       "id": "radio21-maritime1-2026-09-kiso-q07-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。点ビーの角周波数アール、エルと電流の大きさブイ、ルート2アール、は正しいが、点エーの電流はブイ、2アール、ではなくブイ、アール。",
+      "say": "2番は点エーの電流を電圧の半分としてから抵抗で割る式でした。角周波数がゼロでは、電圧をそのまま抵抗で割ります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -216,7 +216,7 @@
       "id": "radio21-maritime1-2026-09-kiso-q07-15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。点エーは合うが点ビーのωはアール、2リットル、でなくアール、エル。",
+      "say": "3番は点ビーの角周波数がアール割る2エルでした。コイルの影響はオメガとエルの積で、アールと等しくなるので2は入りません。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -229,7 +229,7 @@
       "id": "radio21-maritime1-2026-09-kiso-q07-16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。点エーとωは合うが点ビー電流をブイ、2アール、としている。",
+      "say": "5番は点ビーの電流で電圧を2アールで割るでした。抵抗とコイルの効果は直角に合成するので、2倍ではなくルート2倍です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -242,7 +242,7 @@
       "id": "radio21-maritime1-2026-09-kiso-q07-17",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "点ビーの角周波数はアール割るエル、電流の大きさはブイ割る、ルート2かけるアールです。",
+      "say": "直列のコイルの影響が抵抗と同じ大きさになった点では、交流の流れにくさは抵抗のルート2倍になります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -266,7 +266,7 @@
       "verdict": "incorrect",
       "judgement_span": "空欄A、ブイを2かけるアールで割る。空欄B、アールをエルで割る。空欄C、ブイをルート2かけるアールで割る",
       "error_span": "空欄A、ブイを2かけるアールで割る。空欄B、アールをエルで割る。空欄C、ブイをルート2かけるアールで割る",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "radio21-maritime1-2026-09-kiso-q07-14"
     },
     {
@@ -357,6 +357,34 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "radio21-maritime1-2026-09-kiso-q07-12",
+      "kind": "calc",
+      "title": "コイルと抵抗が直列の電流",
+      "rows": [
+        [
+          "点A",
+          "ω ＝ 0。I ＝ V ÷ R"
+        ],
+        [
+          "点Bの条件",
+          "ωL ＝ R。ω ＝ R ÷ L"
+        ],
+        [
+          "点Bの電流",
+          "V ÷ (√2 × R)"
+        ]
+      ],
+      "caption": "点Bでは交流での2つの成分が同じ大きさ",
+      "pinned_numbers": [
+        "電源電圧 V",
+        "抵抗 R Ω",
+        "自己インダクタンス L H"
+      ],
+      "progressive": true
     }
   ]
 }

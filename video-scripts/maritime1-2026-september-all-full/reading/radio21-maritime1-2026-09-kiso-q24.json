@@ -257,7 +257,7 @@
       "id": "radio21-maritime1-2026-09-kiso-q24-16",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "空欄アの正解は1番。ブイ下付きアイエーたすブイ下付きエフです。",
+      "say": "アは1番。増幅回路の入力に帰還電圧を足した値です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -270,7 +270,7 @@
       "id": "radio21-maritime1-2026-09-kiso-q24-17",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "空欄イの正解は2番。ベータかけるエー下付きオーです。",
+      "say": "イは2番。ベータとエーオーの積です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -284,7 +284,7 @@
       "id": "radio21-maritime1-2026-09-kiso-q24-18",
       "role": "reveal",
       "source_ref": "choices[8]",
-      "say": "空欄ウの正解は8番。ベータ分の1です。",
+      "say": "ウは8番。ベータの逆数です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -297,7 +297,7 @@
       "id": "radio21-maritime1-2026-09-kiso-q24-19",
       "role": "reveal",
       "source_ref": "choices[9]",
-      "say": "空欄エの正解は9番。1です。",
+      "say": "エは9番。帰還率は1です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -310,7 +310,7 @@
       "id": "radio21-maritime1-2026-09-kiso-q24-20",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "空欄オの正解は5番。ボルテージホロワです。",
+      "say": "オは5番。ボルテージホロワです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -323,7 +323,7 @@
       "id": "radio21-maritime1-2026-09-kiso-q24-21",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "空欄ア。増幅回路の入力は、回路全体の入力から帰還電圧を引いた値です。全体の入力はその二つを足した値です。",
+      "say": "空欄アは回路全体の入力電圧でした。負帰還では、増幅器に入る値は全体の入力から帰還分を引いた値です。逆に全体の入力を出すには、帰還分を足します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -334,7 +334,7 @@
       "id": "radio21-maritime1-2026-09-kiso-q24-22",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "空欄イ。入力と出力の関係を式に代入すると、分母は1たすベータかけるエー下付きオーです。",
+      "say": "空欄イは全体の利得の分母に入る項でした。帰還する量は帰還率ベータと出力の積です。増幅器の利得をエーオーとすると、分母は1たすベータとエーオーの積になります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -347,7 +347,7 @@
       "id": "radio21-maritime1-2026-09-kiso-q24-23",
       "role": "reason",
       "source_ref": "choices[8]",
-      "say": "空欄ウ。分母の1を無視できるとき、エー下付きオーが分子と分母で消え、ベータ分の1になります。",
+      "say": "空欄ウは、増幅器自体の利得が非常に大きい場合の近似でした。分母の1を無視すると、分母と分子のエーオーが消え、ベータの逆数です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -359,7 +359,7 @@
       "id": "radio21-maritime1-2026-09-kiso-q24-24",
       "role": "reason",
       "source_ref": "choices[9]",
-      "say": "空欄エ。出力を直接戻すので、帰還率は1です。",
+      "say": "空欄エはこの例の帰還率でした。出力の全部を直接戻すので、戻す割合が1です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -371,7 +371,7 @@
       "id": "radio21-maritime1-2026-09-kiso-q24-25",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "空欄オ。出力電圧が入力電圧に追従する回路なので、ボルテージホロワと呼びます。",
+      "say": "空欄オは回路の名前でした。出力が入力の電圧にほぼ等しく、その変化を追うので、ボルテージホロワと呼びます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -382,7 +382,7 @@
       "id": "radio21-maritime1-2026-09-kiso-q24-26",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "負帰還が十分強いと、回路全体の電圧増幅度は主に帰還率で決まります。",
+      "say": "出力を一部戻して差を増幅する負帰還では、増幅器の利得が十分に高いと、全体の利得は帰還率で決まります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -848,6 +848,38 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "radio21-maritime1-2026-09-kiso-q24-21",
+        "radio21-maritime1-2026-09-kiso-q24-22",
+        "radio21-maritime1-2026-09-kiso-q24-23",
+        "radio21-maritime1-2026-09-kiso-q24-24"
+      ],
+      "kind": "calc",
+      "title": "負帰還で増幅度を決める",
+      "rows": [
+        [
+          "全体の増幅度",
+          "Aɴғ ＝ Aₒ ÷ (1 ＋ βAₒ)"
+        ],
+        [
+          "βAₒがかなり大きいとき",
+          "Aɴғ ≒ 1 ÷ β"
+        ],
+        [
+          "全てを戻す場合",
+          "β ＝ 1、Aɴғ ≒ 1"
+        ]
+      ],
+      "caption": "出力を全て戻すと利得はほぼ1",
+      "pinned_numbers": [
+        "増幅回路の利得 Aₒ",
+        "帰還率 β"
+      ],
+      "progressive": true
     }
   ]
 }

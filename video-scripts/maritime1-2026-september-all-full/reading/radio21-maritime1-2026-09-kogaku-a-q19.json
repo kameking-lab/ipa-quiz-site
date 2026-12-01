@@ -143,7 +143,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q19-09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。空欄エー、1。空欄ビー、変調指数エムにおけるジェー下付き0の二乗たす、エヌが1からケーまでの変調指数エムにおけるジェー下付きエヌの二乗の和を2倍した値。空欄シー、0.99です。",
+      "say": "正解は2番。全電力の比は1で、中心と左右の電力を含め、全体の99パーセントを基準にします。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -156,7 +156,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q19-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "変調の有無で全電力が変わらないので、全電力を無変調時の搬送波電力で割った値は1です。ケー番目の上下側波帯までの比を求めるときは、中心の搬送波の項に、上下両側のケー番目までの項を加えます。",
+      "say": "2番は全体の比が1で、中心の項と上下の項を足して0.99まで見るでした。条件は1つの正弦波による周波数変調です。波の高さは変わらないので全電力の比は1です。ベッセル関数の値は各成分の大きさで、二乗が電力の割合です。中心は1本、各側帯は上下2本ずつ足します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -168,7 +168,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q19-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。エーと99パーセントは合うがビーで搬送波成分ジェイ02乗、エム、を落としている。",
+      "say": "1番は上下の側帯波だけを足すでした。周波数帯の中央にある搬送波の電力も加えます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -181,7 +181,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q19-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。エーとビーは合うが99パーセントではなく90パーセントとした。",
+      "say": "3番は中心と上下を足す式は合います。基準は90パーセントではなく99パーセントです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -194,7 +194,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q19-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。恒等式は2でなく1で、ビーに搬送波項がなく規定値も0.90。",
+      "say": "4番は全電力の比を2とし、中心を入れませんでした。変調しても全電力の比は1で、中心も足します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -207,7 +207,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q19-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。ビーの形は合うが恒等式を2、規定値を0.90としている。",
+      "say": "5番は中心を含む式は合いますが、全電力の比は1で、基準は99パーセントです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -220,7 +220,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q19-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "全電力の0.99、つまり99パーセントを含む帯幅が占有周波数帯幅の基準です。",
+      "say": "占有周波数帯幅を求めるには、中心とその左右にある成分を足し、電力の99パーセントを含む幅を決めます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -301,6 +301,38 @@
       "literal": "m",
       "meaning": "単位、略語、または原文の変数・ラベル",
       "reading": "エム"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "radio21-maritime1-2026-09-kogaku-a-q19-10",
+      "kind": "calc",
+      "title": "FM波の電力と占有周波数帯幅",
+      "rows": [
+        [
+          "全電力の比",
+          "1"
+        ],
+        [
+          "中心の電力比",
+          "J₀²"
+        ],
+        [
+          "両側の電力比",
+          "2 × 各側帯波の電力比の合計"
+        ],
+        [
+          "幅を選ぶ基準",
+          "合計が全体の99％を含む"
+        ]
+      ],
+      "caption": "中心1本と上下の成分を数える",
+      "pinned_numbers": [
+        "変調指数 m",
+        "側帯波の数 k（片側）",
+        "電力の基準 99％"
+      ],
+      "progressive": true
     }
   ]
 }

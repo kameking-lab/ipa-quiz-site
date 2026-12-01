@@ -138,7 +138,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-b-q06-09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。300オームです。",
+      "say": "正解は5番。伝送線路の終端抵抗は300オームです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -150,7 +150,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-b-q06-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "反射係数は、負荷抵抗から75オームを引いた値を、負荷抵抗に75オームを加えた値で割ったものです。これを0.6とおくと、負荷抵抗の0.4倍は120オームになります。",
+      "say": "線路は75オーム、反射係数はプラス0.6です。抵抗から75を引いた値は、抵抗に75を足した値の0.6倍。抵抗の0.4倍が120なので、300オームです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -162,7 +162,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-b-q06-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。500オームは指定条件による計算値300オームと一致しない。Γイコール、アールマイナス75、アールたす75、イコール0.6を解くとアールイコール75かける、1たす0.6、1ひく0.6、イコール300オーム。",
+      "say": "1番の500オームでは、75オームとの差は425、和は575です。差を和で割ると約0.74で、条件の0.6を超えます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -176,7 +176,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-b-q06-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。450オームは指定条件による計算値300オームと一致しない。Γイコール、アールマイナス75、アールたす75、イコール0.6を解くとアールイコール75かける、1たす0.6、1ひく0.6、イコール300オーム。",
+      "say": "2番の450オームでは、差は375、和は525オームです。反射係数は約0.71なので、終端抵抗が大きすぎます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -190,7 +190,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-b-q06-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。400オームは指定条件による計算値300オームと一致しない。Γイコール、アールマイナス75、アールたす75、イコール0.6を解くとアールイコール75かける、1たす0.6、1ひく0.6、イコール300オーム。",
+      "say": "3番の400オームでは、差の325を和の475で割ると、反射係数は約0.68です。まだ0.6より大きくなります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -204,7 +204,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-b-q06-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。350オームは指定条件による計算値300オームと一致しない。Γイコール、アールマイナス75、アールたす75、イコール0.6を解くとアールイコール75かける、1たす0.6、1ひく0.6、イコール300オーム。",
+      "say": "4番の350オームでは、反射係数は275割る425で約0.65です。条件の0.6に近いものの一致しません。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -218,7 +218,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-b-q06-15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "負荷抵抗は120を0.4で割った300オームです。",
+      "say": "反射係数は、終端抵抗と特性インピーダンスの差を和で割った値です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -233,7 +233,7 @@
       "verdict": "incorrect",
       "judgement_span": "500〔Ω〕",
       "error_span": "500〔Ω〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "radio21-maritime1-2026-09-kogaku-b-q06-11"
     },
     {
@@ -241,7 +241,7 @@
       "verdict": "incorrect",
       "judgement_span": "450〔Ω〕",
       "error_span": "450〔Ω〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "radio21-maritime1-2026-09-kogaku-b-q06-12"
     },
     {
@@ -249,7 +249,7 @@
       "verdict": "incorrect",
       "judgement_span": "400〔Ω〕",
       "error_span": "400〔Ω〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "radio21-maritime1-2026-09-kogaku-b-q06-13"
     },
     {
@@ -257,7 +257,7 @@
       "verdict": "incorrect",
       "judgement_span": "350〔Ω〕",
       "error_span": "350〔Ω〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "radio21-maritime1-2026-09-kogaku-b-q06-14"
     },
     {
@@ -304,6 +304,35 @@
       "literal": "/",
       "meaning": "並列表記の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "radio21-maritime1-2026-09-kogaku-b-q06-14",
+        "radio21-maritime1-2026-09-kogaku-b-q06-10"
+      ],
+      "kind": "calc",
+      "title": "反射係数と終端抵抗",
+      "rows": [
+        [
+          "反射係数",
+          "(R − 75) ÷ (R + 75)"
+        ],
+        [
+          "整理",
+          "0.4R＝120"
+        ],
+        [
+          "終端抵抗",
+          "300 Ω"
+        ]
+      ],
+      "caption": "抵抗の差を和で割る",
+      "pinned_numbers": [
+        "75 Ω、反射係数＋0.6"
+      ],
+      "progressive": true
     }
   ]
 }

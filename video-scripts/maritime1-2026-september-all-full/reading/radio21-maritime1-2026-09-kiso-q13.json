@@ -161,7 +161,7 @@
       "id": "radio21-maritime1-2026-09-kiso-q13-11",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。空欄エー、ソース抵抗かけるドレイン電流。空欄ビー、負荷抵抗たすソース抵抗。空欄シー、ソース電圧の負の値です。",
+      "say": "正解は3番。ソース抵抗と電流の積、負荷抵抗とソース抵抗の和、ソース電圧の負の値です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -174,7 +174,7 @@
       "id": "radio21-maritime1-2026-09-kiso-q13-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ゲート電流を無視すると、ドレインとソースの電流は等しくなります。ソース電圧はソース抵抗とこの電流の積です。ドレインとソースの間の電圧は電源電圧から、負荷抵抗とソース抵抗の電圧降下を引きます。",
+      "say": "3番はソース抵抗と電流の積、2つの抵抗の和、ソース電圧の負の値でした。条件はゲート電流を無視することです。ソースの電圧はソース抵抗での電圧の降下です。ドレインとソースの間には、電源から両方の抵抗の電圧を引いた分が残ります。ゲートが0ボルトなので、ゲートから見たソースとの差は負になります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -185,7 +185,7 @@
       "id": "radio21-maritime1-2026-09-kiso-q13-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ブイエスはアールエスの電圧降下でアールジーアイディーではありません。",
+      "say": "1番はソース電圧にゲート抵抗を使うでした。ゲートに電流が流れないと考えるので、ゲート抵抗では電圧は下がりません。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -198,7 +198,7 @@
       "id": "radio21-maritime1-2026-09-kiso-q13-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ゲート電流を無視するのでアールジーの電圧降下はなく、ブイエスはアールエスアイディー。",
+      "say": "2番は負荷抵抗だけで電圧の降下を求めるでした。ゲート電圧の式は合いますが、両方の抵抗での降下を足します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -211,7 +211,7 @@
       "id": "radio21-maritime1-2026-09-kiso-q13-15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。アールエルとアールエスの電圧降下は足し合わさり、差ではありません。",
+      "say": "4番は負荷抵抗からソース抵抗を引くでした。2つとも同じふうに電圧を下げるので、抵抗は足します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -224,7 +224,7 @@
       "id": "radio21-maritime1-2026-09-kiso-q13-16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。ブイエスとブイディーエスを加えた負値はジー、エス間だけの電圧でない。",
+      "say": "5番はゲートの電圧差に、ドレインとソースの間の電圧も含めるでした。ゲートとソースの2点だけを比べるので、ドレイン側は使いません。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -237,7 +237,7 @@
       "id": "radio21-maritime1-2026-09-kiso-q13-17",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "ゲートが基準電位なので、ゲートソース間電圧はソース電圧の負の値になります。",
+      "say": "ゲートに電流が流れないと考えると、負荷抵抗とソース抵抗に同じ電流が流れます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -360,6 +360,34 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "radio21-maritime1-2026-09-kiso-q13-12",
+      "kind": "calc",
+      "title": "FETの各端子の電圧",
+      "rows": [
+        [
+          "ソース電圧",
+          "Vₛ ＝ Rₛ × Iᴅ"
+        ],
+        [
+          "ドレインとソースの電圧",
+          "Vᴅₛ ＝ V − (Rʟ ＋ Rₛ) × Iᴅ"
+        ],
+        [
+          "ゲートとソースの電圧",
+          "Vɢₛ ＝ 0 − Vₛ"
+        ]
+      ],
+      "caption": "ゲート電流を無視して各部の電圧を求める",
+      "pinned_numbers": [
+        "ゲート電流 0 Aとみなす",
+        "負荷・ソース抵抗 Rʟ・Rₛ Ω",
+        "ドレイン電流 Iᴅ A"
+      ],
+      "progressive": true
     }
   ]
 }

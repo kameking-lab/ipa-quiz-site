@@ -158,7 +158,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q01-11",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。800.0メガヘルツです。",
+      "say": "正解は5番。出力の周波数は800メガヘルツになります。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -170,7 +170,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q01-12",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "ロック時には位相比較器へ入る二つの周波数が等しくなります。基準側では10メガヘルツを5で割って2メガヘルツです。帰還側では出力周波数を8と50の積の400で割るので、出力は2メガヘルツの400倍です。",
+      "say": "5番は800メガヘルツでした。条件は水晶の出力10メガヘルツ、基準側の分周比5、帰還側の分周比8と50です。分周は周波数を指定の数で割ることです。比較器でそろう値は10を5で割った2メガヘルツです。出力は8と50を掛けた400倍なので800メガヘルツです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -183,7 +183,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q01-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。0.5メガヘルツは帰還、基準双方の分周比を満たさない。",
+      "say": "1番は0.5メガヘルツでした。比較器に入る基準側は、10を5で割った2メガヘルツです。出力はそこから400倍します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -196,7 +196,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q01-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。8メガヘルツはエヌピーとエヌ2の積400を考慮していない。",
+      "say": "2番は8メガヘルツでした。帰還側の分周器は2つ通るため、8だけを使って出力は決まりません。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -209,7 +209,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q01-15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。12.5メガヘルツは位相比較器の二入力2メガヘルツに合わない。",
+      "say": "3番は12.5メガヘルツでした。出力から比較器までの分周比は、8と50の積です。この分周を逆にたどります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -222,7 +222,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q01-16",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。400メガヘルツなら帰還入力1メガヘルツとなり基準2メガヘルツに合わない。",
+      "say": "4番は400メガヘルツでした。400は出力と比較器に戻る周波数の倍率です。基準側の2メガヘルツを掛けます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -235,7 +235,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q01-17",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "基準側と帰還側の分周後の周波数を等しいと置きます。",
+      "say": "位相がそろうときに等しくなるのは比較器へ入る2つの周波数なので、帰還側の分周比を掛けて出力を求めます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -249,7 +249,7 @@
       "verdict": "incorrect",
       "judgement_span": "0.5メガヘルツ",
       "error_span": "0.5メガヘルツ",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "radio21-maritime1-2026-09-kogaku-a-q01-13"
     },
     {
@@ -265,7 +265,7 @@
       "verdict": "incorrect",
       "judgement_span": "12.5メガヘルツ",
       "error_span": "12.5メガヘルツ",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "radio21-maritime1-2026-09-kogaku-a-q01-15"
     },
     {
@@ -313,6 +313,34 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "radio21-maritime1-2026-09-kogaku-a-q01-12",
+      "kind": "calc",
+      "title": "位相同期ループの出力周波数",
+      "rows": [
+        [
+          "基準側",
+          "10 MHz ÷ 5 ＝ 2 MHz"
+        ],
+        [
+          "帰還側の分周比",
+          "8 × 50 ＝ 400"
+        ],
+        [
+          "出力",
+          "2 MHz × 400 ＝ 800 MHz"
+        ]
+      ],
+      "caption": "比較器に入る2つの周波数が等しい",
+      "pinned_numbers": [
+        "水晶発振 10 MHz",
+        "基準側の分周比 5",
+        "帰還側の分周比 8・50"
+      ],
+      "progressive": true
     }
   ]
 }

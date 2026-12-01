@@ -156,7 +156,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q11-11",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。空欄エー、交流。空欄ビー、直流。空欄シー、交流です。",
+      "say": "正解は1番。故障時は交流、短時間停電時の蓄電池は直流、長時間停電時の発電機は交流です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -168,7 +168,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q11-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "故障時には商用電源の交流をバイパスで負荷に送ります。短時間の停電では蓄電池の直流をインバータで交流にします。長時間の停電ではエンジン発電機の交流が電源になります。",
+      "say": "1番は交流、直流、交流でした。装置自体が故障したときは、バイパスという別経路で商用の交流を送ります。短い停電では電池の直流を交流に変えます。長い停電ではエンジン発電機の交流を使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -179,7 +179,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q11-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。発電機出力は直流でなく交流。",
+      "say": "2番は長い停電時の発電機を直流としました。ここでの発電機からは交流を得ます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -191,7 +191,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q11-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。蓄電池が蓄えるのは交流でなく直流、発電機も交流。",
+      "say": "3番は短い停電時の蓄電池を交流としました。蓄電池から出るのは直流で、インバータで交流に変えます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -203,7 +203,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q11-15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。負荷への電力は直流でなく交流。",
+      "say": "4番は故障時にバイパスで直流を供給するでした。バイパスは商用の交流を負荷へ直接届けます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -215,7 +215,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q11-16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。負荷交流、蓄電池直流、発電機交流をいずれも満たさない。",
+      "say": "5番は直流、交流、直流でした。バイパスと発電機は交流で、電池そのものは直流です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -227,7 +227,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q11-17",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "どの経路を使う場合も、負荷に供給する電力は交流です。",
+      "say": "故障、短時間停電、長時間停電で使う電源を切り替え、負荷には交流を届けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -320,6 +320,32 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "radio21-maritime1-2026-09-kogaku-a-q11-12",
+        "radio21-maritime1-2026-09-kogaku-a-q11-13",
+        "radio21-maritime1-2026-09-kogaku-a-q11-14"
+      ],
+      "kind": "compare",
+      "title": "無停電電源装置の電源経路",
+      "rows": [
+        [
+          "装置の故障",
+          "商用交流をバイパスで供給"
+        ],
+        [
+          "短時間停電",
+          "蓄電池は直流"
+        ],
+        [
+          "長時間停電",
+          "エンジン発電機の交流"
+        ]
+      ],
+      "caption": "蓄電池の直流はインバータで交流に変換"
     }
   ]
 }

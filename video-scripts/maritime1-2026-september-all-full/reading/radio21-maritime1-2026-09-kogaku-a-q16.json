@@ -159,7 +159,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q16-11",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。空欄エー、アール下付き2。空欄ビー、アール下付き1。空欄シー、45です。",
+      "say": "正解は1番。エーは抵抗2、ビーは抵抗1で、抵抗2は45オームです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -171,7 +171,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q16-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "受信機側からは、直列のアール下付き2に、アール下付き1とエスの和からなる二枝の並列部分が続きます。信号源側からは、直列のアール下付き1に、残る信号源の枝と受信機の枝の並列部分が続きます。",
+      "say": "1番は抵抗2、抵抗1、45オームでした。条件は信号源が50オーム、受信機が75オームで、抵抗1は10オームです。受信機から見ると抵抗2の奥に、各60オームの枝が2本並列です。その合成値は30オームなので、75から30を引いて45です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -183,7 +183,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q16-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。シーイコール10オームなら受信機側の入力は10たす、10たす50、2イコール40オームで75オームでない。",
+      "say": "2番は抵抗2を10オームとしました。受信機側からは30オームが加わるので、合計40オームにしかなりません。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -197,7 +197,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q16-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。エーとビーを入れ替えた式では図の源側、受信側を取り違える。",
+      "say": "3番は抵抗1と2を入れ替えた式でした。受信機側で手前の直列に見えるのは抵抗2です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -210,7 +210,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q16-15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。シーイコール25オームでも入力は25たす30イコール55オーム。",
+      "say": "4番は抵抗2を25オームとしました。合成30オームを足して55オームなので、75オームに足りません。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -224,7 +224,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q16-16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。エーとビーが逆で、シーイコール10オームも整合条件に合わない。",
+      "say": "5番は直列の抵抗を逆にし、抵抗2を10オームとしました。受信機側で必要な75オームに合わせられません。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -238,7 +238,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q16-17",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "アール下付き2は、75オームから、10と50の和の半分である30オームを引いた45オームです。",
+      "say": "整合した回路では、どちらの装置から見た抵抗かを区別し、その側の目標の値に合わせます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -261,7 +261,7 @@
       "verdict": "incorrect",
       "judgement_span": "空欄A、アール下付き2。空欄B、アール下付き1。空欄C、10",
       "error_span": "空欄A、アール下付き2。空欄B、アール下付き1。空欄C、10",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "radio21-maritime1-2026-09-kogaku-a-q16-13"
     },
     {
@@ -332,6 +332,34 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "radio21-maritime1-2026-09-kogaku-a-q16-12",
+      "kind": "calc",
+      "title": "整合回路の抵抗を求める",
+      "rows": [
+        [
+          "並列の各枝",
+          "10 Ω ＋ 50 Ω ＝ 60 Ω"
+        ],
+        [
+          "並列部分",
+          "60 Ω ÷ 2 ＝ 30 Ω"
+        ],
+        [
+          "抵抗2",
+          "75 Ω − 30 Ω ＝ 45 Ω"
+        ]
+      ],
+      "caption": "受信機から見た合計を75 Ωに合わせる",
+      "pinned_numbers": [
+        "信号源 50 Ω",
+        "受信機 75 Ω",
+        "抵抗1 10 Ω"
+      ],
+      "progressive": true
     }
   ]
 }

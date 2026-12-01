@@ -159,7 +159,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q06-11",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。空欄エー、4分の7パイ。空欄ビー、4分の7パイです。",
+      "say": "正解は1番。両方の空欄はパイの4分の7ラジアンです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -171,7 +171,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q06-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "乗算後に低域フィルタを通すと、出力1はエーとビーの積の半分かけるシータのコサイン、出力2は同じ係数かけるシータのサインです。コサインが正なのは4分のパイと4分の7パイ、サインが負なのは4分の5パイと4分の7パイです。",
+      "say": "1番は両方ともパイの4分の7でした。条件は位相がパイの4分の1、3、5、7のいずれかです。低い周波数だけを残すと、出力1は位相のコサインに比例し、出力2はサインに比例します。コサインが正でサインが負なのは、右下のパイの4分の7です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -184,7 +184,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q06-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。5パイ、4のシーオーエスは負で、パイ、4のエスアイエヌは正。",
+      "say": "2番はパイの4分の5と4分の1でした。前者はコサインが負で、後者はサインが正です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -197,7 +197,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q06-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。5パイ、4のシーオーエスは負で、3パイ、4のエスアイエヌは正。",
+      "say": "3番はパイの4分の5と4分の3でした。前者のコサインは負で、後者のサインは正です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -210,7 +210,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q06-15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。3パイ、4のシーオーエスは負、パイ、4のエスアイエヌは正。",
+      "say": "4番はパイの4分の3と4分の1でした。波の角度を円に置くと、前者は左上、後者は右上です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -223,7 +223,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q06-16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。3パイ、4のシーオーエスは負で出力1の条件に合わない。",
+      "say": "5番はパイの4分の3と4分の7でした。後半は合っています。前半のコサインが正になるには円の右側の角度が必要です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -236,7 +236,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q06-17",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "二つの出力の符号は、それぞれシータのコサインとサインの符号で分かります。",
+      "say": "コサインが正でサインが負になるのは、円で右下に当たる角度です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -282,7 +282,7 @@
       "verdict": "incorrect",
       "judgement_span": "空欄A、4分の3パイ。空欄B、4分の7パイ",
       "error_span": "空欄A、4分の3パイ。空欄B、4分の7パイ",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "radio21-maritime1-2026-09-kogaku-a-q06-16"
     }
   ],
@@ -324,6 +324,32 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "radio21-maritime1-2026-09-kogaku-a-q06-12",
+      "kind": "calc",
+      "title": "位相から2つの出力の符号を求める",
+      "rows": [
+        [
+          "出力1",
+          "AB cos θ ÷ 2"
+        ],
+        [
+          "出力2",
+          "AB sin θ ÷ 2"
+        ],
+        [
+          "両方を満たす角度",
+          "7π/4 rad"
+        ]
+      ],
+      "caption": "右下ではコサインが正、サインが負",
+      "pinned_numbers": [
+        "角度候補 π/4・3π/4・5π/4・7π/4 rad"
+      ],
+      "progressive": true
     }
   ]
 }

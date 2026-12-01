@@ -163,7 +163,7 @@
       "id": "radio21-maritime1-2026-09-kiso-q03-11",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。空欄エー、起磁力をエルで割る。空欄ビー、ミューかけるエイチかけるエス。空欄シー、エルをミューかけるエスで割るです。",
+      "say": "正解は4番。磁界の強さは起磁力を長さで割り、磁束は透磁率、磁界、面積を掛けます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -176,7 +176,7 @@
       "id": "radio21-maritime1-2026-09-kiso-q03-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "磁界の強さは起磁力を平均磁路長で割った値です。磁束は、透磁率と磁界の強さをかけて得る磁束密度に、断面積をかけた値です。起磁力を磁束で割ると、磁気抵抗は平均磁路長を透磁率と断面積の積で割った値になります。",
+      "say": "4番は、起磁力を長さで割る、透磁率と磁界と面積を掛ける、長さを透磁率と面積の積で割るでした。起磁力は磁束を生む働きで、巻数と電流の積です。磁気が進む道の長さで割ると磁界の強さです。透磁率を掛けて磁束密度、さらに面積を掛けて全体の磁束を得ます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -188,7 +188,7 @@
       "id": "radio21-maritime1-2026-09-kiso-q03-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ヘンリーイコールエフエムエルでは単位も大きさも合わず、ファイにも面積エスが分母で入っている。",
+      "say": "1番は起磁力に長さを掛け、面積で割るでした。磁界は長さで割り、全体の磁束は密度に面積を掛けます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -202,7 +202,7 @@
       "id": "radio21-maritime1-2026-09-kiso-q03-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ヘンリーイコールエフエムエルは誤りで、アールエムもエルエス、ミューではありません。",
+      "say": "2番は起磁力に長さを掛け、磁気抵抗でも面積を掛けるでした。磁気の道が太くなると通りやすいので、磁気抵抗では面積は分母に入ります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -216,7 +216,7 @@
       "id": "radio21-maritime1-2026-09-kiso-q03-15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ヘンリーとファイは合うがアールエムはエルエス、ミューでなくエル、μエス。",
+      "say": "3番は磁界と磁束の式は合っています。磁気抵抗の式で断面積を分子に置いた点が違います。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -229,7 +229,7 @@
       "id": "radio21-maritime1-2026-09-kiso-q03-16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。ヘンリーは合うがファイイコールマイクロヘンリー、エスは面積依存が逆。",
+      "say": "5番は磁束を求めるとき面積で割るでした。単位面積あたりの量から全体の量を出すので、面積を掛けます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -243,7 +243,7 @@
       "id": "radio21-maritime1-2026-09-kiso-q03-17",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "磁路長が長いほど磁気抵抗が大きく、透磁率や断面積が大きいほど小さくなります。",
+      "say": "磁気抵抗は、磁気が進む道が長いほど大きく、透磁率や鉄心の断面積が大きいほど小さくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -257,7 +257,7 @@
       "verdict": "incorrect",
       "judgement_span": "空欄A、起磁力かけるエル。空欄B、ミューかけるエイチをエスで割る。空欄C、エルをミューかけるエスで割る",
       "error_span": "空欄A、起磁力かけるエル。空欄B、ミューかけるエイチをエスで割る。空欄C、エルをミューかけるエスで割る",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "radio21-maritime1-2026-09-kiso-q03-13"
     },
     {
@@ -376,6 +376,35 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "radio21-maritime1-2026-09-kiso-q03-12",
+      "kind": "calc",
+      "title": "磁界・磁束・磁気抵抗の関係",
+      "rows": [
+        [
+          "磁界の強さ",
+          "H ＝ Fₘ ÷ L"
+        ],
+        [
+          "磁束",
+          "Φ ＝ μ × H × S"
+        ],
+        [
+          "磁気抵抗",
+          "Fₘ ÷ Φ ＝ L ÷ (μ × S)"
+        ]
+      ],
+      "caption": "磁束密度に面積を掛けると磁束になる",
+      "pinned_numbers": [
+        "起磁力 Fₘ＝NI",
+        "平均磁路長 L m",
+        "断面積 S m²",
+        "透磁率 μ H/m"
+      ],
+      "progressive": true
     }
   ]
 }

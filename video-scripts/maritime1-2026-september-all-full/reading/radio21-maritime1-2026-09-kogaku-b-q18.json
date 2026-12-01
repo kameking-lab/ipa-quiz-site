@@ -143,7 +143,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-b-q18-09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。ジェーかける50をルート3で割った値、オームです。",
+      "say": "正解は5番。短絡線路の入力インピーダンスは、ルート3分の50にジェイを掛けた値です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -156,7 +156,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-b-q18-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "短絡では負荷インピーダンスが0です。式に代入すると、ジェーかける特性インピーダンスかける、ベータエルのタンジェントが残ります。50メガヘルツの波長は6メートルなので、ベータエルは2パイに0.5割る6をかけた6分のパイです。",
+      "say": "50メガヘルツでは波長が6メートル。長さ0.5メートルはその12分の1なので、電気角は30度です。線路の50オームに正接のルート3分の1と、ジェイを掛けます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -169,7 +169,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-b-q18-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ジェー100ルート3オームは正しい値ジェー50、ルート3オームより6倍大きい。",
+      "say": "1番は大きさを50オームの約3.5倍としています。線路長は波長の12分の1で、掛ける正接は1より小さい値です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -183,7 +183,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-b-q18-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ジェー100オームはティーエーエヌ、パイ、6、イコール1、ルート3を反映しない。",
+      "say": "2番のジェイ100オームだと、特性インピーダンスの2倍です。30度の正接は1より小さいので、入力の大きさも50オーム未満です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -197,7 +197,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-b-q18-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ジェー50ルート3オームはティーエーエヌを逆数シーオーティーにした値。",
+      "say": "3番のジェイ50ルート3オームは、60度の正接を掛けたときの値です。条件の長さでは電気角は30度です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -211,7 +211,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-b-q18-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ジェー50オームはティーエーエヌを1と扱った値。",
+      "say": "4番のジェイ50オームは、正接が1となる45度に対応します。0.5メートルの線路では電気角がそれより小さくなります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -224,7 +224,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-b-q18-15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "6分のパイのタンジェントはルート3分の1なので、答えはジェーかける50をルート3で割った値です。",
+      "say": "短絡線路では特性インピーダンスに、線路の電気角の正接を掛けます。今回は電気角が30度なので、正接はルート3分の1です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -316,6 +316,35 @@
       "literal": "cot",
       "meaning": "単位、略語、または原文の変数・ラベル",
       "reading": "シーオーティー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "radio21-maritime1-2026-09-kogaku-b-q18-14",
+        "radio21-maritime1-2026-09-kogaku-b-q18-10"
+      ],
+      "kind": "calc",
+      "title": "短絡線路の入力インピーダンス",
+      "rows": [
+        [
+          "波長",
+          "6 m"
+        ],
+        [
+          "電気角",
+          "360° × 0.5 ÷ 6＝30°"
+        ],
+        [
+          "入力インピーダンス",
+          "j50 ÷ √3 Ω"
+        ]
+      ],
+      "caption": "線路長を波長に対する角度に直す",
+      "pinned_numbers": [
+        "50 MHz、0.5 m、50 Ω"
+      ],
+      "progressive": true
     }
   ]
 }

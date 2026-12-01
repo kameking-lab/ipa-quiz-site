@@ -142,7 +142,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q07-09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。空欄エー、エヌ下付き1、2、3、4をそれぞれシーで割って足した値で、1を割る。空欄ビー、25です。",
+      "say": "正解は3番。雑音ごとの比の逆数を足し、さらに逆数を取ると25です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -155,7 +155,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q07-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "総合の雑音電力は各雑音の電力の和です。搬送波電力対雑音電力比の逆数は、各雑音電力を搬送波電力で割った値の和です。個々の比が100なら、それぞれの逆数は0.01です。",
+      "say": "3番は4つの雑音を搬送波電力で割って足し、逆数を取った25でした。条件は4種類で、各搬送波対雑音比が100です。逆数は各0.01なので、4つ足して0.04です。1を0.04で割ると25です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -167,7 +167,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q07-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。総合比14は四つの等しい雑音の逆数和と合わない。",
+      "say": "1番は式は合いますが14でした。0.01が4つで0.04になり、その逆数は25です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -179,7 +179,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q07-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。総合比20は雑音を五個とした場合の値です。",
+      "say": "2番は式は合いますが20でした。雑音は5種類でなく4種類です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -191,7 +191,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q07-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ビーイコール25は合うがエー欄の分母の雑音の組合せが図の四成分に合わない。",
+      "say": "4番は25でしたが、初めに搬送波を各雑音で割る式でした。足せるのは各雑音の電力のほうです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -205,7 +205,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q07-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。総合比20もエー欄の雑音和も違う。",
+      "say": "5番は各比を反対にして20でした。各雑音を搬送波電力で割った値を足します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -218,7 +218,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q07-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "0.01を4個足した0.04の逆数を取ると、総合の比は25です。",
+      "say": "複数の雑音をまとめる場合、足すのは搬送波を雑音で割った比ではなく、その逆の比です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -284,6 +284,33 @@
       "literal": "=",
       "meaning": "等号",
       "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "radio21-maritime1-2026-09-kogaku-a-q07-10",
+      "kind": "calc",
+      "title": "衛星回線の総合の雑音比",
+      "rows": [
+        [
+          "各比の逆数",
+          "1 ÷ 100 ＝ 0.01"
+        ],
+        [
+          "4種類の合計",
+          "4 × 0.01 ＝ 0.04"
+        ],
+        [
+          "総合の搬送波対雑音比",
+          "1 ÷ 0.04 ＝ 25"
+        ]
+      ],
+      "caption": "個別の比を逆数にしてから足す",
+      "pinned_numbers": [
+        "雑音 4種類",
+        "個別の搬送波対雑音比 100"
+      ],
+      "progressive": true
     }
   ]
 }

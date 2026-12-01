@@ -163,7 +163,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q14-11",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。空欄エー、低域フィルタ、エルピーエフ。空欄ビー、0.1かけるシーかけるアール。空欄シー、2パイかけるシーかけるアール分の1です。",
+      "say": "正解は4番。低域フィルタ、0.1シーアール、2パイシーアールの逆数です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -176,7 +176,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q14-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "高い周波数ほど減衰するので、一次の低域フィルタで近似できます。振幅比が0.1のとき、指数関数の値は0.9です。これを解くと、時間はシーアールかける、1割る0.9の自然対数で、およそ0.1シーアールです。",
+      "say": "4番は低域フィルタ、0.1シーアール、2パイシーアールの逆数でした。条件は応答値が10パーセントと90パーセントで、その時刻を比較することです。10パーセントなら指数関数の部分は0.9です。自然対数を使うと時刻は0.1シーアールです。90パーセント時点の2.3シーアールから引くと差は2.2シーアールです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -189,7 +189,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q14-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。高域を減衰するのはエイチピーエフでなくエルピーエフ、10パーセント到達も0.01アールシーでない。",
+      "say": "1番は高域フィルタで時刻が0.01シーアールでした。高い周波数が弱くなる低域フィルタで、時刻は0.1シーアールです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -202,7 +202,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q14-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。0.1アールシーのみ合うがフィルタ種別と遮断周波数が違う。",
+      "say": "2番は高域フィルタで遮断周波数を2パイシーアールとしました。低域フィルタで、遮断周波数はその逆数です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -215,7 +215,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q14-15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。エルピーエフは合うが10パーセント到達と遮断周波数が違う。",
+      "say": "3番は低域フィルタでしたが、0.01シーアールと、2パイシーアールを選びました。10パーセントに達する時間は0.1倍で、周波数は逆数です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -228,7 +228,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q14-16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。エルピーエフと到達時間は合うが2πアールシーは時間の次元で周波数でない。",
+      "say": "5番は低域フィルタと時刻は合います。時間を示すシーアールが大きくなるほど、遮断周波数は低くなるため、逆数を使います。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -241,7 +241,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q14-17",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "高域遮断周波数は、2パイかけるシーかけるアールの逆数です。",
+      "say": "立ち上がり時間は、信号が10パーセントに達した時刻から90パーセントに達するまでです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -257,7 +257,7 @@
       "verdict": "incorrect",
       "judgement_span": "空欄A、高域フィルタ、エイチピーエフ。空欄B、0.01かけるシーかけるアール。空欄C、2パイかけるシーかけるアール分の1",
       "error_span": "空欄A、高域フィルタ、エイチピーエフ。空欄B、0.01かけるシーかけるアール。空欄C、2パイかけるシーかけるアール分の1",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "radio21-maritime1-2026-09-kogaku-a-q14-13"
     },
     {
@@ -341,6 +341,37 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "radio21-maritime1-2026-09-kogaku-a-q14-12",
+      "kind": "calc",
+      "title": "オシロスコープの立ち上がり時間",
+      "rows": [
+        [
+          "10％の時刻",
+          "CR ln(1 ÷ 0.9) ≒ 0.1CR"
+        ],
+        [
+          "90％の時刻",
+          "CR ln(1 ÷ 0.1) ≒ 2.3CR"
+        ],
+        [
+          "時刻の差",
+          "2.3CR − 0.1CR ＝ 2.2CR"
+        ],
+        [
+          "遮断周波数",
+          "1 ÷ (2πCR)"
+        ]
+      ],
+      "caption": "出力が10％から90％へ上がる時間",
+      "pinned_numbers": [
+        "ln(1 ÷ 0.9) ≒ 0.1",
+        "ln(1 ÷ 0.1) ≒ 2.3"
+      ],
+      "progressive": true
     }
   ]
 }

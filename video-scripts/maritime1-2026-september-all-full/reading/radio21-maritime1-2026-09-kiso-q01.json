@@ -162,7 +162,7 @@
       "id": "radio21-maritime1-2026-09-kiso-q01-11",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。イーは、キューを、2かけるパイかけるイプシロン下付き0かけるアールで割った値、ボルト毎メートルです。",
+      "say": "正解は2番。キューを、2パイと誘電率と距離アールを掛けた値で割ります。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -175,7 +175,7 @@
       "id": "radio21-maritime1-2026-09-kiso-q01-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "円柱の軸をそろえてガウス面を取ります。半径アール、長さエルの側面を通る電束は、イプシロン下付き0かけるイーかける2パイアールエルです。内側の電荷はキューエルなので、それに等しいと置くと2番の式になります。",
+      "say": "2番は分母が2パイ、誘電率、距離アールの積でした。条件は、半径エーの無限に長い円柱と、単位長さあたりの電荷キューです。点は円柱の外です。軸をそろえた円筒を考えると、電界が通る側面積は、円周の2パイアールに長さを掛けた値です。内側の電荷キューに長さを掛けた値と比べ、共通の長さを消します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -188,7 +188,7 @@
       "id": "radio21-maritime1-2026-09-kiso-q01-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。外部の電界は円柱半径エーでなく観測距離アールだけで定まり、アール2乗にも反比例しない。",
+      "say": "1番は半径エーと距離の2乗が分母でした。外側で囲む電荷は円柱の太さによらず、受ける面積は円周とともに増えます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -201,7 +201,7 @@
       "id": "radio21-maritime1-2026-09-kiso-q01-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。線電荷の電界は1、アールで減少し、1、アール2乗ではありません。",
+      "say": "3番は距離アールの2乗で割るでした。球の表面なら距離の2乗で広がりますが、円筒の側面は距離に比例します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -214,7 +214,7 @@
       "id": "radio21-maritime1-2026-09-kiso-q01-15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。球対称の4πエー2乗を用いており、無限円柱の対称性と観測距離アールに合わない。",
+      "say": "4番は円柱の半径だけで割るでした。点までの距離を変えれば、電界を受ける円筒の側面積は変わります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -227,7 +227,7 @@
       "id": "radio21-maritime1-2026-09-kiso-q01-16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。円筒面積には2πアールが入り、4πアールでは電界を半分にしてしまう。",
+      "say": "5番は分母が4パイでした。この円筒で使う円周は2パイアールです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -240,7 +240,7 @@
       "id": "radio21-maritime1-2026-09-kiso-q01-17",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "円柱の外側では、電界の強さは中心軸からの距離に反比例します。",
+      "say": "無限に長い円柱の外では、円柱の軸から離れるほど電界は距離に反比例して小さくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -254,7 +254,7 @@
       "verdict": "incorrect",
       "judgement_span": "イーは、キューを、パイかけるイプシロン下付き0かけるアールの二乗かけるエーで割った値、ボルト毎メートル",
       "error_span": "イーは、キューを、パイかけるイプシロン下付き0かけるアールの二乗かけるエーで割った値、ボルト毎メートル",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "radio21-maritime1-2026-09-kiso-q01-13"
     },
     {
@@ -278,7 +278,7 @@
       "verdict": "incorrect",
       "judgement_span": "イーは、キューを、4かけるパイかけるイプシロン下付き0かけるエーの二乗で割った値、ボルト毎メートル",
       "error_span": "イーは、キューを、4かけるパイかけるイプシロン下付き0かけるエーの二乗で割った値、ボルト毎メートル",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "radio21-maritime1-2026-09-kiso-q01-15"
     },
     {
@@ -343,6 +343,38 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "radio21-maritime1-2026-09-kiso-q01-12",
+      "kind": "calc",
+      "title": "円柱の外の電界を求める",
+      "rows": [
+        [
+          "電界が通る面積",
+          "2πrL"
+        ],
+        [
+          "内側の電荷",
+          "QL"
+        ],
+        [
+          "側面を通る電束",
+          "ε₀E × 2πrL ＝ QL"
+        ],
+        [
+          "電界",
+          "E ＝ Q ÷ (2πε₀r)"
+        ]
+      ],
+      "caption": "ガウスの法則で円筒の側面と内側の電荷を結ぶ",
+      "pinned_numbers": [
+        "円柱の半径 a",
+        "中心軸からの距離 r（r＞a）",
+        "単位長さ当たりの電荷 Q C/m"
+      ],
+      "progressive": true
     }
   ]
 }

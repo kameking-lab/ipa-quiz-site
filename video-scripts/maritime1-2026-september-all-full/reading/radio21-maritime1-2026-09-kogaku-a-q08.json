@@ -143,7 +143,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q08-09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。空欄エー、5かけるエムの二乗を4で割る。空欄ビー、6.6。空欄シー、7.5です。",
+      "say": "正解は2番。片側の式は5ワットとエムの二乗の積を4で割り、全体は6.6ワットと7.5ワットです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -156,7 +156,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q08-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "片側の側帯波の平均電力は、搬送波電力5ワットに、エムの二乗を4で割った値をかけます。全平均電力は5ワットにその側帯波の電力を二つ足した値です。エムが0.8なら側帯波は片側0.8ワット、エムが1なら片側1.25ワットです。",
+      "say": "2番は片側が5掛けるエムの二乗割る4、全体が6.6と7.5ワットでした。条件は搬送波が5ワットで、変調度が0.8または1です。エムが0.8なら片側が0.8ワットで、5に2回足すと6.6です。エムが1なら片側は1.25ワットで、全体は7.5です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -169,7 +169,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q08-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。片側波帯は合うが全電力をエムイコール.8で5.8ダブリュー、エムイコール1で6.25ダブリューと過小評価。",
+      "say": "1番は片側の式は合いますが、全体に片側分しか足していません。側帯波は上下に2つです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -183,7 +183,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q08-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。片側波帯は5メートル2乗、2でなく5メートル2乗、4で、全電力も違う。",
+      "say": "3番は片側の式の分母が2でした。分母2の式は、上下2つの側帯波を合わせた電力です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -196,7 +196,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q08-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。エムイコール1の全電力のみ合い、片側波帯とエムイコール.8が違う。",
+      "say": "4番は片側の式は分母2で、エムが0.8でも5.8ワットでした。片側は分母4で、全体にはそれを2つ分足します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -210,7 +210,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q08-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。全電力は合うが片側波帯の電力を二倍している。",
+      "say": "5番は全体の2つの値は合っています。片側の式としては分母2ではなく4です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -222,7 +222,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q08-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "全平均電力はそれぞれ5たす1.6で6.6ワット、5たす2.5で7.5ワットです。",
+      "say": "振幅変調波の全電力は、元の搬送波の電力に、上下2つの側帯波の電力を足します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -237,7 +237,7 @@
       "verdict": "incorrect",
       "judgement_span": "空欄A、5かけるエムの二乗を4で割る。空欄B、5.8。空欄C、6.25",
       "error_span": "空欄A、5かけるエムの二乗を4で割る。空欄B、5.8。空欄C、6.25",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "radio21-maritime1-2026-09-kogaku-a-q08-11"
     },
     {
@@ -313,6 +313,33 @@
       "literal": "/",
       "meaning": "並列表記の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "radio21-maritime1-2026-09-kogaku-a-q08-10",
+      "kind": "calc",
+      "title": "振幅変調波の平均電力",
+      "rows": [
+        [
+          "片側の側帯波",
+          "5m² ÷ 4 W"
+        ],
+        [
+          "mが0.8のとき",
+          "5 ＋ 2 × 0.8 ＝ 6.6 W"
+        ],
+        [
+          "mが1のとき",
+          "5 ＋ 2 × 1.25 ＝ 7.5 W"
+        ]
+      ],
+      "caption": "搬送波と上下2つの側帯波を足す",
+      "pinned_numbers": [
+        "搬送波 5 W",
+        "変調度 m＝0.8・1"
+      ],
+      "progressive": true
     }
   ]
 }

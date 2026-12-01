@@ -159,7 +159,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q20-11",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。4分の1です。",
+      "say": "正解は3番。最小振幅は最大振幅の4分の1です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -171,7 +171,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q20-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "変調度が0.6なので、最大振幅は無変調時の1.6倍、最小振幅は0.4倍です。最小を最大で割ると0.4割る1.6で、4分の1になります。",
+      "say": "3番は4分の1でした。条件は変調度が60パーセント、つまり0.6です。最大は元の1に0.6を足した1.6倍です。最小は1から0.6を引いた0.4倍です。0.4を1.6で割ると4分の1です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -184,7 +184,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q20-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。6分の1は、1ひく0.6、1たす0.6、イコール4分の1と一致しない。",
+      "say": "1番は6分の1でした。最小になる0.4倍を、最大の1.6倍で割ります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -198,7 +198,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q20-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。4分の3では最小と最大の差が小さすぎ、60パーセント変調度に合わない。",
+      "say": "2番は4分の3でした。上下の変化の量ではなく、最小の値を最大の値で割ります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -211,7 +211,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q20-15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。3分の2は変調度60パーセントの包絡線振幅比より大きい。",
+      "say": "4番は3分の2でした。変調度をそのまま分子や分母にせず、元の1から引く値と足す値を出します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -224,7 +224,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q20-16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。2分の1なら変調度は、1ひく2分の1、1たす2分の1、イコール3分の1となります。",
+      "say": "5番は2分の1でした。0.4倍は1.6倍を2で割った値ではなく、4で割った値です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -238,7 +238,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q20-17",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "振幅比を求めるときは、最小振幅を分子にします。",
+      "say": "変調度60パーセントでは、最大は元の1.6倍、最小は0.4倍なので、その比を取ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -284,7 +284,7 @@
       "verdict": "incorrect",
       "judgement_span": "2分の1",
       "error_span": "2分の1",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "radio21-maritime1-2026-09-kogaku-a-q20-16"
     }
   ],
@@ -376,6 +376,32 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "radio21-maritime1-2026-09-kogaku-a-q20-12",
+      "kind": "calc",
+      "title": "振幅の最小と最大の比",
+      "rows": [
+        [
+          "最大振幅",
+          "1 ＋ 0.6 ＝ 1.6倍"
+        ],
+        [
+          "最小振幅",
+          "1 − 0.6 ＝ 0.4倍"
+        ],
+        [
+          "最小 ÷ 最大",
+          "0.4 ÷ 1.6 ＝ 1/4"
+        ]
+      ],
+      "caption": "同じ搬送波を基準に最大と最小を求める",
+      "pinned_numbers": [
+        "変調度 60％＝0.6"
+      ],
+      "progressive": true
     }
   ]
 }

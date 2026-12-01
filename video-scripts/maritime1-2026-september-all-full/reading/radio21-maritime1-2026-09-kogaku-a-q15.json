@@ -156,7 +156,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q15-11",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。空欄エー、正弦波。空欄ビー、スペクトルアナライザです。",
+      "say": "正解は4番。正弦波で変調し、スペクトルアナライザで測ります。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -168,7 +168,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q15-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "1500ヘルツの正弦波を変調に用いて、周波数位置が明確な上側波帯を作ります。スペクトルアナライザで前後の周波数の成分を見て、上側波帯の電力と残留した搬送波の電力をそれぞれ測定します。",
+      "say": "4番は正弦波とスペクトルアナライザでした。変調には1500ヘルツの正弦波を使います。正弦波ならどの位置に側帯波が出るかが明確です。周波数ごとの強さを表示する測定器で、上側波帯と残留搬送波の電力を比べます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -180,7 +180,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q15-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。三角波では単一周波数側波帯を作れず、オシロスコープはスペクトル電力差を読めない。",
+      "say": "1番は三角波とオシロスコープでした。三角波には複数の周波数成分があり、時間の変化を表示する測定器では周波数別の電力を分けて読みません。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -192,7 +192,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q15-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。測定器は合うが変調信号は三角波でなく正弦波。",
+      "say": "2番は三角波とスペクトルアナライザでした。測定器は合いますが、変調には正弦波を使います。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -204,7 +204,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q15-15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。変調信号は合うがオシロスコープは周波数成分の電力比較に不向き。",
+      "say": "3番は正弦波とオシロスコープでした。波は合っていますが、電力を成分ごとに見るためにスペクトルアナライザを使います。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -216,7 +216,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q15-16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。パルス波もオシロスコープもこの測定に合わない。",
+      "say": "5番はパルス波とオシロスコープでした。時間の短いパルスではなく一定周波数の正弦波を使い、周波数ごとに観測します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -228,7 +228,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q15-17",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "上側波帯と搬送波の測定値の差で、搬送波がどれだけ抑圧されたかを判定します。",
+      "say": "余分な周波数の成分が入りにくい正弦波を使い、側帯波と残留搬送波を周波数ごとに分けて測ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -242,7 +242,7 @@
       "verdict": "incorrect",
       "judgement_span": "空欄A、三角波。空欄B、オシロスコープ",
       "error_span": "空欄A、三角波。空欄B、オシロスコープ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "radio21-maritime1-2026-09-kogaku-a-q15-13"
     },
     {
@@ -296,6 +296,32 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "radio21-maritime1-2026-09-kogaku-a-q15-12",
+        "radio21-maritime1-2026-09-kogaku-a-q15-14",
+        "radio21-maritime1-2026-09-kogaku-a-q15-15"
+      ],
+      "kind": "steps",
+      "title": "抑圧された搬送波を測る",
+      "rows": [
+        [
+          "変調に使う",
+          "1,500 Hzの正弦波"
+        ],
+        [
+          "測定する機器",
+          "スペクトルアナライザ"
+        ],
+        [
+          "測る成分",
+          "上側波帯と残留搬送波"
+        ]
+      ],
+      "caption": "側帯波と残留搬送波の電力を分ける"
     }
   ]
 }

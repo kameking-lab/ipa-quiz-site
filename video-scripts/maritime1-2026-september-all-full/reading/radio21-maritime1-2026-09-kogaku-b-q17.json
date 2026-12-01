@@ -138,7 +138,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-b-q17-09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。14デシベルです。",
+      "say": "正解は5番。指向性利得は約14デシベルです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -150,7 +150,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-b-q17-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "絶対利得は指向性利得に放射効率をかけた値です。放射効率0.8はデシベルでは約マイナス1なので、指向性利得は絶対利得13デシベルより約1デシベル高くなります。",
+      "say": "絶対利得は13デシベル、放射効率は0.8です。0.8を8割る10として常用対数を取ると、0.9引く1です。10倍するとマイナス1なので、指向性利得は14デシベルです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -162,7 +162,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-b-q17-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。34ディービーアイはジーイコール13ディービーアイとイータイコール0.8からの約1デシベル差を大きく超える。",
+      "say": "1番の34デシベルでは、絶対利得との差が21デシベルもあります。80パーセントの放射効率で失うのは約1デシベルです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -176,7 +176,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-b-q17-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。29ディービーアイも利得との差が過大。",
+      "say": "2番は29デシベルで、13デシベルとの差は16デシベルです。入力の8割を放射できるアンテナの損失としては大きすぎます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -189,7 +189,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-b-q17-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。24ディービーアイは利得との差が約11デシベルで過大。",
+      "say": "3番の24デシベルも、絶対利得との差は11デシベルあります。デシベルで効率を足すときは、80という数を直接使わず0.8の対数を取ります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -202,7 +202,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-b-q17-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。19ディービーアイは利得との差が約6デシベルで過大。",
+      "say": "4番の19デシベルでは差が6デシベルです。効率0.8をデシベルにすると約マイナス1なので、6デシベルは補いすぎです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -215,7 +215,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-b-q17-15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "指向性利得はおよそ14デシベルです。",
+      "say": "放射効率80パーセントによる低下は約1デシベル。絶対利得13デシベルにこの低下分を足します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -230,7 +230,7 @@
       "verdict": "incorrect",
       "judgement_span": "34〔dB〕",
       "error_span": "34〔dB〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "radio21-maritime1-2026-09-kogaku-b-q17-11"
     },
     {
@@ -291,6 +291,32 @@
       "literal": "=",
       "meaning": "等号",
       "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "radio21-maritime1-2026-09-kogaku-b-q17-10",
+      "kind": "calc",
+      "title": "放射効率と指向性利得",
+      "rows": [
+        [
+          "放射効率",
+          "0.8＝8 ÷ 10"
+        ],
+        [
+          "効率≈",
+          "−1 dB"
+        ],
+        [
+          "指向性利得",
+          "13 − (−1)＝14 dB"
+        ]
+      ],
+      "caption": "デシベルの損失分を足し戻す",
+      "pinned_numbers": [
+        "絶対利得13 dB、放射効率80%、log₁₀2≈0.3"
+      ],
+      "progressive": true
     }
   ]
 }

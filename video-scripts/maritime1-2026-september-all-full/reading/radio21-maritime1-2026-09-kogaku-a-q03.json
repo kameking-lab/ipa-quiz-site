@@ -158,7 +158,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q03-11",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。空欄エー、ゼロ又はパイ。空欄ビー、2分のパイ又は2分の3パイ。空欄シー、2です。",
+      "say": "正解は3番。最初は0かパイ、2番目はパイの2分の1かパイの2分の3、情報量は2ビットです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -170,7 +170,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q03-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "二相変調の一つ目は、搬送波に対して0かパイラジアンです。二つ目は、搬送波を2分のパイラジアンずらしてから変調するので、出力は2分のパイか2分の3パイラジアンです。二つの符号を組み合わせると四つの状態になります。",
+      "say": "3番は位相が0とパイ、パイの2分の1とパイの2分の3、2ビットでした。条件は片方の波を最初にパイの2分の1ずらすことです。どちらも、そのままかパイを足すかの2通りです。2掛ける2で4状態なので、0か1を2つ並べた2ビットを表せます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -182,7 +182,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q03-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。第1枝にパイ、4はなく、四状態は4ビットでなく2ビット。",
+      "say": "1番は最初の経路が0かパイの4分の1で、4ビットでした。最初は半周ずれます。4状態で表せるのは2ビットです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -195,7 +195,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q03-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。第1枝、第2枝の位相がともに違う。",
+      "say": "2番は最初と2番目にパイの4分の1が入っていました。2番目の経路は、最初からパイの2分の1ずれています。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -207,7 +207,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q03-15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。第2枝はパイ、3分の4パイ、4でなく、1シンボル4ビットでもない。",
+      "say": "4番は第2経路がパイの4分の1か4分の3で、4ビットでした。最初に加わる角度は90度で、情報量は2ビットです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -220,7 +220,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q03-16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。第1枝とビット数は合うが、第2枝はパイ、2移相分を使う。",
+      "say": "5番は第2経路をパイの4分の1か4分の3としました。2ビットは合いますが、第2経路の角度はその組合せではありません。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -233,7 +233,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q03-17",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "二つの符号が一つずつ持つ情報を合わせ、1シンボルで2ビットを送ります。",
+      "say": "位相が直角にずれた2つの経路に、各2通りの状態があるので、合わせて4通りです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -248,7 +248,7 @@
       "verdict": "incorrect",
       "judgement_span": "空欄A、ゼロ又は4分のパイ。空欄B、2分のパイ又は2分の3パイ。空欄C、4",
       "error_span": "空欄A、ゼロ又は4分のパイ。空欄B、2分のパイ又は2分の3パイ。空欄C、4",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "radio21-maritime1-2026-09-kogaku-a-q03-13"
     },
     {
@@ -322,6 +322,33 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "radio21-maritime1-2026-09-kogaku-a-q03-12",
+      "kind": "calc",
+      "title": "QPSKの位相と情報量",
+      "rows": [
+        [
+          "最初の経路",
+          "0 または π rad"
+        ],
+        [
+          "2番目の経路",
+          "π/2 ＋ 0、または π/2 ＋ π"
+        ],
+        [
+          "情報量",
+          "2 × 2 ＝ 4状態。2ビット"
+        ]
+      ],
+      "caption": "2つの経路を合わせて4状態",
+      "pinned_numbers": [
+        "第2経路の初めのずれ π/2 rad",
+        "各経路の状態数 2"
+      ],
+      "progressive": true
     }
   ]
 }

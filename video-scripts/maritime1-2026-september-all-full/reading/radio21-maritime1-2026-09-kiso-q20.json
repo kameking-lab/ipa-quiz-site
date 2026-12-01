@@ -156,7 +156,7 @@
       "id": "radio21-maritime1-2026-09-kiso-q20-11",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。アール下付きエックスはアール下付きエスとアール下付きビーの積を、アール下付きエーで割った値。エル下付きエックスはエル下付きエスとアール下付きビーの積を、アール下付きエーで割った値です。",
+      "say": "正解は5番。未知の抵抗とインダクタンスは、それぞれ既知の値にビーとエーの抵抗の比を掛けます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -168,7 +168,7 @@
       "id": "radio21-maritime1-2026-09-kiso-q20-12",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "平衡時は検流計の両端が同じ電位です。コイルを含む左側と右側の枝のインピーダンスの比は、抵抗アール下付きエーとアール下付きビーの比です。実部と虚部を別々に等しくすると、未知の抵抗と自己インダクタンスをそれぞれ求められます。",
+      "say": "5番は両方の未知の値に対し、既知の値にアールビーをアールエーで割った値を掛けるでした。平衡すると検流計の両端の電圧が同じになります。そのため、右の交流での流れにくさは、左のそれにアールビー割るアールエーを掛けた値です。抵抗とコイルの成分を分けると、倍率は両方同じです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -179,7 +179,7 @@
       "id": "radio21-maritime1-2026-09-kiso-q20-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。アールエス側の比アールエー、アールビーを逆にしており、エルエックスも比の二乗にしている。",
+      "say": "1番は抵抗を逆の倍率にし、インダクタンスの倍率を2乗しました。平衡の式ではどちらにも同じ倍率が1回かかります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -193,7 +193,7 @@
       "id": "radio21-maritime1-2026-09-kiso-q20-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。アールエックスとエルエックスの比がともに逆。",
+      "say": "2番は抵抗とコイルにアールエー割るアールビーを掛けました。未知が右側なので、掛ける比はビー割るエーです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -206,7 +206,7 @@
       "id": "radio21-maritime1-2026-09-kiso-q20-15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。アールエックスは逆比、エルエックスだけ原紙の平衡比に合う。",
+      "say": "3番はコイルの倍率は合っていますが、抵抗で逆の比を使いました。抵抗にも同じ比がかかります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -219,7 +219,7 @@
       "id": "radio21-maritime1-2026-09-kiso-q20-16",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。アールエックスは合うがエルエックスを逆比にしている。",
+      "say": "4番は抵抗の倍率は合いますが、コイルの比を反対にしました。コイルにもビーをエーで割った比を使います。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -232,7 +232,7 @@
       "id": "radio21-maritime1-2026-09-kiso-q20-17",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "両方とも、対応する既知の値にアール下付きビー対アール下付きエーの比をかけます。",
+      "say": "ブリッジが平衡すると、抵抗とインダクタンスのそれぞれに同じ倍率がかかります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -320,6 +320,34 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "radio21-maritime1-2026-09-kiso-q20-12",
+      "kind": "calc",
+      "title": "交流ブリッジで未知の値を求める",
+      "rows": [
+        [
+          "交流での流れにくさの関係",
+          "Zₓ ÷ Zₛ ＝ Rʙ ÷ Rᴀ"
+        ],
+        [
+          "未知の抵抗",
+          "Rₓ ＝ Rₛ × Rʙ ÷ Rᴀ"
+        ],
+        [
+          "未知のインダクタンス",
+          "Lₓ ＝ Lₛ × Rʙ ÷ Rᴀ"
+        ]
+      ],
+      "caption": "平衡したとき検流計の両端は同じ電位",
+      "pinned_numbers": [
+        "左下・右下の抵抗 Rᴀ・Rʙ Ω",
+        "既知の抵抗 Rₛ Ω",
+        "既知のインダクタンス Lₛ H"
+      ],
+      "progressive": true
     }
   ]
 }

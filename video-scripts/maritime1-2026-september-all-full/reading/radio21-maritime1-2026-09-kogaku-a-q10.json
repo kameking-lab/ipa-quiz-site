@@ -158,7 +158,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q10-11",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。空欄エー、開放。空欄ビー、0.2。空欄シー、1.0です。",
+      "say": "正解は5番。負荷を開放したときに最大0.2アンペアが流れ、損失は1.0ワットです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -170,7 +170,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q10-12",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "負荷を開放すると、抵抗を通る電流がすべてツェナーダイオードに流れます。15ボルトから5ボルトを引き、50オームで割ると0.2アンペアです。5ボルトと0.2アンペアをかけると損失は1.0ワットです。",
+      "say": "5番は開放、0.2アンペア、1.0ワットでした。条件は入力15ボルト、ツェナー電圧5ボルト、抵抗50オームです。開放は負荷の経路を切ることです。抵抗の両端は10ボルトで、50オームで割ると0.2アンペアです。ダイオードの5ボルトに掛けると1ワットです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -183,7 +183,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q10-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。短絡時には定電圧動作が崩れ、最大アイゼットの状態でない。",
+      "say": "1番は短絡と0.1アンペアでした。短絡は負荷の両端をつなぐことです。ダイオードへ電流が集中するのは負荷を外す開放です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -196,7 +196,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q10-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。最大ツェナー電流0.2アンペアは正しいが、その状態は負荷短絡時ではなく開放時。損失は5ボルトかける0.2アンペアイコール1.0ダブリューなので0.5ダブリューも誤り。",
+      "say": "2番は短絡、0.2アンペア、0.5ワットでした。最大になるのは開放時で、5ボルトに0.2アンペアを掛けます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -210,7 +210,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q10-15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。開放は合うが直列電流は0.1アンペアでなく0.2アンペア。",
+      "say": "3番は開放と0.1アンペアでした。開放は合いますが、10ボルトを50オームで割ると0.2です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -223,7 +223,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q10-16",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。開放と0.2アンペアは合うが損失は0.5ダブリューでなく1ダブリュー。",
+      "say": "4番は開放と0.2アンペアでした。最後の損失は0.5ではなく、5と0.2の積の1ワットです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -236,7 +236,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q10-17",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "負荷に流れる電流が0のとき、ツェナーダイオードの電流と損失が最大になります。",
+      "say": "負荷を外すと、抵抗を通った電流がすべてツェナーダイオードへ流れます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -251,7 +251,7 @@
       "verdict": "incorrect",
       "judgement_span": "空欄A、短絡。空欄B、0.1。空欄C、1.0",
       "error_span": "空欄A、短絡。空欄B、0.1。空欄C、1.0",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "radio21-maritime1-2026-09-kogaku-a-q10-13"
     },
     {
@@ -259,7 +259,7 @@
       "verdict": "incorrect",
       "judgement_span": "空欄A、短絡。空欄B、0.2。空欄C、0.5",
       "error_span": "空欄A、短絡。空欄B、0.2。空欄C、0.5",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "radio21-maritime1-2026-09-kogaku-a-q10-14"
     },
     {
@@ -365,6 +365,34 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "radio21-maritime1-2026-09-kogaku-a-q10-12",
+      "kind": "calc",
+      "title": "負荷を外したときの損失",
+      "rows": [
+        [
+          "抵抗の電圧",
+          "15 V − 5 V ＝ 10 V"
+        ],
+        [
+          "電流",
+          "10 V ÷ 50 Ω ＝ 0.2 A"
+        ],
+        [
+          "損失",
+          "5 V × 0.2 A ＝ 1.0 W"
+        ]
+      ],
+      "caption": "抵抗を通る電流がすべてダイオードに流れる",
+      "pinned_numbers": [
+        "入力 15 V",
+        "ツェナー電圧 5 V",
+        "抵抗 50 Ω"
+      ],
+      "progressive": true
     }
   ]
 }

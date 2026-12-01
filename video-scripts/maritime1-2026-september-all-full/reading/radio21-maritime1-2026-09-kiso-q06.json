@@ -140,7 +140,7 @@
       "id": "radio21-maritime1-2026-09-kiso-q06-09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。空欄エー、60。空欄ビー、100かけるルート2。空欄シー、4分のパイです。",
+      "say": "正解は1番。60ヘルツ、100かけるルート2ボルト、パイの4分の1です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -153,7 +153,7 @@
       "id": "radio21-maritime1-2026-09-kiso-q06-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "二つの電圧は同じ60ヘルツなので、足しても周波数は60ヘルツです。位相差が90度で大きさが同じ100ボルトのため、和の大きさは100かけるルート2ボルト、位相は一方から45度、つまり4分のパイラジアンです。",
+      "say": "1番は60ヘルツ、100かけるルート2ボルト、パイの4分の1でした。条件は同じ60ヘルツ、実効値が各100ボルト、位相差は90度です。2本の矢印で直角三角形を作ります。等しい2辺から斜辺の長さは100かけるルート2、傾きは45度です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -166,7 +166,7 @@
       "id": "radio21-maritime1-2026-09-kiso-q06-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。周波数と大きさは合うが、二等分角はパイ、3でなくパイ、4。",
+      "say": "2番は角度をパイの3分の1としました。大きさが同じ矢印を直角に足すので、傾きは直角の半分です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -179,7 +179,7 @@
       "id": "radio21-maritime1-2026-09-kiso-q06-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。直交する100ボルト二つの合成は100ボルトでなく100ルート2ボルト。",
+      "say": "3番は実効値100ボルトでした。直角に足した結果の斜辺は、元の各辺より長くなります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -193,7 +193,7 @@
       "id": "radio21-maritime1-2026-09-kiso-q06-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。フェーザ和で周波数は二倍の120ヘルツにならない。",
+      "say": "4番は周波数120ヘルツ、角度がパイの3分の1でした。同じ周波数の波を足しても倍にはなりません。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -206,7 +206,7 @@
       "id": "radio21-maritime1-2026-09-kiso-q06-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。周波数と合成実効値がともに異なります。",
+      "say": "5番は120ヘルツと100ボルトでした。周波数は60ヘルツのままで、実効値は元より大きくなります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -218,7 +218,7 @@
       "id": "radio21-maritime1-2026-09-kiso-q06-15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "実効値と位相は、直角に交わる二つの電圧ベクトルの和から求められます。",
+      "say": "同じ周波数で直角にずれた2つの電圧は、同じ速さで回る矢印にたとえて足せます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -308,6 +308,34 @@
       "literal": "Hz",
       "meaning": "単位、略語、または原文の変数・ラベル",
       "reading": "ヘルツ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "radio21-maritime1-2026-09-kiso-q06-10",
+      "kind": "calc",
+      "title": "直角にずれた交流電圧を足す",
+      "rows": [
+        [
+          "周波数",
+          "60 Hz"
+        ],
+        [
+          "実効値",
+          "√(100² ＋ 100²) ＝ 100√2 V"
+        ],
+        [
+          "位相差",
+          "90° ÷ 2 ＝ 45° ＝ π/4 rad"
+        ]
+      ],
+      "caption": "同じ周波数の波は合成しても周波数が変わらない",
+      "pinned_numbers": [
+        "各実効値 100 V",
+        "周波数 60 Hz",
+        "最初の位相差 π/2 rad"
+      ],
+      "progressive": true
     }
   ]
 }

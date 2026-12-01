@@ -156,7 +156,7 @@
       "id": "radio21-maritime1-2026-09-kiso-q08-11",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。点エー、ビー間の電圧、ブイ下付きエービーは、電源電圧ブイである。単位はボルトである、という記述です。",
+      "say": "正解は4番。エーとビーの間が電源電圧に等しいという記述が誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -168,7 +168,7 @@
       "id": "radio21-maritime1-2026-09-kiso-q08-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "共振時は容量リアクタンスと誘導リアクタンスの大きさが等しく、コンデンサとコイルの電圧は逆位相で打ち消し合います。したがって両方を含むエーとビーの間の電圧は0です。",
+      "say": "4番はエーとビーの間の電圧が電源電圧でした。エーとビーの間にはコンデンサとコイルがあります。共振とは2つの影響の大きさが同じになることです。電圧の向きが逆なので、両方を合わせると0になります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -180,7 +180,7 @@
       "id": "radio21-maritime1-2026-09-kiso-q08-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。共振時の全インピーダンスはアールなのでアイイコールブイ、アール。",
+      "say": "1番は電流が電圧を抵抗で割った値でした。共振ではコイルとコンデンサの影響が消え、抵抗だけで電流を求められます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -194,7 +194,7 @@
       "id": "radio21-maritime1-2026-09-kiso-q08-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。抵抗両端電圧は電流と同相、容量両端はパイ、2遅れる。",
+      "say": "2番は抵抗とコンデンサの電圧の位相差がパイの2分の1でした。波の位置が90度ずれているという意味で、この関係は合っています。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -207,7 +207,7 @@
       "id": "radio21-maritime1-2026-09-kiso-q08-15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。リアクタンス素子の電圧の大きさはアイ·エックスエルイコール、ブイ、エックスエル、アール。",
+      "say": "3番はコイルの電圧が、電源電圧に誘導リアクタンスと抵抗の比を掛けた値でした。コイルの流れにくさに回路電流を掛けると、その式になります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -221,7 +221,7 @@
       "id": "radio21-maritime1-2026-09-kiso-q08-16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。エルとシーの電圧は同じ大きさで逆向き、位相差パイ。",
+      "say": "5番はコンデンサとコイルの電圧がパイだけずれるでした。180度ずれて逆の向きなので、同じ大きさなら打ち消し合います。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -234,7 +234,7 @@
       "id": "radio21-maritime1-2026-09-kiso-q08-17",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "直列共振では、電源電圧は抵抗の両端に現れます。",
+      "say": "直列共振ではコイルとコンデンサの電圧が打ち消し合い、電源電圧は抵抗にかかります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -342,6 +342,32 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "radio21-maritime1-2026-09-kiso-q08-12",
+        "radio21-maritime1-2026-09-kiso-q08-13",
+        "radio21-maritime1-2026-09-kiso-q08-16"
+      ],
+      "kind": "compare",
+      "title": "直列共振の各部分にかかる電圧",
+      "rows": [
+        [
+          "抵抗",
+          "電源電圧がかかる"
+        ],
+        [
+          "コイルとコンデンサの合計",
+          "0 V"
+        ],
+        [
+          "コイルとコンデンサの位相差",
+          "180°"
+        ]
+      ],
+      "caption": "コイルとコンデンサの電圧は逆向き"
     }
   ]
 }

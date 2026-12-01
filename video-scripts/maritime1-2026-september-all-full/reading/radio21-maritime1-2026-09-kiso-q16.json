@@ -157,7 +157,7 @@
       "id": "radio21-maritime1-2026-09-kiso-q16-11",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。シーが0のときエックスはエー、シーが1のときエックスはビーです。",
+      "say": "正解は3番。シーが0ならエーを、1ならビーを出力します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -169,7 +169,7 @@
       "id": "radio21-maritime1-2026-09-kiso-q16-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "上の経路ではエーと反転したシーの論理積、下の経路ではビーとシーの論理積を取ります。最後に両方の出力の論理和を取ります。",
+      "say": "3番はシーが0ならエー、1ならビーでした。論理積は両方が1のときだけ1です。シーが0だと、反転したシーを受けるエー側だけが通ります。1ならビー側だけが通ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -180,7 +180,7 @@
       "id": "radio21-maritime1-2026-09-kiso-q16-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。シーイコール0でエー単独でありエーたすビーではありません。",
+      "say": "1番はシーが0でエーとビーの論理和でした。ビー側が止まるので、エーだけが出ます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -194,7 +194,7 @@
       "id": "radio21-maritime1-2026-09-kiso-q16-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。シーイコール0でエー単独でありエー·ビーではありません。",
+      "say": "2番は0で論理積、1で論理和でした。シーは両方を計算するためではなく、どちらかの経路を選びます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -208,7 +208,7 @@
       "id": "radio21-maritime1-2026-09-kiso-q16-15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。シーイコール1ではエー·ビーでなくビーが通る。",
+      "say": "4番は1でエーとビーの論理積でした。このときエー側が止まるので、出るのはビーだけです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -222,7 +222,7 @@
       "id": "radio21-maritime1-2026-09-kiso-q16-16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。エーとビーの選択状態を逆にしている。",
+      "say": "5番は0でビー、1でエーでした。シーを反転しているのがエー側なので逆です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -235,7 +235,7 @@
       "id": "radio21-maritime1-2026-09-kiso-q16-17",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "シーが0なら上の経路が有効で、1なら下の経路が有効です。",
+      "say": "選ぶ信号シーの値により、2本の経路のうちどちらか片方が通ります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -324,6 +324,28 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "radio21-maritime1-2026-09-kiso-q16-12",
+        "radio21-maritime1-2026-09-kiso-q16-13",
+        "radio21-maritime1-2026-09-kiso-q16-15"
+      ],
+      "kind": "table",
+      "title": "選択信号と出力の対応",
+      "rows": [
+        [
+          "Cが0",
+          "反転したCが1になり、Aが通る"
+        ],
+        [
+          "Cが1",
+          "反転したCが0になり、Bが通る"
+        ]
+      ],
+      "caption": "シーはどちらの経路を通すかを選ぶ"
     }
   ]
 }

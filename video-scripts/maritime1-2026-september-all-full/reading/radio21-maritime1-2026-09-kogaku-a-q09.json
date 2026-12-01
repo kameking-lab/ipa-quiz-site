@@ -138,7 +138,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q09-09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。30.0ダブリューです。",
+      "say": "正解は4番。平均電力は30ワットです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -150,7 +150,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q09-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "パルス幅0.5マイクロ秒に繰返し周波数1200ヘルツをかけると、送信している時間の比率は0.0006です。尖頭電力50000ワットにこの比率をかけると、平均電力は30ワットです。",
+      "say": "4番は30ワットでした。条件は尖頭電力が50キロワット、毎秒1200回、1回の長さが0.5マイクロ秒です。0.5マイクロ秒に1200を掛けると、1秒のうち0.0006の割合だけ出しています。5万ワットにその割合を掛けると30ワットです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -163,7 +163,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q09-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。3ダブリューはデューティ比を10分の1にした値。",
+      "say": "1番は3ワットでした。マイクロ秒は100万分の1秒です。送信する割合を0.0006として計算します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -176,7 +176,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q09-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。7.2ダブリューは与えられた幅と繰り返し率の積から出ない。",
+      "say": "2番は7.2ワットでした。1回の長さだけでなく、毎秒1200回分の長さを足してから掛けます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -189,7 +189,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q09-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。24ダブリューは尖頭50キロワットに対しデューティ比が違う。",
+      "say": "3番は24ワットでした。0.5マイクロ秒を毎秒1200回なので、50キロワットに0.0006を掛けます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -202,7 +202,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q09-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。300ダブリューはデューティ比を10倍にした値。",
+      "say": "5番は300ワットでした。送信する時間の割合は1000分の6ではなく、1万分の6です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -215,7 +215,7 @@
       "id": "radio21-maritime1-2026-09-kogaku-a-q09-15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "矩形パルスの平均電力は、尖頭電力に送信時間の割合をかけた値です。",
+      "say": "瞬間の出力が大きくても、1秒のうち電波を出している時間が短いので、平均は小さくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -229,7 +229,7 @@
       "verdict": "incorrect",
       "judgement_span": "3.0〔W〕",
       "error_span": "3.0〔W〕",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "radio21-maritime1-2026-09-kogaku-a-q09-11"
     },
     {
@@ -285,6 +285,30 @@
       "literal": "W",
       "meaning": "単位、略語、または原文の変数・ラベル",
       "reading": "ダブリュー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "radio21-maritime1-2026-09-kogaku-a-q09-10",
+      "kind": "calc",
+      "title": "パルス送信の平均電力",
+      "rows": [
+        [
+          "送信の割合",
+          "0.5 × 10⁻⁶ × 1,200 ＝ 0.0006"
+        ],
+        [
+          "平均電力",
+          "50,000 W × 0.0006 ＝ 30 W"
+        ]
+      ],
+      "caption": "電波を出している時間の割合を掛ける",
+      "pinned_numbers": [
+        "尖頭電力 50 kW",
+        "パルス幅 0.5 μs",
+        "繰返し 1,200 Hz"
+      ],
+      "progressive": true
     }
   ]
 }
