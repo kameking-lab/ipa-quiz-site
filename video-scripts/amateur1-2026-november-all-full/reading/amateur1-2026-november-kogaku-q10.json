@@ -179,7 +179,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は2番。36。",
+      "say": "正解は2番。増幅度の大きさは36です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -189,7 +189,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "2番は、電圧が36倍でした。条件は、抵抗が18と6キロオームで、相互コンダクタンスは8ミリジーメンスです。この値は、入力電圧が変わると電流がどれだけ変わるかを表します。並列の2つの抵抗は、積108を和24で割って4.5キロオームです。8ミリジーメンスと4.5キロオームを掛けると、ミリとキロが打ち消し合って36になります。",
+      "say": "条件は、相互コンダクタンス8ミリジーメンス、ドレイン抵抗18キロオーム、負荷抵抗6キロオームです。コンデンサを交流に対して短絡とみなします。抵抗は並列なので、18と6を掛け、和の24で割ると4.5キロオームです。入力によって変わる電流にこの抵抗を掛けると出力の電圧です。係数8と4.5を掛けて、2番の36になります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -199,7 +199,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "電圧増幅度の大きさは、相互コンダクタンスと交流負荷の積で求めます。",
+      "say": "交流が流れる側で二つの抵抗を並列として求め、電圧を電流に変える係数と掛け合わせます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -212,7 +212,7 @@
       "verdict": "incorrect",
       "judgement_span": "18",
       "error_span": "18",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -232,7 +232,7 @@
       "verdict": "incorrect",
       "judgement_span": "48",
       "error_span": "48",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -242,7 +242,7 @@
       "verdict": "incorrect",
       "judgement_span": "60",
       "error_span": "60",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -252,7 +252,7 @@
       "verdict": "incorrect",
       "judgement_span": "120",
       "error_span": "120",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -343,25 +343,30 @@
   ],
   "visuals": [
     {
-      "after_segment": "reason-12",
+      "after_segment": [
+        "reason-12"
+      ],
       "kind": "calc",
-      "title": "並列の負荷から電圧増幅度を求める",
+      "title": "FETの電圧増幅度",
       "rows": [
         [
-          "2つの抵抗を並列にする",
-          "18 × 6 ÷ (18 ＋ 6) ＝ 4.5 kΩ"
+          "出力の抵抗",
+          "18 × 6 ÷ (18 ＋ 6)＝4.5 kΩ"
         ],
         [
-          "電圧増幅度",
-          "8 mS × 4.5 kΩ ＝ 36"
+          "電圧増幅度の大きさ",
+          "8 mS × 4.5 kΩ＝36"
         ]
       ],
+      "caption": "ミリとキロは掛け合わせると打ち消し合う",
       "pinned_numbers": [
-        "相互コンダクタンス 8 mS",
-        "ドレイン抵抗 18 kΩ",
-        "負荷抵抗 6 kΩ"
+        "相互コンダクタンス8 mS",
+        "ドレイン抵抗18 kΩ・負荷抵抗6 kΩ"
       ],
       "progressive": true
     }
+  ],
+  "imageUrls": [
+    "/questions/amateur1/2026-november-kogaku-q10.png"
   ]
 }

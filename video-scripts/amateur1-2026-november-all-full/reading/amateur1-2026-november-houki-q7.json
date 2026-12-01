@@ -127,7 +127,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は3番。水晶発振回路に使用する水晶発振子は、周波数をその許容偏差内に維持するため、発振周波数が総務大臣の行う検定に合格した検査機器の回路によりあらかじめ試験を行って決定されているものであること。",
+      "say": "正解は3番。指定の検査機器で水晶を事前試験するという条件は、ここでは規定されていません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "温湿度、電源、負荷の変化、移動局の振動、衝撃に対して周波数を許容偏差内に維持することが求められる。一方、水晶発振子について3が述べる総務大臣の検定に合格した機器による試験は、設備規則第15、16条の条件ではない。",
+      "say": "3番は、水晶発振子を総務大臣の検定に合格した機器で事前に試験する条件、でした。無線設備規則の設問の条文は、その試験を求めていません。1番は温度や湿度、2番は電源や負荷、4番は移動中の振動や衝撃で、いずれも周波数のずれを抑えるために考える条件です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -147,7 +147,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "周波数を許容偏差内に保つ条件を、規定の文言で確認します。",
+      "say": "使用中に周囲の条件が変わっても、送信の周波数を許されるずれの中に保つことが目的です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -160,7 +160,7 @@
       "verdict": "correct",
       "judgement_span": "周波数をその許容偏差内に維持するため、発振回路の方式は、できる限り外囲の温度又は湿度の変化によって影響を受けないものでなければならない。",
       "error_span": "",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-09"
       ]
@@ -170,7 +170,7 @@
       "verdict": "correct",
       "judgement_span": "周波数をその許容偏差内に維持するため、送信装置は、できる限り電源電圧又は負荷の変化によって発振周波数に影響を与えないものでなければならない。",
       "error_span": "",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-09"
       ]
@@ -190,7 +190,7 @@
       "verdict": "correct",
       "judgement_span": "移動局（移動するアマチュア局を含む。）の送信装置は、実際上起り得る振動又は衝撃によっても周波数をその許容偏差内に維持するものでなければならない。",
       "error_span": "",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-09"
       ]
@@ -209,6 +209,30 @@
     {
       "claim": "設問に対応する法令・国際規則",
       "source": "https://laws.e-gov.go.jp/law/325M50080000018"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09"
+      ],
+      "kind": "compare",
+      "title": "送信周波数をずらさないための条件",
+      "rows": [
+        [
+          "環境",
+          "温度や湿度の変化を受けにくくする"
+        ],
+        [
+          "回路",
+          "電源電圧や負荷の変化の影響を抑える"
+        ],
+        [
+          "移動局",
+          "振動・衝撃があっても許容偏差内に保つ"
+        ]
+      ],
+      "caption": "水晶発振子の事前試験は、ここで問う条文の条件に含まれない"
     }
   ]
 }

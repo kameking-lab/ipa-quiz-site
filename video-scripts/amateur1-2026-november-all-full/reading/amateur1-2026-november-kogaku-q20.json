@@ -179,7 +179,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は5番。図2で、長さエル2を基本波の波長の4分の1にする。",
+      "say": "正解は5番。先端を短絡したトラップを、基本波の4分の1波長にします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -189,7 +189,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "図2は先端を短絡したトラップです。長さを基本波の4分の1波長にすると、接続点からは基本波に対して高いインピーダンスに見えます。第2高調波に対しては2分の1波長となり、接続点で短絡に見えるため、その高調波を取り除けます。",
+      "say": "5番は、図2の短絡したトラップを基本波の4分の1波長にする、でした。条件は、基本波を横に逃がさず、第2高調波の電流を取り除くことです。先端が短絡でも、4分の1波長の線路は、入口から見ると開放に近い状態です。第2高調波の波長は半分なので、この線路が2分の1波長になります。その周波数では入口から短絡に見えるので、主線路に流れる高調波が減ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -199,7 +199,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "短絡スタブは基本波の4分の1波長で、第2高調波に短絡として働きます。",
+      "say": "同じ長さの線路でも、基本波と2倍の周波数では、入口から見える働きが違います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -212,7 +212,7 @@
       "verdict": "incorrect",
       "judgement_span": "図1で、長さl₁を基本波の波長の1/2にする。",
       "error_span": "図1で、長さl₁を基本波の波長の1/2にする。",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -222,7 +222,7 @@
       "verdict": "incorrect",
       "judgement_span": "図1で、長さl₁を基本波の波長の1/3にする。",
       "error_span": "図1で、長さl₁を基本波の波長の1/3にする。",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -232,7 +232,7 @@
       "verdict": "incorrect",
       "judgement_span": "図1で、長さl₁を基本波の波長の1/4にする。",
       "error_span": "図1で、長さl₁を基本波の波長の1/4にする。",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -242,7 +242,7 @@
       "verdict": "incorrect",
       "judgement_span": "図2で、長さl₂を基本波の波長の1/2にする。",
       "error_span": "図2で、長さl₂を基本波の波長の1/2にする。",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -300,5 +300,37 @@
       "claim": "原文・正答・図の接続・選択肢の符号",
       "source": "https://www.kakomon-ai.jp/exam-library/nichimu/amateur1/2026-11/ama-1-kogaku.pdf および https://www.kakomon-ai.jp/exam-library/nichimu/amateur1/2026-11/ama-1-kogaku-kaito.pdf"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-12"
+      ],
+      "kind": "table",
+      "title": "基本波と第2高調波で違う働き",
+      "rows": [
+        [
+          "先端",
+          "短絡したトラップを使う"
+        ],
+        [
+          "基本波",
+          "トラップはλ/4、入口から開放に近く見える"
+        ],
+        [
+          "第2高調波",
+          "その波のλ/2に当たり、入口から短絡に見える"
+        ]
+      ],
+      "caption": "同じ線の長さを、それぞれの波長で比べる",
+      "pinned_numbers": [
+        "基本波の1/4波長",
+        "第2高調波の周波数は2倍・波長は1/2"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/questions/amateur1/2026-november-kogaku-q20.png"
   ]
 }

@@ -147,7 +147,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は4番。エックス1は、誘導性。エックス2は、容量性。エックス3は、容量性。",
+      "say": "正解は4番。エックス1は誘導性、エックス2と3は容量性です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -157,7 +157,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "接続位置を対応させると、エックス2とエックス3を同じ性質、エックス1を逆の性質にする組合せが、共振と正帰還の位相条件を満たします。選択肢4の誘導性、容量性、容量性が該当します。",
+      "say": "4番は、誘導性と容量性二つの組合せでした。発振を続けるには、出た信号の一部が、強め合う位相で戻ることが必要です。この回路のつなぎ方では、エックス2と3が同じ種類で、エックス1が逆になります。コイル一つとコンデンサ二つの組合せがこれに当たります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -167,7 +167,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "三端子発振回路は、各リアクタンスの接続位置と性質を対応させます。",
+      "say": "信号を強める向きで戻すには、二つを同じ種類、残る一つを逆の種類に組み合わせます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,7 +180,7 @@
       "verdict": "incorrect",
       "judgement_span": "X₁：誘導性／X₂：容量性／X₃：誘導性",
       "error_span": "X₁：誘導性／X₂：容量性／X₃：誘導性",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-11"
       ]
@@ -190,7 +190,7 @@
       "verdict": "incorrect",
       "judgement_span": "X₁：容量性／X₂：容量性／X₃：容量性",
       "error_span": "X₁：容量性／X₂：容量性／X₃：容量性",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-11"
       ]
@@ -200,7 +200,7 @@
       "verdict": "incorrect",
       "judgement_span": "X₁：誘導性／X₂：誘導性／X₃：誘導性",
       "error_span": "X₁：誘導性／X₂：誘導性／X₃：誘導性",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-11"
       ]
@@ -264,22 +264,26 @@
       "after_segment": [
         "reason-11"
       ],
-      "kind": "table",
-      "title": "発振回路の3つのリアクタンス",
+      "kind": "compare",
+      "title": "発振回路での3つのリアクタンス",
       "rows": [
         [
+          "X₂とX₃",
+          "同じ性質の容量性"
+        ],
+        [
           "X₁",
-          "誘導性"
+          "2つとは逆の誘導性"
         ],
         [
-          "X₂・X₃",
-          "容量性"
-        ],
-        [
-          "発振の条件",
-          "X₂とX₃は同じ性質、X₁は逆"
+          "位相の条件",
+          "出力の一部が強め合う向きで入力へ戻る"
         ]
-      ]
+      ],
+      "caption": "部品の数だけでなく、回路上の位置で判断"
     }
+  ],
+  "imageUrls": [
+    "/questions/amateur1/2026-november-kogaku-q8.png"
   ]
 }

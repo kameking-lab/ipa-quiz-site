@@ -172,7 +172,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は3番。エーは、6。ビーは、等しい。シーは、12。ディーは、2。",
+      "say": "正解は3番。容量の比は1対6で、電圧は12ボルトと2ボルトに分かれます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -182,7 +182,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "3番の電圧は12ボルトと2ボルトでした。条件は、全体が14ボルトで、比誘電率が1と6です。比誘電率は、材料が電荷をためる力にどれだけ関わるかを表す値です。電極の構造が同じなので、容量の比は1対6です。直列では両方に同じ量の電荷がたまり、容量が小さい方の電圧が高くなります。電圧の比は6対1です。14を7等分して、6つ分は12ボルト、1つ分は2ボルトです。",
+      "say": "条件は、同じ構造の板の間に、比誘電率が1と6の材料を入れ、直列で14ボルトを掛けることです。比誘電率が6の方は、同じ電圧なら6倍の電荷をためられます。直列では両方に同じ電荷がたまるため、電圧の比は逆の6対1です。14を7つに分けると一つが2ボルトです。シー1は六つ分の12、シー2は2ボルトです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,7 +192,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "直列コンデンサでは電荷が等しく、容量の大きい方ほど電圧が小さくなります。",
+      "say": "直列では同じ電荷がたまるので、容量が小さい方に高い電圧が掛かります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -205,7 +205,7 @@
       "verdict": "incorrect",
       "judgement_span": "A：1/6／B：等しい／C：2／D：12",
       "error_span": "A：1/6／B：等しい／C：2／D：12",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -215,7 +215,7 @@
       "verdict": "incorrect",
       "judgement_span": "A：1/6／B：等しくない／C：12／D：2",
       "error_span": "A：1/6／B：等しくない／C：12／D：2",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -235,7 +235,7 @@
       "verdict": "incorrect",
       "judgement_span": "A：6／B：等しくない／C：2／D：12",
       "error_span": "A：6／B：等しくない／C：2／D：12",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -356,29 +356,34 @@
   ],
   "visuals": [
     {
-      "after_segment": "reason-12",
+      "after_segment": [
+        "reason-12"
+      ],
       "kind": "calc",
-      "title": "直列の2個に電圧を分ける",
+      "title": "コンデンサ2つの電圧を求める",
       "rows": [
         [
-          "容量の比 C₁：C₂",
-          "1：6"
+          "容量",
+          "C₁：C₂＝1：6"
         ],
         [
-          "電圧の比 V₁：V₂",
-          "6：1"
+          "電圧比",
+          "同じ電荷なので V₁：V₂＝6：1"
         ],
         [
-          "全体が14 V",
-          "V₁＝12 V、V₂＝2 V"
+          "電圧",
+          "14 × 6/7＝12 V、14 × 1/7＝2 V"
         ]
       ],
+      "caption": "直列の合計電圧14 Vを、容量の逆の比で分ける",
       "pinned_numbers": [
-        "全体の電圧 14 V",
-        "誘電率 C₁側 1・C₂側 6",
-        "電極の構造は同じ"
+        "比誘電率1・6",
+        "合計14 V、電極の構造は同じ"
       ],
       "progressive": true
     }
+  ],
+  "imageUrls": [
+    "/questions/amateur1/2026-november-kogaku-q1.png"
   ]
 }

@@ -192,7 +192,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は4番。エーは、ブイ。ビーは、アイ。シーは、進行波。ディーは、反射波。",
+      "say": "正解は4番。容量結合は電圧、誘導結合は電流に比例します。進行波と反射波を測り分けられます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -202,7 +202,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "容量結合で得られる成分は主線路の電圧に、誘導結合で得られる成分は主線路の電流に比例します。検出器で進行波成分が加わる接続なら進行波電力を測れます。検出器と終端抵抗を入れ替えて反射波電力も測れば、定在波比を求められます。",
+      "say": "4番は、容量結合が電圧に比例し、誘導結合が電流に比例する、という組合せでした。副線路には、二つの方法で主線路の信号の一部を取り出します。取り出した成分が検出器で加わる向きでは、進行波の電力を測れます。検出器と終端抵抗を入れ替えると、反射波も測れます。両者を比べて定在波比を調べます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -212,7 +212,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "方向性結合器は進行波と反射波を分けて測ります。",
+      "say": "進む波と戻る波を別々に測ることで、給電線の定在波比を求められます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -225,7 +225,7 @@
       "verdict": "incorrect",
       "judgement_span": "A：i／B：v／C：反射波／D：進行波",
       "error_span": "A：i／B：v／C：反射波／D：進行波",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-11"
       ]
@@ -235,7 +235,7 @@
       "verdict": "incorrect",
       "judgement_span": "A：i／B：v／C：進行波／D：反射波",
       "error_span": "A：i／B：v／C：進行波／D：反射波",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-11"
       ]
@@ -245,7 +245,7 @@
       "verdict": "incorrect",
       "judgement_span": "A：v／B：i／C：反射波／D：進行波",
       "error_span": "A：v／B：i／C：反射波／D：進行波",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-11"
       ]
@@ -364,22 +364,26 @@
       "after_segment": [
         "reason-11"
       ],
-      "kind": "compare",
-      "title": "方向性結合器が拾う成分",
+      "kind": "steps",
+      "title": "方向性結合器で波を測る",
       "rows": [
         [
           "容量結合",
-          "主線路の電圧に比例"
+          "主線路の電圧に比例した成分を取り出す"
         ],
         [
           "誘導結合",
-          "主線路の電流に比例"
+          "主線路の電流に比例した成分を取り出す"
         ],
         [
-          "接続で変わる測定",
-          "進行波電力・反射波電力"
+          "検出",
+          "進行波と反射波を別々に測る"
         ]
-      ]
+      ],
+      "caption": "検出器と終端を入れ替えると、逆方向の波を測れる"
     }
+  ],
+  "imageUrls": [
+    "/questions/amateur1/2026-november-kogaku-q25.png"
   ]
 }

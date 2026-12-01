@@ -126,7 +126,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は2番。電圧測定の入力インピーダンスが低い、という記述です。",
+      "say": "正解は2番。電圧を測る入力のインピーダンスは、一般に高くなっています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "誤っている記述を選びます。デジタルマルチメータは一般に電圧入力のインピーダンスが高く、測定対象から取り出す電流が小さくなります。そのため測定対象への負荷を抑えられます。低いとした選択肢2は逆です。",
+      "say": "2番は、電圧を測る入口のインピーダンスが低い、でした。これは電気の流れにくさです。高ければ測定器に流れ込む電流が小さく、測定前と回路の状態が変わりにくくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。正しい記述。アナログ入力をエーディー変換し、基準クロックなどを使って数値表示する。積分形はエーディー変換方式の一つ。",
+      "say": "1番は、連続的な電圧を数値へ変え、積分形などの方法を使う、でした。エーディー変換は、入力した電圧を数字にする処理です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -156,7 +156,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。正しい記述。電流や抵抗なども内部で電圧へ変換して測定する構成が一般的である。",
+      "say": "3番は、電流や抵抗も中で電圧に変えて測る、でした。電圧を測る同じ仕組みを使えるようにします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -166,7 +166,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。正しい記述。数字を直接読むため、指針目盛の視差や補間の読取り誤差がない。量子化や器差まで零という意味ではない。",
+      "say": "4番は、数字を読むので目の位置や目盛の読み取りの誤差がない、でした。測定器そのものの誤差がなくなるという意味ではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -176,7 +176,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "電圧測定の入力インピーダンスが高いほど、測定対象への負荷を抑えられます。",
+      "say": "測定器に流れ込む電流を少なくすると、測りたい回路に与える影響を抑えられます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -250,6 +250,33 @@
     {
       "claim": "原文・正答・図の接続・選択肢の符号",
       "source": "https://www.kakomon-ai.jp/exam-library/nichimu/amateur1/2026-11/ama-1-kogaku.pdf および https://www.kakomon-ai.jp/exam-library/nichimu/amateur1/2026-11/ama-1-kogaku-kaito.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09",
+        "reason-10",
+        "reason-11",
+        "reason-12"
+      ],
+      "kind": "compare",
+      "title": "デジタルマルチメーターの特徴",
+      "rows": [
+        [
+          "電圧の入力",
+          "高インピーダンスで測定先への影響を小さくする"
+        ],
+        [
+          "内部の処理",
+          "アナログの信号を数値に変換"
+        ],
+        [
+          "表示",
+          "数字で出るので目盛の視差がない"
+        ]
+      ],
+      "caption": "入力が測定する回路に影響しにくいようにする"
     }
   ]
 }

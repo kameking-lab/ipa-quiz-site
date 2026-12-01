@@ -164,7 +164,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は2番。48ミリヘンリー。",
+      "say": "正解は2番。合成インダクタンスは48ミリヘンリーです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -174,7 +174,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "2番は、48ミリヘンリーでした。条件は、コイルが64と16ミリヘンリーで、結合係数は0.5です。結合係数は、片方の磁気がもう片方にどれだけ届くかを表します。64と16の積の平方根は32です。0.5を掛けると、互いに及ぼす作用は16ミリヘンリーです。打ち消し合う向きなので、80から16の2倍の32を引き、48になります。",
+      "say": "条件は、自己インダクタンスが64と16ミリヘンリーで、結合係数は0.5です。コイル同士は磁束が打ち消し合う向きにつながります。64と16を掛けて平方根を取り、0.5を掛けると、相互インダクタンスは16です。各コイルに相手の影響があるので、合計80から16を2回引きます。2番の48ミリヘンリーです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -184,7 +184,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "結合したコイルの合成値には、巻線の向きに応じた相互誘導の項を入れます。",
+      "say": "磁界を打ち消す向きでは、二つのコイルが互いに及ぼす働きを、合計から引きます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -197,7 +197,7 @@
       "verdict": "incorrect",
       "judgement_span": "40〔mH〕",
       "error_span": "40〔mH〕",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -217,7 +217,7 @@
       "verdict": "incorrect",
       "judgement_span": "56〔mH〕",
       "error_span": "56〔mH〕",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -227,7 +227,7 @@
       "verdict": "incorrect",
       "judgement_span": "64〔mH〕",
       "error_span": "64〔mH〕",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -237,7 +237,7 @@
       "verdict": "incorrect",
       "judgement_span": "72〔mH〕",
       "error_span": "72〔mH〕",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -288,29 +288,34 @@
   ],
   "visuals": [
     {
-      "after_segment": "reason-12",
+      "after_segment": [
+        "reason-12"
+      ],
       "kind": "calc",
-      "title": "打ち消し合う直列コイルの合成",
+      "title": "コイルの相互作用を考える",
       "rows": [
         [
-          "互いに及ぼす作用 M",
-          "0.5 × √(64 × 16) ＝ 16 mH"
-        ],
-        [
-          "コイル単体の和",
+          "元の合計",
           "64 ＋ 16 ＝ 80 mH"
         ],
         [
-          "打ち消す分を引く",
+          "相互インダクタンス",
+          "0.5 × √(64 × 16) ＝ 16 mH"
+        ],
+        [
+          "合成",
           "80 − 2 × 16 ＝ 48 mH"
         ]
       ],
+      "caption": "打ち消す向きでは相互インダクタンスを2つ分引く",
       "pinned_numbers": [
-        "コイルA 64 mH",
-        "コイルB 16 mH",
-        "結合係数 0.5"
+        "64 mH・16 mH",
+        "結合係数0.5、磁束が打ち消す向き"
       ],
       "progressive": true
     }
+  ],
+  "imageUrls": [
+    "/questions/amateur1/2026-november-kogaku-q2.png"
   ]
 }

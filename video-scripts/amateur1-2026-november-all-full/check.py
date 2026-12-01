@@ -18,6 +18,15 @@ import unicodedata
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 DATA = 'data/questions/amateur1/2026-november.json'
+REV37_BASELINE = 'b8dec90a0f5a4827b7d5310843a4f2707a8fa932'
+EDITABLE_ROLES = {'reveal', 'reason', 'summary'}
+VISUAL_ROLES = {'reason', 'summary', 'recap'}
+VISUAL_KINDS = {'steps', 'table', 'compare', 'calc', 'figure_marks', 'term_list', 'timeline'}
+INHERITED_ASK_WARNINGS = {
+    'kogaku-q12': 'askでは「最大周波数偏移」の「最大」が脱落。本文とrev37解説に条件あり。',
+    'kogaku-q16': 'askでは「単一正弦波」の条件が脱落。本文とrev37解説に条件あり。',
+    'houki-q20': 'askでは「以内」「することができる」が脱落。本文とrev37解説に条件あり。',
+}
 BRIEF = 'ops/video/cloud-units.json'
 RAW = re.compile(r'[A-Za-zＡ-Ｚａ-ｚ⇒⇔→←↑↓≦≧≤≥①-⑳ΩΩΑ-ω₀-₉ᵃ-ᶻᴬ-ᶻ√＝＋×÷<>_\[\]／/]|(?<=\d)[,，](?=\d{3})|[・－]{2,}')
 ROLES = set('title figure_notice prompt condition figure_overview choice ask reveal reason summary recap opening_note cta'.split())
@@ -73,6 +82,7 @@ def main():
     manifest=read(HERE/'manifest.json')
     questions={q['id']:q for q in git(manifest['source_revision'],DATA)}
     unit=next(u for u in git(manifest['brief_revision'],BRIEF)[manifest['channel']] if u['unitId']==manifest['unitId'])
+    official = git(manifest['source_revision'], DATA.replace('.json', '-sources.json'))['officialAnswers']
     global_errors=[]
     for k in ['unitId','channel','questionIds','created_at','source_revision']:
         if not manifest.get(k):global_errors.append('empty manifest.'+k)
@@ -159,7 +169,37 @@ def main():
             for s in slots:correct=correct and ('記述' if binary else '空欄')+s['slot']+'は'+s['answer_official_label']+'番' in reveals[0]['say']
             if binary:correct=correct and [e['verdict'] for e in d['slot_judgements']]==['correct' if s['answer']=='1' else 'incorrect' for s in q['nativeB']['slots']]
         else:correct=correct and reveals[0]['say'].startswith('正解は'+q['officialAnswerNumber']+'番。')
-        check('official_answer_and_reveal',correct)
+        number = q['qNumber']
+        official_section = official[q['session']]
+        published = [str(a) for a in official_section['A']] + [
+            '・'.join(str(a) for a in slots) for slots in official_section['B']
+        ]
+        check('official_answer_and_reveal', correct and orig['answer_official_label'] == published[number-1])
+        baseline = git(REV37_BASELINE, str((HERE/'reading'/f'{qid}.json').relative_to(ROOT)))
+        protected = lambda segment: {
+            key: value for key, value in segment.items()
+            if key != 'say' or segment['role'] not in EDITABLE_ROLES
+        }
+        check('rev37_protected_content',
+              [protected(s) for s in segs] == [protected(s) for s in baseline['segments']]
+              and all(d[key] == value for key, value in baseline.items()
+                      if key not in {'segments', 'explanations', 'visuals', 'imageUrls'}))
+        check('rev37_post_reveal_rewritten',
+              all(new['say'] != old['say']
+                  for new, old in zip(segs, baseline['segments'])
+                  if old['role'] in EDITABLE_ROLES))
+        visuals = d.get('visuals', [])
+        anchors = [aid for visual in visuals for aid in visual['after_segment']]
+        visual_segment_ids = {segment['id'] for segment in segs if segment['role'] in VISUAL_ROLES}
+        figures = list(dict.fromkeys(url for fig in d.get('figures', []) for url in fig['source_images']))
+        check('rev37_visuals_and_source_images', len(anchors) == len(set(anchors))
+              and set(anchors) <= visual_segment_ids
+              and all(visual.get('after_segment') and visual['kind'] in VISUAL_KINDS
+                      and visual.get('title') and visual.get('caption') and 1 <= len(visual['rows']) <= 4
+                      and (visual['kind'] != 'calc' or any(re.search(r'[0-9]', pin)
+                           for pin in visual.get('pinned_numbers', [])))
+                      for visual in visuals)
+              and d.get('imageUrls', []) == figures)
         expected_verdicts=[]
         for c in expected_choices:
             if native:v='correct' if any(s['answer']==c['label_official'] for s in q['nativeB']['slots']) else 'incorrect'
@@ -176,10 +216,10 @@ def main():
         check('figure_notice_and_overview',not q.get('hasImage') or (len([s for s in segs if s['role']=='figure_notice' and s['say']=='次は図の問題です。画面を見られる方は図をご覧ください。'])==1 and any(s['role']=='figure_overview' and s['say'] for s in segs) and roles[roles.index('title')+1]=='figure_notice'))
         screen_only=[s['id'] for s in segs if s['role']!='figure_notice' and re.search('ここを見て|こちらを見|この図のとおり|赤いところ|下の表を見|画面を見て',s['say'])]
         check('no_screen_only_phrases',not screen_only,screen_only)
-        warnings=[]
+        warnings=[msg for suffix, msg in INHERITED_ASK_WARNINGS.items() if qid.endswith(suffix)]
         if q['session']=='houki':warnings.append('法令基準日は公表問題・出典データに明記がないため未確定。試験問題記載の規定に準拠。')
         results.append({'question_id':qid,'status':'pass' if not errors else 'fail','checks':checks,'details':details,'errors':errors,'warnings':warnings,'sha256':hashlib.sha256((HERE/'reading'/f'{qid}.json').read_bytes()).hexdigest()})
-    report={'unitId':manifest['unitId'],'checked_at':datetime.now(timezone.utc).isoformat(),'source_revision':manifest['source_revision'],'brief_revision':manifest['brief_revision'],'scope':'JSON台本の静的機械チェック。音声合成、実発音、無音、3秒の実時間、音量、動画フレーム、別モデル査読は未実施。意味・先出しを機械だけで完全には保証しない。','command':f'python3 video-scripts/{HERE.name}/check.py','status':'pass' if not global_errors and all(r['status']=='pass' for r in results) else 'fail','question_count':len(results),'passed':sum(r['status']=='pass' for r in results),'failed':sum(r['status']=='fail' for r in results),'global_errors':global_errors,'warnings':['法令基準日の明示は出典から確認できず、年から推定していない。','別モデルによるF-1〜F-3査読、VOICEVOX queryとASR検査はこの静的チェックの対象外。'],'results':results}
+    report={'unitId':manifest['unitId'],'checked_at':datetime.now(timezone.utc).isoformat(),'source_revision':manifest['source_revision'],'brief_revision':manifest['brief_revision'],'scope':'JSON台本の静的機械チェック。音声合成、実発音、無音、3秒の実時間、音量、動画フレーム、別モデル査読は未実施。意味・先出しを機械だけで完全には保証しない。','command':f'python3 video-scripts/{HERE.name}/check.py','status':'pass' if not global_errors and all(r['status']=='pass' for r in results) else 'fail','question_count':len(results),'passed':sum(r['status']=='pass' for r in results),'failed':sum(r['status']=='fail' for r in results),'global_errors':global_errors,'rev37_baseline':REV37_BASELINE,'official_answer_fields':sum(len(section['A']) + sum(map(len, section['B'])) for section in official.values()),'inherited_ask_warnings':INHERITED_ASK_WARNINGS,'warnings':['法令基準日の明示は出典から確認できず、年から推定していない。','別モデルによるF-1〜F-3査読、VOICEVOX queryとASR検査はこの静的チェックの対象外。'],'results':results}
     (HERE/'check.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps({k:report[k] for k in ['status','question_count','passed','failed','global_errors']},ensure_ascii=False))
     for r in results:
