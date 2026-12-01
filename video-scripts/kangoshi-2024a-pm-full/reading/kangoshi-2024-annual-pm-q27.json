@@ -135,7 +135,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は、3番。循環血液量は減少している、という選択肢です。",
+      "say": "正解は、三番の循環血液量は減少している、です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "図では意識消失時の細胞外液の水分量が正常時より減り、ナトリウムイオン濃度はそれ以上の割合で低下しています。発汗に加えて多量の水を飲んだ状況で、低浸透圧かつ細胞外液量が少ない状態です。血漿を含む細胞外液が減るため、公式正答は循環血液量の減少です。",
+      "say": "図では、細胞の外側にある水分が正常時より減っています。血液の液体成分である血漿も細胞の外側の水分に含まれるので、血管を流れる血液の量が減ったと考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。細胞外液のナトリウムイオン濃度が低下すると、水は相対的に細胞内へ移動します。細胞内液の減少とは反対方向です。",
+      "say": "一番は細胞内の液が減ったとしています。細胞の外のナトリウム濃度が低いと、水は細胞の中に入る方向へ動きます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -167,7 +167,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。図では細胞外液のナトリウムイオン濃度が低下しています。浸透圧が上昇したと読むことはできません。",
+      "say": "二番は血漿の浸透圧が上がったとしています。図では、浸透圧に関わるナトリウム濃度が下がっています。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -178,7 +178,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。図はヘマトクリットを直接示していません。細胞外液の水分が減っているため、血液が希釈されてヘマトクリットが低下したという解釈は適切ではありません。",
+      "say": "四番は血液のうち赤血球が占める割合が下がったとしています。図で細胞外液は減っているので、血液が水で薄まったと読む根拠はありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -189,7 +189,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "細胞外液の濃度と量は、それぞれ別に読み取ります。",
+      "say": "図では、体液の濃度が下がったことと、水分量も減ったことをそれぞれ読み取ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -202,7 +202,7 @@
       "verdict": "incorrect",
       "judgement_span": "細胞内液は減少している。",
       "error_span": "細胞内液は減少している。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -226,7 +226,7 @@
       "verdict": "incorrect",
       "judgement_span": "ヘマトクリットは低下している。",
       "error_span": "ヘマトクリットは低下している。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     }
   ],
@@ -248,6 +248,23 @@
     {
       "claim": "発汗後の体液の変化の解説の根拠",
       "source": "https://www.frontiersin.org/journals/medicine/articles/10.3389/fmed.2017.00021/full"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "figure_marks",
+      "title": "図から読む細胞外液",
+      "rows": [
+        [
+          "ナトリウム濃度",
+          "低下・水が細胞内へ動く方向"
+        ],
+        [
+          "水分量",
+          "低下・循環血液量の減少を示す"
+        ]
+      ]
     }
   ]
 }

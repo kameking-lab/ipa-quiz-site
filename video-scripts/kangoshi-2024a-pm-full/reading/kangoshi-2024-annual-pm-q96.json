@@ -115,7 +115,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は、3番。食後1時間以上経過してから入浴しましょう、という選択肢です。",
+      "say": "正解は、三番の食後一時間以上経過してから入浴しましょう、です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -126,7 +126,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "温泉など将来の入浴を再開する際は、心臓への負荷を避ける方法が基本です。術後3日目の入浴を許可する意味ではない。食後すぐの入浴を避け、ぬるめの湯で過ごすことが重要です。",
+      "say": "食べた直後は、消化のために血液の流れが変わります。入浴でも体温や血圧が変化するので、将来入浴できるようになったときは、食後すぐを避けて心臓への負担を抑えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。肩まで浸かる全身浴は静水圧と温熱で心負荷が大きい。胸骨の創もあり、半身浴などの負担が少ない方法が望ましい。",
+      "say": "一番は肩まで湯につかる方法です。深くつかると水圧で心臓へ戻る血液が増え、負担が大きくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。43度以上の熱い湯は血圧変動や頻脈を招き、心負荷が大きい。ぬるめの湯が勧められるため不適切です。",
+      "say": "二番は四十三度以上の熱い湯を勧めています。高い湯温では血圧や心拍が変わりやすいので、負担の少ない温度を選びます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -158,7 +158,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。入浴は一律に禁止ではなく、心機能や症状に応じて方法を工夫して可能である。エルブイイーエフ45パーセントでも禁止とする根拠は乏しい。",
+      "say": "四番は心不全があるので入浴を控えるとしています。再開できるかは、傷の治りや心臓の状態を見て医療者と相談して決めます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -169,7 +169,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "退院後の生活指導では、生活の希望を聞きながら心臓への負荷を考えます。",
+      "say": "退院後の入浴は、再開できる時期に加えて、食事との間隔や湯の温度を考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -182,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "｢肩までお湯に入りましょう｣",
       "error_span": "｢肩までお湯に入りましょう｣",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "｢心筋梗塞による心不全があるので入浴は控えましょう｣",
       "error_span": "｢心筋梗塞による心不全があるので入浴は控えましょう｣",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     }
   ],
@@ -256,6 +256,27 @@
     {
       "claim": "心臓リハビリと生活指導の解説の根拠",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05c_01.pdf#page=38"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "table",
+      "title": "入浴を再開した後の注意",
+      "rows": [
+        [
+          "食事との間隔",
+          "食後1時間以上あける"
+        ],
+        [
+          "湯温",
+          "熱すぎない"
+        ],
+        [
+          "再開時期",
+          "術後の状態に応じて医療者と相談"
+        ]
+      ]
     }
   ]
 }

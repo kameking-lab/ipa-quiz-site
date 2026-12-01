@@ -115,7 +115,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は、1番。心拍数毎分110回は正常である、という選択肢です。",
+      "say": "正解は、一番の心拍数が一分間に百十回は正常、です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -126,7 +126,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "乳児の心拍数は年齢で基準が異なり、参照源でと0から3か月110から160、3から6か月100から150、6から12か月、90から毎分130回とされ、毎分110回はいずれにも含まれる。よって正常範囲内。",
+      "say": "乳児は、何か月かによって正常な心拍数の目安が変わります。一分間に百十回は、月齢別に示された正常範囲に入ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。聴診で聞こえるアイ音とアイアイ音は1回の心拍の一連の音であり、2心拍ではありません。",
+      "say": "二番は聴診で聞こえる第一音と第二音を二回と数えています。二つの音で、心臓が一度拍動したことになります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。啼泣や不安などの苦痛は心拍数を上げ得るため、測定は安静を保って行う。バスタオルで体幹、四肢を動かないように固定する抑制は苦痛を強め得て不適切。一方、保護者の抱っこなど安心させる姿勢の補助や、くるんで落ち着かせるおくるみは苦痛を和らげ得るので、抑制とは区別する、タオルの使用自体を一律に禁じるわけではない。",
+      "say": "三番はタオルで胴体と手足を動けないようにします。強い固定で泣いたり不安になったりすると心拍数が上がるため、安心できる姿勢で測ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -158,7 +158,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。呼吸性洞性不整脈は小児では生理的で通常は正常であり、呼吸周期に関連した不整が異常とは限らない。",
+      "say": "四番は呼吸に合わせて拍動の間隔が変わることを異常としています。子どもでは、呼吸によって自然に拍動の間隔が変わることがあります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -169,7 +169,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "乳児の心拍は、成人とは異なる年齢に合った範囲で評価します。",
+      "say": "乳児の心拍数は、落ち着いた状態で測り、月齢に合う範囲で評価します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -198,7 +198,7 @@
       "verdict": "incorrect",
       "judgement_span": "バスタオルで体幹および四肢を固定して測定する。",
       "error_span": "バスタオルで体幹および四肢を固定して測定する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "呼吸周期に関連した心拍リズムの不整は異常である。",
       "error_span": "呼吸周期に関連した心拍リズムの不整は異常である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     }
   ],
@@ -243,6 +243,27 @@
     {
       "claim": "乳児の心拍測定の解説の根拠",
       "source": "https://www.chkd.org/patient-family-resources/health-library/childrens-health-wellness/sinus-arrhythmia/"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "table",
+      "title": "乳児の心拍測定",
+      "rows": [
+        [
+          "設問の心拍数",
+          "110回／分は正常範囲"
+        ],
+        [
+          "聴診で数える単位",
+          "Ⅰ音とⅡ音で1拍"
+        ],
+        [
+          "測定時",
+          "安静で安心できる姿勢"
+        ]
+      ]
     }
   ]
 }

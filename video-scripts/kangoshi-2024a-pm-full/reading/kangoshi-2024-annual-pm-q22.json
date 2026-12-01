@@ -115,7 +115,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は、3番。経管栄養剤の投与直前です。",
+      "say": "正解は、三番の栄養剤を投与する直前です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -126,7 +126,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "経鼻経管栄養では、栄養剤を投与する直前にチューブの位置を確認する。胃液の吸引は確認過程の一部であり、吸引できたことだけで胃内留置を確定しない。吸引液のピーエイチやチューブの外部長など、施設の安全手順に従って判断し、位置を確認できなければ投与しない。したがって、設問で問う吸引確認のタイミングは投与直前です。",
+      "say": "投与の直前に、鼻から入れたチューブが適切な位置にあるかを確認します。胃液を吸い出すことは確認の一部です。吸引できたことだけで判断せず、施設の手順に従います。位置を確かめられなければ投与しません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。覚醒時というだけでは投与時のチューブ位置を確認できない。投与直前に安全手順に沿って確認します。",
+      "say": "一番の目が覚めた時点では、後で投与する際のチューブの位置は確認できません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。入眠前という時刻は投与の安全確認と対応しない。投与直前に確認します。",
+      "say": "二番の眠る前も、栄養剤を投与する直前の確認の代わりにはなりません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -158,7 +158,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。投与終了時だけの確認では誤投与の予防にならない。投与を始める前に位置を確認します。",
+      "say": "四番の投与が終わった時点で初めて確かめると、位置がずれていた場合に誤投与を防げません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -169,7 +169,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "栄養剤を投与する前に、チューブの位置を確認する手順が重要です。",
+      "say": "栄養剤を入れる前に、チューブの位置を安全手順に沿って確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -221,6 +221,24 @@
     {
       "claim": "正答ラベルと出題上の記述の判定",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05seitou.pdf#page=1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "steps",
+      "title": "経鼻経管栄養の安全確認",
+      "rows": [
+        [
+          "投与直前",
+          "チューブの位置を施設の手順で確認"
+        ],
+        [
+          "位置が不明",
+          "投与しない"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

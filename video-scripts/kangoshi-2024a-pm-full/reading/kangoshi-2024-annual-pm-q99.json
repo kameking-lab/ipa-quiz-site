@@ -115,7 +115,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は、2番。神経損傷です。",
+      "say": "正解は、二番の神経損傷です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -126,7 +126,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "術後から新たに勃起障害が出現し、テストステロン値は基準範囲内です。膀胱全摘出時に勃起に関わる骨盤神経が損傷された可能性が最も高いです。",
+      "say": "膀胱の周りを、勃起に関わる神経が通っています。膀胱を取った後に初めて症状が出ているので、手術でその神経が影響を受けた可能性を考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。テストステロン値13点5ピコグラム毎ミリリットルは50歳代の基準範囲内であり、性ホルモン低下が原因とは考えにくい。",
+      "say": "一番は性ホルモンの分泌が少なくなったとしています。本例のテストステロンの値は、年齢に応じた基準範囲です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ヘモグロビンエーワンシー5点4パーセント、血糖102ミリグラム毎デシリットルで糖尿病は否定的である。原因とは考えにくい。",
+      "say": "三番の糖尿病も神経や血管に影響し得ます。本例の血糖やヘモグロビンエーワンシーの値からは、その可能性は高くありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -158,7 +158,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。喫煙は勃起不全の危険因子だが、これまでなかった症状が術後から生じた点を説明できない。",
+      "say": "四番の喫煙は勃起不全の危険因子です。この事例で特に重要なのは、症状が手術後に始まったという経過です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -169,7 +169,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "術後の機能変化は、検査値と手術の影響の両面から考えます。",
+      "say": "症状が始まった時期と検査値から、手術による神経への影響を考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -182,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "性ホルモン分泌の低下",
       "error_span": "性ホルモン分泌の低下",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -198,7 +198,7 @@
       "verdict": "incorrect",
       "judgement_span": "糖尿病",
       "error_span": "糖尿病",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -256,6 +256,27 @@
     {
       "claim": "膀胱手術後の性機能の解説の根拠",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05c_01.pdf#page=40"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "table",
+      "title": "術後に生じた勃起不全",
+      "rows": [
+        [
+          "症状の始まり",
+          "膀胱全摘出術の後"
+        ],
+        [
+          "テストステロン",
+          "基準範囲"
+        ],
+        [
+          "考えられる原因",
+          "骨盤内の神経の損傷"
+        ]
+      ]
     }
   ]
 }

@@ -115,7 +115,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は、2番。有害事象は低血糖である、という選択肢です。",
+      "say": "正解は、二番の低血糖です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -126,7 +126,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "インスリンには血糖を下げる作用があるため、低血糖が主な有害事象です。注射部位や使う製剤は、治療計画に応じて選びます。",
+      "say": "インスリンは血液中のブドウ糖を減らす薬です。効き方と食事などの条件が合わず血糖が下がりすぎることがあり、これが低血糖です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。同一部位への反復注射は皮下硬結を生じ吸収が不安定になるため、部位を変える。",
+      "say": "一番は毎回同じところに注射するとしています。同じところに繰り返すと皮下が硬くなったりして、薬の吸収が安定しなくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。超速効型は食直前に使う製剤で、就寝前には持効型などを使う。就寝前に使うと夜間低血糖の危険があります。",
+      "say": "三番は就寝前に超速効型を使うとしています。超速効型は短時間で効き始めるため、一般に食事に合わせて使う種類です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -158,7 +158,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。2型糖尿病でも必須ではなく、食事、運動療法や経口薬で管理できる場合が多い。1型糖尿病は絶対的適応です。",
+      "say": "四番はすべての二型糖尿病に必要としています。二型では、病状に応じて生活習慣の改善や別の薬で管理する場合もあります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -169,7 +169,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "インスリン療法では、血糖が下がりすぎることにも注意します。",
+      "say": "インスリンを使うときは、血糖を下げる作用と、下がりすぎる可能性を一緒に考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -198,7 +198,7 @@
       "verdict": "incorrect",
       "judgement_span": "就寝前は超速効型製剤を使用する。",
       "error_span": "就寝前は超速効型製剤を使用する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "2型糖尿病の治療法として必須である。",
       "error_span": "2型糖尿病の治療法として必須である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     }
   ],
@@ -214,6 +214,31 @@
     {
       "claim": "正答ラベルと出題上の記述の判定",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05seitou.pdf#page=1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "table",
+      "title": "インスリン療法の要点",
+      "rows": [
+        [
+          "作用",
+          "血糖を下げる"
+        ],
+        [
+          "有害事象",
+          "低血糖"
+        ],
+        [
+          "注射部位",
+          "同じ箇所を繰り返さない"
+        ],
+        [
+          "製剤の選択",
+          "治療計画に合わせる"
+        ]
+      ]
     }
   ]
 }

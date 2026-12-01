@@ -115,7 +115,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は、3番。ナースコールが目立つように目印をつける、という選択肢です。",
+      "say": "正解は、三番のナースコールに目印をつける、です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -126,7 +126,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "軽度の認知症で、忘れずにできるか、と不安を述べている。記憶に頼らず、視覚的な手がかりでナースコール使用を促す環境調整が適切です。",
+      "say": "エーさんは一人で動く前に呼ぶよう伝えられていますが、忘れずにできるか心配しています。ボタンに目立つ印をつけると、覚えておくことだけに頼らず、押すことに気づけます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ヒッププロテクターは転倒時の骨折リスクを下げるが、転倒そのものの予防や行動の改善にはつながらない。",
+      "say": "一番のヒッププロテクターは、転んだときに腰を守る道具です。移動する前に看護師を呼ぶ支援ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。車椅子をベッドサイドに置くと、自力で移動を誘発して転倒の危険が増す。見守りが必要な状況に合わない。",
+      "say": "二番は車椅子をベッドのそばに置く方法です。見守りが要る患者が一人で移ろうとすると、転ぶおそれがあります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -158,7 +158,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。足底が床につく高さは立ち上がり時の安定に有用だが、ナースコール忘れへの直接の対応にはなっていない。",
+      "say": "四番は爪先が床につく高さにベッドを調整しています。立つときは足裏が床に着く方が安定し、ベッドの高さだけでは呼び忘れに対応できません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -169,7 +169,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "記憶に負担をかけすぎず、本人が合図に気付きやすい環境を作ります。",
+      "say": "本人が見て気づける目印を使って、移動前に助けを求めやすくします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -182,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "ヒッププロテクターを使用する。",
       "error_span": "ヒッププロテクターを使用する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -190,7 +190,7 @@
       "verdict": "incorrect",
       "judgement_span": "ベッドサイドに車椅子を設置する。",
       "error_span": "ベッドサイドに車椅子を設置する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "爪先が床につくようにベッドの高さを調整する。",
       "error_span": "爪先が床につくようにベッドの高さを調整する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     }
   ],
@@ -231,6 +231,24 @@
     {
       "claim": "入院中の安全な移動の解説の根拠",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05c_01.pdf#page=42"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "steps",
+      "title": "移動前に呼んでもらう工夫",
+      "rows": [
+        [
+          "本人の心配",
+          "ナースコールを忘れる"
+        ],
+        [
+          "環境調整",
+          "ボタンを目印で見つけやすくする"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

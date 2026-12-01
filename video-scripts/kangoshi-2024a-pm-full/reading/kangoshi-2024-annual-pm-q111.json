@@ -126,7 +126,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は、1番。掛け物を温めたものに交換する、という選択肢です。",
+      "say": "正解は、一番の掛け物を温めたものに交換する、です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -137,7 +137,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "出生2時間後の新生児で、体温は正常下限に近く末梢冷感がある。チアノーゼはなく、哺乳準備行動、探索反射、がみられる。体温低下を防ぐため保温を優先する。",
+      "say": "生まれて間もない赤ちゃんは、体の熱が逃げやすい状態です。この児は体温が正常の下限に近く、手足などが冷たくなっています。温かい掛け物に替えて、体温が下がるのを防ぎます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。不適切。呼吸数毎分40回でチアノーゼもなく、呼吸状態は安定している。口腔内吸引は不要で、刺激になります。",
+      "say": "二番の口腔内吸引は、口にたまった分泌物を取り除く処置です。この児は一分間に四十回呼吸し、皮膚が青紫になるチアノーゼもありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -158,7 +158,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。不適切。肛門刺激は排便確認や胎便排出の目的で行うものではなく、この時点で必要ない。排泄は経過観察します。",
+      "say": "三番の肛門刺激は、排便を促すための処置です。この時点では刺激が必要という情報がありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -169,7 +169,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。不適切。出生直後の沐浴は低体温を招く。体温が安定するまで沐浴は行わず、胎脂も保護作用があるため除去しません。",
+      "say": "四番の沐浴は体を洗うことです。まだ体温が下がりやすいので、先に保温し、体温が落ち着くのを待ちます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -180,7 +180,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "出生直後は、新生児が体温を保てるように環境を整えます。",
+      "say": "呼吸が安定していることを確認し、手足の冷たさから保温を優先します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "口腔内吸引をする。",
       "error_span": "口腔内吸引をする。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -209,7 +209,7 @@
       "verdict": "incorrect",
       "judgement_span": "肛門刺激をする。",
       "error_span": "肛門刺激をする。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -217,7 +217,7 @@
       "verdict": "incorrect",
       "judgement_span": "沐浴をする。",
       "error_span": "沐浴をする。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     }
   ],
@@ -249,6 +249,27 @@
     {
       "claim": "出生後の新生児ケアの解説の根拠",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05c_01.pdf#page=48"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "table",
+      "title": "出生後のケア",
+      "rows": [
+        [
+          "呼吸",
+          "40回／分・チアノーゼなし"
+        ],
+        [
+          "体温の手がかり",
+          "手足などが冷たい"
+        ],
+        [
+          "優先する援助",
+          "温めた掛け物に交換"
+        ]
+      ]
     }
   ]
 }

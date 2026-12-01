@@ -115,7 +115,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は、3番。薬の飲み始めは吐き気や下痢に注意してください、という選択肢です。",
+      "say": "正解は、三番の、薬の飲み始めは吐き気や下痢に注意してください、です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -126,7 +126,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "うつ病でエスエスアールアイを開始する夫婦への説明。エスエスアールアイでは服用初期に悪心や下痢などの消化器症状が出やすいため、あらかじめ伝えて継続服用を支援する。",
+      "say": "エーさんが使い始めるエスエスアールアイは、うつ病の治療に使う薬です。飲み始めには、吐き気や下痢などが出ることがあります。本人と夫に、どんな変化が起こり得るかを先に伝えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。不適切。症状が強く意欲が低下している時期に習慣化を求めるのは負担になる。励ましや運動の強要は避け、できる範囲で促す。",
+      "say": "一番は毎朝の運動の習慣を勧めています。症状が強くて意欲が出にくい時期には、一律に課すと負担になることがあります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。不適切。食欲低下時に回数を減らすと低栄養になる。少量ずつ、食べやすいものを工夫するよう勧める。",
+      "say": "二番は食事の回数を減らす方法です。食欲がないときは、口にしやすい物を少量ずつ取る工夫をします。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -158,7 +158,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。不適切。睡眠薬を早朝に飲むと日中の眠気やふらつきが残る。就寝前に服用するもので、指示と異なる服用は不適切です。",
+      "say": "四番は眠れなければ早朝に睡眠薬を飲んでよいとしています。日中に眠気やふらつきが残るおそれがあるので、服用の時刻は指示に従います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -169,7 +169,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "服薬を始める際は、早い時期に現れ得る副作用も説明します。",
+      "say": "飲み始めに起こり得る症状を知っておくと、変化があったときに相談できます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -182,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "｢毎朝運動をする習慣を作りましょう｣",
       "error_span": "｢毎朝運動をする習慣を作りましょう｣",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "｢眠れないときは睡眠薬を早朝に飲んで構いません｣",
       "error_span": "｢眠れないときは睡眠薬を早朝に飲んで構いません｣",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     }
   ],
@@ -226,6 +226,23 @@
     {
       "claim": "正答ラベルと出題上の記述の判定",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05seitou.pdf#page=1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "table",
+      "title": "SSRIの服用を始めるとき",
+      "rows": [
+        [
+          "注意する症状",
+          "吐き気・下痢など"
+        ],
+        [
+          "説明する相手",
+          "本人と家族"
+        ]
+      ]
     }
   ]
 }

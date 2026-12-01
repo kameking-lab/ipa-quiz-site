@@ -115,7 +115,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は、1番。尿素呼気検査は診断に有用である、という選択肢です。",
+      "say": "正解は、一番の尿素呼気検査です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -126,7 +126,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "ピロリ感染の診断には尿素呼気試験、便中抗原、血清抗体などがあります。ピロリ菌はウレアーゼで尿素をアンモニアに分解し、胃酸を中和して胃粘液層に生息します。",
+      "say": "ピロリ菌は、尿素を分解する性質を持ちます。尿素呼気検査では、その性質を利用し、吐いた息を調べて胃に菌がいるかを判断します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。除菌終了の翌日では、除菌薬の影響などで検査が偽陰性となり得る。薬剤の影響を避けて適切な間隔を置いて判定するため、翌日は誤り。",
+      "say": "二番は薬が終わった翌日に除菌を判定するとしています。直後は薬の影響で、菌が残っていても検出しにくいため、間隔を置いて検査します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ピロリ菌は胃上皮表面の粘液層に生息し、粘膜下層には侵入しません。",
+      "say": "三番は菌が胃の粘膜の深い部分にいるとしています。主に胃の表面を覆う粘液の層にいます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -158,7 +158,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ピロリ菌は尿素を作るのではなく、ウレアーゼで尿素を分解してアンモニアを産生し、胃酸を中和します。",
+      "say": "四番は菌が尿素を作り出すとしています。菌の持つウレアーゼには、尿素を分解するはたらきがあります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -169,7 +169,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "ピロリ菌が尿素を分解する性質は検査にも利用できます。",
+      "say": "尿素を分解できるという性質が、吐いた息を使う検査につながります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -190,7 +190,7 @@
       "verdict": "incorrect",
       "judgement_span": "除菌後の判定は除菌終了後の翌日に行う。",
       "error_span": "除菌後の判定は除菌終了後の翌日に行う。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -214,6 +214,24 @@
     {
       "claim": "ピロリ感染症の解説の根拠",
       "source": "https://www.jshr.jp/medical/journal/file/guideline2016.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "steps",
+      "title": "尿素呼気検査",
+      "rows": [
+        [
+          "ピロリ菌の性質",
+          "ウレアーゼで尿素を分解"
+        ],
+        [
+          "診断",
+          "呼気を調べる"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

@@ -115,7 +115,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は、4番。慢性的な換気障害です。",
+      "say": "正解は、四番の慢性的な換気障害です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -126,7 +126,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "慢性的な換気障害では二酸化炭素がたまり、呼吸性アシドーシスになります。腎臓が重炭酸イオンを保持して代償するため、その血中濃度は基準値より高くなります。",
+      "say": "息を十分に吐けない状態が続くと、二酸化炭素が血液にたまり、血液が酸性に傾きます。腎臓はこの変化を打ち消すために重炭酸イオンを体に残すので、血液中の濃度が上がります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。過換気ではシーオーツーが過剰に排出されて呼吸性アルカローシスとなります。急性期は重炭酸イオンがむしろ低下するため、誤りです。",
+      "say": "一番の過換気では、呼吸で二酸化炭素を出しすぎます。続くと腎臓は重炭酸イオンを減らす方向に働きます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。腎不全では酸の排泄と重炭酸イオンの再吸収が障害され、代謝性アシドーシスとなって重炭酸イオンは低下します。",
+      "say": "二番の腎不全では、酸を尿に出す働きなどが弱まるため、重炭酸イオンは減りやすくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -158,7 +158,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。重篤な1型糖尿病ではケトアシドーシスとなり、ケトン体を緩衝するために重炭酸イオンが消費されて低下します。",
+      "say": "三番の重篤な一型糖尿病では、ケトン体という酸性の物質が増えることがあります。これを中和するために重炭酸イオンが使われます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -169,7 +169,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "酸塩基平衡では、呼吸の変化と腎臓による代償を合わせて考えます。",
+      "say": "換気障害が長く続くと、腎臓が重炭酸イオンを増やして血液の酸性への傾きを補います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -182,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "過換気",
       "error_span": "過換気",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -190,7 +190,7 @@
       "verdict": "incorrect",
       "judgement_span": "腎不全\nrenal failure",
       "error_span": "腎不全\nrenal failure",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -198,7 +198,7 @@
       "verdict": "incorrect",
       "judgement_span": "重篤な1型糖尿病\ntype1diabetes mellitus",
       "error_span": "重篤な1型糖尿病\ntype1diabetes mellitus",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -236,6 +236,28 @@
     {
       "claim": "正答ラベルと出題上の記述の判定",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05seitou.pdf#page=1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "steps",
+      "title": "慢性的な換気障害",
+      "rows": [
+        [
+          "①換気の不足",
+          "二酸化炭素がたまる"
+        ],
+        [
+          "②血液の変化",
+          "酸性に傾く"
+        ],
+        [
+          "③腎臓の代償",
+          "重炭酸イオンが増える"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

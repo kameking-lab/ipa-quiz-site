@@ -126,7 +126,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は、3番。子宮復古が良好である、という選択肢です。",
+      "say": "正解は、三番の子宮復古が良好である、です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -137,7 +137,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "分娩後2時間で出血は計約340ミリリットル、子宮底は臍下1横指で硬度良好、バイタルも安定しており、子宮復古は良好です。授乳による下腹部痛は後陣痛と考えられる。",
+      "say": "子宮復古とは、出産後に子宮が縮んで元の大きさに戻っていくことです。エーさんは分娩二時間後、子宮の上端がおへその指一本分下にあり、触ると硬さがあります。出血の量や血圧なども合わせ、子宮が収縮していると判断できます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。不適切。少量でも排尿があり、尿閉とは判断できない。膀胱充満は子宮復古を妨げるため、排尿状況の観察は継続します。",
+      "say": "一番の尿閉は、膀胱に尿があるのに出せない状態です。この例では少量でも尿が出ています。引き続き排尿の量や膀胱が張っていないかを見ます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -158,7 +158,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。不適切。早期授乳でオキシトシンが分泌され子宮収縮が起こるため、授乳時の下腹部痛は後陣痛として生理的に起こりうる。",
+      "say": "二番は下腹部痛を異常としています。授乳すると子宮を収縮させるホルモンが出るので、後陣痛として痛むことがあります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -169,7 +169,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。不適切。分娩時異常出血は500ミリリットル以上とされる。本例は約340ミリリットルで基準を下回る。",
+      "say": "四番は分娩時の異常出血としています。設問の出血は合わせて約三百四十ミリリットルで、血圧なども安定しています。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -180,7 +180,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "分娩後の子宮は、出血量と子宮底の高さ、硬さを合わせて評価します。",
+      "say": "出産後は、子宮の高さと硬さ、出血の量、全身の状態を合わせて見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,7 +193,7 @@
       "verdict": "incorrect",
       "judgement_span": "尿閉である。",
       "error_span": "尿閉である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "下腹部痛は異常である。",
       "error_span": "下腹部痛は異常である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -244,6 +244,31 @@
     {
       "claim": "分娩後の母体の所見の解説の根拠",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05c_01.pdf#page=48"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "table",
+      "title": "産後2時間までの所見",
+      "rows": [
+        [
+          "子宮底の高さ",
+          "へその下1横指"
+        ],
+        [
+          "子宮の硬さ",
+          "硬度良好"
+        ],
+        [
+          "出血",
+          "合計約340 mL"
+        ],
+        [
+          "判断",
+          "子宮復古は良好"
+        ]
+      ]
     }
   ]
 }
