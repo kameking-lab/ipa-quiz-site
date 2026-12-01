@@ -154,7 +154,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。丸ア、丸エ。",
+      "say": "正解は3番。展示品への光に配慮した丸アと、中廊下型を避けた丸エです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "美術館では直接光を避けながら照明と自然採光を組み合わせて展示環境を整えられる。",
+      "say": "3番の丸アは、美術館で直接光を避け、明るさを調整して照明と自然の光を組み合わせます。展示品は強い光で傷むことがあるので、光をどう当てるかが大事です。丸エの中廊下型では、共用の廊下が住戸に挟まれます。廊下側の部屋では人の通りや、光や風の届き方に配慮がいります。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -177,7 +177,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。展示品に直接光を当てずに採光を調整する丸アは妥当である。利用者が自由に書架から資料を取り出す方式は開架式である。",
+      "say": "1番の丸イは、閲覧者が棚から自由に取れる方法を半開架式と呼んでいます。自由に本を取って読める方式は、開架式です。",
       "transform_codes": [
         "format",
         "label",
@@ -190,7 +190,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。丸アは妥当である。教科ごとに専用の教室へ移動して全授業を受ける方式は教科教室型に当たる。",
+      "say": "2番の丸ウは、教科ごとの教室に毎回移動する方式を総合教室型としています。教科で教室が分かれるのは、教科教室型です。",
       "transform_codes": [
         "format",
         "label",
@@ -203,7 +203,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。利用者自身が自由に本を取るのは開架式である。教科ごとの専用教室に移動する方式は教科教室型で、総合教室型ではない。",
+      "say": "4番は、自由に本を取れる図書館と、全教科で教室を移動する学校の両方で、方式の名前が合っていません。",
       "transform_codes": [
         "format",
         "label",
@@ -216,7 +216,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。丸エの中廊下型に関する配慮は妥当である。総合教室型では学級が使う教室で各教科を学ぶため、全授業で専用教室に移動するという説明は当てはまらない。",
+      "say": "5番の丸エは、住戸のプライバシーや日照に配慮しています。一方、丸ウの総合教室型は、基本的に学級の教室を使うので、説明と合いません。",
       "transform_codes": [
         "format",
         "label",
@@ -229,7 +229,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "住戸が共用廊下を挟む中廊下型では、廊下側のプライバシーや、日照、通風に配慮する必要がある。",
+      "say": "建物の方式は、利用する人がどこへ移動し、何を自由に行えるかで見分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -240,17 +240,17 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "㋐、㋑",
-      "error_span": "㋐、㋑",
-      "reason_mode": "detailed",
+      "judgement_span": "㋑",
+      "error_span": "㋑",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "㋐、㋒",
-      "error_span": "㋐、㋒",
-      "reason_mode": "detailed",
+      "judgement_span": "㋒",
+      "error_span": "㋒",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -266,15 +266,15 @@
       "verdict": "incorrect",
       "judgement_span": "㋑、㋒",
       "error_span": "㋑、㋒",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "㋒、㋓",
-      "error_span": "㋒、㋓",
-      "reason_mode": "detailed",
+      "judgement_span": "㋒",
+      "error_span": "㋒",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -303,6 +303,36 @@
       "literal": "~",
       "meaning": "記号の文脈上の読み",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "table",
+      "title": "建物ごとの計画の要点",
+      "rows": [
+        [
+          "美術館",
+          "展示品への直接光を避ける"
+        ],
+        [
+          "集合住宅の中廊下型",
+          "廊下側の視線・日照・通風に配慮"
+        ],
+        [
+          "図書館の開架式",
+          "利用者が棚から直接取り出す"
+        ],
+        [
+          "学校の教科教室型",
+          "教科ごとの専用教室に移動"
+        ]
+      ],
+      "caption": "方式の名前と使い方を対応させる"
     }
   ]
 }

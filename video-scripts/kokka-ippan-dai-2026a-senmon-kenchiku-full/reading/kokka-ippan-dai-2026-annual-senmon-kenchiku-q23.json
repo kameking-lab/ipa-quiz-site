@@ -176,7 +176,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。座屈荷重が大きい方から順に、柱シー、柱ビー、柱エー、柱ディー。",
+      "say": "正解は3番。小さな力で曲がる順ではなく、曲がり始める力が大きい順に、シー、ビー、エー、ディーです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "同じ材質、断面では、オイラー座屈荷重は有効座屈長さの二乗に反比例する。",
+      "say": "3番は、両端を固定したシーを最大、端が自由なディーを最小とする組み合わせです。座屈は、細長い柱を端から押したとき、柱が横に曲がる現象です。材質と断面と柱の長さは全て同じです。端の支え方で変わる曲がりやすい長さを、有効座屈長さと呼びます。その長さが短いほど、座屈を起こすのに大きな力がいります。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -199,7 +199,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。両端固定シーの有効座屈長さは柱長の半分で、両端ピンエーの有効座屈長さは柱長に等しい。座屈荷重は有効長さの二乗に反比例するため、シーの方が大きい。",
+      "say": "1番では、両端が回転できるエーを最大にしています。両端が回らないシーでは、有効長さが柱の半分になり、エーより大きな荷重まで耐えられます。",
       "transform_codes": [
         "format",
         "label",
@@ -212,7 +212,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。シーが最大、ディーが最小という点は妥当である。片端を固定するビーは両端ピンのエーより有効座屈長さが短く、ビーの座屈荷重の方が大きい。",
+      "say": "2番は、エーをビーより上に置いています。ビーは片端が固定されて横に曲がりにくいので、両端が回転できるエーより大きな力まで耐えられます。",
       "transform_codes": [
         "format",
         "label",
@@ -225,7 +225,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ディーは片端が自由なので変形を拘束されにくく、有効座屈長さが柱長の2倍となる。ディーの座屈荷重は、この中で最も小さい。",
+      "say": "4番は、片端が自由なディーを最大にしています。ディーは有効長さが柱の2倍で、いちばん小さな荷重で座屈します。",
       "transform_codes": [
         "format",
         "label",
@@ -238,7 +238,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。両端固定シーは端部の回転が拘束されているため、有効座屈長さが最も短く、座屈荷重が最大になる。片端自由ディーは有効座屈長さが最も長く、座屈荷重は最小になる。",
+      "say": "5番もディーを最大にしていますが、端が自由なら最も曲がりやすく、両端固定のシーは反対に最も曲がりにくくなります。",
       "transform_codes": [
         "format",
         "label",
@@ -251,7 +251,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "有効長さは両端固定シー、片端固定、片端ピンビー、両端ピンエー、片端自由ディーの順に長くなる。",
+      "say": "同じ柱なら、回転を止める固定が多いほど座屈しにくく、端が自由だと座屈しやすくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -262,17 +262,17 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "P_A＞P_B＞P_C＞P_D",
-      "error_span": "P_A＞P_B＞P_C＞P_D",
-      "reason_mode": "detailed",
+      "judgement_span": "P_A＞P_B",
+      "error_span": "P_A＞P_B",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "P_C＞P_A＞P_B＞P_D",
-      "error_span": "P_C＞P_A＞P_B＞P_D",
-      "reason_mode": "detailed",
+      "judgement_span": "P_A＞P_B",
+      "error_span": "P_A＞P_B",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -286,17 +286,17 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "P_D＞P_A＞P_B＞P_C",
-      "error_span": "P_D＞P_A＞P_B＞P_C",
-      "reason_mode": "detailed",
+      "judgement_span": "P_D＞P_A",
+      "error_span": "P_D＞P_A",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "P_D＞P_B＞P_A＞P_C",
-      "error_span": "P_D＞P_B＞P_A＞P_C",
-      "reason_mode": "detailed",
+      "judgement_span": "P_D＞P_B",
+      "error_span": "P_D＞P_B",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -333,6 +333,46 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/kokka-ippan-dai/2026/senmon-kenchiku/q23.webp"
+  ],
+  "evidence": [
+    {
+      "claim": "長柱の支持条件の比較。全て同じ材質・断面形状・長さ",
+      "source": "https://www.jinji.go.jp/content/000018480.pdf#page=22"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "table",
+      "title": "柱の支え方と有効座屈長さ",
+      "rows": [
+        [
+          "C：両端固定",
+          "柱の 0.5 倍"
+        ],
+        [
+          "B：片端固定・片端ピン",
+          "柱の約 0.7 倍"
+        ],
+        [
+          "A：両端ピン",
+          "柱と同じ長さ"
+        ],
+        [
+          "D：片端固定・片端自由",
+          "柱の 2 倍"
+        ]
+      ],
+      "caption": "有効座屈長さが短いほど座屈しにくい"
     }
   ]
 }
