@@ -1,0 +1,379 @@
+{
+  "question_id": "kogai-12-2024-annual-kogai-noise-technology-q29",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R06_12.pdf#page=15",
+    "answer_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR06.pdf",
+    "law_reference_date": "2024-04-01",
+    "paper_archive_url": "https://web.archive.org/web/20250214040752/https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R06_12.pdf#page=15",
+    "answer_archive_url": "https://web.archive.org/web/20241108075658/https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR06.pdf"
+  },
+  "original": {
+    "prompt": "工場内の施設から発生する定常振動の対策を行った。対策の前後で工場敷地境界線上における鉛直振動を測定し、下表のオクターブバンド分析の結果を得た。対策後の振動レベルは、対策前に比べて約何dB 小さくなったか。\n\n| 中心周波数（Hz） | 対策前の加速度レベル（dB） | 対策後（dB） |\n| ---: | ---: | ---: |\n| 1 | 32 | 29 |\n| 2 | 47 | 44 |\n| 4 | 35 | 27 |\n| 8 | 67 | 60 |\n| 16 | 67 | 63 |\n| 31.5 | 42 | 43 |\n| 63 | 55 | 45 |",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "2"
+      },
+      {
+        "label_official": "2",
+        "text": "4"
+      },
+      {
+        "label_official": "3",
+        "text": "6"
+      },
+      {
+        "label_official": "4",
+        "text": "8"
+      },
+      {
+        "label_official": "5",
+        "text": "10"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "対策後の振動レベルは、対策前に比べて約何dB 小さくなったか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q29.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問29。オクターブバンドの振動レベル合成。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q29.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "工場内の施設から発生する定常振動の対策を行った。対策の前後で工場敷地境界線上における鉛直振動を測定し、条件の表のオクターブバンド分析の結果を得た。対策後の振動レベルは、対策前に比べて約何デシベル小さくなったか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q29.03",
+      "role": "condition",
+      "source_ref": "table-1",
+      "say": "中心周波数、ヘルツが対策前の加速度レベル、デシベル。1は32。2は47。4は35。8は67。16は67。31.5は42。63は55。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q29.04",
+      "role": "condition",
+      "source_ref": "table-1",
+      "say": "中心周波数、ヘルツが対策後、デシベル。1は29。2は44。4は27。8は60。16は63。31.5は43。63は45。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q29.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。2デシベル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q29.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。4デシベル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q29.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。6デシベル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q29.08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。8デシベル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q29.09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。10デシベル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q29.10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "対策後の振動レベルは、対策前に比べて約何デシベル小さくなったか。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q29.11",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は3番。6デシベル。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q29.12",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "オクターブは、高い方の周波数が低い方の2倍になる間隔です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q29.13",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、1は対策前の加速度レベル、デシベル、32、割る、対策後、デシベル、29。2は対策前の加速度レベル、デシベル、47、割る、対策後、デシベル、44。4は対策前の加速度レベル、デシベル、35、割る、対策後、デシベル、27。8は対策前の加速度レベル、デシベル、67、割る、対策後、デシベル、60。16は対策前の加速度レベル、デシベル、67、割る、対策後、デシベル、63。31.5は対策前の加速度レベル、デシベル、42、割る、対策後、デシベル、43。63は対策前の加速度レベル、デシベル、55、割る、対策後、デシベル、45。",
+      "transform_codes": [
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q29.14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、6デシベル、という内容でした。各帯域に鉛直振動感覚補正を加え、エネルギー和を対策前後で求める。それぞれ約67デシベルと61デシベルなので、差は約6デシベルです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q29.15",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "それぞれ約67デシベルと61デシベルなので、差は約6デシベルです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "2",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q29.14"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "4",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q29.14"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "6",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q29.14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "8",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q29.14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "10",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q29.14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "dB",
+      "meaning": "デシベル",
+      "reading": "デシベル"
+    },
+    {
+      "literal": "/",
+      "meaning": "割る",
+      "reading": "割る"
+    },
+    {
+      "literal": "67 dB",
+      "meaning": "67デシベル",
+      "reading": "67デシベル"
+    },
+    {
+      "literal": "61 dB",
+      "meaning": "61デシベル",
+      "reading": "61デシベル"
+    },
+    {
+      "literal": "6 dB",
+      "meaning": "6デシベル",
+      "reading": "6デシベル"
+    }
+  ],
+  "figures": [
+    {
+      "id": "table-1",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ],
+  "pinned_numbers": [
+    [
+      "1",
+      "対策前の加速度レベル（dB） 32 / 対策後（dB） 29"
+    ],
+    [
+      "2",
+      "対策前の加速度レベル（dB） 47 / 対策後（dB） 44"
+    ],
+    [
+      "4",
+      "対策前の加速度レベル（dB） 35 / 対策後（dB） 27"
+    ],
+    [
+      "8",
+      "対策前の加速度レベル（dB） 67 / 対策後（dB） 60"
+    ],
+    [
+      "16",
+      "対策前の加速度レベル（dB） 67 / 対策後（dB） 63"
+    ],
+    [
+      "31.5",
+      "対策前の加速度レベル（dB） 42 / 対策後（dB） 43"
+    ],
+    [
+      "63",
+      "対策前の加速度レベル（dB） 55 / 対策後（dB） 45"
+    ]
+  ],
+  "visuals": [
+    {
+      "after_segment": "q29.14",
+      "kind": "calc",
+      "title": "オクターブバンドの振動レベル合成",
+      "rows": [
+        [
+          "条件",
+          "対策前の加速度レベル（dB） 32 / 対策後（dB） 29 / 対策前の加速度レベル（dB） 47 / 対策後（dB） 44 / 対策前の加速度レベル（dB） 35 / 対策後（dB） 27 / 対策前の加速度レベル（dB） 67 / 対策後（dB） 60"
+        ],
+        [
+          "計算 1",
+          "それぞれ約67 dBと61 dBなので、差は約6 dBである"
+        ]
+      ],
+      "progressive": false,
+      "caption": "それぞれ約67 dBと61 dBなので、差は約6 dBである",
+      "pinned_numbers": [
+        [
+          "1",
+          "対策前の加速度レベル（dB） 32 / 対策後（dB） 29"
+        ],
+        [
+          "2",
+          "対策前の加速度レベル（dB） 47 / 対策後（dB） 44"
+        ],
+        [
+          "4",
+          "対策前の加速度レベル（dB） 35 / 対策後（dB） 27"
+        ],
+        [
+          "8",
+          "対策前の加速度レベル（dB） 67 / 対策後（dB） 60"
+        ],
+        [
+          "16",
+          "対策前の加速度レベル（dB） 67 / 対策後（dB） 63"
+        ],
+        [
+          "31.5",
+          "対策前の加速度レベル（dB） 42 / 対策後（dB） 43"
+        ],
+        [
+          "63",
+          "対策前の加速度レベル（dB） 55 / 対策後（dB） 45"
+        ]
+      ]
+    }
+  ]
+}

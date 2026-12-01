@@ -1,0 +1,941 @@
+{
+  "question_id": "kogai-12-2022-annual-kogai-noise-technology-q10",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R04_12.pdf#page=8",
+    "answer_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR04.pdf",
+    "law_reference_date": "2022-04-01",
+    "paper_archive_url": "https://web.archive.org/web/20221218020317/https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R04_12.pdf#page=8",
+    "answer_archive_url": "https://web.archive.org/web/20240724172205/https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR04.pdf"
+  },
+  "original": {
+    "prompt": "下表は、1/3 オクターブバンド音圧レベルのデータからオクターブバンド音圧レベルを計算して求めたものである。表内のア～エの空欄の中に入る数値の組合せとして、正しいものはどれか。\n\n| 1/3オクターブ中心周波数（Hz） | 音圧レベル（dB） | オクターブ中心周波数（Hz） | 音圧レベル（dB） |\n| ---: | ---: | ---: | ---: |\n| 50 | 63 |  |  |\n| 63 | 58 | 63 | ア |\n| 80 | 70 |  |  |\n| 100 | 66 |  |  |\n| 125 | 60 | 125 | 67 |\n| イ | 57 |  |  |\n| 200 | 58 |  |  |\n| 250 | 60 | 250 | 63 |\n| 315 | 57 |  |  |\n| 400 | 53 |  |  |\n| 500 | 50 | 500 | 60 |\n| 630 | 58 |  |  |\n| 800 | 75 |  |  |\n| 1000 | ウ | 1000 | 78 |\n| 1250 | 68 |  |  |\n| 1600 | 59 |  |  |\n| 2000 | 57 | 2000 | 62 |\n| 2500 | 52 |  |  |\n| エ | 60 |  |  |\n| 4000 | 63 | 4000 | 66 |\n| 5000 | 61 |  |  |\n| 6300 | 58 |  |  |\n| 8000 | 60 | 8000 | 63 |\n| 10000 | 57 |  |  |\n\nア — イ — ウ — エ",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "71 — 160 — 74 — 3150"
+      },
+      {
+        "label_official": "2",
+        "text": "74 — 160 — 71 — 3150"
+      },
+      {
+        "label_official": "3",
+        "text": "74 — 180 — 78 — 2950"
+      },
+      {
+        "label_official": "4",
+        "text": "71 — 160 — 74 — 3105"
+      },
+      {
+        "label_official": "5",
+        "text": "68 — 180 — 78 — 3510"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "オクターブ合成について、正しいものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q10.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。オクターブ合成。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "条件の表は、3分の1オクターブバンド音圧レベルのデータからオクターブバンド音圧レベルを計算して求めたものである。表内のアからエの空欄の中に入る数値の組合せとして、正しいものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.03",
+      "role": "condition",
+      "source_ref": "table-1",
+      "say": "3分の1オクターブ中心周波数、ヘルツは50。音圧レベル、デシベルは63。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.04",
+      "role": "condition",
+      "source_ref": "table-1",
+      "say": "3分の1オクターブ中心周波数、ヘルツは63。音圧レベル、デシベルは58。オクターブ中心周波数、ヘルツは63。音圧レベル、デシベルは空欄ア。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.05",
+      "role": "condition",
+      "source_ref": "table-1",
+      "say": "3分の1オクターブ中心周波数、ヘルツは80。音圧レベル、デシベルは70。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.06",
+      "role": "condition",
+      "source_ref": "table-1",
+      "say": "3分の1オクターブ中心周波数、ヘルツは100。音圧レベル、デシベルは66。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.07",
+      "role": "condition",
+      "source_ref": "table-1",
+      "say": "3分の1オクターブ中心周波数、ヘルツは125。音圧レベル、デシベルは60。オクターブ中心周波数、ヘルツは125。音圧レベル、デシベルは67。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.08",
+      "role": "condition",
+      "source_ref": "table-1",
+      "say": "3分の1オクターブ中心周波数、ヘルツは空欄イ。音圧レベル、デシベルは57。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.09",
+      "role": "condition",
+      "source_ref": "table-1",
+      "say": "3分の1オクターブ中心周波数、ヘルツは200。音圧レベル、デシベルは58。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.10",
+      "role": "condition",
+      "source_ref": "table-1",
+      "say": "3分の1オクターブ中心周波数、ヘルツは250。音圧レベル、デシベルは60。オクターブ中心周波数、ヘルツは250。音圧レベル、デシベルは63。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.11",
+      "role": "condition",
+      "source_ref": "table-1",
+      "say": "3分の1オクターブ中心周波数、ヘルツは315。音圧レベル、デシベルは57。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.12",
+      "role": "condition",
+      "source_ref": "table-1",
+      "say": "3分の1オクターブ中心周波数、ヘルツは400。音圧レベル、デシベルは53。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.13",
+      "role": "condition",
+      "source_ref": "table-1",
+      "say": "3分の1オクターブ中心周波数、ヘルツは500。音圧レベル、デシベルは50。オクターブ中心周波数、ヘルツは500。音圧レベル、デシベルは60。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.14",
+      "role": "condition",
+      "source_ref": "table-1",
+      "say": "3分の1オクターブ中心周波数、ヘルツは630。音圧レベル、デシベルは58。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.15",
+      "role": "condition",
+      "source_ref": "table-1",
+      "say": "3分の1オクターブ中心周波数、ヘルツは800。音圧レベル、デシベルは75。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.16",
+      "role": "condition",
+      "source_ref": "table-1",
+      "say": "3分の1オクターブ中心周波数、ヘルツは1000。音圧レベル、デシベルは空欄ウ。オクターブ中心周波数、ヘルツは1000。音圧レベル、デシベルは78。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.17",
+      "role": "condition",
+      "source_ref": "table-1",
+      "say": "3分の1オクターブ中心周波数、ヘルツは1250。音圧レベル、デシベルは68。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.18",
+      "role": "condition",
+      "source_ref": "table-1",
+      "say": "3分の1オクターブ中心周波数、ヘルツは1600。音圧レベル、デシベルは59。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.19",
+      "role": "condition",
+      "source_ref": "table-1",
+      "say": "3分の1オクターブ中心周波数、ヘルツは2000。音圧レベル、デシベルは57。オクターブ中心周波数、ヘルツは2000。音圧レベル、デシベルは62。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.20",
+      "role": "condition",
+      "source_ref": "table-1",
+      "say": "3分の1オクターブ中心周波数、ヘルツは2500。音圧レベル、デシベルは52。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.21",
+      "role": "condition",
+      "source_ref": "table-1",
+      "say": "3分の1オクターブ中心周波数、ヘルツは空欄エ。音圧レベル、デシベルは60。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.22",
+      "role": "condition",
+      "source_ref": "table-1",
+      "say": "3分の1オクターブ中心周波数、ヘルツは4000。音圧レベル、デシベルは63。オクターブ中心周波数、ヘルツは4000。音圧レベル、デシベルは66。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.23",
+      "role": "condition",
+      "source_ref": "table-1",
+      "say": "3分の1オクターブ中心周波数、ヘルツは5000。音圧レベル、デシベルは61。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.24",
+      "role": "condition",
+      "source_ref": "table-1",
+      "say": "3分の1オクターブ中心周波数、ヘルツは6300。音圧レベル、デシベルは58。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.25",
+      "role": "condition",
+      "source_ref": "table-1",
+      "say": "3分の1オクターブ中心周波数、ヘルツは8000。音圧レベル、デシベルは60。オクターブ中心周波数、ヘルツは8000。音圧レベル、デシベルは63。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.26",
+      "role": "condition",
+      "source_ref": "table-1",
+      "say": "3分の1オクターブ中心周波数、ヘルツは10000。音圧レベル、デシベルは57。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.27",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "ア、イ、ウ、エ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.28",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。アは、71。イは、160。ウは、74。エは、3150。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q10.29",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。アは、74。イは、160。ウは、71。エは、3150。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q10.30",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。アは、74。イは、180。ウは、78。エは、2950。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q10.31",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。アは、71。イは、160。ウは、74。エは、3105。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q10.32",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。アは、68。イは、180。ウは、78。エは、3510。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q10.33",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "オクターブ合成について、正しいものはどれか。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.34",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は1番。アは、71。イは、160。ウは、74。エは、3150。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q10.35",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "オクターブは、高い方の周波数が低い方の2倍になる間隔です。音圧レベルは、音で生じる空気の圧力変化を、デシベルで表した値です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.36",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、50は音圧レベル、デシベル、63。63は音圧レベル、デシベル、58、割る、オクターブ中心周波数、ヘルツ、63、割る、音圧レベル、デシベル、ア。80は音圧レベル、デシベル、70。100は音圧レベル、デシベル、66。125は音圧レベル、デシベル、60、割る、オクターブ中心周波数、ヘルツ、125、割る、音圧レベル、デシベル、67。イは音圧レベル、デシベル、57。200は音圧レベル、デシベル、58。250は音圧レベル、デシベル、60、割る、オクターブ中心周波数、ヘルツ、250、割る、音圧レベル、デシベル、63。",
+      "transform_codes": [
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.37",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、アは、71。イは、160。ウは、74。エは、3150、という内容でした。50、63、80ヘルツをパワー合成すると約71デシベルとなります。125ヘルツ帯の上側は160ヘルツ、1000ヘルツの成分は約74デシベル、4000ヘルツ帯の下側は3150ヘルツとなります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q10.38",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、アは、74。イは、160。ウは、71。エは、3150、という内容でした。アとウの計算値が逆で、ウは78デシベルの合計から800ヘルツと1250ヘルツの成分をパワーで差し引いた約74デシベルです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q10.39",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、アは、74。イは、180。ウは、78。エは、2950、という内容でした。125ヘルツ帯の上側は180ヘルツではなく160ヘルツで、4000ヘルツ帯の下側は3150ヘルツです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q10.40",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、アは、71。イは、160。ウは、74。エは、3105、という内容でした。エには4000ヘルツの下側に隣接する標準の3分の1オクターブバンド中心周波数3150ヘルツが入る。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q10.41",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、アは、68。イは、180。ウは、78。エは、3510、という内容でした。63ヘルツ帯には70デシベルの成分があるため合計は68デシベルより大きく、4000ヘルツ帯の下側は3510ヘルツではない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q10.42",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "125ヘルツ帯の上側は160ヘルツ、1000ヘルツの成分は約74デシベル、4000ヘルツ帯の下側は3150ヘルツとなります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "71 — 160 — 74 — 3150",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q10.37"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "74 — 160 — 71 — 3150",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q10.38"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "74 — 180 — 78 — 2950",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q10.39"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "71 — 160 — 74 — 3105",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q10.40"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "68 — 180 — 78 — 3510",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q10.41"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1/3",
+      "meaning": "3分の1",
+      "reading": "3分の1"
+    },
+    {
+      "literal": "dB",
+      "meaning": "デシベル",
+      "reading": "デシベル"
+    },
+    {
+      "literal": "Hz",
+      "meaning": "ヘルツ",
+      "reading": "ヘルツ"
+    },
+    {
+      "literal": "/",
+      "meaning": "割る",
+      "reading": "割る"
+    },
+    {
+      "literal": "80 Hz",
+      "meaning": "80ヘルツ",
+      "reading": "80ヘルツ"
+    },
+    {
+      "literal": "71 dB",
+      "meaning": "71デシベル",
+      "reading": "71デシベル"
+    },
+    {
+      "literal": "125 Hz",
+      "meaning": "125ヘルツ",
+      "reading": "125ヘルツ"
+    },
+    {
+      "literal": "160 Hz",
+      "meaning": "160ヘルツ",
+      "reading": "160ヘルツ"
+    },
+    {
+      "literal": "1000 Hz",
+      "meaning": "1000ヘルツ",
+      "reading": "1000ヘルツ"
+    },
+    {
+      "literal": "74 dB",
+      "meaning": "74デシベル",
+      "reading": "74デシベル"
+    },
+    {
+      "literal": "4000 Hz",
+      "meaning": "4000ヘルツ",
+      "reading": "4000ヘルツ"
+    },
+    {
+      "literal": "3150 Hz",
+      "meaning": "3150ヘルツ",
+      "reading": "3150ヘルツ"
+    },
+    {
+      "literal": "78 dB",
+      "meaning": "78デシベル",
+      "reading": "78デシベル"
+    },
+    {
+      "literal": "800 Hz",
+      "meaning": "800ヘルツ",
+      "reading": "800ヘルツ"
+    },
+    {
+      "literal": "1250 Hz",
+      "meaning": "1250ヘルツ",
+      "reading": "1250ヘルツ"
+    },
+    {
+      "literal": "180 Hz",
+      "meaning": "180ヘルツ",
+      "reading": "180ヘルツ"
+    },
+    {
+      "literal": "63 Hz",
+      "meaning": "63ヘルツ",
+      "reading": "63ヘルツ"
+    },
+    {
+      "literal": "70 dB",
+      "meaning": "70デシベル",
+      "reading": "70デシベル"
+    },
+    {
+      "literal": "68 dB",
+      "meaning": "68デシベル",
+      "reading": "68デシベル"
+    },
+    {
+      "literal": "3510 Hz",
+      "meaning": "3510ヘルツ",
+      "reading": "3510ヘルツ"
+    }
+  ],
+  "figures": [
+    {
+      "id": "table-1",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ],
+  "pinned_numbers": [
+    [
+      "50",
+      "音圧レベル（dB） 63"
+    ],
+    [
+      "63",
+      "音圧レベル（dB） 58 / オクターブ中心周波数（Hz） 63 / 音圧レベル（dB） ア"
+    ],
+    [
+      "80",
+      "音圧レベル（dB） 70"
+    ],
+    [
+      "100",
+      "音圧レベル（dB） 66"
+    ],
+    [
+      "125",
+      "音圧レベル（dB） 60 / オクターブ中心周波数（Hz） 125 / 音圧レベル（dB） 67"
+    ],
+    [
+      "イ",
+      "音圧レベル（dB） 57"
+    ],
+    [
+      "200",
+      "音圧レベル（dB） 58"
+    ],
+    [
+      "250",
+      "音圧レベル（dB） 60 / オクターブ中心周波数（Hz） 250 / 音圧レベル（dB） 63"
+    ],
+    [
+      "315",
+      "音圧レベル（dB） 57"
+    ],
+    [
+      "400",
+      "音圧レベル（dB） 53"
+    ],
+    [
+      "500",
+      "音圧レベル（dB） 50 / オクターブ中心周波数（Hz） 500 / 音圧レベル（dB） 60"
+    ],
+    [
+      "630",
+      "音圧レベル（dB） 58"
+    ],
+    [
+      "800",
+      "音圧レベル（dB） 75"
+    ],
+    [
+      "1000",
+      "音圧レベル（dB） ウ / オクターブ中心周波数（Hz） 1000 / 音圧レベル（dB） 78"
+    ],
+    [
+      "1250",
+      "音圧レベル（dB） 68"
+    ],
+    [
+      "1600",
+      "音圧レベル（dB） 59"
+    ],
+    [
+      "2000",
+      "音圧レベル（dB） 57 / オクターブ中心周波数（Hz） 2000 / 音圧レベル（dB） 62"
+    ],
+    [
+      "2500",
+      "音圧レベル（dB） 52"
+    ],
+    [
+      "エ",
+      "音圧レベル（dB） 60"
+    ],
+    [
+      "4000",
+      "音圧レベル（dB） 63 / オクターブ中心周波数（Hz） 4000 / 音圧レベル（dB） 66"
+    ],
+    [
+      "5000",
+      "音圧レベル（dB） 61"
+    ],
+    [
+      "6300",
+      "音圧レベル（dB） 58"
+    ],
+    [
+      "8000",
+      "音圧レベル（dB） 60 / オクターブ中心周波数（Hz） 8000 / 音圧レベル（dB） 63"
+    ],
+    [
+      "10000",
+      "音圧レベル（dB） 57"
+    ]
+  ],
+  "visuals": [
+    {
+      "after_segment": "q10.37",
+      "kind": "calc",
+      "title": "オクターブ合成",
+      "rows": [
+        [
+          "条件",
+          "音圧レベル（dB） 63 / 音圧レベル（dB） 58 / オクターブ中心周波数（Hz） 63 / 音圧レベル（dB） ア / 音圧レベル（dB） 70 / 音圧レベル（dB） 66"
+        ],
+        [
+          "計算 1",
+          "50、63、80 Hzをパワー合成すると約71 dBとなる"
+        ],
+        [
+          "計算 2",
+          "125 Hz帯の上側は160 Hz、1000 Hzの成分は約74 dB、4000 Hz帯の下側は3150 Hzとなる"
+        ]
+      ],
+      "progressive": true,
+      "caption": "125 Hz帯の上側は160 Hz",
+      "pinned_numbers": [
+        [
+          "50",
+          "音圧レベル（dB） 63"
+        ],
+        [
+          "63",
+          "音圧レベル（dB） 58 / オクターブ中心周波数（Hz） 63 / 音圧レベル（dB） ア"
+        ],
+        [
+          "80",
+          "音圧レベル（dB） 70"
+        ],
+        [
+          "100",
+          "音圧レベル（dB） 66"
+        ],
+        [
+          "125",
+          "音圧レベル（dB） 60 / オクターブ中心周波数（Hz） 125 / 音圧レベル（dB） 67"
+        ],
+        [
+          "イ",
+          "音圧レベル（dB） 57"
+        ],
+        [
+          "200",
+          "音圧レベル（dB） 58"
+        ],
+        [
+          "250",
+          "音圧レベル（dB） 60 / オクターブ中心周波数（Hz） 250 / 音圧レベル（dB） 63"
+        ],
+        [
+          "315",
+          "音圧レベル（dB） 57"
+        ],
+        [
+          "400",
+          "音圧レベル（dB） 53"
+        ],
+        [
+          "500",
+          "音圧レベル（dB） 50 / オクターブ中心周波数（Hz） 500 / 音圧レベル（dB） 60"
+        ],
+        [
+          "630",
+          "音圧レベル（dB） 58"
+        ],
+        [
+          "800",
+          "音圧レベル（dB） 75"
+        ],
+        [
+          "1000",
+          "音圧レベル（dB） ウ / オクターブ中心周波数（Hz） 1000 / 音圧レベル（dB） 78"
+        ],
+        [
+          "1250",
+          "音圧レベル（dB） 68"
+        ],
+        [
+          "1600",
+          "音圧レベル（dB） 59"
+        ],
+        [
+          "2000",
+          "音圧レベル（dB） 57 / オクターブ中心周波数（Hz） 2000 / 音圧レベル（dB） 62"
+        ],
+        [
+          "2500",
+          "音圧レベル（dB） 52"
+        ],
+        [
+          "エ",
+          "音圧レベル（dB） 60"
+        ],
+        [
+          "4000",
+          "音圧レベル（dB） 63 / オクターブ中心周波数（Hz） 4000 / 音圧レベル（dB） 66"
+        ],
+        [
+          "5000",
+          "音圧レベル（dB） 61"
+        ],
+        [
+          "6300",
+          "音圧レベル（dB） 58"
+        ],
+        [
+          "8000",
+          "音圧レベル（dB） 60 / オクターブ中心周波数（Hz） 8000 / 音圧レベル（dB） 63"
+        ],
+        [
+          "10000",
+          "音圧レベル（dB） 57"
+        ]
+      ]
+    }
+  ]
+}
