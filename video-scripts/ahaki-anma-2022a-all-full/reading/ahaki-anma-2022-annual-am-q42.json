@@ -1,0 +1,259 @@
+{
+  "question_id": "ahaki-anma-2022-annual-am-q42",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://ahaki.or.jp/wordpress/wp-content/uploads/mondai_30_anma_am.pdf#page=11",
+    "answer_url": "https://ahaki.or.jp/examination/data/seito_30_a.html"
+  },
+  "original": {
+    "prompt": "貧血で正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "徐脈となる。"
+      },
+      {
+        "label_official": "2",
+        "text": "眼球結膜が充血する。"
+      },
+      {
+        "label_official": "3",
+        "text": "鉄欠乏は原因の一つである。"
+      },
+      {
+        "label_official": "4",
+        "text": "血液データの赤血球数で診断される。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "貧血で正しいのはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q42.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問42。貧血。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q42.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "貧血で正しいのはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q42.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、徐脈となる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q42.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、眼球結膜が充血する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q42.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、鉄欠乏は原因の一つである。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q42.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、血液データの赤血球数で診断される。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q42.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "貧血で正しいのはどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q42.c08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番です。3番は、鉄欠乏は原因の一つである。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q42.c09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、鉄欠乏は原因の一つであるという内容でした。鉄が不足するとヘモグロビンを十分に合成できず、鉄欠乏性貧血が起こる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q42.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、徐脈となるという内容でした。酸素運搬が低下すると、これを補うために心拍が速くなることがあります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q42.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、眼球結膜が充血するという内容でした。眼瞼結膜では充血よりも蒼白が手掛かりになります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q42.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、血液データの赤血球数で診断されるという内容でした。貧血の判定にはヘモグロビン濃度を用いる。赤血球数だけでは判断できない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q42.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "鉄が不足するとヘモグロビンを十分に合成できず、鉄欠乏性貧血が起こる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "徐脈となる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q42.c10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "眼球結膜が充血する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q42.c11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "鉄欠乏は原因の一つである。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q42.c09"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "血液データの赤血球数で診断される。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q42.c12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q42.c09",
+        "q42.c10",
+        "q42.c11",
+        "q42.c12"
+      ],
+      "kind": "compare",
+      "title": "貧血",
+      "rows": [
+        [
+          "3番",
+          "鉄が不足するとヘモグロビンを十分に合成できず、鉄欠乏性貧血が起こる"
+        ],
+        [
+          "1番",
+          "酸素運搬が低下すると、これを補うために心拍が速くなることがあります"
+        ],
+        [
+          "2番",
+          "眼瞼結膜では充血よりも蒼白が手掛かりになります"
+        ],
+        [
+          "4番",
+          "貧血の判定にはヘモグロビン濃度を用いる"
+        ]
+      ],
+      "active": {
+        "q42.c09": 0,
+        "q42.c10": 1,
+        "q42.c11": 2,
+        "q42.c12": 3
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "貧血",
+      "source": "https://www.mhlw.go.jp/general/sikaku/successlist/2022/siken13_14_15/dl/seitou_amashi.pdf"
+    }
+  ]
+}
