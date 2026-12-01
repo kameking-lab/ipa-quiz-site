@@ -1,0 +1,231 @@
+{
+  "question_id": "fp2-202409-gakka-q33",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jafp.or.jp/exam/mohan/files/g2_202409_q.pdf",
+    "answer_url": "https://www.jafp.or.jp/exam/mohan/files/g2_202409_a.pdf",
+    "law_reference_date": "2024-04-01"
+  },
+  "original": {
+    "prompt": "Aさんの2024年分の所得の金額が以下のとおりであった場合の所得税における総所得金額として、最も適切なものはどれか。なお、▲が付された所得の金額は、その所得に損失が発生していることを意味するものとする。\n給与所得の金額 600万円不動産所得の金額 ▲50万円(土地等の取得に要した負債の利子の額はない)譲渡所得の金額 ▲180万円(ゴルフ会員権の譲渡により生じた損失)",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "370万円"
+      },
+      {
+        "label_official": "2",
+        "text": "420万円"
+      },
+      {
+        "label_official": "3",
+        "text": "550万円"
+      },
+      {
+        "label_official": "4",
+        "text": "600万円"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "Aさんの2024年分の所得の金額が以下のとおりであった場合の所得税における総所得金額として、最も適切なものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q33.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問33。タックスプランニング。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q33.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーさんの2024年分の所得の金額が以下のとおりであった場合の所得税における総所得金額として、最も適切なものはどれか。なお、マイナスが付された所得の金額は、その所得に損失が発生していることを意味するものとする。給与所得の金額600万円不動産所得の金額マイナス50万円、土地等の取得に要した負債の利子の額はない、譲渡所得の金額マイナス180万円、ゴルフ会員権の譲渡により生じた損失。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q33.choice1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、370万円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q33.choice2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、420万円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q33.choice3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、550万円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q33.choice4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、600万円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q33.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エーさんの2024年分の所得の金額が以下のとおりであった場合の所得税における総所得金額として、最も適切なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q33.reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。550万円です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q33.reason3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、550万円、という内容でした。条件を確認します。600万円、50万円、2024年、180万円。不動産所得の損失50万円は、土地等の取得に要した負債の利子がないため全額を給与所得と損益通算できます。ゴルフ会員権の譲渡損失は生活に通常必要でない資産の損失なので通算できない。総所得金額は600万円引く50万円イコール550万円となります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q33.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "求める値は550万円です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "370万円",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q33.reason3"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "420万円",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q33.reason3"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "550万円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q33.reason3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "600万円",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q33.reason3"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "▲",
+      "meaning": "資料の表記",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "A",
+      "meaning": "アルファベット表記",
+      "reading": "エー"
+    },
+    {
+      "literal": "－",
+      "meaning": "資料の表記",
+      "reading": "引く"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q33.reason3",
+      "kind": "calc",
+      "title": "タックスプランニング",
+      "rows": [
+        [
+          "1段階目",
+          "総所得金額は600万円－50万円＝550万円となります"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "設問の数値",
+          "600万円"
+        ],
+        [
+          "設問の数値",
+          "50万円"
+        ],
+        [
+          "設問の数値",
+          "2024年"
+        ],
+        [
+          "設問の数値",
+          "180万円"
+        ]
+      ],
+      "progressive": true
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正しい。",
+      "source": "https://laws.e-gov.go.jp/law/340AC0000000033?occasion_date=20240401"
+    }
+  ]
+}
