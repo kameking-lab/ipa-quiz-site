@@ -78,7 +78,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "正解はばつです。電気めっきでは、陽極が酸化、陰極が還元です。",
       "transform_codes": [
         "label"
       ],
@@ -88,7 +88,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "反応の対応が逆です。陽極では電子を失う酸化反応、陰極では電子を受け取る還元反応が起こり、めっき金属は陰極側に析出します。",
+      "say": "陽極で還元し、陰極で酸化するという記述は、組み合わせが逆です。酸化は電子を失う変化です。還元は電子を受け取る変化です。品物のある陰極では、金属のイオンが電子を受け取り、金属になって表面に付きます。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -96,7 +96,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "陽極では電子を失う酸化反応、陰極では電子を受け取る還元反応が起こり、めっき金属は陰極側に析出します。",
+      "say": "電気めっきの品物は、還元が起きて金属が付く陰極に置きます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -106,17 +106,17 @@
   "explanations": [
     {
       "choice_label": "○",
-      "verdict": "correct",
-      "judgement_span": "電気めっきでは、陽極で還元反応が、陰極で酸化反応が起こる",
-      "error_span": null,
+      "verdict": "incorrect",
+      "judgement_span": "陽極で還元反応が、陰極で酸化反応",
+      "error_span": "陽極で還元反応が、陰極で酸化反応",
       "reason_mode": "omitted_trivial",
       "covered_by": "s07"
     },
     {
       "choice_label": "×",
-      "verdict": "incorrect",
-      "judgement_span": "電気めっきでは、陽極で還元反応が、陰極で酸化反応が起こる",
-      "error_span": "電気めっきでは、陽極で還元反応が、陰極で酸化反応が起こる",
+      "verdict": "correct",
+      "judgement_span": "陽極で還元反応が、陰極で酸化反応",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s07"
     }
@@ -131,6 +131,23 @@
       "literal": "×",
       "meaning": "真偽を示す印",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "compare",
+      "title": "両極での電子の動き",
+      "rows": [
+        [
+          "陽極",
+          "電子を失う酸化"
+        ],
+        [
+          "陰極",
+          "電子を受け取る還元"
+        ]
+      ]
     }
   ]
 }

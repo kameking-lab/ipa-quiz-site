@@ -79,7 +79,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "正解はばつです。酸洗いの液に、抑制剤を加える場合があります。",
       "transform_codes": [
         "label"
       ],
@@ -89,7 +89,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "酸洗いでは素地金属が過度に溶けるのを抑えるため、インヒビターを添加する場合があります。添加することはない、とする断定が誤りです。",
+      "say": "亜鉛めっきの前に抑制剤を加えることはない、という記述です。酸洗いは、酸の液で金属の表面に付いたさびなどを落とす処理です。酸が下の金属まで溶かしすぎることがあります。インヒビターと呼ばれる抑制剤を加え、下の金属が溶けすぎるのを抑える場合があります。",
       "transform_codes": [
         "format"
       ],
@@ -99,7 +99,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "酸洗いでは素地金属が過度に溶けるのを抑えるため、インヒビターを添加する場合があります。",
+      "say": "酸洗いでは、さびを落としつつ下地を守るため、抑制剤を使う場合があります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -109,17 +109,17 @@
   "explanations": [
     {
       "choice_label": "○",
-      "verdict": "correct",
-      "judgement_span": "亜鉛めっきの前処理において、酸洗液にインヒビター（抑制剤）を添加することはない",
-      "error_span": null,
+      "verdict": "incorrect",
+      "judgement_span": "添加することはない",
+      "error_span": "添加することはない",
       "reason_mode": "omitted_trivial",
       "covered_by": "s07"
     },
     {
       "choice_label": "×",
-      "verdict": "incorrect",
-      "judgement_span": "亜鉛めっきの前処理において、酸洗液にインヒビター（抑制剤）を添加することはない",
-      "error_span": "亜鉛めっきの前処理において、酸洗液にインヒビター（抑制剤）を添加することはない",
+      "verdict": "correct",
+      "judgement_span": "添加することはない",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s07"
     }
@@ -134,6 +134,23 @@
       "literal": "×",
       "meaning": "真偽を示す印",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "compare",
+      "title": "酸洗いでの抑制剤",
+      "rows": [
+        [
+          "酸洗い",
+          "表面のさびなどを落とす"
+        ],
+        [
+          "抑制剤",
+          "下地が溶けすぎるのを抑える"
+        ]
+      ]
     }
   ]
 }

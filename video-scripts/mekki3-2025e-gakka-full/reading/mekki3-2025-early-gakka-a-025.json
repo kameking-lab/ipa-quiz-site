@@ -78,7 +78,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "正解はばつです。比重だけでは、めっき液の各成分の量は分かりません。",
       "transform_codes": [
         "label"
       ],
@@ -88,7 +88,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "比重は溶液全体の濃度変化の目安ですが、複数成分を含むめっき液の各成分濃度をそれだけで判別できません。浴の管理には成分ごとの分析が必要です。",
+      "say": "比重から硫酸銅めっき液の組成が分かる、という記述です。比重は、同じ体積の水などと比べた重さの目安です。組成は、どの成分がどれだけ入っているかです。複数の成分が変わると、同じ比重になる場合もあります。成分を知るにはそれぞれを分析します。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -96,7 +96,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "浴の管理には成分ごとの分析が必要です。",
+      "say": "比重は液全体の目安で、組成を調べるには成分ごとの分析が要ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -106,17 +106,17 @@
   "explanations": [
     {
       "choice_label": "○",
-      "verdict": "correct",
-      "judgement_span": "硫酸銅めっき液は、比重を測ることによってめっき液の組成が分かる",
-      "error_span": null,
+      "verdict": "incorrect",
+      "judgement_span": "比重を測ることによってめっき液の組成が分かる",
+      "error_span": "比重を測ることによってめっき液の組成が分かる",
       "reason_mode": "omitted_trivial",
       "covered_by": "s07"
     },
     {
       "choice_label": "×",
-      "verdict": "incorrect",
-      "judgement_span": "硫酸銅めっき液は、比重を測ることによってめっき液の組成が分かる",
-      "error_span": "硫酸銅めっき液は、比重を測ることによってめっき液の組成が分かる",
+      "verdict": "correct",
+      "judgement_span": "比重を測ることによってめっき液の組成が分かる",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s07"
     }
@@ -131,6 +131,23 @@
       "literal": "×",
       "meaning": "真偽を示す印",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "compare",
+      "title": "比重で分かること",
+      "rows": [
+        [
+          "比重",
+          "液全体の密度の目安"
+        ],
+        [
+          "成分の分析",
+          "各成分の量を調べる"
+        ]
+      ]
     }
   ]
 }

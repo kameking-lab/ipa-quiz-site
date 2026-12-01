@@ -78,7 +78,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "正解はばつです。六価クロムだけを規制するという記述は誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -88,7 +88,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "排水基準には六価クロム化合物のほか、クロム含有量の項目もあります。六価クロムだけが規制対象という記述は誤りです。",
+      "say": "この記述は、全クロムには排水基準がないとしています。六価クロム化合物の項目に加え、形の違いを問わずクロムの量をみる項目もあります。調べるときは、規制がどの形のクロムを対象にしているかを確認します。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -96,7 +96,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "六価クロムだけが規制対象という記述は誤りです。",
+      "say": "排水基準では、六価クロム化合物と、クロム含有量の項目をそれぞれ確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -106,17 +106,17 @@
   "explanations": [
     {
       "choice_label": "○",
-      "verdict": "correct",
-      "judgement_span": "めっき排水中のクロムの規制は、六価クロムのみが対象であり、全クロムは規制されていない",
-      "error_span": null,
+      "verdict": "incorrect",
+      "judgement_span": "全クロムは規制されていない",
+      "error_span": "全クロムは規制されていない",
       "reason_mode": "omitted_trivial",
       "covered_by": "s07"
     },
     {
       "choice_label": "×",
-      "verdict": "incorrect",
-      "judgement_span": "めっき排水中のクロムの規制は、六価クロムのみが対象であり、全クロムは規制されていない",
-      "error_span": "めっき排水中のクロムの規制は、六価クロムのみが対象であり、全クロムは規制されていない",
+      "verdict": "correct",
+      "judgement_span": "全クロムは規制されていない",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s07"
     }
@@ -131,6 +131,23 @@
       "literal": "×",
       "meaning": "真偽を示す印",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "compare",
+      "title": "クロムの排水基準",
+      "rows": [
+        [
+          "六価クロム化合物",
+          "特定の形を対象とする"
+        ],
+        [
+          "クロム含有量",
+          "クロム全体の量を対象とする"
+        ]
+      ]
     }
   ]
 }
