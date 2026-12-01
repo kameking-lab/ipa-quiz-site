@@ -1,0 +1,269 @@
+{
+  "question_id": "dekyo-charge-5-2024-round2-dekyo-analog2-q11",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2482/files2482674654dcefe8f.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2482/files248267465646c961f.pdf",
+    "official_question_label": "第二級アナログ通信 電気通信技術の基礎 第3問 (2)",
+    "attribution": "出典：日本データ通信協会 令和6年度第2回 工事担任者試験 第二級アナログ通信（問題・正答）。"
+  },
+  "original": {
+    "prompt": "16進数のある数Xが次式で示されるとき、この数を2進数で表すと、［イ］になる。\n\nX＝C4",
+    "conditions": [
+      "X＝C4"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1100100"
+      },
+      {
+        "label_official": "2",
+        "text": "11010100"
+      },
+      {
+        "label_official": "3",
+        "text": "11000100"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "16進数と2進数について、条件に合うものを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q11.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。16進数と2進数。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q11.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "16進数のある数エックスが次式で示されるとき、この数を2進数で表すと、空欄イになる。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.condition1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エックスイコールシー・4。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.choice1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。1100100。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q11.choice2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。11010100。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q11.choice3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。11000100。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q11.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "16進数と2進数について、条件に合うものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。11000100。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q11.numbers",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "計算に使う条件の数字は、16、2です。",
+      "transform_codes": [
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.reason3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、11000100、という内容でした。16進のシーは2進で1100、4は0100なので、つなげると11000100である。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "label",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q11.reason1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、1100100、という内容でした。この表記は先頭の値を補っても0110 0100となり、上位桁がシーにならない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "label",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q11.reason2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、11010100、という内容でした。上位4桁の1101はディーに当たり、シーではない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "label",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q11.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "16進のシーは2進で1100、4は0100なので、つなげると11000100である。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "label",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1100100",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q11.reason1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "11010100",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q11.reason2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "11000100",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q11.reason3"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q11.reason3",
+      "kind": "calc",
+      "title": "16進数と2進数",
+      "rows": [
+        [
+          "条件",
+          "16、2"
+        ],
+        [
+          "計算の考え方",
+          "16進のCは2進で1100、4は0100なので、つなげると11000100である"
+        ],
+        [
+          "結果",
+          "11000100"
+        ]
+      ],
+      "progressive": true,
+      "caption": "16進のCは2進で1100、4は0100なので、つなげると11000100である",
+      "pinned_numbers": [
+        "16",
+        "2"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "X",
+      "meaning": "欧字・略語",
+      "reading": "エックス"
+    },
+    {
+      "literal": "C4",
+      "meaning": "欧字・略語",
+      "reading": "シー・4"
+    },
+    {
+      "literal": "=",
+      "meaning": "演算、単位または原文記号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "C",
+      "meaning": "欧字・略語",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "欧字・略語",
+      "reading": "ディー"
+    }
+  ]
+}

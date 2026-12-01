@@ -1,0 +1,217 @@
+{
+  "question_id": "dekyo-charge-5-2024-round2-dekyo-analog2-q42",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2482/files2482674654dcefe8f.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2482/files248267465646c961f.pdf",
+    "official_question_label": "第二級アナログ通信 端末設備の接続のための技術及び理論 第4問 (5)",
+    "attribution": "出典：日本データ通信協会 令和6年度第2回 工事担任者試験 第二級アナログ通信（問題・正答）。"
+  },
+  "original": {
+    "prompt": "ISDN基本ユーザ・網インタフェースのポイント・ツー・マルチポイント構成において、DSUとTAとの間は、［オ］線式のバス配線で接続される。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "2"
+      },
+      {
+        "label_official": "2",
+        "text": "4"
+      },
+      {
+        "label_official": "3",
+        "text": "8"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "端末設備の接続のための技術及び理論について、条件に合うものを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q42.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問42。端末設備の接続のための技術及び理論。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q42.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アイエスディーエヌ基本ユーザ・網インタフェースのポイント・ツー・マルチポイント構成において、ディー・エス・ユーとティー・エーとの間は、空欄オ、線式のバス配線で接続される。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q42.choice1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。2。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q42.choice2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。4。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q42.choice3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。8。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q42.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "端末設備の接続のための技術及び理論について、条件に合うものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q42.reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。4。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q42.reason2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、4、という内容でした。基本ユーザ・網インタフェースのバスは送信用と受信用に各1対を使い、計4線で接続する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q42.reason1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、2、という内容でした。2線式は加入者回線側などの構成で、ここで問うディー・エス・ユーとティー・エーとの間の基本バスではない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "label",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q42.reason3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、8、という内容でした。8ピンの接続器を使う場合でも、このバスの伝送に使う線は4本である。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q42.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "基本ユーザ・網インタフェースのバスは送信用と受信用に各1対を使い、計4線で接続する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q42.reason1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "4",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q42.reason2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "8",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q42.reason3"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q42.reason2",
+      "kind": "compare",
+      "title": "端末設備の接続のための技術及び理論",
+      "rows": [
+        [
+          "8",
+          "8ピンの接続器を使う場合でも、このバスの伝送に使う線は4本である"
+        ]
+      ],
+      "progressive": false,
+      "caption": "基本ユーザ・網インタフェースのバスは送信用と受信用に各1対を使い、計4線で接続する"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "[オ]",
+      "meaning": "空欄のラベル",
+      "reading": "、空欄オ、"
+    },
+    {
+      "literal": "ISDN",
+      "meaning": "欧字・略語",
+      "reading": "アイエスディーエヌ"
+    },
+    {
+      "literal": "DSU",
+      "meaning": "欧字・略語",
+      "reading": "ディー・エス・ユー"
+    },
+    {
+      "literal": "TA",
+      "meaning": "欧字・略語",
+      "reading": "ティー・エー"
+    }
+  ]
+}
