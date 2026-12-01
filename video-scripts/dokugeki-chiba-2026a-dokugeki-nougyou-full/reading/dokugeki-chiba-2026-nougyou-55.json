@@ -1,0 +1,267 @@
+{
+  "question_id": "dokugeki-chiba-2026-nougyou-55",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.chiba.lg.jp/yakumu/dokugeki/documents/r8mondai2-nougyou.pdf",
+    "answer_url": "https://www.pref.chiba.lg.jp/yakumu/dokugeki/documents/r8kaitou2-nougyou.pdf"
+  },
+  "original": {
+    "prompt": "問６ 次の物質の解毒・治療方法等について、最も適切なものを下欄からそれ\nぞれ一つ選びなさい。\n（53）シアン化ナトリウム\n（54）イソキサチオン※\n（55）硫酸第二銅\n\n※ ジエチル－（５－フエニル－３－イソキサゾリル）－チオホスフエイト\n\n（55）硫酸第二銅",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "亜硝酸アミル、亜硝酸ナトリウム水溶液及びチオ硫酸ナトリウム水\n溶液を投与する。"
+      },
+      {
+        "label_official": "2",
+        "text": "ジメルカプロール（別名ＢＡＬ）を投与する。"
+      },
+      {
+        "label_official": "3",
+        "text": "メナテトレノン（ビタミンＫ２）及びフィトナジオン（ビタミンＫ１）\nを投与する。"
+      },
+      {
+        "label_official": "4",
+        "text": "有機リン剤であり、２－ピリジルアルドキシムメチオダイド（別名\nＰＡＭ）製剤又は硫酸アトロピン製剤を投与する。"
+      },
+      {
+        "label_official": "5",
+        "text": "硫酸アトロピン製剤を投与する。カーバメート剤であるため、２－\nピリジルアルドキシムメチオダイド（別名ＰＡＭ）製剤の投与は推奨\nされていない。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "硫酸第二銅の解毒、治療方法等として最も適切なものを一つ選びます。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問55。硫酸第二銅の解毒と治療。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の物質の解毒、治療方法等について、最も適切なものを選択肢からそれぞれ一つ選びなさい。今回の物質は硫酸第二銅です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。亜硝酸アミル、亜硝酸ナトリウム水溶液及びチオ硫酸ナトリウム水溶液を投与する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ジメルカプロール、別名ビーエーエル、を投与する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。メナテトレノン、ビタミンケー2、及びフィトナジオン、ビタミンケー1、を投与する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。有機リン剤であり、2ハイフンピリジルアルドキシムメチオダイド、別名ピーエーエム、製剤又は硫酸アトロピン製剤を投与する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。硫酸アトロピン製剤を投与する。カーバメート剤であるため、2ハイフンピリジルアルドキシムメチオダイド、別名ピーエーエム、製剤の投与は推奨されていない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "硫酸第二銅の解毒、治療方法等として最も適切なものを一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。ジメルカプロール、別名ビーエーエル、を投与するです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "硫酸第二銅に対する本試験の対応は金属をキレートするビーエーエルです。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について。シアン化ナトリウムに対する本問の対応は亜硝酸塩とチオ硫酸塩等で、シアン化物の捕捉、代謝促進を利用する。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番について。ビタミンケー製剤は抗凝血性殺鼠剤の作用に対応するが、この群の4物質の正答には使われない。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番について。イソキサチオンは有機リン剤であり、本問ではピーエーエム又はアトロピンに対応する。カーバメート剤とは区別する。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番について。これはカーバメート剤に対する本問の選択肢であり、イソキサチオンをカーバメート剤と扱うことはできない。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "これは出題当時の選択肢の対応を説明するもの。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "亜硝酸アミル、亜硝酸ナトリウム水溶液及びチオ硫酸ナトリウム水\n溶液を投与する。",
+      "error_span": "亜硝酸アミル、亜硝酸ナトリウム水溶液及びチオ硫酸ナトリウム水\n溶液を投与する。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "ジメルカプロール（別名ＢＡＬ）を投与する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "メナテトレノン（ビタミンＫ２）及びフィトナジオン（ビタミンＫ１）\nを投与する。",
+      "error_span": "メナテトレノン（ビタミンＫ２）及びフィトナジオン（ビタミンＫ１）\nを投与する。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "有機リン剤であり、２－ピリジルアルドキシムメチオダイド（別名\nＰＡＭ）製剤又は硫酸アトロピン製剤を投与する。",
+      "error_span": "有機リン剤であり、２－ピリジルアルドキシムメチオダイド（別名\nＰＡＭ）製剤又は硫酸アトロピン製剤を投与する。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "硫酸アトロピン製剤を投与する。カーバメート剤であるため、２－\nピリジルアルドキシムメチオダイド（別名ＰＡＭ）製剤の投与は推奨\nされていない。",
+      "error_span": "硫酸アトロピン製剤を投与する。カーバメート剤であるため、２－\nピリジルアルドキシムメチオダイド（別名ＰＡＭ）製剤の投与は推奨\nされていない。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "BAL",
+      "meaning": "英字・式・略語の読み",
+      "reading": "ビーエーエル"
+    },
+    {
+      "literal": "K2",
+      "meaning": "英字・式・略語の読み",
+      "reading": "ケー2"
+    },
+    {
+      "literal": "K1",
+      "meaning": "英字・式・略語の読み",
+      "reading": "ケー1"
+    },
+    {
+      "literal": "PAM",
+      "meaning": "英字・式・略語の読み",
+      "reading": "ピーエーエム"
+    },
+    {
+      "literal": "-",
+      "meaning": "記号の読み",
+      "reading": "ハイフン"
+    },
+    {
+      "literal": "K",
+      "meaning": "英字・式・略語の読み",
+      "reading": "ケー"
+    }
+  ]
+}

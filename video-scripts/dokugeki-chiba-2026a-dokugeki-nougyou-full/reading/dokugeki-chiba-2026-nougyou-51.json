@@ -1,0 +1,238 @@
+{
+  "question_id": "dokugeki-chiba-2026-nougyou-51",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.chiba.lg.jp/yakumu/dokugeki/documents/r8mondai2-nougyou.pdf",
+    "answer_url": "https://www.pref.chiba.lg.jp/yakumu/dokugeki/documents/r8kaitou2-nougyou.pdf"
+  },
+  "original": {
+    "prompt": "問５ 次の物質の代表的な用途について、最も適切なものを下欄からそれぞれ\n一つ選びなさい。\n（48）アバメクチン\n（49）エンドタール※１\n（50）クロルメコート※２\n（51）ダイファシノン※３\n（52）トリシクラゾール※４\n\n※１ （１Ｒ・２Ｓ・３Ｒ・４Ｓ）－７－オキサビシクロ［２・２・１］\n  ヘプタン－２・３－ジカルボン酸\n※２ ２－クロルエチルトリメチルアンモニウムクロリド\n※３ ２－ジフエニルアセチル－１・３－インダンジオン\n※４ ５－メチル－１・２・４－トリアゾロ［３・４－ｂ］ベンゾチアゾ\n  ール\n\n（51）ダイファシノン※３",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "植物成長調整剤"
+      },
+      {
+        "label_official": "2",
+        "text": "殺鼠\n剤"
+      },
+      {
+        "label_official": "3",
+        "text": "殺虫剤"
+      },
+      {
+        "label_official": "4",
+        "text": "殺菌剤"
+      },
+      {
+        "label_official": "5",
+        "text": "除草剤"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "ダイファシノンの代表的な用途として最も適切なものを一つ選びます。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問51。ダイファシノンの用途。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の物質の代表的な用途について、最も適切なものを選択肢からそれぞれ一つ選びなさい。今回の物質はダイファシノンです。物質名の注記。2、ジフエニルアセチルハイフン1、3、インダンジオン。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。植物成長調整剤。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。殺鼠剤。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。殺虫剤。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。殺菌剤。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。除草剤。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ダイファシノンの代表的な用途として最も適切なものを一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。殺鼠剤です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "ダイファシノンは抗凝血作用を利用する殺鼠剤です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について。クロルメコートは植物の伸長を調整する植物成長調整剤です。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番について。アバメクチンは昆虫等に作用する薬剤で、本問では殺虫剤の用途に対応する。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番について。トリシクラゾールは稲の病害防除等に用いる殺菌剤です。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番について。エンドタールは除草剤であり、植物を枯らす用途に対応する。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "ダイファシノンの用途では、ここで示した条件と選択肢の記述を対応させます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "植物成長調整剤",
+      "error_span": "植物成長調整剤",
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "殺鼠\n剤",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "殺虫剤",
+      "error_span": "殺虫剤",
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "殺菌剤",
+      "error_span": "殺菌剤",
+      "reason_mode": "brief",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "除草剤",
+      "error_span": "除草剤",
+      "reason_mode": "brief",
+      "covered_by": "reason-14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "-",
+      "meaning": "記号の読み",
+      "reading": "ハイフン"
+    }
+  ]
+}

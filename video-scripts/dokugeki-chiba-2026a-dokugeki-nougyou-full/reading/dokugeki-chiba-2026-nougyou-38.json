@@ -1,0 +1,251 @@
+{
+  "question_id": "dokugeki-chiba-2026-nougyou-38",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.chiba.lg.jp/yakumu/dokugeki/documents/r8mondai2-nougyou.pdf",
+    "answer_url": "https://www.pref.chiba.lg.jp/yakumu/dokugeki/documents/r8kaitou2-nougyou.pdf"
+  },
+  "original": {
+    "prompt": "問２ 次の各設問に答えなさい。\n\n（38）窒素0.1molの体積は標準状態（0℃、1.01×105Pa）で何Lか。正しいも\nのを下欄から一つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1.12L"
+      },
+      {
+        "label_official": "2",
+        "text": "2.24L"
+      },
+      {
+        "label_official": "3",
+        "text": "11.2L"
+      },
+      {
+        "label_official": "4",
+        "text": "22.4L"
+      },
+      {
+        "label_official": "5",
+        "text": "28.0L"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "標準状態で窒素0.1モルの体積は何リットルか。正しいものを一つ選びます。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問38。標準状態の窒素の体積。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "窒素0.1モルの体積は標準状態、0度、1.01かける10の5乗パスカル、で何リットルか。正しいものを選択肢から一つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。1.12リットル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。2.24リットル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。11.2リットル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。22.4リットル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。28.0リットル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "標準状態で窒素0.1モルの体積は何リットルか。正しいものを一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。2.24リットルです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "標準状態の気体1モルは約22.4リットルなので、0.1モルでは約2.24リットルとなる。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "summary-11",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "標準状態の窒素の体積では、ここで示した条件と選択肢の記述を対応させます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1.12L",
+      "error_span": "1.12L",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "2.24L",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "11.2L",
+      "error_span": "11.2L",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "22.4L",
+      "error_span": "22.4L",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "28.0L",
+      "error_span": "28.0L",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1.01×105Pa",
+      "meaning": "式・略語の読み",
+      "reading": "1.01かける10の5乗パスカル"
+    },
+    {
+      "literal": "mol",
+      "meaning": "単位",
+      "reading": "モル"
+    },
+    {
+      "literal": "°C",
+      "meaning": "単位",
+      "reading": "度"
+    },
+    {
+      "literal": "L",
+      "meaning": "単位",
+      "reading": "リットル"
+    },
+    {
+      "literal": "=",
+      "meaning": "記号の読み",
+      "reading": "イコール"
+    },
+    {
+      "literal": "×",
+      "meaning": "記号の読み",
+      "reading": "かける"
+    },
+    {
+      "literal": "mol",
+      "meaning": "英字・式・略語の読み",
+      "reading": "エムオーエル"
+    },
+    {
+      "literal": "/",
+      "meaning": "記号の読み",
+      "reading": "割る"
+    }
+  ]
+}

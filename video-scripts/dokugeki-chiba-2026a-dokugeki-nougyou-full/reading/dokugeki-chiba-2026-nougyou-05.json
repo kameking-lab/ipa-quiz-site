@@ -1,0 +1,229 @@
+{
+  "question_id": "dokugeki-chiba-2026-nougyou-05",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.chiba.lg.jp/yakumu/dokugeki/documents/r8mondai2-nougyou.pdf",
+    "answer_url": "https://www.pref.chiba.lg.jp/yakumu/dokugeki/documents/r8kaitou2-nougyou.pdf"
+  },
+  "original": {
+    "prompt": "問１ 次の各設問に答えなさい。\n\nア    イ    ウ    エ\n\n（５）次の文章は、毒物及び劇物取締法の条文である。文中の（  ）に当て\nはまる語句の組合せとして、正しいものを下欄から一つ選びなさい。\n（第四条第三項）\n  （ ア ）又は輸入業の登録は、（ イ ）ごとに、（ ウ ）の登録は、\n（ エ ）ごとに、更新を受けなければ、その効力を失う。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "製造業  三年  販売業  五年"
+      },
+      {
+        "label_official": "2",
+        "text": "製造業  五年  販売業  六年"
+      },
+      {
+        "label_official": "3",
+        "text": "製造業  三年  販売業  六年"
+      },
+      {
+        "label_official": "4",
+        "text": "販売業  三年  製造業  五年"
+      },
+      {
+        "label_official": "5",
+        "text": "販売業  五年  製造業  六年"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "毒物及び劇物取締法の空欄に当てはまる正しい組合せを一つ選びます。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。営業登録の更新。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の文章は、毒物及び劇物取締法の条文である。文中の空欄に当てはまる語句の組合せとして、正しいものを選択肢から一つ選びなさい。第四条第三項。空欄ア又は輸入業の登録は、空欄イごとに、空欄ウの登録は、空欄エごとに、更新を受けなければ、その効力を失う。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。アは製造業、イは三年、ウは販売業、エは五年。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。アは製造業、イは五年、ウは販売業、エは六年。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。アは製造業、イは三年、ウは販売業、エは六年。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。アは販売業、イは三年、ウは製造業、エは五年。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。アは販売業、イは五年、ウは製造業、エは六年。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "毒物及び劇物取締法の空欄に当てはまる正しい組合せを一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。アは製造業、イは五年、ウは販売業、エは六年です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "アは、製造業。前段は製造業又は輸入業の登録について定めている。イは、五年。製造業、輸入業は5年ごとに更新が必要です。ウは、販売業。後段は販売業の登録についての規定です。エは、六年。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "summary-11",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "販売業は6年ごとに登録の更新が必要です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "製造業  三年  販売業  五年",
+      "error_span": "製造業  三年  販売業  五年",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "製造業  五年  販売業  六年",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "製造業  三年  販売業  六年",
+      "error_span": "製造業  三年  販売業  六年",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "販売業  三年  製造業  五年",
+      "error_span": "販売業  三年  製造業  五年",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "販売業  五年  製造業  六年",
+      "error_span": "販売業  五年  製造業  六年",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "( ア )",
+      "meaning": "空欄・本文中の参照ラベル",
+      "reading": "空欄ア"
+    },
+    {
+      "literal": "( イ )",
+      "meaning": "空欄・本文中の参照ラベル",
+      "reading": "空欄イ"
+    },
+    {
+      "literal": "( ウ )",
+      "meaning": "空欄・本文中の参照ラベル",
+      "reading": "空欄ウ"
+    },
+    {
+      "literal": "( エ )",
+      "meaning": "空欄・本文中の参照ラベル",
+      "reading": "空欄エ"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "アは、製造業。前段は製造業又は輸入業の登録について定めている。イは、五年。製造業、輸入業は5年ごとに更新が必要です。ウは、販売業。後段は販売業の登録についての規定です。エは、六年。",
+      "source": [
+        "https://laws.e-gov.go.jp/law/325AC0000000303",
+        "https://laws.e-gov.go.jp/law/330CO0000000261",
+        "https://laws.e-gov.go.jp/law/326M50000100004"
+      ]
+    }
+  ]
+}
