@@ -1,0 +1,312 @@
+{
+  "question_id": "sequence1-2023-late-gakka-b-020",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-2-B13-%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9%E5%88%B6%E5%BE%A1%EF%BC%88%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9%E5%88%B6%E5%BE%A1%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=8",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-2-B13-%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9%E5%88%B6%E5%BE%A1%EF%BC%88%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9%E5%88%B6%E5%BE%A1%E4%BD%9C%E6%A5%AD%EF%BC%89-%EF%BC%91%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "定格電圧が250Vで指示計器の階級が1.0級の電圧計を使用して電圧を測定したところ、200Vを示した。真の電圧範囲として、正しいものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "197.0～203.0V"
+      },
+      {
+        "label_official": "ロ",
+        "text": "197.5～202.5V"
+      },
+      {
+        "label_official": "ハ",
+        "text": "198.0～202.0V"
+      },
+      {
+        "label_official": "ニ",
+        "text": "198.5～201.5V"
+      }
+    ],
+    "answer_official_label": "ロ"
+  },
+  "ask": {
+    "text": "真の電圧範囲として、正しいものはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q20.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。定格電圧が250Vで指示計器の階級。",
+      "transform_codes": [
+        "number_unit",
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "定格電圧が250ボルトで指示計器の階級が1.0級の電圧計を使用して電圧を測定したところ、200ボルトを示した。真の電圧範囲として、正しいものはどれか。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.03",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。197.0 から 203.0ボルト。",
+      "transform_codes": [
+        "number_unit",
+        "label",
+        "format"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q20.04",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "選択肢ロ。197.5 から 202.5ボルト。",
+      "transform_codes": [
+        "number_unit",
+        "label",
+        "format"
+      ],
+      "choice_label": "ロ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q20.05",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "選択肢ハ。198.0 から 202.0ボルト。",
+      "transform_codes": [
+        "number_unit",
+        "label",
+        "format"
+      ],
+      "choice_label": "ハ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q20.06",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "選択肢ニ。198.5 から 201.5ボルト。",
+      "transform_codes": [
+        "number_unit",
+        "label",
+        "format"
+      ],
+      "choice_label": "ニ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q20.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "真の電圧範囲として、正しいものはどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.08",
+      "role": "reveal",
+      "source_ref": "choices[ロ]",
+      "say": "正解は選択肢ロ、197.5 から 202.5ボルトです。",
+      "transform_codes": [
+        "number_unit",
+        "label",
+        "format"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q20.09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "計算の条件を確認します。定格250ボルト、1.0級。指示値200ボルト。",
+      "transform_codes": [
+        "number_unit",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.10",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "選択肢ロは、197.5 から 202.5ボルトという内容でした。許容差は250 かける 0.01 イコール 2.5ボルトです。200ボルトを中心として197.5 から 202.5ボルトになります。",
+      "transform_codes": [
+        "number_unit",
+        "label",
+        "formula",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q20.11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、197.0 から 203.0ボルトという内容でした。許容差を プラスマイナス 3ボルトとした範囲で、本問の1.0級の値と異なります。",
+      "transform_codes": [
+        "number_unit",
+        "label",
+        "formula",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q20.12",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "選択肢ハは、198.0 から 202.0ボルトという内容でした。指示値200ボルトの1パーセントとした範囲です。基準は最大目盛側の250ボルトです。",
+      "transform_codes": [
+        "number_unit",
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q20.13",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "選択肢ニは、198.5 から 201.5ボルトという内容でした。許容差 プラスマイナス 1.5ボルトではありません。定格電圧と階級から求めます。",
+      "transform_codes": [
+        "number_unit",
+        "label",
+        "formula",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "q20.14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "真の電圧範囲。200 プラスマイナス 2.5ボルト から次は 197.5 から 202.5ボルト。",
+      "transform_codes": [
+        "number_unit",
+        "formula",
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "197.0～203.0V",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q20.11"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "correct",
+      "judgement_span": "197.5～202.5V",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q20.10"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "198.0～202.0V",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q20.12"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "198.5～201.5V",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q20.13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "V",
+      "meaning": "単位",
+      "reading": "ボルト"
+    },
+    {
+      "literal": "~",
+      "meaning": "式の演算・関係",
+      "reading": "から"
+    },
+    {
+      "literal": "×",
+      "meaning": "式の演算・関係",
+      "reading": "かける"
+    },
+    {
+      "literal": "=",
+      "meaning": "式の演算・関係",
+      "reading": "イコール"
+    },
+    {
+      "literal": "±",
+      "meaning": "式の演算・関係",
+      "reading": "プラスマイナス"
+    },
+    {
+      "literal": "%",
+      "meaning": "単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "→",
+      "meaning": "式の演算・関係",
+      "reading": "から次は"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q20.09",
+        "q20.10"
+      ],
+      "kind": "calc",
+      "title": "定格電圧が250Vで指示計器の階級",
+      "pinned_numbers": [
+        "定格250 V、1.0級",
+        "指示値200 V"
+      ],
+      "rows": [
+        [
+          "許容誤差",
+          "250 × 0.01 = 2.5 V"
+        ],
+        [
+          "真の電圧範囲",
+          "200 ± 2.5 V → 197.5～202.5 V"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}
