@@ -1,0 +1,262 @@
+{
+  "question_id": "sekou-kenchiku2-2025-early-gakka-q43",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.fcip-shiken.jp/pdf/r07_2kgz_mondai.pdf",
+    "answer_url": "https://www.fcip-shiken.jp/pdf/r07_2kgz_mondai.pdf",
+    "law_reference_date": "2025-01-01"
+  },
+  "original": {
+    "prompt": "建築確認手続き等に関する記述として，「建築基準法」上，誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "特定工程後の工程に係る工事は，当該特定工程に係る中間検査合格証の交付を受けた後でなければ，これを施工してはならない。"
+      },
+      {
+        "label_official": "2",
+        "text": "工事施工者は，確認申請が必要な工事の場合，設計図書を工事現場に備えておかなければならない。"
+      },
+      {
+        "label_official": "3",
+        "text": "高さが2mを超える擁壁は，確認済証の交付を受けた後でなければ，これを施工してはならない。"
+      },
+      {
+        "label_official": "4",
+        "text": "建築主事等は，工事の完了検査の申請を受理した場合，その受理した日から14日以内に検査をしなければならない。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "建築確認手続き等に関する記述として、建築基準法、上、誤っているものはどれか。1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q43.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問43。建築確認手続き等に関する記述。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q43.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築確認手続き等に関する記述として、建築基準法、上、誤っているものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q43.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。特定工程後の工程に係る工事は、当該特定工程に係る中間検査合格証の交付を受けた後でなければ、これを施工してはならない。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q43.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。工事施工者は、確認申請が必要な工事の場合、設計図書を工事現場に備えておかなければならない。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q43.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。高さが2メートルを超える擁壁は、確認済証の交付を受けた後でなければ、これを施工してはならない。",
+      "transform_codes": [
+        "number_unit",
+        "format",
+        "label"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q43.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。建築主事等は、工事の完了検査の申請を受理した場合、その受理した日から14日以内に検査をしなければならない。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q43.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築確認手続き等に関する記述として、建築基準法、上、誤っているものはどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q43.08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番、建築主事等は、工事の完了検査の申請を受理した場合です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q43.09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、建築主事等は、工事の完了検査の申請を受理した場合、その受理した日から14日以内に検査をしなければならないという内容でした。出題時点の建築基準法第7条第4項で、建築主事等による完了検査は申請受理から7日以内です。肢の14日以内は誤りです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q43.10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、特定工程後の工程に係る工事は、当該特定工程に係る中間検査合格証の交付を受けた後でなければ、これを施工してはならないという内容でした。特定工程の部分は後の施工で隠れることがあります。出題時点の建築基準法第7条の3は、中間検査合格証の交付まで特定工程後の施工を制限しています。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q43.11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、工事施工者は、確認申請が必要な工事の場合、設計図書を工事現場に備えておかなければならないという内容でした。設計図書を工事現場に備えるのは出題時点の建築基準法第89条に基づきます。確認申請が不要な工事には同項のただし書があります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q43.12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、高さが2メートルを超える擁壁は、確認済証の交付を受けた後でなければ、これを施工してはならないという内容でした。高さ2メートルを超える擁壁は出題時点の建築基準法施行令第138条が定める確認対象工作物です。建築基準法第88条で確認の規定が準用されます。",
+      "transform_codes": [
+        "number_unit",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q43.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "出題時点の建築基準法第7条第4項で、建築主事等による完了検査は申請受理から7日以内です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "特定工程後の工程に係る工事は，当該特定工程に係る中間検査合格証の交付を受けた後でなければ，これを施工してはならない",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q43.10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "工事施工者は，確認申請が必要な工事の場合，設計図書を工事現場に備えておかなければならない",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q43.11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "高さが2mを超える擁壁は，確認済証の交付を受けた後でなければ，これを施工してはならない",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q43.12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "建築主事等は，工事の完了検査の申請を受理した場合，その受理した日から14日以内に検査をしなければならない",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q43.09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m",
+      "meaning": "単位",
+      "reading": "メートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q43.10",
+        "q43.11",
+        "q43.12",
+        "q43.09",
+        "q43.13"
+      ],
+      "kind": "compare",
+      "title": "建築確認手続き等に関する記述",
+      "rows": [
+        [
+          "1番",
+          "特定工程の部分は後の施工で隠れることがあります"
+        ],
+        [
+          "2番",
+          "設計図書を工事現場に備えるのは出題時点の建築基準法第89条に基づきます"
+        ],
+        [
+          "3番",
+          "高さ2mを超える擁壁は出題時点の建築基準法施行令第138条が定める確認対象工作物です"
+        ],
+        [
+          "4番",
+          "出題時点の建築基準法第7条第4項で、建築主事等による完了検査は申請受理から7日以内です"
+        ]
+      ],
+      "active": {
+        "q43.10": 0,
+        "q43.11": 1,
+        "q43.12": 2,
+        "q43.09": 3
+      }
+    }
+  ]
+}
