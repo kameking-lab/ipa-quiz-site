@@ -114,7 +114,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はい。一般に、焼入れ後の焼なましによって硬さが増すです。",
+      "say": "正解はイ。高速度工具鋼で焼入れ後に硬さが増す現象は、焼戻しのときの二次硬化です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "高速度工具鋼の硬さを高める二次硬化は焼戻しに関係します。焼なましとする点が誤りです。",
+      "say": "イは、焼入れ後に焼なましすると硬さが増すという説明です。焼なましは一般に鋼を軟らかく整える処理です。高速度工具鋼では、焼戻し中に細かい硬い炭化物が出て、二次硬化と呼ばれる硬さの上昇が起こることがあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ろは、表面状態や加熱条件を管理するため真空炉や塩浴炉を使います。",
+      "say": "ロは、真空炉や塩浴炉を焼入れ加熱に使うという説明です。加熱中に表面が酸化するのを抑えたり、均一に加熱したりできます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "はは、内部まで必要な温度とするため、形状や重量に応じて加熱時間を管理します。",
+      "say": "ハは、形状や重さを見て加熱時間を決めるという説明です。厚く重いものは中心まで熱が届くのに時間がかかります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "には、高速度工具鋼で高温の焼戻しを行う温度範囲の説明です。",
+      "say": "ニは、焼戻しの温度をおよそ五百三十度から六百三十度とする説明です。この鋼種では高めの温度で焼き戻します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "高速度工具鋼の熱処理の記述で、誤りに当たるのはいです。",
+      "say": "高速度工具鋼の硬さの変化を考えるときは、軟らかくする焼なましと、焼入れ後の焼戻しを区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -179,8 +179,8 @@
     {
       "choice_label": "イ",
       "verdict": "correct",
-      "judgement_span": "一般に、焼入れ後の焼なましによって硬さが増す。",
-      "error_span": "一般に、焼入れ後の焼なましによって硬さが増す。",
+      "judgement_span": "焼なましによって硬さが増す",
+      "error_span": "焼なましによって硬さが増す",
       "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
@@ -219,6 +219,27 @@
       "literal": "～",
       "meaning": "演算・範囲・行の区切り",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-9",
+        "reason-12"
+      ],
+      "kind": "compare",
+      "title": "高速度工具鋼の熱処理",
+      "rows": [
+        [
+          "焼なまし",
+          "一般に鋼を軟らかく整える"
+        ],
+        [
+          "焼戻し",
+          "炭化物が出て二次硬化する場合がある"
+        ]
+      ],
+      "caption": "処理名と硬さの変化"
     }
   ]
 }

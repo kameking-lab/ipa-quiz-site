@@ -136,7 +136,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はに。二つの分布が混じり合っている場合、例えば2台の機械間に差がある場合等に現れるです。",
+      "say": "正解はニ。山が二つに分かれるのは、平均値の違う二つの集団が混ざった場合です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "二つの山は、中心の異なる二つの分布が混在したときに現れます。たとえば二台の機械に加工寸法の差がある場合です。",
+      "say": "ニは、二台の機械などでできた分布が混ざっているという説明です。一台目が小さめの寸法を、二台目が大きめの寸法を作ると、それぞれの平均の近くで件数が多くなります。合わせて集計すると山が二つ現れます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -157,7 +157,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "いは、下限の制約は分布の片側が制限される形に関係し、図の二山の説明ではありません。",
+      "say": "イは、ある値より小さくなれない場合です。下限で片側が制限されるので、二つの山が混ざる説明とは違います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ろは、異常値などの説明であり、二つの山を持つ分布の基本的な原因ではありません。",
+      "say": "ロは、測定誤りや工程の異常です。普段の山から離れて少数の値が現れる場合などがあり、設問の二山は別々の集団で説明できます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -179,7 +179,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "はは、選別による切れた分布の説明です。",
+      "say": "ハは、規格以下の品物を選んで除いた場合です。下限より小さい範囲が切り落とされた形になります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -190,7 +190,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ヒストグラムの形の設問の答えはにです。",
+      "say": "二つの山が見えたら、機械ごとに分けて数え直すと、別々の集団かどうかを確かめられます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -203,7 +203,7 @@
       "verdict": "incorrect",
       "judgement_span": "微量成分の含有率など、ある値以下の値をとることができない場合等に現れる。",
       "error_span": "微量成分の含有率など、ある値以下の値をとることができない場合等に現れる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -211,7 +211,7 @@
       "verdict": "incorrect",
       "judgement_span": "測定誤りがあったり、工程に異常があった場合等に現れる。",
       "error_span": "測定誤りがあったり、工程に異常があった場合等に現れる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -225,7 +225,7 @@
     {
       "choice_label": "ニ",
       "verdict": "correct",
-      "judgement_span": "二つの分布が混じり合っている場合、例えば2台の機械間に差がある場合等に現れる。",
+      "judgement_span": "二つの分布が混じり合っている場合",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-11"
@@ -244,6 +244,32 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": "ヒストグラムの棒は左から高くなって一つ目の山を作り、いったん低くなったあと、再び高くなって右側に二つ目の山を作ります。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-11",
+        "reason-12",
+        "reason-14"
+      ],
+      "kind": "compare",
+      "title": "ヒストグラムの形",
+      "rows": [
+        [
+          "2つの山",
+          "平均の違う集団が混ざる"
+        ],
+        [
+          "片側が制限",
+          "値に下限がある"
+        ],
+        [
+          "片側が切れる",
+          "選別した範囲の件数がなくなる"
+        ]
+      ],
+      "caption": "データが集まる範囲を確認"
     }
   ]
 }

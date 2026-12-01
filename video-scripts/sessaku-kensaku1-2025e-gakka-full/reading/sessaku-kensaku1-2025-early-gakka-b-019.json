@@ -113,7 +113,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はは。といし周速度を速くする、という選択肢です。",
+      "say": "正解はハ。ほかの条件が同じなら、といしの周速度を上げると研削抵抗が小さくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,7 +124,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ほかの条件が同じなら砥粒一刃当たりの切込みが減り、研削抵抗は小さくなる方向です。",
+      "say": "ハは、といしの外周を速く動かすという操作です。同じ時間に加工面を通る粒が多くなるため、一粒が削る厚さは小さくなります。一粒ずつにかかる負荷が減り、研削抵抗は小さくなる方向です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "いは、砥粒の切削負荷が増え、抵抗は大きくなる方向です。",
+      "say": "イは、切込み量を増やす操作です。押し込む深さが増え、削り取る材料が多くなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -145,7 +145,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ろは、単位時間の加工量が増え、抵抗は大きくなる方向です。",
+      "say": "ロは、送りを速くする操作です。同じ時間に削る材料が増えるので、必要な力も増えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "には、砥粒の切込みが増える方向であり、抵抗を減らす選択ではありません。",
+      "say": "ニは、工作物の外周を速く動かす操作です。と粒一つ当たりが削る厚さが増える方向に働きます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -167,7 +167,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "研削抵抗の設問の答えははです。",
+      "say": "といしを速くして多くの粒に切削を分担させると、一粒ずつの負荷が減ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -194,7 +194,7 @@
     {
       "choice_label": "ハ",
       "verdict": "correct",
-      "judgement_span": "といし周速度を速くする。",
+      "judgement_span": "といし周速度を速くする",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-9"
@@ -206,6 +206,32 @@
       "error_span": "工作物の周速度を高くする。",
       "reason_mode": "brief",
       "covered_by": "reason-12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-9",
+        "reason-10",
+        "reason-12"
+      ],
+      "kind": "compare",
+      "title": "研削抵抗が変わる条件",
+      "rows": [
+        [
+          "といしの周速度を上げる",
+          "負荷が減る方向"
+        ],
+        [
+          "切込みを増やす",
+          "負荷が増える方向"
+        ],
+        [
+          "工作物の周速度を上げる",
+          "負荷が増える方向"
+        ]
+      ],
+      "caption": "と粒1個が削る量を見る"
     }
   ]
 }

@@ -114,7 +114,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はい。スピンドルの移動量は、長針の1回転で2ミリメートルである、という選択肢です。",
+      "say": "正解はイ。スピンドルの移動量を、長針一回転につき二ミリメートルと決めることはできません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "長針1回転を一律に2ミリメートルとする説明は誤りです。指示と移動量の関係は機器の目盛を確認します。",
+      "say": "イは、長針一回転で測定用の軸が二ミリメートル動くという説明です。例えば一目盛りが百分の一ミリメートルで円周に百目盛りがあれば、一回転で一ミリメートルです。一回転の移動量は実際の目盛りから読み取ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ろは、測定子を用途に応じて交換できます。",
+      "say": "ロは、先端が鋼球の測定子を交換できるという説明です。測る面の形に合わせて適した測定子に替えられます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "はは、基準からの寸法差や振れを読み取る比較測定器です。",
+      "say": "ハは比較測定器という説明です。基準に当ててゼロを決め、その位置からのずれを読みます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "には、てこ式は小さい変位を測るためのもので、測定範囲は狭くなります。",
+      "say": "ニは、てこ式のほうが一般に測定範囲が狭いという説明です。てこ式は小さな変位をとらえる用途に向いています。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ダイヤルゲージの記述で、誤りに当たるのはいです。",
+      "say": "一回転の移動量は、一目盛りの長さに一周分の目盛り数を掛けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -179,8 +179,8 @@
     {
       "choice_label": "イ",
       "verdict": "correct",
-      "judgement_span": "スピンドルの移動量は、長針の1回転で2mmである。",
-      "error_span": "スピンドルの移動量は、長針の1回転で2mmである。",
+      "judgement_span": "長針の1回転で2mm",
+      "error_span": "長針の1回転で2mm",
       "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
@@ -214,6 +214,25 @@
       "literal": "mm",
       "meaning": "単位・略号・用語の読み",
       "reading": "ミリメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "calc",
+      "title": "針1回転の移動量の例",
+      "rows": [
+        [
+          "1周",
+          "0.01 × 100 = 1 mm"
+        ]
+      ],
+      "caption": "機器の目盛りを確認",
+      "pinned_numbers": [
+        "1目盛り 0.01 mm",
+        "1周 100目盛り"
+      ],
+      "progressive": true
     }
   ]
 }
