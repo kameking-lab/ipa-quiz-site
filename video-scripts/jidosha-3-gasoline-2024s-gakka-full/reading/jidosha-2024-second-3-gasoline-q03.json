@@ -1,0 +1,325 @@
+{
+  "question_id": "jidosha-2024-second-3-gasoline-q03",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2024/20250323_3g.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2024/20250323_kai.pdf"
+  },
+  "original": {
+    "prompt": "図に示す排気ガスの三元触媒の浄化特性において、（イ）と（ロ）に当てはまるものとして、下の組み合わせのうち、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "（イ）H₂O、（ロ）HC"
+      },
+      {
+        "label_official": "2",
+        "text": "（イ）O₂、（ロ）NOx"
+      },
+      {
+        "label_official": "3",
+        "text": "（イ）N₂、（ロ）NOx"
+      },
+      {
+        "label_official": "4",
+        "text": "（イ）NOx、（ロ）HC"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "排出ガス対策装置について、適切な組み合わせを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。排出ガス対策装置。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図に示す排気ガスの三元触媒の浄化特性において、空欄イと空欄ロに当てはまるものとして、選択肢の組み合わせのうち、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "空燃比に対する三元触媒の浄化率。イ、ロ、シーオーの3曲線と理論空燃比付近の制御範囲を示すです。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。空欄イエイチ2オー、空欄ロエイチシー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。空欄イオー2、空欄ロエヌOx。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。空欄イニュートン2、空欄ロエヌOx。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。空欄イエヌOx、空欄ロエイチシー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "排出ガス対策装置について、適切な組み合わせを一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。空欄イエヌOx、空欄ロエイチシーです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、空欄イエヌOx、空欄ロエイチシー、という内容でした。濃い側ではエヌOxの還元が進み、薄い側では酸素が増えてエイチシーの酸化が進む。二つの曲線はそれぞれこの傾向に一致する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、空欄イエイチ2オー、空欄ロエイチシー、という内容でした。空欄ロのエイチシーは合うが、水は炭化水素などの酸化によって生成するもので、空欄イの浄化対象ではない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、空欄イオー2、空欄ロエヌOx、という内容でした。酸素は酸化反応に使われ、エヌOxの還元は濃い側で進みやすいので空欄ロの曲線には合わない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、空欄イニュートン2、空欄ロエヌOx、という内容でした。窒素はエヌOxを還元したときの生成物です。エヌOxの浄化率は薄い側で下がるので空欄ロには当てはまらない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "二つの曲線はそれぞれこの傾向に一致する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "（イ）H₂O、（ロ）HC",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "（イ）O₂、（ロ）NOx",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "（イ）N₂、（ロ）NOx",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "（イ）NOx、（ロ）HC",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(イ)",
+      "meaning": "穴埋めの位置",
+      "reading": "空欄イ"
+    },
+    {
+      "literal": "(ロ)",
+      "meaning": "穴埋めの位置",
+      "reading": "空欄ロ"
+    },
+    {
+      "literal": "・",
+      "meaning": "語や項目の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "CO",
+      "meaning": "英字または略語",
+      "reading": "シーオー"
+    },
+    {
+      "literal": "₂",
+      "meaning": "添字",
+      "reading": "2"
+    },
+    {
+      "literal": "H",
+      "meaning": "英字または略語",
+      "reading": "エイチ"
+    },
+    {
+      "literal": "O",
+      "meaning": "英字または略語",
+      "reading": "オー"
+    },
+    {
+      "literal": "HC",
+      "meaning": "英字または略語",
+      "reading": "エイチシー"
+    },
+    {
+      "literal": "N",
+      "meaning": "英字または略語",
+      "reading": "エヌ"
+    },
+    {
+      "literal": "N",
+      "meaning": "空欄に続く単位",
+      "reading": "ニュートン"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "空燃比に対する三元触媒の浄化率。イ・ロ・COの3曲線と理論空燃比付近の制御範囲を示すです。"
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/jidosha-3-gasoline/20250323/q03.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "排出ガス対策装置",
+      "rows": [
+        [
+          "該当する選択肢",
+          "(イ)NOx、(ロ)HC"
+        ],
+        [
+          "判断の根拠",
+          "濃い側ではNOxの還元が進み、薄い側では酸素が増えてHCの酸化が進む"
+        ]
+      ]
+    }
+  ]
+}
