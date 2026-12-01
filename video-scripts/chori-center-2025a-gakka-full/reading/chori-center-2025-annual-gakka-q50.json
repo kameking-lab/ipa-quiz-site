@@ -1,0 +1,199 @@
+{
+  "question_id": "chori-center-2025-annual-gakka-q50",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.gifu.lg.jp/uploaded/attachment/476320.pdf#page=14",
+    "answer_url": "https://www.pref.gifu.lg.jp/uploaded/attachment/476321.pdf#page=1",
+    "law_reference_date": "2025-10-25"
+  },
+  "original": {
+    "prompt": "エマルション（乳濁液）の性質を示す食品として、正しいものを一つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "牛乳"
+      },
+      {
+        "label_official": "2",
+        "text": "みそ汁"
+      },
+      {
+        "label_official": "3",
+        "text": "果汁（ジュース）"
+      },
+      {
+        "label_official": "4",
+        "text": "ピューレー"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "エマルション、乳濁液、の性質を示す食品として、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問50。エマルション。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エマルション、乳濁液、の性質を示す食品として、正しいものを一つ選びなさい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。牛乳。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。みそ汁。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。果汁、ジュース。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ピューレー。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エマルション、乳濁液、の性質を示す食品として、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。牛乳です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "牛乳は、水相に乳脂肪の微小な油滴が分散する水中油滴型の乳濁液です。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。みそ汁の代表的な分散状態はみその固形粒子などが汁に浮かぶ懸濁です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。果汁は糖や酸などの水溶液を主体とし、果肉が入ると固形粒子が懸濁する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。ピューレーはすりつぶした固形粒子の分散が主体で、油滴と水相からなる乳濁液とは異なる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "牛乳は、水相に乳脂肪の微小な油滴が分散する水中油滴型の乳濁液です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "牛乳",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "みそ汁",
+      "error_span": "みそ汁",
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "果汁（ジュース）",
+      "error_span": "果汁（ジュース）",
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ピューレー",
+      "error_span": "ピューレー",
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ]
+}

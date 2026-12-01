@@ -1,0 +1,210 @@
+{
+  "question_id": "chori-center-2025-annual-gakka-q55",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.gifu.lg.jp/uploaded/attachment/476320.pdf#page=15",
+    "answer_url": "https://www.pref.gifu.lg.jp/uploaded/attachment/476321.pdf#page=1",
+    "law_reference_date": "2025-10-25"
+  },
+  "original": {
+    "prompt": "小麦粉生地の加水に関する記述について、正しいものを一つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ドウは、小麦粉に 20 ％程度の水を加えたものである。"
+      },
+      {
+        "label_official": "2",
+        "text": "バッターは、小麦粉に重量の 10 倍程度の水を加えたものである。"
+      },
+      {
+        "label_official": "3",
+        "text": "卵の換水値は、水を 1 とした場合、0.5 である。"
+      },
+      {
+        "label_official": "4",
+        "text": "中華麺が黄色くなるのは、加える「かん水」がアルカリ性のためである。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "小麦粉生地の加水に関する記述について、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問55。小麦粉生地の加水。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "小麦粉生地の加水に関する記述について、正しいものを一つ選びなさい。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ドウは、小麦粉に、20パーセント程度の水を加えたものである。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。バッターは、小麦粉に重量の、10倍程度の水を加えたものである。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。卵の換水値は、水を、1、とした場合、0.5、である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。中華麺が黄色くなるのは、加えるかん水がアルカリ性のためである。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "小麦粉生地の加水に関する記述について、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。中華麺が黄色くなるのは、加えるかん水がアルカリ性のためである。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "アルカリ性のかん水によって、小麦粉に含まれる色素が黄色を呈する。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。ドウはこねられるかたさの生地で、一般的なパンや麺の配合を20パーセント程度と一律に扱えない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。バッターは流動性のある生地だが、通常の衣やケーキ生地に重量の10倍もの加水はしない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。全卵にはおおむね4分の3の水分があり、水の0.5倍とするのは適切でない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "アルカリ性のかん水によって、小麦粉に含まれる色素が黄色を呈する。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ドウは、小麦粉に 20 ％程度の水を加えたものである。",
+      "error_span": "ドウは、小麦粉に 20 ％程度の水を加えたものである。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "バッターは、小麦粉に重量の 10 倍程度の水を加えたものである。",
+      "error_span": "バッターは、小麦粉に重量の 10 倍程度の水を加えたものである。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "卵の換水値は、水を 1 とした場合、0.5 である。",
+      "error_span": "卵の換水値は、水を 1 とした場合、0.5 である。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "中華麺が黄色くなるのは、加える「かん水」がアルカリ性のためである。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "単位",
+      "reading": "パーセント"
+    }
+  ]
+}

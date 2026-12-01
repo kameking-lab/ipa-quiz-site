@@ -1,0 +1,207 @@
+{
+  "question_id": "chori-center-2025-annual-gakka-q37",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.gifu.lg.jp/uploaded/attachment/476320.pdf#page=10",
+    "answer_url": "https://www.pref.gifu.lg.jp/uploaded/attachment/476321.pdf#page=1",
+    "law_reference_date": "2025-10-25"
+  },
+  "original": {
+    "prompt": "ウエルシュ菌とその食中毒に関する記述について、正しいものを一つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "潜伏期間は、1～3 日である。"
+      },
+      {
+        "label_official": "2",
+        "text": "食品を再加熱することにより、食中毒の発生を防ぐことができる。"
+      },
+      {
+        "label_official": "3",
+        "text": "1 事件当たりの患者数は少なく、大規模な食中毒にはならない。"
+      },
+      {
+        "label_official": "4",
+        "text": "原因食品は、加熱調理後にそのまま室温で放置されたものが多い。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "ウエルシュ菌とその食中毒に関する記述について、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問37。ウエルシュ菌による食中毒。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ウエルシュ菌とその食中毒に関する記述について、正しいものを一つ選びなさい。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。潜伏期間は、1から3日である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。食品を再加熱することにより、食中毒の発生を防ぐことができる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。1、事件当たりの患者数は少なく、大規模な食中毒にはならない。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。原因食品は、加熱調理後にそのまま室温で放置されたものが多い。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ウエルシュ菌とその食中毒に関する記述について、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。原因食品は、加熱調理後にそのまま室温で放置されたものが多い。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "加熱後の室温放置で菌が増殖しやすいため、作り置きの温度管理が重要になる。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。潜伏期間は一般に6から18時間程度で、1から3日より短い。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。加熱に耐える芽胞があるため、再加熱だけに頼らず、調理後の速やかな冷却や温度管理を行う。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。大鍋で作ったカレーや煮物などで菌が増殖し、多人数が食べると大規模な集団発生につながる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "加熱後の室温放置で菌が増殖しやすいため、作り置きの温度管理が重要になる。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "潜伏期間は、1～3 日である。",
+      "error_span": "潜伏期間は、1～3 日である。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "食品を再加熱することにより、食中毒の発生を防ぐことができる。",
+      "error_span": "食品を再加熱することにより、食中毒の発生を防ぐことができる。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "1 事件当たりの患者数は少なく、大規模な食中毒にはならない。",
+      "error_span": "1 事件当たりの患者数は少なく、大規模な食中毒にはならない。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "原因食品は、加熱調理後にそのまま室温で放置されたものが多い。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "~",
+      "meaning": "範囲",
+      "reading": "から"
+    }
+  ]
+}
