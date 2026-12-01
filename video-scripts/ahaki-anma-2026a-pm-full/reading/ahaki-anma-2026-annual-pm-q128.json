@@ -113,7 +113,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。虚秘、気血を補うです。",
+      "say": "正解は4番。排便を支える力が不足する虚秘では、気と血を補います。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "虚秘は気血の不足により排便する力が弱まって起こる便秘で、治療は気血を補います。他の選択肢は、病型と治療方針の組合せが合っていません。",
+      "say": "虚秘と「気血を補う」の組合せです。東洋医学で虚は、体の働きに必要な力などが不足する状態です。虚秘では便を送る力や潤いが不足すると考えます。熱秘は余分な熱、冷秘は体を温める力の不足、気秘は気の滞りに着目します。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -134,7 +134,7 @@
       "id": "summary-10",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "虚秘は気血の不足により排便する力が弱まって起こる便秘で、治療は気血を補います。",
+      "say": "便秘でも、熱や気の滞りによる場合と、力が不足して起こる場合では方針が変わります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -145,9 +145,9 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "熱 秘 ― 虚熱を除く。",
-      "error_span": "熱 秘 ― 虚熱を除く。",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "虚熱を除く",
+      "error_span": "虚熱を除く",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-9"
       ]
@@ -155,9 +155,9 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "冷 秘 ― 寒邪を除く。",
-      "error_span": "冷 秘 ― 寒邪を除く。",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "寒邪を除く",
+      "error_span": "寒邪を除く",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-9"
       ]
@@ -165,9 +165,9 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "気 秘 ― 津液を補う。",
-      "error_span": "気 秘 ― 津液を補う。",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "津液を補う",
+      "error_span": "津液を補う",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-9"
       ]
@@ -175,7 +175,7 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "虚 秘 ― 気血を補う。",
+      "judgement_span": "気血を補う",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
@@ -188,6 +188,32 @@
       "literal": "-",
       "meaning": "項目・型番の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "便秘の病型と治療方針",
+      "caption": "東洋医学で考える主な要因を比べる",
+      "rows": [
+        [
+          "熱秘",
+          "余分な熱に対処"
+        ],
+        [
+          "冷秘",
+          "体を温める"
+        ],
+        [
+          "気秘",
+          "気の流れを調える"
+        ],
+        [
+          "虚秘",
+          "気血を補う"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

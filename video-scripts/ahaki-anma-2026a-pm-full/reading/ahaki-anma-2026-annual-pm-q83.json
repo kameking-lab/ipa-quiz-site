@@ -111,7 +111,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。憂青です。",
+      "say": "正解は4番。「憂」は金、「青」は木に当たり、金が木を抑える組合せです。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "各項目を五行に当てはめて比べます。涙は肝、木、苦は心、火、です。唇は脾、土、商は肺、金、です。鼻は肺、金、腐は腎、水、です。憂は肺、金、青は木です。相剋は木剋土、土剋水、水剋火、火剋金、金剋木の関係です。選択肢4の金と木は金剋木にあたり、相剋関係になります。",
+      "say": "憂と青です。五行色体は、感情や色などを木・火・土・金・水に対応させた表です。金に当たる憂が、木に当たる青を抑えるので相剋です。涙と苦は木と火、唇と商は土と金、鼻と腐は金と水です。この3組は、先の五行が次を生む相生に当たります。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -132,7 +132,7 @@
       "id": "summary-10",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "各項目を五行に当てはめて比べます。",
+      "say": "五行色体では、言葉を五行に置き換えてから、どちらが相手を抑えるかを考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -145,7 +145,7 @@
       "verdict": "incorrect",
       "judgement_span": "涙 苦",
       "error_span": "涙 苦",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-9"
       ]
@@ -155,7 +155,7 @@
       "verdict": "incorrect",
       "judgement_span": "唇 商",
       "error_span": "唇 商",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-9"
       ]
@@ -165,7 +165,7 @@
       "verdict": "incorrect",
       "judgement_span": "鼻 腐",
       "error_span": "鼻 腐",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-9"
       ]
@@ -179,6 +179,32 @@
       "covered_by": [
         "reason-9"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "五行色体の相剋と相生",
+      "caption": "感情や色などを五行に置き換える",
+      "rows": [
+        [
+          "憂と青",
+          "金と木。金は木を抑える"
+        ],
+        [
+          "涙と苦",
+          "木と火。木は火を生む"
+        ],
+        [
+          "唇と商",
+          "土と金。土は金を生む"
+        ],
+        [
+          "鼻と腐",
+          "金と水。金は水を生む"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

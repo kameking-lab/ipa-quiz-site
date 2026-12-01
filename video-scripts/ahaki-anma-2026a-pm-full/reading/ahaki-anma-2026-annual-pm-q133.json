@@ -111,7 +111,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。痰火を除くです。",
+      "say": "正解は3番。急な強い耳鳴りと、赤い舌に黄色く粘る舌苔から、痰火を除く方針です。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "深酒や甘い物の過食で痰湿が生じ、それが熱化した状態、痰火、と考えられます。急に起こった強い耳鳴り、耳閉感、めまい、頭重感があり、舌質は紅、舌苔は黄膩、脈は滑数です。これは痰火の所見ですので、治療方針は痰火を除くことです。",
+      "say": "痰火を除く方針です。東洋医学で痰火は、巡りの悪い水分に熱が加わった状態です。食べ過ぎや酒の後に頭が重く、急な耳鳴りが出ました。赤い舌と黄色く粘る苔、速い脈も熱の手掛かりです。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。脾陽を補うのは、脾の陽気不足による冷えや軟便などがある場合です。症例は紅舌、黄膩苔、数脈など熱の所見があり、虚寒の所見がないので、誤りです。",
+      "say": "1番の脾陽を補うのは、胃腸を温める力が不足し、腹が冷えるような場合です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。腎陰を補うのは、腎陰虚による慢性的な耳鳴りや熱感などの虚熱の場合です。症例は急に発症し、黄膩苔、滑数脈という実の所見なので、誤りです。",
+      "say": "2番の腎陰を補うのは、体の潤いが不足する病証の方針です。この例では急な強い症状と粘る苔が目立ちます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。瘀血を除くのは、刺痛や暗紫舌、渋脈など瘀血の所見がある場合です。症例にそれらの所見はないので、誤りです。",
+      "say": "4番の瘀血を除く方針は、血が滞った病証に用います。設問の黄色く粘る苔は水分の滞りと熱を示す所見です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -168,7 +168,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "深酒や甘い物の過食で痰湿が生じ、それが熱化した状態、痰火、と考えられます。",
+      "say": "頭が重いという所見と、舌や脈の熱の反応を合わせ、痰火の病証を考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -181,7 +181,7 @@
       "verdict": "incorrect",
       "judgement_span": "脾陽を補う。",
       "error_span": "脾陽を補う。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -191,7 +191,7 @@
       "verdict": "incorrect",
       "judgement_span": "腎陰を補う。",
       "error_span": "腎陰を補う。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-11"
       ]
@@ -211,10 +211,32 @@
       "verdict": "incorrect",
       "judgement_span": "瘀血を除く。",
       "error_span": "瘀血を除く。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "耳鳴りに伴う痰火の手掛かり",
+      "caption": "急な耳鳴りと舌、脈を合わせて見る",
+      "rows": [
+        [
+          "頭重感と粘る舌苔",
+          "水分が滞る所見"
+        ],
+        [
+          "赤い舌、黄色い舌苔、速い脈",
+          "熱の所見"
+        ],
+        [
+          "治療方針",
+          "痰火を除く"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

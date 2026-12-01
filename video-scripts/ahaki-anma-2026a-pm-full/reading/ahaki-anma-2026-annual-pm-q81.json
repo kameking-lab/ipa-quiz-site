@@ -111,7 +111,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。裏重です。",
+      "say": "正解は2番。「裏」と「重い」は、どちらも陰に分けます。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "陰陽の分類では、熱、明、昼は陽、寒、暗、夜は陰に属します。また、表は陽で裏は陰、上は陽で下は陰、天は陽で地は陰です。重い、重、は下に向かう性質があるため陰に属します。したがって、裏と重はどちらも陰で、属性が同じ組合せになります。",
+      "say": "東洋医学の陰陽では、反対の性質を組にして考えます。外に現れる表に対して、内に隠れる裏は陰です。軽さを陽とするので、重さは陰です。1番の熱と血、3番の下と明、4番の昼と地は、それぞれ陰と陽が混ざります。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -132,7 +132,7 @@
       "id": "summary-10",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "陰陽の分類では、熱、明、昼は陽、寒、暗、夜は陰に属します。",
+      "say": "表と裏、軽さと重さを対にして考えると、裏と重さはどちらも陰になります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -145,7 +145,7 @@
       "verdict": "incorrect",
       "judgement_span": "熱 血",
       "error_span": "熱 血",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-9"
       ]
@@ -165,7 +165,7 @@
       "verdict": "incorrect",
       "judgement_span": "下 明",
       "error_span": "下 明",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-9"
       ]
@@ -175,10 +175,28 @@
       "verdict": "incorrect",
       "judgement_span": "昼 地",
       "error_span": "昼 地",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-9"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "陰陽で対になる性質",
+      "caption": "裏と重は同じ側に入る",
+      "rows": [
+        [
+          "表と裏",
+          "表は陽、裏は陰"
+        ],
+        [
+          "軽と重",
+          "軽は陽、重は陰"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }
