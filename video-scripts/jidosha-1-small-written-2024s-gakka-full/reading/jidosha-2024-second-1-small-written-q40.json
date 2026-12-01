@@ -1,0 +1,258 @@
+{
+  "question_id": "jidosha-2024-second-1-small-written-q40",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2024/20250323_1k.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2024/20250323_kai.pdf"
+  },
+  "original": {
+    "prompt": "こもり音の指摘のあるFR車で2WDの5速マニュアル・トランスミッション車を試乗したところ、下記の条件で再現した。この結果から点検する箇所として、不適切なものは次のうちどれか。\n試乗結果\n①　3速、4速、5速の90km/h付近で走行すると発生する。\n②　発生しているときにクラッチ・ペダルを踏んで、駆動トルクを遮断して惰行すると発生しない。\n③　停車時、エンジン・レーシングで①再現時のエンジン回転速度にしても発生しない。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "(1)エンジンとトランスミッションの締め付け部"
+      },
+      {
+        "label_official": "2",
+        "text": "(2)センタ・ベアリングの取り付け位置"
+      },
+      {
+        "label_official": "3",
+        "text": "(3)プロペラ・シャフトのアンバランス量"
+      },
+      {
+        "label_official": "4",
+        "text": "(4)ディファレンシャルの取り付け位置"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "こもり音の指摘のあるFR車について、不適切なものはどれですか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問40。こもり音の指摘のあるFR車。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "こもり音の指摘のあるエフ、アール車で2ダブリュー、ディーの5速マニュアル、トランスミッション車を試乗したところ、下記の条件で再現した。この結果から点検する箇所として、不適切なものは次のうちどれか。試乗結果。番号1、 3速、4速、5速の90キロメートル毎時付近で走行すると発生する。番号2、 発生しているときにクラッチ、ペダルを踏んで、駆動トルクを遮断して惰行すると発生しない。番号3、 停車時、エンジン、レーシングで番号1、再現時のエンジン回転速度にしても発生しない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エンジンとトランスミッションの締め付け部。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。センタ、ベアリングの取り付け位置。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。プロペラ、シャフトのアンバランス量。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ディファレンシャルの取り付け位置。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "こもり音の指摘のあるエフ、アール車について、不適切なものはどれですか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番、プロペラ、シャフトのアンバランス量です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "トルクとは、軸などを回す力の強さです。3番は「プロペラ、シャフトのアンバランス量」という内容でした。車速が同じでも駆動トルクを遮断すると発生しないことから、こもり音は駆動トルクに依存する振動、駆動系の曲げ振動や取り付け状態、によるものと考えられる。プロペラ、シャフトのアンバランスは回転速度に依存し、クラッチを切って惰行しても同じ車速なら発生するため点検箇所として適切でない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「エンジンとトランスミッションの締め付け部」という内容でした。適切。駆動トルクがかかるとパワー、プラントの曲げ振動が生じるため、エンジンとトランスミッションの締め付け部は点検対象となる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「センタ、ベアリングの取り付け位置」という内容でした。適切。センタ、ベアリングの取り付け位置が不適切だとプロペラ、シャフトの継手角度がずれ、駆動トルクがかかったときに振動が生じるため点検対象となる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「ディファレンシャルの取り付け位置」という内容でした。適切。ディファレンシャルの取り付け位置がずれると継手角度が変わり、駆動トルクに応じた振動、こもり音の原因となるため点検対象となる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "(3)プロペラ・シャフトのアンバランス量",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "(1)エンジンとトランスミッションの締め付け部",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "(2)センタ・ベアリングの取り付け位置",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "(4)ディファレンシャルの取り付け位置",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-3",
+        "reason-1",
+        "reason-2",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "こもり音の指摘のあるFR車",
+      "rows": [
+        [
+          "プロペラ・シャフトのアンバランス量",
+          "車速が同じでも駆動トルクを遮断すると発生しないことから"
+        ],
+        [
+          "エンジンとトランスミッションの締め付け部",
+          "適切。駆動トルクがかかるとパワー・プラントの曲げ振動が生じるため"
+        ],
+        [
+          "ディファレンシャルの取り付け位置",
+          "適切。ディファレンシャルの取り付け位置がずれると継手角度が変わり"
+        ]
+      ]
+    }
+  ]
+}
