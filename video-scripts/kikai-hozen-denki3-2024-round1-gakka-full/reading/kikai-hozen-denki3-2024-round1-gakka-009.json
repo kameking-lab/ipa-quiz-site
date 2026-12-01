@@ -1,0 +1,194 @@
+{
+  "question_id": "kikai-hozen-denki3-2024-round1-gakka-009",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kikaihozenshi.jp/pdf/2024/2024_3kyu_denki_mondai_1.pdf#page=2",
+    "answer_url": "https://www.kikaihozenshi.jp/pdf/2024/2024_3kyu_denki_kaitou_1.pdf",
+    "attribution": "出典：日本プラントメンテナンス協会 機械保全（電気系保全作業）3級 2024年度 第1回 学科 問9。解説は過去問AIの独自作成。"
+  },
+  "original": {
+    "prompt": "下図は、特性要因図である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "この記述が正しければまる、誤りならばつを選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。品質管理の図。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図の内容は、特性要因図である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "左から高さが低くなる棒が並び、左下から右上へ点を結んだ折れ線が重なっています。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述が正しければまる、誤りならばつを選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。記述は誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "記述では「図の内容は、特性要因図である」としていました。特性要因図は、結果に影響する原因を枝分かれで整理する図です。図は、大きい順の棒グラフと累積を示す折れ線を組み合わせたパレート図です。原因と結果の関係を枝分かれで表す特性要因図とは異なります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "原因と結果の関係を枝分かれで表す特性要因図とは異なります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "×"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "下図は、特性要因図である",
+      "error_span": "下図は、特性要因図である",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "下図は、特性要因図である",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/kikai-hozen3/2024-round1-q09.webp"
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "真偽法の正しい選択肢",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "真偽法の誤りの選択肢",
+      "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "品質管理の図",
+      "rows": [
+        [
+          "判断の軸",
+          "原因と結果の関係を枝分かれで表す特性要因図とは異なります"
+        ]
+      ]
+    }
+  ]
+}

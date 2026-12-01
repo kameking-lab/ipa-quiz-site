@@ -1,0 +1,159 @@
+{
+  "question_id": "kikai-hozen-2023-kikai2-gakka-q13",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kikaihozenshi.jp/pdf/2023/2023_2kyu_kikai_mondai.pdf",
+    "answer_url": "https://www.kikaihozenshi.jp/pdf/2023/2023_2kyu_kikai_kaitou.pdf",
+    "attribution": "出典：JIPM 機械保全技能検定 2023年度 第2回 2級 機械系保全作業 学科 No.13。解説は過去問AIの独自作成。"
+  },
+  "original": {
+    "prompt": "サージングとは、液体の圧力が下がり、局部的な高い真空が生じて気泡が発生する現象である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（〇）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "この記述が正しければまる、誤りならばつを選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。サージング。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "サージングとは、液体の圧力が下がり、局部的な高い真空が生じて気泡が発生する現象である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述が正しければまる、誤りならばつを選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。記述は誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "記述では「サージングとは、液体の圧力が下がり、局部的な高い真空が生じて気泡が発生する現象である」としていました。記述が示すのはキャビテーションです。サージングは、流体機械と配管系の運転が不安定になり、流量や圧力が周期的に変動する現象で、気泡の発生という定義ではない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "サージングは、流体機械と配管系の運転が不安定になり、流量や圧力が周期的に変動する現象で、気泡の発生という定義ではない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "×"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "サージングとは、液体の圧力が下がり、局部的な高い真空が生じて気泡が発生する現象である",
+      "error_span": "サージングとは、液体の圧力が下がり、局部的な高い真空が生じて気泡が発生する現象である",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "サージングとは、液体の圧力が下がり、局部的な高い真空が生じて気泡が発生する現象である",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "真偽法の正しい選択肢",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "真偽法の誤りの選択肢",
+      "reading": "ばつ"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題時点の法令上の判断",
+      "source": "https://www.kikaihozenshi.jp/pdf/2023/2023_2kyu_kikai_kaitou.pdf"
+    },
+    {
+      "claim": "出題時点の法令上の判断",
+      "source": "https://www.ebara.com/content/dam/ebara/grand-masters/entities/ja/technology/randd/pdf/pump_cavitation_phenomenon_part1.pdf.coredownload.inline.pdf"
+    }
+  ]
+}

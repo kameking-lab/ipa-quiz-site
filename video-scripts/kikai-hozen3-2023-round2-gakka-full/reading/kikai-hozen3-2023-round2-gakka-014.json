@@ -1,0 +1,166 @@
+{
+  "question_id": "kikai-hozen3-2023-round2-gakka-014",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kikaihozenshi.jp/pdf/2023/2023__3kyu_kikai_mondai_2.pdf#page=2",
+    "answer_url": "https://www.kikaihozenshi.jp/pdf/2023/2023__3kyu_kikai_kaitou_2.pdf",
+    "attribution": "出典：日本プラントメンテナンス協会 2023年度 第2回 機械保全技能検定 3級 機械系保全作業 学科 問14。解説は過去問AIの独自作成。"
+  },
+  "original": {
+    "prompt": "ボール盤を使用した切削作業では、必ず手袋を装着する。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "この記述が正しければまる、誤りならばつを選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。ボール盤。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ボール盤を使用した切削作業では、必ず手袋を装着する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述が正しければまる、誤りならばつを選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。記述は誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "記述では「ボール盤を使用した切削作業では、必ず手袋を装着する」としていました。ボール盤は、材料に穴をあける工作機械です。切削は、刃物で材料の一部を削り取る加工です。ボール盤では、回転するドリルなどに手袋が巻き込まれる危険があります。切削作業で必ず手袋を着けるとする記述は誤りで、回転部への巻込みを防ぐことが必要です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "切削作業で必ず手袋を着けるとする記述は誤りで、回転部への巻込みを防ぐことが必要です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "×"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "ボール盤を使用した切削作業では、必ず手袋を装着する",
+      "error_span": "ボール盤を使用した切削作業では、必ず手袋を装着する",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "ボール盤を使用した切削作業では、必ず手袋を装着する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "真偽法の正しい選択肢",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "真偽法の誤りの選択肢",
+      "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "term_list",
+      "title": "ボール盤",
+      "rows": [
+        [
+          "ボール盤",
+          "材料に穴をあける工作機械"
+        ],
+        [
+          "切削",
+          "刃物で材料の一部を削り取る加工"
+        ]
+      ]
+    }
+  ]
+}

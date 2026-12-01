@@ -1,0 +1,304 @@
+{
+  "question_id": "kikai-hozen-2023-kikai2-gakka-q47",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kikaihozenshi.jp/pdf/2023/2023_2kyu_kikai_mondai.pdf",
+    "answer_url": "https://www.kikaihozenshi.jp/pdf/2023/2023_2kyu_kikai_kaitou.pdf",
+    "attribution": "出典：JIPM 機械保全技能検定 2023年度 第2回 2級 機械系保全作業 学科 No.47。解説は過去問AIの独自作成。"
+  },
+  "original": {
+    "prompt": "下図において、両端支持はりに集中荷重が作用する場合の反力として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "RA＝90N　RB＝210N"
+      },
+      {
+        "label_official": "イ",
+        "text": "RA=120N　RB＝180N"
+      },
+      {
+        "label_official": "ウ",
+        "text": "RA=180N　RB＝120N"
+      },
+      {
+        "label_official": "エ",
+        "text": "RA＝210N　RB＝90N"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "反力について、適切なものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問47。反力。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "両端支持はりに集中荷重が作用する場合の反力として、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "両端支持はり。全長100センチメートル、左支点エーから30センチメートル、右支点ビーから70センチメートルの位置に下向きの集中荷重ダブリューイコール300ニュートンが作用し、両支点の反力をアールエー、アールビーとする。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。反力アールエーは90ニュートン。反力アールビーは210ニュートン。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。反力アールエーは120ニュートン。反力アールビーは180ニュートン。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。反力アールエーは180ニュートン。反力アールビーは120ニュートン。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。反力アールエーは210ニュートン。反力アールビーは90ニュートン。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "反力について、適切なものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。反力アールエーは210ニュートン。反力アールビーは90ニュートンです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは「反力アールエーは210ニュートン。反力アールビーは90ニュートン」でした。反力は、荷重を受け止める支点からの押し返しです。条件の値は、100センチメートル、30センチメートル、70センチメートル、300ニュートンです。支点の反力は、荷重を受け止める押し返しです。まず左端のエーを中心に、はりを回そうとする力の働きを比べます。荷重300ニュートンの腕の長さは30センチメートル。ビーの反力の腕の長さは100センチメートルです。300に30を掛け、100で割ると、ビーは90ニュートンです。両支点の反力の和は300ニュートン。だからエーは300から90を引いた210ニュートンです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは「反力アールエーは90ニュートン。反力アールビーは210ニュートン」でした。荷重位置はエーから30センチメートルで、エーに近い。エーの反力は210ニュートン、ビーは90ニュートンとなるため、この肢は左右の値が逆です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは「反力アールエーは120ニュートン。反力アールビーは180ニュートン」でした。鉛直力の合計は300ニュートンだが、エーまわりのモーメントは釣り合わない。アールビー掛ける100イコール300掛ける30より、アールビーは90ニュートンとなります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは「反力アールエーは180ニュートン。反力アールビーは120ニュートン」でした。反力の和は300ニュートンになるものの、アールビーイコール120ニュートンは荷重の作用位置に合わない。エーから荷重点までの距離は30センチメートルです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[エ]",
+      "say": "だからエーは300から90を引いた210ニュートンです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "RA＝90N　RB＝210N",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "RA=120N　RB＝180N",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "RA=180N　RB＝120N",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "RA＝210N　RB＝90N",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/kikai-hozen/2023-q47.webp"
+  ],
+  "symbols": [
+    {
+      "literal": "cm",
+      "meaning": "単位",
+      "reading": "センチメートル"
+    },
+    {
+      "literal": "N",
+      "meaning": "単位",
+      "reading": "ニュートン"
+    },
+    {
+      "literal": "=",
+      "meaning": "等号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "掛ける"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "反力",
+      "rows": [
+        [
+          "Bの反力",
+          "300 × 30 ÷ 100 ＝ 90 N"
+        ],
+        [
+          "Aの反力",
+          "300 − 90 ＝ 210 N"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "100 cm",
+        "30 cm",
+        "70 cm",
+        "300 N"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題時点の法令上の判断",
+      "source": "https://www.kikaihozenshi.jp/pdf/2023/2023_2kyu_kikai_kaitou.pdf"
+    }
+  ]
+}

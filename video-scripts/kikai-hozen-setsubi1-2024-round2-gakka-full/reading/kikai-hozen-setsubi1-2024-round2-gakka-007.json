@@ -1,0 +1,184 @@
+{
+  "question_id": "kikai-hozen-setsubi1-2024-round2-gakka-007",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kikaihozenshi.jp/pdf/2024/2024_1kyu_setubi_mondai.pdf#page=2",
+    "answer_url": "https://www.kikaihozenshi.jp/pdf/2024/2024_1kyu_setubi_kaitou.pdf",
+    "attribution": "出典：日本プラントメンテナンス協会 機械保全（設備診断作業）1級 2024年度 第2回 学科 問7。解説は過去問AIの独自作成。"
+  },
+  "original": {
+    "prompt": "ある設備において、設備の稼働時間の合計が200時間、故障停止回数が4回、故障の修復にかかった時間の合計が80時間であった。このときのMTTRは10時間である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "この記述が正しければまる、誤りならばつを選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問7。エムティーティーアール。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある設備において、設備の稼働時間の合計が200時間、故障停止回数が4回、故障の修復にかかった時間の合計が80時間であった。このときのエムティーティーアールは10時間である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述が正しければまる、誤りならばつを選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。記述は誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "記述では「このときのエムティーティーアールは10時間である」としていました。エムティーティーアールは、故障1回を直すのにかかる平均時間です。条件の値は、200時間、4回、80時間、10時間です。エムティーティーアールは故障1回当たりの平均修復時間です。修復時間合計80時間を故障停止4回で割り、80割る4イコール20時間となります。稼働時間合計200時間はエムティーティーアールの分子にしません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "稼働時間合計200時間はエムティーティーアールの分子にしません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "×"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "ある設備において、設備の稼働時間の合計が200時間、故障停止回数が4回、故障の修復にかかった時間の合計が80時間であった。このときのMTTRは10時間である",
+      "error_span": "ある設備において、設備の稼働時間の合計が200時間、故障停止回数が4回、故障の修復にかかった時間の合計が80時間であった。このときのMTTRは10時間である",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "ある設備において、設備の稼働時間の合計が200時間、故障停止回数が4回、故障の修復にかかった時間の合計が80時間であった。このときのMTTRは10時間である",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "真偽法の正しい選択肢",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "真偽法の誤りの選択肢",
+      "reading": "ばつ"
+    },
+    {
+      "literal": "÷",
+      "meaning": "除算",
+      "reading": "割る"
+    },
+    {
+      "literal": "=",
+      "meaning": "等号",
+      "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "エムティーティーアール",
+      "rows": [
+        [
+          "手順1",
+          "修復時間合計80時間を故障停止4回で割り、80÷4=20時間となります"
+        ],
+        [
+          "手順2",
+          "稼働時間合計200時間はMTTRの分子にしません"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "200時間",
+        "4回",
+        "80時間",
+        "10時間"
+      ]
+    }
+  ]
+}
