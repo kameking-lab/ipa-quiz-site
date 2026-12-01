@@ -1,0 +1,205 @@
+{
+  "question_id": "jobpass3-2023-early-gakka-q17",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_05first-3.pdf",
+    "answer_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_05first-ans.pdf"
+  },
+  "original": {
+    "prompt": "社外文書の種類と使い方に関する記述の正誤の組み合わせとして、適切なものを選択肢から選べ。\n\nａ．見積書は、製品やサービスの金額を提示するための文書で、金額のほかに納期や支払い条件、有効期限も記載するとよい。ｂ．案内状は、お客さまや関係者を展示会やセミナーへ招待するための文書で、来場時の驚きを大きくするために対象商品や講義内容は伏せるとよい。ｃ．通知状は、社内での決定事項を広く社外に周知する文書で、年末年始などの長期休暇や店内改装による休業などを周知する場合に利用するとよい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "ａ：正、ｂ：誤、ｃ：正"
+      },
+      {
+        "label_official": "イ",
+        "text": "ａ：誤、ｂ：誤、ｃ：正"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ａ：正、ｂ：正、ｃ：誤"
+      }
+    ],
+    "answer_official_label": "ア",
+    "question_label_official": "問題4（2）"
+  },
+  "ask": {
+    "text": "取り引きに使う文書について、適切な組み合わせを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q17.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。取り引きに使う文書。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q17.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "社外文書の種類と使い方に関する記述の正誤の組み合わせとして、適切なものを選択肢から選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q17.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エー.見積書は、製品やサービスの金額を提示するための文書で、金額のほかに納期や支払い条件、有効期限も記載するとよい。ビー.案内状は、お客さまや関係者を展示会やセミナーへ招待するための文書で、来場時の驚きを大きくするために対象商品や講義内容は伏せるとよい。シー.通知状は、社内での決定事項を広く社外に周知する文書で、年末年始などの長期休暇や店内改装による休業などを周知する場合に利用するとよい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.c04",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。エー、正しい、ビー、誤り、シー、正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q17.c05",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。エー、誤り、ビー、誤り、シー、正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q17.c06",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。エー、正しい、ビー、正しい、シー、誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q17.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "取り引きに使う文書について、適切な組み合わせを一つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q17.c08",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解は、ア。エー、正しい、ビー、誤り、シー、正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q17.c09",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア。エー、正しい、ビー、誤り、シー、正しい。見積書には金額と取引条件を記し、休業などは通知状で周知できます。案内状には対象商品や講義の概要などを示します。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q17.c10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。エー、誤り、ビー、誤り、シー、正しい。有効期限や納期などは見積金額が適用される条件なので、エーも適切です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q17.c11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。エー、正しい、ビー、正しい、シー、誤り。展示会などの案内状では参加の判断に必要な情報を知らせるため、ビーは誤りです。休業の周知を通知状で行うシーは正しい。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "ａ：正、ｂ：誤、ｃ：正",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q17.c09"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "ａ：誤、ｂ：誤、ｃ：正",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q17.c10"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "ａ：正、ｂ：正、ｃ：誤",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q17.c11"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "a",
+      "meaning": "エー",
+      "reading": "エー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q17.c09",
+        "q17.c10",
+        "q17.c11"
+      ],
+      "kind": "compare",
+      "title": "取り引きに使う文書",
+      "rows": [
+        [
+          "ア",
+          "ａ：正、ｂ：誤、ｃ：正"
+        ],
+        [
+          "イ",
+          "ａ：誤、ｂ：誤、ｃ：正"
+        ],
+        [
+          "ウ",
+          "ａ：正、ｂ：正、ｃ：誤"
+        ]
+      ],
+      "active": {
+        "q17.c09": 0,
+        "q17.c10": 1,
+        "q17.c11": 2
+      }
+    }
+  ]
+}

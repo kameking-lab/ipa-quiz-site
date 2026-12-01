@@ -1,0 +1,213 @@
+{
+  "question_id": "jobpass3-2023-early-gakka-q09",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_05first-3.pdf",
+    "answer_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_05first-ans.pdf"
+  },
+  "original": {
+    "prompt": "敬語の使い方に関する記述の正誤の組み合わせとして、適切なものを選択肢から選べ。\n\nａ．上司に対して、「資料を拝見しましたか」と質問する。ｂ．職場の先輩に対して、「お客さまが応接室にいらっしゃいます」と伝える。ｃ．来社したお客さまに対して、「会議室へご案内いたします」と言う。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "ａ：誤、ｂ：誤、ｃ：正"
+      },
+      {
+        "label_official": "イ",
+        "text": "ａ：正、ｂ：正、ｃ：誤"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ａ：誤、ｂ：正、ｃ：正"
+      }
+    ],
+    "answer_official_label": "ウ",
+    "question_label_official": "問題2（4）"
+  },
+  "ask": {
+    "text": "相手に応じた敬語について、適切な組み合わせを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q9.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。相手に応じた敬語。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q9.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "敬語の使い方に関する記述の正誤の組み合わせとして、適切なものを選択肢から選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q9.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エー.上司に対して、「資料を拝見しましたか」と質問する。ビー.職場の先輩に対して、「お客さまが応接室にいらっしゃいます」と伝える。シー.来社したお客さまに対して、「会議室へご案内いたします」と言う。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.c04",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。エー、誤り、ビー、誤り、シー、正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q9.c05",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。エー、正しい、ビー、正しい、シー、誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q9.c06",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。エー、誤り、ビー、正しい、シー、正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q9.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "相手に応じた敬語について、適切な組み合わせを一つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q9.c08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解は、ウ。エー、誤り、ビー、正しい、シー、正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q9.c09",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。エー、誤り、ビー、正しい、シー、正しい。上司が見る場合は「ご覧になりましたか」と尋ねる。「いらっしゃいます」と「ご案内いたします」はそれぞれ相手側と自分側の動作に合っている。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q9.c10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア。エー、誤り、ビー、誤り、シー、正しい。「いらっしゃる」は顧客がいることを表す尊敬語なので、ビーも正しい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q9.c11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。エー、正しい、ビー、正しい、シー、誤り。「拝見」は自分側の動作に使う謙譲語で、上司の動作を尋ねるエーでは不適切です。「ご案内いたします」を使うシーは適切です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "ａ：誤、ｂ：誤、ｃ：正",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q9.c10"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "ａ：正、ｂ：正、ｃ：誤",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q9.c11"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "ａ：誤、ｂ：正、ｃ：正",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q9.c09"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "b",
+      "meaning": "ビー",
+      "reading": "ビー"
+    },
+    {
+      "literal": "a",
+      "meaning": "エー",
+      "reading": "エー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q9.c09",
+        "q9.c10",
+        "q9.c11"
+      ],
+      "kind": "compare",
+      "title": "相手に応じた敬語",
+      "rows": [
+        [
+          "ア",
+          "ａ：誤、ｂ：誤、ｃ：正"
+        ],
+        [
+          "イ",
+          "ａ：正、ｂ：正、ｃ：誤"
+        ],
+        [
+          "ウ",
+          "ａ：誤、ｂ：正、ｃ：正"
+        ]
+      ],
+      "active": {
+        "q9.c09": 2,
+        "q9.c10": 0,
+        "q9.c11": 1
+      }
+    }
+  ]
+}

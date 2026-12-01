@@ -1,0 +1,197 @@
+{
+  "question_id": "jobpass3-2023-early-gakka-q01",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_05first-3.pdf",
+    "answer_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_05first-ans.pdf"
+  },
+  "original": {
+    "prompt": "次の空欄に入れるべき適切な語句を選択肢から選べ。\n\n航空券や宿泊料、スポーツ観戦チケットなどにおいて、需要や供給の状況に合わせて価格を変動させることにより、利益を最大化することを（　）という。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "シミュレーション"
+      },
+      {
+        "label_official": "イ",
+        "text": "ダイナミック・プライシング"
+      },
+      {
+        "label_official": "ウ",
+        "text": "パブリシティ"
+      }
+    ],
+    "answer_official_label": "イ",
+    "question_label_official": "問題1（1）"
+  },
+  "ask": {
+    "text": "空欄に入る適切な語句を一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q1.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。需要に応じた価格。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の空欄に入れるべき適切な語句を選択肢から選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "航空券や宿泊料、スポーツ観戦チケットなどにおいて、需要や供給の状況に合わせて価格を変動させることにより、利益を最大化することを空欄という。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c04",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。シミュレーション。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q1.c05",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ダイナミック、プライシング。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q1.c06",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。パブリシティ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q1.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "空欄に入る適切な語句を一つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解は、イ。ダイナミック、プライシング。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q1.c09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。ダイナミック、プライシング。需要と供給に合わせて価格を変動させ、収益などを最適化する方法をダイナミック、プライシングという。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q1.c10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア。シミュレーション。シミュレーションは条件を設定し、現実のシステムの動きなどを模擬することです。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q1.c11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。パブリシティ。パブリシティは報道などを通して企業や商品に関する情報が広く知られるようにする広報活動です。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "シミュレーション",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q1.c10"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "ダイナミック・プライシング",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q1.c09"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "パブリシティ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q1.c11"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q1.c09",
+        "q1.c10",
+        "q1.c11"
+      ],
+      "kind": "compare",
+      "title": "需要に応じた価格",
+      "rows": [
+        [
+          "ア",
+          "シミュレーション"
+        ],
+        [
+          "イ",
+          "ダイナミック・プライシング"
+        ],
+        [
+          "ウ",
+          "パブリシティ"
+        ]
+      ],
+      "active": {
+        "q1.c09": 1,
+        "q1.c10": 0,
+        "q1.c11": 2
+      }
+    }
+  ]
+}

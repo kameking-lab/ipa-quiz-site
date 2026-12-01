@@ -1,0 +1,193 @@
+{
+  "question_id": "jobpass3-2023-early-gakka-q04",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_05first-3.pdf",
+    "answer_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_05first-ans.pdf"
+  },
+  "original": {
+    "prompt": "次の空欄に入れるべき適切な語句を選択肢から選べ。\n\n気象庁が発表する防災情報のうち最大級の警戒を呼びかけるもので、重大な災害が発生する恐れが著しく高まっている場合に発表されるものを（　）という。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "特別警報"
+      },
+      {
+        "label_official": "イ",
+        "text": "気象災害"
+      },
+      {
+        "label_official": "ウ",
+        "text": "注意報"
+      }
+    ],
+    "answer_official_label": "ア",
+    "question_label_official": "問題1（4）"
+  },
+  "ask": {
+    "text": "空欄に入る適切な語句を一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q4.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。重大な災害の防災情報。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の空欄に入れるべき適切な語句を選択肢から選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "気象庁が発表する防災情報のうち最大級の警戒を呼びかけるもので、重大な災害が発生する恐れが著しく高まっている場合に発表されるものを空欄という。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c04",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。特別警報。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q4.c05",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。気象災害。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q4.c06",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。注意報。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q4.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "空欄に入る適切な語句を一つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c08",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解は、ア。特別警報。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q4.c09",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア。特別警報。重大な災害が起こる可能性が著しく高まった場合、気象庁は最大級の警戒を呼びかける特別警報を発表します。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q4.c10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。気象災害。気象災害は、大雨や暴風など気象現象によって生じる災害そのものをいう。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q4.c11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。注意報。注意報は災害のおそれがある場合に注意を促す情報で、最大級の警戒を呼びかける情報は特別警報です。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "特別警報",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q4.c09"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "気象災害",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q4.c10"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "注意報",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q4.c11"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q4.c09",
+        "q4.c10",
+        "q4.c11"
+      ],
+      "kind": "compare",
+      "title": "重大な災害の防災情報",
+      "rows": [
+        [
+          "ア",
+          "特別警報"
+        ],
+        [
+          "イ",
+          "気象災害"
+        ],
+        [
+          "ウ",
+          "注意報"
+        ]
+      ],
+      "active": {
+        "q4.c09": 0,
+        "q4.c10": 1,
+        "q4.c11": 2
+      }
+    }
+  ]
+}
