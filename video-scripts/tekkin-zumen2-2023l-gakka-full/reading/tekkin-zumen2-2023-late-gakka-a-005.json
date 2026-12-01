@@ -1,0 +1,188 @@
+{
+  "question_id": "tekkin-zumen2-2023-late-gakka-a-005",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-2-B50%2CB51-%E9%89%84%E7%AD%8B%E6%96%BD%E5%B7%A5%EF%BC%88%E9%89%84%E7%AD%8B%E6%96%BD%E5%B7%A5%E5%9B%B3%E4%BD%9C%E6%88%90%E4%BD%9C%E6%A5%AD%EF%BC%89%EF%BC%88%E9%89%84%E7%AD%8B%E7%B5%84%E7%AB%8B%E3%81%A6%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-2-B50-%E9%89%84%E7%AD%8B%E6%96%BD%E5%B7%A5%EF%BC%88%E9%89%84%E7%AD%8B%E6%96%BD%E5%B7%A5%E5%9B%B3%E4%BD%9C%E6%88%90%E4%BD%9C%E6%A5%AD%EF%BC%89-%EF%BC%92%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "次図のうち、片持ち梁を表しているものは、図Bである。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "片持ち梁について、この記述は正しいか、誤りか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q5.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。片持ち梁。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q5.02",
+      "role": "figure_notice",
+      "source_ref": "fig1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q5.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "これから説明する図のうち、片持ち梁を表しているものは、図ビーである。",
+      "transform_codes": [
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.04",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "2本の梁の支え方を比べる図です。図エーでは梁の両端が壁に固定されています。図ビーでは左端が壁に固定され、右端は支えられていません。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q5.05",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [],
+      "choice_label": "○",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q5.06",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [],
+      "choice_label": "×",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q5.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "片持ち梁について、この記述は正しいか、誤りか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q5.08",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる、正しいです。",
+      "transform_codes": [],
+      "choice_label": "○"
+    },
+    {
+      "id": "q5.09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "問題の図で示された、片持ち梁を表しているものは、図ビーである、という記述でした。片持ち梁は、片方の端だけで支える梁です。図ビーは一端を固定し、もう一端を自由にした片持ち梁です。図エーは両端が固定されており、支持条件が異なります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q5.10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "図エーは両端が固定されており、支持条件が異なります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "次図のうち、片持ち梁を表しているものは、図Bである",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q5.09"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "次図のうち、片持ち梁を表しているものは、図Bである",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q5.09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "次図のうち",
+      "meaning": "音声で続けて説明する対象への参照",
+      "reading": "これから説明する図のうち"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字をそのまま読む",
+      "reading": "ビー"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字をそのまま読む",
+      "reading": "エー"
+    }
+  ],
+  "imageUrls": [
+    "https://kakomon-ai.jp/questions/tekkin-zumen2/tekkin-zumen2-2023-late-005.png"
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "imageUrls": [
+        "https://kakomon-ai.jp/questions/tekkin-zumen2/tekkin-zumen2-2023-late-005.png"
+      ],
+      "gist_note": "判定に関係する寸法・関係を音声で伝え、その他の線や描画の細部は図に残す。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q5.09",
+        "q5.10"
+      ],
+      "kind": "term_list",
+      "title": "片持ち梁",
+      "rows": [
+        [
+          "片持ち梁",
+          "片方の端だけで支える梁です"
+        ],
+        [
+          "判断のポイント",
+          "図Aは両端が固定されており、支持条件が異なります"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,222 @@
+{
+  "question_id": "tekko2-2024-early-gakka-b-010",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-1-B21-%E9%89%84%E5%B7%A5%EF%BC%88%E8%A3%BD%E7%BC%B6%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=5",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-1-B21-%E9%89%84%E5%B7%A5%EF%BC%88%E8%A3%BD%E7%BC%B6%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "次のうち、材料の許容応力を求める式として、正しいものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "材料の許容応力＝安全率／疲れの限度"
+      },
+      {
+        "label_official": "ロ",
+        "text": "材料の許容応力＝弾性限度／材料の基準強さ"
+      },
+      {
+        "label_official": "ハ",
+        "text": "材料の許容応力＝材料の基準強さ／最大応力"
+      },
+      {
+        "label_official": "ニ",
+        "text": "材料の許容応力＝材料の基準強さ／安全率"
+      }
+    ],
+    "answer_official_label": "ニ"
+  },
+  "ask": {
+    "text": "材料の許容応力の式について、正しいものを1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q35.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問35。材料の許容応力の式。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q35.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のうち、材料の許容応力を求める式として、正しいものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q35.03",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。材料の許容応力は、安全率を疲れの限度で割った値です。",
+      "transform_codes": [],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q35.04",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。材料の許容応力は、弾性限度を材料の基準強さで割った値です。",
+      "transform_codes": [],
+      "choice_label": "ロ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q35.05",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。材料の許容応力は、材料の基準強さを最大応力で割った値です。",
+      "transform_codes": [],
+      "choice_label": "ハ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q35.06",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。材料の許容応力は、材料の基準強さを安全率で割った値です。",
+      "transform_codes": [],
+      "choice_label": "ニ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q35.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "材料の許容応力の式について、正しいものを1つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q35.08",
+      "role": "reveal",
+      "source_ref": "choices[ニ]",
+      "say": "正解はニ。材料の許容応力は、材料の基準強さを安全率で割った値です。",
+      "transform_codes": [],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "q35.09",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニの、材料の許容応力は、材料の基準強さを安全率で割った値です、についてです。許容応力は、設計で使ってよい応力の上限です。材料の壊れやすさのばらつきなどを見込むと、基準になる強さをそのまま使えません。安全率は、その強さからどれだけ余裕を取るかを示す数です。基準強さを安全率で割った値を使います。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "q35.10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イの、材料の許容応力は、安全率を疲れの限度で割った値です、についてです。安全率を強さで割る式では応力の単位になりません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q35.11",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロの、材料の許容応力は、弾性限度を材料の基準強さで割った値です、についてです。強さ同士の比となり、応力の値を求める式ではありません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q35.12",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハの、材料の許容応力は、材料の基準強さを最大応力で割った値です、についてです。基準強さを最大応力で割った比では許容応力を求められません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q35.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "安全率を大きく取ると、使ってよい応力は小さくなります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "材料の許容応力＝安全率／疲れの限度",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q35.10"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "材料の許容応力＝弾性限度／材料の基準強さ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q35.11"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "材料の許容応力＝材料の基準強さ／最大応力",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q35.12"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "correct",
+      "judgement_span": "材料の許容応力＝材料の基準強さ／安全率",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q35.09"
+    }
+  ],
+  "symbols": [],
+  "visuals": [
+    {
+      "after_segment": "q35.09",
+      "kind": "calc",
+      "title": "材料の許容応力の式",
+      "rows": [
+        [
+          "安全の余裕",
+          "基準強さを安全率で割る"
+        ],
+        [
+          "許容応力の式",
+          "許容応力 = 基準強さ ÷ 安全率"
+        ]
+      ],
+      "pinned_numbers": [
+        "変数：基準強さ・安全率",
+        "安全率は単位なし"
+      ],
+      "progressive": true,
+      "caption": "材料の許容応力の式"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題条件と公式判定。計算がある場合は出題条件から導出。",
+      "source": "https://www.kentei.javada.or.jp/pdf/R06-1-B21-%E9%89%84%E5%B7%A5%EF%BC%88%E8%A3%BD%E7%BC%B6%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=5"
+    },
+    {
+      "claim": "出題時点の公式判定。",
+      "source": "https://www.kentei.javada.or.jp/pdf/R06-1-B21-%E9%89%84%E5%B7%A5%EF%BC%88%E8%A3%BD%E7%BC%B6%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+    }
+  ]
+}
