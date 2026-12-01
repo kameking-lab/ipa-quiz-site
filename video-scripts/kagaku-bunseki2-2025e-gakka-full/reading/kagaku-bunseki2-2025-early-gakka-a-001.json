@@ -81,7 +81,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "正解はばつ。ガラス製体積計の目盛の基準温度は20度です。",
       "transform_codes": [
         "label"
       ],
@@ -91,7 +91,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ガラス製体積計の目盛は、基準温度の20度で示された体積に対応します。設問の15度は誤りです。温度による水やガラスの体積変化を考え、器具の表示温度を確認します。",
+      "say": "15度で正しい体積を示す、という記述でした。液体もガラスも温度が変わると体積が変わります。そこでガラス製体積計の目盛は、基準の20度で指定された体積になるように付けられます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -101,7 +101,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "体積を正確に読むには、器具に表示された基準温度を確認します。",
+      "say": "ガラス製体積計を使うときは、目盛の基準温度を確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -122,7 +122,7 @@
       "verdict": "correct",
       "judgement_span": "ガラス製体積計の目盛線は、15℃の水を測定したときに正しい体積を示す位置にある。",
       "error_span": "ガラス製体積計の目盛線は、15℃の水を測定したときに正しい体積を示す位置にある。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     }
   ],
@@ -147,6 +147,26 @@
     {
       "claim": "製造元の体積計説明。20℃の水での体積表示。",
       "source": "https://www.sibata.co.jp/item/5636/"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "summary-1"
+      ],
+      "kind": "table",
+      "title": "ガラス製体積計の温度",
+      "rows": [
+        [
+          "目盛の基準",
+          "20 °C"
+        ],
+        [
+          "温度が変わると",
+          "液体と器具の体積も変わる"
+        ]
+      ]
     }
   ]
 }

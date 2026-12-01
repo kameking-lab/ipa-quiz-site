@@ -79,7 +79,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "正解はまる。円すい四分方法は鉱石の試料にも使えます。",
       "transform_codes": [
         "label"
       ],
@@ -89,7 +89,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "円すい四分方法は、混合した粉粒体を円すい状に積み、平らにして四分し、対向する部分を残して縮分する方法です。鉱石の大口試料から代表性を保って試料量を減らす場合にも用います。",
+      "say": "大量の鉱石から分析用の試料を取るときに円すい四分方法が使える、という記述でした。粉や粒を混ぜ、円すいに積んでから平らにします。4つに分け、向かい合う2つを取ると、全体を代表するように量を減らせます。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -97,7 +97,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "縮分では、量を減らしても、採った試料が全体を代表することが大切です。",
+      "say": "全体の特徴を保ったまま試料を少なくする操作を縮分と呼びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -110,7 +110,7 @@
       "verdict": "correct",
       "judgement_span": "円すい四分方法は、鉱石の大口試料から分析用試料を採取する場合にも適用できる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -132,6 +132,31 @@
       "literal": "×",
       "meaning": "正答表の真偽ラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "summary-1"
+      ],
+      "kind": "steps",
+      "title": "円すい四分方法で量を減らす",
+      "rows": [
+        [
+          "準備",
+          "混ぜて円すいに積む"
+        ],
+        [
+          "分け方",
+          "平らにして4等分"
+        ],
+        [
+          "残す部分",
+          "向かい合う2区画"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

@@ -109,7 +109,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。ピーエイチ計は、白金電極を用いてピーエイチの測定を行う機器である、という記述です。",
+      "say": "正解はイ。ピーエイチ計は白金電極を使うとした記述です。",
       "transform_codes": [
         "label"
       ],
@@ -119,7 +119,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "白金電極は酸化還元電位の測定などに用います。通常のピーエイチ計に使うガラス電極との取り違えです。",
+      "say": "イは白金電極でピーエイチを測るという記述でした。ピーエイチは液の酸性や塩基性を表します。一般的なピーエイチ計は、水素イオンの変化に反応するガラス電極を使います。白金電極は酸化しやすさを示す電位などの測定に用います。",
       "transform_codes": [
         "number_unit"
       ],
@@ -129,7 +129,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。比重瓶は一定体積の液体の質量を量り、その体積との関係から密度を求める器具です。",
+      "say": "ロ。比重瓶で密度を測るという記述でした。同じ体積の液体を入れ、質量を量ります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -137,7 +137,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。オートクレーブは容器内を加圧して処理する装置で、高圧装置に含まれます。",
+      "say": "ハ。オートクレーブは高圧装置という記述でした。密閉した容器の中で圧力を上げて処理します。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -145,7 +145,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。体積計には受け入れた体積を示す受用と、排出した体積を示す出用の区別があります。",
+      "say": "ニ。全量フラスコに受用と出用があるという記述でした。受け入れた量を示すか、出した量を示すかが違います。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -153,7 +153,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "外見や名称から推測せず、何を測る器具で、どの部分がその測定を担うかを考えます。",
+      "say": "合わせるべきなのは、測りたい量と、それに反応する電極です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -166,7 +166,7 @@
       "verdict": "correct",
       "judgement_span": "pH計は、白金電極を用いてpHの測定を行う機器である。",
       "error_span": "pH計は、白金電極を用いてpHの測定を行う機器である。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -205,6 +205,29 @@
     {
       "claim": "製造元のpH測定解説。一般的測定のガラス電極と、他の電極法の区別。",
       "source": "https://www.horiba.com/jpn/water-quality/support/electrochemistry/the-story-of-ph/ways-of-measuring-ph/"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4",
+        "summary-1"
+      ],
+      "kind": "compare",
+      "title": "液体の測定で使う電極",
+      "rows": [
+        [
+          "ガラス電極",
+          "通常のpH測定"
+        ],
+        [
+          "白金電極",
+          "酸化還元電位など"
+        ]
+      ]
     }
   ]
 }

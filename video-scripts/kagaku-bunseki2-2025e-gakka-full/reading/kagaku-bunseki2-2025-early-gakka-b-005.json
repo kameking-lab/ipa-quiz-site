@@ -114,7 +114,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。49.04グラムです。",
+      "say": "正解はロ。硫酸は49.04グラム含まれます。",
       "transform_codes": [
         "label"
       ],
@@ -124,7 +124,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "1リットル当たり0.5モルなので、1リットルに含まれる硫酸は0.5モルです。硫酸1モルの質量98.08グラムを0.5倍すると、49.04グラムになります。",
+      "say": "ロは49.04グラムでした。硫酸の濃度は1リットル当たり0.5モルです。取り出す液は1リットルなので、硫酸は0.5モル入っています。硫酸1モルの質量は98.08グラムです。半分の0.5モルでは、98.08に0.5をかけて49.04グラムです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -134,7 +134,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "濃度からまず物質量を求め、それをモル質量でグラムに換算します。",
+      "say": "先に濃度と液量からモルを求め、1モルの質量をかけます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -155,7 +155,7 @@
       "verdict": "correct",
       "judgement_span": "49.04g",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -201,6 +201,41 @@
     {
       "claim": "問題に示された条件からの導出。1リットル当たり0.5モルなので、1リットルに含まれる硫酸は0.5モルです。硫酸1モルの質量98.08グラムを0.5倍すると、49.04グラムになります。",
       "source": "https://www.kentei.javada.or.jp/pdf/R07-1-B82-%E5%8C%96%E5%AD%A6%E5%88%86%E6%9E%90%EF%BC%88%E5%8C%96%E5%AD%A6%E5%88%86%E6%9E%90%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "summary-1"
+      ],
+      "kind": "calc",
+      "title": "硫酸溶液に含まれる質量",
+      "rows": [
+        [
+          "物質量",
+          "0.5 × 1 ＝ 0.5 mol"
+        ],
+        [
+          "質量",
+          "98.08 × 0.5 ＝ 49.04 g"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "濃度",
+          "0.5 mol/L"
+        ],
+        [
+          "液量",
+          "1 L"
+        ],
+        [
+          "モル質量",
+          "98.08 g/mol"
+        ]
+      ]
     }
   ]
 }

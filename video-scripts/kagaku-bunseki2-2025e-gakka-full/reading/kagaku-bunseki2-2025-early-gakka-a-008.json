@@ -79,7 +79,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "正解はまる。アルデヒドなどが銀イオンを金属銀に変えます。",
       "transform_codes": [
         "label"
       ],
@@ -89,7 +89,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "アルデヒドなどが還元剤として働き、銀イオンを金属銀に還元します。器壁に析出した銀が鏡状に見えるため銀鏡反応と呼ばれ、アルデヒド自身は酸化されます。",
+      "say": "銀鏡反応はアルデヒドなどの還元性を使う、という記述でした。ここで還元とは、粒が電子を受け取ることです。銀イオンは電子を受け取り、金属の銀になります。容器の内側に銀が付いて、鏡のように光ります。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -97,7 +97,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "銀が還元されて金属になることと、相手の物質が酸化されることは同時に起きます。",
+      "say": "銀鏡反応では、銀イオンが金属の銀になって容器に付きます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -110,7 +110,7 @@
       "verdict": "correct",
       "judgement_span": "銀鏡反応は、アルデヒドなどの還元性を利用した反応である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -132,6 +132,31 @@
       "literal": "×",
       "meaning": "正答表の真偽ラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "summary-1"
+      ],
+      "kind": "steps",
+      "title": "銀鏡が現れる仕組み",
+      "rows": [
+        [
+          "アルデヒドなど",
+          "電子を渡す"
+        ],
+        [
+          "銀イオン",
+          "電子を受け取る"
+        ],
+        [
+          "容器の内側",
+          "金属銀が付く"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

@@ -107,7 +107,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。フェノール樹脂です。",
+      "say": "正解はニ。熱硬化性なのはフェノール樹脂です。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "フェノール樹脂は硬化時に網目構造を作る熱硬化性樹脂で、熱可塑性樹脂ではありません。",
+      "say": "ニはフェノール樹脂でした。熱可塑性樹脂は温めると軟らかくなり、冷ますと固くなる樹脂です。フェノール樹脂は硬化のときに分子同士が網のようにつながります。一度固まると加熱しても同じようには流動しません。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -125,7 +125,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "加熱で軟らかくなる樹脂と、硬化して網目構造を作る樹脂を区別します。",
+      "say": "熱可塑性と熱硬化性は、固まったあと加熱で再び形を変えられるかで区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -162,8 +162,28 @@
       "verdict": "correct",
       "judgement_span": "フェノール樹脂",
       "error_span": "フェノール樹脂",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "summary-1"
+      ],
+      "kind": "compare",
+      "title": "加熱で変わる樹脂の性質",
+      "rows": [
+        [
+          "熱可塑性",
+          "温めると軟らかくなる"
+        ],
+        [
+          "熱硬化性",
+          "硬化時に網目構造ができる"
+        ]
+      ]
     }
   ]
 }
