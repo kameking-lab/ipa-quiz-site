@@ -78,7 +78,7 @@
       "id": "reveal-6",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しいです。",
+      "say": "正解はまる。同じ圧力では、3パーセントの食塩水の方が高い温度で沸騰します。",
       "transform_codes": [
         "label"
       ],
@@ -88,7 +88,7 @@
       "id": "reason-7",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "食塩を溶かすと水の蒸気圧が下がるため、同じ外圧に達するのにより高い温度が必要になります。これを沸点上昇という。",
+      "say": "問題は、食塩水と水の沸点の比較でした。沸点は、液の中でできた蒸気の圧力が、外の圧力に届く温度です。食塩を溶かすと、同じ温度の水より蒸気になりにくくなります。同じ外の圧力に届かせるには、さらに温度を上げる必要があります。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -96,7 +96,7 @@
       "id": "summary-8",
       "role": "summary",
       "source_ref": "choices[○]",
-      "say": "食塩を加えると、蒸気圧が外圧と等しくなる温度が上がります。",
+      "say": "同じ外の圧力なら、蒸気になりにくい食塩水は、水より沸点が高くなります。",
       "transform_codes": [],
       "choice_label": "○"
     }
@@ -105,7 +105,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "正しい",
+      "judgement_span": "食塩水の沸点は、水の沸点よりも高い",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
@@ -115,8 +115,8 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "誤り",
-      "error_span": "誤り",
+      "judgement_span": "食塩水の沸点は、水の沸点よりも高い",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-7"
@@ -128,6 +128,23 @@
       "literal": "3%",
       "reading": "3パーセント",
       "meaning": "数値の単位"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-7",
+      "kind": "steps",
+      "title": "食塩を入れると沸点が上がる",
+      "rows": [
+        [
+          "食塩を溶かす",
+          "水が蒸気になりにくくなる"
+        ],
+        [
+          "同じ外圧で沸騰させる",
+          "水よりも高い温度が必要"
+        ]
+      ]
     }
   ]
 }

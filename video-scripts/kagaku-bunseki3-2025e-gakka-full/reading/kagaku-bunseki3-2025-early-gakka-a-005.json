@@ -80,7 +80,7 @@
       "id": "reveal-6",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。少量の塩酸でも、流しにそのまま流せるとは限りません。",
       "transform_codes": [
         "label"
       ],
@@ -90,7 +90,7 @@
       "id": "reason-7",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "少量であることだけで、そのまま排水してよいとは判断できません。実験室の廃液処理手順に従い、性状や混入物を確認して適切に回収・処理する。",
+      "say": "問題は、濃度が1リットルあたり0.1モルの塩酸を、少量なら流してよいという話でした。使った溶液には、ほかの薬品が混ざっていることもあります。配管や排水への影響は、液の量だけでは判断できません。薬品の種類や混ざったものを確認し、実験室で決められた廃液の手順に従います。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -98,7 +98,7 @@
       "id": "summary-8",
       "role": "summary",
       "source_ref": "choices[×]",
-      "say": "実験廃液は、量だけで判断せず、実験室の取扱いに従います。",
+      "say": "薬品の残りをどう扱うかは、溶液の中身と実験室の手順で決めます。",
       "transform_codes": [],
       "choice_label": "×"
     }
@@ -107,8 +107,8 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "正しい",
-      "error_span": "正しい",
+      "judgement_span": "流しにそのまま流してもよい",
+      "error_span": "流しにそのまま流してもよい",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-7"
@@ -117,7 +117,7 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "誤り",
+      "judgement_span": "流しにそのまま流してもよい",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
@@ -140,6 +140,23 @@
       "literal": "/",
       "reading": "、",
       "meaning": "記号の読み"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-7",
+      "kind": "steps",
+      "title": "実験で残った塩酸の扱い",
+      "rows": [
+        [
+          "確かめる",
+          "薬品名・濃度・他の成分"
+        ],
+        [
+          "回収する",
+          "実験室の廃液手順に従う"
+        ]
+      ]
     }
   ]
 }

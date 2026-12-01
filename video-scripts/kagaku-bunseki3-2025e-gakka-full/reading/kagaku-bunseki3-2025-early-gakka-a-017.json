@@ -79,7 +79,7 @@
       "id": "reveal-6",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。蒸留水の物質量は、有効数字に合わせて2.0モルとします。",
       "transform_codes": [
         "label"
       ],
@@ -89,7 +89,7 @@
       "id": "reason-7",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "36グラムは有効数字2桁です。割り算の結果も2桁に丸めて2.0モルと示す。計算機の表示桁数をそのまま測定結果の精度と考えてはいけない。",
+      "say": "条件は水の質量が36グラム、水1モルの質量が18.015グラムです。モルは、粒の数をまとめて表す単位です。36を18.015で割ると、およそ1.99833モルです。問題はこれを1.9983モルとしています。有効数字は、測定の精度を反映して意味のある桁です。質量の36グラムが2桁なので、割り算の結果も2桁に丸め、2.0モルにします。",
       "transform_codes": [
         "number_unit"
       ],
@@ -99,7 +99,7 @@
       "id": "summary-8",
       "role": "summary",
       "source_ref": "choices[×]",
-      "say": "計算機の表示桁数を、測定値の有効数字に合わせて丸めます。",
+      "say": "2.0の最後のゼロは、2桁の精度で示したことを伝えます。",
       "transform_codes": [],
       "choice_label": "×"
     }
@@ -108,8 +108,8 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "正しい",
-      "error_span": "正しい",
+      "judgement_span": "1.9983 molである",
+      "error_span": "1.9983 molである",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-7"
@@ -118,7 +118,7 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "誤り",
+      "judgement_span": "1.9983 molである",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
@@ -146,6 +146,33 @@
       "literal": "0 mol",
       "reading": "0モル",
       "meaning": "数値の単位"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-7",
+      "kind": "calc",
+      "title": "水の物質量を2桁で表す",
+      "rows": [
+        [
+          "質量をモル質量で割る",
+          "36 ÷ 18.015 ≈ 1.99833 mol"
+        ],
+        [
+          "桁数を決める",
+          "36 gは有効数字2桁"
+        ],
+        [
+          "結果を丸める",
+          "2.0 mol"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "水の質量 36 g",
+        "モル質量 18.015 g/mol",
+        "有効数字 2桁"
+      ]
     }
   ]
 }

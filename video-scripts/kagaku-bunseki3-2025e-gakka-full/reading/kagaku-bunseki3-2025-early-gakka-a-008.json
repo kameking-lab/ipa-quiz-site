@@ -76,7 +76,7 @@
       "id": "reveal-6",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しいです。",
+      "say": "正解はまる。調べたい全体から試料を取る操作は、サンプリングです。",
       "transform_codes": [
         "label"
       ],
@@ -86,7 +86,7 @@
       "id": "reason-7",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "サンプリングは母集団の一部を試料として採る操作です。分析値が母集団を適切に代表するよう、採取位置や量などを設計することが大切になります。",
+      "say": "母集団とは、調べたい物の全体です。問題のサンプリングは、そこから分析に使う一部を取ることでした。たとえば槽に入った液の全体を調べるため、少量を容器に取ります。中身に偏りがあると、取った場所によって値が変わります。全体の特徴が伝わるように、取り方を決めます。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -94,7 +94,7 @@
       "id": "summary-8",
       "role": "summary",
       "source_ref": "choices[○]",
-      "say": "採った試料が母集団を代表するかどうかが、サンプリングの要点です。",
+      "say": "サンプリングで取るのは、全体の性質を調べるための一部です。",
       "transform_codes": [],
       "choice_label": "○"
     }
@@ -103,7 +103,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "正しい",
+      "judgement_span": "母集団から分析・試験を目的とした試料を取る操作",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
@@ -113,11 +113,28 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "誤り",
-      "error_span": "誤り",
+      "judgement_span": "母集団から分析・試験を目的とした試料を取る操作",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-7"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-7",
+      "kind": "compare",
+      "title": "サンプリングの全体と一部",
+      "rows": [
+        [
+          "母集団",
+          "調べたい物の全体"
+        ],
+        [
+          "試料",
+          "実際に分析するために取り出した一部"
+        ]
       ]
     }
   ]

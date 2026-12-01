@@ -76,7 +76,7 @@
       "id": "reveal-6",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。温度と気体の量が一定なら、体積は圧力に反比例します。",
       "transform_codes": [
         "label"
       ],
@@ -86,7 +86,7 @@
       "id": "reason-7",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "一定の温度で気体の物質量が同じとき、圧力と体積の積は一定です。圧力が2倍になると体積は2分の1になるので、体積は圧力に反比例します。",
+      "say": "問題は、圧力を上げると体積も比例して増えるという話でした。空気が逃げないようにした注射器を押す場面を考えます。強く押すほど、中の空気の場所は狭くなります。温度と気体の量を一定にすると、圧力と体積の積が変わりません。圧力が2倍になれば、体積は半分です。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -94,7 +94,7 @@
       "id": "summary-8",
       "role": "summary",
       "source_ref": "choices[×]",
-      "say": "温度と物質量が一定のとき、気体の圧力と体積の積は一定です。",
+      "say": "同じ気体を同じ温度で押し縮めると、体積は減って圧力は上がります。",
       "transform_codes": [],
       "choice_label": "×"
     }
@@ -103,8 +103,8 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "正しい",
-      "error_span": "正しい",
+      "judgement_span": "圧力に比例する",
+      "error_span": "圧力に比例する",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-7"
@@ -113,11 +113,32 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "誤り",
+      "judgement_span": "圧力に比例する",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-7"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-7",
+      "kind": "compare",
+      "title": "温度と気体の量が一定の場合",
+      "rows": [
+        [
+          "圧力",
+          "2倍"
+        ],
+        [
+          "体積",
+          "1/2"
+        ],
+        [
+          "変わらないもの",
+          "圧力と体積の積"
+        ]
       ]
     }
   ]

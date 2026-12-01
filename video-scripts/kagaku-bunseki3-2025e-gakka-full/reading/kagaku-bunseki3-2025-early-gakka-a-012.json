@@ -76,7 +76,7 @@
       "id": "reveal-6",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しいです。",
+      "say": "正解はまる。決まった組成の物質に分け、その質量から対象の量を求めるのが重量分析です。",
       "transform_codes": [
         "label"
       ],
@@ -86,7 +86,7 @@
       "id": "reason-7",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "測定対象を組成が明らかな物質へ変え、その質量から対象成分の量を計算する。沈殿形と、実際に量るひょう量形が異なる場合もある。",
+      "say": "問題は、純粋な物質として取り分けた後、重さから量を求めるという話でした。組成とは、どんな成分がどの割合で入っているかです。量った物質に目当ての成分がどの割合で入るか分かっていれば、重さから量を逆算できます。液から出した固体を、量る前に別の決まった形に変えることもあります。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -94,7 +94,7 @@
       "id": "summary-8",
       "role": "summary",
       "source_ref": "choices[○]",
-      "say": "重量分析は、組成の明らかな物質の質量から分析種の量を求めます。",
+      "say": "重量分析は、成分の割合が決まっていることを利用して量を求めます。",
       "transform_codes": [],
       "choice_label": "○"
     }
@@ -103,7 +103,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "正しい",
+      "judgement_span": "その質量又は残分の質量から分析種の量を求める",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
@@ -113,11 +113,32 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "誤り",
-      "error_span": "誤り",
+      "judgement_span": "その質量又は残分の質量から分析種の量を求める",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-7"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-7",
+      "kind": "steps",
+      "title": "重量分析の方法",
+      "rows": [
+        [
+          "決まった組成の物質にする",
+          "測りたい成分だけを取り分ける"
+        ],
+        [
+          "質量を量る",
+          "必要に応じ決まった形に変えて量る"
+        ],
+        [
+          "対象の量を出す",
+          "量った質量から計算"
+        ]
       ]
     }
   ]
