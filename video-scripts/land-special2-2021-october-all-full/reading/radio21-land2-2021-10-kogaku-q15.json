@@ -1,0 +1,279 @@
+{
+  "question_id": "radio21-land2-2021-10-kogaku-q15",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/3/riku-toku-2-kogaku.pdf",
+    "answer_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/3/riku-toku-2-kogaku-kaito.pdf"
+  },
+  "original": {
+    "prompt": "図の破線は、水平設置の八木・宇田アンテナ（八 木アンテナ）の水平面内指向特性を示したものであ る。正しいのはどれか。ただし、D は導波器、P は放 射器、R は反射器とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "図の選択肢１"
+      },
+      {
+        "label_official": "2",
+        "text": "図の選択肢２"
+      },
+      {
+        "label_official": "3",
+        "text": "図の選択肢３"
+      },
+      {
+        "label_official": "4",
+        "text": "図の選択肢４"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "八木アンテナの指向性について、当てはまるものを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q15.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。八木アンテナの指向性。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図の破線は、水平設置の八木、宇田アンテナ、八 木アンテナ、の水平面内指向特性を示したものであ る。正しいのはどれか。ただし、D は導波器、P は放 射器、R は反射器とする。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "水平面で左から導波器D、放射器P、反射器Rが並びます。各図の破線のふくらみは、その向きにどれだけ電波が強く出るかを表します。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。導波器側と反射器側に同じようにふくらむ。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q15.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。反射器側に大きくふくらみ、導波器側は小さい。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q15.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。導波器側に大きくふくらみ、反射器側は小さい。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q15.08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。素子が並ぶ軸に直角の両方向にふくらむ。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q15.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "八木アンテナの指向性について、当てはまるものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.10",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。導波器側に大きくふくらみ、反射器側は小さい。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q15.11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「導波器側に大きくふくらみ、反射器側は小さい」という内容でした。図３の主ローブは放射器Pから導波器D側へ向き、正しい指向性。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q15.12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「導波器側と反射器側に同じようにふくらむ」という内容でした。図１は導波器D側と反射器R側に同程度の二方向ローブがあり、単一の主方向にならない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q15.13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「反射器側に大きくふくらみ、導波器側は小さい」という内容でした。図２の主ローブは反射器R側で、八木アンテナの主方向と逆。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q15.14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「素子が並ぶ軸に直角の両方向にふくらむ」という内容でした。図４は素子の並びと直角方向の主ローブを示すが、八木アンテナの主方向ではない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q15.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "図３の主ローブは放射器Pから導波器D側へ向き、正しい指向性。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "図の選択肢１",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q15.12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "図の選択肢２",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q15.13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "図の選択肢３",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q15.11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "図の選択肢４",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q15.14"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/land-special2/radio21-land2-2021-10-kogaku-q15-original.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q15.11",
+        "q15.15"
+      ],
+      "kind": "compare",
+      "title": "八木アンテナの指向性",
+      "rows": [
+        [
+          "1番",
+          "導波器側と反射器側に同じようにふくらむ"
+        ],
+        [
+          "2番",
+          "反射器側に大きくふくらみ、導波器側は小さい"
+        ],
+        [
+          "3番",
+          "導波器側に大きくふくらみ、反射器側は小さい"
+        ],
+        [
+          "4番",
+          "素子が並ぶ軸に直角の両方向にふくらむ"
+        ]
+      ],
+      "caption": "正解は3番"
+    }
+  ]
+}
