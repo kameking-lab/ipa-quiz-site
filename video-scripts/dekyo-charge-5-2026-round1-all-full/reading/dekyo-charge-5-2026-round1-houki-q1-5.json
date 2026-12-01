@@ -162,7 +162,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エーもビーも正しい。",
+      "say": "正解は3番です。インフラと気象の連絡はどちらも該当します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -173,7 +173,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "生活基盤の維持や気象観測・警報に関する緊急連絡が対象です。エーとビーはそれぞれ通信を行う当事者間の連絡を挙げています。",
+      "say": "3番はエーとビーの両方です。エーは、水道やガスなど生活に欠かせないサービスを保つため、関係者同士が行う緊急連絡です。ビーは、観測結果や警報を気象機関同士で緊急に知らせる連絡です。どちらも電気通信事業法施行規則に挙げられます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -186,7 +186,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "日常の生活基盤や気象に関する通信でも、緊急性と当事者の組合せを確認します。",
+      "say": "内容が緊急かどうかに加え、どの関係者の間で行う通信かを見ます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -202,10 +202,7 @@
         "source_ref": "choices[1]",
         "text": "Ａのみ正しい"
       },
-      "error_span": {
-        "source_ref": "choices[1]",
-        "text": "Ａのみ正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -216,10 +213,7 @@
         "source_ref": "choices[2]",
         "text": "Ｂのみ正しい"
       },
-      "error_span": {
-        "source_ref": "choices[2]",
-        "text": "Ｂのみ正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -241,10 +235,7 @@
         "source_ref": "choices[4]",
         "text": "ＡもＢも正しくない"
       },
-      "error_span": {
-        "source_ref": "choices[4]",
-        "text": "ＡもＢも正しくない"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     }
@@ -265,6 +256,23 @@
     {
       "claim": "生活基盤の維持や気象観測・警報に関する緊急連絡が対象です。AとBはそれぞれ通信を行う当事者間の連絡を挙げています。",
       "source": "https://laws.e-gov.go.jp/law/360M50001000025"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "table",
+      "title": "緊急に行う通信の例",
+      "rows": [
+        [
+          "生活基盤",
+          "水道やガスなどの関係者間"
+        ],
+        [
+          "観測・警報",
+          "気象機関相互の緊急連絡"
+        ]
+      ]
     }
   ]
 }

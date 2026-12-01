@@ -157,7 +157,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。6アンペアです。",
+      "say": "正解は3番です。右端の抵抗には六アンペア流れます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "上下の共通節点の電圧差をブイとします。左の並列抵抗は、5オームと20オームを並列にした4オームです。左の枝はブイから46を引いて4で割り、中央はブイから38を引いて4で割り、右はブイを5で割ります。この三つの電流の和をゼロと置くと、ブイは30ボルトになり、右の抵抗の電流は30割る5で6アンペアです。",
+      "say": "3番の六を求めます。左に四十六ボルトと五、二十オームの並列、中央に三十八ボルトと四オーム、右に五オームがあります。左の並列は五掛ける二十を和で割り、四オームです。上と下の電圧差をブイとします。下向きを正に取り、左はブイ引く四十六を四で割り、中央はブイ引く三十八を四で割り、右はブイを五で割ります。合計を零とするとブイは三十。三十を五で割って六です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -179,7 +179,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "枝の電流を共通節点の電圧で表し、流入と流出を釣り合わせます。",
+      "say": "並列の枝は電圧差が共通です。出入りの電流を足して零と置きます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -195,10 +195,7 @@
         "source_ref": "choices[1]",
         "text": "２"
       },
-      "error_span": {
-        "source_ref": "choices[1]",
-        "text": "２"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -209,10 +206,7 @@
         "source_ref": "choices[2]",
         "text": "４"
       },
-      "error_span": {
-        "source_ref": "choices[2]",
-        "text": "４"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -234,10 +228,7 @@
         "source_ref": "choices[4]",
         "text": "８"
       },
-      "error_span": {
-        "source_ref": "choices[4]",
-        "text": "８"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -248,10 +239,7 @@
         "source_ref": "choices[5]",
         "text": "１０"
       },
-      "error_span": {
-        "source_ref": "choices[5]",
-        "text": "１０"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     }
@@ -274,6 +262,46 @@
     {
       "claim": "上下の共通節点の電圧差をブイとします。左の並列抵抗は、5オームと20オームを並列にした4オームです。左の枝はブイから46を引いて4で割り、中央はブイから38を引いて4で割り、右はブイを5で割ります。この三つの電流の和をゼロと置くと、ブイは30ボルトになり、右の抵抗の電流は30割る5で6アンペアです。",
       "source": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a1629f1a9617.pdf#page=2"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "calc",
+      "title": "枝の電流から共通電圧を求める",
+      "rows": [
+        [
+          "左の並列",
+          "5 × 20 ÷ (5 + 20) = 4 Ω"
+        ],
+        [
+          "電流の和",
+          "(V−46)/4 + (V−38)/4 + V/5 = 0"
+        ],
+        [
+          "電圧",
+          "V = 30 V"
+        ],
+        [
+          "右に流れる電流",
+          "30 ÷ 5 = 6 A"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "46 V・5 Ω・20 Ω",
+          "左の枝"
+        ],
+        [
+          "38 V・4 Ω",
+          "中央の枝"
+        ],
+        [
+          "5 Ω",
+          "右の枝"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

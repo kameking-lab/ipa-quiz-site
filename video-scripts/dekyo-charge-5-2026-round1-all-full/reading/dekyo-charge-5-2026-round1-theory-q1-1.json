@@ -150,7 +150,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ビーのみ正しい。",
+      "say": "正解は2番です。音響エコーを説明したビーだけが正しいです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -161,7 +161,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "自分の話し声を手元の電話機で聞く現象は側音です。相手側で音がマイクに回り込んで遅れて戻るビーは音響エコーです。",
+      "say": "2番はビーだけを選びます。エーの、自分の電話機の中を通って自分の声がすぐ耳に返る現象は側音です。ビーのように、相手の受話器から音が相手のマイクに入り、回線を通って遅れて戻るのが音響エコーです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -174,7 +174,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "音声が手元で返る側音と、相手側を経由して遅れて戻る音響エコーを区別します。",
+      "say": "自分の電話機の中で聞こえるか、相手側へ行って遅れて返るかで分けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -190,10 +190,7 @@
         "source_ref": "choices[1]",
         "text": "Ａのみ正しい"
       },
-      "error_span": {
-        "source_ref": "choices[1]",
-        "text": "Ａのみ正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -215,10 +212,7 @@
         "source_ref": "choices[3]",
         "text": "ＡもＢも正しい"
       },
-      "error_span": {
-        "source_ref": "choices[3]",
-        "text": "ＡもＢも正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -229,10 +223,7 @@
         "source_ref": "choices[4]",
         "text": "ＡもＢも正しくない"
       },
-      "error_span": {
-        "source_ref": "choices[4]",
-        "text": "ＡもＢも正しくない"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     }
@@ -247,6 +238,23 @@
       "literal": "B",
       "meaning": "英字表記",
       "reading": "ビー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "compare",
+      "title": "自分の声が戻る経路",
+      "rows": [
+        [
+          "側音",
+          "手元の電話機の内部を通る"
+        ],
+        [
+          "音響エコー",
+          "相手の受話器からマイクへ回り込み、遅れて戻る"
+        ]
+      ]
     }
   ]
 }

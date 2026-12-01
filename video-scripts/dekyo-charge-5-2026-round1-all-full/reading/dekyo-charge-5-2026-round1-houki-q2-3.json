@@ -162,7 +162,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。エーのみ正しい。",
+      "say": "正解は1番です。表示を機器に付けにくい場合を述べたエーだけが正しいです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -173,7 +173,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "認定機器に表示を付すことが困難又は不合理な場合、取扱説明書と包装又は容器の見やすい箇所に付せるので、エーは正しいです。ビーの電子表示は製品の筐体カバーとしていますが、規則が定める場所は接続した製品の映像面です。",
+      "say": "1番はエーのみです。機器に表示することが難しい場合などは、説明書と、包装または容器の見やすい箇所に表示できます。ビーは電子的に記録した表示を筐体のカバーに出すとしています。規則が示すのは、つないだ製品の映像面です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -184,7 +184,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "適合表示は、端末の状態や電子表示の方式に応じて表示箇所を確認します。",
+      "say": "表示を印刷や貼付けで付ける場所と、電子的に表示する画面を分けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -211,10 +211,7 @@
         "source_ref": "choices[2]",
         "text": "Ｂのみ正しい"
       },
-      "error_span": {
-        "source_ref": "choices[2]",
-        "text": "Ｂのみ正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -225,10 +222,7 @@
         "source_ref": "choices[3]",
         "text": "ＡもＢも正しい"
       },
-      "error_span": {
-        "source_ref": "choices[3]",
-        "text": "ＡもＢも正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -239,10 +233,7 @@
         "source_ref": "choices[4]",
         "text": "ＡもＢも正しくない"
       },
-      "error_span": {
-        "source_ref": "choices[4]",
-        "text": "ＡもＢも正しくない"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     }
@@ -263,6 +254,23 @@
     {
       "claim": "認定機器に表示を付すことが困難又は不合理な場合、取扱説明書と包装又は容器の見やすい箇所に付せるので、エーは正しいです。ビーの電子表示は製品の筐体カバーとしていますが、規則が定める場所は接続した製品の映像面です。",
       "source": "https://laws.e-gov.go.jp/law/416M60000008015"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "compare",
+      "title": "認定表示を付ける場所",
+      "rows": [
+        [
+          "機器に付けにくい場合",
+          "説明書と包装または容器"
+        ],
+        [
+          "接続先で電子表示する場合",
+          "接続した製品の映像面"
+        ]
+      ]
     }
   ]
 }

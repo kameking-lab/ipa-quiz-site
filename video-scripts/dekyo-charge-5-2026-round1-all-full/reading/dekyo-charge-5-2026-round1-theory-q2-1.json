@@ -137,7 +137,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ピー2エムピーディスカバリです。",
+      "say": "正解は2番です。最初に接続先を見つける機能です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ピー2エムピーディスカバリは、接続したオーエヌユーを発見してオーエルティーとのリンクを立ち上げるための機能です。",
+      "say": "2番はピーツーエムピーディスカバリです。局側の装置が利用者側の光端末を見つけ、通信できる状態にします。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -161,7 +161,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。ディービーエーは、上り方向の帯域を必要に応じて割り当てる機能です。",
+      "say": "1番のディービーエーは、通信が始まってから、上りに使える量を必要に応じて配る機能です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。レンジングは伝搬遅延を測り、上り信号の到着時刻を調整することに関係します。",
+      "say": "4番のレンジングは、光が届く時間を測り、端末ごとの到着時刻を調整します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -183,7 +183,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "新しくつながった加入者側装置の発見と、上り回線の制御は別の機能です。",
+      "say": "端末を見つけること、信号の到着をそろえること、送れる量を配ることを分けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -199,11 +199,8 @@
         "source_ref": "choices[1]",
         "text": "ＤＢＡ"
       },
-      "error_span": {
-        "source_ref": "choices[1]",
-        "text": "ＤＢＡ"
-      },
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason_1"
     },
     {
@@ -224,10 +221,7 @@
         "source_ref": "choices[3]",
         "text": "セルフラーニング"
       },
-      "error_span": {
-        "source_ref": "choices[3]",
-        "text": "セルフラーニング"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -238,11 +232,8 @@
         "source_ref": "choices[4]",
         "text": "レンジング"
       },
-      "error_span": {
-        "source_ref": "choices[4]",
-        "text": "レンジング"
-      },
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason_4"
     },
     {
@@ -252,10 +243,7 @@
         "source_ref": "choices[5]",
         "text": "オートネゴシエーション"
       },
-      "error_span": {
-        "source_ref": "choices[5]",
-        "text": "オートネゴシエーション"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     }
@@ -300,6 +288,31 @@
       "literal": "MP",
       "meaning": "英字表記",
       "reading": "エムピー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "reason_1",
+        "reason_4"
+      ],
+      "kind": "table",
+      "title": "光アクセスの機能",
+      "rows": [
+        [
+          "P2MPディスカバリ",
+          "新しい端末を発見"
+        ],
+        [
+          "レンジング",
+          "到着時刻を調整"
+        ],
+        [
+          "DBA",
+          "上りの帯域を動的に割り当て"
+        ]
+      ]
     }
   ]
 }

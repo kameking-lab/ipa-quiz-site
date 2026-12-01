@@ -140,7 +140,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。64ビー、66ビーです。",
+      "say": "正解は5番です。六十四ビットに同期の二ビットを加えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -151,7 +151,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "64ビット相当のデータをブロック化してスクランブルし、2ビットの同期ヘッダを加えると66ビットになります。このビット数の組が方式の名称に入ります。",
+      "say": "5番は六十四ビー、六十六ビーです。条件は、データのまとまりが六十四ビット、区切りを示すヘッダが二ビットです。ビット列を整えたあと、ヘッダを足すと、六十六ビットになります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -162,7 +162,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "符号化方式の名前には、元のデータと同期ヘッダを加えた後の長さが表れます。",
+      "say": "名前にある二つの数は、元のまとまりと、見分けるための印を加えたあとの長さです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -178,10 +178,7 @@
         "source_ref": "choices[1]",
         "text": "４Ｂ／５Ｂ"
       },
-      "error_span": {
-        "source_ref": "choices[1]",
-        "text": "４Ｂ／５Ｂ"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -192,10 +189,7 @@
         "source_ref": "choices[2]",
         "text": "８Ｂ／６Ｔ"
       },
-      "error_span": {
-        "source_ref": "choices[2]",
-        "text": "８Ｂ／６Ｔ"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -206,10 +200,7 @@
         "source_ref": "choices[3]",
         "text": "８Ｂ／１０Ｂ"
       },
-      "error_span": {
-        "source_ref": "choices[3]",
-        "text": "８Ｂ／１０Ｂ"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -220,10 +211,7 @@
         "source_ref": "choices[4]",
         "text": "８Ｂ１Ｑ４"
       },
-      "error_span": {
-        "source_ref": "choices[4]",
-        "text": "８Ｂ１Ｑ４"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -279,6 +267,34 @@
       "literal": "６４Ｂ／６６Ｂ",
       "meaning": "選択肢の数値または規格の表記",
       "reading": "64ビー、66ビー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "calc",
+      "title": "64B/66Bのビット数",
+      "rows": [
+        [
+          "元のまとまり",
+          "64ビット"
+        ],
+        [
+          "ヘッダを追加",
+          "64 + 2 = 66ビット"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "64ビット",
+          "元のデータ"
+        ],
+        [
+          "2ビット",
+          "同期ヘッダ"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

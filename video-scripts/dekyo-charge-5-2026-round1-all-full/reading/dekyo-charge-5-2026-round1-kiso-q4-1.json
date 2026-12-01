@@ -157,7 +157,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。60デシベルです。",
+      "say": "正解は5番です。遠端漏話減衰量は六十デシベルです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "まず15ミリボルトを巻線比による電圧比の5分の3で割り、増幅率100でも割ると、増幅前の漏話電圧は0.25ミリボルトです。回線1の入力は250ミリボルトなので電圧比は1000です。インピーダンスが同じときは、その常用対数の20倍で、60デシベルです。",
+      "say": "5番の六十を求めます。入力は二百五十ミリボルト、計器は十五ミリボルト。増幅器は百倍、変成器の電圧比は五分の三です。計器の値を五分の三と百で順に割ると、漏話は零点二五ミリボルトです。入力との比は千。同じインピーダンスでは、千の常用対数の二十倍で六十デシベルです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -179,7 +179,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "漏話後の電圧は、測定値から増幅器と変成器の倍率を取り除いて求めます。",
+      "say": "測定のために変えた倍率を元に戻し、回り込んだ電圧と入力の比を取ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -195,10 +195,7 @@
         "source_ref": "choices[1]",
         "text": "２０"
       },
-      "error_span": {
-        "source_ref": "choices[1]",
-        "text": "２０"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -209,10 +206,7 @@
         "source_ref": "choices[2]",
         "text": "３０"
       },
-      "error_span": {
-        "source_ref": "choices[2]",
-        "text": "３０"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -223,10 +217,7 @@
         "source_ref": "choices[3]",
         "text": "４０"
       },
-      "error_span": {
-        "source_ref": "choices[3]",
-        "text": "４０"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -237,10 +228,7 @@
         "source_ref": "choices[4]",
         "text": "５０"
       },
-      "error_span": {
-        "source_ref": "choices[4]",
-        "text": "５０"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -279,6 +267,46 @@
     {
       "claim": "まず15ミリボルトを巻線比による電圧比の5分の3で割り、増幅率100でも割ると、増幅前の漏話電圧は0.25ミリボルトです。回線1の入力は250ミリボルトなので電圧比は1000です。インピーダンスが同じときは、その常用対数の20倍で、60デシベルです。",
       "source": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a1629f1a9617.pdf#page=6"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "calc",
+      "title": "漏話電圧から減衰量を求める",
+      "rows": [
+        [
+          "増幅前",
+          "15 ÷ (3/5) ÷ 100 = 0.25 mV"
+        ],
+        [
+          "電圧比",
+          "250 ÷ 0.25 = 1,000"
+        ],
+        [
+          "減衰量",
+          "20 log₁₀(1,000) = 60 dB"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "250 mV",
+          "入力"
+        ],
+        [
+          "15 mV",
+          "計器の値"
+        ],
+        [
+          "100倍",
+          "増幅率"
+        ],
+        [
+          "5",
+          "3:巻線比"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

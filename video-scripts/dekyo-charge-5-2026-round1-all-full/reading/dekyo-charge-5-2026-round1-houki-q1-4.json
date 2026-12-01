@@ -148,7 +148,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。検査です。",
+      "say": "正解は4番です。接続したあと、事業者の検査を受けます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "事業者が行うのは、接続後の設備が技術基準を満たしているかを確かめる検査です。",
+      "say": "4番は検査です。一定の例外を除き、端末を回線につないだときは、その接続が技術基準を満たすかを事業者が調べます。基準に合うと確認されたあとで使います。接続を変更したときも同じ考え方です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "接続後に使用できるのは、必要な検査で技術基準への適合が認められた後です。",
+      "say": "通常の流れは接続、検査、基準を満たすことの確認、その後に使用です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -186,10 +186,7 @@
         "source_ref": "choices[1]",
         "text": "登録"
       },
-      "error_span": {
-        "source_ref": "choices[1]",
-        "text": "登録"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -200,10 +197,7 @@
         "source_ref": "choices[2]",
         "text": "審査"
       },
-      "error_span": {
-        "source_ref": "choices[2]",
-        "text": "審査"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -214,10 +208,7 @@
         "source_ref": "choices[3]",
         "text": "承諾"
       },
-      "error_span": {
-        "source_ref": "choices[3]",
-        "text": "承諾"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -239,10 +230,7 @@
         "source_ref": "choices[5]",
         "text": "認可"
       },
-      "error_span": {
-        "source_ref": "choices[5]",
-        "text": "認可"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     }
@@ -258,6 +246,28 @@
     {
       "claim": "事業者が行うのは、接続後の設備が技術基準を満たしているかを確かめる検査です。",
       "source": "https://laws.e-gov.go.jp/law/359AC0000000086"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "steps",
+      "title": "端末設備の接続と使用",
+      "rows": [
+        [
+          "接続",
+          "端末を事業者の回線につなぐ"
+        ],
+        [
+          "検査",
+          "例外に当たらなければ事業者が確認"
+        ],
+        [
+          "使用",
+          "技術基準に適合と認められた後"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

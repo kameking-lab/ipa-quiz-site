@@ -121,7 +121,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ファイルの書換えや削除を検知するという記述です。",
+      "say": "正解は4番です。端末内のファイルの変更を調べるのは、端末側の監視です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -132,7 +132,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "エヌアイディーエスの主な監視対象はネットワークを通過する通信です。ファイルの変更はホスト上で監視する対象です。",
+      "say": "4番は、ネットワーク型の侵入検知でファイルの書換えや削除を直接調べるという内容です。ネットワーク型が見るのは通信の流れです。端末で何が変更されたかは、端末に置く監視が適しています。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -145,7 +145,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。アノマリ検知は通常の通信や行動の傾向を基準とし、そこから大きく外れた状態を検知します。",
+      "say": "2番は、いつもの通信や行動を覚えて、そこから大きく外れたときに検知する方法です。アノマリ検知と呼びます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "通信の監視と、ホスト内のファイルの監視では、検知する対象が異なります。",
+      "say": "通信を見る場所と、端末の中を見る場所を分けると、どの種類の監視か分かります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -184,7 +184,7 @@
         "text": "侵入を検知するための方法として、過去の統計やユーザが行う通常の行動の傾向を記録しておき、その記録データから大きく外れた行動を検出することにより、未知の攻撃を検知するアノマリ検知などが用いられている。"
       },
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason_2"
     },
     {
@@ -233,6 +233,26 @@
       "literal": "OS",
       "meaning": "英字表記",
       "reading": "オーエス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "reason_2"
+      ],
+      "kind": "compare",
+      "title": "侵入検知が見る場所",
+      "rows": [
+        [
+          "ネットワーク型",
+          "通過する通信"
+        ],
+        [
+          "ホスト型",
+          "端末内のファイル変更など"
+        ]
+      ]
     }
   ]
 }

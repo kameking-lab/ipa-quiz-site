@@ -152,7 +152,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エーもビーも正しい。",
+      "say": "正解は3番です。経路上の転送と、出口での取り外しがどちらも正しいです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -163,7 +163,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エムピーエルエスではあらかじめ設定されたパス上でラベルを用いて転送します。出口側のルータでラベルを外し、宛先へ転送します。",
+      "say": "3番はエーもビーも正しい組合せです。エーでは、入口から出口まで先に用意した道を、ラベルの情報で進みます。ビーでは、出口のルータがラベルを取り除き、元のイーサネットフレームとして利用者の回線へ送ります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -176,7 +176,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "入口で扱うラベルは、出口で外して元のフレームへ戻します。",
+      "say": "ラベルは網の中を通すための目印です。入口で付け、出口で外します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -192,10 +192,7 @@
         "source_ref": "choices[1]",
         "text": "Ａのみ正しい"
       },
-      "error_span": {
-        "source_ref": "choices[1]",
-        "text": "Ａのみ正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -206,10 +203,7 @@
         "source_ref": "choices[2]",
         "text": "Ｂのみ正しい"
       },
-      "error_span": {
-        "source_ref": "choices[2]",
-        "text": "Ｂのみ正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -231,10 +225,7 @@
         "source_ref": "choices[4]",
         "text": "ＡもＢも正しくない"
       },
-      "error_span": {
-        "source_ref": "choices[4]",
-        "text": "ＡもＢも正しくない"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     }
@@ -264,6 +255,28 @@
       "literal": "B",
       "meaning": "英字表記",
       "reading": "ビー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "steps",
+      "title": "MPLSでフレームを運ぶ",
+      "rows": [
+        [
+          "入口",
+          "専用のラベルを付ける"
+        ],
+        [
+          "網の中",
+          "ラベルに従って転送"
+        ],
+        [
+          "出口",
+          "ラベルを外して利用者の回線へ"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

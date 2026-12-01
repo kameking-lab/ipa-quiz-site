@@ -164,7 +164,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。平均レベルでマイナス3デシベルミリワットです。",
+      "say": "正解は3番です。上限は平均でマイナス三ディービーエムです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "設問は通話以外の信号をアナログに変換した場合です。送出電力の上限は平均レベルでマイナス3ディービーエムです。",
+      "say": "3番は、平均レベルでマイナス三です。対象は、デジタル端末とアナログ端末の間で、会話そのもの以外の信号を変換して送る場合です。端末設備等規則は、変換後の送出電力を平均で評価します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -188,7 +188,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "通話に使う場合を除いた送出電力の上限は、平均レベルで定められています。",
+      "say": "接続点で変換した後の電力を見ます。瞬間の最大値と平均値を分けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -204,10 +204,7 @@
         "source_ref": "choices[1]",
         "text": "平均レベルでマイナス８"
       },
-      "error_span": {
-        "source_ref": "choices[1]",
-        "text": "平均レベルでマイナス８"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -218,10 +215,7 @@
         "source_ref": "choices[2]",
         "text": "平均レベルでマイナス５"
       },
-      "error_span": {
-        "source_ref": "choices[2]",
-        "text": "平均レベルでマイナス５"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -243,10 +237,7 @@
         "source_ref": "choices[4]",
         "text": "最大レベルでマイナス８"
       },
-      "error_span": {
-        "source_ref": "choices[4]",
-        "text": "最大レベルでマイナス８"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -257,10 +248,7 @@
         "source_ref": "choices[5]",
         "text": "最大レベルでマイナス５"
       },
-      "error_span": {
-        "source_ref": "choices[5]",
-        "text": "最大レベルでマイナス５"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -271,10 +259,7 @@
         "source_ref": "choices[6]",
         "text": "最大レベルでマイナス３"
       },
-      "error_span": {
-        "source_ref": "choices[6]",
-        "text": "最大レベルでマイナス３"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     }
@@ -300,6 +285,23 @@
     {
       "claim": "設問は通話以外の信号をアナログに変換した場合です。送出電力の上限は平均レベルで−3 dBmです。",
       "source": "https://laws.e-gov.go.jp/law/360M50001000031"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "table",
+      "title": "変換後の送出電力",
+      "rows": [
+        [
+          "対象",
+          "通話以外の信号をアナログへ変換"
+        ],
+        [
+          "上限",
+          "平均レベルで−3 dBm"
+        ]
+      ]
     }
   ]
 }

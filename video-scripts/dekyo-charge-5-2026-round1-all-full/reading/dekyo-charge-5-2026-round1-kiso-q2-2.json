@@ -181,7 +181,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。20です。",
+      "say": "正解は1番です。電圧の増幅率は二十です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -192,7 +192,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "電流の最小値は1ミリアンペア、最大値は3ミリアンペアです。負荷線に従うと出力電圧は6ボルトから2ボルトまで変化します。全振幅4ボルトの半分、2ボルトを、入力振幅の0.1ボルトで割ると20です。",
+      "say": "1番の二十を求めます。条件は電源八ボルト、電流が一から三ミリアンペア、入力振幅は零点一ボルトです。負荷線で電流が一なら出力は六ボルト、三なら二ボルトです。上端と下端の差、四ボルトの半分が出力振幅です。二を零点一で割ると二十です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -203,7 +203,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "電圧増幅度には、出力と入力のどちらも振幅を使います。",
+      "say": "全体の振れ幅と、中心から片方の端までの振幅を区別し、同じ振幅同士を割ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -230,10 +230,7 @@
         "source_ref": "choices[2]",
         "text": "３０"
       },
-      "error_span": {
-        "source_ref": "choices[2]",
-        "text": "３０"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -244,10 +241,7 @@
         "source_ref": "choices[3]",
         "text": "４０"
       },
-      "error_span": {
-        "source_ref": "choices[3]",
-        "text": "４０"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -258,10 +252,7 @@
         "source_ref": "choices[4]",
         "text": "５０"
       },
-      "error_span": {
-        "source_ref": "choices[4]",
-        "text": "５０"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -272,10 +263,7 @@
         "source_ref": "choices[5]",
         "text": "６０"
       },
-      "error_span": {
-        "source_ref": "choices[5]",
-        "text": "６０"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     }
@@ -328,6 +316,46 @@
     {
       "claim": "電流の最小値は1ミリアンペア、最大値は3ミリアンペアです。負荷線に従うと出力電圧は6ボルトから2ボルトまで変化します。全振幅4ボルトの半分、2ボルトを、入力振幅の0.1ボルトで割ると20です。",
       "source": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a1629f1a9617.pdf#page=3"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "calc",
+      "title": "負荷線から電圧増幅率を求める",
+      "rows": [
+        [
+          "電流1 mAの出力",
+          "6 V"
+        ],
+        [
+          "電流3 mAの出力",
+          "2 V"
+        ],
+        [
+          "出力振幅",
+          "(6 − 2) ÷ 2 = 2 V"
+        ],
+        [
+          "電圧増幅率",
+          "2 ÷ 0.1 = 20"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "8 V",
+          "電源"
+        ],
+        [
+          "1〜3 mA",
+          "コレクタ電流"
+        ],
+        [
+          "0.1 V",
+          "入力振幅"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

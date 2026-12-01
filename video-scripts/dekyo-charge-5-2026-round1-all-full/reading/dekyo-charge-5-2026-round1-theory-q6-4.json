@@ -135,7 +135,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。最小特権の原則です。",
+      "say": "正解は1番です。作業に必要な権限だけを与える原則です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "担当する作業に必要な範囲だけアクセスを許可する考え方が、最小特権の原則です。",
+      "say": "1番は最小特権の原則です。例えば閲覧だけを担当する人に、データを消す権限まで与えません。作業に必要な範囲だけを許します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。フェールセキュアは、故障時に安全な側、例えばアクセスを拒否する状態へ移る考え方です。",
+      "say": "2番のフェールセキュアは、故障時にアクセスを拒むなど、保護を保てる状態にする考え方です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。職務分離は、重要な手順を一人で完了できないよう複数の担当に分ける考え方です。",
+      "say": "5番の職務分離は、申請と承認を別の人に任せるなど、一人で全部できないようにする考え方です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -179,7 +179,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "権限を担当業務に必要な範囲に絞ると、侵害時の影響を小さくできます。",
+      "say": "権限を絞るのか、仕事を分けるのか、故障時の状態を決めるのかを見ます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -206,11 +206,8 @@
         "source_ref": "choices[2]",
         "text": "フェールセキュア"
       },
-      "error_span": {
-        "source_ref": "choices[2]",
-        "text": "フェールセキュア"
-      },
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason_2"
     },
     {
@@ -220,10 +217,7 @@
         "source_ref": "choices[3]",
         "text": "フォールトトレランス"
       },
-      "error_span": {
-        "source_ref": "choices[3]",
-        "text": "フォールトトレランス"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -234,10 +228,7 @@
         "source_ref": "choices[4]",
         "text": "多層防御の原則"
       },
-      "error_span": {
-        "source_ref": "choices[4]",
-        "text": "多層防御の原則"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -248,11 +239,8 @@
         "source_ref": "choices[5]",
         "text": "職務分離の原則"
       },
-      "error_span": {
-        "source_ref": "choices[5]",
-        "text": "職務分離の原則"
-      },
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason_5"
     }
   ],
@@ -266,6 +254,31 @@
       "literal": "OS",
       "meaning": "英字表記",
       "reading": "オーエス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "reason_2",
+        "reason_5"
+      ],
+      "kind": "term_list",
+      "title": "情報を守る考え方",
+      "rows": [
+        [
+          "最小特権",
+          "必要な権限だけ"
+        ],
+        [
+          "職務分離",
+          "重要な仕事を複数の担当に分ける"
+        ],
+        [
+          "フェールセキュア",
+          "故障時も保護を保つ"
+        ]
+      ]
     }
   ]
 }

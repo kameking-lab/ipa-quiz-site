@@ -135,7 +135,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。0.25です。",
+      "say": "正解は2番です。呼損率は零点二五です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "25回線の60パーセントが平均して使われているので、処理された呼量は25かける0.60で15アーランです。到着した20アーランから15を引いた5アーランが失われます。5を20で割るので、呼損率は0.25です。",
+      "say": "2番の零点二五を求めます。条件は二十五回線、平均使用率六十パーセント、入ってくる呼量が二十アーランです。同時に使う回線の平均は二十五掛ける零点六で十五です。二十から十五を引くと、失われる量が五。五を二十で割って零点二五です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "呼損率は、処理できなかった呼量を到着した呼量で割った割合です。",
+      "say": "失った呼量を求めたあと、到着した全体を分母にします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -173,10 +173,7 @@
         "source_ref": "choices[1]",
         "text": "０.１５"
       },
-      "error_span": {
-        "source_ref": "choices[1]",
-        "text": "０.１５"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -198,10 +195,7 @@
         "source_ref": "choices[3]",
         "text": "０.４８"
       },
-      "error_span": {
-        "source_ref": "choices[3]",
-        "text": "０.４８"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -212,10 +206,7 @@
         "source_ref": "choices[4]",
         "text": "０.５２"
       },
-      "error_span": {
-        "source_ref": "choices[4]",
-        "text": "０.５２"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -226,10 +217,7 @@
         "source_ref": "choices[5]",
         "text": "０.７５"
       },
-      "error_span": {
-        "source_ref": "choices[5]",
-        "text": "０.７５"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     }
@@ -239,6 +227,42 @@
       "literal": "(ウ)",
       "meaning": "空欄のラベル",
       "reading": "空欄ウ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "calc",
+      "title": "処理できなかった呼の割合",
+      "rows": [
+        [
+          "処理量",
+          "25 × 0.60 = 15 Erl"
+        ],
+        [
+          "損失量",
+          "20 − 15 = 5 Erl"
+        ],
+        [
+          "呼損率",
+          "5 ÷ 20 = 0.25"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "25回線",
+          "回線数"
+        ],
+        [
+          "60%",
+          "平均使用率"
+        ],
+        [
+          "20 Erl",
+          "到着した呼量"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

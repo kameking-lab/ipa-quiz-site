@@ -140,7 +140,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。エスディーエムエーです。",
+      "say": "正解は4番です。空間で利用者を分けるエスディーエムエーです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -151,7 +151,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "周波数や時刻を共有しつつ、アンテナで通信を空間的に分ける多元接続方式がエスディーエムエーです。",
+      "say": "4番はエスディーエムエーです。特定の向きに強く電波を届けるなどして、同じ周波数や時刻でも、離れた場所の利用者を分けます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -164,7 +164,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。シーディーエムエーは符号で通信を分けます。",
+      "say": "1番のシーディーエムエーは、利用者ごとに使う符号を変えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。エフディーエムエーは周波数で通信を分けます。",
+      "say": "3番のエフディーエムエーは、使う周波数を分けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。ティーディーエムエーは時刻をずらして通信を分けます。",
+      "say": "5番のティーディーエムエーは、送ってよい時間を分けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -197,7 +197,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "空間で通信を分ける方式なら、同じ時刻と周波数を共有できます。",
+      "say": "複数の人が同時に通信するために、何で利用者を区別するかを考えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -213,11 +213,8 @@
         "source_ref": "choices[1]",
         "text": "ＣＤＭＡ"
       },
-      "error_span": {
-        "source_ref": "choices[1]",
-        "text": "ＣＤＭＡ"
-      },
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason_1"
     },
     {
@@ -227,10 +224,7 @@
         "source_ref": "choices[2]",
         "text": "ＣＳＭＡ"
       },
-      "error_span": {
-        "source_ref": "choices[2]",
-        "text": "ＣＳＭＡ"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -241,11 +235,8 @@
         "source_ref": "choices[3]",
         "text": "ＦＤＭＡ"
       },
-      "error_span": {
-        "source_ref": "choices[3]",
-        "text": "ＦＤＭＡ"
-      },
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason_3"
     },
     {
@@ -266,11 +257,8 @@
         "source_ref": "choices[5]",
         "text": "ＴＤＭＡ"
       },
-      "error_span": {
-        "source_ref": "choices[5]",
-        "text": "ＴＤＭＡ"
-      },
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason_5"
     }
   ],
@@ -319,6 +307,36 @@
       "literal": "TDMA",
       "meaning": "英字表記",
       "reading": "ティーディーエムエー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "reason_1",
+        "reason_3",
+        "reason_5"
+      ],
+      "kind": "table",
+      "title": "通信を分ける手段",
+      "rows": [
+        [
+          "SDMA",
+          "空間"
+        ],
+        [
+          "CDMA",
+          "符号"
+        ],
+        [
+          "FDMA",
+          "周波数"
+        ],
+        [
+          "TDMA",
+          "時間"
+        ]
+      ]
     }
   ]
 }

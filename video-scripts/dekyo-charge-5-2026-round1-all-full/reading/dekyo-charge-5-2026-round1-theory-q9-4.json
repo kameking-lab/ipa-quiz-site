@@ -157,7 +157,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。スプリットペアです。",
+      "say": "正解は5番です。番号は合っていても、二本の組が崩れています。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "スプリットペアでは同番号の端子同士はつながっていても、一つの信号対が別々のより対で構成されています。",
+      "say": "5番はスプリットペアです。両端で同じ番号につながっていても、本来より合わせた二本で送る信号が、別々の組に分かれています。端子のつながりだけ調べると、組の誤りを見逃すことがあります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -179,7 +179,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "両端の導通が合っていても、信号線のより対の組合せが合っているかを確認します。",
+      "say": "端子番号だけでなく、一本の信号対を作る二本が同じより対かを確かめます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -195,10 +195,7 @@
         "source_ref": "choices[1]",
         "text": "クロスワイヤ"
       },
-      "error_span": {
-        "source_ref": "choices[1]",
-        "text": "クロスワイヤ"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -209,10 +206,7 @@
         "source_ref": "choices[2]",
         "text": "クロスペア"
       },
-      "error_span": {
-        "source_ref": "choices[2]",
-        "text": "クロスペア"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -223,10 +217,7 @@
         "source_ref": "choices[3]",
         "text": "リバースペア"
       },
-      "error_span": {
-        "source_ref": "choices[3]",
-        "text": "リバースペア"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -237,10 +228,7 @@
         "source_ref": "choices[4]",
         "text": "ショート"
       },
-      "error_span": {
-        "source_ref": "choices[4]",
-        "text": "ショート"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -289,6 +277,23 @@
     {
       "claim": "スプリットペアでは同番号の端子同士はつながっていても、一つの信号対が別々のより対で構成されています。",
       "source": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a1629f1a9617.pdf#page=16"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "compare",
+      "title": "結線で調べる2つの項目",
+      "rows": [
+        [
+          "端子番号",
+          "反対側の同じ番号につながる"
+        ],
+        [
+          "より対",
+          "信号の2本が同じ対に入っている"
+        ]
+      ]
     }
   ]
 }

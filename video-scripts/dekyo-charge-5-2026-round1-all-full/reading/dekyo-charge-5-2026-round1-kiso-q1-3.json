@@ -135,7 +135,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。電流変化率です。",
+      "say": "正解は2番です。電流変化率です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "自己誘導起電力の大きさは、自己インダクタンスに、電流の時間変化率の絶対値をかけて求めます。電流が同じ大きさでも、変化が速ければ起電力は大きくなります。",
+      "say": "2番は電流変化率です。コイルを流れる電流が変わると、その変化を妨げる向きの電圧が生じます。電流を短時間に大きく変えるほど、その電圧も大きくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "自己誘導起電力は、電流そのものよりも、どれだけ速く電流が変わるかで決まります。",
+      "say": "そのとき流れる電流の大きさだけでなく、どれだけ速く変わるかを見ます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -173,10 +173,7 @@
         "source_ref": "choices[1]",
         "text": "電流"
       },
-      "error_span": {
-        "source_ref": "choices[1]",
-        "text": "電流"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -198,10 +195,7 @@
         "source_ref": "choices[3]",
         "text": "周波数"
       },
-      "error_span": {
-        "source_ref": "choices[3]",
-        "text": "周波数"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -212,10 +206,7 @@
         "source_ref": "choices[4]",
         "text": "磁束"
       },
-      "error_span": {
-        "source_ref": "choices[4]",
-        "text": "磁束"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -226,10 +217,7 @@
         "source_ref": "choices[5]",
         "text": "磁束変化率"
       },
-      "error_span": {
-        "source_ref": "choices[5]",
-        "text": "磁束変化率"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     }
@@ -239,6 +227,23 @@
       "literal": "(ウ)",
       "meaning": "空欄のラベル",
       "reading": "空欄ウ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "table",
+      "title": "自己誘導で電圧を決める量",
+      "rows": [
+        [
+          "コイルの性質",
+          "自己インダクタンス"
+        ],
+        [
+          "電流の変化",
+          "時間当たりの変化率"
+        ]
+      ]
     }
   ]
 }

@@ -148,7 +148,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。有線電気通信の方式の別です。",
+      "say": "正解は1番です。有線電気通信の方式の別を記載します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "届出に添える書類には、設置場所と設備の概要に加え、採用する有線電気通信の方式の別を記載します。",
+      "say": "1番は有線電気通信の方式の別です。方式の別とは、どの通信の仕組みを使うかの区分です。届出では設備の方式、設置場所、どのような設備かの概要を知らせます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "有線電気通信設備を設置する届出では、設備の場所と概要に加えて方式を記載します。",
+      "say": "どこに設けるか、何を設けるか、どの方式で通信するかをまとめます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -197,10 +197,7 @@
         "source_ref": "choices[2]",
         "text": "設備の接続の方法"
       },
-      "error_span": {
-        "source_ref": "choices[2]",
-        "text": "設備の接続の方法"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -211,10 +208,7 @@
         "source_ref": "choices[3]",
         "text": "有線電気通信の技術的条件"
       },
-      "error_span": {
-        "source_ref": "choices[3]",
-        "text": "有線電気通信の技術的条件"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -225,10 +219,7 @@
         "source_ref": "choices[4]",
         "text": "設備の工事の方法"
       },
-      "error_span": {
-        "source_ref": "choices[4]",
-        "text": "設備の工事の方法"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -239,10 +230,7 @@
         "source_ref": "choices[5]",
         "text": "電気通信回線設備の使用の態様"
       },
-      "error_span": {
-        "source_ref": "choices[5]",
-        "text": "電気通信回線設備の使用の態様"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     }
@@ -258,6 +246,27 @@
     {
       "claim": "届出に添える書類には、設置場所と設備の概要に加え、採用する有線電気通信の方式の別を記載します。",
       "source": "https://laws.e-gov.go.jp/law/328AC0000000096"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "table",
+      "title": "有線電気通信設備の届出書類",
+      "rows": [
+        [
+          "方式",
+          "どの種類の通信方式か"
+        ],
+        [
+          "場所",
+          "設備を設置する所"
+        ],
+        [
+          "概要",
+          "設備がどういうものか"
+        ]
+      ]
     }
   ]
 }

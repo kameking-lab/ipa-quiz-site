@@ -162,7 +162,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ビーのみ正しい。",
+      "say": "正解は2番です。管理規程について述べたビーだけが正しいです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -173,7 +173,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エーは、登録が不要となる条件を利用者数で判断している点が誤りです。法律第9条で比べるのは、回線設備の規模とその設備を設置する区域の範囲です。ビーの管理規程は事業開始前に総務大臣に届け出ます。",
+      "say": "2番はビーだけです。エーは、登録を要しない条件に利用者数を使っています。電気通信事業法で見るのは、設置する回線設備の規模と設置する区域の範囲です。ビーの管理規程は、事業を始める前に総務大臣へ届け出ます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -184,7 +184,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "登録の要否は設備の規模と区域、管理規程の届出は事業開始の時期に着目します。",
+      "say": "登録の条件では設備の規模と区域を見ます。管理規程は届出の時期を確認します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -200,10 +200,7 @@
         "source_ref": "choices[1]",
         "text": "Ａのみ正しい"
       },
-      "error_span": {
-        "source_ref": "choices[1]",
-        "text": "Ａのみ正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -225,10 +222,7 @@
         "source_ref": "choices[3]",
         "text": "ＡもＢも正しい"
       },
-      "error_span": {
-        "source_ref": "choices[3]",
-        "text": "ＡもＢも正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -239,10 +233,7 @@
         "source_ref": "choices[4]",
         "text": "ＡもＢも正しくない"
       },
-      "error_span": {
-        "source_ref": "choices[4]",
-        "text": "ＡもＢも正しくない"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     }
@@ -263,6 +254,23 @@
     {
       "claim": "エーは、登録が不要となる条件を利用者数で判断している点が誤りです。法律第9条で比べるのは、回線設備の規模とその設備を設置する区域の範囲です。ビーの管理規程は事業開始前に総務大臣に届け出ます。",
       "source": "https://laws.e-gov.go.jp/law/359AC0000000086"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "table",
+      "title": "事業開始に関わる手続",
+      "rows": [
+        [
+          "登録の要否",
+          "回線設備の規模・設置区域"
+        ],
+        [
+          "管理規程",
+          "事業開始前に総務大臣へ届出"
+        ]
+      ]
     }
   ]
 }

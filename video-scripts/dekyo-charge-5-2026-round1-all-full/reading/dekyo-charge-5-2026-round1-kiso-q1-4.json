@@ -135,7 +135,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。皮相電力です。",
+      "say": "正解は5番です。力率の分母は皮相電力です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "皮相電力は電圧と電流の実効値の積です。そのうち有効電力が占める割合が力率です。",
+      "say": "5番は皮相電力です。交流で電圧と電流の実効値を掛けた大きさです。そのうち実際に熱や動きに変わる有効電力の割合を力率と呼びます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。無効電力は、電源と負荷の間を行き来する電力の成分です。力率を求めるときの分母は皮相電力です。",
+      "say": "2番の無効電力は、電源と機器の間を行き来するエネルギーに対応する成分です。電圧と電流を掛けた全体の大きさではありません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "力率は、皮相電力のうち有効電力が占める割合です。",
+      "say": "実際に仕事をする電力を、電圧と電流から見える電力の大きさで割ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -184,10 +184,7 @@
         "source_ref": "choices[1]",
         "text": "実効電流"
       },
-      "error_span": {
-        "source_ref": "choices[1]",
-        "text": "実効電流"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -198,11 +195,8 @@
         "source_ref": "choices[2]",
         "text": "無効電力"
       },
-      "error_span": {
-        "source_ref": "choices[2]",
-        "text": "無効電力"
-      },
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason_2"
     },
     {
@@ -212,10 +206,7 @@
         "source_ref": "choices[3]",
         "text": "最大電力"
       },
-      "error_span": {
-        "source_ref": "choices[3]",
-        "text": "最大電力"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -226,10 +217,7 @@
         "source_ref": "choices[4]",
         "text": "実効電圧"
       },
-      "error_span": {
-        "source_ref": "choices[4]",
-        "text": "実効電圧"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -250,6 +238,30 @@
       "literal": "(エ)",
       "meaning": "空欄のラベル",
       "reading": "空欄エ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "reason_2"
+      ],
+      "kind": "compare",
+      "title": "交流電力の用語",
+      "rows": [
+        [
+          "皮相電力",
+          "電圧と電流の実効値の積"
+        ],
+        [
+          "有効電力",
+          "熱や動きに使われる"
+        ],
+        [
+          "無効電力",
+          "電源と機器の間を行き来"
+        ]
+      ]
     }
   ]
 }

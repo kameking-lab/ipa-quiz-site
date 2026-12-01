@@ -148,7 +148,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。通信終了メッセージです。",
+      "say": "正解は2番です。通信終了メッセージを送ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "所定の時間内に応答を確認できなかったとき、呼の設定を打ち切るための通信終了メッセージを送ります。",
+      "say": "2番は通信終了メッセージです。対象の固定電話端末が、相手の応答を自動で確かめる場合です。呼を設定するメッセージを送り終えたのに応答がなければ、二分以内に通信終了を知らせ、設定の試みを打ち切ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "一定時間に相手から応答がないときは、呼の設定を打ち切るメッセージを送ります。",
+      "say": "二分を数える出発点は、相手を呼ぶためのメッセージを送り終えた時点です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -186,10 +186,7 @@
         "source_ref": "choices[1]",
         "text": "切断信号"
       },
-      "error_span": {
-        "source_ref": "choices[1]",
-        "text": "切断信号"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -211,10 +208,7 @@
         "source_ref": "choices[3]",
         "text": "発信の規制を要求する信号"
       },
-      "error_span": {
-        "source_ref": "choices[3]",
-        "text": "発信の規制を要求する信号"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -225,10 +219,7 @@
         "source_ref": "choices[4]",
         "text": "終話信号"
       },
-      "error_span": {
-        "source_ref": "choices[4]",
-        "text": "終話信号"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -239,10 +230,7 @@
         "source_ref": "choices[5]",
         "text": "チャネルを切断する信号"
       },
-      "error_span": {
-        "source_ref": "choices[5]",
-        "text": "チャネルを切断する信号"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     }
@@ -258,6 +246,27 @@
     {
       "claim": "所定の時間内に応答を確認できなかったとき、呼の設定を打ち切るための通信終了メッセージを送ります。",
       "source": "https://laws.e-gov.go.jp/law/360M50001000031"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "timeline",
+      "title": "固定電話で応答を確認できないとき",
+      "rows": [
+        [
+          "起点",
+          "呼の設定メッセージの送出終了"
+        ],
+        [
+          "確認",
+          "自動で応答を確かめる"
+        ],
+        [
+          "終了",
+          "応答がなければ2分以内に終了メッセージ"
+        ]
+      ]
     }
   ]
 }

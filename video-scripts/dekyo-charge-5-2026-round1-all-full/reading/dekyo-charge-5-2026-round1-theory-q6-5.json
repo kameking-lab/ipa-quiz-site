@@ -150,7 +150,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ビーのみ正しい。",
+      "say": "正解は2番です。ビーがアンチパスバックの説明です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -161,7 +161,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ビーは同じ認証による重複入室を制御する仕組みを説明しています。区画を分けるエーの考え方はゾーニングです。",
+      "say": "2番はビーだけを選びます。エーのように場所を安全性の段階ごとに分けるのは、ゾーニングです。ビーのように、入った記録があるのに出た記録がなければ次の入室を断るなど、出入りの順番を確かめるのがアンチパスバックです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -174,7 +174,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "入室と退室を順に記録する仕組みと、施設を区画に分ける考え方は別です。",
+      "say": "場所を分けて守る対策と、入室と退室の記録がつながるかを確認する対策を分けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -190,10 +190,7 @@
         "source_ref": "choices[1]",
         "text": "Ａのみ正しい"
       },
-      "error_span": {
-        "source_ref": "choices[1]",
-        "text": "Ａのみ正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -215,10 +212,7 @@
         "source_ref": "choices[3]",
         "text": "ＡもＢも正しい"
       },
-      "error_span": {
-        "source_ref": "choices[3]",
-        "text": "ＡもＢも正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -229,10 +223,7 @@
         "source_ref": "choices[4]",
         "text": "ＡもＢも正しくない"
       },
-      "error_span": {
-        "source_ref": "choices[4]",
-        "text": "ＡもＢも正しくない"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     }
@@ -252,6 +243,23 @@
       "literal": "IC",
       "meaning": "英字表記",
       "reading": "アイシー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "compare",
+      "title": "入退室管理の用語",
+      "rows": [
+        [
+          "ゾーニング",
+          "区画ごとに入れる人を分ける"
+        ],
+        [
+          "アンチパスバック",
+          "入室と退室の順番を確認"
+        ]
+      ]
     }
   ]
 }

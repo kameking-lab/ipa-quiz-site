@@ -140,7 +140,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ブイ分のエヌです。",
+      "say": "正解は4番です。ブイ分のエヌ秒です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -151,7 +151,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "標本一つにエヌビットを使います。毎秒のデータ量であるブイをエヌで割ると、毎秒の標本数になります。時間間隔はその逆数なので、ブイ分のエヌ秒です。",
+      "say": "4番は、エヌをブイで割る式です。条件は、標本一つにエヌビットを使い、一秒にブイビット送ることです。一秒のビット数を、標本一つのビット数で割れば、毎秒の標本数です。一つの標本までにかかる秒数は、その逆数になります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -162,7 +162,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "一秒間の標本数と、一標本ごとの時間間隔は互いに逆数です。",
+      "say": "毎秒に何個かを求めたら、一個に何秒かは逆数で求めます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -178,10 +178,7 @@
         "source_ref": "choices[1]",
         "text": "V/n"
       },
-      "error_span": {
-        "source_ref": "choices[1]",
-        "text": "V/n"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -192,10 +189,7 @@
         "source_ref": "choices[2]",
         "text": "1/(nV)"
       },
-      "error_span": {
-        "source_ref": "choices[2]",
-        "text": "1/(nV)"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -206,10 +200,7 @@
         "source_ref": "choices[3]",
         "text": "V/(2n)"
       },
-      "error_span": {
-        "source_ref": "choices[3]",
-        "text": "V/(2n)"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -231,10 +222,7 @@
         "source_ref": "choices[5]",
         "text": "2n/V"
       },
-      "error_span": {
-        "source_ref": "choices[5]",
-        "text": "2n/V"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     }
@@ -290,6 +278,34 @@
     {
       "claim": "標本一つにエヌビットを使います。毎秒のデータ量であるブイをエヌで割ると、毎秒の標本数になります。時間間隔はその逆数なので、ブイ分のエヌ秒です。",
       "source": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a1629f1a9617.pdf#page=7"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "calc",
+      "title": "標本を取る時間の間隔",
+      "rows": [
+        [
+          "1秒当たりの標本",
+          "V ÷ n"
+        ],
+        [
+          "標本1つの時間",
+          "1 ÷ (V/n) = n/V 秒"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "nビット",
+          "標本1つ"
+        ],
+        [
+          "Vビット/秒",
+          "データ量"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

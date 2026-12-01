@@ -152,7 +152,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。エーのみ正しい。",
+      "say": "正解は1番です。フレームの大きさと数を述べたエーだけが正しいです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -163,7 +163,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "193ビットのフレーム24個が一組です。同期用のビットはフレームの構成に含まれ、設問ビーはディーチャネルの扱いを取り違えています。",
+      "say": "1番はエーのみです。百九十三ビットのフレームを二十四個まとめます。ビーは四フレームごとのディーチャネルのビットを同期に使うとしています。同期にはフレームに用意された同期用のビットを使い、通話の制御を伝えるディーチャネルとは区別します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -176,7 +176,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "一次群では、複数のフレームを束ねて一つのマルチフレームを作ります。",
+      "say": "何個のフレームで一組になるかと、どのビットが区切りを示すかを別に確認します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -203,10 +203,7 @@
         "source_ref": "choices[2]",
         "text": "Ｂのみ正しい"
       },
-      "error_span": {
-        "source_ref": "choices[2]",
-        "text": "Ｂのみ正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -217,10 +214,7 @@
         "source_ref": "choices[3]",
         "text": "ＡもＢも正しい"
       },
-      "error_span": {
-        "source_ref": "choices[3]",
-        "text": "ＡもＢも正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -231,10 +225,7 @@
         "source_ref": "choices[4]",
         "text": "ＡもＢも正しくない"
       },
-      "error_span": {
-        "source_ref": "choices[4]",
-        "text": "ＡもＢも正しくない"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     }
@@ -264,6 +255,27 @@
       "literal": "D",
       "meaning": "英字表記",
       "reading": "ディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "table",
+      "title": "多重フレームの構成",
+      "rows": [
+        [
+          "フレーム1個",
+          "193ビット"
+        ],
+        [
+          "マルチフレーム",
+          "24フレーム"
+        ],
+        [
+          "区切り",
+          "同期用のビットを利用"
+        ]
+      ]
     }
   ]
 }

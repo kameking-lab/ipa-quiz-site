@@ -135,7 +135,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。39です。",
+      "say": "正解は4番です。直流電流増幅率は三十九です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "エミッタ電流の2ミリアンペアからコレクタ電流の1.95ミリアンペアを引くと、ベース電流は0.05ミリアンペアです。1.95を0.05で割って、直流電流増幅率は39になります。",
+      "say": "4番の三十九を求めます。条件はエミッタ電流が二ミリアンペア、コレクタ電流が一点九五ミリアンペアです。二から一点九五を引くと、ベース電流は零点零五です。コレクタ電流をその値で割ると、三十九です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "エミッタ電流からコレクタ電流を引けば、ベース電流が分かります。",
+      "say": "先に電流の合計から入力側の電流を逆算し、出力と入力の比を取ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -173,10 +173,7 @@
         "source_ref": "choices[1]",
         "text": "０.９７５"
       },
-      "error_span": {
-        "source_ref": "choices[1]",
-        "text": "０.９７５"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -187,10 +184,7 @@
         "source_ref": "choices[2]",
         "text": "１.０２"
       },
-      "error_span": {
-        "source_ref": "choices[2]",
-        "text": "１.０２"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -201,10 +195,7 @@
         "source_ref": "choices[3]",
         "text": "３.９５"
       },
-      "error_span": {
-        "source_ref": "choices[3]",
-        "text": "３.９５"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -226,10 +217,7 @@
         "source_ref": "choices[5]",
         "text": "４０"
       },
-      "error_span": {
-        "source_ref": "choices[5]",
-        "text": "４０"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     }
@@ -249,6 +237,34 @@
       "literal": "FE",
       "meaning": "英字表記",
       "reading": "エフイー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "calc",
+      "title": "直流電流増幅率",
+      "rows": [
+        [
+          "ベース電流",
+          "2 − 1.95 = 0.05 mA"
+        ],
+        [
+          "増幅率",
+          "1.95 ÷ 0.05 = 39"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "2 mA",
+          "エミッタ電流"
+        ],
+        [
+          "1.95 mA",
+          "コレクタ電流"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

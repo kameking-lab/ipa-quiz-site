@@ -151,7 +151,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。16進数で2、シー、2です。",
+      "say": "正解は2番です。十六進数で、二、シー、二です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -162,7 +162,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "左から読む二進数を十進数に直すと207、180、169、150で、合計706です。二進数では1、0、1、1、0、0、0、0、1、0です。これを右から四ビットずつ区切ると、十六進数では2、シー、2になります。",
+      "say": "2番の二、シー、二を確かめます。条件は、表にある四つの八桁の二進数を足すことです。たとえば最初の値は、一の位置の重みを足すと二百七です。同じように残りは百八十、百六十九、百五十。四つを足すと七百六です。二進数に直して右から四桁ずつに分けると、左から、零零一零、一一零零、零零一零です。中央の十二に当たる桁はシーです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -173,7 +173,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "二進数を十六進数に直すときは、下位から四ビットずつ区切ります。",
+      "say": "十六進数の一桁は二進数の四桁です。右から区切ると、桁の値がずれません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -189,10 +189,7 @@
         "source_ref": "choices[1]",
         "text": "２Ｂ８"
       },
-      "error_span": {
-        "source_ref": "choices[1]",
-        "text": "２Ｂ８"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -214,10 +211,7 @@
         "source_ref": "choices[3]",
         "text": "２Ｄ６"
       },
-      "error_span": {
-        "source_ref": "choices[3]",
-        "text": "２Ｄ６"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -228,10 +222,7 @@
         "source_ref": "choices[4]",
         "text": "３Ｃ２"
       },
-      "error_span": {
-        "source_ref": "choices[4]",
-        "text": "３Ｃ２"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -242,10 +233,7 @@
         "source_ref": "choices[5]",
         "text": "６Ｃ０"
       },
-      "error_span": {
-        "source_ref": "choices[5]",
-        "text": "６Ｃ０"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     }
@@ -318,6 +306,42 @@
     {
       "claim": "左から読む二進数を十進数に直すと207、180、169、150で、合計706です。二進数では1、0、1、1、0、0、0、0、1、0です。これを右から四ビットずつ区切ると、十六進数では2、シー、2になります。",
       "source": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a1629f1a9617.pdf#page=4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "calc",
+      "title": "合計を16進数へ変換",
+      "rows": [
+        [
+          "最初の値",
+          "128 + 64 + 8 + 4 + 2 + 1 = 207"
+        ],
+        [
+          "10進数の合計",
+          "207 + 180 + 169 + 150 = 706"
+        ],
+        [
+          "2進数",
+          "0010 1100 0010"
+        ],
+        [
+          "16進数",
+          "2 C 2"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "11001111・10110100",
+          "X₁・X₂（2進）"
+        ],
+        [
+          "10101001・10010110",
+          "X₃・X₄（2進）"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

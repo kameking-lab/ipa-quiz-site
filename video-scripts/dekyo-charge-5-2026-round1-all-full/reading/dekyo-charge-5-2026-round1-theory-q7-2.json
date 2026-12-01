@@ -173,7 +173,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。実装が20対の端子盤です。",
+      "say": "正解は1番です。端子盤の実装は二十対です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -184,7 +184,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "長方形の中の横線は端子盤の記号です。右の表示は、下の30ピーが全容量、上の20ピーが実装した対数を表します。したがって実装が20対です。",
+      "say": "1番は、実際に二十対分の端子が付いている端子盤です。長方形の内側に短い横線を描いた記号が端子盤です。右の数字は、横線を挟んで上が実装、下が全容量です。上に二十、下に三十とあります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -195,7 +195,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "配線用図記号の数値には、設備全体の容量と実装した数が示されます。",
+      "say": "装置に入り得る全体の数と、すでに付いている数を分けて読みます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -222,10 +222,7 @@
         "source_ref": "choices[2]",
         "text": "空きが２０対の端子盤"
       },
-      "error_span": {
-        "source_ref": "choices[2]",
-        "text": "空きが２０対の端子盤"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -236,10 +233,7 @@
         "source_ref": "choices[3]",
         "text": "実装が２０対の集合保安器"
       },
-      "error_span": {
-        "source_ref": "choices[3]",
-        "text": "実装が２０対の集合保安器"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -250,10 +244,7 @@
         "source_ref": "choices[4]",
         "text": "空きが２０対の集合保安器"
       },
-      "error_span": {
-        "source_ref": "choices[4]",
-        "text": "空きが２０対の集合保安器"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -264,10 +255,7 @@
         "source_ref": "choices[5]",
         "text": "実装が２０対の本配線盤"
       },
-      "error_span": {
-        "source_ref": "choices[5]",
-        "text": "実装が２０対の本配線盤"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -278,10 +266,7 @@
         "source_ref": "choices[6]",
         "text": "空きが２０対の本配線盤"
       },
-      "error_span": {
-        "source_ref": "choices[6]",
-        "text": "空きが２０対の本配線盤"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     }
@@ -309,6 +294,23 @@
     {
       "claim": "長方形の中の横線は端子盤の記号です。右の表示は、下の30ピーが全容量、上の20ピーが実装した対数を表します。したがって実装が20対です。",
       "source": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a1629f1a9617.pdf#page=14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "table",
+      "title": "端子盤の表示",
+      "rows": [
+        [
+          "線の上",
+          "実装20対"
+        ],
+        [
+          "線の下",
+          "全容量30対"
+        ]
+      ]
     }
   ]
 }

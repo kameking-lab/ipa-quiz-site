@@ -135,7 +135,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。1.0ボルトです。",
+      "say": "正解は3番です。プラスマイナス一点零ボルトです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "50ボルトの0.8パーセントは0.4ボルトです。最下位桁の6カウント分は、分解能0.1ボルトを6倍して0.6ボルトです。これらを足した1.0ボルトが、本問の測定誤差の幅です。",
+      "say": "3番の一点零を求めます。読みは五十ボルト。条件は読みの零点八パーセントと、最下位桁の六カウント。最下位の一目盛は零点一ボルトです。五十に零点零零八を掛けると零点四。零点一の六倍は零点六です。合わせて一点零ボルトです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "測定誤差は、読取値に比例する分と、最下位桁を単位にする分の和です。",
+      "say": "表示値から決まる誤差と、最後の桁の単位から決まる誤差を足します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -173,10 +173,7 @@
         "source_ref": "choices[1]",
         "text": "０.２"
       },
-      "error_span": {
-        "source_ref": "choices[1]",
-        "text": "０.２"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -187,10 +184,7 @@
         "source_ref": "choices[2]",
         "text": "０.６"
       },
-      "error_span": {
-        "source_ref": "choices[2]",
-        "text": "０.６"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -212,10 +206,7 @@
         "source_ref": "choices[4]",
         "text": "１.４"
       },
-      "error_span": {
-        "source_ref": "choices[4]",
-        "text": "１.４"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -226,10 +217,7 @@
         "source_ref": "choices[5]",
         "text": "１.８"
       },
-      "error_span": {
-        "source_ref": "choices[5]",
-        "text": "１.８"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     }
@@ -254,6 +242,42 @@
       "literal": "(ウ)",
       "meaning": "空欄のラベル",
       "reading": "空欄ウ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "calc",
+      "title": "デジタルテスタの測定誤差",
+      "rows": [
+        [
+          "読みの割合",
+          "50.0 × 0.008 = 0.4 V"
+        ],
+        [
+          "最下位の6カウント",
+          "0.1 × 6 = 0.6 V"
+        ],
+        [
+          "誤差の範囲",
+          "±(0.4 + 0.6) = ±1.0 V"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "50.0 V",
+          "測定値"
+        ],
+        [
+          "0.8%・6 dgt",
+          "確度"
+        ],
+        [
+          "0.1 V",
+          "分解能"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

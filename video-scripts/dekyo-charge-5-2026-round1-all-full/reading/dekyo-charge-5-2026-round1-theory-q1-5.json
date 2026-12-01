@@ -135,7 +135,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。電磁界です。",
+      "say": "正解は4番です。雷で生じた電磁界がケーブルに影響します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "直撃雷の急激な電流変化によって生じた電磁界が、付近のケーブルに結合して誘導雷サージを起こします。",
+      "say": "4番は電磁界です。近くに雷が落ちると、強い電流がごく短い時間に変化します。それで電気と磁気の場も変化し、ケーブルに直接落ちなくても、一時的に高い電圧が生じます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "誘導雷では、落雷で生じた電磁界が近くの通信線に影響します。",
+      "say": "ケーブルに雷が直接入る場合だけでなく、近くで起きた電磁界の変化も考えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -173,10 +173,7 @@
         "source_ref": "choices[1]",
         "text": "放射ノイズ"
       },
-      "error_span": {
-        "source_ref": "choices[1]",
-        "text": "放射ノイズ"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -187,10 +184,7 @@
         "source_ref": "choices[2]",
         "text": "複流"
       },
-      "error_span": {
-        "source_ref": "choices[2]",
-        "text": "複流"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -201,10 +195,7 @@
         "source_ref": "choices[3]",
         "text": "瞬断"
       },
-      "error_span": {
-        "source_ref": "choices[3]",
-        "text": "瞬断"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -226,10 +217,7 @@
         "source_ref": "choices[5]",
         "text": "不平衡"
       },
-      "error_span": {
-        "source_ref": "choices[5]",
-        "text": "不平衡"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     }
@@ -239,6 +227,28 @@
       "literal": "(オ)",
       "meaning": "空欄のラベル",
       "reading": "空欄オ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "steps",
+      "title": "誘導雷サージが生じるまで",
+      "rows": [
+        [
+          "落雷",
+          "電流が急に変化"
+        ],
+        [
+          "周囲",
+          "電磁界が急に変化"
+        ],
+        [
+          "ケーブル",
+          "一時的に高い電圧が発生"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

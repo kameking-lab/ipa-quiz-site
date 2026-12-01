@@ -151,7 +151,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。エーの否定、ビー、シーの否定の積と、エー、ビーの否定、シーの積の論理和です。",
+      "say": "正解は4番です。一になる二つの入力の組を足し合わせます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -162,7 +162,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "二つのまとまりが共に1になる入力を調べます。エー、ビー、シーが順に0、1、0のときと、1、0、1のときだけ、両方が1です。前者はエーの否定とビーとシーの否定の論理積、後者はエーとビーの否定とシーの論理積です。この二つの論理和が4番です。",
+      "say": "4番は、ビーだけ一の項と、エーとシーだけ一の項の論理和です。二つのまとまりが同時に一になるのは、入力が零、一、零か、一、零、一のときです。零が必要な文字に否定を付け、各組を論理積にします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -173,7 +173,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "変数に付く否定と、式全体にかかる否定を見分けて展開します。",
+      "say": "一になる入力を一組ずつ書き出し、どちらでもよいので最後に論理和を取ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -189,10 +189,7 @@
         "source_ref": "choices[1]",
         "text": "Ā·B·C + A·B̄·C̄"
       },
-      "error_span": {
-        "source_ref": "choices[1]",
-        "text": "Ā·B·C + A·B̄·C̄"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -203,10 +200,7 @@
         "source_ref": "choices[2]",
         "text": "Ā·B̄·C + A·B̄·C̄"
       },
-      "error_span": {
-        "source_ref": "choices[2]",
-        "text": "Ā·B̄·C + A·B̄·C̄"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -217,10 +211,7 @@
         "source_ref": "choices[3]",
         "text": "A·B̄·C̄ + Ā·B·C̄"
       },
-      "error_span": {
-        "source_ref": "choices[3]",
-        "text": "A·B̄·C̄ + Ā·B·C̄"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -242,10 +233,7 @@
         "source_ref": "choices[5]",
         "text": "Ā·B̄·C + A·B·C̄"
       },
-      "error_span": {
-        "source_ref": "choices[5]",
-        "text": "Ā·B̄·C + A·B·C̄"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     }
@@ -303,6 +291,27 @@
     {
       "claim": "二つのまとまりが共に1になる入力を調べます。エー、ビー、シーが順に0、1、0のときと、1、0、1のときだけ、両方が1です。前者はエーの否定とビーとシーの否定の論理積、後者はエーとビーの否定とシーの論理積です。この二つの論理和が4番です。",
       "source": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a1629f1a9617.pdf#page=5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "table",
+      "title": "出力が1になる条件",
+      "rows": [
+        [
+          "A・B・C = 0・1・0",
+          "NOT A AND B AND NOT C"
+        ],
+        [
+          "A・B・C = 1・0・1",
+          "A AND NOT B AND C"
+        ],
+        [
+          "まとめ",
+          "2つの項の論理和"
+        ]
+      ]
     }
   ]
 }

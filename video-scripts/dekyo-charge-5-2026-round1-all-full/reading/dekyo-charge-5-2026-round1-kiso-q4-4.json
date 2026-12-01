@@ -135,7 +135,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。電流です。",
+      "say": "正解は1番です。磁界を作る電力線の電流です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "電力線の電流による磁界が通信線と結合します。電磁誘導に着目すると比例する量は電力線の電流です。",
+      "say": "1番は電流です。電流が変化すると周囲の磁界も変化し、近くの通信線に電圧が生じます。この電磁誘導を考えるときは、原因になる電力線の電流を見ます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。電力線の電圧と関連するのは静電誘導です。",
+      "say": "2番は電圧です。導線の間の電気的な結び付きによる静電誘導の側で関係します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "電磁誘導の原因になる磁界は、電力線を流れる電流に対応します。",
+      "say": "磁界を介する影響か、導線の電圧を介する影響かを区別します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -195,11 +195,8 @@
         "source_ref": "choices[2]",
         "text": "電圧"
       },
-      "error_span": {
-        "source_ref": "choices[2]",
-        "text": "電圧"
-      },
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason_2"
     },
     {
@@ -209,10 +206,7 @@
         "source_ref": "choices[3]",
         "text": "インダクタンス"
       },
-      "error_span": {
-        "source_ref": "choices[3]",
-        "text": "インダクタンス"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -223,10 +217,7 @@
         "source_ref": "choices[4]",
         "text": "抵抗"
       },
-      "error_span": {
-        "source_ref": "choices[4]",
-        "text": "抵抗"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -237,10 +228,7 @@
         "source_ref": "choices[5]",
         "text": "線径"
       },
-      "error_span": {
-        "source_ref": "choices[5]",
-        "text": "線径"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     }
@@ -250,6 +238,26 @@
       "literal": "(エ)",
       "meaning": "空欄のラベル",
       "reading": "空欄エ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "reason_2"
+      ],
+      "kind": "compare",
+      "title": "通信線が受ける誘導",
+      "rows": [
+        [
+          "電磁誘導",
+          "電力線の電流が作る磁界"
+        ],
+        [
+          "静電誘導",
+          "電力線と通信線の電圧の影響"
+        ]
+      ]
     }
   ]
 }

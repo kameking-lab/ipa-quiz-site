@@ -174,7 +174,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ビーのみ正しい。",
+      "say": "正解は2番です。耐火性のある堅ろうな隔壁を設けるビーが該当します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -185,7 +185,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "高圧の屋内強電流電線が強電流ケーブルの場合、離隔距離を15センチメートル未満にできる条件には、耐火性のある堅ろうな隔壁を設けるものがあります。管を使う場合にも、絶縁性だけで足りず、耐火性と堅ろうさが必要です。",
+      "say": "2番はビーだけです。エーは絶縁性のある管に収めればよいとしています。この条件では、電気を通さないことだけでは足りません。ビーは、屋内電線と高圧の強電流ケーブルの間に、火に耐える丈夫な隔壁を設ける場合です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -196,7 +196,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "距離を短くできる例外では、隔壁や管に求められる耐火性と強度を確認します。",
+      "say": "十五センチメートル未満にする条件では、隔てる部材に耐火性と丈夫さが求められます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -212,10 +212,7 @@
         "source_ref": "choices[1]",
         "text": "Ａのみ正しい"
       },
-      "error_span": {
-        "source_ref": "choices[1]",
-        "text": "Ａのみ正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -237,10 +234,7 @@
         "source_ref": "choices[3]",
         "text": "ＡもＢも正しい"
       },
-      "error_span": {
-        "source_ref": "choices[3]",
-        "text": "ＡもＢも正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -251,10 +245,7 @@
         "source_ref": "choices[4]",
         "text": "ＡもＢも正しくない"
       },
-      "error_span": {
-        "source_ref": "choices[4]",
-        "text": "ＡもＢも正しくない"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     }
@@ -275,6 +266,23 @@
     {
       "claim": "高圧の屋内強電流電線が強電流ケーブルの場合、離隔距離を15センチメートル未満にできる条件には、耐火性のある堅ろうな隔壁を設けるものがあります。管を使う場合にも、絶縁性だけで足りず、耐火性と堅ろうさが必要です。",
       "source": "https://laws.e-gov.go.jp/law/346M50001000002"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "compare",
+      "title": "15 cm未満とする条件",
+      "rows": [
+        [
+          "A",
+          "絶縁性だけの管では条件不足"
+        ],
+        [
+          "B",
+          "耐火性のある堅ろうな隔壁は該当"
+        ]
+      ]
     }
   ]
 }

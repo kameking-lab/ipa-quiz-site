@@ -140,7 +140,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。1かける10のマイナス3乗です。",
+      "say": "正解は5番です。しきい値は十のマイナス三乗です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -151,7 +151,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "まず1秒ごとに平均符号誤り率を測ります。この設問のしきい値は1かける10のマイナス3乗です。これを超えた秒数を合計し、稼働時間の秒数で割ります。",
+      "say": "5番は一掛ける十のマイナス三乗です。まず一秒ごとに、送ったビットのうち間違った割合を調べます。その秒の平均誤り率がしきい値を超えたときに数えます。数えた秒を、動いていた全体の秒数で割ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -162,7 +162,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "この指標は、しきい値を超えた秒が全稼働時間に占める割合です。",
+      "say": "数えるのは個々の誤りの回数ではなく、しきい値を超えた秒の数です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -178,10 +178,7 @@
         "source_ref": "choices[1]",
         "text": "1×10^−8"
       },
-      "error_span": {
-        "source_ref": "choices[1]",
-        "text": "1×10^−8"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -192,10 +189,7 @@
         "source_ref": "choices[2]",
         "text": "1×10^−6"
       },
-      "error_span": {
-        "source_ref": "choices[2]",
-        "text": "1×10^−6"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -206,10 +200,7 @@
         "source_ref": "choices[3]",
         "text": "1×10^−5"
       },
-      "error_span": {
-        "source_ref": "choices[3]",
-        "text": "1×10^−5"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -220,10 +211,7 @@
         "source_ref": "choices[4]",
         "text": "1×10^−4"
       },
-      "error_span": {
-        "source_ref": "choices[4]",
-        "text": "1×10^−4"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -285,6 +273,28 @@
     {
       "claim": "まず1秒ごとに平均符号誤り率を測ります。この設問のしきい値は1かける10のマイナス3乗です。これを超えた秒数を合計し、稼働時間の秒数で割ります。",
       "source": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a1629f1a9617.pdf#page=7"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "steps",
+      "title": "符号誤りが多い秒の割合",
+      "rows": [
+        [
+          "測定",
+          "1秒ごとの平均符号誤り率"
+        ],
+        [
+          "判定",
+          "1×10⁻³を超える秒だけ数える"
+        ],
+        [
+          "割合",
+          "数えた秒 ÷ 稼働時間の秒"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

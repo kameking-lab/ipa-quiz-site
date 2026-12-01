@@ -150,7 +150,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。エーもビーも正しくない。",
+      "say": "正解は4番です。手順と暑さの指標が、それぞれ入れ替わっています。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -161,7 +161,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "エーは第3ラウンドと第4ラウンドが逆です。先に対策を立て、次に目標を設定します。ビーで述べた、気温、湿度、日射や輻射熱を考慮して暑熱ストレスを評価する指標は、暑さ指数、ダブリュービージーティーです。",
+      "say": "4番はどちらも誤りです。エーの危険予知では、まず現状と危険の本質を考え、次に対策を立て、最後に行動目標を決めます。ビーの、気温や湿度、日射などから体の負担を見る指標は不快指数ではなく、暑さ指数です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "危険予知では対策を決めてから目標を設定し、暑熱環境は暑さ指数で評価します。",
+      "say": "危険予知では対策の後に目標を決めます。熱中症対策では暑さ指数を確認します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -188,10 +188,7 @@
         "source_ref": "choices[1]",
         "text": "Ａのみ正しい"
       },
-      "error_span": {
-        "source_ref": "choices[1]",
-        "text": "Ａのみ正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -202,10 +199,7 @@
         "source_ref": "choices[2]",
         "text": "Ｂのみ正しい"
       },
-      "error_span": {
-        "source_ref": "choices[2]",
-        "text": "Ｂのみ正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -216,10 +210,7 @@
         "source_ref": "choices[3]",
         "text": "ＡもＢも正しい"
       },
-      "error_span": {
-        "source_ref": "choices[3]",
-        "text": "ＡもＢも正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -250,6 +241,27 @@
       "literal": "B",
       "meaning": "英字表記",
       "reading": "ビー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "table",
+      "title": "安全活動で確認する内容",
+      "rows": [
+        [
+          "KYT第3ラウンド",
+          "対策を立てる"
+        ],
+        [
+          "KYT第4ラウンド",
+          "行動目標を決める"
+        ],
+        [
+          "暑熱環境",
+          "暑さ指数（WBGT）"
+        ]
+      ]
     }
   ]
 }

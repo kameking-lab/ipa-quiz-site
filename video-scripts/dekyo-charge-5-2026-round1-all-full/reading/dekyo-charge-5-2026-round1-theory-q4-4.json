@@ -140,7 +140,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。プリアンブルです。",
+      "say": "正解は4番です。受信のタイミングをそろえるプリアンブルです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -151,7 +151,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "受信側がタイミングを合わせるための7バイトがプリアンブルです。後続のエスエフディーがフレームの開始位置を示します。",
+      "say": "4番はプリアンブルです。フレームが届き始めたとき、受信側は先頭の七バイトを使ってビットを読むタイミングをそろえます。続く開始の印で、フレームが始まる場所を判断します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -164,7 +164,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。エフシーエスはフレームの末尾に置く、誤り検出用のフィールドです。",
+      "say": "5番のエフシーエスは、末尾で受け取った内容の誤りを調べるための値です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "プリアンブルは受信のタイミングを整え、その次のフィールドが開始位置を示します。",
+      "say": "先頭では読み始める準備をし、末尾では読み終えた内容を確かめます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -191,10 +191,7 @@
         "source_ref": "choices[1]",
         "text": "ＰＡＤ"
       },
-      "error_span": {
-        "source_ref": "choices[1]",
-        "text": "ＰＡＤ"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -205,10 +202,7 @@
         "source_ref": "choices[2]",
         "text": "ＤＡ"
       },
-      "error_span": {
-        "source_ref": "choices[2]",
-        "text": "ＤＡ"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -219,10 +213,7 @@
         "source_ref": "choices[3]",
         "text": "ＳＡ"
       },
-      "error_span": {
-        "source_ref": "choices[3]",
-        "text": "ＳＡ"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -244,11 +235,8 @@
         "source_ref": "choices[5]",
         "text": "ＦＣＳ"
       },
-      "error_span": {
-        "source_ref": "choices[5]",
-        "text": "ＦＣＳ"
-      },
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason_5"
     }
   ],
@@ -302,6 +290,30 @@
       "literal": "フィ－ルド",
       "meaning": "フィールドの長音表記",
       "reading": "フィールド"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "reason_5"
+      ],
+      "kind": "timeline",
+      "title": "イーサネットの受信順",
+      "rows": [
+        [
+          "プリアンブル",
+          "7バイトで受信のタイミングを整える"
+        ],
+        [
+          "SFD",
+          "開始位置を示す"
+        ],
+        [
+          "FCS",
+          "末尾で誤りを検出"
+        ]
+      ]
     }
   ]
 }

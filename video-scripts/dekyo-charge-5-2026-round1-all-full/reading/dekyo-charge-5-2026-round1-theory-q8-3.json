@@ -140,7 +140,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。信号対をアナログ電話回線と同じカッド内に混在収容しないという記述です。",
+      "say": "正解は2番です。送信用と受信用を同じカッドに入れます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -151,7 +151,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "電話回線からのインパルス性雑音の結合を抑えるよう、アイエスディーエヌ信号対とアナログ電話回線の割当てを分けます。",
+      "say": "2番は、送受信の二対を同じカッドに入れ、そこにアナログ回線を混ぜないという内容です。カッドは四本をひとまとまりにした構造です。アナログ回線で生じた短い雑音が入り込まないよう、通信の割当てを分けます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "アナログ電話線とはカッドを分け、信号への雑音の影響を抑えます。",
+      "say": "デジタル回線の送信と受信をまとめ、雑音を受けやすいアナログ回線とは別に収めます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -180,10 +180,7 @@
         "source_ref": "choices[1]",
         "text": "ポイント・ツー・マルチポイント構成におけるバス配線上の１台のＴＡに接続できるアナログ電話機数は１台のみである。"
       },
-      "error_span": {
-        "source_ref": "choices[1]",
-        "text": "ポイント・ツー・マルチポイント構成におけるバス配線上の１台のＴＡに接続できるアナログ電話機数は１台のみである。"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -205,10 +202,7 @@
         "source_ref": "choices[3]",
         "text": "バス配線上の接続用ジャックとＴＥとの間に用いられる接続コードのモジュラプラグは、挿抜が容易でなければならないため、引っ張っても抜けにくいラッチ機構を有していないものが用いられる。"
       },
-      "error_span": {
-        "source_ref": "choices[3]",
-        "text": "バス配線上の接続用ジャックとＴＥとの間に用いられる接続コードのモジュラプラグは、挿抜が容易でなければならないため、引っ張っても抜けにくいラッチ機構を有していないものが用いられる。"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -219,10 +213,7 @@
         "source_ref": "choices[4]",
         "text": "短距離受動バス配線構成におけるＮＴからの最大線路長は、線路の特性インピーダンスが７５オームの場合、３００メートルとされている。"
       },
-      "error_span": {
-        "source_ref": "choices[4]",
-        "text": "短距離受動バス配線構成におけるＮＴからの最大線路長は、線路の特性インピーダンスが７５オームの場合、３００メートルとされている。"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -233,10 +224,7 @@
         "source_ref": "choices[5]",
         "text": "短距離受動バス配線に接続可能なＴＡの最大数は、延長受動バス配線に接続可能なＴＡの最大数と比較して大きい。"
       },
-      "error_span": {
-        "source_ref": "choices[5]",
-        "text": "短距離受動バス配線に接続可能なＴＡの最大数は、延長受動バス配線に接続可能なＴＡの最大数と比較して大きい。"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     }
@@ -276,6 +264,23 @@
       "literal": "NT",
       "meaning": "英字表記",
       "reading": "エヌティー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "table",
+      "title": "ケーブルのカッドへの収容",
+      "rows": [
+        [
+          "ISDNのT線・R線",
+          "同じカッドの2対"
+        ],
+        [
+          "アナログ電話回線",
+          "別のカッド"
+        ]
+      ]
     }
   ]
 }

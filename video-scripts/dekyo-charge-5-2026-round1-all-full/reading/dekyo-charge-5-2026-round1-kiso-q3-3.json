@@ -191,7 +191,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ディーの添字2の波形です。",
+      "say": "正解は2番です。ディーの添字二の波形です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -202,7 +202,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "上段で求めるのは二つの入力の論理積の否定、下段で求めるのは二つの入力の論理積です。二つの入力がともに1の区間では、下側のノアゲートに1が入り、出力ディーは0になります。それ以外では上側からの帰還が0となるため、ディーは1になります。下がるのは四つ目と八つ目の区間で、ディーの添字2です。",
+      "say": "2番のディー二は、四つ目と八つ目の区間だけ零です。上段は、エーとビーが両方一の場合だけ零を出します。下段はその反対で、両方一の場合に、一を下側のノアへ入れます。ノアは一が入ると零を出します。ほかの区間ではディーは一なので、この波形になります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -213,7 +213,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "フリップフロップでは、現在の入力と帰還した出力の両方で状態を追います。",
+      "say": "二つの入力が同時に一になる区間を先に見つけると、出力の下がる時点が分かります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -229,10 +229,7 @@
         "source_ref": "choices[1]",
         "text": "ｄ１"
       },
-      "error_span": {
-        "source_ref": "choices[1]",
-        "text": "ｄ１"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -254,10 +251,7 @@
         "source_ref": "choices[3]",
         "text": "ｄ３"
       },
-      "error_span": {
-        "source_ref": "choices[3]",
-        "text": "ｄ３"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -268,10 +262,7 @@
         "source_ref": "choices[4]",
         "text": "ｄ４"
       },
-      "error_span": {
-        "source_ref": "choices[4]",
-        "text": "ｄ４"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -282,10 +273,7 @@
         "source_ref": "choices[5]",
         "text": "ｄ５"
       },
-      "error_span": {
-        "source_ref": "choices[5]",
-        "text": "ｄ５"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -296,10 +284,7 @@
         "source_ref": "choices[6]",
         "text": "ｄ６"
       },
-      "error_span": {
-        "source_ref": "choices[6]",
-        "text": "ｄ６"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     }
@@ -377,6 +362,23 @@
     {
       "claim": "上段で求めるのは二つの入力の論理積の否定、下段で求めるのは二つの入力の論理積です。二つの入力がともに1の区間では、下側のノアゲートに1が入り、出力ディーは0になります。それ以外では上側からの帰還が0となるため、ディーは1になります。下がるのは四つ目と八つ目の区間で、ディーの添字2です。",
       "source": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a1629f1a9617.pdf#page=5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "table",
+      "title": "8区間のD出力",
+      "rows": [
+        [
+          "両方の入力が1",
+          "第4・第8区間、Dは0"
+        ],
+        [
+          "それ以外",
+          "残りの区間、Dは1"
+        ]
+      ]
     }
   ]
 }

@@ -139,7 +139,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。レイヤ3スイッチでルーティングプロトコルを使うという記述です。",
+      "say": "正解は2番です。レイヤ三スイッチは経路を決める手順を使えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -150,7 +150,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エル3スイッチはネットワーク層で経路を選択するので、アールアイピーやオーエスピーエフを使う構成を取れます。",
+      "say": "2番は、レイヤ三スイッチがアールアイピーやオーエスピーエフを使える、という内容です。ネットワーク層で送る先を決めるには、経路の情報を他の機器から受け取る手順が使えます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -163,7 +163,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。レイヤ2スイッチは、通常、マックアドレスを参照してデータリンク層で転送します。",
+      "say": "1番はレイヤ二がアイピーアドレスで転送するという内容です。通常は同じ網の機器を示すマックアドレスを見ます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -174,7 +174,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。レイヤ3スイッチでは、経路に従った高速な転送に専用回路を使う構成が一般的です。",
+      "say": "3番は、レイヤ三が一般にソフトウェアでしか転送しないという説明です。専用回路で転送する構成も一般的です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -185,7 +185,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。優先度に従ってキューの取り出しを制御するのは、優先制御の説明です。",
+      "say": "4番は、優先度の高いデータを先に取り出す仕組みです。優先制御と呼びます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -196,7 +196,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。リピータハブが信号を再生・中継するのは、物理層での動作です。",
+      "say": "5番はリピータハブをデータリンク層とする内容です。信号を整えて中継するため、物理層です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -207,7 +207,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "データリンク層の転送と、ネットワーク層の経路選択は別の機能です。",
+      "say": "信号を整える機器と、宛先や経路を判断して転送する機器を分けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -223,11 +223,8 @@
         "source_ref": "choices[1]",
         "text": "Ｌ２スイッチは、ＯＳＩ参照モデルにおけるデータリンク層で動作し、ＩＰアドレスを利用したスイッチング機能を有している。"
       },
-      "error_span": {
-        "source_ref": "choices[1]",
-        "text": "Ｌ２スイッチは、ＯＳＩ参照モデルにおけるデータリンク層で動作し、ＩＰアドレスを利用したスイッチング機能を有している。"
-      },
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason_1"
     },
     {
@@ -248,11 +245,8 @@
         "source_ref": "choices[3]",
         "text": "Ｌ３スイッチは、一般に、ルーティング処理をＣＰＵ上で動作するソフトウェアで行っているため、ＡＳＩＣやＦＰＧＡなどを用いたハードウェアでルーティング処理を行うルータと比較して、高速な処理を行うことができる。"
       },
-      "error_span": {
-        "source_ref": "choices[3]",
-        "text": "Ｌ３スイッチは、一般に、ルーティング処理をＣＰＵ上で動作するソフトウェアで行っているため、ＡＳＩＣやＦＰＧＡなどを用いたハードウェアでルーティング処理を行うルータと比較して、高速な処理を行うことができる。"
-      },
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason_3"
     },
     {
@@ -262,11 +256,8 @@
         "source_ref": "choices[4]",
         "text": "ルータは、一般に、優先度を付けた複数のキューを用意しておき、音声パケットのような優先度の高いパケットを優先度の高いキューに格納し、優先的に取り出すフロー制御の機能を有している。"
       },
-      "error_span": {
-        "source_ref": "choices[4]",
-        "text": "ルータは、一般に、優先度を付けた複数のキューを用意しておき、音声パケットのような優先度の高いパケットを優先度の高いキューに格納し、優先的に取り出すフロー制御の機能を有している。"
-      },
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason_4"
     },
     {
@@ -276,11 +267,8 @@
         "source_ref": "choices[5]",
         "text": "リピータハブは、スター型のＬＡＮで使用され、ＯＳＩ参照モデルにおけるデータリンク層が提供する機能を利用して、信号の増幅、整形及び中継を行う。"
       },
-      "error_span": {
-        "source_ref": "choices[5]",
-        "text": "リピータハブは、スター型のＬＡＮで使用され、ＯＳＩ参照モデルにおけるデータリンク層が提供する機能を利用して、信号の増幅、整形及び中継を行う。"
-      },
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason_5"
     }
   ],
@@ -339,6 +327,33 @@
       "literal": "FPGA",
       "meaning": "英字表記",
       "reading": "エフピージーエー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "reason_1",
+        "reason_3",
+        "reason_4",
+        "reason_5"
+      ],
+      "kind": "table",
+      "title": "通信機器が参照する情報",
+      "rows": [
+        [
+          "リピータ",
+          "物理層の信号"
+        ],
+        [
+          "L2スイッチ",
+          "MACアドレス"
+        ],
+        [
+          "L3スイッチ",
+          "IPの経路情報"
+        ]
+      ]
     }
   ]
 }

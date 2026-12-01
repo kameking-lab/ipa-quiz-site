@@ -148,7 +148,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。最も接近した場合の距離とする、離隔距離の説明です。",
+      "say": "正解は5番です。離隔距離は、最も接近したときの距離です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "風などによって位置が変わる線路を考え、他の物体へ最も接近したときの距離を離隔距離とします。",
+      "say": "5番は、気象によって位置が変わり、他の物に最も近づいたときの距離です。例えば、風が吹けば張ってある線は横に動きます。静かなときの距離だけでは、安全のために必要な間隔を判断できません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "気象条件で線路が動くときは、最も接近した距離で判断します。",
+      "say": "離隔距離は、線の位置が変わることを考慮して、間隔が最小になったときに測ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -186,10 +186,7 @@
         "source_ref": "choices[1]",
         "text": "電線とは、有線電気通信(送信の場所と受信の場所との間の線条その他の導体を利用して、電磁的方式により信号を行うことを含む。)を行うための導体(絶縁物又は保護物で被覆されている場合は、これらの物を含む。)であって、強電流電線に重畳される通信回線に係るものを含んだものをいう。"
       },
-      "error_span": {
-        "source_ref": "choices[1]",
-        "text": "電線とは、有線電気通信(送信の場所と受信の場所との間の線条その他の導体を利用して、電磁的方式により信号を行うことを含む。)を行うための導体(絶縁物又は保護物で被覆されている場合は、これらの物を含む。)であって、強電流電線に重畳される通信回線に係るものを含んだものをいう。"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -200,10 +197,7 @@
         "source_ref": "choices[2]",
         "text": "線路とは、送信の場所と受信の場所との間に設置されている電線及びこれに係る中継器その他の機器であって、これらを支持し、又は保蔵するための工作物を除いたものをいう。"
       },
-      "error_span": {
-        "source_ref": "choices[2]",
-        "text": "線路とは、送信の場所と受信の場所との間に設置されている電線及びこれに係る中継器その他の機器であって、これらを支持し、又は保蔵するための工作物を除いたものをいう。"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -214,10 +208,7 @@
         "source_ref": "choices[3]",
         "text": "平衡度とは、通信回線の中性点と大地との間の漏話電力と通信回線の端子間の漏話電力との比をデシベルで表わしたものをいう。"
       },
-      "error_span": {
-        "source_ref": "choices[3]",
-        "text": "平衡度とは、通信回線の中性点と大地との間の漏話電力と通信回線の端子間の漏話電力との比をデシベルで表わしたものをいう。"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -228,10 +219,7 @@
         "source_ref": "choices[4]",
         "text": "絶対レベルとは、一の有効電力の１ミリワットに対する比をデシベルで表わしたものをいう。"
       },
-      "error_span": {
-        "source_ref": "choices[4]",
-        "text": "絶対レベルとは、一の有効電力の１ミリワットに対する比をデシベルで表わしたものをいう。"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -258,6 +246,23 @@
     {
       "claim": "風などによって位置が変わる線路を考え、他の物体へ最も接近したときの距離を離隔距離とします。",
       "source": "https://laws.e-gov.go.jp/law/328CO0000000131"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "compare",
+      "title": "線路と他の物との距離",
+      "rows": [
+        [
+          "通常の位置",
+          "風がないときなどの間隔"
+        ],
+        [
+          "離隔距離",
+          "気象で動いて最も近づいたときの間隔"
+        ]
+      ]
     }
   ]
 }

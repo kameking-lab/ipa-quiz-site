@@ -152,7 +152,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ビーのみ正しい。",
+      "say": "正解は2番です。端末を識別するビーだけが正しいです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -163,7 +163,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ディーチャネルのサービス種別を表すのはエスエーピーアイです。バス上の端末を識別するティーイーアイを説明するビーが該当します。",
+      "say": "2番はビーだけを選びます。エーはディーチャネル上のサービスの種類を別の識別子にしていますが、ここはエスエーピーアイです。ビーのティーイーアイは、共通の配線につながるどの端末かを見分けます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -176,7 +176,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "サービスの種別を示す識別子と、端末を示す識別子を分けて押さえます。",
+      "say": "どんな種類の手順かを示す識別子と、どの端末かを示す識別子を分けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -192,10 +192,7 @@
         "source_ref": "choices[1]",
         "text": "Ａのみ正しい"
       },
-      "error_span": {
-        "source_ref": "choices[1]",
-        "text": "Ａのみ正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -217,10 +214,7 @@
         "source_ref": "choices[3]",
         "text": "ＡもＢも正しい"
       },
-      "error_span": {
-        "source_ref": "choices[3]",
-        "text": "ＡもＢも正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -231,10 +225,7 @@
         "source_ref": "choices[4]",
         "text": "ＡもＢも正しくない"
       },
-      "error_span": {
-        "source_ref": "choices[4]",
-        "text": "ＡもＢも正しくない"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     }
@@ -274,6 +265,23 @@
       "literal": "SAPI",
       "meaning": "英字表記",
       "reading": "エスエーピーアイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "compare",
+      "title": "ISDNの識別子",
+      "rows": [
+        [
+          "SAPI",
+          "サービスの種類"
+        ],
+        [
+          "TEI",
+          "バス上の端末"
+        ]
+      ]
     }
   ]
 }

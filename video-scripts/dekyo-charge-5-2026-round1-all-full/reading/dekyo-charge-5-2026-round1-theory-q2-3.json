@@ -153,7 +153,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エーもビーも正しい。",
+      "say": "正解は3番です。エーもビーも正しいです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -164,7 +164,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エーは給電側での最大電力、ビーは対応機器の検出と給電を説明しています。ピーオーイー対応の有無を接続時に判別します。",
+      "say": "3番は両方が正しい組合せです。エーは、規格の給電側でタイプ三が最大六十ワット、タイプ四が最大九十ワットという内容です。ビーは、給電する機器が相手の対応を確認し、対応している機器だけに電力を送るという内容です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -177,7 +177,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "給電装置の最大供給電力と、接続先が受電に対応しているかの判定を区別します。",
+      "say": "表の電力は給電側の最大値です。実際に電気を送るかは相手の対応で決まります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -193,10 +193,7 @@
         "source_ref": "choices[1]",
         "text": "Ａのみ正しい"
       },
-      "error_span": {
-        "source_ref": "choices[1]",
-        "text": "Ａのみ正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -207,10 +204,7 @@
         "source_ref": "choices[2]",
         "text": "Ｂのみ正しい"
       },
-      "error_span": {
-        "source_ref": "choices[2]",
-        "text": "Ｂのみ正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -232,10 +226,7 @@
         "source_ref": "choices[4]",
         "text": "ＡもＢも正しくない"
       },
-      "error_span": {
-        "source_ref": "choices[4]",
-        "text": "ＡもＢも正しくない"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     }
@@ -285,6 +276,27 @@
       "literal": "PD",
       "meaning": "英字表記",
       "reading": "ピーディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "table",
+      "title": "PoEの給電側",
+      "rows": [
+        [
+          "Type 3",
+          "最大60 W"
+        ],
+        [
+          "Type 4",
+          "最大90 W"
+        ],
+        [
+          "給電前",
+          "相手がPoE対応かを検知"
+        ]
+      ]
     }
   ]
 }

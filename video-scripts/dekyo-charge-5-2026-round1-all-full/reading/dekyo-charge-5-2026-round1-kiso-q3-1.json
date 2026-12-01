@@ -162,7 +162,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。図1の斜線です。",
+      "say": "正解は1番です。ビーの円の一部と、三つの円の外側が塗られます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -173,7 +173,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "第一項は、ビーの円の中から、エーとシーが共に重なる領域を除くという意味です。第二項は、三つの円のどれにも属さない領域です。この二つを合わせると、円の外側と、ビーのうち三つの円が重なる部分を除いた領域を塗った図1になります。",
+      "say": "1番の図が表す領域を考えます。第一項はビーの円の中で、エーにもシーにも同時に入っている範囲を除きます。第二項は、三つの円のどれにも入らない範囲です。論理和なので、その二つの範囲を合わせます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -184,7 +184,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "上線のある範囲を一つのまとまりとして、積と和が表す領域を重ねます。",
+      "say": "条件を一項ずつ領域に置き換え、どちらかの条件を満たす所をすべて残します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -211,10 +211,7 @@
         "source_ref": "choices[2]",
         "text": "図２"
       },
-      "error_span": {
-        "source_ref": "choices[2]",
-        "text": "図２"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -225,10 +222,7 @@
         "source_ref": "choices[3]",
         "text": "図３"
       },
-      "error_span": {
-        "source_ref": "choices[3]",
-        "text": "図３"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -239,10 +233,7 @@
         "source_ref": "choices[4]",
         "text": "図４"
       },
-      "error_span": {
-        "source_ref": "choices[4]",
-        "text": "図４"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -253,10 +244,7 @@
         "source_ref": "choices[5]",
         "text": "図５"
       },
-      "error_span": {
-        "source_ref": "choices[5]",
-        "text": "図５"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     }
@@ -314,6 +302,28 @@
     {
       "claim": "第一項は、ビーの円の中から、エーとシーが共に重なる領域を除くという意味です。第二項は、三つの円のどれにも属さない領域です。この二つを合わせると、円の外側と、ビーのうち三つの円が重なる部分を除いた領域を塗った図1になります。",
       "source": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a1629f1a9617.pdf#page=4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "steps",
+      "title": "ベン図に移す順序",
+      "rows": [
+        [
+          "第1項",
+          "BのうちA・B・Cの共通部分を除く"
+        ],
+        [
+          "第2項",
+          "どの円にも入らない外側"
+        ],
+        [
+          "論理和",
+          "2つの範囲を合わせる"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

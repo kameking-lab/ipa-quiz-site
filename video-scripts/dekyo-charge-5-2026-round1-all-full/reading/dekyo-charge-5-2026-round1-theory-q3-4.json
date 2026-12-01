@@ -135,7 +135,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。メッセージ種別です。",
+      "say": "正解は5番です。何を通知するメッセージかを表します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "呼番号でどの呼かを、プロトコル識別子でどの手順かを、メッセージ種別で何の通知かを区別します。",
+      "say": "5番はメッセージ種別です。同じ通話でも、始める要求と終了を伝える合図では内容が違います。どの通話かは呼番号、用いる手順はプロトコル識別子、何を伝えるかはメッセージ種別で分かります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "共通部には、呼、プロトコル、メッセージの種類を識別する情報が入ります。",
+      "say": "何の通話か、どの手順か、何を伝えているかの三つを分けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -173,10 +173,7 @@
         "source_ref": "choices[1]",
         "text": "サブアドレス情報"
       },
-      "error_span": {
-        "source_ref": "choices[1]",
-        "text": "サブアドレス情報"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -187,10 +184,7 @@
         "source_ref": "choices[2]",
         "text": "チャネル識別子"
       },
-      "error_span": {
-        "source_ref": "choices[2]",
-        "text": "チャネル識別子"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -201,10 +195,7 @@
         "source_ref": "choices[3]",
         "text": "情報転送属性"
       },
-      "error_span": {
-        "source_ref": "choices[3]",
-        "text": "情報転送属性"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -215,10 +206,7 @@
         "source_ref": "choices[4]",
         "text": "送信元アドレス"
       },
-      "error_span": {
-        "source_ref": "choices[4]",
-        "text": "送信元アドレス"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -244,6 +232,27 @@
       "literal": "ISDN",
       "meaning": "アイエスディーエヌ",
       "reading": "アイエスディーエヌ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "table",
+      "title": "呼制御の項目",
+      "rows": [
+        [
+          "呼番号",
+          "どの通話か"
+        ],
+        [
+          "プロトコル識別子",
+          "どの手順か"
+        ],
+        [
+          "メッセージ種別",
+          "何を通知するか"
+        ]
+      ]
     }
   ]
 }

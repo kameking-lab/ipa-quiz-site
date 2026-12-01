@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。タイムスタンプを順序制御に、シーケンス番号を再生タイミングに使うという記述です。",
+      "say": "正解は4番です。順序と再生時刻に使う二つの情報が逆です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -134,7 +134,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "アールティーピーのシーケンス番号で順序や欠落を確認します。タイムスタンプは音声などの再生時刻を揃えるために用います。",
+      "say": "4番は、タイムスタンプで順序を、シーケンス番号で再生時刻を決めるという内容です。番号を数えれば、抜けたパケットや順序の逆転が分かります。時刻の印は音をいつ再生するかに使います。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -147,7 +147,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。シップは呼の確立や終了などを制御します。音声そのものは別のプロトコルで運びます。",
+      "say": "1番は、シップは通話の開始や終了を扱い、実際の音声は別の方式で運ぶという内容です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -158,7 +158,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。ユーディーピーはあらかじめ相手との接続を確立しないため、音声や映像の転送に使われます。",
+      "say": "2番は、ユーディーピーが先に接続を確立せず送信できるため、音声や動画に使われるという内容です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -169,7 +169,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "パケットに振る番号と、再生用の時刻情報は役割が異なります。",
+      "say": "番号は通信の順番、タイムスタンプはメディアを再生する時刻を表します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -186,7 +186,7 @@
         "text": "呼制御プロトコルとしてＳＩＰを用いた場合、ＳＩＰには音声などのデータを転送する機能がないため、ＳＩＰは他のプロトコルと組み合わせて用いられる。"
       },
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason_1"
     },
     {
@@ -197,7 +197,7 @@
         "text": "ＵＤＰは、コネクションレス型のトランスポート層プロトコルであり、アプリケーションから送信要求のあったデータを、送信要求のあったタイミングでそのまま転送できることから、一般に、音声、動画などの転送に用いられる。"
       },
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason_2"
     },
     {
@@ -251,6 +251,27 @@
       "literal": "RTP",
       "meaning": "英字表記",
       "reading": "アールティーピー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "reason_1",
+        "reason_2"
+      ],
+      "kind": "compare",
+      "title": "RTPヘッダの2つの情報",
+      "rows": [
+        [
+          "シーケンス番号",
+          "順序と欠落"
+        ],
+        [
+          "タイムスタンプ",
+          "再生時刻"
+        ]
+      ]
     }
   ]
 }

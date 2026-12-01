@@ -152,7 +152,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ビーのみ正しい。",
+      "say": "正解は2番です。最後に終端抵抗を付けるビーが正しいです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -163,7 +163,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エーは誤りです。送信線の極性確認には極性の違いを判別できる試験が必要で、静電容量の測定では極性を判別できません。ビーは正しく、バス配線の末端に終端抵抗を入れて反射を抑えます。",
+      "say": "2番はビーのみです。エーの静電容量は電気をためる性質です。この測定だけで送信線のプラスとマイナスを判別できません。ビーは、配線の最後に終端抵抗を入れて、端で信号が跳ね返りにくくする説明です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -174,7 +174,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "バス配線では、信号の反射を防ぐために最終端を正しく終端します。",
+      "say": "線の極性を調べることと、配線の端で反射を抑えることは別です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -190,10 +190,7 @@
         "source_ref": "choices[1]",
         "text": "Ａのみ正しい"
       },
-      "error_span": {
-        "source_ref": "choices[1]",
-        "text": "Ａのみ正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -215,10 +212,7 @@
         "source_ref": "choices[3]",
         "text": "ＡもＢも正しい"
       },
-      "error_span": {
-        "source_ref": "choices[3]",
-        "text": "ＡもＢも正しい"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -229,10 +223,7 @@
         "source_ref": "choices[4]",
         "text": "ＡもＢも正しくない"
       },
-      "error_span": {
-        "source_ref": "choices[4]",
-        "text": "ＡもＢも正しくない"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     }
@@ -262,6 +253,23 @@
       "literal": "B",
       "meaning": "英字表記",
       "reading": "ビー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "table",
+      "title": "バス配線の確認",
+      "rows": [
+        [
+          "送信線",
+          "極性を区別できる方法で確認"
+        ],
+        [
+          "配線の末端",
+          "終端抵抗で反射を抑える"
+        ]
+      ]
     }
   ]
 }

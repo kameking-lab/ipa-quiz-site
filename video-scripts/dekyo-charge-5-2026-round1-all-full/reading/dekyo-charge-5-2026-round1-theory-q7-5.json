@@ -135,7 +135,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。代表グループ内の内線がおおむね均等に利用されるように内線を選択する。",
+      "say": "正解は4番です。内線を順に巡るので、使われ方が偏りにくくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "順番を巡回させながら着信先を選ぶので、代表グループ内の内線に着信が偏りにくくなります。",
+      "say": "4番は、グループ内の内線がおおむね均等に使われるよう選ぶという内容です。前に選んだ内線の次から順に探し、候補を巡らせます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。優先順位を固定する方式では、上位の内線に着信が偏りやすくなります。",
+      "say": "5番は、いつでも優先順位が高い空き内線を選びます。選ぶ順を固定すると、上位に着信が集まりやすくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "巡回順で着信先を選ぶ方式は、特定の内線への偏りを抑えます。",
+      "say": "候補を探す出発点が毎回動くか、同じ優先順で探すかを比べます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -184,10 +184,7 @@
         "source_ref": "choices[1]",
         "text": "代表グループ内の内線番号をダイヤルして呼び出す。"
       },
-      "error_span": {
-        "source_ref": "choices[1]",
-        "text": "代表グループ内の内線番号をダイヤルして呼び出す。"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -198,10 +195,7 @@
         "source_ref": "choices[2]",
         "text": "代表グループ内の全ての内線を選択して一斉に呼び出す。"
       },
-      "error_span": {
-        "source_ref": "choices[2]",
-        "text": "代表グループ内の全ての内線を選択して一斉に呼び出す。"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -212,10 +206,7 @@
         "source_ref": "choices[3]",
         "text": "代表グループ内のあらかじめ設定した内線を直接呼び出す。"
       },
-      "error_span": {
-        "source_ref": "choices[3]",
-        "text": "代表グループ内のあらかじめ設定した内線を直接呼び出す。"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -237,11 +228,8 @@
         "source_ref": "choices[5]",
         "text": "代表グループ内の内線に優先順位を設け、常に優先順位が高い空いている内線を選択する。"
       },
-      "error_span": {
-        "source_ref": "choices[5]",
-        "text": "代表グループ内の内線に優先順位を設け、常に優先順位が高い空いている内線を選択する。"
-      },
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason_5"
     }
   ],
@@ -255,6 +243,26 @@
       "literal": "PBX",
       "meaning": "英字表記",
       "reading": "ピービーエックス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "reason_5"
+      ],
+      "kind": "compare",
+      "title": "代表グループの着信先",
+      "rows": [
+        [
+          "巡回方式",
+          "候補の順番を回す"
+        ],
+        [
+          "固定優先方式",
+          "上位の空きを先に選ぶ"
+        ]
+      ]
     }
   ]
 }

@@ -172,7 +172,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。作成です。",
+      "say": "正解は4番です。署名した人の作成に関わることを示します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -183,7 +183,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "電子署名では情報が署名者の作成に係ることを示し、その情報に改変がないか確認できることが求められます。",
+      "say": "4番は作成です。電子署名の一つ目の要件は、その情報が署名を行った人の作成に関わると示すことです。もう一つは、情報の内容があとから変えられたかを確認できることです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -194,7 +194,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "電子署名の要件は、作成者との結び付きと、改変を確認できることの二つです。",
+      "say": "誰の作成に関わるかと、内容が変えられていないかという二つの要件があります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -210,10 +210,7 @@
         "source_ref": "choices[1]",
         "text": "認定"
       },
-      "error_span": {
-        "source_ref": "choices[1]",
-        "text": "認定"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -224,10 +221,7 @@
         "source_ref": "choices[2]",
         "text": "特定"
       },
-      "error_span": {
-        "source_ref": "choices[2]",
-        "text": "特定"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -238,10 +232,7 @@
         "source_ref": "choices[3]",
         "text": "真偽"
       },
-      "error_span": {
-        "source_ref": "choices[3]",
-        "text": "真偽"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -263,10 +254,7 @@
         "source_ref": "choices[5]",
         "text": "証明"
       },
-      "error_span": {
-        "source_ref": "choices[5]",
-        "text": "証明"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     }
@@ -292,6 +280,23 @@
     {
       "claim": "電子署名では情報が署名者の作成に係ることを示し、その情報に改変がないか確認できることが求められます。",
       "source": "https://laws.e-gov.go.jp/law/412AC0000000102"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "table",
+      "title": "電子署名の2つの要件",
+      "rows": [
+        [
+          "作成者",
+          "署名した人の作成に係ることを示す"
+        ],
+        [
+          "改変",
+          "あとから変わっていないかを確認できる"
+        ]
+      ]
     }
   ]
 }

@@ -140,7 +140,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。ファイドツーです。",
+      "say": "正解は5番です。ファイドツーです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -151,7 +151,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "ファイドツーはウェブ認証のインタフェースを定めるウェブオースンと、認証器とのやり取りを定めるシーティーエーピーを組み合わせます。",
+      "say": "5番はファイドツーです。ウェブサイトが本人確認の機能を使うための取り決めがウェブオースンです。認証を助ける機器とやり取りする取り決めがシーティーエーピーです。この二つが組になっています。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ブラウザの認証と、端末から認証器への通信は、別々の仕様が受け持ちます。",
+      "say": "ウェブ側の仕組みと、認証機器とのやり取りをする仕組みを組み合わせます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -180,10 +180,7 @@
         "source_ref": "choices[1]",
         "text": "ＳＡＥ"
       },
-      "error_span": {
-        "source_ref": "choices[1]",
-        "text": "ＳＡＥ"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -194,10 +191,7 @@
         "source_ref": "choices[2]",
         "text": "Ｗｅｂ３"
       },
-      "error_span": {
-        "source_ref": "choices[2]",
-        "text": "Ｗｅｂ３"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -208,10 +202,7 @@
         "source_ref": "choices[3]",
         "text": "ＷＰＡ３"
       },
-      "error_span": {
-        "source_ref": "choices[3]",
-        "text": "ＷＰＡ３"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -222,10 +213,7 @@
         "source_ref": "choices[4]",
         "text": "Ｃｏｏｋｉｅ"
       },
-      "error_span": {
-        "source_ref": "choices[4]",
-        "text": "Ｃｏｏｋｉｅ"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -286,6 +274,23 @@
       "literal": "FIDO2",
       "meaning": "ファイドツー",
       "reading": "ファイドツー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "table",
+      "title": "FIDO2の構成",
+      "rows": [
+        [
+          "WebAuthn",
+          "ウェブ側の認証インタフェース"
+        ],
+        [
+          "CTAP",
+          "認証器との通信"
+        ]
+      ]
     }
   ]
 }

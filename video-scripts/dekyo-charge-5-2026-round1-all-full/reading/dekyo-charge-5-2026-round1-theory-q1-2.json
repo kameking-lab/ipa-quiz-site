@@ -173,7 +173,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[6]",
-      "say": "正解は6番。復号器です。",
+      "say": "正解は6番です。電話機へ向かう信号を音声に戻す復号器です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -184,7 +184,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[6]",
-      "say": "図のゼットは下りの経路にあり、受け取った符号を電話機で扱う音声信号に戻す復号器です。",
+      "say": "6番は復号器です。下りの経路は、交換機から電話機へ向かいます。回線を符号で送られてきた音声を、電話機で聞ける信号に戻すので、ゼットは復号の担当です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -197,7 +197,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "交換機の上りと下りでは、音声信号と符号の変換方向が逆になります。",
+      "say": "電話機から出る側では符号に変え、電話機へ戻る側では符号を音声に戻します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -213,10 +213,7 @@
         "source_ref": "choices[1]",
         "text": "変調器"
       },
-      "error_span": {
-        "source_ref": "choices[1]",
-        "text": "変調器"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -227,10 +224,7 @@
         "source_ref": "choices[2]",
         "text": "復調器"
       },
-      "error_span": {
-        "source_ref": "choices[2]",
-        "text": "復調器"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -241,10 +235,7 @@
         "source_ref": "choices[3]",
         "text": "等化器"
       },
-      "error_span": {
-        "source_ref": "choices[3]",
-        "text": "等化器"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -255,10 +246,7 @@
         "source_ref": "choices[4]",
         "text": "伸長器"
       },
-      "error_span": {
-        "source_ref": "choices[4]",
-        "text": "伸長器"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -269,10 +257,7 @@
         "source_ref": "choices[5]",
         "text": "符号器"
       },
-      "error_span": {
-        "source_ref": "choices[5]",
-        "text": "符号器"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -316,6 +301,23 @@
     {
       "claim": "図のZは下りの経路にあり、受け取った符号を電話機で扱う音声信号に戻す復号器です。",
       "source": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a1629f1a9617.pdf#page=8"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "compare",
+      "title": "電話の音声を変換する方向",
+      "rows": [
+        [
+          "上り",
+          "電話機の音声を符号にする"
+        ],
+        [
+          "下り",
+          "符号を復号して電話機へ"
+        ]
+      ]
     }
   ]
 }

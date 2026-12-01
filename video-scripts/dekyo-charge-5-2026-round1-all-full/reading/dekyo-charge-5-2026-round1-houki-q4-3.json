@@ -132,7 +132,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。初回の識別符号の変更を促すか、各機器に異なる識別符号を付けるという記述です。",
+      "say": "正解は2番です。初期の識別符号を変更させるか、機器ごとに異なる符号などを使います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -143,7 +143,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "初期の識別符号について、変更を促す措置または機器ごとに異なる符号を用いる措置を示した選択肢が該当します。",
+      "say": "2番は、初回の利用時に符号の変更を促す、または機器ごとに違う符号を付けるなどの条件です。複数の機器が同じ初期の符号を使い続けると、設定を守りにくくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -154,7 +154,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。この条文で求めるアクセス制御の対象は、端末の電気通信機能に係る設定を変更する機能です。",
+      "say": "1番は通信の設定を管理する機能についてです。この箇所が求めるのは、設定を変更する機能に対するアクセス制御です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。ここで求められるのは通信機能に係るソフトウェアを更新できることです。",
+      "say": "3番はアクセス制御の機能自体を修正できることです。ここで更新の対象になるのは、通信機能のソフトウェアです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。電源がなくなっても維持する対象に、アクセス制御機能に係る設定が含まれます。",
+      "say": "4番は電源が切れても設定などを残す条件です。残す設定としては、アクセス制御に関わる設定が対象です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "初期の識別符号には、変更を促す仕組みや端末ごとに異なる符号を使う対策があります。",
+      "say": "初期の符号をどう守るか、通信のソフトウェアを更新できるか、停電時も設定が残るかを分けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -203,11 +203,8 @@
         "source_ref": "choices[1]",
         "text": "当該専用通信回線設備等端末に備えられた電気通信の機能に係る設定を管理するためのアクセス制御機能を有すること。"
       },
-      "error_span": {
-        "source_ref": "choices[1]",
-        "text": "当該専用通信回線設備等端末に備えられた電気通信の機能に係る設定を管理するためのアクセス制御機能を有すること。"
-      },
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason_1"
     },
     {
@@ -228,11 +225,8 @@
         "source_ref": "choices[3]",
         "text": "当該専用通信回線設備等端末が有するアクセス制御機能を修正できること。"
       },
-      "error_span": {
-        "source_ref": "choices[3]",
-        "text": "当該専用通信回線設備等端末が有するアクセス制御機能を修正できること。"
-      },
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason_3"
     },
     {
@@ -242,11 +236,8 @@
         "source_ref": "choices[4]",
         "text": "当該専用通信回線設備等端末への電力の供給が停止した場合であっても、通信プロトコルに係る設定及び更新されたソフトウェアを維持できること。"
       },
-      "error_span": {
-        "source_ref": "choices[4]",
-        "text": "当該専用通信回線設備等端末への電力の供給が停止した場合であっても、通信プロトコルに係る設定及び更新されたソフトウェアを維持できること。"
-      },
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason_4"
     }
   ],
@@ -261,6 +252,32 @@
     {
       "claim": "初期の識別符号について、変更を促す措置または機器ごとに異なる符号を用いる措置を示した選択肢が該当します。",
       "source": "https://laws.e-gov.go.jp/law/360M50001000031"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "reason_1",
+        "reason_3",
+        "reason_4"
+      ],
+      "kind": "table",
+      "title": "専用通信回線設備等端末の保護",
+      "rows": [
+        [
+          "初期符号",
+          "変更を促すか、機器ごとに異なる符号など"
+        ],
+        [
+          "更新",
+          "通信機能のソフトウェアを対象とする"
+        ],
+        [
+          "停電時",
+          "アクセス制御の設定などを維持"
+        ]
+      ]
     }
   ]
 }

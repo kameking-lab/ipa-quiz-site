@@ -141,7 +141,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。ラムダかけるダブリューです。",
+      "say": "正解は1番です。平均待ち呼数は、ラムダ掛けるダブリューです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -152,7 +152,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "リトルの関係では、単位時間当たりの呼の生起率であるラムダに、平均待ち時間ダブリューをかけると、平均待ち呼数エルになります。",
+      "say": "1番はラムダ掛けるダブリューです。条件として、ラムダは単位時間当たりに増える呼、ダブリューは一つの呼が待つ平均時間です。例えば一分に入る数に、平均して何分待つかを掛けると、その場にたまっている呼の数になります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -163,7 +163,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "平均待ち呼数は、生起率に平均待ち時間をかけて求めます。",
+      "say": "増える速さに待つ長さを掛けると、待ちの列にいる数を求められます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -190,10 +190,7 @@
         "source_ref": "choices[2]",
         "text": "√(λW)"
       },
-      "error_span": {
-        "source_ref": "choices[2]",
-        "text": "√(λW)"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -204,10 +201,7 @@
         "source_ref": "choices[3]",
         "text": "λ/W"
       },
-      "error_span": {
-        "source_ref": "choices[3]",
-        "text": "λ/W"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -218,10 +212,7 @@
         "source_ref": "choices[4]",
         "text": "W/λ"
       },
-      "error_span": {
-        "source_ref": "choices[4]",
-        "text": "W/λ"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -232,10 +223,7 @@
         "source_ref": "choices[5]",
         "text": "1/(λW)"
       },
-      "error_span": {
-        "source_ref": "choices[5]",
-        "text": "1/(λW)"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     }
@@ -296,6 +284,34 @@
     {
       "claim": "リトルの関係では、単位時間当たりの呼の生起率であるラムダに、平均待ち時間ダブリューをかけると、平均待ち呼数エルになります。",
       "source": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a1629f1a9617.pdf#page=12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "calc",
+      "title": "リトルの公式",
+      "rows": [
+        [
+          "計算",
+          "平均待ち呼数 L = λ × W"
+        ],
+        [
+          "単位の確認",
+          "呼/時間 × 時間 = 呼"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "λ",
+          "呼の生起率"
+        ],
+        [
+          "W",
+          "平均待ち時間"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

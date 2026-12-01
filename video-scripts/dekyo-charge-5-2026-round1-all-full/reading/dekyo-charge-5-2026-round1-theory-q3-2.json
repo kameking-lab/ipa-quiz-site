@@ -135,7 +135,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。起動・停止です。",
+      "say": "正解は4番です。信号で起動と停止を制御します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "通信が必要な間だけ物理インタフェースを動作させるため、アイエヌエフオー信号で起動・停止を制御します。",
+      "say": "4番は起動・停止です。通信の必要がない間は、物理的な接続を常に動かしておく必要がありません。アイエヌエフオー信号を使い、端末と網の間で動作を開始したり停止したりします。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -159,7 +159,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "通信が必要になったときだけ、物理インタフェースを起動します。",
+      "say": "ここでの信号は会話の内容ではなく、接続の動作状態を変える合図です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -175,10 +175,7 @@
         "source_ref": "choices[1]",
         "text": "設定・解除"
       },
-      "error_span": {
-        "source_ref": "choices[1]",
-        "text": "設定・解除"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -189,10 +186,7 @@
         "source_ref": "choices[2]",
         "text": "接続・解放"
       },
-      "error_span": {
-        "source_ref": "choices[2]",
-        "text": "接続・解放"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -203,10 +197,7 @@
         "source_ref": "choices[3]",
         "text": "応答・切断"
       },
-      "error_span": {
-        "source_ref": "choices[3]",
-        "text": "応答・切断"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -228,10 +219,7 @@
         "source_ref": "choices[5]",
         "text": "開通・遮断"
       },
-      "error_span": {
-        "source_ref": "choices[5]",
-        "text": "開通・遮断"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     }
