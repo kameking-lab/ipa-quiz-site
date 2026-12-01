@@ -132,7 +132,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。長押、床です。",
+      "say": "正解は4番。長押は柱の間の壁面などに水平に取り付ける部材です。",
       "transform_codes": [
         "label"
       ],
@@ -142,7 +142,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "長押は柱間に水平に取り付ける壁面等の部材であり、床に用いるという組合せは不適当。",
+      "say": "4番は長押を床の部材としています。和室では柱の間に横に通し、鴨居の上などに見える部材です。1番の鼻隠は屋根の軒で垂木の先を覆います。2番の格縁は格子をつくる天井材です。3番の方立は開口部を縦に区切ります。5番の敷目板は壁板の継ぎ目の裏などに入れる板です。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -153,7 +153,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "長押は柱間に水平に取り付ける壁面等の部材であり、床に用いるという組合せは不適当。",
+      "say": "木造の部材は、どこで何を納めるものかを名前と合わせて覚えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -166,7 +166,7 @@
       "verdict": "incorrect",
       "judgement_span": "鼻隠 ― 屋根",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -176,7 +176,7 @@
       "verdict": "incorrect",
       "judgement_span": "格縁 ― 天井",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "方立 ― 開口部",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -194,8 +194,8 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "長押 ― 床",
-      "error_span": "長押 ― 床",
+      "judgement_span": "床",
+      "error_span": "床",
       "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "敷目板 ― 壁",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -222,6 +222,32 @@
       "literal": "格",
       "meaning": "原典のルビ",
       "reading": "ごう"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "木造の部材を使う場所",
+      "caption": "長押を床の部材と混同しない",
+      "rows": [
+        [
+          "鼻隠",
+          "屋根の軒先"
+        ],
+        [
+          "格縁",
+          "天井"
+        ],
+        [
+          "方立",
+          "開口部"
+        ],
+        [
+          "長押",
+          "壁面の柱と柱の間"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

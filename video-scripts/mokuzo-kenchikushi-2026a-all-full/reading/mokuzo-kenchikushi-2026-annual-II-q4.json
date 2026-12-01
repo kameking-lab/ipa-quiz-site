@@ -133,7 +133,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。2階建て、延べ面積90平方メートルの一戸建て住宅の移転です。",
+      "say": "正解は3番。木造2階建て住宅の移転は、延べ90平方メートルでも全国で確認が必要です。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "構造を問わず2階建て以上は法第6条第1項第二号等の確認対象。木造2階建て住宅の移転は全国で確認を要する。",
+      "say": "3番の住宅は延べ90平方メートルでも2階建てです。この階数の建物を移転する行為は、全国で確認が必要です。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -154,7 +154,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。該当しない。増築後は200平方メートルで特殊建築物の用途部分200平方メートル超に達しない平家のため、区域等によって確認の要否が異なる。",
+      "say": "1番の平家の診療所は170に30を足して200平方メートルです。2階以上でも200平方メートルを超えてもいないので、全国一律にはなりません。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -166,7 +166,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。該当しない。木造平家200平方メートルの事務所は、全国で大規模修繕の確認を要する第二号の規模ではない。",
+      "say": "2番の平家200平方メートルの事務所の大規模修繕は、全国で確認が必要な規模には該当しません。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -178,7 +178,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。該当しない。用途変更後の寄宿舎の用途部分は150平方メートルであり、200平方メートル超の確認対象用途変更の規模に達しない。",
+      "say": "4番は住宅から寄宿舎へ用途を変更します。寄宿舎にする150平方メートルは、用途の変更で確認が必要になる200平方メートル超に当たりません。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -190,7 +190,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。該当しない。増築部分10平方メートル以内は防火、準防火地域外で確認不要となる場合があり、全国一律に必要とはいえない。",
+      "say": "5番は共同住宅を10平方メートル増築します。防火地域と準防火地域の外なら、10平方メートル以内の増築は確認を省けるため全国一律ではありません。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -202,7 +202,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "構造を問わず2階建て以上は法第6条第1項第二号等の確認対象。",
+      "say": "2階以上の建物の移転と、用途だけを変える場合や、小さな増築の例外を見分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -214,7 +214,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "平家建て、延べ面積170m²の診療所(患者の収容施設があるもの)における床面積30m²の増築",
-      "error_span": "平家建て、延べ面積170m²の診療所(患者の収容施設があるもの)における床面積30m²の増築",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
@@ -224,7 +224,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "平家建て、延べ面積200m²の事務所の大規模の修繕",
-      "error_span": "平家建て、延べ面積200m²の事務所の大規模の修繕",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
@@ -244,7 +244,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "2階建て、延べ面積150m²の一戸建て住宅から寄宿舎への用途の変更",
-      "error_span": "2階建て、延べ面積150m²の一戸建て住宅から寄宿舎への用途の変更",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
@@ -254,7 +254,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "2階建て、延べ面積210m²の共同住宅における床面積10m²の増築",
-      "error_span": "2階建て、延べ面積210m²の共同住宅における床面積10m²の増築",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-14"
@@ -281,6 +281,28 @@
     {
       "claim": "構造を問わず2階建て以上は法第6条第1項第二号等の確認対象。木造2階建て住宅の移転は全国で確認を要する。",
       "source": "https://laws.e-gov.go.jp/law/325CO0000000338_20251201_507CO0000000377"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "確認が必要かを工事の種類から判断",
+      "caption": "全国のどの場所でも必要なものを選ぶ",
+      "rows": [
+        [
+          "2階建て住宅の移転",
+          "90 m²でも全国で必要"
+        ],
+        [
+          "寄宿舎への用途変更",
+          "150 m²は200 m²を超えない"
+        ],
+        [
+          "共同住宅の10 m²の増築",
+          "防火・準防火地域外に例外がある"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

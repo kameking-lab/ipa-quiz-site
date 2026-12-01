@@ -128,7 +128,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。敷地調査で磁北の方向を測定し、その方向を真北として建築確認申請の設計図書に明示した。",
+      "say": "正解は2番。方位磁針が指した磁北を、そのまま図面の真北にしてはいけません。",
       "transform_codes": [
         "label"
       ],
@@ -138,7 +138,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "磁北と真北には偏角があり、一致しない。建築確認等に用いる真北は、磁北をそのまま転記せず適切な方法で求める。",
+      "say": "2番は磁北を測って、そのまま真北として図面に載せます。磁北は方位磁針が指す北です。地理上の真北とずれるので、偏角などを使って確かめます。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。インフラ引込みの位置、能力等を記録し、計画概要を示して関係窓口へ事前確認することは重要。",
+      "say": "1番では上下水道や電気などを敷地に引き込める位置を調べます。その情報と計画を持って、自治体の窓口に確認できます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -161,7 +161,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。工事車両の搬入可能性は前面道路だけでなく、大通りから現場までの経路全体で確認する。",
+      "say": "3番は工事車両が大通りから敷地まで通れるかを調べます。敷地の前だけでなく、経路の幅や曲がり角も確認できます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -173,7 +173,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。道路種別、幅員は行政資料と現地実測の双方で確認し、法的扱いと実際の道路状況を把握する。",
+      "say": "4番の前面道路は、自治体で法律上の種別を調べ、幅などを現地でも測ります。両方の情報が建物の計画に必要です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -185,7 +185,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。ハザードマップ等で地震、水害、土砂災害のリスクを把握し、敷地と建築計画に反映する。",
+      "say": "5番のハザードマップでは、洪水や土砂災害などの危険を地図から確認できます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -197,7 +197,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "磁北と真北には偏角があり、一致しない。",
+      "say": "真北と磁北のずれは場所によって異なります。建物の高さや影の計算に用いる図では真北を求めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -218,8 +218,8 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "敷地調査で磁北の方向を測定し、その方向を真北として建築確認申請の設計図書に明示した。",
-      "error_span": "敷地調査で磁北の方向を測定し、その方向を真北として建築確認申請の設計図書に明示した。",
+      "judgement_span": "その方向を真北として",
+      "error_span": "その方向を真北として",
       "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
@@ -254,6 +254,24 @@
       "covered_by": [
         "reason-14"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "2種類の北と図面の方位",
+      "caption": "方位磁針の値をそのまま図面に載せない",
+      "rows": [
+        [
+          "磁北",
+          "方位磁針が指す北"
+        ],
+        [
+          "真北",
+          "地理上の北。建築の高さや日影の計算で使う"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

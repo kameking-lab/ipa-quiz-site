@@ -134,7 +134,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。玄関ポーチへのスロープは、勾配を10分の1とした。",
+      "say": "正解は5番。車椅子で玄関へ向かうスロープの10分の1は、一般的な目安より急です。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "玄関ポーチのスロープ10分の1は車椅子利用には急。原則12分の1以下、屋外ではさらに緩い15分の1程度等を目安に、安全に利用できる勾配とする。",
+      "say": "5番の10分の1では横に10進むと1上がります。車椅子では、通常12分の1以下を目安とします。屋外ではさらに緩くすると上り下りしやすくなります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -158,7 +158,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。高さ750ミリメートルで下部に棚を設けない洗面台は、車椅子の膝、足先を入れやすい計画である。",
+      "say": "1番の高さ750ミリの洗面台で、下に棚を付けない計画なら、車椅子に座って膝を下へ入れられます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -170,7 +170,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。出入口前後の段差を避け、1400ミリメートル角の空間を確保すると車椅子の方向転換や扉の操作をしやすい。",
+      "say": "2番の出入口の前後の1,400ミリ四方は、段差をなくし、車椅子で方向を調整できる空間を取っています。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -182,7 +182,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。幅3500ミリメートルの駐車区画は車椅子で乗降する側方スペースを含めた計画として妥当。",
+      "say": "3番の幅3,500ミリの駐車スペースは、車の横でドアを開け、車椅子に乗り移るための広さを見込んでいます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -194,7 +194,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。浴槽縁を車椅子座面と同程度の高さにそろえると、腰掛けて移乗しやすくなる。",
+      "say": "4番の浴槽の縁と車椅子の座面の高さをそろえると、座ったまま移る際に、体を大きく持ち上げずに済みます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -206,7 +206,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "玄関ポーチのスロープ10分の1は車椅子利用には急。",
+      "say": "勾配の分数は、横にどれだけ進むと高さが1上がるかを表します。分母が大きい方が緩やかです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -249,7 +249,7 @@
       "verdict": "incorrect",
       "judgement_span": "浴室の床面からの浴槽の縁の高さを、車椅子座面の高さに合わせた。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-14"
       ]
@@ -257,8 +257,8 @@
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "玄関ポーチへのスロープは、勾配を1/10とした。",
-      "error_span": "玄関ポーチへのスロープは、勾配を1/10とした。",
+      "judgement_span": "勾配を1/10",
+      "error_span": "勾配を1/10",
       "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
@@ -296,6 +296,24 @@
     {
       "claim": "玄関ポーチのスロープ1/10は車椅子利用には急。原則1/12以下、屋外ではさらに緩い1/15程度等を目安に、安全に利用できる勾配とする。",
       "source": "https://www.mlit.go.jp/jutakukentiku/house/content/001751893.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "車椅子で使う傾斜路の勾配",
+      "caption": "同じ高さを上るなら、長い方が緩やか",
+      "rows": [
+        [
+          "設問",
+          "1/10。10進んで1上がる"
+        ],
+        [
+          "一般的な目安",
+          "1/12以下。屋外では1/15程度なども検討"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

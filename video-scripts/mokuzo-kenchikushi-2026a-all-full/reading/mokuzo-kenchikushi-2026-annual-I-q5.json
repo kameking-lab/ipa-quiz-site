@@ -128,7 +128,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。天空日射量は、一般に、大気透過率が高くなるほど増加する。",
+      "say": "正解は3番。大気が日射をよく通すと、散乱して空から届く日射は一般に減ります。",
       "transform_codes": [
         "label"
       ],
@@ -138,7 +138,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "大気透過率が高いほど直達成分は増えるが、大気による散乱が少なくなり天空日射量は一般に減少する。",
+      "say": "3番は大気透過率が高いほど天空日射が増えるとします。大気で散らず太陽から直接届く分が増え、空から広く届く分は一般に減ります。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。夏至の南中高度は90マイナス35プラス約23.4イコール約78.4度なので、約80度という値は妥当。",
+      "say": "1番の北緯35度の夏至では、南中する太陽は高く上がります。90度から35度を引き、地軸の傾き約23.4度を足すと約78度です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -163,7 +163,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。昼光率は直射日光を除いた屋外全天空照度に対する室内の対象点の昼光照度の割合である。",
+      "say": "2番の昼光率は、室内の点で昼光だけによる明るさを測り、同時に空全体から外で受ける明るさで割ります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -175,7 +175,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。点光源による照度は入射角等の条件が同じなら距離の二乗に反比例し、距離2倍で4分の1になる。",
+      "say": "4番の点光源では、離れると同じ光が広い面に分かれます。光の向きが同じなら、面の照度は距離の2乗に反比例します。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -189,7 +189,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。暖色や明度の高い色は周囲より前へ出て見える傾向があり、進出色として扱われる。",
+      "say": "5番の進出色は、周りより手前にあるように見える色です。暖かい色や明るい色で、このような見え方をします。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -201,7 +201,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "大気透過率が高いほど直達成分は増えるが、大気による散乱が少なくなり天空日射量は一般に減少する。",
+      "say": "日射には太陽から直接来る光と、大気で散乱して空全体から来る光があります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -232,8 +232,8 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "天空日射量は、一般に、大気透過率が高くなるほど増加する。",
-      "error_span": "天空日射量は、一般に、大気透過率が高くなるほど増加する。",
+      "judgement_span": "高くなるほど増加する",
+      "error_span": "高くなるほど増加する",
       "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
@@ -254,7 +254,7 @@
       "verdict": "incorrect",
       "judgement_span": "進出色は、周囲よりも飛び出して見える色をいい、暖色や高明度色が該当する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-14"
       ]
@@ -285,6 +285,24 @@
       "literal": "1/4",
       "meaning": "分子と分母を持つ分数",
       "reading": "4分の1"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "大気をよく通る日射の内訳",
+      "caption": "透過率が高い場合の一般的な傾向",
+      "rows": [
+        [
+          "直達日射",
+          "太陽から直接届く分が増える"
+        ],
+        [
+          "天空日射",
+          "大気で散乱して届く分が減る"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

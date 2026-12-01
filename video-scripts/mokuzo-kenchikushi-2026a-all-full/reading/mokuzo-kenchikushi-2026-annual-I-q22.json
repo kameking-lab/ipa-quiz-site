@@ -130,7 +130,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。潜熱回収型ガス給湯機は、一般に、ドレン水の排水処理が不要である。",
+      "say": "正解は4番。潜熱回収型給湯機では、排ガスの水蒸気が水になるので、その排水処理が必要です。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "潜熱回収型ガス給湯機は排ガス中の水蒸気を凝縮させるためドレン水を生じる。中和等を含む所定の排水処理が必要。",
+      "say": "4番は潜熱回収型給湯機で排水処理が要らないとします。排ガスを冷やすと水蒸気が水に変わります。その凝縮水を、中和など機器に応じた方法で処理します。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -151,7 +151,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。吐水口空間が取れない散水栓等では、逆サイホンによる汚染を防ぐバキュームブレーカー等を設ける。",
+      "say": "1番の散水栓で水が出る口と汚水との高さを確保できない場合は、バキュームブレーカーなどで吸い戻しを防ぎます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -163,7 +163,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。給水流速を2メートル毎秒程度以下に抑えることは、急閉鎖時の圧力変動やウォータハンマーの低減に有効。",
+      "say": "2番は管内の速さを毎秒2.0メートル程度以下に抑えます。急に止めたときに水の勢いで圧力が跳ね上がるのを抑えます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -175,7 +175,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。敷地排水管のます間隔は原則管内径の120倍以下とし、清掃、点検等が可能な位置に設ける。",
+      "say": "3番の排水ますは、点検や清掃ができる間隔に置きます。この設問では管の内径の120倍を超えない範囲です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -187,7 +187,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。局所的に圧力が下がると水が気化して気泡を生じる現象がキャビテーションで、騒音、損傷の原因になる。",
+      "say": "5番のキャビテーションは、ポンプ内などで圧力が下がり、水の一部が気化して泡になる現象です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -199,7 +199,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "潜熱回収型ガス給湯機は排ガス中の水蒸気を凝縮させるためドレン水を生じる。",
+      "say": "排ガスから熱を回収するだけでなく、冷やしたときに発生する凝縮水も扱います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -240,8 +240,8 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "潜熱回収型ガス給湯機は、一般に、ドレン水の排水処理が不要である。",
-      "error_span": "潜熱回収型ガス給湯機は、一般に、ドレン水の排水処理が不要である。",
+      "judgement_span": "ドレン水の排水処理が不要",
+      "error_span": "ドレン水の排水処理が不要",
       "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
@@ -263,6 +263,24 @@
       "literal": "m/s",
       "meaning": "測定単位",
       "reading": "メートル毎秒"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "潜熱回収型給湯機で水が出る理由",
+      "caption": "水蒸気を凝縮させるときの熱も利用する",
+      "rows": [
+        [
+          "排ガスを冷やす",
+          "水蒸気が水に変わる"
+        ],
+        [
+          "凝縮水が生じる",
+          "所定の方法で処理し排水する"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

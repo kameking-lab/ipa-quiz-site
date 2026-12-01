@@ -138,7 +138,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。熱伝導率、ワット毎平方メートル毎ケルビンです。",
+      "say": "正解は4番。材料の熱伝導率は、ワット毎メートル毎ケルビンで表します。",
       "transform_codes": [
         "label"
       ],
@@ -148,7 +148,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "熱伝導率の単位はワット毎メートル毎ケルビン。ワット毎平方メートル毎ケルビンは熱貫流率や熱伝達率の単位である。",
+      "say": "4番は熱伝導率をワット毎平方メートル毎ケルビンとします。熱伝導率は材料の性質で、平方メートルでなくメートルを使います。平方メートルを使う単位は熱貫流率などです。1番のCO濃度は百万分率のピーピーエムで表せます。2番の色温度はケルビン、3番の単位面積あたりの直達日射はワット毎平方メートルです。5番の聞こえる音の大きさのレベルはホンです。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -162,7 +162,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "熱伝導率の単位はワット毎メートル毎ケルビン。",
+      "say": "材料の中を熱が伝わる性質なのか、壁の面積あたりに通る熱の量なのかで、単位が違います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -175,7 +175,7 @@
       "verdict": "incorrect",
       "judgement_span": "CO濃度 ― ppm",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -185,7 +185,7 @@
       "verdict": "incorrect",
       "judgement_span": "色温度 ― K",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -195,7 +195,7 @@
       "verdict": "incorrect",
       "judgement_span": "直達日射量 ― W/m²",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -203,8 +203,8 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "熱伝導率 ― W/(m²・K)",
-      "error_span": "熱伝導率 ― W/(m²・K)",
+      "judgement_span": "W/(m²・K)",
+      "error_span": "W/(m²・K)",
       "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
@@ -215,7 +215,7 @@
       "verdict": "incorrect",
       "judgement_span": "ラウドネスレベル ― phon",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -261,6 +261,24 @@
       "literal": "W/(m・K)",
       "meaning": "測定単位",
       "reading": "ワット毎メートル毎ケルビン"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "熱に関する単位の違い",
+      "caption": "メートルか平方メートルかに注目",
+      "rows": [
+        [
+          "熱伝導率",
+          "材料が熱を伝える性質。W/(m·K)"
+        ],
+        [
+          "熱貫流率",
+          "壁などの全体を熱が通る度合い。W/(m²·K)"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

@@ -132,7 +132,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。同じ大きさに聞こえる1000ヘルツの純音と100ヘルツの純音とでは、一般に、音圧レベルは100ヘルツの純音のほうが小さい。",
+      "say": "正解は3番。低い100ヘルツの音を同じ大きさに感じるには、一般に高い音圧が要ります。",
       "transform_codes": [
         "label"
       ],
@@ -142,7 +142,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "低周波の100ヘルツは1000ヘルツより耳の感度が低いため、同じ大きさに聞かせるには一般に高い音圧レベルが必要。",
+      "say": "3番は同じ大きさに聞こえるなら100ヘルツの音圧は小さいとします。耳は1,000ヘルツより100ヘルツを感じにくいので、低い音の方に強い音圧が必要です。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -153,7 +153,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。聴感上の音の三要素は大きさ、高さ、音色であり、音の知覚を整理する基本的な分類である。",
+      "say": "1番の耳で感じる音の3要素は、大きさ、高さ、音色です。同じ高さでも、ピアノと笛を見分ける違いが音色です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -165,7 +165,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。透過損失が大きいほど入射音に対する透過音が少なくなり、遮音性能が高いことを表す。",
+      "say": "2番の音響透過損失が大きい壁は、音が壁を通るときに多く失われるので、遮音性能が高くなります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -177,7 +177,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。柔らかい床仕上げは軽量衝撃の入力を緩和し、軽量床衝撃音を低減するのに有効。",
+      "say": "4番の柔らかい床仕上げは、物を落とすなどの軽い衝撃を受け止め、下の階に届く音を小さくするのに役立ちます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -189,7 +189,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。騒音レベルは人の聴感周波数特性に対応するエー特性で重み付けして測定した値である。",
+      "say": "5番の騒音レベルは、A特性で音の高さごとに重みをつけます。耳で感じやすい音に近づけた測定です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -201,7 +201,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "低周波の100ヘルツは1000ヘルツより耳の感度が低いため、同じ大きさに聞かせるには一般に高い音圧レベルが必要。",
+      "say": "耳の感じやすさは音の高さで変わり、同じ音圧でも同じ大きさには聞こえません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -224,7 +224,7 @@
       "verdict": "incorrect",
       "judgement_span": "音響透過損失は、その値が大きいほど遮音性能が高い。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
       ]
@@ -232,8 +232,8 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "同じ大きさに聞こえる1,000Hzの純音と100Hzの純音とでは、一般に、音圧レベルは100Hzの純音のほうが小さい。",
-      "error_span": "同じ大きさに聞こえる1,000Hzの純音と100Hzの純音とでは、一般に、音圧レベルは100Hzの純音のほうが小さい。",
+      "judgement_span": "100Hzの純音のほうが小さい",
+      "error_span": "100Hzの純音のほうが小さい",
       "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
@@ -244,7 +244,7 @@
       "verdict": "incorrect",
       "judgement_span": "軽量床衝撃音の対策として、柔らかい床仕上げ材を使用することが有効である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
       ]
@@ -254,7 +254,7 @@
       "verdict": "incorrect",
       "judgement_span": "騒音レベルは、普通騒音計のA特性を用いて測定した値である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-14"
       ]
@@ -270,6 +270,24 @@
       "literal": "A",
       "meaning": "略語・変数・ラベルの読み",
       "reading": "エー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "同じ大きさに感じる音の音圧",
+      "caption": "耳の感度が低い音ほど強い音圧が必要",
+      "rows": [
+        [
+          "1,000 Hz",
+          "100 Hzより感じ取りやすい"
+        ],
+        [
+          "100 Hz",
+          "同じ大きさに聞かせるには高い音圧が必要"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

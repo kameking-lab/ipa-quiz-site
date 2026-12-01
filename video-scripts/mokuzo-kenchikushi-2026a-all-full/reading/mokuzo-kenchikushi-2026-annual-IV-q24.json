@@ -130,7 +130,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。諸経費は、共通仮設費、現場管理費及び一般管理費等を合わせたものである。",
+      "say": "正解は1番。諸経費は現場管理費と一般管理費等を合わせたものです。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "共通仮設費は純工事費の一部。諸経費は現場管理費と一般管理費等の合計で、共通仮設費を含めた1は誤り。",
+      "say": "1番は諸経費に共通仮設費も含めます。現場管理費と一般管理費等が諸経費です。共通仮設費は直接工事費に足して、純工事費に入れます。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -151,7 +151,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。計画数量は施工計画に基づく数量で、仮設、土工等の施工方法によって変わる数量が該当する。",
+      "say": "2番の計画数量は、工事の進め方を決めてから求めます。仮設の量や掘る土の量などが当たります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -163,7 +163,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。設計数量は図面寸法や記載個数から求めた正味の数量で、施工上の損耗等を含む所要数量と区別する。",
+      "say": "3番の設計数量は、図に示す長さや個数から求める正味の量です。切って余る材料などを見込む前の値です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -175,7 +175,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。複合単価は材料、労務、機械等の二種類以上の費用を組み合わせた、施工単位当たりの単価である。",
+      "say": "4番の複合単価は、材料費と労務費など2種類以上をまとめ、施工の単位あたりにした価格です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -187,7 +187,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。材料としての木材所要数量では、仕上がり寸法でなくひき立て寸法の断面により算定する。",
+      "say": "5番の木材の所要量は、削って仕上げる前に用意する量です。仕上がった寸法ではなく挽立て寸法を使います。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -199,7 +199,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "共通仮設費は純工事費の一部。",
+      "say": "見積の用語では、共通の仮設にかかる費用と、工事を進める現場や会社を管理する費用を区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -210,8 +210,8 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "諸経費は、共通仮設費、現場管理費及び一般管理費等を合わせたものである。",
-      "error_span": "諸経費は、共通仮設費、現場管理費及び一般管理費等を合わせたものである。",
+      "judgement_span": "共通仮設費",
+      "error_span": "共通仮設費",
       "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
@@ -263,6 +263,24 @@
       "literal": "挽",
       "meaning": "原典のルビ",
       "reading": "ひき"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "共通仮設費と諸経費の分類",
+      "caption": "見積で費用の範囲を混同しない",
+      "rows": [
+        [
+          "純工事費",
+          "直接工事費に共通仮設費を加える"
+        ],
+        [
+          "諸経費",
+          "現場管理費と一般管理費等を合わせる"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

@@ -134,7 +134,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。屋根の下葺に用いるアスファルトルーフィングにおいて、左右、長手方向、の重ね幅を100ミリメートルとした。",
+      "say": "正解は5番。屋根下葺に使うルーフィングを左右に継ぐときは、200ミリ以上重ねます。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "屋根下葺ルーフィングの長手方向の重ねは200ミリメートル以上。100ミリメートルは上下方向の重ねとの混同。",
+      "say": "5番はルーフィングの左右を100ミリだけ重ねます。この長手方向の重ねは200ミリ以上です。100ミリは上下の重ねに使う値です。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -155,7 +155,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。バルコニー防水下地の排水勾配50分の1は、水を滞留させず排水するための標準的な勾配。",
+      "say": "1番のバルコニーの防水下地は、50分の1の傾きで水を排水口へ流す計画です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -167,7 +167,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。一文字葺では所定の下はぜ18ミリメートル、上はぜ15ミリメートルを設けて、周囲四辺を一重はぜで組む。",
+      "say": "2番の金属板一文字葺では、板の周囲を一重に折ってかみ合わせます。設問どおり下はぜを18ミリ、上を15ミリとします。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -179,7 +179,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。屋根断熱では断熱材の外側に通気層を確保し、湿気、熱を排出して結露等を抑える。",
+      "say": "3番の屋根断熱で屋外側に通気層を設けると、湿った空気を外に逃がし、屋根の中に水分が残りにくくなります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -191,7 +191,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。壁取合いは壁面に250ミリメートル以上、かつ雨押え上端より50ミリメートル以上立ち上げ、防水の連続性を確保する。",
+      "say": "4番のひさしの下葺は、壁に沿って250ミリ以上かつ雨押えより50ミリ以上立ち上げます。壁との間から雨が入りにくくなります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -203,7 +203,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "屋根下葺ルーフィングの長手方向の重ねは200ミリメートル以上。",
+      "say": "水を止めるシートは、屋根の上下で重ねるときと、左右の端を継ぐときで必要な幅が違います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -236,7 +236,7 @@
       "verdict": "incorrect",
       "judgement_span": "屋根断熱の工事において、断熱材の屋外側に通気層を設けた。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
       ]
@@ -254,8 +254,8 @@
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "屋根の下葺に用いるアスファルトルーフィングにおいて、左右(長手方向)の重ね幅を100mmとした。",
-      "error_span": "屋根の下葺に用いるアスファルトルーフィングにおいて、左右(長手方向)の重ね幅を100mmとした。",
+      "judgement_span": "100mm",
+      "error_span": "100mm",
       "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
@@ -283,6 +283,24 @@
     {
       "claim": "屋根下葺ルーフィングの長手方向の重ねは200 mm以上。100 mmは上下方向の重ねとの混同。",
       "source": "https://www.mlit.go.jp/gobuild/content/001888816.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "屋根下葺のルーフィングの重ね幅",
+      "caption": "屋根のどちら向きの継ぎ目かを確認",
+      "rows": [
+        [
+          "上下方向",
+          "100 mm以上"
+        ],
+        [
+          "左右・長手方向",
+          "200 mm以上"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

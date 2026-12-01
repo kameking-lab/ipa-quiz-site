@@ -130,7 +130,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。地盤の長期許容応力度が20キロニュートン毎平方メートルであったので、べた基礎の底盤の厚さを100ミリメートルとした。",
+      "say": "正解は1番。構造計算を行わないべた基礎の底盤は、厚さ150ミリ以上です。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "構造計算を省略する所定のべた基礎は底盤厚150ミリメートル以上が必要。地盤20キロニュートン毎平方メートルでも100ミリメートルにはできない。",
+      "say": "1番は地盤の長期許容応力度が20なので、底盤を100ミリとします。地盤が建物を支える力がその値でも、この仕様の底盤は150ミリ以上必要です。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -151,7 +151,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。塩害地域では塩化物による鉄筋腐食への抵抗を高めるため、通常よりかぶり厚さを大きくする。",
+      "say": "2番の塩害を考えてかぶりを大きくする工夫は、塩分が中の鉄筋に届きにくくするためです。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -163,7 +163,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。べた基礎の根入れは原則120ミリメートル以上等の条件があり、凍結のおそれがない場合の180ミリメートルは妥当。",
+      "say": "3番の根入れ180ミリとは、基礎を地中に入れる深さです。凍結のおそれがない地域のべた基礎として、必要な深さを満たします。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -175,7 +175,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。建物の四隅と中央の計5点で地盤調査を行うと、地盤の硬軟や不同沈下に関するばらつきを把握できる。",
+      "say": "4番は建物中央と四隅の5か所で地盤を調べます。建物の下の地盤が場所によって違うかをつかめます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -187,7 +187,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。造成盛土や擁壁近傍は変形、沈下等の影響を受けやすいので、建物を擁壁からできるだけ離す計画が望ましい。",
+      "say": "5番の盛土側の擁壁から建物を離すと、擁壁やその背後の土に建物の重さが直接作用するのを抑えられます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -199,7 +199,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "構造計算を省略する所定のべた基礎は底盤厚150ミリメートル以上が必要。",
+      "say": "べた基礎は床下全体を板状のコンクリートで支えます。厚さと地面に入れる深さは、別の寸法です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -210,8 +210,8 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "地盤の長期許容応力度が20kN/m²であったので、べた基礎の底盤の厚さを100mmとした。",
-      "error_span": "地盤の長期許容応力度が20kN/m²であったので、べた基礎の底盤の厚さを100mmとした。",
+      "judgement_span": "底盤の厚さを100mm",
+      "error_span": "底盤の厚さを100mm",
       "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
@@ -274,6 +274,24 @@
     {
       "claim": "構造計算を省略する所定のべた基礎は底盤厚150 mm以上が必要。地盤20 kN/m²でも100 mmにはできない。",
       "source": "https://laws.e-gov.go.jp/law/325CO0000000338_20251201_507CO0000000377"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "べた基礎で確認する2つの寸法",
+      "caption": "底盤自体の厚さと地盤への深さ",
+      "rows": [
+        [
+          "底盤の厚さ",
+          "計算を行わない仕様では150 mm以上"
+        ],
+        [
+          "根入れ深さ",
+          "設問の凍結のおそれのない条件で180 mm"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

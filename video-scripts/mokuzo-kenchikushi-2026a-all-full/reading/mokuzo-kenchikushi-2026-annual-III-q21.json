@@ -130,7 +130,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。枠組壁工法構造用製材の曲げ強度は、一般に、梁せいが大きいほど大きくなる。",
+      "say": "正解は2番。梁のせいが大きいと、木材の単位面積あたりの曲げ強度は一般に低下します。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "曲げ強度には寸法効果があり、一般に梁せいが大きいほど公称の曲げ強度は低下する。断面が大きいほど強度が大きいという2は不適当。",
+      "say": "2番は枠組壁工法の製材で、せいが大きいほど曲げ強度が上がるとします。大きな材ほど弱い部分を含みやすいなどの寸法効果で、単位面積あたりの曲げ強度は下がる傾向です。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -151,7 +151,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。節の割合が大きいと有効な繊維の連続性等が損なわれ、同条件の節の少ない材より強度が低くなる。",
+      "say": "1番の節が断面で多くなると、木の繊維の向きが周りで乱れます。一般に、節の少ない材より圧縮強度が小さくなります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -163,7 +163,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。繊維飽和点付近の約30パーセント以下では、一般に含水率が高いほど木材強度は小さくなる。",
+      "say": "3番の含水率が約30パーセント以下では、木の細胞の壁が水を含むほど、一般に木材は弱くなります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -175,7 +175,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。通常の木材許容応力度の長期と短期の係数の比から、長期は短期の0.55倍となる。",
+      "say": "4番の長期の許容応力度は、短期の0.55倍です。長く力が作用すると変形が増えるなどの影響を考慮します。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -187,7 +187,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。木材のめり込み、せん断の基準強度は樹種等に応じて規定され、一律の値ではない。",
+      "say": "5番のめり込みやせん断の強度は、木の種類で変わるため、樹種などに応じた基準を用います。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -199,7 +199,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "曲げ強度には寸法効果があり、一般に梁せいが大きいほど公称の曲げ強度は低下する。",
+      "say": "太い梁は曲がりにくくできます。そのことと、材料の曲げ強度の値が寸法で変わることは別です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -220,8 +220,8 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "枠組壁工法構造用製材の曲げ強度は、一般に、梁せいが大きいほど大きくなる。",
-      "error_span": "枠組壁工法構造用製材の曲げ強度は、一般に、梁せいが大きいほど大きくなる。",
+      "judgement_span": "梁せいが大きいほど大きく",
+      "error_span": "梁せいが大きいほど大きく",
       "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
@@ -242,7 +242,7 @@
       "verdict": "incorrect",
       "judgement_span": "木材の長期に生ずる力に対する許容応力度は、短期に生ずる力に対する許容応力度の0.55倍である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
       ]
@@ -252,7 +252,7 @@
       "verdict": "incorrect",
       "judgement_span": "木材のめり込みとせん断に対する基準強度は、樹種によってそれぞれ規定されている。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-14"
       ]
@@ -269,6 +269,24 @@
     {
       "claim": "曲げ強度には寸法効果があり、一般に梁せいが大きいほど公称の曲げ強度は低下する。断面が大きいほど強度が大きいという2は不適当。",
       "source": "https://laws.e-gov.go.jp/law/325CO0000000338_20251201_507CO0000000377"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "梁の寸法と材の曲げ強度",
+      "caption": "断面が大きいから材料の強度も上がるとは限らない",
+      "rows": [
+        [
+          "梁としての曲げへの抵抗",
+          "同じ材料なら断面の形や大きさが影響"
+        ],
+        [
+          "材料の公称曲げ強度",
+          "一般にせいの大きい材ほど低く評価"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

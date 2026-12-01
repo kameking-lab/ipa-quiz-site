@@ -131,7 +131,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。ハとニです。",
+      "say": "正解は5番。誤りはハとニです。柱の細長さと、柱を13.5センチ以上とする建物の階数が判断点です。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "ハは柱の有効細長比150以下という制限を補強だけで超えてよいとしている。ニは柱小径を一律13.5センチメートル以上とする点が誤り。誤りはハとニ。",
+      "say": "イの60平方メートルの車庫は、壁や筋かいを縦横どちらにも偏らないように配置します。ロのたすき掛けの筋かいに欠込みを作るなら、必要な補強をします。ハは柱の有効細長比を補強すれば150超でよいとします。柱が押されて曲がりやすくなるので、150以下が条件です。ニは2階建てで柱の短い辺が13.5センチ以上必要とします。この一律の下限は、地上3階以上の1階の柱に適用するものです。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -152,7 +152,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "ハは柱の有効細長比150以下という制限を補強だけで超えてよいとしている。",
+      "say": "柱を細長くし過ぎない規定と、3階以上の建物の1階の柱に関する太さの規定を区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -165,7 +165,7 @@
       "verdict": "incorrect",
       "judgement_span": "イとロ",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -175,7 +175,7 @@
       "verdict": "incorrect",
       "judgement_span": "イとハ",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -185,7 +185,7 @@
       "verdict": "incorrect",
       "judgement_span": "イとニ",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -195,7 +195,7 @@
       "verdict": "incorrect",
       "judgement_span": "ロとハ",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -236,6 +236,32 @@
     {
       "claim": "ハは柱の有効細長比150以下という制限を補強だけで超えてよいとしている。ニは柱小径を一律13.5 cm以上とする点が誤り。誤りはハとニ。",
       "source": "https://laws.e-gov.go.jp/law/325CO0000000338_20251201_507CO0000000377"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "イからニの木造構造の判断",
+      "caption": "誤りはハとニ",
+      "rows": [
+        [
+          "イ 耐力を持つ壁など",
+          "縦横に釣合いよく配置"
+        ],
+        [
+          "ロ 筋かいにたすき掛けの欠込み",
+          "必要な補強をする"
+        ],
+        [
+          "ハ 柱の有効細長比",
+          "150以下"
+        ],
+        [
+          "ニ 柱の小径13.5 cm以上",
+          "原則、地上3階以上の1階で適用"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

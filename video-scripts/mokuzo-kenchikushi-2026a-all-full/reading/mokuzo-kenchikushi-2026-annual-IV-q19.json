@@ -128,7 +128,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ラスボード下地へのせっこうプラスター塗りの壁において、上塗りは、中塗りが十分に乾燥してから塗り付けた。",
+      "say": "正解は2番。せっこうプラスターは、中塗りが乾き切る前の適切な状態で上塗りします。",
       "transform_codes": [
         "label"
       ],
@@ -138,7 +138,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "せっこうプラスターの上塗りは中塗りが乾き切る前の適切な水引き状態で行う。十分乾燥後では接着等に不利。",
+      "say": "2番はせっこうプラスターの中塗りを十分乾かしてから上塗りします。中塗りが水分を吸い始め、乾き切らない適切な状態で上塗りし、付着を確保します。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。上塗りは下塗りより貧調合として、塗層間の収縮等の差によるひび割れ、剥離を抑える。",
+      "say": "1番は上塗りのセメントを下塗りより少なくした配合です。硬さや縮みが異なる層を順に塗って、割れやはがれを抑えます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -161,7 +161,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。セメントモルタル下塗りは2週間以上放置し、収縮ひび割れ等を出させてから次工程へ進む。",
+      "say": "3番のセメントモルタルの下塗りを2週間以上置くのは、初期の縮みやひび割れが出てから次を塗るためです。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -173,7 +173,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。平壁の圧着張りでは一般に上部から下部へ張り進め、施工済み部分の汚れ等を抑える。",
+      "say": "4番の平らな壁でタイルをモルタルに押し付ける張り方は、上から下に進め、施工済みの面を汚しにくくします。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -185,7 +185,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。表紙張りモザイクは所定の時期に紙を湿らせて剥がし、接着が固まる前に配列を調整する。",
+      "say": "5番の紙付きモザイクタイルでは、張り付けてから紙を水で湿らせてはがし、接着材が固まる前に並びを整えます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -197,7 +197,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "せっこうプラスターの上塗りは中塗りが乾き切る前の適切な水引き状態で行う。",
+      "say": "仕上げ材によって、下の層を乾かしてから塗るか、湿りが残る状態で塗るかが違います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -210,7 +210,7 @@
       "verdict": "incorrect",
       "judgement_span": "コンクリート下地へのセメントモルタル塗りの壁において、上塗りには、下塗りよりも貧調合のセメントモルタルを使用した。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
       ]
@@ -218,8 +218,8 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "ラスボード下地へのせっこうプラスター塗りの壁において、上塗りは、中塗りが十分に乾燥してから塗り付けた。",
-      "error_span": "ラスボード下地へのせっこうプラスター塗りの壁において、上塗りは、中塗りが十分に乾燥してから塗り付けた。",
+      "judgement_span": "中塗りが十分に乾燥してから",
+      "error_span": "中塗りが十分に乾燥してから",
       "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
@@ -240,7 +240,7 @@
       "verdict": "incorrect",
       "judgement_span": "壁のタイルの圧着張りにおいて、一般の平壁部分は、上部から下部へ張り進めた。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
       ]
@@ -260,6 +260,24 @@
     {
       "claim": "せっこうプラスターの上塗りは中塗りが乾き切る前の適切な水引き状態で行う。十分乾燥後では接着等に不利。",
       "source": "https://www.mlit.go.jp/gobuild/content/001888816.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "材料ごとに違う上塗りまでの待ち方",
+      "caption": "せっこうとセメントモルタルの施工を区別",
+      "rows": [
+        [
+          "せっこうプラスターの中塗り",
+          "乾き切る前の適切な状態で上塗り"
+        ],
+        [
+          "セメントモルタルの下塗り",
+          "2週間以上置いてから次工程"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

@@ -130,7 +130,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。学習机とシングルベッドを設置する子ども室を、180センチメートルかける180センチメートルとした。",
+      "say": "正解は5番。一辺180センチでは、シングルベッドと学習机を使う子ども室には狭過ぎます。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "180センチメートルかける180センチメートルは3.24平方メートルで、シングルベッドと学習机及び利用動線を納める子ども室として狭すぎる。",
+      "say": "5番は子ども室の幅も奥行も180センチです。床は3.24平方メートルしかなく、一般的なシングルベッドの長さも収めにくい寸法です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -154,7 +154,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。外開き玄関扉の土間幅125センチメートル、奥行90センチメートルは、小規模住宅の玄関として成立する一般的な寸法。",
+      "say": "1番の玄関土間は幅125センチ、奥行90センチです。扉が外に開くので、内側に扉が通る広さは不要です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -166,7 +166,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。120センチメートルかける160センチメートルは、洋式便器と小型手洗い器を配置する便所の一般的な計画範囲である。",
+      "say": "2番の幅120センチ、奥行160センチの便所なら、洋式便器と手洗いを納め、前の空間も取れる寸法です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -178,7 +178,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。自転車1台当たり幅約60センチメートル、奥行約190センチメートルとして、2台で幅120センチメートルの計画は妥当。",
+      "say": "3番の駐輪場の幅120センチ、奥行190センチは、一般的な自転車2台を横に並べる目安に合います。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -190,7 +190,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。330センチメートルかける390センチメートルは、6人用の食卓と着席、通行空間を計画できる一般的な寸法である。",
+      "say": "4番の幅330センチ、奥行390センチの食堂なら、6人掛けの食卓と、椅子を引く場所を計画できます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -202,7 +202,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "180センチメートルかける180センチメートルは3.24平方メートルで、シングルベッドと学習机及び利用動線を納める子ども室として狭すぎる。",
+      "say": "部屋の寸法は、家具自体の大きさだけでなく、椅子を引いたり歩いたりする場所も要ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -253,8 +253,8 @@
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "学習机とシングルベッドを設置する子ども室を、180cm×180cmとした。",
-      "error_span": "学習机とシングルベッドを設置する子ども室を、180cm×180cmとした。",
+      "judgement_span": "180cm×180cm",
+      "error_span": "180cm×180cm",
       "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
@@ -276,6 +276,35 @@
       "literal": "m²",
       "meaning": "測定単位",
       "reading": "平方メートル"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "家具を並べる前に部屋の辺を比べる",
+      "caption": "家具を使う動きの場所も必要",
+      "rows": [
+        [
+          "部屋の寸法",
+          "180 cm × 180 cm"
+        ],
+        [
+          "床面積",
+          "1.8 × 1.8 ＝ 3.24 m²"
+        ],
+        [
+          "シングルベッド",
+          "一般的な長さは約2 m"
+        ]
+      ],
+      "pinned_numbers": [
+        "180 cm",
+        "1.8 m",
+        "3.24 m²",
+        "約2 m"
+      ],
+      "progressive": true,
+      "after_segment": "reason-10"
     }
   ]
 }

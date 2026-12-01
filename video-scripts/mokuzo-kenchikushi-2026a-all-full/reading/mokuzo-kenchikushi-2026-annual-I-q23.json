@@ -134,7 +134,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。電気設備において、単相2線式の配線は、100ボルトと200ボルトの2種類の電圧を併用することができる。",
+      "say": "正解は3番。住宅で100ボルトと200ボルトを併用できるのは、通常、単相3線式です。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "単相2線式では一つの電圧を使用する。100ボルトと200ボルトを併用できるのは通常単相3線式である。",
+      "say": "3番は単相2線式で100ボルトと200ボルトを併用できるとします。2本の間には一つの電圧しかありません。3線式では、中性線と外側の線の間が100、外側2本の間が200です。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -155,7 +155,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。住宅屋内電路の対地電圧は原則150ボルト以下とする。線間電圧と対地電圧を区別する。",
+      "say": "1番の住宅の屋内電路の対地電圧は、原則150ボルト以下です。大地に対してどれだけ電圧があるかを見ます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -167,7 +167,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。3路スイッチを二つ用いることで、階段の上下等の2箇所から同じ照明を点灯、消灯できる。",
+      "say": "2番は廊下や階段の端の2か所で照明を操作する配線です。それぞれのスイッチから回路を切り替える3路スイッチを使います。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -179,7 +179,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。100ボルト、20アンペア回路に対する80パーセントの負荷目安は100かける20かける0.8イコール1600ワットであり、記述は妥当。",
+      "say": "4番の100ボルト、20アンペアの分岐回路では、負荷を1,600ワット以下とする計画で余裕を見込んでいます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -193,7 +193,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。住宅用警報器を壁付けする場合、中心を天井下15から50センチメートルの範囲に取り付ける。",
+      "say": "5番の住宅用防災警報器を壁に付けるときは、中心を天井から下へ15センチ以上、50センチ以内とします。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -207,7 +207,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "単相2線式では一つの電圧を使用する。",
+      "say": "単相3線式では、どの2本の線の間から電源を取るかで、違う電圧を使えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -238,8 +238,8 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "電気設備において、単相2線式の配線は、100Vと200Vの2種類の電圧を併用することができる。",
-      "error_span": "電気設備において、単相2線式の配線は、100Vと200Vの2種類の電圧を併用することができる。",
+      "judgement_span": "単相2線式",
+      "error_span": "単相2線式",
       "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
@@ -306,6 +306,28 @@
       "literal": "～",
       "meaning": "数値の範囲",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "住宅の電源の線の組合せ",
+      "caption": "単相3線式は中性線を使う",
+      "rows": [
+        [
+          "単相2線式",
+          "2本の間の1種類の電圧"
+        ],
+        [
+          "単相3線式の外側と中性線",
+          "100 V"
+        ],
+        [
+          "単相3線式の外側2本",
+          "200 V"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

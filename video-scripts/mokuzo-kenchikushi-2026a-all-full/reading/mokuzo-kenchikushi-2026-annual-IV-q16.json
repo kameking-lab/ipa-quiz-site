@@ -159,7 +159,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ニ、根がらみ貫です。",
+      "say": "正解は4番。ニは大引を下から支える、縦の床束です。",
       "transform_codes": [
         "label"
       ],
@@ -169,7 +169,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "図のニは大引を支える鉛直の床束。根がらみ貫は束相互を水平につなぐ材で、4の名称が異なる。",
+      "say": "4番はニを根がらみ貫とします。図のニは縦に立ち、大引の重さを足元へ伝える床束です。根がらみ貫は束同士を横につなぎます。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -180,7 +180,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。イは床板の下に並び床荷重を大引等へ伝える根太を示している。",
+      "say": "1番のイは床板のすぐ下の細い横材です。床板を何本かで支える根太です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -192,7 +192,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ロは根太の下で床荷重を受け、土台や床束へ伝える大引を示す。",
+      "say": "2番のロは根太の下で、何本もの根太を受ける太い横材です。大引と呼びます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -204,7 +204,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ハは基礎上に据えて柱や大引等を支える土台を指している。",
+      "say": "3番のハは外周の基礎の上に載る横材です。柱などを受ける土台です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -216,7 +216,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。ホは床束の脚部を受ける束石で、地盤等へ荷重を伝える支持部分である。",
+      "say": "5番のホは床束の足元で、束から受ける重さを地面へ伝える束石です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -228,7 +228,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "図のニは大引を支える鉛直の床束。",
+      "say": "床下の部材は、床板から重さがどの木材を通って地面に届くかをたどります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -241,7 +241,7 @@
       "verdict": "incorrect",
       "judgement_span": "イ ― 根太",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
       ]
@@ -251,7 +251,7 @@
       "verdict": "incorrect",
       "judgement_span": "ロ ― 大引",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-14"
       ]
@@ -261,7 +261,7 @@
       "verdict": "incorrect",
       "judgement_span": "ハ ― 土台",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-15"
       ]
@@ -269,8 +269,8 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "ニ ― 根がらみ貫",
-      "error_span": "ニ ― 根がらみ貫",
+      "judgement_span": "根がらみ貫",
+      "error_span": "根がらみ貫",
       "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
@@ -281,7 +281,7 @@
       "verdict": "incorrect",
       "judgement_span": "ホ ― 束石",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-16"
       ]
@@ -330,6 +330,32 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "床板の重さを地面まで伝える順序",
+      "caption": "ニは縦に立つ床束。根がらみ貫は横材",
+      "rows": [
+        [
+          "床板の直下",
+          "根太（イ）"
+        ],
+        [
+          "根太の下",
+          "大引（ロ）"
+        ],
+        [
+          "大引の下",
+          "床束（ニ）"
+        ],
+        [
+          "床束の足元",
+          "束石（ホ）"
+        ]
+      ],
+      "after_segment": "reason-12"
     }
   ]
 }

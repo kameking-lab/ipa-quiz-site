@@ -128,7 +128,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。長屋建て住宅は、屋内の共用廊下を通って各住戸に入ることにより、居住者同士の交流を促しやすい。",
+      "say": "正解は4番。長屋では、共用廊下を通らず、それぞれの住戸に外から直接入ります。",
       "transform_codes": [
         "label"
       ],
@@ -138,7 +138,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "長屋は各住戸が屋外から直接出入りする形式。屋内共用廊下を介するという4は共同住宅との混同。",
+      "say": "4番は長屋で屋内共用廊下を通るとします。長屋では出入口が住戸ごとにあり、外からそれぞれの玄関へ直接入ります。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。リビングアクセス型は共用廊下側に居間等を置き、生活の表情が外部に現れやすい構成である。",
+      "say": "1番のリビングアクセスでは、共用廊下側に居間などが面します。居住者の気配が共用部分に伝わりやすい配置です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -161,7 +161,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。階段室型は共用廊下が住戸の長辺を塞ぎにくく、低、中層で各住戸の通風、採光を得やすい。",
+      "say": "2番の階段室型は、いくつかの住戸ごとに階段で上がります。長い片廊下が要らず、住戸の両面に窓を取りやすくなります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -173,7 +173,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。メゾネットは住戸内が2層以上で構成され、廊下のない階では通風やプライバシーを確保しやすい。",
+      "say": "3番のメゾネットは住戸の中に上下階があります。共用廊下のない階を作れるため、風や視線を調整しやすくなります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -185,7 +185,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。コモンアクセスは共用庭等を経由することで日常の接点を作り、居住者同士の交流を促す。",
+      "say": "5番のコモンアクセスは、外の共用庭を通って各戸に入る計画です。行き帰りなどに顔を合わせる機会ができます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -197,7 +197,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "長屋は各住戸が屋外から直接出入りする形式。",
+      "say": "住戸への行き方を見ると、長屋と共用廊下のある集合住宅を区別できます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -238,8 +238,8 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "長屋建て住宅は、屋内の共用廊下を通って各住戸に入ることにより、居住者同士の交流を促しやすい。",
-      "error_span": "長屋建て住宅は、屋内の共用廊下を通って各住戸に入ることにより、居住者同士の交流を促しやすい。",
+      "judgement_span": "屋内の共用廊下を通って",
+      "error_span": "屋内の共用廊下を通って",
       "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
@@ -254,6 +254,24 @@
       "covered_by": [
         "reason-14"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "住戸への入り方で区別する",
+      "caption": "長屋でも外の共用庭を設けることはできる",
+      "rows": [
+        [
+          "長屋",
+          "各戸に屋外から直接入る"
+        ],
+        [
+          "共用廊下型の集合住宅",
+          "屋内などの共用廊下を通って各戸に入る"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

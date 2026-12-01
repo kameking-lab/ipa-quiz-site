@@ -152,7 +152,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。3.40メートルです。",
+      "say": "正解は4番。床の段差まで反映した天井の平均高さは、3.40メートルです。",
       "transform_codes": [
         "label"
       ],
@@ -162,7 +162,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "下段床を基準にすると勾配天井平均は、3プラス4、割る2イコール3.5メートル。幅2メートル、奥行5メートルの床は0.5メートル高いため、室容積は50かける3.5マイナス10かける0.5イコール170立方メートル。平均50分の170イコール3.40メートル。",
+      "say": "部屋は幅10メートル、奥行5メートルで、床面積は50平方メートルです。下の床から見て、天井の低い端は3、高い端は4です。傾きは一定なので平均は3.5です。床を全部低い方とみなす5番の値では、段差を落としています。高い床は幅2、奥行5で10平方メートルです。その分だけ高さが0.5減るので、容積は175から5を引いて170です。50で割り、4番の3.40です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -176,7 +176,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "下段床を基準にすると勾配天井平均は、3プラス4、割る2イコール3.5メートル。",
+      "say": "天井の高さが場所で違う部屋では、容積を床面積で割ると、全体を平均した高さを求められます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -188,8 +188,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "3.00m",
-      "error_span": "3.00m",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -198,8 +198,8 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "3.10m",
-      "error_span": "3.10m",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -208,8 +208,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "3.25m",
-      "error_span": "3.25m",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -228,8 +228,8 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "3.50m",
-      "error_span": "3.50m",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -308,6 +308,44 @@
     {
       "claim": "下段床を基準にすると勾配天井平均は(3+4)/2=3.5 m。幅2 m・奥行5 mの床は0.5 m高いため、室容積は50×3.5−10×0.5=170 m³。平均170/50=3.40 m。",
       "source": "https://laws.e-gov.go.jp/law/325CO0000000338_20251201_507CO0000000377"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "勾配天井と高い床を両方数える",
+      "caption": "50 m²全体で容積を平均する",
+      "rows": [
+        [
+          "低い床を基準にする",
+          "天井平均 (3 ＋ 4) ÷ 2 ＝ 3.5 m"
+        ],
+        [
+          "床段差で減る容積",
+          "(2 × 5) × 0.5 ＝ 5 m³"
+        ],
+        [
+          "部屋の容積",
+          "50 × 3.5 − 5 ＝ 170 m³"
+        ],
+        [
+          "平均天井高",
+          "170 ÷ 50 ＝ 3.40 m"
+        ]
+      ],
+      "pinned_numbers": [
+        "10 m",
+        "5 m",
+        "50 m²",
+        "3 m",
+        "4 m",
+        "2 m",
+        "0.5 m",
+        "170 m³",
+        "3.40 m"
+      ],
+      "progressive": true,
+      "after_segment": "reason-12"
     }
   ]
 }

@@ -130,7 +130,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。1日の最高気温と最低気温の差を日較差といい、内陸部で小さく、沿岸部では大きくなる傾向がある。",
+      "say": "正解は2番。一日の気温差は、一般に内陸部で大きく、沿岸部で小さくなります。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "日較差は内陸で大きく、海の温度緩和作用を受ける沿岸で小さい傾向がある。2は大小が逆。",
+      "say": "2番は日較差が内陸で小さく、沿岸で大きいとします。海が気温の上がり下がりを和らげる沿岸の方が、日較差は小さい傾向です。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -151,7 +151,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。風配図で最も出現頻度が高い風向の風を卓越風といい、敷地の通風計画等に利用する。",
+      "say": "1番の卓越風は、一定期間の風向を比べて最も多く観測された風向の風です。風配図で頻度が分かります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -163,7 +163,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。二つの気候要素を縦横軸にとり、月ごとの値を結んで年間の推移を表す図がクリモグラフである。",
+      "say": "3番のクリモグラフは、たとえば各月の気温と降水量を2つの軸に取り、1年の気候の変化を表します。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -175,7 +175,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。都市の高温化には局地的なヒートアイランドと、地球規模の温暖化の両方が重なって作用する。",
+      "say": "4番の都市の高温化には、地球全体の温暖化と、地面の舗装や人工排熱などで周辺より暑いヒートアイランドの両方が重なります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -187,7 +187,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。エルシーシーエム住宅は建設、運用、廃棄等のシーオーツー排出を含むライフサイクル全体の収支をマイナスとする住宅をいう。",
+      "say": "5番のLCCM住宅は、建設と使用、解体までに出る二酸化炭素を全体で数えます。省エネや発電で相殺し、差し引きでマイナスを目指します。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -201,7 +201,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "日較差は内陸で大きく、海の温度緩和作用を受ける沿岸で小さい傾向がある。",
+      "say": "海の水は温まりにくく冷めにくいため、海沿いでは昼夜の気温の振れが抑えられます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -214,7 +214,7 @@
       "verdict": "incorrect",
       "judgement_span": "風配図において、最も出現頻度の高い風向の風を卓越風という。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
       ]
@@ -222,8 +222,8 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "1日の最高気温と最低気温の差を日較差といい、内陸部で小さく、沿岸部では大きくなる傾向がある。",
-      "error_span": "1日の最高気温と最低気温の差を日較差といい、内陸部で小さく、沿岸部では大きくなる傾向がある。",
+      "judgement_span": "内陸部で小さく、沿岸部では大きく",
+      "error_span": "内陸部で小さく、沿岸部では大きく",
       "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
@@ -275,6 +275,24 @@
       "literal": "CO₂",
       "meaning": "略語・用語の読み",
       "reading": "シーオーツー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "日較差は1日の最高気温と最低気温の差",
+      "caption": "海水は気温よりゆっくり温まり、ゆっくり冷める",
+      "rows": [
+        [
+          "内陸部",
+          "日較差が大きい傾向"
+        ],
+        [
+          "沿岸部",
+          "海の影響で日較差が小さい傾向"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

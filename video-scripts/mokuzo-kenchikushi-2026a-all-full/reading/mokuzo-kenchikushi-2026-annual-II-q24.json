@@ -128,7 +128,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。事務所です。",
+      "say": "正解は1番。一般の事務所は特定建築物ですが、特別特定建築物の区分には入りません。",
       "transform_codes": [
         "label"
       ],
@@ -138,7 +138,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一般の事務所は特定建築物だが、特別特定建築物の列挙に含まれない。理髪店、集会場、公衆便所、飲食店は含まれる。",
+      "say": "1番は一般の事務所です。特定建築物の区分には入りますが、誰でも利用する店舗などと同じ特別特定建築物の列挙にはありません。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。該当する。理髪店は所定のサービス店舗として、特別特定建築物の用途に含まれる。",
+      "say": "2番の理髪店は、客が訪れてサービスを利用する店です。特別特定建築物に含まれます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -161,7 +161,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。該当する。集会場は不特定多数の利用等が想定される用途として、特別特定建築物に含まれる。",
+      "say": "3番の集会場では、多くの人が会合などで利用します。特別特定建築物に含まれます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -173,7 +173,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。該当する。公衆便所は法令に列挙された用途で、特別特定建築物に該当する。",
+      "say": "4番の公衆便所は、広く一般の人が利用するため、特別特定建築物に挙げられています。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -185,7 +185,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。該当する。飲食店は特別特定建築物の用途に含まれる。義務対象となる規模の判断とは別の区分である。",
+      "say": "5番の飲食店も、不特定多数の客が利用するので、特別特定建築物に当たります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -197,7 +197,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "一般の事務所は特定建築物だが、特別特定建築物の列挙に含まれない。",
+      "say": "バリアフリー法では、不特定多数が利用する施設などを特別特定建築物として挙げています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -220,7 +220,7 @@
       "verdict": "incorrect",
       "judgement_span": "理髪店",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
       ]
@@ -240,7 +240,7 @@
       "verdict": "incorrect",
       "judgement_span": "公衆便所",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
       ]
@@ -264,6 +264,24 @@
     {
       "claim": "一般の事務所は特定建築物だが、特別特定建築物の列挙に含まれない。理髪店、集会場、公衆便所、飲食店は含まれる。",
       "source": "https://laws.e-gov.go.jp/law/418CO0000000379"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "バリアフリー法での施設区分の例",
+      "caption": "この設問は一般の事務所を扱う",
+      "rows": [
+        [
+          "特定建築物だが特別には当たらない例",
+          "一般の事務所"
+        ],
+        [
+          "特別特定建築物の例",
+          "理髪店、集会場、公衆便所、飲食店"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

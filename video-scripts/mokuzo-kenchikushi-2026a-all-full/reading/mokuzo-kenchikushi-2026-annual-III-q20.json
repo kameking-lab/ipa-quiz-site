@@ -130,7 +130,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。製材の日本農林規格における乙種構造材は、主として高い曲げ性能を必要とする部分に使用する目視等級区分構造用製材である。",
+      "say": "正解は1番。目で見て等級を決める木材では、高い曲げ性能を主に求めるのは甲種です。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "目視等級区分構造用製材の甲種は主に高い曲げ性能、乙種は主に圧縮性能を必要とする部分に用いる。1は甲乙の取り違え。",
+      "say": "1番は乙種を、主に高い曲げ性能が必要な所に使うとします。その説明は甲種です。乙種は主に圧縮の性能が必要な部分に使います。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -151,7 +151,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。木材は多孔質で熱を伝えにくく、普通コンクリートより熱伝導率が小さい。",
+      "say": "2番は木材の熱伝導率が普通コンクリートより小さいとします。木材の方が熱を通しにくい材料です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -163,7 +163,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。大断面集成材の炭化速度の一般的な目安は約0.6ミリメートル毎分で、燃えしろ等の検討に用いる。",
+      "say": "3番の大きな集成材は、表面から毎分0.6ミリ程度ずつ炭になると見込めます。炭になった層と中の木を分けて考えます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -177,7 +177,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。所定の並列材は荷重分散を期待できるため、適用条件に従って基準強度の割増しが認められる。",
+      "say": "4番の根太を並べて使う場合は、床を通じて荷重を分担できます。所定の条件で基準強度を割り増せます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -189,7 +189,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。未乾燥材は乾燥進行等の影響もあり、一般に乾燥材よりクリープ変形の増加が大きくなる。",
+      "say": "5番のクリープは重さを載せ続けたときの変形の増加です。水分の多い未乾燥材は、乾燥材より変形が増えやすくなります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -201,7 +201,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "目視等級区分構造用製材の甲種は主に高い曲げ性能、乙種は主に圧縮性能を必要とする部分に用いる。",
+      "say": "梁は曲げる力、柱は押す力を受けることが多いため、木材の区分でも使う目的を見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -212,8 +212,8 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "「製材の日本農林規格」における乙種構造材は、主として高い曲げ性能を必要とする部分に使用する目視等級区分構造用製材である。",
-      "error_span": "「製材の日本農林規格」における乙種構造材は、主として高い曲げ性能を必要とする部分に使用する目視等級区分構造用製材である。",
+      "judgement_span": "乙種構造材",
+      "error_span": "乙種構造材",
       "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
@@ -224,7 +224,7 @@
       "verdict": "incorrect",
       "judgement_span": "木材の熱伝導率は、普通コンクリートの熱伝導率に比べて小さい。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
       ]
@@ -276,6 +276,24 @@
     {
       "claim": "目視等級区分構造用製材の甲種は主に高い曲げ性能、乙種は主に圧縮性能を必要とする部分に用いる。1は甲乙の取り違え。",
       "source": "https://www.maff.go.jp/j/jas/jas_kikaku/pdf/kikaku_40.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "構造用製材の目視等級の用途",
+      "caption": "何の力への性能を主に求めるか",
+      "rows": [
+        [
+          "甲種構造材",
+          "高い曲げ性能が必要な部分"
+        ],
+        [
+          "乙種構造材",
+          "主に圧縮性能が必要な部分"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

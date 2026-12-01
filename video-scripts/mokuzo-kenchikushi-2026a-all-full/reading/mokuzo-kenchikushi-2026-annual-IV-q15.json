@@ -149,7 +149,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ロ、幅120ミリメートル、せい180ミリメートルです。",
+      "say": "正解は2番。右上の部材ロは、幅120ミリ、せい180ミリでは深さが足りません。",
       "transform_codes": [
         "label"
       ],
@@ -159,7 +159,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ロは図の柱の支持位置と接続する床梁の反力を考慮すると、120かける180ミリメートルではせいが不足する。部材の位置、支持スパン、負担荷重を併せて断面を判断する。",
+      "say": "2番は右上の外周の材ロを、幅120ミリ、せい180ミリとします。ロには2階の柱が載り、室内側からつながる床梁の反力も掛かります。1階の柱まで、これらの重さを梁が渡すため、180ミリでは不足です。1番の上辺のイと同じ断面でも、支え方と荷重が違います。中央のハや右下のニ、左下のホも、受ける梁や柱の位置に合わせた寸法で比べます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -173,7 +173,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "ロは図の柱の支持位置と接続する床梁の反力を考慮すると、120かける180ミリメートルではせいが不足する。",
+      "say": "床の伏図では、梁をどこで支えているかに加え、上の柱や横から来る梁の荷重も見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "イ ― 120×180",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -194,8 +194,8 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "ロ ― 120×180",
-      "error_span": "ロ ― 120×180",
+      "judgement_span": "120×180",
+      "error_span": "120×180",
       "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "ハ ― 120×270",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -216,7 +216,7 @@
       "verdict": "incorrect",
       "judgement_span": "ニ ― 120×330",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -226,7 +226,7 @@
       "verdict": "incorrect",
       "judgement_span": "ホ ― 120×270",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -260,6 +260,28 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "2階床伏図で梁ロの断面を判定",
+      "caption": "部材を幅だけで比べず、曲がりにくさを決めるせいを見る",
+      "rows": [
+        [
+          "上から掛かる荷重",
+          "2階柱の重さや、床梁が伝える力"
+        ],
+        [
+          "下の支持",
+          "1階の柱や通し柱まで力を運ぶ"
+        ],
+        [
+          "設問のロ",
+          "120 mm × 180 mmではせいが不足"
+        ]
+      ],
+      "after_segment": "reason-12"
     }
   ]
 }

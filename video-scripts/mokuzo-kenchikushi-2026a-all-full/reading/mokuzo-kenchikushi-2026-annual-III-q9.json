@@ -152,7 +152,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。2階用、シー、1階用、エフです。",
+      "say": "正解は5番。2階用はC、1階用はFです。どちらも各階の床から1.35メートルを超える部分です。",
       "transform_codes": [
         "label"
       ],
@@ -162,7 +162,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "風圧に対する壁量は、各階床面から1.35メートルを超える部分の屋根を含む見付面積で算定する。2階はシー、1階はエフ。",
+      "say": "2階用は2階の床から、1階用は1階の床から測ります。それぞれ1.35メートルより上の、屋根までの投影面積を数えます。2階用のAとBは床の直上を含み、Aには屋根も入りません。1階用のDとEも床の直上を含み、Dには屋根が入りません。2階のCと1階のFを組み合わせます。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -173,7 +173,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "風圧に対する壁量は、各階床面から1.35メートルを超える部分の屋根を含む見付面積で算定する。",
+      "say": "風が建物の側面を押すときは、外から見た面積を使います。各階の床を起点にする点が大切です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -185,8 +185,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "2階用：A、1階用：D",
-      "error_span": "2階用：A、1階用：D",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -195,8 +195,8 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "2階用：B、1階用：E",
-      "error_span": "2階用：B、1階用：E",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -205,8 +205,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "2階用：B、1階用：F",
-      "error_span": "2階用：B、1階用：F",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -215,8 +215,8 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "2階用：C、1階用：E",
-      "error_span": "2階用：C、1階用：E",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -291,6 +291,24 @@
     {
       "claim": "風圧に対する壁量は、各階床面から1.35 mを超える部分の屋根を含む見付面積で算定する。2階はC、1階はF。",
       "source": "https://laws.e-gov.go.jp/law/325CO0000000338_20251201_507CO0000000377"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "風を受ける見付面積の範囲",
+      "caption": "各階ごとの床面から測り、屋根も含める",
+      "rows": [
+        [
+          "2階の壁量用",
+          "C。2階床から1.35 mを超える範囲"
+        ],
+        [
+          "1階の壁量用",
+          "F。1階床から1.35 mを超える範囲"
+        ]
+      ],
+      "after_segment": "reason-12"
     }
   ]
 }

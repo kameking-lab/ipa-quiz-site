@@ -130,7 +130,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。方形屋根は、大棟から四方に葺きおろした屋根である。",
+      "say": "正解は5番。方形屋根は、横に伸びる棟を持たず、1つの頂点から四方へ下がります。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "方形屋根は一つの頂点から四方へ葺きおろす屋根。大棟を持つものは寄棟であり、5は形式を混同している。",
+      "say": "5番は方形屋根を大棟から四方へ葺くとします。四方へ下がる点は同じですが、頂部に長い大棟があるのは寄棟屋根です。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -151,7 +151,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。越屋根は切妻等の棟の一部を持ち上げた小屋根で、その下の採光、換気開口等を含めて呼ぶ。",
+      "say": "1番の越屋根は、屋根の頂部の一部を持ち上げて小さな屋根を付けます。その下の開口から光や風を取り入れられます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -163,7 +163,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。しころ屋根は上部を切妻又は寄棟とし、段差を付けて下部四方を緩勾配とする屋根形式。",
+      "say": "2番の錣屋根は、上の屋根と下の屋根に段差があります。下の部分は四方に広がり、勾配が緩くなります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -175,7 +175,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。マンサードは屋根面の途中で勾配を変え、上部を緩く、下部を急勾配にした屋根である。",
+      "say": "3番のマンサード屋根は、各面に折れ目があり、上は緩く、軒に近い下の方が急になります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -187,7 +187,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。差掛けは外壁に接して取り付く片流れ屋根で、下屋とも呼ばれる。",
+      "say": "4番の差掛け屋根は、外壁から片側へ傾けた屋根です。建物に沿う下屋などに使います。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -199,7 +199,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "方形屋根は一つの頂点から四方へ葺きおろす屋根。",
+      "say": "屋根の形は、一番上が点か線かと、途中で勾配が変わるかを見ると区別できます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -222,7 +222,7 @@
       "verdict": "incorrect",
       "judgement_span": "錣屋根は、上部を切妻又は寄棟とし、下部を四方に段差をつけて緩い勾配とした屋根である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
       ]
@@ -232,7 +232,7 @@
       "verdict": "incorrect",
       "judgement_span": "マンサード屋根は、屋根面が途中で折れ、上部が緩勾配、下部が急勾配の屋根である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
       ]
@@ -242,7 +242,7 @@
       "verdict": "incorrect",
       "judgement_span": "差掛け屋根は、建築物の外壁に接して設けられた片流れの屋根であり、下屋ともいう。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-14"
       ]
@@ -250,8 +250,8 @@
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "方形屋根は、大棟から四方に葺きおろした屋根である。",
-      "error_span": "方形屋根は、大棟から四方に葺きおろした屋根である。",
+      "judgement_span": "大棟から",
+      "error_span": "大棟から",
       "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
@@ -263,6 +263,24 @@
       "literal": "錣",
       "meaning": "原典のルビ",
       "reading": "しころ"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "屋根の頂部は線か点か",
+      "caption": "両方とも4方向へ屋根面が下がる",
+      "rows": [
+        [
+          "寄棟屋根",
+          "頂部に横に伸びる大棟がある"
+        ],
+        [
+          "方形屋根",
+          "頂部は1点で、長い大棟がない"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

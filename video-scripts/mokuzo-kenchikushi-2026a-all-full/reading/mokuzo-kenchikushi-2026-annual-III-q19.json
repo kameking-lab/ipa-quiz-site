@@ -136,7 +136,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。2階天井荷重天井板、次に、つり木、次に、つり木受、次に、野縁、次に、野縁受、次に、小屋梁。",
+      "say": "正解は3番。天井板の重さは野縁に伝わり、野縁受の後につり木へ伝わります。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "天井荷重は天井板、次に、野縁、次に、野縁受、次に、つり木、次に、つり木受、次に、小屋梁の順に伝わる。3は野縁類とつり木類の順序が逆。",
+      "say": "3番は天井板の次につり木を挙げています。板を直接支える細い木は野縁です。野縁から野縁受、つり木、つり木受を経て小屋梁です。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -157,7 +157,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。束立て1階床では床板、根太、大引、床束の順に荷重を伝え、べた基礎のスラブへ支持させる。",
+      "say": "1番の1階床では、床板を根太が受け、根太を大引が受けます。大引を下の鋼製床束で支え、基礎スラブに伝えます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -169,7 +169,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。梁床の2階床は床板から根太、床梁、胴差等を介して柱へ鉛直荷重を伝える。",
+      "say": "2番の2階の梁床では、床板の重さが根太、床梁、外側の胴差の順に伝わり、最後に柱へ流れます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -181,7 +181,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。折置組では野地板、垂木、もや、小屋束、小屋梁を経て、柱上に架かる小屋梁から柱へ荷重を伝える。",
+      "say": "4番の折置組では、屋根の野地板を垂木が支え、母屋と小屋束を経て、小屋梁から柱へ荷重が流れます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -193,7 +193,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。洋小屋では野地板、垂木、もやから合掌等へ伝え、小屋組と敷桁を経て柱へ支持させる。",
+      "say": "5番の洋小屋では、野地板から垂木、母屋、斜めの合掌へ進みます。陸梁と敷桁を経て、柱が受けます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -205,7 +205,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "天井荷重は天井板、次に、野縁、次に、野縁受、次に、つり木、次に、つり木受、次に、小屋梁の順に伝わる。",
+      "say": "力の流れは、材料を直接支える部材を1つずつたどると分かります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -228,7 +228,7 @@
       "verdict": "incorrect",
       "judgement_span": "2階床荷重(梁床)床板→根太→床梁→胴差→柱",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
       ]
@@ -236,8 +236,8 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "2階天井荷重天井板→吊木→吊木受→野縁→野縁受→小屋梁",
-      "error_span": "2階天井荷重天井板→吊木→吊木受→野縁→野縁受→小屋梁",
+      "judgement_span": "天井板→吊木",
+      "error_span": "天井板→吊木",
       "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
@@ -258,7 +258,7 @@
       "verdict": "incorrect",
       "judgement_span": "屋根荷重(洋小屋)野地板→垂木→母屋→合掌→陸梁→敷桁→柱",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-14"
       ]
@@ -284,6 +284,28 @@
       "literal": "陸",
       "meaning": "原典のルビ",
       "reading": "ろく"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "天井板から小屋梁へ伝わる重さ",
+      "caption": "天井板を直接受けるのは野縁",
+      "rows": [
+        [
+          "板のすぐ上",
+          "天井板から野縁、野縁受"
+        ],
+        [
+          "つり下げる部分",
+          "野縁受からつり木、つり木受"
+        ],
+        [
+          "骨組みへ",
+          "つり木受から小屋梁"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

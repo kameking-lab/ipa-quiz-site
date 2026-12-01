@@ -128,7 +128,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。汚水排水系統の排水ますに2本以上の排水管が流入する場合は、流れを円滑にするために、泥だまりを設ける。",
+      "say": "正解は2番。汚水用の排水ますでは、底に流れを案内する溝を作ります。",
       "transform_codes": [
         "label"
       ],
@@ -138,7 +138,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "汚水排水ますはインバートで流れを円滑にし、泥だまりを設けない。泥だまりは主に雨水ますで土砂を捕集するために設ける。",
+      "say": "2番は複数の汚水管が入るますに泥だまりを作るとします。流れを導くインバートという溝を底に設けます。泥だまりは主に雨水のますで土砂を取ります。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。さや管ヘッダはヘッダから器具まで原則継手のない管を通し、漏水リスクを抑えて交換も容易にする。",
+      "say": "1番のさや管ヘッダ工法は、水を分ける所から器具まで1本の管を通します。途中の継手を減らし、外側の管を残して入れ替えやすくします。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -161,7 +161,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。上水管と井水管を接続すると給水系統のクロスコネクションとなり、汚染防止上認められない。",
+      "say": "3番の上水配管と井戸水配管を直接つなぐと、水道に別の水が入るおそれのあるクロスコネクションになります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -173,7 +173,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。公共下水が合流式でも建物内部の雨水管を他の排水、通気管と兼用せず、逆流等を防ぐ。",
+      "say": "4番は公共の下水道が雨水と汚水の合流式の場合です。建物内の雨水は、ほかの排水管や通気管と分けます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -185,7 +185,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。排水立て管は最下部で必要となる管径と同一とし、上部でむやみに縮径しない。",
+      "say": "5番の自然流下式の排水立て管は、下の最大負荷を処理できる径を選び、上から下まで同じ径にします。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -197,7 +197,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "汚水排水ますはインバートで流れを円滑にし、泥だまりを設けない。",
+      "say": "汚水は溜めずに流す仕組みにします。雨水用のますでは、土砂を沈めるための場所を設けることがあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -218,8 +218,8 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "汚水排水系統の排水ますに2本以上の排水管が流入する場合は、流れを円滑にするために、泥だまりを設ける。",
-      "error_span": "汚水排水系統の排水ますに2本以上の排水管が流入する場合は、流れを円滑にするために、泥だまりを設ける。",
+      "judgement_span": "汚水排水系統の排水ますに",
+      "error_span": "汚水排水系統の排水ますに",
       "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
@@ -240,7 +240,7 @@
       "verdict": "incorrect",
       "judgement_span": "公共下水道が合流式であっても、建築物内の雨水排水管は、他の排水管や通気管と兼用してはならない。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
       ]
@@ -250,10 +250,28 @@
       "verdict": "incorrect",
       "judgement_span": "自然流下式の排水立て管の管径は、どの階においても、最下部の最も大きな排水負荷を負担する部分の管径と同一にしなければならない。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-14"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "排水ますの底の役割",
+      "caption": "どんな水を流すますかで形が変わる",
+      "rows": [
+        [
+          "汚水ます",
+          "インバートの溝で汚水を流す"
+        ],
+        [
+          "雨水ます",
+          "泥だまりに土砂を沈める"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

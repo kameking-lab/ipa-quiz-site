@@ -130,7 +130,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。内装の制限を受ける長屋の居室の壁及び天井の室内に面する部分の仕上げは、原則として、準不燃材料としなければならない。",
+      "say": "正解は3番。この長屋の制限対象の居室は、原則として難燃材料で仕上げます。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "長屋の制限対象居室の仕上げは原則難燃材料。常に準不燃材料を要するとした3が誤り。避難通路や火気室の準不燃とは区別する。",
+      "say": "3番は内装制限のある長屋の居室に準不燃材料を求めます。居室の壁や天井は、原則としてその区分より緩い難燃材料で満たします。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -151,7 +151,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。2階建て一戸建て住宅の最上階にある火気使用室は、所定の火気室の内装制限の例外に該当する。",
+      "say": "1番の木造2階建て住宅の2階は最上階です。住宅の火を使う部屋の内装制限は、この最上階には適用しません。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -163,7 +163,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。患者収容施設のない2階建て230平方メートルの診療所は、本問の規模、開口等の条件では内装制限の対象とならない。",
+      "say": "2番の診療所には入院するための施設がありません。この用途と規模では、設問にある他の条件も踏まえると内装制限を受けません。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -175,7 +175,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。制限対象居室から地上へ通じる主たる避難通路の壁、天井は、原則準不燃材料とする。",
+      "say": "4番の主な廊下や階段は、居室から地上への避難に使います。その壁と天井は原則として準不燃材料で仕上げます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -187,7 +187,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。制限対象の火気使用室の壁、天井は原則準不燃材料とし、通常の居室の難燃仕上げと区別する。",
+      "say": "5番の内装制限を受ける調理室の壁と天井は、火を使うので、準不燃材料で仕上げるのが原則です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -199,7 +199,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "長屋の制限対象居室の仕上げは原則難燃材料。",
+      "say": "人が過ごす居室と、避難に使う通路、火を使う部屋では、仕上げの燃えにくさの基準が異なります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -230,8 +230,8 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "内装の制限を受ける長屋の居室の壁及び天井の室内に面する部分の仕上げは、原則として、準不燃材料としなければならない。",
-      "error_span": "内装の制限を受ける長屋の居室の壁及び天井の室内に面する部分の仕上げは、原則として、準不燃材料としなければならない。",
+      "judgement_span": "準不燃材料",
+      "error_span": "準不燃材料",
       "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
@@ -242,7 +242,7 @@
       "verdict": "incorrect",
       "judgement_span": "内装の制限を受ける居室から地上に通ずる主たる廊下、階段その他の通路の壁及び天井の室内に面する部分の仕上げは、原則として、準不燃材料としなければならない。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
       ]
@@ -273,6 +273,28 @@
     {
       "claim": "長屋の制限対象居室の仕上げは原則難燃材料。常に準不燃材料を要するとした3が誤り。避難通路や火気室の準不燃とは区別する。",
       "source": "https://laws.e-gov.go.jp/law/325CO0000000338_20251201_507CO0000000377"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "内装制限で使う材料の区分",
+      "caption": "制限を受ける室や通路が対象",
+      "rows": [
+        [
+          "長屋の居室",
+          "原則、難燃材料"
+        ],
+        [
+          "避難経路となる主な廊下や階段",
+          "原則、準不燃材料"
+        ],
+        [
+          "内装制限を受ける調理室",
+          "原則、準不燃材料"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

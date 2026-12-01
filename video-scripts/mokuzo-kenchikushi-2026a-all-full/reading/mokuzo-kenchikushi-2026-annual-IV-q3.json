@@ -128,7 +128,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。軟弱な地盤を補強するために、捨てコンクリートを打設した。",
+      "say": "正解は5番。捨てコンクリートは作業面を整えるために打ちます。軟弱地盤の補強にはなりません。",
       "transform_codes": [
         "label"
       ],
@@ -138,7 +138,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "捨てコンクリートは墨出しや基礎施工の作業面等を確保するためのもの。軟弱地盤を補強する地盤改良としては扱えない。",
+      "say": "5番は軟弱地盤を強くするために捨てコンクリートを使います。捨てコンクリートは基礎の位置を線で示す作業などのために、平らな面をつくるものです。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。スクリューウエイト貫入試験は住宅等の地盤の硬軟を調査し、地耐力等を評価するために用いる。",
+      "say": "1番のスクリューウエイト貫入試験は、先端をねじ込むときの荷重などから、地盤の硬さや支える力を調べます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -161,7 +161,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ベンチマークは動かない位置へ固定し、工事中に損傷、移動しないよう周囲を養生する。",
+      "say": "2番のベンチマークは建物の高さの基準点です。動かない杭で作り、工事中に崩れないよう周りを守ります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -173,7 +173,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。割栗石の隙間へ切込み砂利等の目つぶしを入れ、十分に締め固めて地業を安定させる。",
+      "say": "3番の目つぶし砂利は、割栗石の隙間を埋める材料です。細かな粒を含む切込み砂利を使用できます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -185,7 +185,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。割栗石は一層小端立てに敷き詰め、隙間を詰めて締め固めるのが基本的な施工方法。",
+      "say": "4番の割栗石は、尖った側などを下に立てて安定させ、1層敷き詰めます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -197,7 +197,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "捨てコンクリートは墨出しや基礎施工の作業面等を確保するためのもの。",
+      "say": "基礎を施工しやすくする作業と、地盤が建物を支える力を増す工事を分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -220,7 +220,7 @@
       "verdict": "incorrect",
       "judgement_span": "ベンチマークは、コンクリート杭を用いて移動しないように設置し、その周囲を養生した。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
       ]
@@ -230,7 +230,7 @@
       "verdict": "incorrect",
       "judgement_span": "割栗地業の目つぶし砂利として、切込み砂利を使用した。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
       ]
@@ -240,7 +240,7 @@
       "verdict": "incorrect",
       "judgement_span": "割栗石は、一層小端立てとし、隙間のないように敷き詰めた。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-14"
       ]
@@ -248,12 +248,30 @@
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "軟弱な地盤を補強するために、捨てコンクリートを打設した。",
-      "error_span": "軟弱な地盤を補強するために、捨てコンクリートを打設した。",
+      "judgement_span": "軟弱な地盤を補強するために",
+      "error_span": "軟弱な地盤を補強するために",
       "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "基礎の下で行う対策の目的",
+      "caption": "平らに仕上げることと地面を強くすることを区別",
+      "rows": [
+        [
+          "捨てコンクリート",
+          "位置を示す線を引くなど、施工する面を整える"
+        ],
+        [
+          "地盤の補強",
+          "建物を支える力や沈みにくさを改善する"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

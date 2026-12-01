@@ -134,7 +134,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。床梁の間隔が1.82メートルであったので、根太床とし、断面寸法45ミリメートルかける60ミリメートルの根太を間隔455ミリメートルに配置した。",
+      "say": "正解は3番。根太を支える梁の間隔が1.82メートルある場合、45ミリ掛ける60ミリの根太では小さ過ぎます。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "床梁間隔1.82メートルに対して45かける60ミリメートルの根太は小さすぎる。根太の支点間距離に応じた十分なせいを持つ断面を用いる。",
+      "say": "3番は梁と梁が1.82メートル離れているのに、根太を45ミリ掛ける60ミリとします。梁の間を渡す根太として、たわみを抑える高さが不足します。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -155,7 +155,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。梁せい240ミリメートルとし火打梁の負担面積を2.5平方メートル以下に抑える配置は、所定の床水平剛性を確保する仕様。",
+      "say": "1番の火打梁は床の角などに斜めに入れて、横の力で床の形がゆがむのを防ぎます。1本で負担する面積も小さくしています。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -167,7 +167,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。厚15ミリメートルの構造用合板は所定のエヌ50釘と釘間隔で床組へ固定する仕様として用いられる。",
+      "say": "2番の厚さ15ミリの構造用合板は、N50釘で根太や梁に所定の間隔で留めると、床を一体として働かせられます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -179,7 +179,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。床梁両端の仕口を羽子板ボルトで補強し、横架材相互の引張力の伝達や外れ防止を確保する。",
+      "say": "4番の羽子板ボルトは、床梁の端と受ける横材との接合に使い、力が加わったときに外れにくくします。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -191,7 +191,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。所定の根太落込みと303ミリメートル間隔、構造用パネルの等級、留付け仕様を組み合わせて床水平剛性を確保できる。",
+      "say": "5番は根太を303ミリの間隔で梁に落とし込み、構造用パネルを所定の方法で留めます。床の平面が変形しにくくなる方法です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -203,7 +203,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "床梁間隔1.82メートルに対して45かける60ミリメートルの根太は小さすぎる。",
+      "say": "床板を支える根太は、下の梁と梁の間が広いほど、下向きにたわまない断面を選びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -234,8 +234,8 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "床梁の間隔が1.82mであったので、根太床とし、断面寸法45mm×60mmの根太を間隔455mmに配置した。",
-      "error_span": "床梁の間隔が1.82mであったので、根太床とし、断面寸法45mm×60mmの根太を間隔455mmに配置した。",
+      "judgement_span": "45mm×60mm",
+      "error_span": "45mm×60mm",
       "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
@@ -297,6 +297,24 @@
     {
       "claim": "床梁間隔1.82 mに対して45×60 mmの根太は小さすぎる。根太の支点間距離に応じた十分なせいを持つ断面を用いる。",
       "source": "https://jpma.jp/data/kouzou-3/kouzou-3-1_pr.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "根太が渡る距離と断面寸法",
+      "caption": "根太同士の間隔と、根太を支える梁の間隔は別",
+      "rows": [
+        [
+          "床梁の間隔",
+          "1.82 m。根太が渡る距離"
+        ],
+        [
+          "根太の断面",
+          "45 mm × 60 mmでは高さが不足"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

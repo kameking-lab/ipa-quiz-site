@@ -152,7 +152,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ディーです。",
+      "say": "正解は4番。上下の壁の端が同じ位置にある、1階の柱Dです。",
       "transform_codes": [
         "label"
       ],
@@ -162,7 +162,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "上階耐力壁の引抜き成分は下階へ伝わり、下階自身の耐力壁の引抜き成分と重なる。上下で端部がそろう左端の1階柱ディーが最大となる。",
+      "say": "4番のDは左端の1階柱です。2階の左壁のAと同じ位置にあり、上の壁の引抜きが下へ伝わって、1階の壁の引抜きと重なります。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -173,7 +173,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。不正解。エーは上階左端の柱で上階分の引抜きは生じるが、下階の壁による引抜き成分を加える柱ディーほど大きくない。",
+      "say": "1番のAは2階左の壁の左端です。2階の壁で生じる引抜きを受けますが、1階の壁の分まで重なる位置ではありません。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -185,7 +185,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。不正解。ビーは上階左側壁の反対側端部であり、両方向の力を比較しても、上下の引抜きが累積する1階ディーが支配する。",
+      "say": "2番のBは2階左の壁の右端です。反対向きの水平力で浮くことはありますが、Dのように1階と2階の端が重なる柱脚ではありません。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -197,7 +197,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。不正解。シーは上階右側の端部柱。上下の耐力壁配置による引抜き力の伝達を含めると、1階左端ディーが最大となる。",
+      "say": "3番のCは2階右の壁の右端です。1階右の壁はさらに右に続き、その端はEにあります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -209,7 +209,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。不正解。イーは1階右端だが、上階右端と水平位置が異なる配置。上下の壁端がそろって累積する左端ディーがより大きい。",
+      "say": "5番のEは1階の右壁の右端です。上階の右端Cよりも外にあり、Dのように壁の端が上下でそろいません。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -221,7 +221,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "上階耐力壁の引抜き成分は下階へ伝わり、下階自身の耐力壁の引抜き成分と重なる。",
+      "say": "壁が横に押されると片側の端が浮こうとします。上下階の壁端がそろうと、引抜きが下の柱に重なります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -233,7 +233,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "A",
-      "error_span": "A",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
@@ -243,7 +243,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "B",
-      "error_span": "B",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-14"
@@ -253,7 +253,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "C",
-      "error_span": "C",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-15"
@@ -273,7 +273,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "E",
-      "error_span": "E",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-16"
@@ -318,6 +318,24 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "上下の壁の端と柱脚の引抜き",
+      "caption": "灰色の耐力壁はすべて壁倍率2.5",
+      "rows": [
+        [
+          "左側のAとD",
+          "壁端がそろい、2階の引抜きが1階Dに重なる"
+        ],
+        [
+          "右側のCとE",
+          "上下の壁の端の位置がずれている"
+        ]
+      ],
+      "after_segment": "reason-12"
     }
   ]
 }

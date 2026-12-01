@@ -128,7 +128,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。室内の床仕上げに用いる縁甲板は、木裏を上にして使用した。",
+      "say": "正解は5番。室内の板張りの床では、原則として樹皮側の木表を上にします。",
       "transform_codes": [
         "label"
       ],
@@ -138,7 +138,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "縁甲板等の床仕上げは一般に木表を上にして用いる。木裏を上にする5が不適当。",
+      "say": "5番では、床の仕上げの縁甲板を木裏が上になるように使っています。人が歩く表には、一般に木表を向けます。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。梁は背を上にして使用するのが一般的で、材の曲がりや荷重による変形等を考慮する。",
+      "say": "1番の梁は背を上にします。上にふくらみを向けると、荷重で下にたわむ方向と打ち消し合います。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -161,7 +161,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。大引は腹を上にして用いるのが一般的な使い方で、床組としての納まりと変形を考慮する。",
+      "say": "2番の大引は床を支える横材です。一般的な使い方では、反りの内側の腹を上にします。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -173,7 +173,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。鴨居は木裏を上にして用い、反りの方向等が建具の動きへ不利に作用しないよう計画する。",
+      "say": "3番の鴨居は戸の上に通る横材です。木裏を上にすることで、戸に面する下側に木表が向きます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -185,7 +185,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。敷居は一般に木表を上として用い、表面の品質や乾燥変形等を考慮する。",
+      "say": "4番の敷居は戸の足元の横材です。上から戸を受ける側に樹皮に近い木表を向けます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -197,7 +197,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "縁甲板等の床仕上げは一般に木表を上にして用いる。",
+      "say": "木の自然な反りと、木表と木裏の違いを見て、部材ごとに使う面を選びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -210,7 +210,7 @@
       "verdict": "incorrect",
       "judgement_span": "梁は、背を上にして使用した。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
       ]
@@ -248,12 +248,34 @@
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "室内の床仕上げに用いる縁甲板は、木裏を上にして使用した。",
-      "error_span": "室内の床仕上げに用いる縁甲板は、木裏を上にして使用した。",
+      "judgement_span": "木裏を上",
+      "error_span": "木裏を上",
       "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "木表と木裏をどちらへ向けるか",
+      "caption": "木表は樹皮に近い面、木裏は芯に近い面",
+      "rows": [
+        [
+          "床の縁甲板",
+          "木表を上に向ける"
+        ],
+        [
+          "敷居",
+          "木表を上に向ける"
+        ],
+        [
+          "鴨居",
+          "木裏を上に向け、下に木表を見せる"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

@@ -132,7 +132,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。単管足場において、地盤面からの高さが3メートルの位置に設ける作業床の幅を、30センチメートルとした。",
+      "say": "正解は3番。高さ3メートルの通常の足場では、作業床の幅を原則40センチ以上にします。",
       "transform_codes": [
         "label"
       ],
@@ -142,7 +142,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "高さ2メートル以上の足場作業床は原則幅40センチメートル以上。高さ3メートルの単管足場で幅30センチメートルでは不足する。",
+      "say": "3番は高さ3メートルの単管足場の床を30センチとします。高さ2メートル以上では原則として幅40センチ以上が必要です。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -153,7 +153,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。施工者は仮設計画を作成し、現場の安全性、施工性を確認して計画書を保管する。",
+      "say": "1番の仮設工事計画書は、足場などをどのように設けるかを施工者が作成し、保管します。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -165,7 +165,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ブラケット一側足場の所定の建地間隔1.8メートル、積載荷重150キログラムという設定は許容範囲内である。",
+      "say": "2番の建地間隔1.8メートル、建地間の荷重を150キログラムまでとする設定は、示されたブラケット一側足場の標準範囲です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -177,7 +177,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。高さ10センチメートル以上の幅木は物体の落下防止に有効で、作業床両側に所定の落下防止措置を設ける。",
+      "say": "4番の作業床の両側の10センチの幅木は、工具などが足場から落ちるのを抑えます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -189,7 +189,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。くさび緊結式足場の所定の壁つなぎ間隔は垂直5メートル以下、水平5.5メートル以下であり、記述は範囲内。",
+      "say": "5番のくさび緊結式足場の壁つなぎは、上下5メートル、横5.5メートルです。建物につないで足場の揺れや倒れを抑えます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -201,7 +201,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "高さ2メートル以上の足場作業床は原則幅40センチメートル以上。",
+      "say": "足を置く床が狭いと、作業中に体勢を変えたり人が動いたりするときに転落しやすくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -214,7 +214,7 @@
       "verdict": "incorrect",
       "judgement_span": "仮設工事計画書は、施工者が作成して保管した。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
       ]
@@ -232,8 +232,8 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "単管足場において、地盤面からの高さが3mの位置に設ける作業床の幅を、30cmとした。",
-      "error_span": "単管足場において、地盤面からの高さが3mの位置に設ける作業床の幅を、30cmとした。",
+      "judgement_span": "幅を、30cm",
+      "error_span": "幅を、30cm",
       "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
@@ -281,6 +281,24 @@
     {
       "claim": "高さ2 m以上の足場作業床は原則幅40 cm以上。高さ3 mの単管足場で幅30 cmでは不足する。",
       "source": "https://www.mhlw.go.jp/web/t_doc?dataId=74003000&dataType=0&pageNo=10"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "足場の作業床に必要な幅",
+      "caption": "高さ2 m以上の通常の足場が対象",
+      "rows": [
+        [
+          "設問",
+          "高さ3 mで幅30 cm"
+        ],
+        [
+          "原則",
+          "幅40 cm以上"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

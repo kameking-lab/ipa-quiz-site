@@ -154,7 +154,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。183.6平方メートルです。",
+      "say": "正解は3番。川に接する道路の後退と、角地の緩和を反映すると183.6平方メートルです。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "川に接する2項道路は川と反対の敷地側へ4メートルを確保するため、敷地の幅14メートルから2メートル後退し12メートルとなる。角地加算により上部10分の7、下部10分の9。12かける9かける0.7プラス12かける10かける0.9イコール183.6平方メートル。",
+      "say": "敷地の幅は14メートルです。西の幅2メートルの道路の反対側は川です。川側の端から4メートルを道路と扱うので、敷地側に2メートル下がり、有効な幅は12です。北側の奥行は9、指定建蔽率は60パーセントです。南側は奥行10、指定は80パーセントです。角地でそれぞれ10ポイント足し、70パーセントと90パーセントです。北75.6と南108を足して183.6です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -178,7 +178,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "川に接する2項道路は川と反対の敷地側へ4メートルを確保するため、敷地の幅14メートルから2メートル後退し12メートルとなる。",
+      "say": "川が狭い道路の向こうにあるときは、道路の中心から両側に下がる場合と、後退する場所が違います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -190,8 +190,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "160.8m²",
-      "error_span": "160.8m²",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -200,8 +200,8 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "171.0m²",
-      "error_span": "171.0m²",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -220,8 +220,8 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "198.9m²",
-      "error_span": "198.9m²",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -230,8 +230,8 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "214.2m²",
-      "error_span": "214.2m²",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -300,6 +300,44 @@
     {
       "claim": "川に接する2項道路は川と反対の敷地側へ4 mを確保するため、敷地の幅14 mから2 m後退し12 mとなる。角地加算により上部7/10、下部9/10。12×9×0.7+12×10×0.9=183.6 m²。",
       "source": "https://laws.e-gov.go.jp/law/325CO0000000338_20251201_507CO0000000377"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "川沿いの道路後退と建蔽率",
+      "caption": "角地指定により両区域で10ポイント加える",
+      "rows": [
+        [
+          "敷地の有効幅",
+          "14 − (4 − 2) ＝ 12 m"
+        ],
+        [
+          "北側",
+          "12 × 9 × 0.7 ＝ 75.6 m²"
+        ],
+        [
+          "南側",
+          "12 × 10 × 0.9 ＝ 108 m²"
+        ],
+        [
+          "建築面積の上限",
+          "75.6 ＋ 108 ＝ 183.6 m²"
+        ]
+      ],
+      "pinned_numbers": [
+        "14 m",
+        "2 m",
+        "4 m",
+        "12 m",
+        "9 m",
+        "10 m",
+        "70%",
+        "90%",
+        "183.6 m²"
+      ],
+      "progressive": true,
+      "after_segment": "reason-12"
     }
   ]
 }

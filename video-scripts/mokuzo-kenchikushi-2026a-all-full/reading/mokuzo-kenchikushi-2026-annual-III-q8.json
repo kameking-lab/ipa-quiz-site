@@ -154,7 +154,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。シーはビーより大きい、かつ、ビーはエーより大きい。",
+      "say": "正解は5番。せん断に最も強いのは欠込みのないCで、次がB、最後がAです。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "欠込みなしシーが最大。下端に欠込みのあるエーは応力集中等の影響が大きく、同じ残りせい27センチメートルでも上端欠込みビーより不利。シーはビーより大きいより大きい、左の値がエー。",
+      "say": "5番のCは高さ30センチで欠込みがありません。AとBはどちらも27センチですが、Aは支点側で下の繊維を切っています。角から割れが進みやすく、上側を欠いたBより不利です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -178,7 +178,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。不正解。欠込みのあるエー、ビーは無欠込みシーよりせん断に不利。下端欠込みエーと上端欠込みビーも同等にはならない。",
+      "say": "1番はAとBが同じで、Cが一番弱いとします。Cには欠込みがなく、欠いたAとBに比べて断面が大きく保たれます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -190,7 +190,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。不正解。ビーはエーより有利だが、欠込みのないシーが最も強い。ビーはエーより大きいより大きい、左の値がシーという順位ではない。",
+      "say": "2番はBが最も強く、Cが弱いとします。Bには上側の欠込みがあるので、欠いていないCより弱くなります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -202,7 +202,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。不正解。エーが最小なのは正しいが、上端を欠き込んだビーより、せい30センチメートルの無欠込みシーのほうが強い。",
+      "say": "3番は下側を欠いたAが最低と見る点は合っています。上側を欠いたBも、欠きのないCには及びません。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -214,7 +214,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。不正解。下端欠込みエーは無欠込みシーと同等ではなく、上端欠込みビーよりも不利となる。",
+      "say": "4番はCとAを同じ強さとします。Aの支える側に欠込みがあり、その角に力が集中するので、Cと同じにはなりません。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -226,7 +226,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "下端に欠込みのあるエーは応力集中等の影響が大きく、同じ残りせい27センチメートルでも上端欠込みビーより不利。",
+      "say": "梁の端では残った高さだけでなく、上側を欠いたか、下から支える側を欠いたかも重要です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -238,7 +238,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "A=B>C",
-      "error_span": "A=B>C",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
@@ -248,7 +248,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "B>A>C",
-      "error_span": "B>A>C",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-14"
@@ -258,7 +258,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "B>C>A",
-      "error_span": "B>C>A",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-15"
@@ -268,7 +268,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "C=A>B",
-      "error_span": "C=A>B",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-16"
@@ -333,6 +333,28 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "梁端の欠込みとせん断強さ",
+      "caption": "どの梁も材質と幅は同じ",
+      "rows": [
+        [
+          "C 欠込みなし",
+          "高さ30 cmで最も強い"
+        ],
+        [
+          "B 上側を欠く",
+          "残り27 cmでCより弱い"
+        ],
+        [
+          "A 下側を欠く",
+          "残り27 cmで、支点側に力が集中する"
+        ]
+      ],
+      "after_segment": "reason-12"
     }
   ]
 }

@@ -154,7 +154,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。414平方メートルです。",
+      "say": "正解は1番。容積率を計算すると、この診療所の延べ面積の上限は414平方メートルです。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "2項道路の敷地側後退1メートルにより幅は9メートル。前面道路は広い側6メートルを用い、準住居は6かける0.4イコール2.4と指定2.0の小さい2.0、近隣商業は6かける0.6イコール3.6と指定4.0の小さい3.6。9かける5かける2プラス9かける10かける3.6イコール414平方メートル。",
+      "say": "西の道路は幅2メートルなので、中心から2メートルとるため敷地側を1メートル後退します。敷地の幅は10から9になります。広い方の前面道路は6メートルです。北の準住居地域は、指定の200パーセントと、6に0.4を掛けた240パーセントのうち低い方です。南の近隣商業地域は指定400パーセントと、6に0.6を掛けた360パーセントのうち低い方です。9に北の奥行5と容積率2を掛けた90に、南の9掛ける10掛ける3.6で求めた324を足し、414です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -178,7 +178,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "2項道路の敷地側後退1メートルにより幅は9メートル。",
+      "say": "道路が狭い場合は、道路幅から求める容積率と指定容積率を比べます。低い方を地域ごとに使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -200,8 +200,8 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "450m²",
-      "error_span": "450m²",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -210,8 +210,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "460m²",
-      "error_span": "460m²",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -220,8 +220,8 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "480m²",
-      "error_span": "480m²",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -230,8 +230,8 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "500m²",
-      "error_span": "500m²",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -290,6 +290,45 @@
     {
       "claim": "2項道路の敷地側後退1 mにより幅は9 m。前面道路は広い側6 mを用い、準住居は6×0.4=2.4と指定2.0の小さい2.0、近隣商業は6×0.6=3.6と指定4.0の小さい3.6。9×5×2+9×10×3.6=414 m²。",
       "source": "https://laws.e-gov.go.jp/law/325CO0000000338_20251201_507CO0000000377"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "2つの用途地域の容積率を別々に適用",
+      "caption": "指定容積率と道路幅による上限の小さい方を採用",
+      "rows": [
+        [
+          "敷地の有効な幅",
+          "10 − 1 ＝ 9 m"
+        ],
+        [
+          "北側の準住居",
+          "9 × 5 × min(2.0, 6 × 0.4) ＝ 90 m²"
+        ],
+        [
+          "南側の近隣商業",
+          "9 × 10 × min(4.0, 6 × 0.6) ＝ 324 m²"
+        ],
+        [
+          "延べ面積の上限",
+          "90 ＋ 324 ＝ 414 m²"
+        ]
+      ],
+      "pinned_numbers": [
+        "10 m",
+        "1 m",
+        "9 m",
+        "6 m",
+        "5 m",
+        "2.0",
+        "4.0",
+        "0.4",
+        "0.6",
+        "414 m²"
+      ],
+      "progressive": true,
+      "after_segment": "reason-12"
     }
   ]
 }

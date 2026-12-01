@@ -128,7 +128,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。地震時の建築物の揺れは、一般に、地上部分より地下部分のほうが大きい。",
+      "say": "正解は2番。地震時には、一般に地下より地上の方が大きく揺れます。",
       "transform_codes": [
         "label"
       ],
@@ -138,7 +138,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "地震時の揺れは一般に地下より地上部分で大きくなる。高さによる応答増幅を考慮する必要がある。",
+      "say": "2番は地下部分の方が大きく揺れるとします。地下部は周りを地盤に拘束されます。地上部では建物が曲がって動き、揺れが大きくなるのが一般的です。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。地震及び風による水平力は、構造設計では短期に生じる荷重、外力として扱う。",
+      "say": "1番の地震や風による横の力は、常に加わる重さとは違います。構造計算では短期の力として検討します。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -161,7 +161,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。木造建物の設計用一次固有周期の略算では、通常高さエイチに0.03を乗じたティーイコール0.03時間を用いる。",
+      "say": "3番の設計で用いる木造の一次固有周期は、高さに0.03を掛けた値で求めます。建物全体が左右へ1往復する時間の目安です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -175,7 +175,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。風圧力は地域の基準風速に加え、建物高さ、地表面粗度、建物形状等を反映して算定する。",
+      "say": "4番の風圧は建物の形や高さで変わります。建設する地域の強い風の条件も考慮します。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -187,7 +187,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。水平力への安全性は張り間、桁行の両方向をそれぞれ検討し、一方向だけで済ませない。",
+      "say": "5番の地震による横の力は、建物の幅に沿う張り間方向と、長さに沿う桁行方向について調べます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -199,7 +199,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "地震時の揺れは一般に地下より地上部分で大きくなる。",
+      "say": "地盤の動きが基礎から建物へ伝わると、建物の高さや変形のしやすさによって揺れが変わります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -212,7 +212,7 @@
       "verdict": "incorrect",
       "judgement_span": "地震力及び風による水平力は、建築物に対して、短期に生ずる力として考える。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
       ]
@@ -220,8 +220,8 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "地震時の建築物の揺れは、一般に、地上部分より地下部分のほうが大きい。",
-      "error_span": "地震時の建築物の揺れは、一般に、地上部分より地下部分のほうが大きい。",
+      "judgement_span": "地下部分のほうが大きい",
+      "error_span": "地下部分のほうが大きい",
       "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
@@ -284,6 +284,24 @@
     {
       "claim": "地震時の揺れは一般に地下より地上部分で大きくなる。高さによる応答増幅を考慮する必要がある。",
       "source": "https://laws.e-gov.go.jp/law/325CO0000000338_20251201_507CO0000000377"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "地震の揺れと建物の位置",
+      "caption": "地下と地上で周囲からの拘束が異なる",
+      "rows": [
+        [
+          "地下",
+          "周囲が地盤で囲まれている"
+        ],
+        [
+          "地上",
+          "横へ変形でき、揺れが増幅しやすい"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

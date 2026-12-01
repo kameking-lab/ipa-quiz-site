@@ -156,7 +156,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エーはビーより大きい、かつ、ビーはシーより大きい。",
+      "say": "正解は2番。実際に掛かる荷重に対する余裕は、A、B、Cの順に小さくなります。",
       "transform_codes": [
         "label"
       ],
@@ -166,7 +166,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "長さ、材料、支持が同じなので座屈荷重は最小アイに比例。アイ比は1対1.5対2、作用荷重は1対2、3なので余裕比は1対0.75、3分の2。座屈しにくさはエーはビーより大きいより大きい、左の値がシー。",
+      "say": "2番の順を求めます。柱は全て長さ3メートルです。断面の短い辺は全て12センチで、もう一辺は12、18、24センチです。弱い軸では短い辺の3乗が共通で、座屈荷重の比は1対1.5対2です。実際の荷重は1対2対3です。割ると1、0.75、約0.67になり、余裕はAが最大で、B、Cの順に小さくなります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -180,7 +180,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。不正解。荷重は同じではない。ビーの座屈荷重はエーの1.5倍でも作用荷重は2倍、シーは座屈荷重2倍に対して荷重3倍。",
+      "say": "1番はAが最も余裕があり、BとCが同じとします。Bの余裕は約0.75で、Cの約0.67より大きくなります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -192,7 +192,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。不正解。ビー、シーは断面が大きいが作用荷重の増加がより大きい。座屈への余裕はエーが最大でビーとシーも同じではない。",
+      "say": "3番はBとCが同じでAより余裕があるとします。BもCも座屈荷重は大きいですが、実際に掛かる荷重はそれ以上の割合で増えます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -204,7 +204,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。不正解。断面二次モーメントの大小だけならシーはビーより大きいより大きい、左の値がエーだが、作用荷重ピー、2ピー、3ピーも比較する必要がある。",
+      "say": "4番はCの余裕が最大とします。Cの座屈荷重はAの2倍でも、実際の荷重は3倍なので、余裕はAを下回ります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -216,7 +216,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。不正解。シーはエーの2倍の最小アイを持つが荷重は3倍なので、エーより座屈余裕が小さい。正しくはエーはビーより大きいより大きい、左の値がシー。",
+      "say": "5番はCが一番余裕があり、次がAとします。Cは荷重3に対し座屈荷重の比が2なので、Aより余裕が小さくなります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -228,7 +228,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "長さ、材料、支持が同じなので座屈荷重は最小アイに比例。",
+      "say": "長さと支持が同じ柱では、曲がりやすい向きの断面二次モーメントと、掛かる荷重の比を比べます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -240,7 +240,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "A>B=C",
-      "error_span": "A>B=C",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
@@ -260,7 +260,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "B=C>A",
-      "error_span": "B=C>A",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-14"
@@ -270,7 +270,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "C>B>A",
-      "error_span": "C>B>A",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-15"
@@ -280,7 +280,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "C>A>B",
-      "error_span": "C>A>B",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-16"
@@ -365,6 +365,45 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "座屈荷重を実際に掛かる荷重で割る",
+      "caption": "長さ、材質、支持条件が共通なので比で比較する",
+      "rows": [
+        [
+          "柱A",
+          "1 ÷ 1 ＝ 1.00"
+        ],
+        [
+          "柱B",
+          "1.5 ÷ 2 ＝ 0.75"
+        ],
+        [
+          "柱C",
+          "2 ÷ 3 ≒ 0.67"
+        ],
+        [
+          "余裕が大きい順",
+          "A、B、C"
+        ]
+      ],
+      "pinned_numbers": [
+        "3 m",
+        "12 cm",
+        "18 cm",
+        "24 cm",
+        "P",
+        "2P",
+        "3P",
+        "1.00",
+        "0.75",
+        "0.67"
+      ],
+      "progressive": true,
+      "after_segment": "reason-12"
     }
   ]
 }

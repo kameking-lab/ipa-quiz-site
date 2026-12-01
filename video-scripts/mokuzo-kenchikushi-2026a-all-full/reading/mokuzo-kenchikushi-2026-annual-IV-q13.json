@@ -159,7 +159,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。ハ、小中勾です。",
+      "say": "正解は3番。ハの水平な線は、小中勾ではなく小殳です。",
       "transform_codes": [
         "label"
       ],
@@ -169,7 +169,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "図のハは小殳であり、小中勾ではない。斜辺上の長玄、短玄、鉛直の欠勾、直角をなす中勾を区別する。",
+      "say": "3番はハを小中勾とします。ハは中勾の先から水平に引いた線なので、小殳です。1番のイと2番のロは斜辺にあり、短いイが短玄、長いロが長玄です。4番のニは鉛直に下ろした欠勾です。5番のホは、直角の頂点から斜辺へ直角に引く中勾です。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -180,7 +180,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "図のハは小殳であり、小中勾ではない。",
+      "say": "規矩術では、直角三角形の辺と、その辺を分けたり投影したりする線に名前が付いています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,7 +193,7 @@
       "verdict": "incorrect",
       "judgement_span": "イ ― 短玄",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -203,7 +203,7 @@
       "verdict": "incorrect",
       "judgement_span": "ロ ― 長玄",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -211,8 +211,8 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "ハ ― 小中勾",
-      "error_span": "ハ ― 小中勾",
+      "judgement_span": "小中勾",
+      "error_span": "小中勾",
       "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
@@ -223,7 +223,7 @@
       "verdict": "incorrect",
       "judgement_span": "ニ ― 欠勾",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -233,7 +233,7 @@
       "verdict": "incorrect",
       "judgement_span": "ホ ― 中勾",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -293,6 +293,32 @@
     {
       "claim": "図のハは小殳であり、小中勾ではない。斜辺上の長玄・短玄、鉛直の欠勾、直角をなす中勾を区別する。",
       "source": "https://www.bansho.co.jp/kiku/kiku005.html"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "規矩基準勾配図で見る線の向き",
+      "caption": "斜めの線、水平線、鉛直線を区別",
+      "rows": [
+        [
+          "イ・ロ",
+          "斜辺の短玄と長玄"
+        ],
+        [
+          "ハ",
+          "水平の小殳"
+        ],
+        [
+          "ニ",
+          "鉛直の欠勾"
+        ],
+        [
+          "ホ",
+          "斜辺に直角な中勾"
+        ]
+      ],
+      "after_segment": "reason-12"
     }
   ]
 }
