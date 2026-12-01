@@ -23,7 +23,7 @@
     "answer_official_label": "イ"
   },
   "ask": {
-    "text": "問題4の解答欄6に当てはまる選択肢を一つ選べ。",
+    "text": "問題4の解答欄6に当てはまる選択肢を1つ選べ。",
     "direction": "correct",
     "selection": "one"
   },
@@ -116,7 +116,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、シーシー、という内容でした。写しの宛先を他の受信者にも見せるのはシーシー。写しを送り、その宛先は他の受信者にも見える。よってこの欄の正答になります。",
+      "say": "イは、シーシーでした。シーシーは、メールを同時に共有したい人を宛先に加える欄です。たとえば担当者に質問して、上司にも同じ内容を届けるときに使えます。他の受信者からも、その上司のアドレスが見えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -138,7 +138,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "よってこの欄の正答になります。",
+      "say": "メールの写しを送り、誰に共有したかも知らせたいときは、シーシーを使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,6 +209,27 @@
       "literal": "CC",
       "meaning": "英字または略語",
       "reading": "シーシー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "メールの宛先の見え方",
+      "rows": [
+        [
+          "To",
+          "主な宛先"
+        ],
+        [
+          "CC",
+          "写しを送り、その宛先は他の受信者にも見える"
+        ],
+        [
+          "BCC",
+          "写しを送り、その宛先は他の受信者に見せない"
+        ]
+      ]
     }
   ]
 }
