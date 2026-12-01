@@ -29,7 +29,7 @@
     "answer_official_label": "3"
   },
   "ask": {
-    "text": "管理図について、適当組み合わせを1つ選んでください。",
+    "text": "管理図の作成について、適当な記述を全て含む組合せはどれか。",
     "direction": "correct",
     "selection": "one"
   },
@@ -105,7 +105,7 @@
       "id": "ask-7",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "管理図について、適当組み合わせを1つ選んでください。",
+      "say": "管理図の作成について、適当な記述を全て含む組合せはどれか。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -125,7 +125,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、番号1番号3番号4という内容でした。",
+      "say": "3番は、各組の平均を出す記述1、組ごとに点を打つ記述3、管理線を求める記述4の組合せでした。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "番号1の組平均、番号3の軸と組番号、番号4の中心線、管理限界は管理図の作成手順に合う。",
+      "say": "管理図は、測定値の変化を追うグラフです。組ごとの平均で中心のずれを、組ごとの範囲でばらつきを見ます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、番号1番号2という内容でした。",
+      "say": "1番は、各組の平均を出す記述1と、最大値と平均値の差を範囲とする記述2の組合せでした。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "適当でない。番号1は正しいが、番号2のRは最大値と平均値の差ではなく最大値と最小値の差です。",
+      "say": "範囲は、組の最大値から最小値を引いた幅です。平均値を引く記述2は範囲の求め方として誤っています。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -163,7 +163,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、番号3番号4という内容でした。",
+      "say": "2番は、組ごとに点を打つ記述3と、管理線を求める記述4の組合せでした。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -174,7 +174,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "適当でない。番号3番号4は正しいが、組ごとの平均値xの平均を求める番号1も必要です。",
+      "say": "記述3と4は適当です。各組の平均を出す記述1も、平均の管理図には必要です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -182,7 +182,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、番号2番号3番号4という内容でした。",
+      "say": "4番は、最大値と平均値の差を範囲とする記述2に、点と管理線の記述3と4を加えた組合せでした。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -193,7 +193,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "適当でない。番号3番号4は正しいが、番号2はRの定義を誤り、番号1も抜けている。",
+      "say": "範囲の求め方を間違えた記述2が入り、各組の平均を出す記述1が抜けています。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -201,7 +201,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "xの平均マイナスR管理図では各組の平均xの平均と範囲Rイコール最大値、最小値を求め、組番号に対してxの平均とRを描き、中心線と管理限界を設定する。",
+      "say": "各組の平均と、最大値から最小値を引いた範囲を、組の順番に沿ってグラフにします。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -303,34 +303,29 @@
         "reason-9",
         "reason-10",
         "reason-11",
-        "reason-12",
-        "reason-13",
-        "reason-14",
-        "reason-15",
-        "reason-16"
+        "reason-12"
       ],
-      "kind": "compare",
-      "title": "管理図",
+      "kind": "steps",
+      "title": "管理図を作る手順",
       "rows": [
         [
-          "3番",
-          "①の組平均，③の軸と組番号，④の中心線・管理限界は管理図の作成手順に合う"
+          "組の平均",
+          "各組の測定値を平均"
         ],
         [
-          "1番",
-          "適当でない"
+          "組の範囲 R",
+          "最大値 − 最小値"
         ],
         [
-          "2番",
-          "適当でない"
+          "グラフ",
+          "組番号ごとに平均と範囲を記録"
         ],
         [
-          "4番",
-          "適当でない"
+          "管理線",
+          "中心線と上下の管理限界"
         ]
       ],
-      "progressive": true,
-      "caption": "選択肢を判断するポイント"
+      "caption": "平均は中心、範囲はばらつきを示す"
     }
   ]
 }
