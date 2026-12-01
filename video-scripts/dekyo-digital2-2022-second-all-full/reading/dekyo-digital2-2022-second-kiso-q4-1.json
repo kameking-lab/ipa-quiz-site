@@ -1,0 +1,272 @@
+{
+  "question_id": "dekyo-digital2-2022-second-kiso-q4-1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2346/files23466386953879f88.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2346/files2346638696cfa6a5a.pdf",
+    "official_question_label": "問14",
+    "attribution": "出典：日本データ通信協会 2022年度第2回 第二級デジタル通信 電気通信技術の基礎 第4問（1）"
+  },
+  "original": {
+    "prompt": "図の回線の入力電力150 mW、伝送損失1.5 dB/km、増幅器の利得50 dB、電力計の読み15 mWのとき、回線長は何kmか。各部は整合している。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "① 20"
+      },
+      {
+        "label_official": "2",
+        "text": "② 40"
+      },
+      {
+        "label_official": "3",
+        "text": "③ 60"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "回線距離と伝送損失について、当てはまる値を1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q14.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。回線距離と伝送損失。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q14.notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図の回線の入力電力150エム・ダブリュー、伝送損失1.5デシベル割るケー・エム、増幅器の利得50デシベル、電力計の読み15エム・ダブリューのとき、回線長は何ケー・エムか。各部は整合している。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit",
+        "label",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.figure",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "第二級デジタル通信 電気通信技術の基礎 第4問、1、の原図。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.choice1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。20。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q14.choice2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。40。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q14.choice3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。60。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q14.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "回線距離と伝送損失について、当てはまる値を1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。40。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q14.reason2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、40、という内容でした。出力は入力の1割る10なので全体は引く10デシベルである。回線損失は50足す10イコール60デシベルで、1.5デシベル割るケー・エムで割ると40キロメートルになる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "label",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q14.reason1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、20、という内容でした。20キロメートルでは回線損失は30デシベルで、50デシベルの利得を加えると出力は入力より大きくなる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "label",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q14.reason3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、60、という内容でした。60は回線全体の損失のディー・ビー値である。距離は1キロメートル当たりの損失で割って求める。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "label",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q14.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "出力は入力の1割る10なので全体は引く10デシベルである。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "label",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "① 20",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q14.reason1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "② 40",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q14.reason2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "③ 60",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q14.reason3"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "imageUrls": [
+    "/questions/dekyo-digital2/2022-second/kiso-4-1.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "q14.reason2",
+      "kind": "compare",
+      "title": "回線距離と伝送損失",
+      "rows": [
+        [
+          "判断の軸",
+          "出力は入力の1/10なので全体は−10 dBである"
+        ]
+      ],
+      "progressive": false,
+      "caption": "出力は入力の1/10なので全体は−10 dBである"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "dB",
+      "meaning": "単位",
+      "reading": "デシベル"
+    },
+    {
+      "literal": "mW",
+      "meaning": "欧字・略語",
+      "reading": "エム・ダブリュー"
+    },
+    {
+      "literal": "km",
+      "meaning": "単位",
+      "reading": "キロメートル"
+    },
+    {
+      "literal": "/",
+      "meaning": "演算、単位または原文記号",
+      "reading": "割る"
+    },
+    {
+      "literal": "+",
+      "meaning": "演算、単位または原文記号",
+      "reading": "足す"
+    },
+    {
+      "literal": "−",
+      "meaning": "演算、単位または原文記号",
+      "reading": "引く"
+    },
+    {
+      "literal": "=",
+      "meaning": "演算、単位または原文記号",
+      "reading": "イコール"
+    }
+  ]
+}

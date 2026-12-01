@@ -1,0 +1,236 @@
+{
+  "question_id": "dekyo-digital2-2022-second-kiso-q4-4",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2346/files23466386953879f88.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2346/files2346638696cfa6a5a.pdf",
+    "official_question_label": "問17",
+    "attribution": "出典：日本データ通信協会 2022年度第2回 第二級デジタル通信 電気通信技術の基礎 第4問（4）"
+  },
+  "original": {
+    "prompt": "信号電力が10 mW、雑音電力が0.1 mWのとき、信号電力対雑音電力比は何dBか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "① 10"
+      },
+      {
+        "label_official": "2",
+        "text": "② 20"
+      },
+      {
+        "label_official": "3",
+        "text": "③ 30"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "信号対雑音比について、当てはまる値を1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q17.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。信号対雑音比。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q17.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "信号電力が10エム・ダブリュー、雑音電力が0.1エム・ダブリューのとき、信号電力対雑音電力比は何ディー・ビーか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.choice1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。10。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q17.choice2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。20。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q17.choice3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。30。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q17.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "信号対雑音比について、当てはまる値を1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。20。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q17.reason2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、20、という内容でした。電力比は10割る0.1イコール100なので、10エル・オー・ジー、添字10、100、イコール20デシベルである。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "label",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q17.reason1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、10、という内容でした。10デシベルは10倍の電力比に対応する。ここでの電力比は100倍である。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "label",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q17.reason3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、30、という内容でした。30デシベルは1,000倍の電力比に対応し、与えられた値での比より大きい。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "label",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q17.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "電力比は10割る0.1イコール100なので、10エル・オー・ジー、添字10、100、イコール20デシベルである。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "label",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "① 10",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q17.reason1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "② 20",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q17.reason2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "③ 30",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q17.reason3"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q17.reason2",
+      "kind": "compare",
+      "title": "信号対雑音比",
+      "rows": [
+        [
+          "判断の軸",
+          "電力比は10÷0.1=100なので"
+        ]
+      ],
+      "progressive": false,
+      "caption": "電力比は10÷0.1=100なので、10 log₁₀(100)=20 dBである"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mW",
+      "meaning": "欧字・略語",
+      "reading": "エム・ダブリュー"
+    },
+    {
+      "literal": "dB",
+      "meaning": "単位",
+      "reading": "デシベル"
+    },
+    {
+      "literal": "₁₀",
+      "meaning": "添字",
+      "reading": "、添字10、"
+    },
+    {
+      "literal": "log",
+      "meaning": "欧字・略語",
+      "reading": "エル・オー・ジー"
+    },
+    {
+      "literal": "÷",
+      "meaning": "演算、単位または原文記号",
+      "reading": "割る"
+    },
+    {
+      "literal": "=",
+      "meaning": "演算、単位または原文記号",
+      "reading": "イコール"
+    }
+  ]
+}

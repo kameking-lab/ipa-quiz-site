@@ -1,0 +1,243 @@
+{
+  "question_id": "dekyo-digital2-2022-second-senmon-q1-3",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2346/files23466386953879f88.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2346/files2346638696cfa6a5a.pdf",
+    "official_question_label": "問3",
+    "attribution": "出典：日本データ通信協会 2022年度第2回 第二級デジタル通信 端末設備の接続のための技術及び理論 第1問（3）"
+  },
+  "original": {
+    "prompt": "IP電話には0AB〜J番号が付与されるものと、何で始まる番号が付与されるものがあるか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "① 020"
+      },
+      {
+        "label_official": "2",
+        "text": "② 050"
+      },
+      {
+        "label_official": "3",
+        "text": "③ 080"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "IP電話番号について、条件に合うものを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q3.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。アイ・ピー電話番号。",
+      "transform_codes": [
+        "number_unit",
+        "label",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アイ・ピー電話には0エー・ビーからジェー番号が付与されるものと、何で始まる番号が付与されるものがあるか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.choice1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。020。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q3.choice2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。050。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q3.choice3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。080。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q3.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "アイ・ピー電話番号について、条件に合うものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "label",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。050。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q3.reason2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、050、という内容でした。アイ・ピー電話向けに050で始まる番号が割り当てられる場合がある。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "label",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q3.reason1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、020、という内容でした。020で始まる番号は主にデータ通信を行うアイ・オー・ティー機器などで使用される。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "label",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q3.reason3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、080、という内容でした。080で始まる番号は主に携帯電話に使われる番号である。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q3.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "アイ・ピー電話向けに050で始まる番号が割り当てられる場合がある。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "label",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "① 020",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q3.reason1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "② 050",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q3.reason2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "③ 080",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q3.reason3"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q3.reason2",
+      "kind": "compare",
+      "title": "IP電話番号",
+      "rows": [
+        [
+          "2 050",
+          "IP電話向けに050で始まる番号が割り当てられる場合がある"
+        ],
+        [
+          "1 020",
+          "020で始まる番号は主にデータ通信を行うIoT機器などで使用される"
+        ],
+        [
+          "3 080",
+          "080で始まる番号は主に携帯電話に使われる番号である"
+        ]
+      ],
+      "progressive": false,
+      "caption": "IP電話向けに050で始まる番号が割り当てられる場合がある"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "IP",
+      "meaning": "欧字・略語",
+      "reading": "アイ・ピー"
+    },
+    {
+      "literal": "AB",
+      "meaning": "欧字・略語",
+      "reading": "エー・ビー"
+    },
+    {
+      "literal": "J",
+      "meaning": "欧字・略語",
+      "reading": "ジェー"
+    },
+    {
+      "literal": "〜",
+      "meaning": "演算、単位または原文記号",
+      "reading": "から"
+    },
+    {
+      "literal": "IoT",
+      "meaning": "欧字・略語",
+      "reading": "アイ・オー・ティー"
+    }
+  ]
+}
