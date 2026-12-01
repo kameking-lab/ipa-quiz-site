@@ -1,0 +1,324 @@
+{
+  "question_id": "st-2024h-am2-q20",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_st_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_st_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "キャッシュフロー計算書における、営業活動によるキャッシュフローは何万円か。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "44"
+      },
+      {
+        "label_official": "イ",
+        "text": "104"
+      },
+      {
+        "label_official": "ウ",
+        "text": "128"
+      },
+      {
+        "label_official": "エ",
+        "text": "188"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "営業活動のキャッシュフローについて、該当する選択肢はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q20.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。営業活動のキャッシュフロー。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "キャッシュフロー計算書における、営業活動によるキャッシュフローは何万円か。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q20.04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "金額の単位は万円です。税金等調整前当期純利益は108。減価償却費は42。売上債権の増加額は60。棚卸資産の減少額は30。仕入債務の増加額は40。法人税等の支払額は32です。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q20.05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。44。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q20.06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。104。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q20.07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。128。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q20.08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。188。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q20.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "営業活動のキャッシュフローについて、該当する選択肢はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.10",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解は選択肢ウ。「128万円」です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q20.11",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "キャッシュフローとは、実際に入ったお金と、出ていったお金の差です。帳簿の利益には、現金がまだ動いていない額も含まれます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.12",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "単位は万円です。税引前の利益が108、減価償却費42、売上債権の増加60、棚卸資産の減少30、仕入債務の増加40、法人税などの支払い32です。",
+      "transform_codes": [
+        "formula",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.13",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、「128」という内容でした。減価償却費は、設備を使う期間に費用を振り分けた額です。その分だけ今期に現金を払うわけではないので42を足します。まだ入金していない売上の増加60は引きます。在庫の減少30と、まだ支払っていない仕入れの増加40を足します。最後に実際に払った税金32を引くと128万円です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q20.14",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、「44」という内容でした。誤りです。44万円は、減価償却費42万円を足さずに引いた場合の値です かっこ、108引く42引く60足す30足す40引く32イコール44、かっことじ 。減価償却費は利益を計算するときに費用として引かれていますが、現金は出ていません。そのため、営業キャッシュフローを求めるときは税金等調整前当期純利益に足し戻します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q20.15",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、「104」という内容でした。誤りです。104万円は、運転資本などの調整で符号を取り違えた場合の値です。たとえば減価償却費を引き、売上債権の増加60万円を足し、棚卸資産の減少30万円を引くと、108引く42足す60引く30足す40引く32イコール104になります。正しくは、売上債権の増加は現金が回収されていないので減算し、棚卸資産の減少は現金化されたので加算します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q20.16",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、「188」という内容でした。誤りです。188万円は、売上債権の増加額60万円を差し引かなかった場合の値です かっこ、108足す42足す30足す40引く32イコール188、かっことじ 。売上債権が増えたということは、売上には計上したものの現金はまだ回収していないということです。間接法ではこの増加額を利益から減算しなければなりません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q20.17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "利益から始め、未入金や未払いなどを調整して、実際に動いたお金を出します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "44",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q20.14"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "104",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q20.15"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "128",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q20.13"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "188",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q20.16"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "金額の単位は万円です。税金等調整前当期純利益は108。減価償却費は42。売上債権の増加額は60。棚卸資産の減少額は30。仕入債務の増加額は40。法人税等の支払額は32です。",
+      "imageUrls": [
+        "/questions/ipa-audit-20260924/st-2024h-am2-q20.png"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "/questions/ipa-audit-20260924/st-2024h-am2-q20.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q20.12",
+        "q20.13"
+      ],
+      "kind": "calc",
+      "title": "営業活動のキャッシュフロー",
+      "rows": [
+        [
+          "現金が出ない費用を戻す",
+          "108 ＋ 42 ＝ 150万円"
+        ],
+        [
+          "未入金・在庫・未払いを調整",
+          "150 − 60 ＋ 30 ＋ 40 ＝ 160万円"
+        ],
+        [
+          "税の支払いを引く",
+          "160 − 32 ＝ 128万円"
+        ]
+      ],
+      "pinned_numbers": [
+        "税引前利益 108万円",
+        "減価償却費 42万円",
+        "売上債権増 60万円",
+        "棚卸資産減 30万円",
+        "仕入債務増 40万円",
+        "法人税等 32万円"
+      ],
+      "progressive": true
+    }
+  ]
+}
