@@ -76,7 +76,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しいです。",
+      "say": "正解はまる。突き板は、木目を見せる仕上げに使う薄い木の板です。",
       "transform_codes": [
         "label"
       ],
@@ -86,7 +86,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "木材を薄くした突き板は、表面に木目を見せる化粧材として使う。",
+      "say": "「木材を薄く加工した突き板は化粧材に使う」とありました。化粧材とは、表面の見た目や手触りを整える材料です。下地の上に突き板を貼ると、天然の木目が表面に出ます。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -94,7 +94,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "下地材の表面に貼って用いられる。",
+      "say": "突き板は、下地を作る材料の上に貼って木の表情を見せます。",
       "transform_codes": [],
       "choice_label": "○"
     }
@@ -103,7 +103,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "突き板とは、一般に、木材を薄く加工した板のことで化粧材として用いられる。",
+      "judgement_span": "化粧材として用いられる",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-correct"
@@ -111,7 +111,7 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "突き板とは、一般に、木材を薄く加工した板のことで化粧材として用いられる。",
+      "judgement_span": "化粧材として用いられる",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-correct"
@@ -127,6 +127,23 @@
       "literal": "×",
       "meaning": "正誤法の公式ラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "table",
+      "title": "家具の表面と下地",
+      "rows": [
+        [
+          "突き板",
+          "表に貼って木目を見せる"
+        ],
+        [
+          "下地",
+          "家具の形を支える"
+        ]
+      ]
     }
   ]
 }

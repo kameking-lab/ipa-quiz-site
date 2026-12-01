@@ -79,7 +79,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。日本で天然乾燥した木の平衡含水率を、8から10パーセントとした点が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -89,7 +89,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "天然乾燥の平衡含水率を8から10パーセントとする記述は誤りです。",
+      "say": "「天然乾燥したときの平衡含水率は8から10パーセント」とありました。含水率とは、木材にどれだけ水分があるかを示す割合です。外気の中では、木が水分を失う量と吸う量が釣り合います。日本の屋外での天然乾燥では、設問の値より高い水分で落ち着きます。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -100,7 +100,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "天然乾燥で到達する状態と、人工的に低い含水率へ乾燥させた状態を区別する。",
+      "say": "平衡含水率は、木が置かれた空気の温度や湿り具合で変わります。",
       "transform_codes": [],
       "choice_label": "×"
     }
@@ -109,16 +109,16 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "日本では、木材を天然乾燥した場合の平衡含水率は、8～10%である。",
-      "error_span": "日本では、木材を天然乾燥した場合の平衡含水率は、8～10%である。",
+      "judgement_span": "8～10%",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-correct"
     },
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "日本では、木材を天然乾燥した場合の平衡含水率は、8～10%である。",
-      "error_span": null,
+      "judgement_span": "8～10%",
+      "error_span": "8～10%",
       "reason_mode": "detailed",
       "covered_by": "reason-correct"
     }

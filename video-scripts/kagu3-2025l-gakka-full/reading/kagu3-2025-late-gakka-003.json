@@ -76,7 +76,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。片袖机は、片側に収納があっても机として分類します。",
       "transform_codes": [
         "label"
       ],
@@ -86,7 +86,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "片袖机は机であり、商品的な分類で箱物家具とする記述が誤りです。",
+      "say": "「片袖机は箱物家具」とありました。片袖机は、座る人の片側だけに引き出しなどがある机です。箱物家具は、たんすのように物をしまう箱が主体です。片袖机は、天板で作業する机として扱います。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -94,7 +94,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "収納部があっても机として分類する。",
+      "say": "引き出しが付くかだけで決めず、家具の主な用途で分類します。",
       "transform_codes": [],
       "choice_label": "×"
     }
@@ -103,16 +103,16 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "学習用机のうち片袖机は、家具の商品的な分類として、箱物家具に分類される。",
-      "error_span": "学習用机のうち片袖机は、家具の商品的な分類として、箱物家具に分類される。",
+      "judgement_span": "箱物家具に分類される",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-correct"
     },
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "学習用机のうち片袖机は、家具の商品的な分類として、箱物家具に分類される。",
-      "error_span": null,
+      "judgement_span": "箱物家具に分類される",
+      "error_span": "箱物家具に分類される",
       "reason_mode": "detailed",
       "covered_by": "reason-correct"
     }
@@ -127,6 +127,23 @@
       "literal": "×",
       "meaning": "正誤法の公式ラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "compare",
+      "title": "見た目が似た家具の分類",
+      "rows": [
+        [
+          "片袖机",
+          "天板で学習や作業をする"
+        ],
+        [
+          "箱物家具",
+          "箱に物をしまう"
+        ]
+      ]
     }
   ]
 }

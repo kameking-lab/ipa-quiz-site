@@ -76,7 +76,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しいです。",
+      "say": "正解はまる。二枚組接ぎは、板の幅を3つに分けて組む角の接ぎ方です。",
       "transform_codes": [
         "label"
       ],
@@ -86,7 +86,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "板幅を3分割して角部を組む接ぎ手を二枚組接ぎという。",
+      "say": "「二枚組接ぎでは、板の幅を3分割する」とありました。組接ぎは、板の端に出っ張りとくぼみを作り、互いにかみ合わせる接ぎ方です。二枚という名前から、幅を2つに分けるとは考えません。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -94,7 +94,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "名称の、二枚、と分割する数を混同しない。",
+      "say": "二枚組接ぎでは、端の幅の区切りは3つです。",
       "transform_codes": [
         "format"
       ],
@@ -105,7 +105,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "二枚組接ぎは、板の幅を3分割した角部の組接ぎ手である。",
+      "judgement_span": "板の幅を3分割した角部の組接ぎ手",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-correct"
@@ -113,7 +113,7 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "二枚組接ぎは、板の幅を3分割した角部の組接ぎ手である。",
+      "judgement_span": "板の幅を3分割した角部の組接ぎ手",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-correct"
@@ -139,6 +139,23 @@
       "literal": "」",
       "meaning": "区切りの表記",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "table",
+      "title": "板幅を分ける組接ぎ",
+      "rows": [
+        [
+          "接ぐ位置",
+          "板同士の角"
+        ],
+        [
+          "板幅の区切り",
+          "3つ"
+        ]
+      ]
     }
   ]
 }

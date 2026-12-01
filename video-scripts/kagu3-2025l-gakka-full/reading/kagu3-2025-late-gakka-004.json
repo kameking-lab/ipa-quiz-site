@@ -76,7 +76,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。家具の形を伝える図には、正面から見た情報も必要です。",
       "transform_codes": [
         "label"
       ],
@@ -86,7 +86,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "平面図と側面図だけで家具の形状を表すとした記述は誤りです。",
+      "say": "「平面図と側面図で家具の形を示せる」とありました。平面図は上から、側面図は横から見た図です。正面の引き出しや扉の位置は、その2方向だけでは分からないことがあります。正面図も用意して形を伝えます。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -94,7 +94,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "正面を含め、形状が分かる投影図をそろえる。",
+      "say": "上、横、正面の見え方を組み合わせると、家具の立体の形が分かります。",
       "transform_codes": [],
       "choice_label": "×"
     }
@@ -103,16 +103,16 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "家具の形状は、平面図と側面図により図示することができる。",
-      "error_span": "家具の形状は、平面図と側面図により図示することができる。",
+      "judgement_span": "平面図と側面図により図示することができる",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-correct"
     },
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "家具の形状は、平面図と側面図により図示することができる。",
-      "error_span": null,
+      "judgement_span": "平面図と側面図により図示することができる",
+      "error_span": "平面図と側面図により図示することができる",
       "reason_mode": "detailed",
       "covered_by": "reason-correct"
     }
@@ -127,6 +127,27 @@
       "literal": "×",
       "meaning": "正誤法の公式ラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "table",
+      "title": "家具を示す3方向",
+      "rows": [
+        [
+          "平面図",
+          "真上からの形"
+        ],
+        [
+          "側面図",
+          "横からの形"
+        ],
+        [
+          "正面図",
+          "前からの形"
+        ]
+      ]
     }
   ]
 }
