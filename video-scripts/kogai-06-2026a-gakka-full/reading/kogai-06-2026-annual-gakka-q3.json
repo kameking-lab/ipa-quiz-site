@@ -1,0 +1,347 @@
+{
+  "question_id": "kogai-06-2026-annual-gakka-q3",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R08_06.pdf",
+    "answer_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "風速の鉛直分布は，以下のべき乗則を用いて，近似的に表すことができる。\n\nu(z)＝u(z₁) × (z/z₁)^p\n\nここで，u(z)は高度zにおける風速，u(z₁)は高度z₁における風速，pはべき数で，大気の熱的安定度によって変わる。\n本曇の夜間に，東京の市街地において高度10 mで計測した風速が1.5 m/sであった場合，同じ地点における高度100 mの風速（m/s）はおおよそいくらか。ただし，pの値は下表に従うものとする。\n\n| 安定度 | 強不安定 | 並不安定 | 弱不安定 | 中立 | 弱安定 | 並安定 |\n| --- | --- | --- | --- | --- | --- | --- |\n| 都市のp | 0.15 | 0.15 | 0.20 | 0.25 | 0.40 | 0.60 |\n| 郊外のp | 0.07 | 0.07 | 0.10 | 0.15 | 0.35 | 0.55 |\n\nなお，10^0.07＝1.2，10^0.10＝1.3，10^0.15＝1.4，10^0.20＝1.6，10^0.25＝1.8，10^0.35＝2.2，10^0.40＝2.5，10^0.55＝3.5，10^0.60＝4.0とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "2.1"
+      },
+      {
+        "label_official": "2",
+        "text": "2.7"
+      },
+      {
+        "label_official": "3",
+        "text": "3.3"
+      },
+      {
+        "label_official": "4",
+        "text": "3.8"
+      },
+      {
+        "label_official": "5",
+        "text": "6.0"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "東京の市街地で、高度100メートルの風速はおおよそいくらですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。風速の鉛直分布。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "風速の鉛直分布は、べき乗則を用いて近似的に表すことができる。ユー、括弧内はゼット、イコール、ユー、括弧内はゼット添字1、に、ゼットをゼット添字1で割った値のピー乗を掛けたもの。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ここで、ユー、括弧内はゼット、は高度ゼットにおける風速。ユー、括弧内はゼット添字1、は高度ゼット添字1における風速。ピーはべき数で、大気の熱的安定度によって変わる。本曇の夜間に、東京の市街地において高度10メートルで計測した風速が1点ごメートル毎秒であった場合、同じ地点における高度100メートルの風速、単位はメートル毎秒、はおおよそいくらか。ただし、ピーの値は、これから読む表の値に従うものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "安定度は強不安定、並不安定、弱不安定、中立、弱安定、並安定の順で読む。都市のピーは順に0点いちご、0点いちご、0点にゼロ、0点にご、0点よんゼロ、0点ろくゼロ。郊外のピーは順に0点ゼロなな、0点ゼロなな、0点いちゼロ、0点いちご、0点さんご、0点ごご。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "なお、10の0点ゼロなな乗は1点に、0点いちゼロ乗は1点さん、0点いちご乗は1点よん、0点にゼロ乗は1点ろく、0点にご乗は1点はち。10の0点さんご乗は2点に、0点よんゼロ乗は2点ご、0点ごご乗は3点ご、0点ろくゼロ乗は4点ゼロとする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。2点いちメートル毎秒。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。2点ななメートル毎秒。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。3点さんメートル毎秒。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。3点はちメートル毎秒。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。6点ゼロメートル毎秒。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "東京の市街地で、高度100メートルの風速はおおよそいくらですか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s12",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。毎秒2点ななメートルです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "本曇りの夜は中立に当たります。都市の中立のべき指数は0点にごです。高度100メートルと10メートルの比は10で、10の0点にご乗は1点はちです。基準の風速1点ごに1点はちを掛けて、毎秒2点ななメートルとなります。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "べき乗則の指数は、地表の状況と大気の安定度に合わせて選びます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "2.1",
+      "error_span": "2.1",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s13"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "2.7",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s13"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "3.3",
+      "error_span": "3.3",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "3.8",
+      "error_span": "3.8",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s13"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "6.0",
+      "error_span": "6.0",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s13"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": ".5",
+      "meaning": "小数部を一桁ずつ読む",
+      "reading": "点ご"
+    },
+    {
+      "literal": ".15",
+      "meaning": "小数部を一桁ずつ読む",
+      "reading": "点いちご"
+    },
+    {
+      "literal": ".20",
+      "meaning": "小数部を一桁ずつ読む",
+      "reading": "点にゼロ"
+    },
+    {
+      "literal": ".25",
+      "meaning": "小数部を一桁ずつ読む",
+      "reading": "点にご"
+    },
+    {
+      "literal": ".40",
+      "meaning": "小数部を一桁ずつ読む",
+      "reading": "点よんゼロ"
+    },
+    {
+      "literal": ".60",
+      "meaning": "小数部を一桁ずつ読む",
+      "reading": "点ろくゼロ"
+    },
+    {
+      "literal": ".07",
+      "meaning": "小数部を一桁ずつ読む",
+      "reading": "点ゼロなな"
+    },
+    {
+      "literal": ".10",
+      "meaning": "小数部を一桁ずつ読む",
+      "reading": "点いちゼロ"
+    },
+    {
+      "literal": ".35",
+      "meaning": "小数部を一桁ずつ読む",
+      "reading": "点さんご"
+    },
+    {
+      "literal": ".55",
+      "meaning": "小数部を一桁ずつ読む",
+      "reading": "点ごご"
+    },
+    {
+      "literal": ".2",
+      "meaning": "小数部を一桁ずつ読む",
+      "reading": "点に"
+    },
+    {
+      "literal": ".3",
+      "meaning": "小数部を一桁ずつ読む",
+      "reading": "点さん"
+    },
+    {
+      "literal": ".4",
+      "meaning": "小数部を一桁ずつ読む",
+      "reading": "点よん"
+    },
+    {
+      "literal": ".6",
+      "meaning": "小数部を一桁ずつ読む",
+      "reading": "点ろく"
+    },
+    {
+      "literal": ".8",
+      "meaning": "小数部を一桁ずつ読む",
+      "reading": "点はち"
+    },
+    {
+      "literal": ".0",
+      "meaning": "小数部を一桁ずつ読む",
+      "reading": "点ゼロ"
+    },
+    {
+      "literal": ".1",
+      "meaning": "小数部を一桁ずつ読む",
+      "reading": "点いち"
+    },
+    {
+      "literal": ".7",
+      "meaning": "小数部を一桁ずつ読む",
+      "reading": "点なな"
+    },
+    {
+      "literal": "(z/z₁)^p",
+      "meaning": "高さの比を指数ピーで累乗",
+      "reading": "ゼットをゼット添字1で割った値のピー乗"
+    }
+  ]
+}

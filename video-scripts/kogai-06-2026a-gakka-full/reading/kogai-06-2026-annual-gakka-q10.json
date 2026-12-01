@@ -1,0 +1,239 @@
+{
+  "question_id": "kogai-06-2026-annual-gakka-q10",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R08_06.pdf",
+    "answer_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "我が国の鉄鋼プロセスにおける大気汚染防止対策に関する記述として，誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "使用する原料及び燃料の低硫黄化が進められてきた。"
+      },
+      {
+        "label_official": "2",
+        "text": "燃焼改善や排熱有効利用は，SOx 排出量削減にも寄与する。"
+      },
+      {
+        "label_official": "3",
+        "text": "SOx の主な発生源は焼結炉，加熱炉，ボイラーであり，そのうち焼結炉からの発生量が最も多い。"
+      },
+      {
+        "label_official": "4",
+        "text": "焼結炉排ガスの脱硫方式としては，湿式脱硫法が主流だったが，近年は乾式脱硫法も導入されている。"
+      },
+      {
+        "label_official": "5",
+        "text": "焼結炉排ガスの集じんでは，従来からバグフィルターが主流である。"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "我が国の鉄鋼プロセスの大気汚染防止対策で、誤っているものを一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。鉄鋼工程の排ガス対策。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "我が国の鉄鋼プロセスにおける大気汚染防止対策に関する記述として、誤っているものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。使用する原料及び燃料の低硫黄化が進められてきた。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。燃焼改善や排熱有効利用は、硫黄酸化物排出量削減にも寄与する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。硫黄酸化物の主な発生源は焼結炉、加熱炉、ボイラーであり、そのうち焼結炉からの発生量が最も多い。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。焼結炉排ガスの脱硫方式としては、湿式脱硫法が主流だったが、近年は乾式脱硫法も導入されている。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。焼結炉排ガスの集じんでは、従来からバグフィルターが主流である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "我が国の鉄鋼プロセスの大気汚染防止対策で、誤っているものを一つ選んでください。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。焼結炉排ガスの集じんでは、従来からバグフィルターが主流であるという記述です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "焼結炉排ガスの集じんには、従来、電気集じん装置が多く使われてきました。バグフィルターが従来から主流とする5番が誤りです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番について。鉄鋼プロセスでは、硫黄酸化物の発生源として焼結炉が特に重要です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番について。焼結炉の排ガスの脱硫には、湿式と乾式の方式があります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "焼結炉では脱硫と集じんをそれぞれ行います。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "使用する原料及び燃料の低硫黄化が進められてきた。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "燃焼改善や排熱有効利用は，SOx 排出量削減にも寄与する。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "SOx の主な発生源は焼結炉，加熱炉，ボイラーであり，そのうち焼結炉からの発生量が最も多い。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "焼結炉排ガスの脱硫方式としては，湿式脱硫法が主流だったが，近年は乾式脱硫法も導入されている。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s12"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "焼結炉排ガスの集じんでは，従来からバグフィルターが主流である。",
+      "error_span": "焼結炉排ガスの集じんでは，従来からバグフィルターが主流である。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s10"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "SOx",
+      "meaning": "硫黄酸化物",
+      "reading": "硫黄酸化物"
+    }
+  ]
+}

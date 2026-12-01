@@ -1,0 +1,224 @@
+{
+  "question_id": "kogai-06-2026-annual-gakka-q2",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R08_06.pdf",
+    "answer_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "低層大気の気温の鉛直勾配と熱的な安定度に関する記述として，誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "空気塊が断熱的に上昇するとき，膨張に伴って温度が低下する。"
+      },
+      {
+        "label_official": "2",
+        "text": "乾燥空気の場合，気塊が断熱的にdz だけ上昇したときの温度変化の割合：| dT/dz |は9.8 ℃/km となる。"
+      },
+      {
+        "label_official": "3",
+        "text": "平均的な気温の鉛直勾配（減率）は約6 ℃/km となっている。"
+      },
+      {
+        "label_official": "4",
+        "text": "温位とは，上空の気塊を断熱的に地面付近（1000 hPa 面）に移動したときの温度である。"
+      },
+      {
+        "label_official": "5",
+        "text": "鉛直方向に一定の温位をもつ大気層は熱的に安定である。"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "低層大気の気温の鉛直勾配と熱的安定度について、誤っているものを一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。大気の熱的安定度。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "低層大気の気温の鉛直勾配と熱的な安定度に関する記述として、誤っているものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。空気塊が断熱的に上昇するとき、膨張に伴って温度が低下する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。乾燥空気の場合、気塊が断熱的にディーゼットだけ上昇したときの温度変化の割合、ディーティーをディーゼットで割った値の絶対値は、1キロメートル当たり9点はち度となる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。平均的な気温の鉛直勾配、つまり減率は1キロメートル当たり約6度となっている。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。温位とは、上空の気塊を断熱的に地面付近の1000ヘクトパスカル面に移動したときの温度である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。鉛直方向に一定の温位をもつ大気層は熱的に安定である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "低層大気の気温の鉛直勾配と熱的安定度について、誤っているものを一つ選んでください。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。鉛直方向に一定の温位をもつ大気層は熱的に安定であるという記述です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "断熱的に移動した空気塊の温位は変わりません。周囲の温位が高さによらず一定なら、移動した空気塊と周囲の温位の差がないので、中立です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "温位の高さによる変化が、大気の熱的安定度を示します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "空気塊が断熱的に上昇するとき，膨張に伴って温度が低下する。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "乾燥空気の場合，気塊が断熱的にdz だけ上昇したときの温度変化の割合：| dT/dz |は9.8 ℃/km となる。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "平均的な気温の鉛直勾配（減率）は約6 ℃/km となっている。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "温位とは，上空の気塊を断熱的に地面付近（1000 hPa 面）に移動したときの温度である。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "鉛直方向に一定の温位をもつ大気層は熱的に安定である。",
+      "error_span": "鉛直方向に一定の温位をもつ大気層は熱的に安定である。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s10"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": ".8",
+      "meaning": "小数部を一桁ずつ読む",
+      "reading": "点はち"
+    },
+    {
+      "literal": "|dT/dz|",
+      "meaning": "気温の鉛直変化率の絶対値",
+      "reading": "ディーティーをディーゼットで割った値の絶対値"
+    }
+  ]
+}
