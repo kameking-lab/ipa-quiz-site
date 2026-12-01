@@ -1,0 +1,273 @@
+{
+  "question_id": "kankoji2-2026-early-gakka-q44",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/06/20260608k_mondai.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/06/20260608k_seitou.pdf",
+    "data_path": "data/questions/kankoji2/2026-early.json",
+    "question_number": 44,
+    "pdf_page": 15,
+    "law_reference_date": "未確認（問題データ及び確認できた公式資料に基準日の明記なし）",
+    "attribution": "出典：一般財団法人全国建設研修センター 令和8年度2級管工事施工管理技術検定 第一次検定（前期） No.44。解説は過去問AIが作成。"
+  },
+  "original": {
+    "prompt": "建設業の許可を受けた建設業者が、工事現場に置く主任技術者に関する記述のうち、「建設業法」上、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "主任技術者は、当該建設工事の施工計画の作成、工程管理、品質管理その他の技術上の管理及び当該建設工事の施工に従事する者の技術上の指導監督の職務を誠実に行わなければならない。"
+      },
+      {
+        "label_official": "2",
+        "text": "工事現場における建設工事の施工に従事する者は、主任技術者がその職務として行う指導に従わなければならない。"
+      },
+      {
+        "label_official": "3",
+        "text": "一級建築士免許の交付を受けた者は、管工事の工事現場に置く主任技術者の要件に該当する。"
+      },
+      {
+        "label_official": "4",
+        "text": "2級管工事施工管理技術検定の第二次検定に合格した者は、管工事の工事現場に置く主任技術者の要件に該当する。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "誤っているものはどれか。",
+    "direction": "incorrect",
+    "selection": "one",
+    "required_selections": 1
+  },
+  "segments": [
+    {
+      "id": "q44-01-title",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問44。主任技術者の要件。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q44-02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建設業の許可を受けた建設業者が、工事現場に置く主任技術者に関する記述のうち、建設業法上、誤っているものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "source_span": "建設業の許可を受けた建設業者が、工事現場に置く主任技術者に関する記述のうち、「建設業法」上、誤っているものはどれか。"
+    },
+    {
+      "id": "q44-03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。主任技術者は、当該建設工事の施工計画の作成、工程管理、品質管理その他の技術上の管理及び当該建設工事の施工に従事する者の技術上の指導監督の職務を誠実に行わなければならない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q44-04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。工事現場における建設工事の施工に従事する者は、主任技術者がその職務として行う指導に従わなければならない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q44-05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。一級建築士免許の交付を受けた者は、管工事の工事現場に置く主任技術者の要件に該当する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q44-06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。2級管工事施工管理技術検定の第二次検定に合格した者は、管工事の工事現場に置く主任技術者の要件に該当する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q44-07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "誤っているものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q44-08-reveal",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は3番。一級建築士免許の交付を受けた者が管工事の主任技術者の要件に該当する、という記述です。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q44-09-reason",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "主任技術者の資格は、担当する工事の業種と対応している必要があります。一級建築士免許だけでは、管工事の主任技術者の資格要件には当たりません。管工事施工管理技士などの、管工事に対応した要件で判断します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q44-10-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について。正しい。主任技術者は、施工計画の作成、工程管理、品質管理などの技術上の管理と、施工に従事する者の技術上の指導監督の職務を誠実に行わなければなりません。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q44-11-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番について。正しい。工事現場で建設工事の施工に従事する者は、主任技術者や監理技術者がその職務として行う指導に従わなければなりません。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q44-12-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番について。正しい。2級管工事施工管理技術検定の第二次検定に合格した者、2級管工事施工管理技士、は、管工事の主任技術者の要件に当たります。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q44-13-summary",
+      "role": "summary",
+      "source_ref": "explanation",
+      "say": "主任技術者は、資格の級だけでなく、対応する業種を確認しましょう。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "主任技術者は、当該建設工事の施工計画の作成、工程管理、品質管理その他の技術上の管理及び当該建設工事の施工に従事する者の技術上の指導監督の職務を誠実に行わなければならない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q44-10-reason"
+      ],
+      "is_official_answer": false
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "工事現場における建設工事の施工に従事する者は、主任技術者がその職務として行う指導に従わなければならない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q44-11-reason"
+      ],
+      "is_official_answer": false
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "一級建築士免許の交付を受けた者は、管工事の工事現場に置く主任技術者の要件に該当する。",
+      "error_span": "一級建築士免許の交付を受けた者は、管工事の工事現場に置く主任技術者の要件に該当する。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q44-09-reason"
+      ],
+      "is_official_answer": true
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "2級管工事施工管理技術検定の第二次検定に合格した者は、管工事の工事現場に置く主任技術者の要件に該当する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q44-12-reason"
+      ],
+      "is_official_answer": false
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "問題文、条件、全選択肢、図及び公式ラベル",
+      "source": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/06/20260608k_mondai.pdf",
+      "locator": "No.44、PDF 15ページ"
+    },
+    {
+      "claim": "採用する正答番号",
+      "source": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/06/20260608k_seitou.pdf",
+      "locator": "No.44"
+    },
+    {
+      "claim": "解説及び各肢の判断の元データ",
+      "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/kankoji2/2026-early.json#questions[number=44].explanation,choiceExplanations"
+    },
+    {
+      "claim": "解説に用いる法令・定義・基準",
+      "source": "https://www.mlit.go.jp/totikensangyo/const/totikensangyo_const_tk1_000055.html",
+      "locator": "監理技術者・主任技術者となり得る国家資格等一覧、管工事"
+    }
+  ]
+}

@@ -1,0 +1,285 @@
+{
+  "question_id": "kankoji2-2026-early-gakka-q36",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/06/20260608k_mondai.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/06/20260608k_seitou.pdf",
+    "data_path": "data/questions/kankoji2/2026-early.json",
+    "question_number": 36,
+    "pdf_page": 13,
+    "law_reference_date": "未確認（問題データ及び確認できた公式資料に基準日の明記なし）",
+    "attribution": "出典：一般財団法人全国建設研修センター 令和8年度2級管工事施工管理技術検定 第一次検定（前期） No.36。解説は過去問AIが作成。"
+  },
+  "original": {
+    "prompt": "塗装に関する記述のうち、適当でないものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "配管用炭素鋼鋼管（白）に塗装する場合、下塗り塗装は不要である。"
+      },
+      {
+        "label_official": "2",
+        "text": "配管用炭素鋼鋼管（黒）は、下塗り塗料として、一般的に、さび止めペイントが使用される。"
+      },
+      {
+        "label_official": "3",
+        "text": "塗装場所の相対湿度が 85 ％以上の場合、原則として、塗装を行わない。"
+      },
+      {
+        "label_official": "4",
+        "text": "塗装場所の気温が5 ℃以下の場合、原則として、塗装を行わない。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "適当でないものはどれか。",
+    "direction": "incorrect",
+    "selection": "one",
+    "required_selections": 1
+  },
+  "segments": [
+    {
+      "id": "q36-01-title",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問36。塗装工事。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q36-02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "塗装に関する記述のうち、適当でないものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "source_span": "塗装に関する記述のうち、適当でないものはどれか。"
+    },
+    {
+      "id": "q36-03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。配管用炭素鋼鋼管、白、に塗装する場合、下塗り塗装は不要である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q36-04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。配管用炭素鋼鋼管、黒、は、下塗り塗料として、一般的に、さび止めペイントが使用される。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q36-05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。塗装場所の相対湿度が85パーセント以上の場合、原則として、塗装を行わない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q36-06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。塗装場所の気温が摂氏5度以下の場合、原則として、塗装を行わない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q36-07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "適当でないものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q36-08-reveal",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は1番。配管用炭素鋼鋼管、白、に塗装する場合、下塗り塗装は不要であるです。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q36-09-reason",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "白管は亜鉛めっきされた鋼管です。塗装する場合は、めっき面への付着に適した下塗りが必要です。白管だから下塗りが不要になるわけではありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q36-10-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番について。黒管は鋼の素地のままでさびやすいため、下塗りには一般にさび止めペイントを使います。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q36-11-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番について。相対湿度85パーセント以上では塗面に結露しやすく、付着不良や乾燥不良の原因になります。そのため、原則として塗装を行いません。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q36-12-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番について。気温摂氏5度以下では塗料の乾燥や硬化が著しく遅れ、塗膜の性能が確保できません。そのため、原則として塗装を行いません。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q36-13-summary",
+      "role": "summary",
+      "source_ref": "explanation",
+      "say": "白管にも、めっき面に適した下塗りを行います。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "配管用炭素鋼鋼管（白）に塗装する場合、下塗り塗装は不要である。",
+      "error_span": "配管用炭素鋼鋼管（白）に塗装する場合、下塗り塗装は不要である。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q36-09-reason"
+      ],
+      "is_official_answer": true
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "配管用炭素鋼鋼管（黒）は、下塗り塗料として、一般的に、さび止めペイントが使用される。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q36-10-reason"
+      ],
+      "is_official_answer": false
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "塗装場所の相対湿度が 85 ％以上の場合、原則として、塗装を行わない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q36-11-reason"
+      ],
+      "is_official_answer": false
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "塗装場所の気温が5 ℃以下の場合、原則として、塗装を行わない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q36-12-reason"
+      ],
+      "is_official_answer": false
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "℃",
+      "meaning": "温度の単位",
+      "reading": "摂氏何度"
+    },
+    {
+      "literal": "％",
+      "meaning": "百分率",
+      "reading": "パーセント"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "問題文、条件、全選択肢、図及び公式ラベル",
+      "source": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/06/20260608k_mondai.pdf",
+      "locator": "No.36、PDF 13ページ"
+    },
+    {
+      "claim": "採用する正答番号",
+      "source": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/06/20260608k_seitou.pdf",
+      "locator": "No.36"
+    },
+    {
+      "claim": "解説及び各肢の判断の元データ",
+      "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/kankoji2/2026-early.json#questions[number=36].explanation,choiceExplanations"
+    },
+    {
+      "claim": "材料、施工又は試験に関する参照仕様",
+      "source": "https://www.mlit.go.jp/gobuild/content/001888797.pdf",
+      "locator": "塗装工事"
+    }
+  ]
+}

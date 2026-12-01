@@ -1,0 +1,273 @@
+{
+  "question_id": "kankoji2-2026-early-gakka-q41",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/06/20260608k_mondai.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/06/20260608k_seitou.pdf",
+    "data_path": "data/questions/kankoji2/2026-early.json",
+    "question_number": 41,
+    "pdf_page": 14,
+    "law_reference_date": "未確認（問題データ及び確認できた公式資料に基準日の明記なし）",
+    "attribution": "出典：一般財団法人全国建設研修センター 令和8年度2級管工事施工管理技術検定 第一次検定（前期） No.41。解説は過去問AIが作成。"
+  },
+  "original": {
+    "prompt": "建築物に関する記述のうち、「建築基準法」上、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "建築しようとする場合に建築の確認の申請が必要な建築物について、大規模の模様替えをしようとする場合は、確認の申請が必要である。"
+      },
+      {
+        "label_official": "2",
+        "text": "建築しようとする場合に建築の確認の申請を必要としない建築物であれば、建築基準法は適用されない。"
+      },
+      {
+        "label_official": "3",
+        "text": "建築の確認の申請が必要な建築物を建築する工事は、確認済証の交付を受けた後でなければ工事をすることはできない。"
+      },
+      {
+        "label_official": "4",
+        "text": "建築の確認の申請が必要な建築物を建築する工事の施工者は、当該工事に係る設計図書を当該工事現場に備えておかなければならない。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "誤っているものはどれか。",
+    "direction": "incorrect",
+    "selection": "one",
+    "required_selections": 1
+  },
+  "segments": [
+    {
+      "id": "q41-01-title",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問41。建築確認、建築基準法。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q41-02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築物に関する記述のうち、建築基準法上、誤っているものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "source_span": "建築物に関する記述のうち、「建築基準法」上、誤っているものはどれか。"
+    },
+    {
+      "id": "q41-03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。建築しようとする場合に建築の確認の申請が必要な建築物について、大規模の模様替えをしようとする場合は、確認の申請が必要である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q41-04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。建築しようとする場合に建築の確認の申請を必要としない建築物であれば、建築基準法は適用されない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q41-05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。建築の確認の申請が必要な建築物を建築する工事は、確認済証の交付を受けた後でなければ工事をすることはできない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q41-06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。建築の確認の申請が必要な建築物を建築する工事の施工者は、当該工事に係る設計図書を当該工事現場に備えておかなければならない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q41-07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "誤っているものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q41-08-reveal",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は2番。建築しようとする場合に建築の確認の申請を必要としない建築物であれば、建築基準法は適用されないです。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q41-09-reason",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "建築確認は、工事前に計画の適合性を審査する手続です。確認申請が不要な建築物であっても、建築基準法が適用されなくなるわけではありません。2番は、手続の要否と法律の適用を混同しています。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q41-10-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の大規模の模様替えは、建築物の区分によって確認申請の要否が異なります。本問は公表正答どおり、2番を正解とします。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q41-11-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番について。正しい。確認申請が必要な建築物の建築工事は、確認済証の交付を受けた後でなければ着手できません。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q41-12-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番について。正しい。確認申請が必要な建築物の工事の施工者は、その工事に係る設計図書を工事現場に備えておかなければなりません。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q41-13-summary",
+      "role": "summary",
+      "source_ref": "explanation",
+      "say": "確認申請の要否と、建築基準法の適用は分けて考えましょう。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "建築しようとする場合に建築の確認の申請が必要な建築物について、大規模の模様替えをしようとする場合は、確認の申請が必要である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q41-10-reason"
+      ],
+      "is_official_answer": false
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "建築しようとする場合に建築の確認の申請を必要としない建築物であれば、建築基準法は適用されない。",
+      "error_span": "建築しようとする場合に建築の確認の申請を必要としない建築物であれば、建築基準法は適用されない。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q41-09-reason"
+      ],
+      "is_official_answer": true
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "建築の確認の申請が必要な建築物を建築する工事は、確認済証の交付を受けた後でなければ工事をすることはできない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q41-11-reason"
+      ],
+      "is_official_answer": false
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "建築の確認の申請が必要な建築物を建築する工事の施工者は、当該工事に係る設計図書を当該工事現場に備えておかなければならない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q41-12-reason"
+      ],
+      "is_official_answer": false
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "問題文、条件、全選択肢、図及び公式ラベル",
+      "source": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/06/20260608k_mondai.pdf",
+      "locator": "No.41、PDF 14ページ"
+    },
+    {
+      "claim": "採用する正答番号",
+      "source": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/06/20260608k_seitou.pdf",
+      "locator": "No.41"
+    },
+    {
+      "claim": "解説及び各肢の判断の元データ",
+      "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/kankoji2/2026-early.json#questions[number=41].explanation,choiceExplanations"
+    },
+    {
+      "claim": "解説に用いる法令・定義・基準",
+      "source": "https://laws.e-gov.go.jp/law/325AC0000000201",
+      "locator": "建築基準法第6条ほか"
+    }
+  ]
+}

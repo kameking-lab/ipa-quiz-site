@@ -1,0 +1,283 @@
+{
+  "question_id": "kankoji2-2026-early-gakka-q3",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/06/20260608k_mondai.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/06/20260608k_seitou.pdf",
+    "data_path": "data/questions/kankoji2/2026-early.json",
+    "question_number": 3,
+    "pdf_page": 2,
+    "law_reference_date": "未確認（問題データ及び確認できた公式資料に基準日の明記なし）",
+    "attribution": "出典：一般財団法人全国建設研修センター 令和8年度2級管工事施工管理技術検定 第一次検定（前期） No.3。解説は過去問AIが作成。"
+  },
+  "original": {
+    "prompt": "湿り空気に関する記述のうち、適当でないものはどれか。ただし、湿り空気の全圧力は一定とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "空気中に含むことのできる水蒸気量は、乾球温度が高くなると多くなる。"
+      },
+      {
+        "label_official": "2",
+        "text": "飽和湿り空気は、その乾球温度では、それ以上水蒸気を含むことができない。"
+      },
+      {
+        "label_official": "3",
+        "text": "相対湿度が同じ場合、絶対湿度の低い湿り空気のほうが露点温度が高い。"
+      },
+      {
+        "label_official": "4",
+        "text": "飽和湿り空気の乾球温度と湿球温度は等しい。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "適当でないものはどれか。",
+    "direction": "incorrect",
+    "selection": "one",
+    "required_selections": 1
+  },
+  "segments": [
+    {
+      "id": "q3-01-title",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問3。湿り空気の性質。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3-02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "湿り空気に関する記述のうち、適当でないものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "source_span": "湿り空気に関する記述のうち、適当でないものはどれか。"
+    },
+    {
+      "id": "q3-03-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ただし、湿り空気の全圧力は一定とする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "source_span": "ただし、湿り空気の全圧力は一定とする。"
+    },
+    {
+      "id": "q3-04-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。空気中に含むことのできる水蒸気量は、乾球温度が高くなると多くなる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q3-05-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。飽和湿り空気は、その乾球温度では、それ以上水蒸気を含むことができない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q3-06-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。相対湿度が同じ場合、絶対湿度の低い湿り空気のほうが露点温度が高い。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q3-07-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。飽和湿り空気の乾球温度と湿球温度は等しい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q3-08-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "適当でないものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3-09-reveal",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は3番。相対湿度が同じ場合、絶対湿度の低い湿り空気のほうが露点温度が高いです。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q3-10-reason",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "全圧力が一定なら、絶対湿度が低いほど、水蒸気が凝縮し始める露点温度も低くなります。3番は、高いとする向きが逆です。相対湿度が同じという条件でも、この関係は変わりません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3-11-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について。飽和水蒸気量は温度が高いほど大きくなるため、乾球温度が高い空気ほど多くの水蒸気を含むことができる。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q3-12-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番について。飽和湿り空気は相対湿度100パーセントの状態であり、その乾球温度ではそれ以上水蒸気を含めず、余分な水蒸気は凝縮する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q3-13-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番について。飽和状態では湿球からそれ以上水分が蒸発せず、蒸発冷却が起こらない。そのため乾球温度と湿球温度、さらに露点温度、は一致する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q3-14-summary",
+      "role": "summary",
+      "source_ref": "explanation",
+      "say": "絶対湿度が低ければ、露点温度も低いと押さえましょう。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "空気中に含むことのできる水蒸気量は、乾球温度が高くなると多くなる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q3-11-reason"
+      ],
+      "is_official_answer": false
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "飽和湿り空気は、その乾球温度では、それ以上水蒸気を含むことができない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q3-12-reason"
+      ],
+      "is_official_answer": false
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "相対湿度が同じ場合、絶対湿度の低い湿り空気のほうが露点温度が高い。",
+      "error_span": "相対湿度が同じ場合、絶対湿度の低い湿り空気のほうが露点温度が高い。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q3-10-reason"
+      ],
+      "is_official_answer": true
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "飽和湿り空気の乾球温度と湿球温度は等しい。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q3-13-reason"
+      ],
+      "is_official_answer": false
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "問題文、条件、全選択肢、図及び公式ラベル",
+      "source": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/06/20260608k_mondai.pdf",
+      "locator": "No.3、PDF 2ページ"
+    },
+    {
+      "claim": "採用する正答番号",
+      "source": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/06/20260608k_seitou.pdf",
+      "locator": "No.3"
+    },
+    {
+      "claim": "解説及び各肢の判断の元データ",
+      "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/kankoji2/2026-early.json#questions[number=3].explanation,choiceExplanations"
+    }
+  ]
+}

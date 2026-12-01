@@ -1,0 +1,280 @@
+{
+  "question_id": "kankoji2-2026-early-gakka-q21",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/06/20260608k_mondai.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/06/20260608k_seitou.pdf",
+    "data_path": "data/questions/kankoji2/2026-early.json",
+    "question_number": 21,
+    "pdf_page": 8,
+    "law_reference_date": "未確認（問題データ及び確認できた公式資料に基準日の明記なし）",
+    "attribution": "出典：一般財団法人全国建設研修センター 令和8年度2級管工事施工管理技術検定 第一次検定（前期） No.21。解説は過去問AIが作成。"
+  },
+  "original": {
+    "prompt": "屋内消火栓設備に関する記述のうち、適当でないものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "屋内消火栓箱の位置表示灯は、赤色でなくてもよい。"
+      },
+      {
+        "label_official": "2",
+        "text": "屋内消火栓設備の非常電源は、蓄電池設備でもよい。"
+      },
+      {
+        "label_official": "3",
+        "text": "屋内消火栓の開閉弁の位置は、自動式のものでない場合、床面からの高さを 1.5 m 以下とする。"
+      },
+      {
+        "label_official": "4",
+        "text": "加圧送水装置は、直接操作によってのみ停止できるものとする。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "適当でないものはどれか。",
+    "direction": "incorrect",
+    "selection": "one",
+    "required_selections": 1
+  },
+  "segments": [
+    {
+      "id": "q21-01-title",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問21。屋内消火栓設備。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21-02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "屋内消火栓設備に関する記述のうち、適当でないものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "source_span": "屋内消火栓設備に関する記述のうち、適当でないものはどれか。"
+    },
+    {
+      "id": "q21-03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。屋内消火栓箱の位置表示灯は、赤色でなくてもよい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q21-04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。屋内消火栓設備の非常電源は、蓄電池設備でもよい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q21-05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。屋内消火栓の開閉弁の位置は、自動式のものでない場合、床面からの高さを1点5メートル以下とする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q21-06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。加圧送水装置は、直接操作によってのみ停止できるものとする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q21-07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "適当でないものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21-08-reveal",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は1番。位置表示灯は赤色でなくてもよい、という記述です。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q21-09-reason",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "屋内消火栓箱の位置を知らせる表示灯は、赤色の灯火とします。赤色でなくてもよいとした1番は、この規定に合いません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21-10-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番について。屋内消火栓設備の非常電源には、非常電源専用受電設備、自家発電設備、蓄電池設備などを用いることができます。蓄電池設備も認められています。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q21-11-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番について。自動式でない屋内消火栓の開閉弁は、操作しやすいよう床面から1点5メートル以下の高さに設けます。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q21-12-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番について。加圧送水装置は、消火活動中に停止してしまわないよう、直接操作によってのみ停止できるものとします。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q21-13-summary",
+      "role": "summary",
+      "source_ref": "explanation",
+      "say": "位置表示灯は、赤色と覚えましょう。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "屋内消火栓箱の位置表示灯は、赤色でなくてもよい。",
+      "error_span": "屋内消火栓箱の位置表示灯は、赤色でなくてもよい。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q21-09-reason"
+      ],
+      "is_official_answer": true
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "屋内消火栓設備の非常電源は、蓄電池設備でもよい。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q21-10-reason"
+      ],
+      "is_official_answer": false
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "屋内消火栓の開閉弁の位置は、自動式のものでない場合、床面からの高さを 1.5 m 以下とする。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q21-11-reason"
+      ],
+      "is_official_answer": false
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "加圧送水装置は、直接操作によってのみ停止できるものとする。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q21-12-reason"
+      ],
+      "is_official_answer": false
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m",
+      "meaning": "長さの単位",
+      "reading": "メートル"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "問題文、条件、全選択肢、図及び公式ラベル",
+      "source": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/06/20260608k_mondai.pdf",
+      "locator": "No.21、PDF 8ページ"
+    },
+    {
+      "claim": "採用する正答番号",
+      "source": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/06/20260608k_seitou.pdf",
+      "locator": "No.21"
+    },
+    {
+      "claim": "解説及び各肢の判断の元データ",
+      "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/kankoji2/2026-early.json#questions[number=21].explanation,choiceExplanations"
+    },
+    {
+      "claim": "解説に用いる法令・定義・基準",
+      "source": "https://laws.e-gov.go.jp/law/336M50000008006",
+      "locator": "消防法施行規則第12条"
+    }
+  ]
+}

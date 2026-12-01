@@ -1,0 +1,234 @@
+{
+  "question_id": "kankoji2-2026-early-gakka-q42",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/06/20260608k_mondai.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/06/20260608k_seitou.pdf",
+    "data_path": "data/questions/kankoji2/2026-early.json",
+    "question_number": 42,
+    "pdf_page": 15,
+    "law_reference_date": "未確認（問題データ及び確認できた公式資料に基準日の明記なし）",
+    "attribution": "出典：一般財団法人全国建設研修センター 令和8年度2級管工事施工管理技術検定 第一次検定（前期） No.42。解説は過去問AIが作成。"
+  },
+  "original": {
+    "prompt": "次のうち、「建築基準法」上、建築物に設ける中央管理方式の空気調和設備の性能として、居室における基準が、定められていないものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "絶対湿度"
+      },
+      {
+        "label_official": "2",
+        "text": "一酸化炭素の含有率"
+      },
+      {
+        "label_official": "3",
+        "text": "浮遊粉じんの量"
+      },
+      {
+        "label_official": "4",
+        "text": "気流"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "定められていないものはどれか。",
+    "direction": "incorrect",
+    "selection": "one",
+    "required_selections": 1
+  },
+  "segments": [
+    {
+      "id": "q42-01-title",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問42。中央管理方式空調。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q42-02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のうち、建築基準法上、建築物に設ける中央管理方式の空気調和設備の性能として、居室における基準が、定められていないものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "source_span": "次のうち、「建築基準法」上、建築物に設ける中央管理方式の空気調和設備の性能として、居室における基準が、定められていないものはどれか。"
+    },
+    {
+      "id": "q42-03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。絶対湿度。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q42-04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。一酸化炭素の含有率。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q42-05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。浮遊粉じんの量。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q42-06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。気流。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q42-07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "定められていないものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q42-08-reveal",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は1番。絶対湿度です。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q42-09-reason",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "中央管理方式の空気調和設備では、湿度に関する基準は相対湿度で定められています。絶対湿度の基準は定められていません。一酸化炭素、浮遊粉じん、気流には基準があります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q42-10-summary",
+      "role": "summary",
+      "source_ref": "explanation",
+      "say": "湿度の基準は、絶対湿度ではなく相対湿度です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "絶対湿度",
+      "error_span": "絶対湿度",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q42-09-reason"
+      ],
+      "is_official_answer": true
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "一酸化炭素の含有率",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q42-09-reason"
+      ],
+      "is_official_answer": false
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "浮遊粉じんの量",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q42-09-reason"
+      ],
+      "is_official_answer": false
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "気流",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q42-09-reason"
+      ],
+      "is_official_answer": false
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "問題文、条件、全選択肢、図及び公式ラベル",
+      "source": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/06/20260608k_mondai.pdf",
+      "locator": "No.42、PDF 15ページ"
+    },
+    {
+      "claim": "採用する正答番号",
+      "source": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/06/20260608k_seitou.pdf",
+      "locator": "No.42"
+    },
+    {
+      "claim": "解説及び各肢の判断の元データ",
+      "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/kankoji2/2026-early.json#questions[number=42].explanation,choiceExplanations"
+    },
+    {
+      "claim": "解説に用いる法令・定義・基準",
+      "source": "https://laws.e-gov.go.jp/law/325CO0000000338",
+      "locator": "建築基準法施行令第129条の2の5"
+    }
+  ]
+}

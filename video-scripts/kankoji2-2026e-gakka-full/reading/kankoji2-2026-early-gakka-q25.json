@@ -1,0 +1,268 @@
+{
+  "question_id": "kankoji2-2026-early-gakka-q25",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/06/20260608k_mondai.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/06/20260608k_seitou.pdf",
+    "data_path": "data/questions/kankoji2/2026-early.json",
+    "question_number": 25,
+    "pdf_page": 9,
+    "law_reference_date": "未確認（問題データ及び確認できた公式資料に基準日の明記なし）",
+    "attribution": "出典：一般財団法人全国建設研修センター 令和8年度2級管工事施工管理技術検定 第一次検定（前期） No.25。解説は過去問AIが作成。"
+  },
+  "original": {
+    "prompt": "遠心ポンプに関する記述のうち、適当でないものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ポンプの吐出し側の調整弁を絞ると抵抗が増加し、吐出し量は減少する。"
+      },
+      {
+        "label_official": "2",
+        "text": "揚程は、ポンプの回転速度の2乗に比例して変化する。"
+      },
+      {
+        "label_official": "3",
+        "text": "ポンプ特性が同一のポンプを並列運転した場合、揚程は2 倍になる。"
+      },
+      {
+        "label_official": "4",
+        "text": "軸動力は、ポンプの回転速度の3乗に比例して変化する。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "適当でないものはどれか。",
+    "direction": "incorrect",
+    "selection": "one",
+    "required_selections": 1
+  },
+  "segments": [
+    {
+      "id": "q25-01-title",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問25。遠心ポンプの特性。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q25-02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "遠心ポンプに関する記述のうち、適当でないものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "source_span": "遠心ポンプに関する記述のうち、適当でないものはどれか。"
+    },
+    {
+      "id": "q25-03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ポンプの吐出し側の調整弁を絞ると抵抗が増加し、吐出し量は減少する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q25-04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。揚程は、ポンプの回転速度の2乗に比例して変化する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q25-05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ポンプ特性が同一のポンプを並列運転した場合、揚程は2倍になる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q25-06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。軸動力は、ポンプの回転速度の3乗に比例して変化する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q25-07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "適当でないものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q25-08-reveal",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は3番。ポンプ特性が同一のポンプを並列運転した場合、揚程は2倍になるです。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q25-09-reason",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "同じ特性のポンプの並列運転は、同じ揚程で吐出し量を合成する方法です。揚程が2倍になるという3番は適当でありません。揚程を増やすために用いるのは、直列運転です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q25-10-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について。吐出し側の調整弁を絞ると管路の抵抗曲線が急になり、運転点が小流量側へ移ります。その結果、吐出し量は減少します。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q25-11-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番について。相似則により、揚程は回転速度の2乗に比例して変化します。なお、吐出し量は回転速度に比例します。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q25-12-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番について。相似則により、軸動力は回転速度の3乗に比例します。回転速度を少し下げるだけで、動力を大きく減らせます。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q25-13-summary",
+      "role": "summary",
+      "source_ref": "explanation",
+      "say": "並列は吐出し量、直列は揚程を増やす考え方です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "ポンプの吐出し側の調整弁を絞ると抵抗が増加し、吐出し量は減少する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q25-10-reason"
+      ],
+      "is_official_answer": false
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "揚程は、ポンプの回転速度の2乗に比例して変化する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q25-11-reason"
+      ],
+      "is_official_answer": false
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ポンプ特性が同一のポンプを並列運転した場合、揚程は2 倍になる。",
+      "error_span": "ポンプ特性が同一のポンプを並列運転した場合、揚程は2 倍になる。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q25-09-reason"
+      ],
+      "is_official_answer": true
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "軸動力は、ポンプの回転速度の3乗に比例して変化する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q25-12-reason"
+      ],
+      "is_official_answer": false
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "問題文、条件、全選択肢、図及び公式ラベル",
+      "source": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/06/20260608k_mondai.pdf",
+      "locator": "No.25、PDF 9ページ"
+    },
+    {
+      "claim": "採用する正答番号",
+      "source": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/06/20260608k_seitou.pdf",
+      "locator": "No.25"
+    },
+    {
+      "claim": "解説及び各肢の判断の元データ",
+      "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/kankoji2/2026-early.json#questions[number=25].explanation,choiceExplanations"
+    }
+  ]
+}

@@ -1,0 +1,273 @@
+{
+  "question_id": "kankoji2-2026-early-gakka-q17",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/06/20260608k_mondai.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/06/20260608k_seitou.pdf",
+    "data_path": "data/questions/kankoji2/2026-early.json",
+    "question_number": 17,
+    "pdf_page": 7,
+    "law_reference_date": "未確認（問題データ及び確認できた公式資料に基準日の明記なし）",
+    "attribution": "出典：一般財団法人全国建設研修センター 令和8年度2級管工事施工管理技術検定 第一次検定（前期） No.17。解説は過去問AIが作成。"
+  },
+  "original": {
+    "prompt": "給水設備に関する記述のうち、適当でないものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "受水タンクへの給水には、ウォーターハンマーを起こりにくくするため、一般的に、定水位調整弁が用いられる。"
+      },
+      {
+        "label_official": "2",
+        "text": "水道直結増圧方式は、受水タンクを設ける必要がない。"
+      },
+      {
+        "label_official": "3",
+        "text": "受水タンクは、保守点検及び清掃を考慮し、2 槽分割等にする。"
+      },
+      {
+        "label_official": "4",
+        "text": "ホースを接続して使用する水栓には、逆サイホン防止のために逆止弁を設ける。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "適当でないものはどれか。",
+    "direction": "incorrect",
+    "selection": "one",
+    "required_selections": 1
+  },
+  "segments": [
+    {
+      "id": "q17-01-title",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問17。給水設備。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17-02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "給水設備に関する記述のうち、適当でないものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "source_span": "給水設備に関する記述のうち、適当でないものはどれか。"
+    },
+    {
+      "id": "q17-03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。受水タンクへの給水には、ウォーターハンマーを起こりにくくするため、一般的に、定水位調整弁が用いられる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q17-04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。水道直結増圧方式は、受水タンクを設ける必要がない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q17-05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。受水タンクは、保守点検及び清掃を考慮し、2槽分割等にする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q17-06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ホースを接続して使用する水栓には、逆サイホン防止のために逆止弁を設ける。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q17-07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "適当でないものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17-08-reveal",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は4番。ホースを接続して使用する水栓には、逆サイホン防止のために逆止弁を設けるです。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q17-09-reason",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "ホースの先が汚れた水に浸かっていると、水道側が負圧になったときに、逆サイホン作用で水を吸い込むおそれがあります。その対策には空気を導入してサイホンを断つバキュームブレーカーを用います。逆止弁とする4番が適当でありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17-10-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について。定水位調整弁はボールタップなどの副弁で主弁をゆっくり開閉するため、急閉によるウォーターハンマーが起こりにくい。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q17-11-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番について。水道直結増圧方式は配水管の水圧を増圧ポンプで高めて直接給水する方式で、受水タンクは不要である。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q17-12-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番について。受水タンクを2槽に分けるなどしておけば、清掃や点検の間も片方の槽で給水を続けられる。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q17-13-summary",
+      "role": "summary",
+      "source_ref": "explanation",
+      "say": "ホース接続水栓の逆サイホン防止は、バキュームブレーカーです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "受水タンクへの給水には、ウォーターハンマーを起こりにくくするため、一般的に、定水位調整弁が用いられる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q17-10-reason"
+      ],
+      "is_official_answer": false
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "水道直結増圧方式は、受水タンクを設ける必要がない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q17-11-reason"
+      ],
+      "is_official_answer": false
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "受水タンクは、保守点検及び清掃を考慮し、2 槽分割等にする。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q17-12-reason"
+      ],
+      "is_official_answer": false
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ホースを接続して使用する水栓には、逆サイホン防止のために逆止弁を設ける。",
+      "error_span": "ホースを接続して使用する水栓には、逆サイホン防止のために逆止弁を設ける。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q17-09-reason"
+      ],
+      "is_official_answer": true
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "問題文、条件、全選択肢、図及び公式ラベル",
+      "source": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/06/20260608k_mondai.pdf",
+      "locator": "No.17、PDF 7ページ"
+    },
+    {
+      "claim": "採用する正答番号",
+      "source": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/06/20260608k_seitou.pdf",
+      "locator": "No.17"
+    },
+    {
+      "claim": "解説及び各肢の判断の元データ",
+      "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/kankoji2/2026-early.json#questions[number=17].explanation,choiceExplanations"
+    },
+    {
+      "claim": "材料、施工又は試験に関する参照仕様",
+      "source": "https://www.mlit.go.jp/gobuild/content/001888797.pdf",
+      "locator": "給水設備"
+    }
+  ]
+}

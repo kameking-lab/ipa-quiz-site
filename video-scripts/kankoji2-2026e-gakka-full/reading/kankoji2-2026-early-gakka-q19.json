@@ -1,0 +1,280 @@
+{
+  "question_id": "kankoji2-2026-early-gakka-q19",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/06/20260608k_mondai.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/06/20260608k_seitou.pdf",
+    "data_path": "data/questions/kankoji2/2026-early.json",
+    "question_number": 19,
+    "pdf_page": 7,
+    "law_reference_date": "未確認（問題データ及び確認できた公式資料に基準日の明記なし）",
+    "attribution": "出典：一般財団法人全国建設研修センター 令和8年度2級管工事施工管理技術検定 第一次検定（前期） No.19。解説は過去問AIが作成。"
+  },
+  "original": {
+    "prompt": "排水設備に関する記述のうち、適当でないものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "オイル阻集器は、汚水中に含まれている動植物系の油脂類を除去するものである。"
+      },
+      {
+        "label_official": "2",
+        "text": "阻集器にはトラップ機能を持つものが多く、器具にトラップを設けると二重トラップになるおそれがある。"
+      },
+      {
+        "label_official": "3",
+        "text": "トラップますは、臭気が逆流しない構造とする。"
+      },
+      {
+        "label_official": "4",
+        "text": "Ｕトラップは、排水配管の途中に設けるトラップである。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "適当でないものはどれか。",
+    "direction": "incorrect",
+    "selection": "one",
+    "required_selections": 1
+  },
+  "segments": [
+    {
+      "id": "q19-01-title",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問19。排水設備、阻集器、トラップ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19-02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "排水設備に関する記述のうち、適当でないものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "source_span": "排水設備に関する記述のうち、適当でないものはどれか。"
+    },
+    {
+      "id": "q19-03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。オイル阻集器は、汚水中に含まれている動植物系の油脂類を除去するものである。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q19-04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。阻集器にはトラップ機能を持つものが多く、器具にトラップを設けると二重トラップになるおそれがある。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q19-05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。トラップますは、臭気が逆流しない構造とする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q19-06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ユートラップは、排水配管の途中に設けるトラップである。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q19-07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "適当でないものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19-08-reveal",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は1番。オイル阻集器は、汚水中に含まれている動植物系の油脂類を除去するものであるです。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q19-09-reason",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "オイル阻集器が除去するのは、ガソリンや機械油などの鉱物油です。調理などで生じる動植物系の油脂類を除去するのは、グリース阻集器です。1番は対象の油を取り違えています。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19-10-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番について。阻集器の多くはトラップ機能を内蔵しています。そのため、さらに器具側にトラップを設けると二重トラップになり、排水の流れが悪くなるおそれがあります。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q19-11-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番について。トラップますは、ます内に封水を保つトラップ機能を持ちます。下流側の下水管などからの臭気が屋内側へ逆流しない構造とします。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q19-12-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番について。ユートラップは、横走りする排水管の途中に設けるトラップで、横主管トラップとも呼ばれます。配管の途中に設けるという記述は正しいです。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q19-13-summary",
+      "role": "summary",
+      "source_ref": "explanation",
+      "say": "鉱物油はオイル阻集器、動植物系の油脂はグリース阻集器です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "オイル阻集器は、汚水中に含まれている動植物系の油脂類を除去するものである。",
+      "error_span": "オイル阻集器は、汚水中に含まれている動植物系の油脂類を除去するものである。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q19-09-reason"
+      ],
+      "is_official_answer": true
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "阻集器にはトラップ機能を持つものが多く、器具にトラップを設けると二重トラップになるおそれがある。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q19-10-reason"
+      ],
+      "is_official_answer": false
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "トラップますは、臭気が逆流しない構造とする。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q19-11-reason"
+      ],
+      "is_official_answer": false
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "Ｕトラップは、排水配管の途中に設けるトラップである。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q19-12-reason"
+      ],
+      "is_official_answer": false
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Ｕ",
+      "meaning": "トラップの形の名称",
+      "reading": "ユー"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "問題文、条件、全選択肢、図及び公式ラベル",
+      "source": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/06/20260608k_mondai.pdf",
+      "locator": "No.19、PDF 7ページ"
+    },
+    {
+      "claim": "採用する正答番号",
+      "source": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/06/20260608k_seitou.pdf",
+      "locator": "No.19"
+    },
+    {
+      "claim": "解説及び各肢の判断の元データ",
+      "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/kankoji2/2026-early.json#questions[number=19].explanation,choiceExplanations"
+    },
+    {
+      "claim": "材料、施工又は試験に関する参照仕様",
+      "source": "https://www.mlit.go.jp/gobuild/content/001888797.pdf",
+      "locator": "排水設備（阻集器・トラップ）"
+    }
+  ]
+}

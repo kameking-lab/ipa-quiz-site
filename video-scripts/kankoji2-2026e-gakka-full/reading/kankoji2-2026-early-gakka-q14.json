@@ -1,0 +1,268 @@
+{
+  "question_id": "kankoji2-2026-early-gakka-q14",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/06/20260608k_mondai.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/06/20260608k_seitou.pdf",
+    "data_path": "data/questions/kankoji2/2026-early.json",
+    "question_number": 14,
+    "pdf_page": 6,
+    "law_reference_date": "未確認（問題データ及び確認できた公式資料に基準日の明記なし）",
+    "attribution": "出典：一般財団法人全国建設研修センター 令和8年度2級管工事施工管理技術検定 第一次検定（前期） No.14。解説は過去問AIが作成。"
+  },
+  "original": {
+    "prompt": "換気設備に関する記述のうち、適当でないものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "第三種機械換気方式では、換気対象室内は負圧となる。"
+      },
+      {
+        "label_official": "2",
+        "text": "火気使用室等で、室内の空気汚染の発生源が局所的に限定される場合には、局所換気が有効である。"
+      },
+      {
+        "label_official": "3",
+        "text": "第二種機械換気方式では、換気対象室内は正圧となる。"
+      },
+      {
+        "label_official": "4",
+        "text": "温度差を利用する自然換気方式では、換気対象室の高い位置に給気口を設ける。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "適当でないものはどれか。",
+    "direction": "incorrect",
+    "selection": "one",
+    "required_selections": 1
+  },
+  "segments": [
+    {
+      "id": "q14-01-title",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問14。換気方式。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14-02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "換気設備に関する記述のうち、適当でないものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "source_span": "換気設備に関する記述のうち、適当でないものはどれか。"
+    },
+    {
+      "id": "q14-03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。第三種機械換気方式では、換気対象室内は負圧となる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q14-04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。火気使用室等で、室内の空気汚染の発生源が局所的に限定される場合には、局所換気が有効である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q14-05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。第二種機械換気方式では、換気対象室内は正圧となる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q14-06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。温度差を利用する自然換気方式では、換気対象室の高い位置に給気口を設ける。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q14-07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "適当でないものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14-08-reveal",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は4番。温度差を利用する自然換気方式では、換気対象室の高い位置に給気口を設けるです。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q14-09-reason",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "温度差による自然換気は、暖かい空気が上昇する性質を利用します。給気口を低い位置に、排気口を高い位置に設けるため、高い位置に給気口を設けるとした4番が逆です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14-10-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について。第三種機械換気は排気だけを機械で行うため、室内は負圧になる。便所などから臭気が他室へ漏れるのを防げる。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q14-11-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番について。発生源が限られる場合は、フードなどで汚染物を発生場所で捕集して排出する局所換気が効率的である。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q14-12-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番について。第二種機械換気は給気だけを機械で行うため、室内は正圧になり、外部からの汚染空気の侵入を防げる。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q14-13-summary",
+      "role": "summary",
+      "source_ref": "explanation",
+      "say": "温度差換気では、低い位置から給気し、高い位置から排気します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "第三種機械換気方式では、換気対象室内は負圧となる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q14-10-reason"
+      ],
+      "is_official_answer": false
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "火気使用室等で、室内の空気汚染の発生源が局所的に限定される場合には、局所換気が有効である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q14-11-reason"
+      ],
+      "is_official_answer": false
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "第二種機械換気方式では、換気対象室内は正圧となる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q14-12-reason"
+      ],
+      "is_official_answer": false
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "温度差を利用する自然換気方式では、換気対象室の高い位置に給気口を設ける。",
+      "error_span": "温度差を利用する自然換気方式では、換気対象室の高い位置に給気口を設ける。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q14-09-reason"
+      ],
+      "is_official_answer": true
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "問題文、条件、全選択肢、図及び公式ラベル",
+      "source": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/06/20260608k_mondai.pdf",
+      "locator": "No.14、PDF 6ページ"
+    },
+    {
+      "claim": "採用する正答番号",
+      "source": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/06/20260608k_seitou.pdf",
+      "locator": "No.14"
+    },
+    {
+      "claim": "解説及び各肢の判断の元データ",
+      "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/kankoji2/2026-early.json#questions[number=14].explanation,choiceExplanations"
+    }
+  ]
+}
