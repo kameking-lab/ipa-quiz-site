@@ -1,0 +1,225 @@
+{
+  "question_id": "judo-seifukushi-2022-annual-am-q49",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zaijusei.com/doc/2023_31_gozen.pdf#page=18",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2023/siken16/dl/seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "名称独占である資格はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "保健師"
+      },
+      {
+        "label_official": "2",
+        "text": "歯科技工士"
+      },
+      {
+        "label_official": "3",
+        "text": "柔道整復師"
+      },
+      {
+        "label_official": "4",
+        "text": "あん摩マッサージ指圧師"
+      }
+    ],
+    "answer_official_label": "1",
+    "question_label_official": "午前 問49"
+  },
+  "ask": {
+    "text": "名称独占である資格を1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "amq49.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問49。名称独占である資格。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq49.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "名称独占である資格はどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq49.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。保健師。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "amq49.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。歯科技工士。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq49.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。柔道整復師。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq49.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。あん摩マッサージ指圧師。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "amq49.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "名称独占である資格を1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq49.c08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番です。1番、保健師。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "amq49.c09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「保健師」という内容でした。保健師助産師看護師法は、資格のない人が保健師の名称を用いて業を行うことを制限します。選択肢2:歯科技工士法は歯科技工を業として行う者を制限する。保健師助産師看護師法は、資格のない人が保健師の名称を用いて業を行うことを制限する。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "amq49.c10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「歯科技工士」という内容でした。歯科技工士法は歯科技工を業として行う者を制限する。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq49.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「柔道整復師」という内容でした。柔道整復師法は柔道整復を業として行う者を制限する。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq49.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「あん摩マッサージ指圧師」という内容でした。あん摩マッサージ指圧の業には原則として免許が必要である。",
+      "transform_codes": [],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "保健師",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "amq49.c09"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "歯科技工士",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq49.c10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "柔道整復師",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq49.c11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "あん摩マッサージ指圧師",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq49.c12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "amq49.c09",
+        "amq49.c10",
+        "amq49.c11",
+        "amq49.c12"
+      ],
+      "kind": "compare",
+      "title": "名称独占である資格",
+      "rows": [
+        [
+          "1番",
+          "保健師"
+        ],
+        [
+          "2番",
+          "歯科技工士"
+        ],
+        [
+          "3番",
+          "柔道整復師"
+        ],
+        [
+          "4番",
+          "あん摩マッサージ指圧師"
+        ]
+      ],
+      "active": {
+        "amq49.c09": 0,
+        "amq49.c10": 1,
+        "amq49.c11": 2,
+        "amq49.c12": 3
+      }
+    }
+  ]
+}

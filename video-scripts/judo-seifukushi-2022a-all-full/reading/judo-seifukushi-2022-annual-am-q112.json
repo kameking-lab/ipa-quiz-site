@@ -1,0 +1,223 @@
+{
+  "question_id": "judo-seifukushi-2022-annual-am-q112",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zaijusei.com/doc/2023_31_gozen.pdf#page=37",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2023/siken16/dl/seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "立位姿勢の重心線が後方を通るのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "足関節"
+      },
+      {
+        "label_official": "2",
+        "text": "膝関節"
+      },
+      {
+        "label_official": "3",
+        "text": "股関節"
+      },
+      {
+        "label_official": "4",
+        "text": "第4腰椎"
+      }
+    ],
+    "answer_official_label": "3",
+    "question_label_official": "午前 問112"
+  },
+  "ask": {
+    "text": "立位姿勢の重心線が後方を通るを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "amq112.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問112。立位の重心線。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq112.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "立位姿勢の重心線が後方を通るのはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq112.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。足関節。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "amq112.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。膝関節。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq112.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。股関節。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq112.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。第4腰椎。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "amq112.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "立位姿勢の重心線が後方を通るを1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq112.c08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番です。3番、股関節。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq112.c09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「股関節」という内容でした。重心線は股関節の軸のやや後方を通る。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq112.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「足関節」という内容でした。標準的な立位では足関節のやや前方を通る。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "amq112.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「膝関節」という内容でした。膝関節の軸よりやや前方を通る。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq112.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「第4腰椎」という内容でした。腰椎の配列には前弯があり、本問の後方を通る基準点は股関節である。",
+      "transform_codes": [],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "足関節",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq112.c10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "膝関節",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq112.c11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "股関節",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "amq112.c09"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "第4腰椎",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq112.c12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "amq112.c09",
+        "amq112.c10",
+        "amq112.c11",
+        "amq112.c12"
+      ],
+      "kind": "compare",
+      "title": "立位の重心線",
+      "rows": [
+        [
+          "1番",
+          "足関節"
+        ],
+        [
+          "2番",
+          "膝関節"
+        ],
+        [
+          "3番",
+          "股関節"
+        ],
+        [
+          "4番",
+          "第4腰椎"
+        ]
+      ],
+      "active": {
+        "amq112.c09": 2,
+        "amq112.c10": 0,
+        "amq112.c11": 1,
+        "amq112.c12": 3
+      }
+    }
+  ]
+}

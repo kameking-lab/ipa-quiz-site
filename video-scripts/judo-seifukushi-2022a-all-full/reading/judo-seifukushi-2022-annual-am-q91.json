@@ -1,0 +1,234 @@
+{
+  "question_id": "judo-seifukushi-2022-annual-am-q91",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zaijusei.com/doc/2023_31_gozen.pdf#page=31",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2023/siken16/dl/seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "αアドレナリン受容体の活性化で生じる反射はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "勃起"
+      },
+      {
+        "label_official": "2",
+        "text": "射精"
+      },
+      {
+        "label_official": "3",
+        "text": "排尿"
+      },
+      {
+        "label_official": "4",
+        "text": "排便"
+      }
+    ],
+    "answer_official_label": "2",
+    "question_label_official": "午前 問91"
+  },
+  "ask": {
+    "text": "アルファアドレナリン受容体の活性化で生じる反射を1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "amq91.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問91。αアドレナリン受容体の活性化。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq91.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アルファアドレナリン受容体の活性化で生じる反射はどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "amq91.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。勃起。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "amq91.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。射精。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq91.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。排尿。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq91.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。排便。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "amq91.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "アルファアドレナリン受容体の活性化で生じる反射を1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq91.c08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番です。2番、射精。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq91.c09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「射精」という内容でした。射精のうち精液を尿道に送り出す過程には、交感神経のアルファ受容体を介する平滑筋収縮が関わる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq91.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「勃起」という内容でした。勃起は主として副交感神経による血管拡張に関わる。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "amq91.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「排尿」という内容でした。排尿時の膀胱排尿筋の収縮は主に副交感神経による。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq91.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「排便」という内容でした。排便には直腸の伸展に応じた反射や副交感神経が関わる。",
+      "transform_codes": [],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "勃起",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq91.c10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "射精",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "amq91.c09"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "排尿",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq91.c11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "排便",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq91.c12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "α",
+      "meaning": "アルファ",
+      "reading": "アルファ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "amq91.c09",
+        "amq91.c10",
+        "amq91.c11",
+        "amq91.c12"
+      ],
+      "kind": "compare",
+      "title": "αアドレナリン受容体の活性化",
+      "rows": [
+        [
+          "1番",
+          "勃起"
+        ],
+        [
+          "2番",
+          "射精"
+        ],
+        [
+          "3番",
+          "排尿"
+        ],
+        [
+          "4番",
+          "排便"
+        ]
+      ],
+      "active": {
+        "amq91.c09": 1,
+        "amq91.c10": 0,
+        "amq91.c11": 2,
+        "amq91.c12": 3
+      }
+    }
+  ]
+}

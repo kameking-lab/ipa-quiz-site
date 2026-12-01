@@ -1,0 +1,247 @@
+{
+  "question_id": "judo-seifukushi-2022-annual-pm-q81",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.zaijusei.com/doc/2023_31_gogo.pdf#page=26",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2023/siken16/dl/seitou.pdf#page=2"
+  },
+  "original": {
+    "prompt": "放射線を用いないのはどれか。2つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "CT検査"
+      },
+      {
+        "label_official": "2",
+        "text": "MRI検査"
+      },
+      {
+        "label_official": "3",
+        "text": "超音波検査"
+      },
+      {
+        "label_official": "4",
+        "text": "単純エックス線検査"
+      }
+    ],
+    "answer_official_label": "2,3",
+    "question_label_official": "午後 問81",
+    "answer_official_labels": [
+      "2",
+      "3"
+    ]
+  },
+  "ask": {
+    "text": "放射線を用いないものを2つ選んでください。",
+    "direction": "incorrect",
+    "selection": "count",
+    "count": 2
+  },
+  "segments": [
+    {
+      "id": "pmq81.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問81。放射線。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "pmq81.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "放射線を用いないのはどれか。2つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "pmq81.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。シーティー検査。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pmq81.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エムアールアイ検査。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pmq81.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。超音波検査。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pmq81.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。単純エックス線検査。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pmq81.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "放射線を用いないものを2つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "pmq81.c08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番と3番です。2番、エムアールアイ検査。3番、超音波検査。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2,3"
+    },
+    {
+      "id": "pmq81.c09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「エムアールアイ検査」という内容でした。エムアールアイは磁場と電波を、超音波検査は音波の反射を使う。シーティーと単純エックス線撮影は電離放射線であるエックス線を使う。磁場と高周波を用いるため、電離放射線の被ばくを伴わない。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pmq81.c10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「超音波検査」という内容でした。高い周波数の音波を送り、戻る反射波を画像にする。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "pmq81.c11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「シーティー検査」という内容でした。エックス線の吸収の差を測り、断層像を再構成する。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pmq81.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「単純エックス線検査」という内容でした。エックス線を体に通し、透過した線量の差を画像にする。",
+      "transform_codes": [],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "CT検査",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "pmq81.c11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "MRI検査",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "pmq81.c09"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "超音波検査",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "pmq81.c10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "単純エックス線検査",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "pmq81.c12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "CT",
+      "meaning": "シーティー",
+      "reading": "シーティー"
+    },
+    {
+      "literal": "MRI",
+      "meaning": "エムアールアイ",
+      "reading": "エムアールアイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "pmq81.c09",
+        "pmq81.c10",
+        "pmq81.c11",
+        "pmq81.c12"
+      ],
+      "kind": "compare",
+      "title": "放射線",
+      "rows": [
+        [
+          "1番",
+          "CT検査"
+        ],
+        [
+          "2番",
+          "MRI検査"
+        ],
+        [
+          "3番",
+          "超音波検査"
+        ],
+        [
+          "4番",
+          "単純エックス線検査"
+        ]
+      ],
+      "active": {
+        "pmq81.c09": 1,
+        "pmq81.c10": 2,
+        "pmq81.c11": 0,
+        "pmq81.c12": 3
+      }
+    }
+  ]
+}

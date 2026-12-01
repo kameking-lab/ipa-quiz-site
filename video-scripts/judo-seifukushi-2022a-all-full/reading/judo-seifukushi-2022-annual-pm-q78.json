@@ -1,0 +1,223 @@
+{
+  "question_id": "judo-seifukushi-2022-annual-pm-q78",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.zaijusei.com/doc/2023_31_gogo.pdf#page=25",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2023/siken16/dl/seitou.pdf#page=2"
+  },
+  "original": {
+    "prompt": "高齢者の転倒リスクでないのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "足元を注視して歩いている。"
+      },
+      {
+        "label_official": "2",
+        "text": "踵から接地して歩いている。"
+      },
+      {
+        "label_official": "3",
+        "text": "遠近両用メガネをかけている。"
+      },
+      {
+        "label_official": "4",
+        "text": "たくさんの薬を服用している。"
+      }
+    ],
+    "answer_official_label": "2",
+    "question_label_official": "午後 問78"
+  },
+  "ask": {
+    "text": "高齢者の転倒リスクでないものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "pmq78.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問78。高齢者の転倒リスク。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "pmq78.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "高齢者の転倒リスクでないのはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "pmq78.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。足元を注視して歩いている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pmq78.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。踵から接地して歩いている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pmq78.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。遠近両用メガネをかけている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pmq78.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。たくさんの薬を服用している。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pmq78.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "高齢者の転倒リスクでないものを1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "pmq78.c08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番です。2番、踵から接地して歩いている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pmq78.c09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「踵から接地して歩いている」という内容でした。踵からの接地は通常の歩行周期でみられる。転倒リスクを評価するときは視野、歩容、服用薬などの条件を見る。歩行周期の初期接地として通常みられる。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "pmq78.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「足元を注視して歩いている」という内容でした。足元ばかり見ると、進行方向の障害物や人に気づきにくくなる。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "pmq78.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「遠近両用メガネをかけている」という内容でした。レンズの境界や下方視のぼけが、段差を判断する際に影響し得る。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "pmq78.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「たくさんの薬を服用している」という内容でした。薬による眠気、ふらつきや起立性低血圧などは転倒につながり得る。",
+      "transform_codes": [],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "足元を注視して歩いている。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "pmq78.c10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "踵から接地して歩いている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "pmq78.c09"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "遠近両用メガネをかけている。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "pmq78.c11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "たくさんの薬を服用している。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "pmq78.c12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "pmq78.c09",
+        "pmq78.c10",
+        "pmq78.c11",
+        "pmq78.c12"
+      ],
+      "kind": "compare",
+      "title": "高齢者の転倒リスク",
+      "rows": [
+        [
+          "1番",
+          "足元を注視して歩いている"
+        ],
+        [
+          "2番",
+          "踵から接地して歩いている"
+        ],
+        [
+          "3番",
+          "遠近両用メガネをかけている"
+        ],
+        [
+          "4番",
+          "たくさんの薬を服用している"
+        ]
+      ],
+      "active": {
+        "pmq78.c09": 1,
+        "pmq78.c10": 0,
+        "pmq78.c11": 2,
+        "pmq78.c12": 3
+      }
+    }
+  ]
+}

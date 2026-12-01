@@ -1,0 +1,227 @@
+{
+  "question_id": "judo-seifukushi-2022-annual-pm-q24",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.zaijusei.com/doc/2023_31_gogo.pdf#page=11",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2023/siken16/dl/seitou.pdf#page=2"
+  },
+  "original": {
+    "prompt": "診察で正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "診療録は記載しなくてもよい。"
+      },
+      {
+        "label_official": "2",
+        "text": "主観的情報より客観的情報が重要である。"
+      },
+      {
+        "label_official": "3",
+        "text": "治療者と患者との信頼関係の構築は治療効果に影響する。"
+      },
+      {
+        "label_official": "4",
+        "text": "個人情報を保護するために診療録は速やかに破棄することが望ましい。"
+      }
+    ],
+    "answer_official_label": "3",
+    "question_label_official": "午後 問24"
+  },
+  "ask": {
+    "text": "診察で正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "pmq24.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。診察の方法。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "pmq24.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "診察で正しいのはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "pmq24.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。診療録は記載しなくてもよい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pmq24.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。主観的情報より客観的情報が重要である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pmq24.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。治療者と患者との信頼関係の構築は治療効果に影響する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pmq24.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。個人情報を保護するために診療録は速やかに破棄することが望ましい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pmq24.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "診察で正しいものを1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "pmq24.c08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番です。3番、治療者と患者との信頼関係の構築は治療効果に影響する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pmq24.c09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「治療者と患者との信頼関係の構築は治療効果に影響する」という内容でした。信頼関係があると、患者が情報を共有し、説明を理解して治療に参加しやすくなります。診察では患者の訴えと客観的所見の両方を扱う。率直な情報共有や治療方針の合意、治療への参加を支える。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "pmq24.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「診療録は記載しなくてもよい」という内容でした。診察の経過を共有、検証できるように記録します。医師の診療録には法定の記載義務がある。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pmq24.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「主観的情報より客観的情報が重要である」という内容でした。患者自身が訴える症状と診察、検査所見を組み合わせて判断する。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pmq24.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「個人情報を保護するために診療録は速やかに破棄することが望ましい」という内容でした。個人情報は適切に管理し、必要な期間は記録を保存する。",
+      "transform_codes": [],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "診療録は記載しなくてもよい。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "pmq24.c10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "主観的情報より客観的情報が重要である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "pmq24.c11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "治療者と患者との信頼関係の構築は治療効果に影響する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "pmq24.c09"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "個人情報を保護するために診療録は速やかに破棄することが望ましい。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "pmq24.c12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "pmq24.c09",
+        "pmq24.c10",
+        "pmq24.c11",
+        "pmq24.c12"
+      ],
+      "kind": "compare",
+      "title": "診察の方法",
+      "rows": [
+        [
+          "1番",
+          "診療録は記載しなくてもよい"
+        ],
+        [
+          "2番",
+          "主観的情報より客観的情報が重要である"
+        ],
+        [
+          "3番",
+          "治療者と患者との信頼関係の構築は治療効果に影響する"
+        ],
+        [
+          "4番",
+          "個人情報を保護するために診療録は速やかに破棄することが望ましい"
+        ]
+      ],
+      "active": {
+        "pmq24.c09": 2,
+        "pmq24.c10": 0,
+        "pmq24.c11": 1,
+        "pmq24.c12": 3
+      }
+    }
+  ]
+}

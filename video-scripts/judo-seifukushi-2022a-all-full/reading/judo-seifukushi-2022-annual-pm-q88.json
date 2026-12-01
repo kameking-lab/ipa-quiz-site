@@ -1,0 +1,200 @@
+{
+  "question_id": "judo-seifukushi-2022-annual-pm-q88",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.zaijusei.com/doc/2023_31_gogo.pdf#page=27",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2023/siken16/dl/seitou.pdf#page=2"
+  },
+  "original": {
+    "prompt": "骨折で血尿が生じやすいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "尾骨"
+      },
+      {
+        "label_official": "2",
+        "text": "恥骨"
+      },
+      {
+        "label_official": "3",
+        "text": "坐骨"
+      },
+      {
+        "label_official": "4",
+        "text": "仙骨"
+      }
+    ],
+    "answer_official_label": "2",
+    "question_label_official": "午後 問88"
+  },
+  "ask": {
+    "text": "骨折で血尿が生じやすいを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "pmq88.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問88。骨折と血尿。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "pmq88.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "骨折で血尿が生じやすいのはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "pmq88.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。尾骨。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pmq88.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。恥骨。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pmq88.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。坐骨。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pmq88.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。仙骨。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pmq88.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "骨折で血尿が生じやすいを1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "pmq88.c08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番です。2番、恥骨。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pmq88.c09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「恥骨」という内容でした。骨折は、骨にひびが入ったり折れたりした状態です。恥骨周辺の骨盤骨折では膀胱や尿道が損傷することがあります。骨盤外傷に血尿を伴う場合は尿路の合併損傷を疑う。骨盤前部で膀胱や尿道に近く、損傷に伴って血尿が出ることがある。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "pmq88.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「尾骨」という内容でした。尾骨は骨盤後下方に位置し、単独骨折では前方尿路損傷を典型的に伴わない。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "pmq88.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「坐骨」という内容でした。単独の坐骨骨折より、前方の恥骨周辺の損傷が尿路損傷の手掛かりとなる。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "pmq88.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「仙骨」という内容でした。骨盤後方の損傷で、病型によって仙骨神経などの合併損傷を考える。",
+      "transform_codes": [],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "尾骨",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "pmq88.c10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "恥骨",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "pmq88.c09"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "坐骨",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "pmq88.c11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "仙骨",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "pmq88.c12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "pmq88.c09",
+      "kind": "term_list",
+      "title": "骨折",
+      "rows": [
+        [
+          "骨折",
+          "骨にひびが入ったり折れたりした状態"
+        ]
+      ]
+    }
+  ]
+}
