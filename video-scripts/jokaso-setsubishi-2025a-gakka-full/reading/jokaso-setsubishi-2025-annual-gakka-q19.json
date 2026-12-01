@@ -1,0 +1,234 @@
+{
+  "question_id": "jokaso-setsubishi-2025-annual-gakka-q19",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jeces.or.jp/files/libs/3225/20250714163125381.pdf#page=7",
+    "answer_url": "https://www.jeces.or.jp/files/libs/3227/202507151134224870.pdf"
+  },
+  "original": {
+    "prompt": "1日当たり1.0m³の汚水を処理する小型浄化槽の薬剤筒内に、1錠100g、有効塩素量75％の次亜塩素酸カルシウム錠を消毒剤として8錠充填した。処理水1.0m³当たり有効塩素5gが溶解する場合、充填した消毒剤がすべて消費されるまでの日数（日）として、最も適当な値は次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "100"
+      },
+      {
+        "label_official": "2",
+        "text": "120"
+      },
+      {
+        "label_official": "3",
+        "text": "140"
+      },
+      {
+        "label_official": "4",
+        "text": "160"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "消毒剤の消費日数について、最も適当な値を一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q19.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。消毒剤の消費日数。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q19.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "1日当たり1点ゼロ立方メートルの汚水を処理する小型浄化槽の薬剤筒内に、1錠100グラム、有効塩素量75パーセントの次亜塩素酸カルシウム錠を消毒剤として8錠充填した。処理水1点ゼロ立方メートル当たり有効塩素5グラムが溶解する場合、充填した消毒剤がすべて消費されるまでの日数、日、として、最も適当な値は次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。100日。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q19.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。120日。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q19.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。140日。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q19.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。160日。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q19.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "消毒剤の消費日数について、最も適当な値を一つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q19.c08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。120日。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q19.c09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の内容は、120日。条件は一錠百グラムで八錠、有効塩素の割合が七十五パーセントです。一日に一点〇立方メートルを処理し、その水量につき五グラムが溶けます。初めの有効塩素は百掛ける八掛ける〇点七五で、六百グラムです。一日で五グラムずつ使うので、六百を五で割り、百二十日です。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "q19.c10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "一日で五グラムずつ使うので、六百を五で割り、百二十日です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "100",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q19.c09"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "120",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q19.c09"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "140",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q19.c09"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "160",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q19.c09"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m3",
+      "meaning": "立方メートル",
+      "reading": "立方メートル"
+    },
+    {
+      "literal": "g",
+      "meaning": "グラム",
+      "reading": "グラム"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q19.c09",
+        "q19.c10"
+      ],
+      "kind": "calc",
+      "title": "消毒剤の消費日数",
+      "rows": [
+        [
+          "初めの有効塩素",
+          "100 × 8 × 0.75 = 600 g"
+        ],
+        [
+          "毎日の消費",
+          "1.0 × 5 = 5 g"
+        ],
+        [
+          "消費日数",
+          "600 ÷ 5 = 120日"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "薬剤",
+          "100 g/錠・8錠"
+        ],
+        [
+          "有効塩素",
+          "75%"
+        ],
+        [
+          "処理水",
+          "1.0 m³/日"
+        ],
+        [
+          "溶解量",
+          "5 g/m³"
+        ]
+      ],
+      "progressive": true
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式問題の条件と途中計算",
+      "source": "https://www.jeces.or.jp/files/libs/3225/20250714163125381.pdf#page=7"
+    }
+  ]
+}
