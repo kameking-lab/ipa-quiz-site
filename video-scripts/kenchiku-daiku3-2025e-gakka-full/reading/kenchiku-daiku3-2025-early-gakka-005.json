@@ -79,7 +79,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。この記述は正しいです。",
+      "say": "正解はまる。2階建ての木造住宅では、通し柱と管柱を使います。",
       "transform_codes": [
         "label"
       ],
@@ -89,7 +89,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "通し柱は上下の階を通して設ける柱、管柱は各階ごとに設ける柱です。",
+      "say": "2階建ての木造住宅には通し柱と管柱がある、という記述でした。通し柱は1階から2階まで続く1本の柱です。管柱は、その階の高さに合わせて設ける柱です。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -100,7 +100,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "2階建て木造住宅の柱の区分として、両者を挙げた記述は適切です。",
+      "say": "柱が上下の階に続くか、その階で終わるかで名前が変わります。",
       "transform_codes": []
     }
   ],
@@ -108,7 +108,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "2階建て木造住宅の柱には、通し柱と管柱がある。",
+      "judgement_span": "通し柱と管柱がある",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s07"
@@ -116,7 +116,7 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "2階建て木造住宅の柱には、通し柱と管柱がある。",
+      "judgement_span": "通し柱と管柱がある",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s07"
@@ -132,6 +132,25 @@
       "literal": "×",
       "meaning": "真偽法の公式ラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s07"
+      ],
+      "kind": "compare",
+      "title": "2階建て住宅の柱",
+      "rows": [
+        [
+          "通し柱",
+          "1階から2階まで続く"
+        ],
+        [
+          "管柱",
+          "各階ごとに設ける"
+        ]
+      ]
     }
   ]
 }

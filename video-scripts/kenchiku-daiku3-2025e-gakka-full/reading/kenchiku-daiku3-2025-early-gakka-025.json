@@ -79,7 +79,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。この記述は誤りです。",
+      "say": "正解はばつ。一般に、心材の方が辺材より腐りにくいです。",
       "transform_codes": [
         "label"
       ],
@@ -89,7 +89,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "一般には、辺材より心材の方が腐朽に対する抵抗性が高くなります。",
+      "say": "辺材の方が心材より腐りにくい、という記述でした。辺材は、幹の外側で水を運ぶ部分です。心材は中心側で、腐りにくさに関わる成分を含む場合があり、一般に辺材より耐久性があります。",
       "transform_codes": [
         "format"
       ],
@@ -99,7 +99,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "設問は辺材と心材の比較が逆です。",
+      "say": "木の断面では、外側の辺材と中心側の心材で、腐りにくさが異なります。",
       "transform_codes": []
     }
   ],
@@ -107,15 +107,15 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "木材の辺材は、一般に、心材よりも腐りにくい。",
-      "error_span": "木材の辺材は、一般に、心材よりも腐りにくい。",
+      "judgement_span": "辺材は、一般に、心材よりも腐りにくい",
+      "error_span": "辺材は、一般に、心材よりも腐りにくい",
       "reason_mode": "omitted_trivial",
       "covered_by": "s07"
     },
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "木材の辺材は、一般に、心材よりも腐りにくい。",
+      "judgement_span": "辺材は、一般に、心材よりも腐りにくい",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s07"
@@ -137,6 +137,25 @@
     {
       "claim": "正答の解説で参照する原データの出典",
       "source": "https://www.nilim.go.jp/lab/bcg/siryou/tnn/tnn0975pdf/ks097509.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s07"
+      ],
+      "kind": "compare",
+      "title": "木の断面と腐りにくさ",
+      "rows": [
+        [
+          "辺材",
+          "樹皮に近い外側"
+        ],
+        [
+          "心材",
+          "中心側。一般に辺材より腐りにくい"
+        ]
+      ]
     }
   ]
 }
