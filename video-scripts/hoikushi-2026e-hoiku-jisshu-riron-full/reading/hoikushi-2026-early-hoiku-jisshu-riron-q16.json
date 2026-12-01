@@ -1,0 +1,416 @@
+{
+  "question_id": "hoikushi-2026-early-hoiku-jisshu-riron-q16",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.hoyokyo.or.jp/08AP9-1.pdf",
+    "answer_url": "https://www.hoyokyo.or.jp/exam/pasttest/08-1.html",
+    "law_reference_date": "2026-04-18"
+  },
+  "original": {
+    "prompt": "次の【事例】を読んで、【設問】に答えなさい。",
+    "conditions": [
+      "【事例】",
+      "Ｎさん（大学生）は、保育所での実習を1週間後に控えている。実習を行うにあたり、授業等で学んだことを改めて整理しようと考えた。",
+      "【設問】",
+      "実習に際しての留意事項として、適切なものを○、不適切なものを×とした場合の正しい組み合わせを1つ選びなさい。",
+      "Ａ　実習中に知り得た、子どもや実習先の情報を漏洩してはならない。",
+      "Ｂ　自身に発熱があっても、無理をすれば実習が可能な場合は、休まずに実習に行くことが重要である。",
+      "Ｃ　決められた実習内容を行うことが大切であるため、自らの実習課題を設定する必要はない。",
+      "Ｄ　実習生であっても、子どもの人権及び最善の利益を考慮して実習を行う。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Ａ○ Ｂ○ Ｃ○ Ｄ×"
+      },
+      {
+        "label_official": "2",
+        "text": "Ａ○ Ｂ○ Ｃ× Ｄ○"
+      },
+      {
+        "label_official": "3",
+        "text": "Ａ○ Ｂ× Ｃ× Ｄ○"
+      },
+      {
+        "label_official": "4",
+        "text": "Ａ× Ｂ○ Ｃ○ Ｄ×"
+      },
+      {
+        "label_official": "5",
+        "text": "Ａ× Ｂ× Ｃ○ Ｄ○"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "実習の留意事項で、適切をまる、不適切をばつとした正しい組み合わせを1つ選びなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。保育実習の準備と留意点。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の、事例、を読んで、設問、に答えなさい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "事例。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "エヌさん、大学生、は、保育所での実習を1週間後に控えている。実習を行うにあたり、授業等で学んだことを改めて整理しようと考えた。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "設問。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "実習に際しての留意事項として、適切なものをまる、不適切なものをばつとした場合の正しい組み合わせを1つ選びなさい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s07",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "記述エー。実習中に知り得た、子どもや実習先の情報を漏洩してはならない。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "記述ビー。自身に発熱があっても、無理をすれば実習が可能な場合は、休まずに実習に行くことが重要である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "condition",
+      "source_ref": "conditions[6]",
+      "say": "記述シー。決められた実習内容を行うことが大切であるため、自らの実習課題を設定する必要はない。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "condition",
+      "source_ref": "conditions[7]",
+      "say": "記述ディー。実習生であっても、子どもの人権及び最善の利益を考慮して実習を行う。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s11",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーはまる、ビーはまる、シーはまる、ディーはばつ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エーはまる、ビーはまる、シーはばつ、ディーはまる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エーはまる、ビーはばつ、シーはばつ、ディーはまる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s14",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エーはばつ、ビーはまる、シーはまる、ディーはばつ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s15",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。エーはばつ、ビーはばつ、シーはまる、ディーはまる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s16",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "実習の留意事項で、適切をまる、不適切をばつとした正しい組み合わせを1つ選びなさい。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s17",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は3番。エーはまる、ビーはばつ、シーはばつ、ディーはまる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s18",
+      "role": "reason",
+      "source_ref": "answer_official_label",
+      "say": "エー、守秘義務、とディー、子どもの人権、最善の利益への配慮、は適切。ビー、発熱時の無理な出席、とシー、自らの実習課題を設定しない、は不適切であり、まるばつばつまるの組み合わせが一致する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s19",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。ビーの、発熱があっても無理をして実習に行く、は子どもへの感染リスクがあり不適切で、シーの、実習課題を設定する必要はない、も誤りのためばつが正しい。また、適切なディーをばつとしている点も誤り。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s20",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。ビーをまるとしている点が誤り。発熱時は無理をせず、実習先と養成校に連絡して休むのが適切で、子どもへの感染予防の観点からもばつとなる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s21",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番。適切なエーをばつ、不適切なシーをまるとしている点が誤り。実習生は自分で実習課題を設定し、目的意識をもって実習に臨むことが求められる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s22",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。守秘義務を定めたエーは適切なのでまるが正しい。不適切なビー、シーをまる、適切なディーをばつとしている点も誤り。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s23",
+      "role": "summary",
+      "source_ref": "answer_official_label",
+      "say": "ビー、発熱時の無理な出席、とシー、自らの実習課題を設定しない、は不適切であり、まるばつばつまるの組み合わせが一致する。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "Ａ○ Ｂ○ Ｃ○ Ｄ×",
+      "error_span": "Ａ○ Ｂ○ Ｃ○ Ｄ×",
+      "reason_mode": "detailed",
+      "covered_by": "s19"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "Ａ○ Ｂ○ Ｃ× Ｄ○",
+      "error_span": "Ａ○ Ｂ○ Ｃ× Ｄ○",
+      "reason_mode": "detailed",
+      "covered_by": "s20"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "Ａ○ Ｂ× Ｃ× Ｄ○",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s18"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "Ａ× Ｂ○ Ｃ○ Ｄ×",
+      "error_span": "Ａ× Ｂ○ Ｃ○ Ｄ×",
+      "reason_mode": "brief",
+      "covered_by": "s22"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "Ａ× Ｂ× Ｃ○ Ｄ○",
+      "error_span": "Ａ× Ｂ× Ｃ○ Ｄ○",
+      "reason_mode": "detailed",
+      "covered_by": "s21"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "N",
+      "meaning": "英字の読み",
+      "reading": "エヌ"
+    },
+    {
+      "literal": "×",
+      "meaning": "真偽を示す印",
+      "reading": "ばつ"
+    },
+    {
+      "literal": "○",
+      "meaning": "真偽を示す印",
+      "reading": "まる"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字の読み",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字の読み",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字の読み",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "英字の読み",
+      "reading": "ディー"
+    },
+    {
+      "literal": "A○",
+      "meaning": "記述ラベルと真偽の対応",
+      "reading": "エーはまる、"
+    },
+    {
+      "literal": "B○",
+      "meaning": "記述ラベルと真偽の対応",
+      "reading": "ビーはまる、"
+    },
+    {
+      "literal": "C○",
+      "meaning": "記述ラベルと真偽の対応",
+      "reading": "シーはまる、"
+    },
+    {
+      "literal": "D×",
+      "meaning": "記述ラベルと真偽の対応",
+      "reading": "ディーはばつ、"
+    },
+    {
+      "literal": "C×",
+      "meaning": "記述ラベルと真偽の対応",
+      "reading": "シーはばつ、"
+    },
+    {
+      "literal": "D○",
+      "meaning": "記述ラベルと真偽の対応",
+      "reading": "ディーはまる、"
+    },
+    {
+      "literal": "B×",
+      "meaning": "記述ラベルと真偽の対応",
+      "reading": "ビーはばつ、"
+    },
+    {
+      "literal": "A×",
+      "meaning": "記述ラベルと真偽の対応",
+      "reading": "エーはばつ、"
+    }
+  ]
+}
