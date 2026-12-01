@@ -1,0 +1,258 @@
+{
+  "question_id": "radio21-general1-2026-09-tiri-q34",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kakomon-ai.jp/exam-library/nichimu/general1/2026-09/sogo-tu-1-tiri.pdf",
+    "answer_url": "https://www.kakomon-ai.jp/exam-library/nichimu/general1/2026-09/sogo-tu-1-tiri-kaito.pdf"
+  },
+  "original": {
+    "prompt": "[34] 我が国の船舶の寄港地である次の都市の所属国名を選べ。\nSalvador",
+    "conditions": [
+      "次表のＡ群のそれぞれの都市は、我が国の船舶の寄港地であるが、それぞれの所属国名をＢ群から一つ選び、その番号で答えよ。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Republic of Ecuador"
+      },
+      {
+        "label_official": "2",
+        "text": "Federative Republic of Brazil"
+      },
+      {
+        "label_official": "3",
+        "text": "Republic of Peru"
+      },
+      {
+        "label_official": "4",
+        "text": "Republic of Costa Rica"
+      },
+      {
+        "label_official": "5",
+        "text": "Bolivarian Republic of Venezuela"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "サルヴァドールの所属国名を一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問34。サルヴァドールの所属国。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "都市名はサルヴァドールです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エー群の都市は、我が国の船舶の寄港地です。所属国名をビー群から一つ選び、番号で答えてください。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エクアドル共和国。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ブラジル連邦共和国。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ペルー共和国。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。コスタリカ共和国。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ベネズエラ、ボリバル共和国。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "サルヴァドールの所属国名を一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。ブラジル連邦共和国です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "サルヴァドールはブラジル東部の大西洋沿岸にある、バイーア州の港です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "南米の太平洋岸と大西洋岸を分けると、港の位置が分かりやすくなります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "Republic of Ecuador",
+      "error_span": "Republic of Ecuador",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "Federative Republic of Brazil",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "Republic of Peru",
+      "error_span": "Republic of Peru",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "Republic of Costa Rica",
+      "error_span": "Republic of Costa Rica",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "Bolivarian Republic of Venezuela",
+      "error_span": "Bolivarian Republic of Venezuela",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Republic of Ecuador",
+      "meaning": "地名・局名の読み",
+      "reading": "エクアドル共和国"
+    },
+    {
+      "literal": "Federative Republic of Brazil",
+      "meaning": "地名・局名の読み",
+      "reading": "ブラジル連邦共和国"
+    },
+    {
+      "literal": "Republic of Peru",
+      "meaning": "地名・局名の読み",
+      "reading": "ペルー共和国"
+    },
+    {
+      "literal": "Republic of Costa Rica",
+      "meaning": "地名・局名の読み",
+      "reading": "コスタリカ共和国"
+    },
+    {
+      "literal": "Bolivarian Republic of Venezuela",
+      "meaning": "地名・局名の読み",
+      "reading": "ベネズエラ、ボリバル共和国"
+    },
+    {
+      "literal": "Salvador",
+      "meaning": "地名・局名の読み",
+      "reading": "サルヴァドール"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "地理上の位置と設問の照合",
+      "source": "https://www.kakomon-ai.jp/exam-library/nichimu/general1/2026-09/sogo-tu-1-tiri.pdf#page=4"
+    },
+    {
+      "claim": "各候補が指す位置",
+      "source": "data/questions/general1/two-sittings.json#radio21-general1-2026-09-tiri-q34"
+    }
+  ]
+}
