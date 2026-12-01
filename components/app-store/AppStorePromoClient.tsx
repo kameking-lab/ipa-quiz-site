@@ -13,11 +13,17 @@ const getServerSnapshot = () => false;
 // iPhone アプリしか無いので、Android では App Store の案内を出さない（トップでは「ホーム画面に追加」を出す）。
 const getBrowserSnapshot = () => !nativeClient() && !/android/i.test(navigator.userAgent);
 
+function isAppleMobile(): boolean {
+  if (typeof navigator === "undefined") return false;
+  return /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+}
+
 export function AppStorePromoClient({ className, hideOnHome = false }: { className?: string; hideOnHome?: boolean }) {
   const browser = useSyncExternalStore(subscribe, getBrowserSnapshot, getServerSnapshot);
   const pathname = usePathname();
-  // トップは本文側（HomeAppPromo）に同じバッジがあるので、フッターでは重ねて出さない。
-  if (!browser || (hideOnHome && pathname === "/")) return null;
+  // トップで本文側（HomeAppPromo）にバッジが出るのは iPhone/iPad だけなので、その時だけフッターでは重ねて出さない。
+  // PC のトップではフッターのバッジを残す。
+  if (!browser || (hideOnHome && pathname === "/" && isAppleMobile())) return null;
 
   return (
     <div className={cn("native-app-hidden", className)}>
