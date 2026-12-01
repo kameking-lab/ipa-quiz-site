@@ -1,0 +1,266 @@
+{
+  "question_id": "yamaguchi-chori-2023-annual-gakka-q13",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.yamaguchi.lg.jp/uploaded/attachment/208492.pdf#page=6",
+    "answer_url": "https://www.pref.yamaguchi.lg.jp/uploaded/attachment/208492.pdf#page=22",
+    "law_reference_date": "2023-08-19"
+  },
+  "original": {
+    "prompt": "次の記述は鶏卵について述べたものです。(　)に入る語句の組合せのうち、正しいものを一つ選びなさい。\n\n鶏卵は消化がよく、(　A　)が優れ、各種の栄養素を含む栄養価の高い食品であるが、(　B )は含まれない。卵黄、卵白、卵殻の3部分からなり、重さの割合は(　C )である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "アミノ酸価 ―　ビタミンD　―　6:3:1"
+      },
+      {
+        "label_official": "2",
+        "text": "アミノ酸価 ―　ビタミンC　―　3:6:1"
+      },
+      {
+        "label_official": "3",
+        "text": "脂 質　価　―　ビタミンC　―　6:3:1"
+      },
+      {
+        "label_official": "4",
+        "text": "脂 質　価　―　ビタミンD　―　3:6:1"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "鶏卵の栄養と構成について、正しいものの組合せを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q13.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。鶏卵の栄養と構成。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述は鶏卵について述べたものです。空欄に入る語句の組合せのうち、正しいものを一つ選びなさい。鶏卵は消化がよく、空欄エーが優れ、各種の栄養素を含む栄養価の高い食品であるが、空欄ビーは含まれない。卵黄、卵白、卵殻の3部分からなり、重さの割合は空欄シーである。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。アミノ酸価 ― ビタミンディー ― 6対3対1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q13.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。アミノ酸価 ― ビタミンシー ― 3対6対1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q13.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。脂 質 価 ― ビタミンシー ― 6対3対1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q13.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。脂 質 価 ― ビタミンディー ― 3対6対1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q13.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "鶏卵の栄養と構成について、正しいものの組合せを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.c08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番、アミノ酸価 ― ビタミンシー ― 3対6対1です。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q13.c09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の内容は、アミノ酸価 ― ビタミンシー ― 3対6対1。鶏卵はアミノ酸価が高く、ビタミンシーはほとんど含まない。重さはおおむね卵黄3、卵白6、卵殻1の割合です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q13.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の内容は、アミノ酸価 ― ビタミンディー ― 6対3対1。鶏卵のアミノ酸価は優れているが、ビタミンディーは卵黄に含まれます。卵黄は卵白より軽い。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q13.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の内容は、脂 質 価 ― ビタミンシー ― 6対3対1。ビタミンシーの欄は合うが、たんぱく質の質を示すのはアミノ酸価です。卵黄と卵白の重さの比も逆になっています。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q13.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の内容は、脂 質 価 ― ビタミンディー ― 3対6対1。重さの比は合うが、鶏卵はビタミンディーを含む。また、設問がたんぱく質の質について示しているのはアミノ酸価です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q13.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "重さはおおむね卵黄3、卵白6、卵殻1の割合です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "アミノ酸価 ―　ビタミンD　―　6:3:1",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "アミノ酸価 ―　ビタミンC　―　3:6:1",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "脂 質　価　―　ビタミンC　―　6:3:1",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "脂 質　価　―　ビタミンD　―　3:6:1",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q13.c09",
+        "q13.c10",
+        "q13.c11"
+      ],
+      "kind": "compare",
+      "title": "鶏卵の栄養と構成",
+      "rows": [
+        [
+          "2番 アミノ酸価 ― ビタミンC ― 3:6:1",
+          "鶏卵はアミノ酸価が高く、ビタミンCはほとんど含まない"
+        ],
+        [
+          "1番 アミノ酸価 ― ビタミンD ― 6:3:1",
+          "鶏卵のアミノ酸価は優れているが、ビタミンDは卵黄に含まれる"
+        ],
+        [
+          "3番 脂 質 価 ― ビタミンC ― 6:3:1",
+          "ビタミンCの欄は合うが、たんぱく質の質を示すのはアミノ酸価である"
+        ]
+      ],
+      "active": {
+        "q13.c09": 0,
+        "q13.c10": 1,
+        "q13.c11": 2
+      }
+    }
+  ]
+}
