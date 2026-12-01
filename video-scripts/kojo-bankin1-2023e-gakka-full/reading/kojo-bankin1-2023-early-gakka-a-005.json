@@ -1,0 +1,213 @@
+{
+  "question_id": "kojo-bankin1-2023-early-gakka-a-005",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B25-%E5%B7%A5%E5%A0%B4%E6%9D%BF%E9%87%91%EF%BC%88%E6%9B%B2%E3%81%92%E6%9D%BF%E9%87%91%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B25-%E5%B7%A5%E5%A0%B4%E6%9D%BF%E9%87%91%EF%BC%88%E6%9B%B2%E3%81%92%E6%9D%BF%E9%87%91%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "下図のように1辺が1200mmの正方形の材料から、直径700mmの円盤を2枚取ることはできない。ただし、√2＝1.41とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "円盤の板取りの記述は正しいですか。まるか、ばつか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q5.title01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。円盤の板取り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.figure_notice01",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.prompt01",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図に示された形の場合、1辺が1200ミリメートルの正方形の材料から、直径700ミリメートルの円盤を2枚取ることはできない。ただし、ルート2は1点よんいちとする。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.figure_overview01",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "正方形の板の左上と右下に同じ大きさの円が描かれています。それぞれが、隣り合う2辺に接しています。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.choice01",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる、正しい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q5.choice02",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ、誤り。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q5.ask01",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "円盤の板取りの記述は正しいですか。まるか、ばつか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.reveal01",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。この記述は誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q5.reason01",
+      "role": "reason",
+      "source_ref": "choices[×]",
+      "say": "ばつです。問題文は、直径700ミリメートルの円盤を2枚取ることはできない、という内容でした。板の辺は1200ミリメートル、円盤の直径は700ミリメートル、ルート2は1点よんいちです。円の中心をそれぞれ逆の角に寄せます。中心どうしの横と縦の差はどちらも500ミリメートルです。対角線なので、500に1点よんいちを掛けると705ミリメートルです。直径700ミリメートルより長いので、円は重ならず2枚取れます。",
+      "transform_codes": [],
+      "choice_label": "×"
+    },
+    {
+      "id": "q5.summary01",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "2つの円の中心間隔が直径以上なら、重ならずに切り出せます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "下図のように1辺が1200mmの正方形の材料から、直径700mmの円盤を2枚取ることはできない。ただし、√2＝1.41とする。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q5.reason01"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "下図のように1辺が1200mmの正方形の材料から、直径700mmの円盤を2枚取ることはできない。ただし、√2＝1.41とする。",
+      "error_span": "下図のように1辺が1200mmの正方形の材料から、直径700mmの円盤を2枚取ることはできない。ただし、√2＝1.41とする。",
+      "reason_mode": "detailed",
+      "covered_by": "q5.reason01"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/kojo-bankin1/2023-early-a-005.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "q5.reason01",
+      "kind": "calc",
+      "title": "円盤の板取り",
+      "rows": [
+        [
+          "中心の横・縦の差",
+          "1200 − 700 = 500 mm"
+        ],
+        [
+          "中心どうしの距離",
+          "500 × 1.41 = 705 mm"
+        ],
+        [
+          "接触の判定",
+          "705 mm > 700 mm"
+        ]
+      ],
+      "pinned_numbers": [
+        "正方形の1辺 1200 mm",
+        "円盤の直径 700 mm",
+        "√2 = 1.41"
+      ],
+      "progressive": true,
+      "caption": "中心間が直径以上あれば2枚取れる"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "√2",
+      "meaning": "平方根",
+      "reading": "ルート2"
+    },
+    {
+      "literal": "mm",
+      "meaning": "単位・記号・略語の読み",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "=",
+      "meaning": "単位・記号・略語の読み",
+      "reading": "は"
+    },
+    {
+      "literal": "○",
+      "meaning": "真偽法の公式記号",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "真偽法の公式記号",
+      "reading": "ばつ"
+    }
+  ]
+}
