@@ -1,0 +1,256 @@
+{
+  "question_id": "sagyo-ryohoshi-2025-annual-pm-q84",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-09b_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-09seitou.pdf"
+  },
+  "original": {
+    "prompt": "TNM 分類で誤っているのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "がんの病期分類である。"
+      },
+      {
+        "label_official": "2",
+        "text": "腫瘍の大きさを含める。"
+      },
+      {
+        "label_official": "3",
+        "text": "遠隔転移の有無を含める。"
+      },
+      {
+        "label_official": "4",
+        "text": "臓器に特異的な分類である。"
+      },
+      {
+        "label_official": "5",
+        "text": "リンパ行性転移の有無を含める。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "ティーエヌエム、分類で誤っているのはどれか。一つ選びます。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問84。がんの病期分類。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ティーエヌエム、分類で誤っているのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。がんの病期分類である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。腫瘍の大きさを含める。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。遠隔転移の有無を含める。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。臓器に特異的な分類である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。リンパ行性転移の有無を含める。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ティーエヌエム、分類で誤っているのはどれか。一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。臓器に特異的な分類であるです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "ティーエヌエム分類は、原発腫瘍の広がり、ティー、所属リンパ節転移、エヌ、遠隔転移、エム、の3要素でがんの進行度、病期、を表す国際的な分類です。多くの臓器のがんに共通して使える枠組みで、特定の臓器だけに特異的な分類ではありません。臓器ごとにティー因子などの細かな基準は異なります。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について。ティーエヌエム分類はがんの病期、進行度、を分類する方法です。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番について。ティー因子は原発腫瘍の大きさや浸潤の程度を表し、多くの臓器で大きさが基準に含まれます。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番について。エム因子は遠隔転移の有無を表します。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番について。エヌ因子は所属リンパ節転移の有無と程度を表します。リンパ節転移はリンパ行性転移にあたります。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "それでも分類そのものは臓器共通の体系なので、臓器に特異的な分類である、4番が誤りです。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "がんの病期分類である。",
+      "error_span": "がんの病期分類である。",
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "腫瘍の大きさを含める。",
+      "error_span": "腫瘍の大きさを含める。",
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "遠隔転移の有無を含める。",
+      "error_span": "遠隔転移の有無を含める。",
+      "reason_mode": "brief",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "臓器に特異的な分類である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "リンパ行性転移の有無を含める。",
+      "error_span": "リンパ行性転移の有無を含める。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "TNM",
+      "meaning": "英字・式・略語の読み",
+      "reading": "ティーエヌエム"
+    },
+    {
+      "literal": "(4)",
+      "meaning": "空欄・本文中の参照ラベル",
+      "reading": "4番"
+    },
+    {
+      "literal": "T",
+      "meaning": "英字・式・略語の読み",
+      "reading": "ティー"
+    },
+    {
+      "literal": "N",
+      "meaning": "英字・式・略語の読み",
+      "reading": "エヌ"
+    },
+    {
+      "literal": "M",
+      "meaning": "英字・式・略語の読み",
+      "reading": "エム"
+    }
+  ]
+}

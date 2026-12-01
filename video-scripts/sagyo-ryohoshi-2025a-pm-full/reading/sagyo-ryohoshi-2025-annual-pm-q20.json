@@ -1,0 +1,231 @@
+{
+  "question_id": "sagyo-ryohoshi-2025-annual-pm-q20",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-09b_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-09seitou.pdf"
+  },
+  "original": {
+    "prompt": "19歳の男性。統合失調症。大学入学後、「頭の中が混乱する」「自分の考えが周囲に知れ渡っている」などと訴え、自室に閉じこもるようになった。心配した家族に付き添われ精神科を受診したところ、入院治療が必要との説明を受け、自ら希望し入院となった。入院3日目に退院の意思を強く訴えたため、精神保健指定医の判断と家族の同意により非自発的入院形態へ変更された。この時点で、自傷他害の恐れはなかった。\n変更後の入院形態はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "医療保護入院"
+      },
+      {
+        "label_official": "2",
+        "text": "応急入院"
+      },
+      {
+        "label_official": "3",
+        "text": "緊急措置入院"
+      },
+      {
+        "label_official": "4",
+        "text": "措置入院"
+      },
+      {
+        "label_official": "5",
+        "text": "任意入院"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "変更後の入院形態はどれか。一つ選びます。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。同意が得られない精神科入院。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "19歳の男性。統合失調症。大学入学後、頭の中が混乱する、自分の考えが周囲に知れ渡っている、などと訴え、自室に閉じこもるようになった。心配した家族に付き添われ精神科を受診したところ、入院治療が必要との説明を受け、自ら希望し入院となった。入院3日目に退院の意思を強く訴えたため、精神保健指定医の判断と家族の同意により非自発的入院形態へ変更された。この時点で、自傷他害の恐れはなかった。変更後の入院形態はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。医療保護入院。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。応急入院。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。緊急措置入院。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。措置入院。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。任意入院。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "変更後の入院形態はどれか。一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。医療保護入院です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "入院が必要な精神障害者で、本人の同意が得られず、自傷他害のおそれもない場合は、精神保健指定医の診察と家族等の同意により医療保護入院となる。本症例は、任意入院から退院希望が強まって非自発的入院へ変更されたもので、精神保健指定医の判断と家族の同意が要件を満たす。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番について。応急入院は、急速を要し家族等の同意が得られない場合に、指定病院で72時間を限度として行う入院です。本症例は家族の同意が得られているので当たらない。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番について。緊急措置入院は、自傷他害のおそれが著しく急速を要する場合の入院です。本症例は自傷他害のおそれがないので当たらない。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番について。措置入院は、自傷他害のおそれがあると、2名以上の指定医の診察結果が一致した場合に、都道府県知事が命じる入院です。本症例は自傷他害のおそれがないので当たらない。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番について。任意入院は本人の同意による入院です。本症例は変更前の入院形態であり、変更後の非自発的入院には当たらない。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "自傷他害のおそれはないので、措置入院や緊急措置入院には当たらない。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "医療保護入院",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "応急入院",
+      "error_span": "応急入院",
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "緊急措置入院",
+      "error_span": "緊急措置入院",
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "措置入院",
+      "error_span": "措置入院",
+      "reason_mode": "detailed",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "任意入院",
+      "error_span": "任意入院",
+      "reason_mode": "detailed",
+      "covered_by": "reason-14"
+    }
+  ]
+}

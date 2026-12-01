@@ -1,0 +1,238 @@
+{
+  "question_id": "sagyo-ryohoshi-2025-annual-pm-q67",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-09b_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-09seitou.pdf"
+  },
+  "original": {
+    "prompt": "体温で正しいのはどれか。2 つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "肝臓は熱産生を行う。"
+      },
+      {
+        "label_official": "2",
+        "text": "体温の受容器は腹腔にある。"
+      },
+      {
+        "label_official": "3",
+        "text": "体温調節の中枢は視床にある。"
+      },
+      {
+        "label_official": "4",
+        "text": "発汗は行動性体温調節反応の一つである。"
+      },
+      {
+        "label_official": "5",
+        "text": "運動による発汗はアポクリン腺の分泌物である。"
+      }
+    ],
+    "answer_official_label": [
+      "1",
+      "2"
+    ]
+  },
+  "ask": {
+    "text": "体温で正しいのはどれか。2つ選びます。",
+    "direction": "correct",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問67。体温と熱産生。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "体温で正しいのはどれか。2つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。肝臓は熱産生を行う。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。体温の受容器は腹腔にある。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。体温調節の中枢は視床にある。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。発汗は行動性体温調節反応の一つである。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。運動による発汗はアポクリン腺の分泌物である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "体温で正しいのはどれか。2つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": [
+        "choices[1]",
+        "choices[2]"
+      ],
+      "say": "正解は1番。肝臓は熱産生を行う。2番。体温の受容器は腹腔にあるです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": [
+        "choices[1]",
+        "choices[2]"
+      ],
+      "say": "安静時の熱産生は、肝臓や脳などの内臓が大きな割合を占めます。そのため1が正しいです。体温受容器、温度受容器、は皮膚だけでなく、脊髄、腹腔内臓器、視床下部にもあり、深部体温を感知します。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番について。体温調節中枢は視床下部、視索前野、前視床下部、にあります。視床ではありません。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番について。発汗は自律性、生理的、体温調節反応です。行動性体温調節は衣服の着脱や冷暖房の使用などを指します。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番について。運動や暑熱による温熱性発汗は、エクリン腺から分泌されます。アポクリン腺は腋窩などにあり、体温調節の主役ではありません。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-14",
+      "role": "summary",
+      "source_ref": [
+        "choices[1]",
+        "choices[2]"
+      ],
+      "say": "そのため2も正しいです。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "肝臓は熱産生を行う。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "体温の受容器は腹腔にある。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "体温調節の中枢は視床にある。",
+      "error_span": "体温調節の中枢は視床にある。",
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "発汗は行動性体温調節反応の一つである。",
+      "error_span": "発汗は行動性体温調節反応の一つである。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "運動による発汗はアポクリン腺の分泌物である。",
+      "error_span": "運動による発汗はアポクリン腺の分泌物である。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-13"
+    }
+  ]
+}

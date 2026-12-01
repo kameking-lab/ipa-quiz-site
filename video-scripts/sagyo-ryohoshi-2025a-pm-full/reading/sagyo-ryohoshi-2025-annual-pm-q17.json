@@ -1,0 +1,238 @@
+{
+  "question_id": "sagyo-ryohoshi-2025-annual-pm-q17",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-09b_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-09seitou.pdf"
+  },
+  "original": {
+    "prompt": "25 歳の女性。会社員。細かいことにこだわる性格。3 年前から「自分の手が汚れている」と思い、繰り返し手を洗うようになった。最近は「大切なものを捨てたのではないか」と思うようにもなり、ゴミ箱を3 時間かけて点検している。仕事に遅刻するようになったため、精神科を受診した。\nこの患者にみられるのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "視線恐怖"
+      },
+      {
+        "label_official": "2",
+        "text": "不合理さの自覚"
+      },
+      {
+        "label_official": "3",
+        "text": "フラッシュバック"
+      },
+      {
+        "label_official": "4",
+        "text": "孤立無援になることへの恐れ"
+      },
+      {
+        "label_official": "5",
+        "text": "死んでしまうのではないかという恐れ"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "この患者にみられるのはどれか。一つ選びます。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。反復する手洗いと確認。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "25歳の女性。会社員。細かいことにこだわる性格。3年前から、自分の手が汚れている、と思い、繰り返し手を洗うようになった。最近は、大切なものを捨てたのではないか、と思うようにもなり、ゴミ箱を3、時間かけて点検している。仕事に遅刻するようになったため、精神科を受診した。この患者にみられるのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。視線恐怖。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。不合理さの自覚。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。フラッシュバック。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。孤立無援になることへの恐れ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。死んでしまうのではないかという恐れ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この患者にみられるのはどれか。一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。不合理さの自覚です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "汚染への不安による繰り返しの手洗い、洗浄強迫、と、大切なものを捨てたのではないか、という確認強迫がみられ、強迫症が考えられる。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について。視線恐怖は、他者の視線への恐れであり、社交不安症や対人恐怖で見られる。本症例は、汚染と確認への強迫です。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番について。フラッシュバックは、心的外傷後ストレス障害、ピーティーエスディー、で、外傷体験が突然鮮明に再体験される症状です。本症例には外傷体験の記載がない。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番について。孤立無援になることへの恐れは、広場恐怖症などで見られる。この症例に当てはまる所見はない。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番について。死んでしまうのではないかという恐れは、パニック発作で見られる。この症例は、繰り返す洗浄、確認という強迫症状です。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "強迫症では、自分の考えや行為が不合理、過剰だと分かっていても、やめられず、不安が強まる、不合理さの自覚、病識、のが特徴です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "視線恐怖",
+      "error_span": "視線恐怖",
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "不合理さの自覚",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "フラッシュバック",
+      "error_span": "フラッシュバック",
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "孤立無援になることへの恐れ",
+      "error_span": "孤立無援になることへの恐れ",
+      "reason_mode": "detailed",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "死んでしまうのではないかという恐れ",
+      "error_span": "死んでしまうのではないかという恐れ",
+      "reason_mode": "detailed",
+      "covered_by": "reason-14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "PTSD",
+      "meaning": "英字・式・略語の読み",
+      "reading": "ピーティーエスディー"
+    }
+  ]
+}
