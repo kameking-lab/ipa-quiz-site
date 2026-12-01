@@ -126,7 +126,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。使用電圧400ボルトのバスダクトを湿気の多い展開した場所に施設した。",
+      "say": "正解は4番。湿った展開場所に400ボルトのバスダクトを設けることです。",
       "transform_codes": [
         "format",
         "label",
@@ -138,7 +138,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "バスダクトは原則として乾燥した展開場所などに施設し、湿気の多い場所にはこの条件のまま設けられない。",
+      "say": "4番は、400ボルトのバスダクトを、湿気が多く配線が見える場所に設けるという記述です。バスダクトは導体を箱に収めた配線です。所定の設置場所には乾燥した展開場所などが含まれますが、設問の湿った場所は条件を満たしません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -146,7 +146,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。垂直取付けでは所定の構造、方法により支持間隔を6メートル以下にできます。",
+      "say": "1番。電気シャフト内で垂直に取り付ける際の間隔を6メートルとしています。規定の構造と取り付け方の場合の上限内です。",
       "transform_codes": [
         "format",
         "label",
@@ -158,7 +158,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。300ボルト超の低圧バスダクトにはシー種接地工事を施す。",
+      "say": "2番。300ボルトを超えるためシー種接地をするという記述です。この電圧区分で必要な接地です。",
       "transform_codes": [
         "format",
         "label",
@@ -170,7 +170,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。水平支持間隔は3メートル以下にする。",
+      "say": "3番。水平方向の支持間隔を3メートルとする記述です。造営材に取り付ける場合の上限です。",
       "transform_codes": [
         "format",
         "label",
@@ -182,7 +182,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "バスダクトは原則として乾燥した展開場所などに施設し、湿気の多い場所にはこの条件のまま設けられない。",
+      "say": "配線が見えることに加え、場所の湿気も確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -190,7 +190,7 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "電気シャフト( E P S )内に垂直に取り付けるバスダクトの支持間隔を6 m とした。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -198,7 +198,7 @@
     },
     {
       "choice_label": "2",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "使用電圧が300 V を超えるので，C 種接地工事を施した。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -206,15 +206,15 @@
     },
     {
       "choice_label": "3",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "造営材に取り付けるバスダクトの水平支持間隔を3 m とした。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "使用電圧400 V のバスダクトを湿気の多い展開した場所に施設した。",
       "error_span": "使用電圧400 V のバスダクトを湿気の多い展開した場所に施設した。",
       "reason_mode": "detailed",
@@ -251,6 +251,32 @@
       "literal": "C",
       "meaning": "英字・略号",
       "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "バスダクト工事の条件",
+      "rows": [
+        [
+          "施設場所",
+          "所定の乾燥した展開場所など"
+        ],
+        [
+          "水平の支持",
+          "3 m以下"
+        ],
+        [
+          "所定の垂直取付け",
+          "6 m以下"
+        ],
+        [
+          "300 V超の低圧",
+          "所定のC種接地"
+        ]
+      ],
+      "caption": "電圧と設置場所をそれぞれ確認",
+      "after_segment": "reason-main"
     }
   ]
 }

@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。常時商用給電方式は、通常運転時、インバータは蓄電池運転状態であり、負荷電力がインバータを経由して供給される給電方式である。",
+      "say": "正解は3番。常時商用給電で通常時にもインバータを経由するという記述です。",
       "transform_codes": [
         "format",
         "label"
@@ -122,7 +122,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "常時商用給電では通常は商用から直接負荷へ給電し、停電時にインバータへ切り替える。",
+      "say": "3番は、常時商用給電方式で普段からインバータを経由して負荷に電力を送るという説明です。この方式では普段の電力は商用電源から直接送ります。停電などのときに、蓄電池の直流を交流にするインバータへ切り替えます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -130,7 +130,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。インバータは直流を交流に変換する装置です。",
+      "say": "1番。インバータを直流から交流への変換装置とする説明です。蓄電池の直流から交流を作れます。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。切換時間は切換開始から出力の切換完了までの時間。",
+      "say": "2番。切換時間は、スイッチが切換えを始めてから、出力の切換えが完了するまでです。",
       "transform_codes": [
         "label"
       ],
@@ -150,7 +150,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。冗長構成は一部ユニット故障時も残存ユニットで全負荷を供給できます。",
+      "say": "4番。並列冗長のユーピーエスは、一部が故障しても、残った機器で必要な電力を送れる構成です。",
       "transform_codes": [
         "label"
       ],
@@ -160,7 +160,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "常時商用給電では通常は商用から直接負荷へ給電し、停電時にインバータへ切り替える。",
+      "say": "常時商用給電方式では、平常時と停電時で電気の通り道が変わります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -168,23 +168,23 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "インバータは，直流電力を交流電力に変換する半導体電力変換装置である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "切換時間は，切換スイッチが切換動作を開始してから，出力量の切換が完了するまでの時間である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "常時商用給電方式は，通常運転時，インバータは蓄電池運転状態であり，負荷電力がインバータを経由して供給される給電方式である。",
       "error_span": "常時商用給電方式は，通常運転時，インバータは蓄電池運転状態であり，負荷電力がインバータを経由して供給される給電方式である。",
       "reason_mode": "detailed",
@@ -192,10 +192,10 @@
     },
     {
       "choice_label": "4",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "並列冗長UPS は，複数のUPS ユニットで並列運転を行い，1 台以上のUPSユニットが故障したとき，残りのUPS ユニットで全負荷を負うことができるシステムである。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     }
   ],
@@ -209,6 +209,28 @@
       "literal": "UPS",
       "meaning": "略号",
       "reading": "ユーピーエス"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "常時商用給電方式の電力の経路",
+      "rows": [
+        [
+          "平常時",
+          "商用電源から負荷へ直接"
+        ],
+        [
+          "停電時",
+          "蓄電池からインバータを経て負荷へ"
+        ],
+        [
+          "インバータ",
+          "直流から交流へ変換"
+        ]
+      ],
+      "caption": "普段から蓄電池経由とはしない",
+      "after_segment": "reason-main"
     }
   ]
 }

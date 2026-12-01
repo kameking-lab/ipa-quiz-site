@@ -148,7 +148,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "星形接続なので、コンデンサ一つにかかる電圧は線間電圧200ボルトをルート3で割った値です。その電圧を二乗して5オームで割り、三相分の3を掛けると8000バール、つまり8キロバールです。",
+      "say": "2番は8キロバールです。線間電圧は200ボルトで、各コンデンサのリアクタンスは5オームです。星形につないでいるので、1個にかかるのは200をルート3で割った相電圧です。この電圧を二乗して5で割り、同じもの3個分にするため3を掛けます。結果は8000バールで、8キロバールです。1番。3キロバールでは、各相の無効電力を3相分足した値になりません。4番。30キロバールは、相電圧とリアクタンスから得た全体の値より大きくなります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -156,7 +156,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。線間電圧200ボルトを各相にそのまま使うと24キロバールになるが、図は星形接続です。",
+      "say": "3番。24キロバールは、各コンデンサに線間電圧200ボルトがかかるとした値です。",
       "transform_codes": [
         "format",
         "label",
@@ -168,7 +168,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "星形接続では、線間電圧を相電圧に換算してから三相分を合計します。",
+      "say": "星形では、線間電圧をそのまま各相の計算に入れないようにします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -179,7 +179,7 @@
       "verdict": "incorrect",
       "judgement_span": "3  kvar",
       "error_span": "3  kvar",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -195,7 +195,7 @@
       "verdict": "incorrect",
       "judgement_span": "24  kvar",
       "error_span": "24  kvar",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -203,7 +203,7 @@
       "verdict": "incorrect",
       "judgement_span": "30  kvar",
       "error_span": "30  kvar",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     }
   ],
@@ -251,5 +251,43 @@
       "audio_mode": "overview",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "星形コンデンサ3個の無効電力",
+      "rows": [
+        [
+          "条件",
+          "線間200 V、各相のリアクタンス5 Ω"
+        ],
+        [
+          "各コンデンサの相電圧",
+          "200 ÷ √3 V"
+        ],
+        [
+          "各相の無効電力",
+          "(200 ÷ √3)² ÷ 5 var"
+        ],
+        [
+          "3相分",
+          "各相の値 × 3 = 8,000 var = 8 kvar"
+        ]
+      ],
+      "caption": "線間電圧を相電圧に直す",
+      "progressive": true,
+      "pinned_numbers": [
+        "200 V",
+        "5 Ω",
+        "√3（比）",
+        "3相",
+        "8,000 var",
+        "8 kvar"
+      ],
+      "after_segment": "reason-main"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/denki1/2026/q6-official-figure.png"
   ]
 }

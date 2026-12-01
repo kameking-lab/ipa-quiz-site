@@ -116,7 +116,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "変圧器保護用という区分の遮断器は、この解列箇所として列挙されていない。",
+      "say": "4番の変圧器保護用遮断器は、高圧系統から分散型電源を自動で切り離す箇所として、設問の基準に列挙されていません。解列とは、発電設備と電力系統のつながりを開いて分けることです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -124,7 +124,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。受電用遮断器は分散型電源を系統から切り離す箇所にできます。",
+      "say": "1番。受電用遮断器は、施設と高圧系統との接続を切って分散型電源を分離する箇所として定められています。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。発電設備の出力端遮断器でも系統への接続を切り離せる。",
+      "say": "2番。分散型電源の出力端にある遮断器でも、発電設備の出力を系統から分離できます。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。分散型電源の連絡用遮断器は指定される解列箇所の一つ。",
+      "say": "3番。分散型電源の連絡用遮断器も、接続を切る箇所の一つです。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "変圧器保護用という区分の遮断器は、この解列箇所として列挙されていない。",
+      "say": "設備を保護する遮断器の名前と、自動解列を行う箇所を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -162,35 +162,36 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "受電用遮断器",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "分散型電源の出力端に設置する遮断器",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "分散型電源の連絡用遮断器",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "変圧器保護用遮断器",
       "error_span": "変圧器保護用遮断器",
       "reason_mode": "detailed",
       "covered_by": "reason-main"
     }
-  ]
+  ],
+  "visuals": []
 }

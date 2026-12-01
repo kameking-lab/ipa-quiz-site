@@ -127,7 +127,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。50立方メートル毎秒です。",
+      "say": "正解は2番。毎秒50立方メートルです。",
       "transform_codes": [
         "format",
         "label",
@@ -139,7 +139,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "出力はキロワットで98000です。流量を求めるには、98000を、9.8と落差250メートルと総合効率0.8を掛けた値で割ります。結果は毎秒50立方メートルです。",
+      "say": "2番は毎秒50立方メートルです。必要な出力98メガワットを9万8000キロワットに直します。有効落差は250メートル、総合効率は80パーセントです。流量1当たりの出力は、9.8に250と0.8を掛けて1960キロワット。9万8000を1960で割ると、毎秒50立方メートルです。1番。毎秒32立方メートルでは、指定の落差と効率で98メガワットに達しません。3番。毎秒320立方メートルは、出力を流量1当たりの出力で割った結果より大きい値です。4番。毎秒500立方メートルは、必要な流量の10倍です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -147,7 +147,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "水力発電の出力は、流量、有効落差、総合効率の積に比例します。",
+      "say": "落差と効率を使って、流量1当たりの出力を先に求めます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -158,7 +158,7 @@
       "verdict": "incorrect",
       "judgement_span": "32  m³/s",
       "error_span": "32  m³/s",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -174,7 +174,7 @@
       "verdict": "incorrect",
       "judgement_span": "320  m³/s",
       "error_span": "320  m³/s",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -182,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "500  m³/s",
       "error_span": "500  m³/s",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     }
   ],
@@ -201,6 +201,42 @@
       "literal": "m³/s",
       "meaning": "単位",
       "reading": "立方メートル毎秒"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "98 MWに必要な水の流量",
+      "rows": [
+        [
+          "条件",
+          "落差250 m、総合効率80％"
+        ],
+        [
+          "出力の単位をそろえる",
+          "98 MW = 98,000 kW"
+        ],
+        [
+          "流量1 m³/s当たり",
+          "9.8 × 250 × 0.80 = 1,960 kW"
+        ],
+        [
+          "必要流量",
+          "98,000 ÷ 1,960 = 50 m³/s"
+        ]
+      ],
+      "caption": "効率80％は0.80を掛ける",
+      "progressive": true,
+      "pinned_numbers": [
+        "98 MW",
+        "98,000 kW",
+        "250 m",
+        "80％",
+        "1 m³/s",
+        "1,960 kW",
+        "50 m³/s"
+      ],
+      "after_segment": "reason-main"
     }
   ]
 }

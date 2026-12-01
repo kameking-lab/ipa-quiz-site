@@ -128,7 +128,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。アは固定原価、イの領域は損失、ウの領域は利益。",
+      "say": "正解は3番。アが固定原価、イが損失、ウが利益の組合せです。",
       "transform_codes": [
         "label"
       ],
@@ -138,7 +138,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "アは固定原価。収益線が原価線より下のイは損失、上のウは利益の領域。",
+      "say": "3番は、アが固定原価、イが損失、ウが利益です。工事出来高がゼロのときでも原価の線が縦軸の途中から始まります。その高さ、アは工事量に関係なくかかる固定原価です。分岐点より左のイは原価が収益を上回るので損失、右のウは収益が原価を上回るので利益です。1番。アを変動原価、イを損失、ウを利益としています。領域は合っていますが、出来高ゼロでも残るアは固定原価です。2番。アを変動原価、イを利益、ウを損失としています。アは固定原価で、原価が収益より高いイは損失です。4番。アを固定原価とする点は合っていますが、イとウの利益と損失が逆です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -146,7 +146,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "収益線が原価線より下のイは損失、上のウは利益の領域。",
+      "say": "出来高がゼロのときの原価と、線が交わる前後で収益と原価のどちらが大きいかを見ます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -157,7 +157,7 @@
       "verdict": "incorrect",
       "judgement_span": "変動原価 損失 利益",
       "error_span": "変動原価 損失 利益",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
@@ -165,7 +165,7 @@
       "verdict": "incorrect",
       "judgement_span": "変動原価 利益 損失",
       "error_span": "変動原価 利益 損失",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
@@ -181,7 +181,7 @@
       "verdict": "incorrect",
       "judgement_span": "固定原価 利益 損失",
       "error_span": "固定原価 利益 損失",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     }
   ],
@@ -199,5 +199,30 @@
       "audio_mode": "overview",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "利益図表にある3か所",
+      "rows": [
+        [
+          "ア",
+          "出来高が0でも残る固定原価"
+        ],
+        [
+          "イ",
+          "原価が収益を上回る損失"
+        ],
+        [
+          "ウ",
+          "収益が原価を上回る利益"
+        ]
+      ],
+      "caption": "損益分岐点は収益と原価が等しい",
+      "after_segment": "reason-main"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/denki1/2026/q62-official-figure.png"
   ]
 }

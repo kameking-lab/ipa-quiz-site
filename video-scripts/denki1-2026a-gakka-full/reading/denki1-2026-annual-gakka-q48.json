@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。前視とは、標高が既知である点に立てた標尺の読みをいい、後視とは、これから標高を求めようとする点に立てた標尺の読みをいう。",
+      "say": "正解は4番。既知点の読みを前視、求める点の読みを後視とする記述です。",
       "transform_codes": [
         "format",
         "label"
@@ -122,7 +122,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "既知点に対する読みが後視、求める点に対する読みが前視で、記述は逆。",
+      "say": "4番は、高さが分かっている点を前視、次に高さを求める点を後視としています。先に既知点に立てた目盛りを後視として読み、器械が見る水平な線の高さを求めます。次に、求めたい点の目盛りを前視として読みます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -130,7 +130,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。水準点は標高の基準となる点です。",
+      "say": "1番。基準となる点を水準点やベンチマークと呼びます。高さを移して測る出発点です。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。器械高は基準面から水平な視準線までの高さを示します。",
+      "say": "2番。器械高は、水平に据えた望遠鏡の視線までの、基準面からの高さです。",
       "transform_codes": [
         "label"
       ],
@@ -150,7 +150,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。移器点は据替え前の前視と据替え後の後視を読む共通点です。",
+      "say": "3番。移器点は、器械を置き直す前と後で同じ点の目盛りを読む場所です。前視と後視の両方に使います。",
       "transform_codes": [
         "label"
       ],
@@ -160,7 +160,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "既知点に対する読みが後視、求める点に対する読みが前視で、記述は逆。",
+      "say": "既知の高さを受け取る読みが後視、次の点につなぐ読みが前視です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -168,23 +168,23 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "水準測量の基準となる点を，水準点( ベンチマーク )という。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "器械高とは，器械を水平に据え付けたときの基準面から望遠鏡の視準線の高さをいう。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "移器点( もりかえ点 )とは，レベルを移動して据え替えたとき，前視及び後視をともに読み取る点をいう。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -192,11 +192,37 @@
     },
     {
       "choice_label": "4",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "前視とは，標高が既知である点に立てた標尺の読みをいい，後視とは，これから標高を求めようとする点に立てた標尺の読みをいう。",
       "error_span": "前視とは，標高が既知である点に立てた標尺の読みをいい，後視とは，これから標高を求めようとする点に立てた標尺の読みをいう。",
       "reason_mode": "detailed",
       "covered_by": "reason-main"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "水準測量の読み取り",
+      "rows": [
+        [
+          "既知点",
+          "後視を読む"
+        ],
+        [
+          "器械",
+          "水平な視線の高さを求める"
+        ],
+        [
+          "次の点",
+          "前視を読んで高さを求める"
+        ],
+        [
+          "移器点",
+          "据替え前後で同じ点を読む"
+        ]
+      ],
+      "caption": "前視と後視を取り違えない",
+      "after_segment": "reason-main"
     }
   ]
 }

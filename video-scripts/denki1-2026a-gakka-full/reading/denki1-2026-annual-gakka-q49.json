@@ -119,7 +119,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "原地盤の土とセメント系材料を混合し、エイチ形鋼を芯材とする壁はソイルセメント壁。",
+      "say": "2番はソイルセメント壁です。もとの地盤の土にセメント系の材料を混ぜ、エイチ形鋼などを芯にして壁を作ります。土が連続して固まることで、土砂を支えながら水を通しにくくします。",
       "transform_codes": [
         "format",
         "label"
@@ -130,7 +130,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。親杭横矢板は杭の間に板を入れ、一般に遮水性を主目的としない。",
+      "say": "1番。親杭横矢板壁は、先に立てた杭の間に横板を入れて土を支えます。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。鋼矢板は継手で連結した鋼製板を打ち込む方式で、原地盤を壁材料にはしない。",
+      "say": "3番。鋼矢板壁は、鋼製の板を継ぎ目でつないで打ち込み、壁を作ります。",
       "transform_codes": [
         "label"
       ],
@@ -150,7 +150,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。場所打ち鉄筋コンクリート壁は鉄筋とコンクリートで構築する。",
+      "say": "4番。場所打ち鉄筋コンクリート壁は、現場で鉄筋とコンクリートを使って作る壁です。",
       "transform_codes": [
         "label"
       ],
@@ -160,7 +160,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "原地盤の土とセメント系材料を混合し、エイチ形鋼を芯材とする壁はソイルセメント壁。",
+      "say": "原地盤の土を使い、エイチ形鋼を芯にするのが手掛かりです。",
       "transform_codes": [
         "format",
         "label"
@@ -174,7 +174,7 @@
       "verdict": "incorrect",
       "judgement_span": "親杭横矢板壁",
       "error_span": "親杭横矢板壁",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -190,7 +190,7 @@
       "verdict": "incorrect",
       "judgement_span": "鋼矢板( シートパイル )壁",
       "error_span": "鋼矢板( シートパイル )壁",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -198,7 +198,7 @@
       "verdict": "incorrect",
       "judgement_span": "場所打ち鉄筋コンクリート壁",
       "error_span": "場所打ち鉄筋コンクリート壁",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     }
   ],
@@ -207,6 +207,32 @@
       "literal": "H",
       "meaning": "英字・略号",
       "reading": "エイチ"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "山留め壁を作る材料",
+      "rows": [
+        [
+          "親杭横矢板",
+          "杭と横板"
+        ],
+        [
+          "ソイルセメント",
+          "現地の土と固化材、芯材にH形鋼など"
+        ],
+        [
+          "鋼矢板",
+          "鋼製の板を連結"
+        ],
+        [
+          "場所打ち鉄筋コンクリート",
+          "鉄筋と現場で打つコンクリート"
+        ]
+      ],
+      "caption": "現地の土を材料に使う点が特徴",
+      "after_segment": "reason-main"
     }
   ]
 }

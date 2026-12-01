@@ -110,7 +110,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。三相電力をシリコン整流器で直流電力に変成するため、三相回路の電圧不平衡対策が必要である。",
+      "say": "正解は4番。直流き電で三相回路の電圧不平衡対策が必要という記述です。",
       "transform_codes": [
         "format",
         "label"
@@ -121,7 +121,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "三相整流の直流き電は各相を利用する。三相系統の電圧不平衡は主に単相負荷となる交流き電で問題になる。",
+      "say": "4番は、三相の交流を直流に変えるため、三相回路の電圧の不つり合い対策が必要だとしています。直流き電の整流には三相を使います。電圧の不つり合いは、主に交流き電で列車が単相の大きな負荷になるときに問題になります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -129,7 +129,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。帰線から漏れた直流電流で埋設金属体に電食を生じることがあります。",
+      "say": "1番。レールの漏れ電流で埋設金属が腐食するという記述です。直流が本来の戻り道から漏れて起きる電食です。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。隣接変電所から並列に給電することで電圧降下を抑える。",
+      "say": "2番。隣同士の変電所から並列に送るという記述です。両側から電気を送って電圧低下を抑えます。",
       "transform_codes": [
         "label"
       ],
@@ -149,7 +149,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。上下線で回生電力を融通することは回生失効の抑制に有効。",
+      "say": "3番。上下線一括き電で回生電力を活用するという記述です。ブレーキで生じた電力を反対側の線の列車にも使えます。",
       "transform_codes": [
         "label"
       ],
@@ -159,7 +159,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "三相系統の電圧不平衡は主に単相負荷となる交流き電で問題になる。",
+      "say": "電車へ直流を送る方式と、単相交流を送る方式で電源側への影響が違います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -167,7 +167,7 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "レール漏れ電流により，周辺の埋設金属体に電食が発生する。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -175,7 +175,7 @@
     },
     {
       "choice_label": "2",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "隣接する変電所と並列にき電する方式が標準的に用いられている。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -183,7 +183,7 @@
     },
     {
       "choice_label": "3",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "回生電力失効対策として，複線区間では上下線一括き電が有効である。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -191,11 +191,12 @@
     },
     {
       "choice_label": "4",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "三相電力をシリコン整流器で直流電力に変成するため，三相回路の電圧不平衡対策が必要である。",
       "error_span": "三相電力をシリコン整流器で直流電力に変成するため，三相回路の電圧不平衡対策が必要である。",
       "reason_mode": "detailed",
       "covered_by": "reason-main"
     }
-  ]
+  ],
+  "visuals": []
 }

@@ -146,7 +146,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "リアクタンスの差は、誘導性8オームから容量性4オームを引いて4オームです。抵抗3と差の4をそれぞれ二乗して足し、その平方根を取るとインピーダンスは5オームです。電流は100を5で割って20アンペア。有効電力は20の二乗に抵抗3を掛けて、1200ワットです。",
+      "say": "3番は1200ワットです。電源は100ボルト、抵抗は3オーム、コイルとコンデンサのリアクタンスは8オームと4オームです。リアクタンスは差し引き4オーム。3と4をそれぞれ二乗して足し、平方根を取ると回路全体で5オームです。100を5で割ると20アンペア。これを二乗して抵抗の3を掛けると、1200ワットです。1番。340ワットは、電流20アンペアの二乗に3オームを掛けた値と合いません。2番。430ワットも、20アンペアが3オームで消費する電力には足りません。4番。2000ワットは、抵抗3オームの代わりに回路全体の5オームを掛けた値です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -154,7 +154,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "直列回路の有効電力は、電流の二乗と抵抗の積です。",
+      "say": "電流は回路全体のインピーダンスで求め、消費される電力は抵抗で求めます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -165,7 +165,7 @@
       "verdict": "incorrect",
       "judgement_span": "340  W",
       "error_span": "340  W",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -173,7 +173,7 @@
       "verdict": "incorrect",
       "judgement_span": "430  W",
       "error_span": "430  W",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -189,7 +189,7 @@
       "verdict": "incorrect",
       "judgement_span": "2 000  W",
       "error_span": "2 000  W",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     }
   ],
@@ -227,5 +227,44 @@
       "audio_mode": "overview",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "直列回路の有効電力",
+      "rows": [
+        [
+          "リアクタンスの差",
+          "8 Ω − 4 Ω = 4 Ω"
+        ],
+        [
+          "全体のインピーダンス",
+          "√(3² + 4²) = 5 Ω"
+        ],
+        [
+          "回路を流れる電流",
+          "100 V ÷ 5 Ω = 20 A"
+        ],
+        [
+          "抵抗の消費電力",
+          "20² × 3 = 1,200 W"
+        ]
+      ],
+      "caption": "有効電力の式に使う抵抗は3 Ω",
+      "progressive": true,
+      "pinned_numbers": [
+        "8 Ω",
+        "4 Ω",
+        "3 Ω",
+        "5 Ω",
+        "100 V",
+        "20 A",
+        "1,200 W"
+      ],
+      "after_segment": "reason-main"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/denki1/2026/q3-official-figure.png"
   ]
 }

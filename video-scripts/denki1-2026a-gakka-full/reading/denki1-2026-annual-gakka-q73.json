@@ -125,7 +125,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。引込用ケーブルの接地線が零相変流器を負荷側から電源側に通る図です。",
+      "say": "正解は1番。接地線を零相変流器に戻した引込用ケーブルです。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番の引込用では、シールドからの接地線が零相変流器の内側を通って電源側に戻ります。この引き回しではケーブル地絡時にシールドに流れる電流と接地線に流れる電流が変流器を逆方向に通り、打ち消し合います。2番のように、引込用では接地線を変流器へ戻さずに接地します。",
+      "say": "1番は、引込用ケーブルの遮断器側から取り出した接地線を、零相変流器の輪の中を通して、電源側に戻しています。零相変流器は輪を通る電流の合計から漏れを検出します。この経路ではケーブルが地絡したとき、シールドと接地線に同じ電流が逆方向に流れて打ち消し合います。2番。引込用の2番は、遮断器側でシールドから取った接地線を直接接地します。零相変流器の輪を通して戻しません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -143,7 +143,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。送出し用では、遮断器側のシールドの接地線を零相変流器に通します。負荷側でも接地した図です。",
+      "say": "3番。送出し用の3番は、シールドの両端を接地します。遮断器側の端から出た接地線は、零相変流器を通して負荷側で接地します。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。送出し用の遮断器側の接地線は、零相変流器を通って接地しています。",
+      "say": "4番。送出し用の4番は、遮断器側だけでシールドを接地します。その接地線は同じく零相変流器を通して負荷側で接地します。",
       "transform_codes": [
         "label"
       ],
@@ -163,7 +163,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "図を読むときは、零相変流器の前後で接地位置と接地線の通り方を合わせて確認します。",
+      "say": "引込用か送出し用かを確かめ、接地線が輪をどちら向きに通るかをたどります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -171,7 +171,7 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "図1：引込用ケーブル（左上）",
       "error_span": "図1：引込用ケーブル（左上）",
       "reason_mode": "detailed",
@@ -179,15 +179,15 @@
     },
     {
       "choice_label": "2",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "図2：引込用ケーブル（右上）",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "3",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "図3：送出し用ケーブル（左下）",
       "error_span": null,
       "reason_mode": "detailed",
@@ -195,7 +195,7 @@
     },
     {
       "choice_label": "4",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "図4：送出し用ケーブル（右下）",
       "error_span": null,
       "reason_mode": "detailed",
@@ -209,5 +209,72 @@
       "audio_mode": "overview",
       "gist_note": ""
     }
-  ]
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "シールド接地線が通る経路",
+      "rows": [
+        [
+          "引込用1",
+          "遮断器側から輪を通って電源側へ戻る"
+        ],
+        [
+          "引込用2",
+          "遮断器側で直接接地"
+        ],
+        [
+          "送出し用3",
+          "遮断器側の接地線は輪を通す、両端を接地"
+        ],
+        [
+          "送出し用4",
+          "遮断器側の接地線は輪を通す、片端を接地"
+        ]
+      ],
+      "caption": "引込用1は地絡電流の検出を打ち消す",
+      "after_segment": "reason-main"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/denki1/2026/q73-official-figure.png"
+  ],
+  "figure_regions": [
+    [
+      0,
+      0,
+      0.52,
+      0.51
+    ],
+    [
+      0.48,
+      0,
+      1,
+      0.51
+    ],
+    [
+      0,
+      0.5,
+      0.52,
+      1
+    ],
+    [
+      0.48,
+      0.5,
+      1,
+      1
+    ]
+  ],
+  "figure_focus": {
+    "1": 0,
+    "2": 1,
+    "3": 2,
+    "4": 3
+  },
+  "figure_segment_focus": {
+    "choice-1": 0,
+    "choice-2": 1,
+    "choice-3": 2,
+    "choice-4": 3
+  }
 }

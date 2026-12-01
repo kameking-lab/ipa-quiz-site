@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。事故の発生を知った時から48時間以内に、事故の概要について電話等により報告しなければならない。",
+      "say": "正解は4番。事故を知ってから48時間以内に速報するという記述です。",
       "transform_codes": [
         "format",
         "label"
@@ -123,7 +123,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "速報は事故を知った時から24時間以内に行う。48時間では遅い。",
+      "say": "4番は、感電死傷事故を知ってから48時間以内に電話などで報告するという記述です。事故の概要を伝える速報は、知った時から24時間以内です。そのあと、原因や防止対策を含む報告書を提出します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -131,7 +131,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。詳報には復旧日時や事故原因、再発防止対策などを記載する。",
+      "say": "1番。復旧日時、原因、防止策を書くという記述です。これらは詳しい報告書で伝えます。",
       "transform_codes": [
         "format",
         "label"
@@ -142,7 +142,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。自家用電気工作物の事故報告先は管轄の産業保安監督部長。",
+      "say": "2番。管轄する産業保安監督部長へ出すという記述です。自家用電気工作物の事故報告先です。",
       "transform_codes": [
         "label"
       ],
@@ -152,7 +152,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。詳報は事故を知った日から起算して30日以内に提出する。",
+      "say": "3番。事故を知った日から30日以内に報告書を出すという記述です。速報ではなく詳報の期限です。",
       "transform_codes": [
         "label"
       ],
@@ -162,7 +162,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "48時間では遅い。",
+      "say": "事故を知った時から24時間以内が速報、知った日から30日以内が詳報です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -170,7 +170,7 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "報告書には，復旧日時，原因と防止対策を記載しなければならない。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -178,7 +178,7 @@
     },
     {
       "choice_label": "2",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "報告書は，管轄する産業保安監督部長に提出しなければならない。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -186,7 +186,7 @@
     },
     {
       "choice_label": "3",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "事故の発生を知った日から起算して30 日以内に，報告書を提出しなければならない。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -194,7 +194,7 @@
     },
     {
       "choice_label": "4",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "事故の発生を知った時から48 時間以内に，事故の概要について電話等により報告しなければならない。",
       "error_span": "事故の発生を知った時から48 時間以内に，事故の概要について電話等により報告しなければならない。",
       "reason_mode": "detailed",
@@ -205,6 +205,28 @@
     {
       "claim": "速報は事故を知った時から24時間以内に行う。48時間では遅い。",
       "source": "https://www.safety-kinki.meti.go.jp/electric/accident/jiko-houkoku.html"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "timeline",
+      "title": "感電死傷事故の報告",
+      "rows": [
+        [
+          "知った時から24時間以内",
+          "電話などで事故の概要を速報"
+        ],
+        [
+          "知った日から30日以内",
+          "原因や防止策を含む詳報を提出"
+        ],
+        [
+          "報告先",
+          "管轄の産業保安監督部長"
+        ]
+      ],
+      "caption": "速報は時刻、詳報は日を基準に数える",
+      "after_segment": "reason-main"
     }
   ]
 }

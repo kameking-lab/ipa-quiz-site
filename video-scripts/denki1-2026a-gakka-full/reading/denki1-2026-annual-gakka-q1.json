@@ -168,7 +168,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。800イプシロン、添字0、エフ、です。",
+      "say": "正解は3番。800掛けるイプシロンゼロ、単位はファラドです。",
       "transform_codes": [
         "format",
         "label",
@@ -180,7 +180,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "静電容量は、真空の誘電率と比誘電率と板の面積の積を、誘電体の厚さで割って求めます。厚さ2ミリメートルは0.002メートルです。4掛ける0.4を0.002で割ると800なので、静電容量は800掛けるイプシロンゼロ、単位はファラドです。",
+      "say": "3番の800掛けるイプシロンゼロです。面積0.4平方メートルの板の間を、比誘電率4の材料が厚さ2ミリメートルで満たしています。2ミリメートルは0.002メートル。比誘電率の4に面積の0.4を掛けてから、厚さの0.002で割ると800です。これに真空の誘電率を掛けます。1番。3.2掛けるイプシロンゼロでは、0.002メートルで割った結果と合いません。2番。20掛けるイプシロンゼロでは、面積と厚さ、比誘電率の3つを入れた結果になりません。4番。5000掛けるイプシロンゼロは、求めた800より大きい値です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -188,7 +188,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "平行板コンデンサでは、誘電体の厚さをメートルに直して静電容量を求めます。",
+      "say": "面積と比誘電率を掛け、メートルに直した厚さで割ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -199,7 +199,7 @@
       "verdict": "incorrect",
       "judgement_span": "3.2ε₀〔F〕",
       "error_span": "3.2ε₀〔F〕",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -207,7 +207,7 @@
       "verdict": "incorrect",
       "judgement_span": "20ε₀〔F〕",
       "error_span": "20ε₀〔F〕",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -223,7 +223,7 @@
       "verdict": "incorrect",
       "judgement_span": "5000ε₀〔F〕",
       "error_span": "5000ε₀〔F〕",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     }
   ],
@@ -271,5 +271,38 @@
       "audio_mode": "overview",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "平行板コンデンサの静電容量",
+      "rows": [
+        [
+          "条件",
+          "面積0.4 m²、比誘電率4"
+        ],
+        [
+          "厚さを換算",
+          "2 mm = 0.002 m"
+        ],
+        [
+          "容量",
+          "ε₀ × (4 × 0.4 m²) ÷ 0.002 m = 800ε₀ F"
+        ]
+      ],
+      "caption": "厚さはメートルで代入",
+      "progressive": true,
+      "pinned_numbers": [
+        "0.4 m²",
+        "4（比誘電率）",
+        "2 mm",
+        "0.002 m",
+        "800ε₀ F"
+      ],
+      "after_segment": "reason-main"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/denki1/2026/q1-official-figure.png"
   ]
 }

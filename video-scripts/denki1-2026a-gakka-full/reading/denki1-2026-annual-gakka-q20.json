@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。電線の抵抗は、電線相互の離隔距離に比例し、断面積に反比例する。",
+      "say": "正解は1番。電線の抵抗が電線同士の間隔に比例するという記述です。",
       "transform_codes": [
         "format",
         "label"
@@ -122,7 +122,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "抵抗は材質、長さ、断面積などで決まり、電線相互の離隔距離には比例しない。",
+      "say": "1番は、電線の抵抗がほかの電線との間隔に比例するとしています。抵抗は、電線自体の材質と長さ、断面積で決まります。同じ材質と長さなら、細いほど電流が通りにくくなります。",
       "transform_codes": [
         "format"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。地中ケーブルに比べ架空線は導体間隔が大きく、作用インダクタンスが大きい。",
+      "say": "2番。架空線の作用インダクタンスが地中線より大きいという記述です。架空線は一般に導体の間隔が広くなります。",
       "transform_codes": [
         "label"
       ],
@@ -142,7 +142,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。線間と大地に対する静電容量を考慮する。",
+      "say": "3番。対地と線間の静電容量があるという記述です。電線と大地、電線と電線の両方の間で電荷がたまります。",
       "transform_codes": [
         "label"
       ],
@@ -152,7 +152,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。漏れコンダクタンスは漏れ抵抗の逆数で、通常の送電計算では小さいため省略することが多い。",
+      "say": "4番。漏れコンダクタンスは漏れ抵抗の逆数で、通常の送電特性の計算では省略されることが多い量です。",
       "transform_codes": [
         "label"
       ],
@@ -162,7 +162,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "抵抗は材質、長さ、断面積などで決まり、電線相互の離隔距離には比例しない。",
+      "say": "電線そのものの抵抗を求めるときは、電線同士の離れ方を使いません。",
       "transform_codes": [
         "format"
       ],
@@ -172,7 +172,7 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "電線の抵抗は，電線相互の離隔距離に比例し，断面積に反比例する。",
       "error_span": "電線の抵抗は，電線相互の離隔距離に比例し，断面積に反比例する。",
       "reason_mode": "detailed",
@@ -180,7 +180,7 @@
     },
     {
       "choice_label": "2",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "作用インダクタンスは，地中送電線路より大きくなる。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -188,19 +188,45 @@
     },
     {
       "choice_label": "3",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "静電容量には，各相の対地静電容量と線間静電容量がある。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "漏れコンダクタンスは，漏れ抵抗の逆数で，送電特性の計算上は省略されることが多い。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "架空送電線路の線路定数",
+      "rows": [
+        [
+          "電線の抵抗",
+          "材質、長さ、断面積で決まる"
+        ],
+        [
+          "作用インダクタンス",
+          "導体同士の間隔も関わる"
+        ],
+        [
+          "静電容量",
+          "対地と線間"
+        ],
+        [
+          "漏れコンダクタンス",
+          "漏れ抵抗の逆数"
+        ]
+      ],
+      "caption": "線同士の間隔が電線自体の抵抗を変えるわけではない",
+      "after_segment": "reason-main"
     }
   ]
 }

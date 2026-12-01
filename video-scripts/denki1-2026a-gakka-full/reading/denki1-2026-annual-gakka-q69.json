@@ -116,7 +116,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。キュービクルへ至る保守、点検に用いる通路には、保守員がキュービクルまで安全に到達できるように、幅0.6メートルの通路を全面にわたり確保した。",
+      "say": "正解は4番。保守点検用の通路を全体にわたり幅0.6メートルにすることです。",
       "transform_codes": [
         "format",
         "label",
@@ -128,7 +128,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "保守通路の幅は原則0.8メートル以上を確保する。全面0.6メートルでは不足。",
+      "say": "4番は、キュービクルまでの保守通路を、どこも幅0.6メートルで確保するという記述です。安全に設備まで移動できるよう、通路は原則として幅0.8メートル以上を確保します。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -139,7 +139,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。扉前の作業スペース1メートルは点検、操作に必要な空間を確保する。",
+      "say": "1番。扉の前に1メートルの足場を設けるという記述です。開閉や点検の際に立つ空間です。",
       "transform_codes": [
         "format",
         "label",
@@ -151,7 +151,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。建築物との離隔3メートルは延焼防止に配慮した配置。",
+      "say": "2番。隣の建築物から3メートル離すという記述です。延焼を防ぐための離隔に合っています。",
       "transform_codes": [
         "format",
         "label",
@@ -163,7 +163,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。高所の点検場所では墜落防止のさくを設ける。",
+      "say": "3番。高さ2メートル以上の屋上に1.2メートルのさくを置くという記述です。保守員の墜落を防ぐ対策です。",
       "transform_codes": [
         "label"
       ],
@@ -173,7 +173,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "全面0.6メートルでは不足。",
+      "say": "機器の扉前で作業する空間と、機器に行く通路の幅を区別します。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -184,7 +184,7 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "キュービクルの基礎には，扉面から幅1 m の足場スペースを設けた。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -192,23 +192,23 @@
     },
     {
       "choice_label": "2",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "キュービクルは，隣接する建築物から3 m 離して設置した。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "キュービクルを，高さ2 m 以上の屋上に設置するので，墜落防止のために，高さ1.2 m のさくを設けた。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "キュービクルへ至る保守，点検に用いる通路には，保守員がキュービクルまで安全に到達できるように，幅0.6 m の通路を全面にわたり確保した。",
       "error_span": "キュービクルへ至る保守，点検に用いる通路には，保守員がキュービクルまで安全に到達できるように，幅0.6 m の通路を全面にわたり確保した。",
       "reason_mode": "detailed",
@@ -220,6 +220,28 @@
       "literal": "m",
       "meaning": "単位",
       "reading": "メートル"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "屋外の高圧受電設備の配置",
+      "rows": [
+        [
+          "扉の前の足場",
+          "設問では幅1 m"
+        ],
+        [
+          "保守点検用通路",
+          "原則0.8 m以上"
+        ],
+        [
+          "高所での墜落防止",
+          "さくを設ける"
+        ]
+      ],
+      "caption": "扉前の作業場所と移動する通路を区別",
+      "after_segment": "reason-main"
     }
   ]
 }

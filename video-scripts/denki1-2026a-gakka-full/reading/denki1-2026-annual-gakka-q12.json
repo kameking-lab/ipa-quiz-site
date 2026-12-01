@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。同期速度は、電源周波数と極数を乗じることで求められる。",
+      "say": "正解は1番。同期速度を周波数掛ける極数で求めるという記述です。",
       "transform_codes": [
         "format",
         "label"
@@ -122,7 +122,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "同期速度は、周波数に120を掛け、極数で割った値です。極数を掛けるとした説明は不適当です。",
+      "say": "1番は、同期速度を周波数と極数を掛けて求めるとしています。同期速度とは電動機の中で磁界が回る速さです。毎分の速度は周波数を120倍して、極数で割ります。極の数が多いほど、同じ周波数なら回転は遅くなります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -130,7 +130,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。円線図から出力に対応した電流、力率、効率などを求められる。",
+      "say": "2番。円線図で効率や力率が求められるという記述です。出力に対応する点から、電流などの運転特性を読みます。",
       "transform_codes": [
         "format",
         "label"
@@ -141,7 +141,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。機械出力はトルクと回転角速度の積で表せる。",
+      "say": "3番。回転子の角速度とトルクを掛けると、回転による機械出力が求まります。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。すべりは、同期速度から実際の回転速度を引いた差を、同期速度で割った値です。",
+      "say": "4番。滑りは、磁界の回転速度と回転子の実際の速度の差を、磁界の回転速度で割った割合です。",
       "transform_codes": [
         "label"
       ],
@@ -161,7 +161,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "三相誘導電動機の同期速度は、周波数が高いほど上がり、極数が多いほど下がります。",
+      "say": "同期速度の式で、極数は割り算の分母に置きます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -169,7 +169,7 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "同期速度は，電源周波数と極数を乗じることで求められる。",
       "error_span": "同期速度は，電源周波数と極数を乗じることで求められる。",
       "reason_mode": "detailed",
@@ -177,7 +177,7 @@
     },
     {
       "choice_label": "2",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "任意の出力運転時の効率及び力率は，円線図を作図することで求められる。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -185,7 +185,7 @@
     },
     {
       "choice_label": "3",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "電動機の出力は，回転子角速度とトルクを乗じることで求められる。",
       "error_span": null,
       "reason_mode": "brief",
@@ -193,11 +193,33 @@
     },
     {
       "choice_label": "4",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "滑りは，同期速度と回転子の回転速度との差を同期速度で除すことで求められる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "誘導電動機の速度",
+      "rows": [
+        [
+          "同期速度",
+          "120 × 周波数 ÷ 極数〔min⁻¹〕"
+        ],
+        [
+          "実際の速度",
+          "回転子の回る速度"
+        ],
+        [
+          "滑り",
+          "(同期速度 − 実際の速度) ÷ 同期速度"
+        ]
+      ],
+      "caption": "極数が増えると同期速度は下がる",
+      "after_segment": "reason-main"
     }
   ]
 }

@@ -109,7 +109,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。労働災害を防止するため、作業間の連絡及び調整をすること。",
+      "say": "正解は3番。作業間の連絡と調整です。",
       "transform_codes": [
         "format",
         "label"
@@ -120,7 +120,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "作業間の連絡調整は元方安全衛生管理者などの現場での職務で、店社安全衛生管理者の列挙職務ではありません。",
+      "say": "3番の作業同士の連絡や調整は、工事現場を統括する側で行う仕事です。店社安全衛生管理者は、会社の事務所などの側から現場を巡視し、作業状況を把握するなどして安全を管理します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -128,7 +128,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。少なくとも毎月1回の現場巡視が職務に含まれる。",
+      "say": "1番。少なくとも月に1回現場を巡るという記述です。危険な状況がないかを現地で把握します。",
       "transform_codes": [
         "label"
       ],
@@ -138,7 +138,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。労働者の作業の種類や実施状況を把握する。",
+      "say": "2番。作業の種類や実施状況を把握するという記述です。どんな作業が行われているかを確認します。",
       "transform_codes": [
         "label"
       ],
@@ -148,7 +148,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。協議組織の会議に随時参加して現場の安全衛生管理を支援する。",
+      "say": "4番。協議組織の会議に随時参加するという記述です。現場の安全衛生管理を確かめる役割です。",
       "transform_codes": [
         "label"
       ],
@@ -158,7 +158,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "作業間の連絡調整は元方安全衛生管理者などの現場での職務で、店社安全衛生管理者の列挙職務ではありません。",
+      "say": "現場の作業間を調整する仕事と、店社側から現場を確認する仕事を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -166,23 +166,23 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "少なくとも毎月1 回労働者が作業する場所を巡視すること。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "労働者の作業の種類その他作業の実施の状況を把握すること。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "労働災害を防止するため，作業間の連絡及び調整をすること。",
       "error_span": "労働災害を防止するため，作業間の連絡及び調整をすること。",
       "reason_mode": "detailed",
@@ -190,11 +190,12 @@
     },
     {
       "choice_label": "4",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "特定元方事業者が設置及び運営を行う協議組織の会議に随時参加すること。",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
-  ]
+  ],
+  "visuals": []
 }

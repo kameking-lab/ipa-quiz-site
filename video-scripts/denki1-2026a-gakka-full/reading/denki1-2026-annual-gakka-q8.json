@@ -117,7 +117,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "温度の変化は母線内部短絡を高速、選択的に検出する保護量ではありません。",
+      "say": "4番の温度継電方式が不適当です。母線は複数の回路をつなぐ共通の導体です。母線の内部事故をすぐに見つけるには、温度の上昇を待つより、電流やその方向の変化を検出します。",
       "transform_codes": [
         "format"
       ],
@@ -127,7 +127,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。母線に流入、流出する電流の差で内部故障を検出できます。",
+      "say": "1番。電流差動方式は、母線に入る電流と出る電流を比べ、差から内部故障を見つけます。",
       "transform_codes": [
         "format",
         "label"
@@ -138,7 +138,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。母線を囲む接地金属部への故障電流を利用して母線を保護する方式。",
+      "say": "2番。遮へい母線方式は、母線を囲む金属部に故障電流が流れることを利用します。",
       "transform_codes": [
         "label"
       ],
@@ -148,7 +148,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。故障電流の方向を比較し、母線内部の事故かを判定する方式。",
+      "say": "3番。方向比較方式は、接続された回路の故障電流の方向を比べ、事故が内側かを調べます。",
       "transform_codes": [
         "label"
       ],
@@ -158,7 +158,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "温度の変化は母線内部短絡を高速、選択的に検出する保護量ではありません。",
+      "say": "母線の内部故障を見つけるには、電流の差や方向に注目します。",
       "transform_codes": [
         "format"
       ],
@@ -168,35 +168,57 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "電流差動方式",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "遮へい母線方式",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "方向比較方式",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "温度継電方式",
       "error_span": "温度継電方式",
       "reason_mode": "detailed",
       "covered_by": "reason-main"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "母線保護の手掛かり",
+      "rows": [
+        [
+          "電流差動",
+          "入る電流と出る電流の差"
+        ],
+        [
+          "遮へい母線",
+          "接地された金属部への故障電流"
+        ],
+        [
+          "方向比較",
+          "故障電流の向き"
+        ]
+      ],
+      "caption": "内部故障を短時間で検出",
+      "after_segment": "reason-main"
     }
   ]
 }

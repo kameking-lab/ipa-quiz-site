@@ -128,7 +128,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。重油、4、000リットルです。",
+      "say": "正解は4番。重油の指定数量を4000リットルとする組合せです。",
       "transform_codes": [
         "format",
         "label",
@@ -140,7 +140,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "重油は第三石油類の非水溶性で指定数量2000リットル。4000リットルではありません。",
+      "say": "4番は、重油を4000リットルと組み合わせています。重油は水に溶けにくい第三石油類で、指定数量は2000リットルです。指定数量は、危険物の貯蔵などの規制を判断する基準となる量です。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -151,7 +151,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ガソリンは第一石油類の非水溶性で指定数量200リットル。",
+      "say": "1番。ガソリンは非水溶性の第一石油類で、指定数量は200リットルです。",
       "transform_codes": [
         "format",
         "label",
@@ -163,7 +163,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。メタノールはアルコール類で指定数量400リットル。",
+      "say": "2番。メタノールはアルコール類で、指定数量は400リットルです。",
       "transform_codes": [
         "format",
         "label",
@@ -175,7 +175,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。軽油は第二石油類の非水溶性で指定数量1000リットル。",
+      "say": "3番。軽油は非水溶性の第二石油類で、指定数量は1000リットルです。",
       "transform_codes": [
         "format",
         "label",
@@ -187,7 +187,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "4000リットルではありません。",
+      "say": "燃えやすい液体でも、分類ごとに指定数量が異なります。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -198,15 +198,15 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "ガソリン 200L",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "メタノール 400L",
       "error_span": null,
       "reason_mode": "brief",
@@ -214,15 +214,15 @@
     },
     {
       "choice_label": "3",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "軽 油　　　　 1 000L",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "重油　　　　 4 000L",
       "error_span": "重油　　　　 4 000L",
       "reason_mode": "detailed",
@@ -234,6 +234,32 @@
       "literal": "L",
       "meaning": "単位",
       "reading": "リットル"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "危険物の指定数量",
+      "rows": [
+        [
+          "ガソリン",
+          "200 L"
+        ],
+        [
+          "メタノール",
+          "400 L"
+        ],
+        [
+          "軽油",
+          "1,000 L"
+        ],
+        [
+          "重油",
+          "2,000 L"
+        ]
+      ],
+      "caption": "重油は非水溶性の第3石油類",
+      "after_segment": "reason-main"
     }
   ]
 }

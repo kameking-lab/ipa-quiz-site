@@ -110,7 +110,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。機器の定期点検は、負荷の軽重に関わらず、年間を通して平均化するように計画する。",
+      "say": "正解は4番。負荷の軽重に関係なく定期点検を年間で平均化することです。",
       "transform_codes": [
         "format",
         "label"
@@ -121,7 +121,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "点検停止は供給余力を考慮し、需要の少ない時期を中心に計画する。負荷を無視して平均化しない。",
+      "say": "4番は、電気の使用量に関係なく点検を年間で均等に入れるという記述です。点検で機器を止めると、その機器から供給できなくなります。需要の少ない時期など、供給の余裕がある時期を選びます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -129,7 +129,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。短時間に増出力できる予備力は需給の急変に対応する。",
+      "say": "1番。数分で供給を増やせる予備力を確保するという記述です。急に需要が増えたときなどに対応できます。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。並列接続により一部機器の停止時にも供給を継続しやすくなる。",
+      "say": "2番。機器を並列につなぐという記述です。一部を止めても、別の機器で供給を続けやすくなります。",
       "transform_codes": [
         "label"
       ],
@@ -149,7 +149,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。容量を分割すると単機故障時に全容量を失うことを避けられる。",
+      "say": "3番。半分の容量を2台に分けるという記述です。1台が故障しても、残りから供給できます。",
       "transform_codes": [
         "label"
       ],
@@ -159,7 +159,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "負荷を無視して平均化しない。",
+      "say": "供給の信頼度を上げるには、機器が止まっても電気を届けられる計画にします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -167,7 +167,7 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "数分間で供給力増加が可能な予備力を確保する。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -175,7 +175,7 @@
     },
     {
       "choice_label": "2",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "発電機，変圧器等の機器は，できる限り並列接続する。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -183,7 +183,7 @@
     },
     {
       "choice_label": "3",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "大容量機器を単機で備えるよりも，半分の容量のものを2 台設けると信頼度が向上する。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -191,11 +191,12 @@
     },
     {
       "choice_label": "4",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "機器の定期点検は，負荷の軽重に関わらず，年間を通して平均化するように計画する。",
       "error_span": "機器の定期点検は，負荷の軽重に関わらず，年間を通して平均化するように計画する。",
       "reason_mode": "detailed",
       "covered_by": "reason-main"
     }
-  ]
+  ],
+  "visuals": []
 }

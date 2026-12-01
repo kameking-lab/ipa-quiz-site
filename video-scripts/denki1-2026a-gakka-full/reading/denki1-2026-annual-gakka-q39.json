@@ -148,7 +148,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。26.0デシベルです。",
+      "say": "正解は2番。26デシベルです。",
       "transform_codes": [
         "format",
         "label",
@@ -160,7 +160,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "同軸ケーブルの損失は、1メートル当たり0.5デシベル掛ける20で10デシベルです。2分岐器の通過側の挿入損失5、4分配器の分配損失10、テレビ端子の挿入損失1を足すと26デシベルです。",
+      "say": "2番は26デシベルです。増幅器からテレビ端子エーへ進む経路をたどります。ケーブルは1メートル当たり0.5デシベルで、20メートルだから10デシベルです。2分岐器は通過側なので5、4分配器は10、テレビ端子は1デシベルです。10、5、10、1を足して26デシベルです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -168,7 +168,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。16デシベルでは途中の分配器による損失などを十分に加算できていない。",
+      "say": "1番。16デシベルでは、通過する経路にある各機器の損失を全て足した値になりません。",
       "transform_codes": [
         "format",
         "label",
@@ -180,7 +180,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。通過する分岐器では結合損失10デシベルではなく挿入損失5デシベルを用います。",
+      "say": "3番。36デシベルは、ケーブルと各機器で指定された通過経路の損失を足した値より大きくなります。2分岐器では結合側の値を使いません。",
       "transform_codes": [
         "format",
         "label",
@@ -192,7 +192,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。端子間結合損失15デシベルなど、経路を通らない損失まで加算しない。",
+      "say": "4番。51デシベルでは経路外の損失まで含めることになります。端子間結合損失は、設問でたどる経路の損失に入りません。",
       "transform_codes": [
         "format",
         "label",
@@ -204,7 +204,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "分岐器の通過側と分岐側では、加算する損失が異なります。",
+      "say": "実際につながる経路の損失だけを足します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -215,7 +215,7 @@
       "verdict": "incorrect",
       "judgement_span": "16.0  dB",
       "error_span": "16.0  dB",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -272,5 +272,43 @@
       "audio_mode": "overview",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "増幅器出口からテレビ端子Aまでの損失",
+      "rows": [
+        [
+          "同軸ケーブル",
+          "0.5 dB/m × 20 m = 10 dB"
+        ],
+        [
+          "2分岐器の通過側",
+          "5 dB"
+        ],
+        [
+          "4分配器とテレビ端子",
+          "10 dB と 1 dB"
+        ],
+        [
+          "総合損失",
+          "10 + 5 + 10 + 1 = 26 dB"
+        ]
+      ],
+      "caption": "通らない分岐や結合の損失は足さない",
+      "progressive": true,
+      "pinned_numbers": [
+        "0.5 dB/m",
+        "20 m",
+        "10 dB",
+        "5 dB",
+        "1 dB",
+        "26 dB"
+      ],
+      "after_segment": "reason-main"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/denki1/2026/q39-official-figure.png"
   ]
 }

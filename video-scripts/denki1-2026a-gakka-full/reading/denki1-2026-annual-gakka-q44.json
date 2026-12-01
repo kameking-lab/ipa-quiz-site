@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。反射減衰量は、ケーブルの送信端に信号を入力し、受信端で減衰量を測定する。",
+      "say": "正解は3番。反射減衰量をケーブルの受信端で測るという記述です。",
       "transform_codes": [
         "format",
         "label"
@@ -123,7 +123,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "送信端から受信端への減衰は挿入損失。反射減衰量は送信端へ戻る反射を測る。",
+      "say": "3番は、反射減衰量をケーブルの反対側で測るとしています。反射減衰量は、送った信号のうち、もとの端へ戻る反射を測る量です。反対側まで届く信号の減り方は挿入損失です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -131,7 +131,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。信号がケーブルを伝搬する時間を各対で測定する。",
+      "say": "1番。伝搬遅延は、信号が4組の各電線を通って届くまでの時間を測ります。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ワイヤマップで断線、短絡、逆接続などを確認する。",
+      "say": "2番。ワイヤマップでは、8本の導体が対応する端子へ正しくつながっているかを確認します。",
       "transform_codes": [
         "format",
         "label"
@@ -152,7 +152,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。エヌ、イー、エックス、ティーは送信側と同じ側で他対へ漏れる信号を測定する。",
+      "say": "4番。近端漏話は、ある組から別の組へ漏れた信号を、信号を送った側と同じ端で測ります。",
       "transform_codes": [
         "format",
         "label"
@@ -163,7 +163,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "反射減衰量は送信端へ戻る反射を測る。",
+      "say": "反射は送信端に戻り、通過した信号は受信端に届きます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -171,7 +171,7 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "伝搬遅延は，4 対の送信と受信の到達時間を測定する。",
       "error_span": null,
       "reason_mode": "brief",
@@ -179,15 +179,15 @@
     },
     {
       "choice_label": "2",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "ワイヤマップは，8 本の導体がそれぞれ正しく接続されているかを測定する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "反射減衰量は，ケーブルの送信端に信号を入力し，受信端で減衰量を測定する。",
       "error_span": "反射減衰量は，ケーブルの送信端に信号を入力し，受信端で減衰量を測定する。",
       "reason_mode": "detailed",
@@ -195,10 +195,10 @@
     },
     {
       "choice_label": "4",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "近端漏話減衰量は，任意の2 対で，1 対を送信回線，残りの1 対を受信回線として，受信回線に漏れてくる送信側の受信レベルを測定する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     }
   ],
@@ -207,6 +207,28 @@
       "literal": "NEXT",
       "meaning": "英字・略号",
       "reading": "エヌ、イー、エックス、ティー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "ケーブルの信号を測る場所",
+      "rows": [
+        [
+          "反射減衰量",
+          "送信端に戻る信号"
+        ],
+        [
+          "挿入損失",
+          "反対の受信端に届く信号"
+        ],
+        [
+          "近端漏話",
+          "送信端側で別の線の組に漏れた信号"
+        ]
+      ],
+      "caption": "どこに届く信号かを確認",
+      "after_segment": "reason-main"
     }
   ]
 }

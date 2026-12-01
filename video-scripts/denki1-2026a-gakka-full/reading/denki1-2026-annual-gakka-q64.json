@@ -114,7 +114,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。事務室において、照度測定面の高さは、机などがなく特に指定もなかったので、床上70センチメートルとした。",
+      "say": "正解は4番。指定のない事務室で床上70センチを測定面にすることです。",
       "transform_codes": [
         "format",
         "label",
@@ -126,7 +126,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "特に指定がない事務室の測定面は床上80センチメートルを基準とする。70センチメートルではありません。",
+      "say": "4番は、机も指定もない事務室で、床上70センチを照度の測定面としています。この場合、設問の規格で使う高さは床上80センチです。同じ部屋でも、測る面の高さが変わると明るさが変わることがあります。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -137,7 +137,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。和室の測定面は畳上40センチメートルが基準となります。",
+      "say": "1番。和室は畳の上40センチで測るという記述です。和室の測定面の基準に合います。",
       "transform_codes": [
         "format",
         "label",
@@ -149,7 +149,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。実用照度の測定には一般形エー級以上の性能の照度計を用います。",
+      "say": "2番。一般形エー級照度計を使うという記述です。実用的な照度値を測るときに求められる性能を持ちます。",
       "transform_codes": [
         "format",
         "label"
@@ -160,7 +160,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。外光など測定対象外の影響は除外して測定する。",
+      "say": "3番。外光の影響を除いて測るという記述です。測定したい照明だけの明るさを求めます。",
       "transform_codes": [
         "label"
       ],
@@ -170,7 +170,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "70センチメートルではありません。",
+      "say": "事務室と和室では、測定する高さの基準が異なります。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -181,15 +181,15 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "和室において，照度測定面の高さは，畳上40 cm とした。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "実用的な照度値が要求される照度測定では，一般形A級照度計を使用した。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -197,15 +197,15 @@
     },
     {
       "choice_label": "3",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "測定対象以外の外光の影響があったので，その影響を除外して照度測定を行った。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "事務室において，照度測定面の高さは，机などがなく特に指定もなかったので，床上70 cm とした。",
       "error_span": "事務室において，照度測定面の高さは，机などがなく特に指定もなかったので，床上70 cm とした。",
       "reason_mode": "detailed",
@@ -227,6 +227,28 @@
       "literal": "A",
       "meaning": "英字・略号",
       "reading": "エー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "照度を測る位置の基準",
+      "rows": [
+        [
+          "事務室（机・指定なし）",
+          "床上80 cm"
+        ],
+        [
+          "和室",
+          "畳上40 cm"
+        ],
+        [
+          "外光",
+          "対象外なら影響を除いて測る"
+        ]
+      ],
+      "caption": "部屋の用途と測定条件を確認",
+      "after_segment": "reason-main"
     }
   ]
 }

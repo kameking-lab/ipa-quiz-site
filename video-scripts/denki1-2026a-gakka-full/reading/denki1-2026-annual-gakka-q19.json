@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。鉄塔逆フラッシオーバを防止するため、架空地線の敷設により塔脚接地抵抗値を小さくする。",
+      "say": "正解は4番。架空地線で塔脚の接地抵抗を下げるという記述です。",
       "transform_codes": [
         "format",
         "label"
@@ -122,7 +122,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "架空地線は雷を遮へいする設備。塔脚抵抗を下げるには接地極や埋設地線などを用います。",
+      "say": "4番は、架空地線を張ることで鉄塔の足元の接地抵抗を下げるとしています。架空地線は鉄塔の上で雷を受け、送電線を守る線です。鉄塔の足元から大地へ電流を流れやすくするには、接地極や地中に埋める線などを使います。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -130,7 +130,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。アークホーンは通常の開閉サージでは放電せず、過大な雷サージからがいしを保護するよう設定する。",
+      "say": "1番。開閉サージで放電しないようアークホーンの間隔を決めるという記述です。通常出る一時的な電圧で動作しないようにします。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。がいしの絶縁耐力を超える異常電圧で沿面放電が生じる。",
+      "say": "2番。がいしが耐えられる電圧を超えて放電するという記述です。これをフラッシオーバと呼びます。",
       "transform_codes": [
         "label"
       ],
@@ -150,7 +150,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。沿面距離やがいし個数を増やすことは塩害による絶縁低下への対策になる。",
+      "say": "3番。海岸で耐塩用がいしや個数を増やす対策を使うという記述です。表面を伝う放電を抑えます。",
       "transform_codes": [
         "label"
       ],
@@ -160,7 +160,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "塔脚抵抗を下げるには接地極や埋設地線などを用います。",
+      "say": "雷を上で受ける架空地線と、鉄塔の足元の接地対策を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -168,7 +168,7 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "アークホーンの間隔は，遮断器の開閉サージでフラッシオーバしないように設定する。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -176,7 +176,7 @@
     },
     {
       "choice_label": "2",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "フラッシオーバは，がいし連の絶縁耐力を上回る異常電圧が侵入したときに発生する。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -184,7 +184,7 @@
     },
     {
       "choice_label": "3",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "海岸地帯におけるフラッシオーバの対策には，耐塩用がいしを使用すること又はがいし個数を増やすことがある。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -192,11 +192,12 @@
     },
     {
       "choice_label": "4",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "鉄塔逆フラッシオーバを防止するため，架空地線の敷設により塔脚接地抵抗値を小さくする。",
       "error_span": "鉄塔逆フラッシオーバを防止するため，架空地線の敷設により塔脚接地抵抗値を小さくする。",
       "reason_mode": "detailed",
       "covered_by": "reason-main"
     }
-  ]
+  ],
+  "visuals": []
 }

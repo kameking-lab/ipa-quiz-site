@@ -126,7 +126,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。絶縁耐力試験は、製品を分割搬入するため現場に搬入、据付後に行うこととし、工場立会検査時の試験を省略した。",
+      "say": "正解は3番。分割搬入なので工場で絶縁耐力試験を省略することです。",
       "transform_codes": [
         "format",
         "label"
@@ -137,7 +137,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "分割搬入する場合も工場で必要な絶縁耐力試験を行い、現場試験があることだけで省略しない。",
+      "say": "3番は、製品を分けて現場に運ぶので、工場で絶縁耐力試験をしないという記述です。絶縁耐力試験は、設備が所定の電圧に耐えられるかを調べます。必要な工場試験は現場試験とは別に実施します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -145,7 +145,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。現場に搬入する前に異常を発見し、手戻りや工程遅延を防止する。",
+      "say": "1番。工場で出荷前に検査するのは、現場で初めて不具合が分かり、工期に影響するのを防ぐためです。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。検査項目、方法、判定基準は実施前に合意しておく。",
+      "say": "2番。検査項目、方法、判定基準を先に決めるという記述です。何をもって合格とするかを関係者で共有します。",
       "transform_codes": [
         "format",
         "label"
@@ -166,7 +166,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。測定機器の校正とトレーサビリティを確認して結果の信頼性を確保する。",
+      "say": "4番。校正成績書で測定器を確認するという記述です。測定値を基準にまでさかのぼれることで、信頼性を確かめます。",
       "transform_codes": [
         "label"
       ],
@@ -176,7 +176,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。指摘された不具合の是正を搬入時にも確認する。",
+      "say": "5番。搬入時に工場での指摘が改善されているか確認するという記述です。指摘後の是正が済んでいるかを確かめます。",
       "transform_codes": [
         "label"
       ],
@@ -186,7 +186,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "分割搬入する場合も工場で必要な絶縁耐力試験を行い、現場試験があることだけで省略しない。",
+      "say": "工場では出荷前、現場では組み立て後の状態を確かめます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -194,15 +194,15 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "工場立会検査は，現場据付後重大な異常が発見された場合，工期などに支障をきたすことになるので，出荷前の工場で各種の検査を行うものである。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "検査員は，検査の実施に先立ち関係者と協議し，検査項目，検査方法及び判定基準を決定した。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -210,7 +210,7 @@
     },
     {
       "choice_label": "3",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "絶縁耐力試験は，製品を分割搬入するため現場に搬入・据付後に行うこととし，工場立会検査時の試験を省略した。",
       "error_span": "絶縁耐力試験は，製品を分割搬入するため現場に搬入・据付後に行うこととし，工場立会検査時の試験を省略した。",
       "reason_mode": "detailed",
@@ -218,7 +218,7 @@
     },
     {
       "choice_label": "4",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "工場立会検査に使用する測定機器は，校正成績書などによりトレーサビリティがとれたものとした。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -226,11 +226,12 @@
     },
     {
       "choice_label": "5",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "工場立会検査時の指摘事項は，現場に搬入する際に，その内容が改善されていることを確認した。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
-  ]
+  ],
+  "visuals": []
 }

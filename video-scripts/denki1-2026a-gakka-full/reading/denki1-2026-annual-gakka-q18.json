@@ -106,7 +106,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。たるみの式の分母が8掛けるティーで、実長の補正項は8掛けるディーの二乗を3掛けるエスで割った組合せです。",
+      "say": "正解は2番。たるみがダブリュー掛けるエスの二乗を8ティーで割った式と、対応する実長の組合せです。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "電線を放物線で近似すると、たるみは単位長さ当たりの重量と径間の二乗を掛け、水平張力の8倍で割った値です。実長は、径間に、たるみの二乗の8倍を径間の3倍で割った補正分を足します。",
+      "say": "2番は、たるみの分母が8ティーで、実長の補正が8ディーの二乗を3エスで割る式です。支持点は同じ高さで、その間の距離をエス、水平張力をティー、1メートル当たりの重量をダブリューとします。まず重量に径間の二乗を掛け、張力の8倍で割ります。次に、たるみの二乗の8倍を径間の3倍で割り、径間に足すと実長の近似になります。1番。たるみの分母を3ティー、実長の補正を3ディーの二乗割る8エスとしています。両方とも係数が違います。3番。たるみの分母は3ティーです。実長の補正は合っていますが、たるみの分母は8ティーです。4番。たるみの式は合っています。実長の補正を3ディーの二乗割る8エスとする点が違います。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -124,7 +124,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "たるみは径間の二乗に比例し、張力を大きくすると小さくなります。",
+      "say": "実長は、支持点間の直線距離に、たるみで長くなる分を足します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -135,7 +135,7 @@
       "verdict": "incorrect",
       "judgement_span": "D=WS²/(3T)，L=S+3D²/(8S)",
       "error_span": "D=WS²/(3T)，L=S+3D²/(8S)",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
@@ -151,7 +151,7 @@
       "verdict": "incorrect",
       "judgement_span": "D=WS²/(3T)，L=S+8D²/(3S)",
       "error_span": "D=WS²/(3T)，L=S+8D²/(3S)",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
@@ -159,8 +159,42 @@
       "verdict": "incorrect",
       "judgement_span": "D=WS²/(8T)，L=S+3D²/(8S)",
       "error_span": "D=WS²/(8T)，L=S+3D²/(8S)",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "同じ高さの支持点間のたるみと実長",
+      "rows": [
+        [
+          "条件",
+          "S：径間〔m〕、T：水平張力〔N〕、W：重量〔N/m〕"
+        ],
+        [
+          "たるみ",
+          "D = (W × S²) ÷ (8 × T)〔m〕"
+        ],
+        [
+          "長さの補正",
+          "(8 × D²) ÷ (3 × S)〔m〕"
+        ],
+        [
+          "実長",
+          "L = S + (8 × D²) ÷ (3 × S)〔m〕"
+        ]
+      ],
+      "caption": "支持点に高低差がない場合の近似",
+      "progressive": true,
+      "pinned_numbers": [
+        "S〔m〕",
+        "T〔N〕",
+        "W〔N/m〕",
+        "D〔m〕",
+        "L〔m〕"
+      ],
+      "after_segment": "reason-main"
     }
   ]
 }

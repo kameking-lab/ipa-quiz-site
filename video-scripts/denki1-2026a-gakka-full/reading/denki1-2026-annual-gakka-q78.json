@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。国が注文者となり直接発注された施設の建設工事は、当該建設工事の請負代金の額にかかわらず、専任の監理技術者を置く必要がある。",
+      "say": "正解は2番。国の直接発注なら金額にかかわらず専任の監理技術者が必要という記述です。",
       "transform_codes": [
         "format",
         "label"
@@ -123,7 +123,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "国の発注でも金額などの条件に基づいて配置、専任を判断する。金額に無関係ではありません。",
+      "say": "2番は、国が直接発注した工事なら、請負代金に関係なく専任の監理技術者が必要としています。配置が必要か、さらに現場に専任が必要かは、工事の性質や金額などの条件に沿って判断します。",
       "transform_codes": [
         "format"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。下請契約をせず自ら施工する場合は、下請総額を条件とする監理技術者の配置義務は生じない。",
+      "say": "1番。下請契約をせず自社で施工するという記述です。下請契約の合計額を要件とする監理技術者の配置義務は、これだけでは生じません。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。試験で示された専任特例では、各現場に専任補佐を置くなどの条件で2現場を兼務できます。",
+      "say": "3番。現場ごとに専任の補佐を置いて2現場を兼ねるという記述です。設問が扱う専任の特例に当たります。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。専任の監理技術者には資格者証と所定講習の受講が必要です。",
+      "say": "4番。専任の場合に資格者証と所定の講習が必要という記述です。配置する人が資格者証の交付を受け、登録講習を受講していることを確かめます。",
       "transform_codes": [
         "label"
       ],
@@ -163,7 +163,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "金額に無関係ではありません。",
+      "say": "発注者の名前だけで、監理技術者の配置や専任は決まりません。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -171,7 +171,7 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "発注者から建設工事を直接請け負った特定建設業者が，下請契約を行わずに自ら施工する場合は，監理技術者を置かなくてもよい。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -179,7 +179,7 @@
     },
     {
       "choice_label": "2",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "国が注文者となり直接発注された施設の建設工事は，当該建設工事の請負代金の額にかかわらず，専任の監理技術者を置く必要がある。",
       "error_span": "国が注文者となり直接発注された施設の建設工事は，当該建設工事の請負代金の額にかかわらず，専任の監理技術者を置く必要がある。",
       "reason_mode": "detailed",
@@ -187,7 +187,7 @@
     },
     {
       "choice_label": "3",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "監理技術者の専任が必要な建設工事で，二の工事現場を施工する場合は，工事現場ごとに専任の監理技術者補佐を置くことにより，監理技術者は兼務することができる。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -195,11 +195,12 @@
     },
     {
       "choice_label": "4",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "監理技術者の専任が必要な建設工事に置く監理技術者は，監理技術者資格者証の交付を受けた者であって，国土交通大臣の登録を受けた講習を受講した者でなければならない。",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
-  ]
+  ],
+  "visuals": []
 }

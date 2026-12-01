@@ -120,7 +120,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。起動、停止時間が長い。",
+      "say": "正解は3番。起動や停止に長い時間がかかるという記述です。",
       "transform_codes": [
         "format",
         "label"
@@ -131,7 +131,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ガスタービンを利用するため起動、停止に要する時間は短い。",
+      "say": "3番は、コンバインドサイクル発電は起動も停止も時間が長いとしています。この方式はガスタービンに加え、排熱で蒸気を作って蒸気タービンを回します。蒸気だけで発電する方式に比べ、ガスタービンを活用して起動や停止を短い時間で行えます。",
       "transform_codes": [
         "format"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ガスタービン排熱を蒸気サイクルでも利用するため総合熱効率が高い。",
+      "say": "1番。熱効率が高いという記述です。ガスタービンの排熱をもう一度発電に使うためです。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。同容量の汽力発電と比べて補機などに要する始動用電力が少ない。",
+      "say": "2番。始動用電力が少ないという記述です。同じ容量の汽力発電に比べ、補助機器などに使う始動時の電力を抑えられます。",
       "transform_codes": [
         "label"
       ],
@@ -161,7 +161,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。吸気温度が空気密度やガスタービンの出力に影響する。",
+      "say": "4番。外気温が出力に大きく影響するという記述です。吸い込む空気の温度で密度が変わり、ガスタービンの出力にも影響します。",
       "transform_codes": [
         "label"
       ],
@@ -171,7 +171,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ガスタービンを利用するため起動、停止に要する時間は短い。",
+      "say": "燃焼でタービンを回した後の熱も発電に使います。",
       "transform_codes": [
         "format"
       ],
@@ -181,7 +181,7 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "熱効率が高い。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -189,7 +189,7 @@
     },
     {
       "choice_label": "2",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "始動用電力が少ない。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -197,7 +197,7 @@
     },
     {
       "choice_label": "3",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "起動・停止時間が長い。",
       "error_span": "起動・停止時間が長い。",
       "reason_mode": "detailed",
@@ -205,11 +205,33 @@
     },
     {
       "choice_label": "4",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "大気温度の変化が，出力に与える影響が大きい。",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "コンバインドサイクル発電",
+      "rows": [
+        [
+          "ガスタービン",
+          "燃焼で回して発電"
+        ],
+        [
+          "排熱",
+          "残る熱で水を蒸気にする"
+        ],
+        [
+          "蒸気タービン",
+          "蒸気でも発電"
+        ]
+      ],
+      "caption": "排熱を活用して熱効率を高める",
+      "after_segment": "reason-main"
     }
   ]
 }

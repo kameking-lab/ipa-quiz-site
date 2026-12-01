@@ -125,7 +125,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。アール型受信機の電源配線を誘導灯の配線から分岐し、開閉器には専用のものである旨を表示する。",
+      "say": "正解は3番。アール型受信機の電源を誘導灯から分岐することです。",
       "transform_codes": [
         "format",
         "label"
@@ -136,7 +136,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "受信機の電源は専用回路とする。誘導灯の回路から分岐しない。",
+      "say": "3番は、火災報知設備の受信機の電源を、誘導灯の配線から分けて取るという記述です。火災の信号を受ける受信機には専用の電源回路を設けます。開閉器に専用と書いても、誘導灯から分岐する点は変わりません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -144,7 +144,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。送り配線と終端器により回路を監視できる構成にする。",
+      "say": "1番。ピー型感知器の信号線を順に送り、末端に終端器を付けると、配線が断たれていないか確認できます。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。アール型の固有信号を伝送する該当配線には耐熱性のある電線を用います。",
+      "say": "2番。アール型の固有の信号を運ぶ配線には、設問で定めた耐熱性のある電線を使います。",
       "transform_codes": [
         "format",
         "label"
@@ -165,7 +165,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。地区音響装置への配線は火災時の機能を確保する耐熱配線とします。",
+      "say": "4番。地区音響装置へは、ピー型でもアール型でも、火災時に音を出せるよう耐熱性のある電線を使います。",
       "transform_codes": [
         "label"
       ],
@@ -175,7 +175,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "誘導灯の回路から分岐しない。",
+      "say": "受信機の電源は、ほかの設備の配線から分けて取らず、専用回路にします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -183,23 +183,23 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "P 型受信機に接続する感知器の信号配線を送り配線とし，回路の末端に終端器を設ける。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "R 型受信機に接続される固有の信号を有する感知器及び中継器から受信機までの配線は，耐熱性を有する電線を使用する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "R 型受信機の電源配線を誘導灯の配線から分岐し，開閉器には専用のものである旨を表示する。",
       "error_span": "R 型受信機の電源配線を誘導灯の配線から分岐し，開閉器には専用のものである旨を表示する。",
       "reason_mode": "detailed",
@@ -207,10 +207,10 @@
     },
     {
       "choice_label": "4",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "P 型受信機とR 型受信機のいずれも，地区音響装置までの配線は，耐熱性を有する電線を使用する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     }
   ],
@@ -225,5 +225,6 @@
       "meaning": "英字・略号",
       "reading": "アール"
     }
-  ]
+  ],
+  "visuals": []
 }

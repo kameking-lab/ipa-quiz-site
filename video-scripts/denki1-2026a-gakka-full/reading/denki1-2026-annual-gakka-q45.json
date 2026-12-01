@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。定風量単一ダクト方式は、間仕切り変更や負荷の増加に対応しやすい。",
+      "say": "正解は1番。定風量単一ダクトは間仕切りや負荷の変更に対応しやすいという記述です。",
       "transform_codes": [
         "format",
         "label"
@@ -122,7 +122,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "定風量単一ダクトでは各室の負荷変化や間仕切り変更への対応に制約があります。",
+      "say": "1番は、定風量単一ダクト方式が部屋の仕切りや冷暖房の負荷の変化に対応しやすいとしています。この方式では送る空気の量が一定です。各部屋で必要な冷暖房が変わるとき、部屋ごとの風量で調節することには向きません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -130,7 +130,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。一定の送風量を維持し、気流分布を安定させやすい。",
+      "say": "2番。風量が一定で空気の状態や流れが安定するという記述です。これは定風量方式の特徴です。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ブイ、エー、ブイは室ごとの送風量で負荷変動に対応する。",
+      "say": "3番。変風量方式は、部屋ごとの必要量に合わせ、送る空気の量を変えます。",
       "transform_codes": [
         "format",
         "label"
@@ -151,7 +151,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。必要風量に応じてファン動力を減らし搬送エネルギーを節減する。",
+      "say": "4番。変風量方式は、必要量が少ないときに送風量を下げて、送風機に使うエネルギーを抑えられます。",
       "transform_codes": [
         "label"
       ],
@@ -161,7 +161,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "定風量単一ダクトでは各室の負荷変化や間仕切り変更への対応に制約があります。",
+      "say": "部屋ごとの変化には、風量を変えられる方式が対応しやすくなります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -169,7 +169,7 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "定風量単一ダクト方式は，間仕切り変更や負荷の増加に対応しやすい。",
       "error_span": "定風量単一ダクト方式は，間仕切り変更や負荷の増加に対応しやすい。",
       "reason_mode": "detailed",
@@ -177,7 +177,7 @@
     },
     {
       "choice_label": "2",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "定風量単一ダクト方式は，送風量が一定のため，安定した空気質や気流分布を確保できる。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -185,7 +185,7 @@
     },
     {
       "choice_label": "3",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "変風量単一ダクト方式は，送風量を室ごとに変化させることにより負荷変動に対応する。",
       "error_span": null,
       "reason_mode": "brief",
@@ -193,10 +193,10 @@
     },
     {
       "choice_label": "4",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "変風量単一ダクト方式は，負荷変動に応じて送風量を制御するため，搬送エネルギーを低減できる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     }
   ],
@@ -205,6 +205,28 @@
       "literal": "VAV",
       "meaning": "英字・略号",
       "reading": "ブイ、エー、ブイ"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "単一ダクト方式の風量",
+      "rows": [
+        [
+          "定風量",
+          "風量が一定で流れが安定"
+        ],
+        [
+          "変風量",
+          "部屋に応じて風量を変更"
+        ],
+        [
+          "省エネルギー",
+          "必要風量が少ないとき送風機の動力を減らす"
+        ]
+      ],
+      "caption": "負荷の変化に合わせる手段を区別",
+      "after_segment": "reason-main"
     }
   ]
 }

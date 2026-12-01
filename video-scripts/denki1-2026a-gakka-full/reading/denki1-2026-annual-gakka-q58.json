@@ -158,7 +158,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。作業ジー、のフリーフロート、自由余裕時間、は、1日である。",
+      "say": "正解は2番。作業ジーのフリーフロートが1日という記述です。",
       "transform_codes": [
         "format",
         "label"
@@ -169,7 +169,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "作業ジーの始点のイベント5には14日で到達します。ジーは7日かかるので14日に始めると21日に終わります。終点のイベント8には、上の経路により24日まで到達できません。差は24引く21の3日で、ジーの自由余裕時間です。",
+      "say": "2番は、作業ジーを後に影響させず遅らせられる最大の時間が1日だとしています。ジーはイベント5の14日目から始まり、7日かかって21日目に終わります。終点のイベント8には別の経路も来ていて、そちらは4日、4日、5日、7日、4日で24日目に着きます。24日から21日を引くと、次の作業の最早開始を遅らせない余裕は3日です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -177,7 +177,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。各イベントの最早時刻を順に計算すると、終点の最早時刻は32日となります。",
+      "say": "1番。工期32日という記述です。イベント8まで24日、そこからジェー5日、エル3日で32日です。",
       "transform_codes": [
         "label"
       ],
@@ -187,7 +187,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。終点から逆算してイベント8の最遅完了時刻は24日となります。",
+      "say": "3番。イベント8の最遅時刻が24日という記述です。終点の32日からエルの3日とジェーの5日を引いて24日です。",
       "transform_codes": [
         "label"
       ],
@@ -197,7 +197,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ディーは工期を支配する経路上にあり、1日の短縮が終点へ反映される。",
+      "say": "4番。ディーを1日短くすると工期も1日短くなるという記述です。ディーは32日かかる経路上にあり、ほかの経路の到達はその経路より早くなります。",
       "transform_codes": [
         "format",
         "label"
@@ -208,7 +208,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。6はシーの終了13日とダミーで結ぶ5の14日の遅い方で14日。4の最早時刻13日より1日遅い。",
+      "say": "5番。イベント6が4より1日遅いという記述です。4は13日目、6は13日目に終わるシーと14日目に到着するダミーの両方を待って14日目です。",
       "transform_codes": [
         "format",
         "label"
@@ -219,7 +219,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "自由余裕時間は、次の作業の最早開始を遅らせずに使える余裕です。",
+      "say": "自由余裕時間は、合流点の最早時刻から、その作業が最も早く終わる時刻を引きます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -227,7 +227,7 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "クリティカルパスの日数( 所要工期 )は，32 日である。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -235,7 +235,7 @@
     },
     {
       "choice_label": "2",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "作業G のフリーフロート( 自由余裕時間 )は，1 日である。",
       "error_span": "作業G のフリーフロート( 自由余裕時間 )は，1 日である。",
       "reason_mode": "detailed",
@@ -243,7 +243,7 @@
     },
     {
       "choice_label": "3",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "イベント 8 の最遅完了時刻は，24 日である。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -251,7 +251,7 @@
     },
     {
       "choice_label": "4",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "作業D を1 日短縮すると，工期を1 日短縮できる。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -259,7 +259,7 @@
     },
     {
       "choice_label": "5",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "イベント 6 の最早開始時刻は，イベント 4 の最早開始時刻より1 日遅い。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -295,5 +295,46 @@
       "audio_mode": "overview",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "作業Gの自由余裕時間",
+      "rows": [
+        [
+          "Gを始める日",
+          "A 4日 + E 10日 = 14日目"
+        ],
+        [
+          "Gを最も早く終える日",
+          "14日目 + 7日 = 21日目"
+        ],
+        [
+          "合流点8の最早時刻",
+          "4 + 4 + 5 + 7 + 4 = 24日目"
+        ],
+        [
+          "自由余裕時間",
+          "24日目 − 21日目 = 3日"
+        ]
+      ],
+      "caption": "他の経路が合流点に着く日も比較",
+      "progressive": true,
+      "pinned_numbers": [
+        "4日",
+        "5日",
+        "7日",
+        "10日",
+        "14日目",
+        "21日目",
+        "24日目",
+        "3日",
+        "32日"
+      ],
+      "after_segment": "reason-main"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/denki1/2026/q58-official-figure.png"
   ]
 }

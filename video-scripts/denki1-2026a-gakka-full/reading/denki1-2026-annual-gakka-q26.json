@@ -128,7 +128,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。定格電流50アンペアの配線用遮断器に、定格電流50アンペアのコンセントを接続し、配線の軟銅線の太さは断面積8平方ミリメートルとした。",
+      "say": "正解は4番。50アンペアの回路に断面積8平方ミリメートルの軟銅線を使う組合せです。",
       "transform_codes": [
         "format",
         "label",
@@ -140,7 +140,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "50アンペア回路では8平方ミリメートルでは必要な電線の太さに不足し、14平方ミリメートル以上を要する。",
+      "say": "4番は、50アンペアの遮断器とコンセントに、断面積8平方ミリメートルの線を使うとしています。設問の50アンペアの回路には14平方ミリメートル以上が必要です。細い線では、同じ電流でも温度が上がりやすくなります。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -151,7 +151,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。15アンペア回路に15アンペアコンセントと直径1.6ミリメートルの電線を組み合わせる構成。",
+      "say": "1番。15アンペア用の遮断器とコンセントに、直径1.6ミリの軟銅線を使う組合せです。設問の条件に合っています。",
       "transform_codes": [
         "format",
         "label",
@@ -163,7 +163,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。20アンペア配線用遮断器の回路に対応するコンセントと直径2.0ミリメートルの電線を用いている。",
+      "say": "2番。20アンペア用に直径2.0ミリの軟銅線を使う組合せです。定格と電線の太さが範囲に入ります。",
       "transform_codes": [
         "format",
         "label",
@@ -175,7 +175,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。30アンペア回路に30アンペアコンセントと5.5平方ミリメートルの電線を用いている。",
+      "say": "3番。30アンペア用に断面積5.5平方ミリメートルの軟銅線を使う組合せです。これも設問の条件に合っています。",
       "transform_codes": [
         "format",
         "label",
@@ -187,7 +187,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "50アンペア回路では8平方ミリメートルでは必要な電線の太さに不足し、14平方ミリメートル以上を要する。",
+      "say": "コンセントだけでなく、回路に流す電流に合う電線の太さも確認します。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -198,7 +198,7 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "定格電流15 A の配線用遮断器に，定格電流15 A のコンセントを接続し，配線の軟銅線の太さは直径1.6 mm とした。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -206,7 +206,7 @@
     },
     {
       "choice_label": "2",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "定格電流20 A の配線用遮断器に，定格電流20 A のコンセントを接続し，配線の軟銅線の太さは直径2.0 mm とした。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -214,7 +214,7 @@
     },
     {
       "choice_label": "3",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "定格電流30 A の配線用遮断器に，定格電流30 A のコンセントを接続し，配線の 軟銅線の太さは断面積5.5 mm²とした。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -222,7 +222,7 @@
     },
     {
       "choice_label": "4",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "定格電流50 A の配線用遮断器に，定格電流50 A のコンセントを接続し，配線の 軟銅線の太さは断面積8 mm²とした。",
       "error_span": "定格電流50 A の配線用遮断器に，定格電流50 A のコンセントを接続し，配線の 軟銅線の太さは断面積8 mm²とした。",
       "reason_mode": "detailed",
@@ -254,6 +254,32 @@
       "literal": "mm²",
       "meaning": "単位",
       "reading": "平方ミリメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "専用回路と軟銅線の太さ",
+      "rows": [
+        [
+          "15 A",
+          "直径1.6 mm"
+        ],
+        [
+          "20 A",
+          "直径2.0 mm"
+        ],
+        [
+          "30 A",
+          "断面積5.5 mm²"
+        ],
+        [
+          "50 A",
+          "断面積14 mm²以上が必要"
+        ]
+      ],
+      "caption": "直径 mm と断面積 mm²を区別",
+      "after_segment": "reason-main"
     }
   ]
 }

@@ -126,7 +126,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "840立方メートルはほぐした土量です。これを変化率1.2で割ると地山の土量は700立方メートルです。地山の土量に締め固めの変化率0.9を掛けると、盛土は630立方メートルです。",
+      "say": "2番は630立方メートルです。掘ってほぐした後の土は840立方メートルで、掘る前の1.2倍です。840を1.2で割ると、掘る前は700立方メートルです。締め固めた土は、その0.9倍ですから、700に0.9を掛けて630立方メートルです。1番。600立方メートルは、地山の700立方メートルに0.9を掛けた結果より小さいです。3番。700立方メートルは、掘る前の地山の量です。締め固めた後はその0.9倍です。4番。760立方メートルに近い値は、ほぐした840立方メートルに直接0.9を掛けた場合に出ます。0.9を掛ける相手は地山の量です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -134,7 +134,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ほぐした土量から盛土量を求めるときは、地山の土量を中間に置きます。",
+      "say": "2つの変化率はどちらも地山を基準にしているので、まず掘る前の量に戻します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -145,7 +145,7 @@
       "verdict": "incorrect",
       "judgement_span": "600  m³",
       "error_span": "600  m³",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -161,7 +161,7 @@
       "verdict": "incorrect",
       "judgement_span": "700  m³",
       "error_span": "700  m³",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
@@ -169,7 +169,7 @@
       "verdict": "incorrect",
       "judgement_span": "760  m³",
       "error_span": "760  m³",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     }
   ],
@@ -178,6 +178,36 @@
       "literal": "m³",
       "meaning": "単位",
       "reading": "立方メートル"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "ほぐした土から盛土の量を求める",
+      "rows": [
+        [
+          "条件",
+          "ほぐした土840 m³、L＝1.2、C＝0.9"
+        ],
+        [
+          "掘る前に戻す",
+          "840 m³ ÷ 1.2 = 700 m³"
+        ],
+        [
+          "締め固める",
+          "700 m³ × 0.9 = 630 m³"
+        ]
+      ],
+      "caption": "LとCはどちらも地山の土量を基準にする",
+      "progressive": true,
+      "pinned_numbers": [
+        "840 m³",
+        "1.2（ほぐし率）",
+        "700 m³",
+        "0.9（締固め時の比）",
+        "630 m³"
+      ],
+      "after_segment": "reason-main"
     }
   ]
 }

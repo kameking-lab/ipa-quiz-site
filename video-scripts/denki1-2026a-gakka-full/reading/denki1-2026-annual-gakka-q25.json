@@ -138,7 +138,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "机上面の必要な光は、750ルクスに床面積18掛ける16平方メートルを掛けて216000ルーメンです。器具1台の有効な光は7500ルーメンに照明率0.9と保守率0.8を掛けて5400ルーメン。216000を5400で割り、40台です。",
+      "say": "2番は40台です。部屋は18メートル掛ける16メートルで、面積288平方メートルです。平均照度750ルクスを掛けると、必要な光は21万6000ルーメン。照明1台は7500ルーメンですが、照明率0.9と保守率0.8を掛けると、使える光は5400ルーメンです。21万6000を5400で割ると40台です。1番。30台では、5400ルーメンの30台分で、必要な光に届きません。3番。50台では、必要な光を1台当たり5400ルーメンで割った40台を上回ります。4番。60台は、設問の照明率と保守率で計算した必要台数より20台多い値です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -146,7 +146,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "照度から台数を求めるときは、器具の光束に照明率と保守率を掛けます。",
+      "say": "部屋で必要な光を、照明1台から有効に届く光で割ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -157,7 +157,7 @@
       "verdict": "incorrect",
       "judgement_span": "30  台",
       "error_span": "30  台",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -173,7 +173,7 @@
       "verdict": "incorrect",
       "judgement_span": "50  台",
       "error_span": "50  台",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -181,7 +181,7 @@
       "verdict": "incorrect",
       "judgement_span": "60  台",
       "error_span": "60  台",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     }
   ],
@@ -205,6 +205,45 @@
       "literal": "lm",
       "meaning": "単位",
       "reading": "ルーメン"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "光束法で照明の台数を求める",
+      "rows": [
+        [
+          "面積",
+          "18 m × 16 m = 288 m²"
+        ],
+        [
+          "必要な光",
+          "750 lx × 288 m² = 216,000 lm"
+        ],
+        [
+          "器具1台の有効な光",
+          "7,500 lm × 0.9 × 0.8 = 5,400 lm"
+        ],
+        [
+          "台数",
+          "216,000 lm ÷ 5,400 lm = 40台"
+        ]
+      ],
+      "caption": "照明率と保守率を1台の光束に反映",
+      "progressive": true,
+      "pinned_numbers": [
+        "18 m",
+        "16 m",
+        "288 m²",
+        "750 lx",
+        "216,000 lm",
+        "7,500 lm",
+        "0.9（照明率）",
+        "0.8（保守率）",
+        "5,400 lm",
+        "40台"
+      ],
+      "after_segment": "reason-main"
     }
   ]
 }

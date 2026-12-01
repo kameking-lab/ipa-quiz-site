@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。オー、ブイ、ジー、アール地絡過電流です。",
+      "say": "正解は4番。オーブイジーアールと地絡過電流の組合せです。",
       "transform_codes": [
         "format",
         "label"
@@ -122,7 +122,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "オー、ブイ、ジー、アールは地絡過電圧継電器。地絡過電流ではありません。",
+      "say": "4番は、オーブイジーアールを地絡過電流としています。この継電器は、電気が大地へ漏れる地絡の際に現れる異常な電圧を検出します。過電流ではなく過電圧です。",
       "transform_codes": [
         "format",
         "label"
@@ -133,7 +133,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ディー、エス、アールは短絡方向継電器で、短絡電流の方向を判定する。",
+      "say": "1番。ディーエスアールは短絡方向です。短絡に伴う電流の向きを調べます。",
       "transform_codes": [
         "format",
         "label"
@@ -144,7 +144,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。アール、ピー、アールは逆電力継電器で、逆方向への有効電力を検出する。",
+      "say": "2番。アールピーアールは逆電力です。有効電力が逆向きに流れるのを検出します。",
       "transform_codes": [
         "format",
         "label"
@@ -155,7 +155,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ユー、エフ、アールは周波数低下継電器で、系統の周波数低下を検出する。",
+      "say": "3番。ユーエフアールは周波数低下です。系統の周波数が設定より下がったことを検出します。",
       "transform_codes": [
         "format",
         "label"
@@ -166,7 +166,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "地絡過電流ではありません。",
+      "say": "継電器の略号は、何の異常を検出するかと対応させます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -174,7 +174,7 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "DSR 　　  短絡方向",
       "error_span": null,
       "reason_mode": "detailed",
@@ -182,7 +182,7 @@
     },
     {
       "choice_label": "2",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "RPR 　　  逆電力",
       "error_span": null,
       "reason_mode": "detailed",
@@ -190,7 +190,7 @@
     },
     {
       "choice_label": "3",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "UFR 　　  周波数低下",
       "error_span": null,
       "reason_mode": "detailed",
@@ -198,7 +198,7 @@
     },
     {
       "choice_label": "4",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "OVGR　　  地絡過電流",
       "error_span": "OVGR　　  地絡過電流",
       "reason_mode": "detailed",
@@ -225,6 +225,32 @@
       "literal": "OVGR",
       "meaning": "英字・略号",
       "reading": "オー、ブイ、ジー、アール"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "系統連系で用いる保護の略号",
+      "rows": [
+        [
+          "DSR",
+          "短絡方向"
+        ],
+        [
+          "RPR",
+          "逆電力"
+        ],
+        [
+          "UFR",
+          "周波数低下"
+        ],
+        [
+          "OVGR",
+          "地絡過電圧"
+        ]
+      ],
+      "caption": "OVGRが検出するのは電圧",
+      "after_segment": "reason-main"
     }
   ]
 }
