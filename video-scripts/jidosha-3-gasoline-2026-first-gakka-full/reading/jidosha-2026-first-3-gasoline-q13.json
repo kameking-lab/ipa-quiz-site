@@ -102,7 +102,7 @@
       "id": "reveal-2",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。サーモスタットは、冷却水の循環経路に設けられ、ラジエータへ流れる冷却水の流量を制御して温度を調節している。",
+      "say": "正解は2番。ラジエータへ流す冷却水の量を調節するという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -112,7 +112,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "正しいのは2番。冷却水のラジエータ循環量を温度に応じて調整する。",
+      "say": "2番にあるサーモスタットは、水温で自動的に開閉する弁です。始動直後には閉じて、冷却水を早く温めます。温まると開き、熱を外へ逃がすラジエータへ冷却水を流します。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -120,7 +120,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。低温時の主バルブは閉じる。",
+      "say": "1番。冷たいときにばねで弁が開くという記述です。冷間では、ばねの力で主弁が閉じています。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -128,7 +128,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。残留空気がないとジグル・バルブは閉じる。",
+      "say": "3番。系統に空気がないときにジグル・バルブが開くという記述です。小さな空気抜きの弁で、空気が抜けた後は水圧と浮力で閉じます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -136,7 +136,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。冷えるとワックスは固化・収縮する。",
+      "say": "4番。温度が低くなるとワックスが液体に変わるという記述です。温まると溶けて膨らみ、冷えると固まって縮みます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -144,7 +144,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "循環量の制御で温度調節する。",
+      "say": "温度が上がると弁が開き、ラジエータで熱を逃がします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -155,7 +155,7 @@
       "verdict": "incorrect",
       "judgement_span": "冷却水温度が低いときは、バルブ・スプリングのばね力によってバルブは開いている。",
       "error_span": "冷却水温度が低いときは、バルブ・スプリングのばね力によってバルブは開いている。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-1"
       ]
@@ -175,7 +175,7 @@
       "verdict": "incorrect",
       "judgement_span": "冷却水の循環系統内に残留している空気がないとき、ジグル・バルブは浮力と水圧により開いている。",
       "error_span": "冷却水の循環系統内に残留している空気がないとき、ジグル・バルブは浮力と水圧により開いている。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-3"
       ]
@@ -185,10 +185,32 @@
       "verdict": "incorrect",
       "judgement_span": "冷却水温度が低くなると、ペレット内の固体のワックスが液体となって膨張する。",
       "error_span": "冷却水温度が低くなると、ペレット内の固体のワックスが液体となって膨張する。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-4"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "水温と冷却水の通り道",
+      "rows": [
+        [
+          "低温",
+          "主弁を閉じて温める"
+        ],
+        [
+          "水温が上がる",
+          "ワックスが膨らんで主弁が開く"
+        ],
+        [
+          "ラジエータ",
+          "冷却水の熱を外へ逃がす"
+        ]
+      ],
+      "caption": "主弁の開きは水温で変わる",
+      "after_segment": "reason"
     }
   ]
 }

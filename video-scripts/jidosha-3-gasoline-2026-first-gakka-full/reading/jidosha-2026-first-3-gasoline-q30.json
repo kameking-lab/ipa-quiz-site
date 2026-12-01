@@ -126,7 +126,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "道路運送車両法でいう道路運送車両は、自動車・原動機付自転車・軽車両を含む。",
+      "say": "1番は、自動車、原動機付自転車、軽車両の3つを挙げています。原動機付自転車はエンジンやモータの付いた小型の車両です。軽車両には自転車などが含まれます。道路運送車両法は、これら3つをまとめて道路運送車両と呼びます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -134,7 +134,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。自動車が欠けている。",
+      "say": "2番。原動機付自転車と軽車両を挙げた組合せです。乗用車などの自動車が入っていません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -142,7 +142,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。軽車両が欠けている。",
+      "say": "3番。自動車と原動機付自転車を挙げた組合せです。人の力で走る自転車などの軽車両も含まれます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -150,7 +150,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。原動機付自転車が欠けている。",
+      "say": "4番。自動車と軽車両を挙げた組合せです。原動機付自転車の区分が抜けています。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -158,7 +158,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "3種類すべてを含む。",
+      "say": "この法律の道路運送車両には、自転車などの軽車両も含まれます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -179,7 +179,7 @@
       "verdict": "incorrect",
       "judgement_span": "原動機付自転車及び軽車両",
       "error_span": "原動機付自転車及び軽車両",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-2"
       ]
@@ -189,7 +189,7 @@
       "verdict": "incorrect",
       "judgement_span": "自動車及び原動機付自転車",
       "error_span": "自動車及び原動機付自転車",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-3"
       ]
@@ -199,7 +199,7 @@
       "verdict": "incorrect",
       "judgement_span": "自動車及び軽車両",
       "error_span": "自動車及び軽車両",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-4"
       ]
@@ -216,6 +216,28 @@
     {
       "claim": "道路運送車両法における道路運送車両の定義の判定根拠",
       "source": "https://laws.e-gov.go.jp/law/326AC0000000185"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "term_list",
+      "title": "道路運送車両法が定める範囲",
+      "rows": [
+        [
+          "自動車",
+          "乗用車など"
+        ],
+        [
+          "原動機付自転車",
+          "原動機を備えた所定の車両"
+        ],
+        [
+          "軽車両",
+          "自転車など"
+        ]
+      ],
+      "caption": "3つの区分がそろう組合せ",
+      "after_segment": "reason"
     }
   ]
 }

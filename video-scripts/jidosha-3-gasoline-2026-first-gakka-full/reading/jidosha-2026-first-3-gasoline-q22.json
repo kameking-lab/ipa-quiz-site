@@ -146,7 +146,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "ランプの両端の電圧は12ボルトです。抵抗が3オームなので電流は12を3で割った4アンペア。消費電力は電圧と電流の積で、12掛ける4は48ワットです。",
+      "say": "3番は48ワットです。電源は12ボルト、ランプの抵抗は3オームで、配線などの抵抗はない条件です。ランプに12ボルトがそのままかかります。電流は12を3で割って4アンペアです。電力は電圧と電流の積なので、12に4を掛けて48ワットになります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -156,7 +156,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "ランプの電力は、両端の電圧と流れる電流の積です。",
+      "say": "電圧と抵抗から電流を出し、次に電圧と電流から電力を求めます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -232,5 +232,39 @@
       "audio_mode": "overview",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "ランプの電流と消費電力",
+      "rows": [
+        [
+          "電流",
+          "12 V ÷ 3 Ω = 4 A"
+        ],
+        [
+          "消費電力",
+          "12 V × 4 A = 48 W"
+        ]
+      ],
+      "caption": "配線と電源の抵抗は無視する",
+      "progressive": true,
+      "pinned_numbers": [
+        "12 V 電源",
+        "3 Ω ランプ"
+      ],
+      "after_segment": "reason"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/automotive/47958fe06231a22f25f690c0364eeee191017924aa594661d0cfea36ed346553.webp"
+  ],
+  "figure_regions": [
+    [
+      0.37,
+      0.151,
+      0.669,
+      0.306
+    ]
   ]
 }

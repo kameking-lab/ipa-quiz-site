@@ -102,7 +102,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。角軸形の外観は普通形と同じであるが、軸が柄の中を貫通しているため頑丈である。",
+      "say": "正解は1番。角軸形は軸が柄を貫通しているという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -112,7 +112,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "軸が柄を貫通するのは貫通形。角軸形は軸の断面が角形で、スパナを掛けられる。",
+      "say": "1番は、軸が柄の後ろまで通るから角軸形だ、という話です。角軸形は軸の断面に角がある形で、そこにスパナを掛けられます。軸が柄の後ろまで抜けているという特徴は、貫通形のものです。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -120,7 +120,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。普通形は軸が柄の途中まで入る。",
+      "say": "2番。普通形では軸が柄の途中までという記述です。手で回す一般的な形で、柄には木やプラスチックなどを使います。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -128,7 +128,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ショック・ドライバは衝撃で固着ねじを緩める。",
+      "say": "3番。ショック・ドライバは衝撃を使ってねじを緩めるという記述です。打つ力の一部を、ねじを回す力に変えます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -136,7 +136,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。スタッピ形は短く太い柄の工具。",
+      "say": "4番。スタッピ形は短く太い柄という記述です。奥行きが狭い場所に入りやすく、太い柄を握って回せます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -144,7 +144,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "柄を貫通するのは貫通形ドライバ。",
+      "say": "角軸形は軸の断面、貫通形は柄の中で軸がどこまで通るかに注目します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -165,7 +165,7 @@
       "verdict": "correct",
       "judgement_span": "普通形は、軸が柄の途中まで入っており、柄は一般に木やプラスチックなどで作られている。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-2"
       ]
@@ -175,7 +175,7 @@
       "verdict": "correct",
       "judgement_span": "ショック・ドライバは、ねじなどを、衝撃を与えながら緩めるときに用いるものである。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-3"
       ]
@@ -185,10 +185,36 @@
       "verdict": "correct",
       "judgement_span": "スタッピ形は、短いドライバで、柄が太く強い力を与えることができる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-4"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "ドライバの形と用途",
+      "rows": [
+        [
+          "角軸形",
+          "角のある軸にスパナを掛けられる"
+        ],
+        [
+          "貫通形",
+          "軸が柄の後ろまで通る"
+        ],
+        [
+          "ショック・ドライバ",
+          "衝撃を回す力に変える"
+        ],
+        [
+          "スタッピ形",
+          "短い軸と太い柄"
+        ]
+      ],
+      "caption": "角軸形と貫通形は見る場所が違う",
+      "after_segment": "reason"
     }
   ]
 }

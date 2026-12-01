@@ -138,7 +138,7 @@
       "id": "reveal-3",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。電圧計シーは0ボルトを表示する。",
+      "say": "正解は3番。電圧計シーは0ボルトを示すという記述です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -149,7 +149,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "開スイッチのためリレーコイルには電流が流れず、電圧計シーの両端は同電位となって0ボルトを示す。",
+      "say": "3番は、リレーの巻線の両端を測るシーが0ボルトという話です。電源は12ボルトで、スイッチは開いています。巻線を通る電流がないため、巻線の中で電圧は下がりません。シーが比べる両端が同じ電圧になり、差は0ボルトです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -160,7 +160,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。エーの測定点間には電源電圧が掛かる。",
+      "say": "1番。エーは0ボルトという記述です。電源側とアースの間を測るので、差は12ボルトです。",
       "transform_codes": [
         "label"
       ],
@@ -170,7 +170,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ビーはバッテリ正極につながる電源側とアース間を測るため、12ボルトを表示する。",
+      "say": "2番。ビーは0ボルトという記述です。ビーも電源につながる点とアースの間を測り、12ボルトを示します。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -181,7 +181,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ディーのランプ両端は無通電で12ボルトにならない。",
+      "say": "4番。ランプにつないだディーは12ボルトという記述です。リレーが入らずランプに電流は流れないので、ランプ両端は0ボルトです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -192,7 +192,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "シーはリレーコイル両端が同電位で0ボルト。",
+      "say": "電圧計が読むのは、つないだ2点の電圧の差です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -203,7 +203,7 @@
       "verdict": "incorrect",
       "judgement_span": "電圧計Aは0Vを表示する。",
       "error_span": "電圧計Aは0Vを表示する。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-1"
       ]
@@ -213,7 +213,7 @@
       "verdict": "incorrect",
       "judgement_span": "電圧計Bは0Vを表示する。",
       "error_span": "電圧計Bは0Vを表示する。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-2"
       ]
@@ -233,7 +233,7 @@
       "verdict": "incorrect",
       "judgement_span": "電圧計Dは12Vを表示する。",
       "error_span": "電圧計Dは12Vを表示する。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-4"
       ]
@@ -278,5 +278,38 @@
       "audio_mode": "overview",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "スイッチが開いたときの電圧計",
+      "rows": [
+        [
+          "A・B",
+          "電源側とアースの間で12 V"
+        ],
+        [
+          "C",
+          "リレーの巻線の両端で0 V"
+        ],
+        [
+          "D",
+          "ランプの両端で0 V"
+        ]
+      ],
+      "caption": "端子同士の差を測る",
+      "after_segment": "reason"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/automotive/ef4c75d3ccab7a6fbade96b25be073ea54c8bab658bb09b3409ca412065bd823.webp"
+  ],
+  "figure_regions": [
+    [
+      0.444,
+      0.151,
+      0.85,
+      0.365
+    ]
   ]
 }

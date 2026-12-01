@@ -103,7 +103,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。インナ・ロータ及びアウタ・ロータは、それぞれのマーク面を上側に向けてタイミング・チェーン・カバー、オイル・ポンプ・ボデー、に組み付ける。",
+      "say": "正解は1番。内側と外側のロータをマーク面が上になるように組み付けるという記述です。",
       "transform_codes": [
         "format",
         "label"
@@ -114,7 +114,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "正しいのは1番。マーク面の向きを合わせてロータを組み付ける。",
+      "say": "1番は、内外両方の目印を上に向けるという話です。ロータとはポンプの中で回る部品です。この設問のポンプでは、目印を基準にして部品の表裏と向きをそろえます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -122,7 +122,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。内外ロータは同方向に回転する。",
+      "say": "2番。外側のロータが逆に回るという記述です。内側のロータがかみ合った外側を連れて回し、両方とも同じ向きです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -130,7 +130,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。チップ・クリアランスはシックネス・ゲージで測る。",
+      "say": "3番。歯先のすき間にプラスチ・ゲージを使うという記述です。ここは薄い板を差し込むシックネス・ゲージで測ります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -138,7 +138,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ボデー・クリアランスはアウタ・ロータ外周とボデー間の隙間。",
+      "say": "4番。ボデー・クリアランスをカバーの取り付け面とのすき間とする記述です。ここでいうボデーとのすき間は、外側のロータの外周とポンプ本体の間です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -146,7 +146,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "マーク面を上側にして組み付ける。",
+      "say": "ポンプのすき間は、どの2面の間を測るかで呼び方が変わります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -167,7 +167,7 @@
       "verdict": "incorrect",
       "judgement_span": "インナ・ロータが回転すると、アウタ・ロータはインナ・ロータとは逆方向に回転する。",
       "error_span": "インナ・ロータが回転すると、アウタ・ロータはインナ・ロータとは逆方向に回転する。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-2"
       ]
@@ -177,7 +177,7 @@
       "verdict": "incorrect",
       "judgement_span": "チップ・クリアランスの測定は、プラスチ・ゲージを用いて行う。",
       "error_span": "チップ・クリアランスの測定は、プラスチ・ゲージを用いて行う。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-3"
       ]
@@ -187,10 +187,28 @@
       "verdict": "incorrect",
       "judgement_span": "ボデー・クリアランスとは、ロータとオイル・ポンプ・カバー取り付け面との隙間をいう。",
       "error_span": "ボデー・クリアランスとは、ロータとオイル・ポンプ・カバー取り付け面との隙間をいう。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-4"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "オイル・ポンプですき間を測る場所",
+      "rows": [
+        [
+          "チップ・クリアランス",
+          "ロータ同士の歯先"
+        ],
+        [
+          "ボデー・クリアランス",
+          "外側ロータの外周とポンプ本体"
+        ]
+      ],
+      "caption": "位置とすき間の名前をそろえる",
+      "after_segment": "reason"
     }
   ]
 }

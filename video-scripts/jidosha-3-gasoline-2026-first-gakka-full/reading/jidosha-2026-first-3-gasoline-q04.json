@@ -112,7 +112,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "フライホイールを回転させ、端面の軸方向の振れをダイヤル・ゲージで測定する。",
+      "say": "4番のダイヤル・ゲージは、先端のわずかな動きを針で示す計器です。フライホイールの端面に先端を当て、ゆっくり回します。端面が回転ごとに前後に動く幅が、針の読みの最大と最小の差になります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -120,7 +120,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。プラスチ・ゲージは軸受隙間測定用。",
+      "say": "1番。プラスチ・ゲージは、つぶれた計測材の幅から、軸と軸受のすき間を調べます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -128,7 +128,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。コンプレッション・ゲージは圧縮圧力測定用。",
+      "say": "2番。コンプレッション・ゲージは、気筒の中で空気を圧縮したときの圧力を測る計器です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -136,7 +136,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。シックネス・ゲージは狭い隙間測定用。",
+      "say": "3番。シックネス・ゲージは、厚さが分かる薄い板を差し込んで、すき間の大きさを調べます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -144,7 +144,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "ダイヤル・ゲージが振れ測定用。",
+      "say": "回しながら面の動きを測るので、針が動きを追える計器を選びます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -189,6 +189,32 @@
       "covered_by": [
         "reason"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "term_list",
+      "title": "測るものと測定器",
+      "rows": [
+        [
+          "回したときの面の振れ",
+          "ダイヤル・ゲージ"
+        ],
+        [
+          "軸受のすき間",
+          "プラスチ・ゲージ"
+        ],
+        [
+          "気筒の圧縮圧力",
+          "コンプレッション・ゲージ"
+        ],
+        [
+          "板を差し込めるすき間",
+          "シックネス・ゲージ"
+        ]
+      ],
+      "caption": "測りたいものから器具を選ぶ",
+      "after_segment": "reason"
     }
   ]
 }
