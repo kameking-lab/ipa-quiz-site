@@ -1,0 +1,299 @@
+{
+  "question_id": "mokuzo-kenchikushi-2025-annual-II-q5",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/mk/mk-mondai/mk-2025-1st-gakka1_2.pdf",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/mk/mk-mondai/mk-2025-1st-gokakukijun.pdf",
+    "law_reference_date": "2025-01-01"
+  },
+  "original": {
+    "prompt": "木造2階建て、各階の居室の床面積の合計がそれぞれ120m²の共同住宅(主要構造部が準耐火構造でなく、かつ、不燃材料で造られていないものとする。)に関する次の記述のうち、建築基準法に適合しないものはどれか。ただし、各階を当該用途に供するものとし、避難階は1階とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "基礎を鉄筋コンクリート造のべた基礎としたので、1階の居室における外壁の床下部分には、壁の長さ5mごとに、面積200cm²の換気孔を設けた。"
+      },
+      {
+        "label_official": "2",
+        "text": "便所の天井の高さを、2.0mとした。"
+      },
+      {
+        "label_official": "3",
+        "text": "2階のバルコニーの手すりの高さを、バルコニーの床仕上げ面から1.1mとした。"
+      },
+      {
+        "label_official": "4",
+        "text": "直通階段は、2階から1階に通ずるものを1か所設けた。"
+      },
+      {
+        "label_official": "5",
+        "text": "高さ1m以下の階段の部分には、手すりを設けなかった。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "共同住宅一般構造について、適合しないものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q30.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問30。共同住宅一般構造。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "木造2階建て、各階の居室の床面積の合計がそれぞれ120平方メートルの共同住宅、主要構造部が準耐火構造でなく、かつ、不燃材料で造られていないものとする。に関する次の記述のうち、建築基準法に適合しないものはどれか。ただし、各階を当該用途に供するものとし、避難階は1階とする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。基礎を鉄筋コンクリート造のべた基礎としたので、1階の居室における外壁の床下部分には、壁の長さ5メートルごとに、面積200平方センチメートルの換気孔を設けた。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q30.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。便所の天井の高さを、2.0メートルとした。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q30.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。2階のバルコニーの手すりの高さを、バルコニーの床仕上げ面から1.1メートルとした。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q30.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。直通階段は、2階から1階に通ずるものを1か所設けた。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q30.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。高さ1メートル以下の階段の部分には、手すりを設けなかった。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q30.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "共同住宅一般構造について、適合しないものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。直通階段は、2階から1階に通ずるものを1か所設けたです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q30.10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「直通階段は、2階から1階に通ずるものを1か所設けた」という内容でした。木造共同住宅は2階の居室床面積120 平方メートルが所定の100 平方メートル超となるため、原則2以上の直通階段が必要。1か所とする4は不適合。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q30.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「基礎を鉄筋コンクリート造のべた基礎としたので、1階の居室における外壁の床下部分には、壁の長さ5メートルごとに、面積200平方センチメートルの換気孔を設けた」という内容でした。適合する。床下をべた基礎コンクリートで覆う場合は通常の床下換気孔規定の例外となり、5メートルごと200 平方センチメートルでもこの規定に反しません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q30.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「便所の天井の高さを、2.0メートルとした」という内容でした。適合する。便所は通常居室ではないため、居室の天井高さ2.1メートル以上の制限を受けず、2.0メートルとできる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q30.13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「2階のバルコニーの手すりの高さを、バルコニーの床仕上げ面から1.1メートルとした」という内容でした。適合する。2階バルコニーの手すりは1.1メートル以上を要し、ちょうど1.1メートルは下限を満たす。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q30.14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、「高さ1メートル以下の階段の部分には、手すりを設けなかった」という内容でした。適合する。高さ1メートル以下の階段部分には手すり設置義務の例外があり、設けなくてもよい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q30.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "1か所とする4は不適合。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "基礎を鉄筋コンクリート造のべた基礎としたので、1階の居室における外壁の床下部分には、壁の長さ5mごとに、面積200cm²の換気孔を設けた。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q30.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "便所の天井の高さを、2.0mとした。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q30.12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "2階のバルコニーの手すりの高さを、バルコニーの床仕上げ面から1.1mとした。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q30.13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "直通階段は、2階から1階に通ずるものを1か所設けた。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q30.10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "高さ1m以下の階段の部分には、手すりを設けなかった。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q30.14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q30.10",
+        "q30.15"
+      ],
+      "kind": "table",
+      "title": "共同住宅一般構造",
+      "rows": [
+        [
+          "判定",
+          "4番"
+        ],
+        [
+          "根拠",
+          "1か所とする4は不適合"
+        ]
+      ],
+      "caption": "共同住宅一般構造の判断材料"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m²",
+      "meaning": "面積・体積を含む単位",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": "cm²",
+      "meaning": "面積・体積を含む単位",
+      "reading": "平方センチメートル"
+    },
+    {
+      "literal": "m",
+      "meaning": "数値の単位",
+      "reading": "メートル"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "共同住宅一般構造の解説根拠",
+      "source": "https://laws.e-gov.go.jp/law/325AC0000000201_20241101_506AC0000000053"
+    },
+    {
+      "claim": "共同住宅一般構造の解説根拠",
+      "source": "https://laws.e-gov.go.jp/law/325AC0000000201_20250401_504AC0000000069"
+    },
+    {
+      "claim": "共同住宅一般構造の解説根拠",
+      "source": "https://laws.e-gov.go.jp/law/325CO0000000338_20241101_506CO0000000312"
+    },
+    {
+      "claim": "共同住宅一般構造の解説根拠",
+      "source": "https://laws.e-gov.go.jp/law/325CO0000000338_20250401_506CO0000000172"
+    }
+  ]
+}

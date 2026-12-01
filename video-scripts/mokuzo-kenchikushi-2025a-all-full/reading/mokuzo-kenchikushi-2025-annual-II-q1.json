@@ -1,0 +1,288 @@
+{
+  "question_id": "mokuzo-kenchikushi-2025-annual-II-q1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/mk/mk-mondai/mk-2025-1st-gakka1_2.pdf",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/mk/mk-mondai/mk-2025-1st-gokakukijun.pdf",
+    "law_reference_date": "2025-01-01"
+  },
+  "original": {
+    "prompt": "用語に関する次の記述のうち、建築基準法上、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "木造平家建て、延べ面積50m²の自動車車庫は、「特殊建築物」である。"
+      },
+      {
+        "label_official": "2",
+        "text": "アスファルトは、「耐水材料」である。"
+      },
+      {
+        "label_official": "3",
+        "text": "建築物に設ける合併処理浄化槽は、「建築設備」である。"
+      },
+      {
+        "label_official": "4",
+        "text": "建築主事又は建築副主事を置く市町村の区域については、原則として、当該市町村の長が、「特定行政庁」である。"
+      },
+      {
+        "label_official": "5",
+        "text": "建築物に関する工事用の現寸図は、「設計図書」である。"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "法令用語について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q26.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問26。法令用語。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q26.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "用語に関する次の記述のうち、建築基準法上、誤っているものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q26.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。木造平家建て、延べ面積50平方メートルの自動車車庫は、「特殊建築物」である。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q26.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。アスファルトは、「耐水材料」である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q26.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。建築物に設ける合併処理浄化槽は、「建築設備」である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q26.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。建築主事又は建築副主事を置く市町村の区域については、原則として、当該市町村の長が、「特定行政庁」である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q26.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。建築物に関する工事用の現寸図は、「設計図書」である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q26.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "法令用語について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q26.09",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。建築物に関する工事用の現寸図は、「設計図書」である。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q26.10",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、「建築物に関する工事用の現寸図は、「設計図書」である」という内容でした。工事用の現寸図は施工用の図で、建築士法等でいう設計図書には含まれありません。特殊建築物は用途による定義と確認対象規模を区別する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q26.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「木造平家建て、延べ面積50平方メートルの自動車車庫は、「特殊建築物」である」という内容でした。自動車車庫は特殊建築物に含まれる。50 平方メートルという小規模でも用途による定義から外れるわけではありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q26.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「アスファルトは、「耐水材料」である」という内容でした。アスファルトは水に対する耐性を有する材料として、施行令の耐水材料に含まれる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q26.13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「建築物に設ける合併処理浄化槽は、「建築設備」である」という内容でした。合併処理浄化槽は建物に設ける汚物処理設備で、建築設備の定義に該当する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q26.14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「建築主事又は建築副主事を置く市町村の区域については、原則として、当該市町村の長が、「特定行政庁」である」という内容でした。建築主事又は建築副主事を置く市町村では原則市町村長が特定行政庁となります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q26.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "特殊建築物は用途による定義と確認対象規模を区別する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "木造平家建て、延べ面積50m²の自動車車庫は、「特殊建築物」である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q26.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "アスファルトは、「耐水材料」である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q26.12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "建築物に設ける合併処理浄化槽は、「建築設備」である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q26.13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "建築主事又は建築副主事を置く市町村の区域については、原則として、当該市町村の長が、「特定行政庁」である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q26.14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "建築物に関する工事用の現寸図は、「設計図書」である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q26.10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q26.10",
+        "q26.15"
+      ],
+      "kind": "table",
+      "title": "法令用語",
+      "rows": [
+        [
+          "判定",
+          "5番"
+        ],
+        [
+          "根拠",
+          "特殊建築物は用途による定義と確認対象規模を区別する"
+        ]
+      ],
+      "caption": "法令用語の判断材料"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m²",
+      "meaning": "面積・体積を含む単位",
+      "reading": "平方メートル"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "法令用語の解説根拠",
+      "source": "https://laws.e-gov.go.jp/law/325AC0000000201_20241101_506AC0000000053"
+    },
+    {
+      "claim": "法令用語の解説根拠",
+      "source": "https://laws.e-gov.go.jp/law/325AC0000000201_20250401_504AC0000000069"
+    },
+    {
+      "claim": "法令用語の解説根拠",
+      "source": "https://laws.e-gov.go.jp/law/325CO0000000338_20241101_506CO0000000312"
+    },
+    {
+      "claim": "法令用語の解説根拠",
+      "source": "https://laws.e-gov.go.jp/law/325CO0000000338_20250401_506CO0000000172"
+    }
+  ]
+}
