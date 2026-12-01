@@ -1,0 +1,307 @@
+{
+  "question_id": "yakuzaishi-2025-annual-theory-q170",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/content/001455159.pdf",
+    "answer_url": "https://www.mhlw.go.jp/content/001458551.pdf"
+  },
+  "original": {
+    "prompt": "ある薬物は血漿と組織に分布し、その血漿中非結合形分率は0.10、組織中非結合形分率は0.50 である。この薬物を患者に投与したときの分布容積（L）に最も近い値はどれか。1つ選べ。\nただし、この患者の血漿容積は3 L、組織容積は40 L とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "0.3"
+      },
+      {
+        "label_official": "2",
+        "text": "3"
+      },
+      {
+        "label_official": "3",
+        "text": "11"
+      },
+      {
+        "label_official": "4",
+        "text": "43"
+      },
+      {
+        "label_official": "5",
+        "text": "203"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "当てはまるものを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q170.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問170。薬物の分布容積。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q170.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある薬物は血漿と組織に分布し、その血漿中非結合形分率は0.10、組織中非結合形分率は0.50 である。この薬物を患者に投与したときの分布容積空欄エルに最も近い値はどれか。1つ選べ。ただし、この患者の血漿容積は3リットル、組織容積は40リットル、とする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q170.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。0.3。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q170.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。3。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q170.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。11。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q170.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。43。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q170.c07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。203。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q170.c08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "当てはまるものを1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q170.c09",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は3番です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q170.c10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、11、という内容です。条件は血漿3リットル、組織40リットル、結合していない薬の割合がそれぞれ0.10と0.50です。血漿は血液の液体部分です。割合の比は0.10を0.50で割って0.20です。組織の40リットルに0.20をかけて8リットル。血漿の3リットルを足すと11リットルです。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q170.c11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、0.3、という内容です。0.3リットルは誤り。血漿容積3リットルより小さくなることはない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q170.c12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、3、という内容です。3リットルは血漿容積そのものであり、組織への分布分、8リットル、を加えていないので誤り。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q170.c13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、43、という内容です。43リットルは血漿容積と組織容積の単純な合計で、非結合形分率の比を考慮していないので誤り。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q170.c14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、203、という内容です。203リットルは非結合形分率の比を逆にして、0.0分の50.10イコール5、計算した値、3プラス40かける5、であり誤り。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "3",
+      "verdict": "selected",
+      "judgement_span": "11",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q170.c10"
+      ]
+    },
+    {
+      "choice_label": "1",
+      "verdict": "not_selected",
+      "judgement_span": "0.3",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q170.c11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "not_selected",
+      "judgement_span": "3",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q170.c12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "not_selected",
+      "judgement_span": "43",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q170.c13"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "not_selected",
+      "judgement_span": "203",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q170.c14"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "設問の条件と公表正答",
+      "source": "https://www.mhlw.go.jp/content/001458551.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q170.c10"
+      ],
+      "kind": "calc",
+      "title": "薬物の分布容積",
+      "rows": [
+        [
+          "非結合形の比",
+          "0.10 ÷ 0.50 ＝ 0.20"
+        ],
+        [
+          "組織の寄与",
+          "40 × 0.20 ＝ 8 L"
+        ],
+        [
+          "分布容積",
+          "3 ＋ 8 ＝ 11 L"
+        ]
+      ],
+      "pinned_numbers": [
+        "血漿3 L",
+        "組織40 L",
+        "非結合形0.10・0.50"
+      ],
+      "progressive": true
+    }
+  ]
+}

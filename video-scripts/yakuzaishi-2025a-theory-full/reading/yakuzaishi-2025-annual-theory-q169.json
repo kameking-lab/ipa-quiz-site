@@ -1,0 +1,307 @@
+{
+  "question_id": "yakuzaishi-2025-annual-theory-q169",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/content/001455159.pdf",
+    "answer_url": "https://www.mhlw.go.jp/content/001458551.pdf"
+  },
+  "original": {
+    "prompt": "メトプロロールは、肝臓における代謝及び尿中への排泄の両過程により体内から消失する。全身クリアランスは1.0 L/min であり、静脈内投与後の尿中未変化体排泄率は投与量の10％である。メトプロロールを経口投与した際、肝初回通過効果により消失する割合（％）に最も近い値はどれか。1つ選べ。\nただし、メトプロロールの消化管からの吸収は100％であり、消化管における代謝はなく、肝血流量は1.5 L/min とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "20"
+      },
+      {
+        "label_official": "2",
+        "text": "30"
+      },
+      {
+        "label_official": "3",
+        "text": "40"
+      },
+      {
+        "label_official": "4",
+        "text": "50"
+      },
+      {
+        "label_official": "5",
+        "text": "60"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "当てはまるものを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q169.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問169。肝初回通過効果。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q169.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "メトプロロールは、肝臓における代謝及び尿中への排泄の両過程により体内から消失する。全身クリアランスは1.0 リットル毎分、であり、静脈内投与後の尿中未変化体排泄率は投与量の10パーセントである。メトプロロールを経口投与した際、肝初回通過効果により消失する割合、パーセント、に最も近い値はどれか。1つ選べ。ただし、メトプロロールの消化管からの吸収は100パーセントであり、消化管における代謝はなく、肝血流量は1.5 リットル毎分、とする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q169.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。20。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q169.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。30。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q169.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。40。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q169.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。50。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q169.c07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。60。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q169.c08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "当てはまるものを1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q169.c09",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は5番です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q169.c10",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、60、という内容です。条件は全身で毎分1.0リットル、尿にそのまま出るのは10パーセント、肝血流は毎分1.5リットルです。腎臓からの分は毎分0.10リットル相当です。全身から腎臓の分を引くと肝臓の分は0.90です。その値を肝血流の1.5で割ると60パーセントになります。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q169.c11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、20、という内容です。20パーセントは肝抽出率0.60に合わず誤り。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q169.c12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、30、という内容です。30パーセントは誤り。肝クリアランス0.90を肝血流量1.5で割ると0.60になる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q169.c13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、40、という内容です。40パーセントは誤り。0.40は1から0.60、初回通過を免れる割合、に相当する値で、消失する割合ではない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q169.c14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、50、という内容です。50パーセントは誤り。計算値は0.60です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "5",
+      "verdict": "selected",
+      "judgement_span": "60",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q169.c10"
+      ]
+    },
+    {
+      "choice_label": "1",
+      "verdict": "not_selected",
+      "judgement_span": "20",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q169.c11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "not_selected",
+      "judgement_span": "30",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q169.c12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "not_selected",
+      "judgement_span": "40",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q169.c13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "not_selected",
+      "judgement_span": "50",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q169.c14"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "設問の条件と公表正答",
+      "source": "https://www.mhlw.go.jp/content/001458551.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q169.c10"
+      ],
+      "kind": "calc",
+      "title": "肝初回通過効果",
+      "rows": [
+        [
+          "腎臓での消失",
+          "1.0 × 0.10 ＝ 0.10 L/min"
+        ],
+        [
+          "肝臓での消失",
+          "1.0 − 0.10 ＝ 0.90 L/min"
+        ],
+        [
+          "肝臓で除かれる割合",
+          "0.90 ÷ 1.5 ＝ 60%"
+        ]
+      ],
+      "pinned_numbers": [
+        "全身1.0 L/min",
+        "尿中未変化体10%",
+        "肝血流1.5 L/min"
+      ],
+      "progressive": true
+    }
+  ]
+}
