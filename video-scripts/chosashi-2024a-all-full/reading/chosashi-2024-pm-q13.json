@@ -1,0 +1,377 @@
+{
+  "question_id": "chosashi-2024-pm-q13",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.moj.go.jp/content/001427202.pdf",
+    "answer_url": "https://www.moj.go.jp/content/001427198.pdf"
+  },
+  "original": {
+    "prompt": "建物の所在に関する次のアからオまでの記述のうち、誤っているものの組合せは、後記1 から5 までのうち、どれか。",
+    "conditions": [
+      "ア　表題登記がある建物の所在する行政区画の名称に変更があった場合には、当該建物の表題部の不動産所在事項の変更の登記を申請しなければならない。",
+      "イ　区分建物が属する一棟の建物の規約敷地とされた土地の地番は、当該区分建物の一棟の建物の表示欄中の所在欄に記録される。",
+      "ウ　仮換地が指定された土地の上に建物が新築された場合において、当該建物の表題登記を申請するときは、申請情報である建物の所在として、当該建物が現に存する土地の地番を提供しなければならない。",
+      "エ　永久的な施設である桟橋上に建物が建築された場合において、当該建物の表題部に不動産所在事項を記録するときは、その建物から最も近い土地の地番を用いて「何番地先」のように記録する。",
+      "オ　附属建物がある区分建物の表題登記を申請する場合において、当該附属建物が区分建物であって、主である建物と同一の一棟の建物に属するときは、当該附属建物の所在地番を申請情報の内容とすることを要しない。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "アイ"
+      },
+      {
+        "label_official": "2",
+        "text": "アウ"
+      },
+      {
+        "label_official": "3",
+        "text": "イオ"
+      },
+      {
+        "label_official": "4",
+        "text": "ウエ"
+      },
+      {
+        "label_official": "5",
+        "text": "エオ"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "記1から5までのうち、どれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。建物の所在。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建物の所在に関する次のアからオまでの記述のうち、誤っているものの組合せは、後記1から5までのうち、どれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ア、表題登記がある建物の所在する行政区画の名称に変更があった場合には、当該建物の表題部の不動産所在事項の変更の登記を申請しなければならない。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "イ、区分建物が属する一棟の建物の規約敷地とされた土地の地番は、当該区分建物の一棟の建物の表示欄中の所在欄に記録される。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-5",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "ウ、仮換地が指定された土地の上に建物が新築された場合において、当該建物の表題登記を申請するときは、申請情報である建物の所在として、当該建物が現に存する土地の地番を提供しなければならない。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-6",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "エ、永久的な施設である桟橋上に建物が建築された場合において、当該建物の表題部に不動産所在事項を記録するときは、その建物から最も近い土地の地番を用いて、何番地先、のように記録する。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-7",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "オ、附属建物がある区分建物の表題登記を申請する場合において、当該附属建物が区分建物であって、主である建物と同一の一棟の建物に属するときは、当該附属建物の所在地番を申請情報の内容とすることを要しない。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、記述ア、イの組み合わせ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、記述ア、ウの組み合わせ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-10",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、記述イ、オの組み合わせ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-11",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、記述ウ、エの組み合わせ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-12",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、記述エ、オの組み合わせ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-13",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "記1から5までのうち、どれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-14",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。記述ア、イの組み合わせ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、記述ア、イの組み合わせという内容でした。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-16",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "誤っている記述を二つ選ぶ。アは誤り、イは誤り。誤り。行政区画名称の変更だけなら登記官が職権で所在事項を変更でき、所有者に申請義務はない。誤り。規約敷地の地番は敷地権の表示として扱われ、一棟の建物の所在欄に法定敷地と同じようには記録しない。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-17",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、記述ア、ウの組み合わせという内容でした。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-18",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "誤っている記述を二つ選ぶ。アは誤り、ウは正しい。誤り。行政区画名称の変更だけなら登記官が職権で所在事項を変更でき、所有者に申請義務はない。正しい。仮換地に建物を新築した場合でも、建物の所在は現に建物が存する土地の従前地番で申請する。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-19",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、記述イ、オの組み合わせという内容でした。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-20",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "誤っている記述を二つ選ぶ。イは誤り、オは正しい。誤り。規約敷地の地番は敷地権の表示として扱われ、一棟の建物の所在欄に法定敷地と同じようには記録しない。正しい。同じ一棟に属する附属区分建物では一棟の所在が主建物と共通するため、その所在地番を重ねて申請情報に記載する必要はない。別棟の場合や附属建物一般へ広げる趣旨ではありません。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-21",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、記述ウ、エの組み合わせという内容でした。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-22",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "誤っている記述を二つ選ぶ。ウは正しい、エは正しい。正しい。仮換地に建物を新築した場合でも、建物の所在は現に建物が存する土地の従前地番で申請する。正しい。永久的桟橋上の建物は最も近い土地の地番を用い、何番地先、と表示する。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-23",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、記述エ、オの組み合わせという内容でした。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-24",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "誤っている記述を二つ選ぶ。エは正しい、オは正しい。正しい。永久的桟橋上の建物は最も近い土地の地番を用い、何番地先、と表示する。正しい。同じ一棟に属する附属区分建物では一棟の所在が主建物と共通するため、その所在地番を重ねて申請情報に記載する必要はない。別棟の場合や附属建物一般へ広げる趣旨ではありません。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-25",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "別棟の場合や附属建物一般へ広げる趣旨ではありません。",
+      "transform_codes": [],
+      "choice_label": "1"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "アイ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-15",
+        "reason-16"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "アウ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-17",
+        "reason-18"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "イオ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-19",
+        "reason-20"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ウエ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-21",
+        "reason-22"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "エオ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-23",
+        "reason-24"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-15",
+        "reason-16",
+        "reason-17",
+        "reason-18",
+        "reason-19",
+        "reason-20",
+        "reason-21",
+        "reason-22",
+        "reason-23",
+        "reason-24"
+      ],
+      "kind": "compare",
+      "title": "建物の所在",
+      "rows": [
+        [
+          "1番",
+          "誤っている記述を二つ選ぶ"
+        ],
+        [
+          "2番",
+          "誤っている記述を二つ選ぶ"
+        ],
+        [
+          "3番",
+          "誤っている記述を二つ選ぶ"
+        ],
+        [
+          "4番",
+          "誤っている記述を二つ選ぶ"
+        ]
+      ],
+      "progressive": true,
+      "caption": "選択肢を判断するポイント"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "問題の判断に用いる公式参照資料",
+      "source": "https://laws.e-gov.go.jp/law/416AC0000000123?occasion_date=20240401"
+    },
+    {
+      "claim": "問題の判断に用いる公式参照資料",
+      "source": "https://laws.e-gov.go.jp/law/417M60000010018?occasion_date=20240401"
+    }
+  ]
+}

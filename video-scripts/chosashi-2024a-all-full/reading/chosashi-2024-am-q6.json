@@ -1,0 +1,414 @@
+{
+  "question_id": "chosashi-2024-am-q6",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.moj.go.jp/content/001427201.pdf",
+    "answer_url": "https://www.moj.go.jp/content/001427198.pdf"
+  },
+  "original": {
+    "prompt": "ある2 点間の距離を決定するため、同一の光波測距儀を使用して、3 日間にわたり距離の測量を行ったところ、次の〔表〕のとおりの1 日ごとの距離測定における平均値及び測定数を得た。この場合において、2 点間の距離の最確値として正しいものは、後記1から5 のうち、どれか。",
+    "conditions": [
+      "〔表〕距離測定値の平均値測定数1 日目1240.825 ｍ8 回2 日目1240.821 ｍ6 回3 日目1240.837 ｍ10 回"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1240.825 ｍ"
+      },
+      {
+        "label_official": "2",
+        "text": "1240.831 ｍ"
+      },
+      {
+        "label_official": "3",
+        "text": "1240.829 ｍ"
+      },
+      {
+        "label_official": "4",
+        "text": "1240.833 ｍ"
+      },
+      {
+        "label_official": "5",
+        "text": "1240.827 ｍ"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "2地点間の距離の最確値として正しいものはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。最確値。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "figures[fig1]",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある2点間の距離を決定するため、同一の光波測距儀を使用して、3日間にわたり距離の測量を行ったところ、次の、表、のとおりの1日ごとの距離測定における平均値及び測定数を得た。この場合において、2点間の距離の最確値として正しいものは、後記1から5のうち、どれか。",
+      "transform_codes": [
+        "oral_reference",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "表、距離測定値の平均値測定数1日目1240点825エム8回2日目1240点821エム6回3日目1240点837、m10回。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-5",
+      "role": "figure_overview",
+      "source_ref": "figures[fig1]",
+      "say": "3日間の距離測定平均1240点825割る1240点821割る1240点837メートル、測定数6分の8割る10回の表。",
+      "transform_codes": [
+        "figure",
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、1240点825メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、1240点831メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、1240点829メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、1240点833メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-10",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、1240点827メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "2地点間の距離の最確値として正しいものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-12",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。1240点829メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件です。1日目は1240点825メートルを平均とする8回。2日目は1240点821メートルで6回。3日目は1240点837メートルで10回です。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、1240点829メートルという内容でした。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "1回の測定を同じ重みで扱います。測定回数が違うので、毎日の平均をそのまま3で割ることはできません。各日の平均に、その日の回数を掛けます。全部を足して全体の24回で割ると1240点829メートルです。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-16",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、1240点825メートルという内容でした。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-17",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1日目の平均値で、他日の測定を反映しない。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-18",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、1240点831メートルという内容でした。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-19",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "24回の観測数で重み付けた1240点829メートルより0点002メートル高い。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-20",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、1240点833メートルという内容でした。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-21",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "日別平均を観測回数8、6、10で重み付けするとかっこ、1240点825かける8プラス1240点821かける6プラス1240点837かける10、かっこ閉じ割る24イコール1240点829メートル。1240点833メートルはこの最確値より0点004メートル高い。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-22",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、1240点827メートルという内容でした。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-23",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "同じ機器による全24回の測定を等重みとする最確値は1240点829メートル。1240点827メートルは0点002メートル低く、日別の平均を測定数に応じて合成した値ではありません。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-24",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "測定回数が多い日の平均ほど、全体の平均に強く効きます。",
+      "transform_codes": [],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1240.825 ｍ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-16",
+        "reason-17"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "1240.831 ｍ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-18",
+        "reason-19"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "1240.829 ｍ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-14",
+        "reason-15"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "1240.833 ｍ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-20",
+        "reason-21"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "1240.827 ｍ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-22",
+        "reason-23"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": ".",
+      "meaning": "小数点",
+      "reading": "点"
+    },
+    {
+      "literal": "8/6",
+      "meaning": "分数",
+      "reading": "6分の8"
+    },
+    {
+      "literal": "/",
+      "meaning": "式の除算",
+      "reading": "割る"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "3日間の距離測定平均1240.825/1240.821/1240.837m、測定数8/6/10回の表。",
+      "imageUrls": [
+        "/images/questions/chosashi/2024-am-q6-p7.png"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/chosashi/2024-am-q6-p7.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-13",
+        "reason-14",
+        "reason-15"
+      ],
+      "kind": "calc",
+      "title": "最確値",
+      "rows": [
+        [
+          "各日の合計",
+          "平均に8回、6回、10回を掛ける"
+        ],
+        [
+          "全体の回数",
+          "8 + 6 + 10 = 24回"
+        ],
+        [
+          "全体の平均",
+          "(1,240.825 × 8 + 1,240.821 × 6 + 1,240.837 × 10) ÷ 24 ≈ 1,240.829 m"
+        ]
+      ],
+      "progressive": true,
+      "caption": "条件と求める値を順に確認",
+      "pinned_numbers": [
+        "1日目 1,240.825 m、8回",
+        "2日目 1,240.821 m、6回",
+        "3日目 1,240.837 m、10回"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "問題の判断に用いる公式参照資料",
+      "source": "https://www.gsi.go.jp/gijyutukanri/gijyutukanri41018.html"
+    }
+  ]
+}

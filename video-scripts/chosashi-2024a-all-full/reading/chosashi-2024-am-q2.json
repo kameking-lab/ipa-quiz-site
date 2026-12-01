@@ -1,0 +1,501 @@
+{
+  "question_id": "chosashi-2024-am-q2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.moj.go.jp/content/001427201.pdf",
+    "answer_url": "https://www.moj.go.jp/content/001427198.pdf"
+  },
+  "original": {
+    "prompt": "次の〔表〕は、ある基準点成果表（基準点成果情報）の抜粋である。次の〔表〕中のアからウまでに当てはまる符号及びエに当てはまる縮尺係数の値として最も適切な組合せは、後記1 から5 までのうち、どれか。",
+    "conditions": [
+      "ただし、平面直角座標系Ⅸ系の座標系原点は、緯度（北緯）36°0′0.0000″、経度（東経）139°50′0.0000″とし、座標系原点のＸ軸上における縮尺係数は0.9999、地球の半径は6370km とする。",
+      "〔表〕基準点名№〇〇測地系世界測地系　測地成果2011緯度（北緯）35°\t 57′22.3115″経度（東経）139°\t 28′24.3550″標高19.359ジオイド高39.739平面直角座標系（番号）9平面直角座標（Ｘ）",
+      "ア　 4799.892平面直角座標（Ｙ）",
+      "イ　32464.793真北方向角",
+      "ウ　0°12′40.8″縮尺係数エアイウエ"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ア＋、イ＋、ウ－、エ0.999903"
+      },
+      {
+        "label_official": "2",
+        "text": "ア－、イ－、ウ＋、エ0.999903"
+      },
+      {
+        "label_official": "3",
+        "text": "ア＋、イ＋、ウ－、エ0.999913"
+      },
+      {
+        "label_official": "4",
+        "text": "ア－、イ－、ウ＋、エ0.999913"
+      },
+      {
+        "label_official": "5",
+        "text": "ア－、イ－、ウ－、エ0.999913"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "座標と真北方向角の符号、縮尺係数の組合せはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。表。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "figures[fig1]",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "基準点成果表の抜粋から、空欄アから空欄ウまでの符号と、空欄エの縮尺係数を選びます。最も適切な組合せは、1番から5番のうち、どれか。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ただし、平面直角座標系ローマ数字の9系の座標系原点は、緯度、北緯、36度0分0点0000秒、経度、東経、139度50分0点0000秒とし、座標系原点のX軸上における縮尺係数は0点9999、地球の半径は6370キロメートル、とする。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-5",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "表、基準点名番号まるまる測地系世界測地系、測地成果2011緯度、北緯、35度、57分22点3115秒経度、東経、139度、28分24点3550秒標高19点359ジオイド高39点739平面直角座標系、番号、9平面直角座標、X。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-6",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "ア、4799点892平面直角座標、Y。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-7",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "イ、32464点793真北方向角。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-8",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "ウ、0度12分40点8秒縮尺係数エアイウエ。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-9",
+      "role": "figure_overview",
+      "source_ref": "figures[fig1]",
+      "say": "基準点名は番号まるまる。測地系は世界測地系、測地成果2011です。北緯35度57分22点3115秒、東経139度28分24点3550秒です。標高は19点359メートル、ジオイド高は39点739メートルです。平面直角座標系は9系。エックスは空欄アの符号と4799点892メートル、ワイは空欄イの符号と32464点793メートルです。真北方向角は空欄ウの符号と0度12分40点8秒です。縮尺係数は空欄エです。",
+      "transform_codes": [
+        "figure",
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-10",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、アプラス、イプラス、ウマイナス、エ0点999903。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-11",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、アマイナス、イマイナス、ウプラス、エ0点999903。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-12",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、アプラス、イプラス、ウマイナス、エ0点999913。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-13",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、アマイナス、イマイナス、ウプラス、エ0点999913。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-14",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、アマイナス、イマイナス、ウマイナス、エ0点999913。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-15",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "座標と真北方向角の符号、縮尺係数の組合せはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-16",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。アマイナス、イマイナス、ウプラス、エ0点999913。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-17",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "基準点は、座標や高さが分かっている測量の目印です。方向角は、基準の方向から測った角度です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-18",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件です。原点は北緯36度、東経139度50分。原点の縮尺係数は0点9999、地球の半径は6370キロメートルです。基準点の座標ワイの絶対値は32点464793キロメートルです。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-19",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、アマイナス、イマイナス、ウプラス、エ0点999913という内容でした。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-20",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "基準点の緯度は原点より小さいので、南にあります。したがってエックスは負です。経度も原点より小さく、西にあるためワイも負です。原点の西側では真北方向角が正です。横座標と地球の半径を同じ単位にそろえ、原点の縮尺係数を補正すると0点999913になります。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-21",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、アプラス、イプラス、ウマイナス、エ0点999903という内容でした。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-22",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "緯度、経度はともに原点より南西なのでX、Yとも正ではありません。縮尺係数も0点999913。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-23",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、アマイナス、イマイナス、ウプラス、エ0点999903という内容でした。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-24",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "符号は南西でXマイナス、Yマイナス、真北方向角プラスと合うが、縮尺係数を0点999903とする点が違う。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-25",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、アプラス、イプラス、ウマイナス、エ0点999913という内容でした。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-26",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "縮尺係数は合うが、南西にあるX、Yの符号と真北方向角の符号が違う。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-27",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、アマイナス、イマイナス、ウマイナス、エ0点999913という内容でした。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-28",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "X、Yと係数は合うが、真北方向角の符号はプラス。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-29",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "原点と比べた位置で符号を決め、横方向の距離で縮尺係数を補正します。",
+      "transform_codes": [],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ア＋、イ＋、ウ－、エ0.999903",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-21",
+        "reason-22"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ア－、イ－、ウ＋、エ0.999903",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-23",
+        "reason-24"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ア＋、イ＋、ウ－、エ0.999913",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-25",
+        "reason-26"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "ア－、イ－、ウ＋、エ0.999913",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-19",
+        "reason-20"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "ア－、イ－、ウ－、エ0.999913",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-27",
+        "reason-28"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": ".",
+      "meaning": "小数点",
+      "reading": "点"
+    },
+    {
+      "literal": "°",
+      "meaning": "式・単位・公表ラベルの読み",
+      "reading": "度"
+    },
+    {
+      "literal": "′",
+      "meaning": "式・単位・公表ラベルの読み",
+      "reading": "分"
+    },
+    {
+      "literal": "″",
+      "meaning": "式・単位・公表ラベルの読み",
+      "reading": "秒"
+    },
+    {
+      "literal": "Ⅸ",
+      "meaning": "式・単位・公表ラベルの読み",
+      "reading": "ローマ数字の9"
+    },
+    {
+      "literal": "〇",
+      "meaning": "真偽のラベル",
+      "reading": "まる"
+    },
+    {
+      "literal": "№",
+      "meaning": "式・単位・公表ラベルの読み",
+      "reading": "番号"
+    },
+    {
+      "literal": "-",
+      "meaning": "負の符号",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "+",
+      "meaning": "式・単位・公表ラベルの読み",
+      "reading": "プラス"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "基準点名は番号まるまる。測地系は世界測地系、測地成果2011です。北緯35度57分22.3115秒、東経139度28分24.3550秒です。標高は19.359メートル、ジオイド高は39.739メートルです。平面直角座標系は9系。エックスは空欄アの符号と4799.892メートル、ワイは空欄イの符号と32464.793メートルです。真北方向角は空欄ウの符号と0度12分40.8秒です。縮尺係数は空欄エです",
+      "imageUrls": [
+        "/images/questions/chosashi/2024-am-q2-p3.png"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/chosashi/2024-am-q2-p3.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-18",
+        "reason-19",
+        "reason-20"
+      ],
+      "kind": "calc",
+      "title": "表",
+      "rows": [
+        [
+          "位置と符号",
+          "原点より南・西 → XもYも負"
+        ],
+        [
+          "真北方向角の符号",
+          "原点の西側 → 正"
+        ],
+        [
+          "縮尺係数",
+          "0.9999 × (1 + 32.464793² ÷ (2 × 6,370²)) ≈ 0.999913"
+        ]
+      ],
+      "progressive": true,
+      "caption": "条件と求める値を順に確認",
+      "pinned_numbers": [
+        "原点 北緯36°・東経139°50′",
+        "基準点 北緯35°57′22.3115″・東経139°28′24.3550″",
+        "|Y| 32.464793 km",
+        "原点係数 0.9999",
+        "半径 6,370 km"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "問題の判断に用いる公式参照資料",
+      "source": "https://www.gsi.go.jp/gijyutukanri/gijyutukanri41018.html"
+    }
+  ]
+}

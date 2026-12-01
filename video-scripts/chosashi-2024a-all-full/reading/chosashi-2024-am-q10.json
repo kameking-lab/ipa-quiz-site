@@ -1,0 +1,422 @@
+{
+  "question_id": "chosashi-2024-am-q10",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.moj.go.jp/content/001427201.pdf",
+    "answer_url": "https://www.moj.go.jp/content/001427198.pdf"
+  },
+  "original": {
+    "prompt": "宅地開発に伴って勾配のある道路を築造する造成工事を行うこととなったところ、その道路の中心線の線上に測点番号No.1 から順次15.00 ｍの間隔で測設した測点番号No.1 から測点番号No.5 までの5 本の木杭の縦断測量を行い、現況の高さ（標高）について、次の〔表〕のとおりの結果を得た。測点番号No.1 における道路の計画高を標高17.80 ｍとして測点番号No.1 から測点番号No.5 に向かって1.40％の上り勾配の道路を築造する場合において、現況の高さ（標高）に対して盛土をする高さが最も高い測点番号は、後記1 から5 までのうち、どれか。",
+    "conditions": [
+      "〔表〕測点番号現況の高さ（標高）No.1 17.75 ｍNo.2 17.98 ｍNo.3 18.27 ｍNo.4 18.34 ｍNo.5 18.53 ｍ"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "測点番号No.1"
+      },
+      {
+        "label_official": "2",
+        "text": "測点番号No.2"
+      },
+      {
+        "label_official": "3",
+        "text": "測点番号No.3"
+      },
+      {
+        "label_official": "4",
+        "text": "測点番号No.4"
+      },
+      {
+        "label_official": "5",
+        "text": "測点番号No.5"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "現況に対して盛土をする高さが最も高い測点番号はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。縦断測量。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "figures[fig1]",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "宅地開発に伴って勾配のある道路を築造する造成工事を行うこととなったところ、その道路の中心線の線上に測点番号No。1から順次15点00メートルの間隔で測設した測点番号No。1から測点番号No。5までの5本の木杭の縦断測量を行い、現況の高さ、標高、について、次の、表、のとおりの結果を得た。測点番号No。1における道路の計画高を標高17点80メートルとして測点番号No。1から測点番号No。5に向かって1点40パーセントの上り勾配の道路を築造する場合において、現況の高さ、標高、に対して盛土をする高さが最も高い測点番号は、後記1から5までのうち、どれか。",
+      "transform_codes": [
+        "oral_reference",
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "表、測点番号現況の高さ、標高、番号1、17点75、mNo。2、17点98、mNo。3、18点27、mNo。4、18点34、mNo。5、18点53メートル。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-5",
+      "role": "figure_overview",
+      "source_ref": "figures[fig1]",
+      "say": "番号1から5の現況標高17点75割る17点98割る18点27割る18点34割る18点53メートル。15メートル間隔、番号1計画高17点80メートル、上り勾配1点40パーセント。",
+      "transform_codes": [
+        "figure",
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、測点番号No。1。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、測点番号No。2。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、測点番号No。3。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、測点番号No。4。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-10",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、測点番号No。5。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "現況に対して盛土をする高さが最も高い測点番号はどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-12",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。測点番号No。5。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "盛土は、土を積んで地盤を高くする工事です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件です。測点は15メートル間隔です。1番の計画高は17点80メートルで、そこから1点40パーセント上ります。現況の標高は順に17点75、17点98、18点27、18点34、18点53メートルです。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、測点番号No。5という内容でした。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-16",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "上り勾配は横に進んだ距離に対する高さの変化です。15メートルに0点014を掛けると0点21メートルです。17点80メートルから、測点ごとに0点21ずつ足して計画高を出します。それぞれの現況の標高を引くと、5番の差が0点11メートルで一番大きくなります。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-17",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、測点番号No。1という内容でした。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-18",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "番号1の盛土高は17点80ひく17点75イコール0点05メートル。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-19",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、測点番号No。2という内容でした。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-20",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "番号2の計画高18点01メートル、盛土高18点01ひく17点98イコール0点03メートル。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-21",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、測点番号No。3という内容でした。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-22",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "番号3の計画高18点22メートルは現況18点27メートルより低く、盛土ではなく切土0点05メートル。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-23",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、測点番号No。4という内容でした。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-24",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "番号4の計画高18点43メートル、盛土高18点43ひく18点34イコール0点09メートル。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-25",
+      "role": "summary",
+      "source_ref": "choices[5]",
+      "say": "計画高そのものではなく、計画高と現況の差で盛土を比べます。",
+      "transform_codes": [],
+      "choice_label": "5"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "測点番号No.1",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-17",
+        "reason-18"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "測点番号No.2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-19",
+        "reason-20"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "測点番号No.3",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-21",
+        "reason-22"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "測点番号No.4",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-23",
+        "reason-24"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "測点番号No.5",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-15",
+        "reason-16"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": ".",
+      "meaning": "小数点",
+      "reading": "点"
+    },
+    {
+      "literal": "%",
+      "meaning": "式・単位・公表ラベルの読み",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "/",
+      "meaning": "式の除算",
+      "reading": "割る"
+    },
+    {
+      "literal": "〜",
+      "meaning": "範囲",
+      "reading": "から"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "No.1〜5の現況標高17.75/17.98/18.27/18.34/18.53m。15m間隔、No.1計画高17.80m、上り勾配1.40%。",
+      "imageUrls": [
+        "/images/questions/chosashi/2024-am-q10-p11.png"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/chosashi/2024-am-q10-p11.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-14",
+        "reason-15",
+        "reason-16"
+      ],
+      "kind": "calc",
+      "title": "縦断測量",
+      "rows": [
+        [
+          "1区間で上る高さ",
+          "15 × 0.014 = 0.21 m"
+        ],
+        [
+          "各点の計画高",
+          "17.80、18.01、18.22、18.43、18.64 m"
+        ],
+        [
+          "計画高から現況を引く",
+          "+0.05、+0.03、−0.05、+0.09、+0.11 m"
+        ],
+        [
+          "最も盛土が高い点",
+          "測点5：0.11 m"
+        ]
+      ],
+      "progressive": true,
+      "caption": "条件と求める値を順に確認",
+      "pinned_numbers": [
+        "間隔 15.00 m",
+        "No.1の計画高 17.80 m",
+        "上り勾配 1.40%",
+        "現況 17.75・17.98・18.27・18.34・18.53 m"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "問題の判断に用いる公式参照資料",
+      "source": "https://www.gsi.go.jp/gijyutukanri/gijyutukanri41018.html"
+    }
+  ]
+}
