@@ -1,0 +1,253 @@
+{
+  "question_id": "yakuzaishi-2026-annual-practical-q331",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source_path": "data/questions/yakuzaishi/2026-annual.json",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/content/001677932.pdf",
+    "answer_url": "https://www.mhlw.go.jp/content/001677933.pdf"
+  },
+  "original": {
+    "prompt": "インシデントレポートに関する記述として、適切なのはどれか。２つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "再発防止のために作成される。"
+      },
+      {
+        "label_official": "2",
+        "text": "保健所に提出する。"
+      },
+      {
+        "label_official": "3",
+        "text": "薬剤に関連するインシデント報告はまれである。"
+      },
+      {
+        "label_official": "4",
+        "text": "当事者の責任追及のために利用する。"
+      },
+      {
+        "label_official": "5",
+        "text": "当事者以外が報告してもよい。"
+      }
+    ],
+    "answer_official_label": "1,5"
+  },
+  "ask": {
+    "text": "インシデントレポートに関する記述として、適切なのはどれか。２つ選べ。",
+    "direction": "correct",
+    "selection": "all",
+    "required_selections": 2
+  },
+  "segments": [
+    {
+      "id": "title_1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問331。インシデントレポート。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "prompt_1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "インシデントレポートに関する記述として、適切なのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "prompt_2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "2つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "choice_1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。再発防止のために作成される。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice_2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。保健所に提出する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice_3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。薬剤に関連するインシデント報告はまれである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice_4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。当事者の責任追及のために利用する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice_5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。当事者以外が報告してもよい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask_1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "インシデントレポートに関する記述として、適切なのはどれか。2つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "reveal_1",
+      "role": "reveal",
+      "source_ref": "choices[1,5]",
+      "say": "正解は1番と5番。再発防止を目的とすることと、当事者以外からの報告もよいことです。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1,5"
+    },
+    {
+      "id": "reason_1",
+      "role": "reason",
+      "source_ref": "choices[1,5]",
+      "say": "インシデントレポートは、事例を共有、分析して再発防止や医療安全の向上に役立てるための報告で、当事者以外の発見者が報告してもかまいません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "reason_2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。インシデントレポートは施設内の医療安全管理のために作成する報告で、保健所に提出するものではありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason_3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。薬剤に関連するインシデントは報告の中でも多く、まれではありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary_1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "インシデント報告は責任追及ではなく再発防止のために行います。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "再発防止のために作成される。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason_1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "保健所に提出する。",
+      "error_span": "保健所に提出する。",
+      "reason_mode": "detailed",
+      "covered_by": "reason_2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "薬剤に関連するインシデント報告はまれである。",
+      "error_span": "薬剤に関連するインシデント報告はまれである。",
+      "reason_mode": "detailed",
+      "covered_by": "reason_3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "当事者の責任追及のために利用する。",
+      "error_span": "当事者の責任追及のために利用する。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason_1"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "当事者以外が報告してもよい。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason_1"
+    }
+  ]
+}
