@@ -7,7 +7,7 @@
 ## 保留
 
 - reason-review-needed 90問
-- official-answer-mismatch 1問
+- multiple-official-answers 1問
 
 [公式問題 1](https://ahaki.or.jp/wordpress/wp-content/uploads/mondai_32_harikyu_am.pdf) [公式問題 2](https://ahaki.or.jp/wordpress/wp-content/uploads/mondai_32_harikyu_pm.pdf)
 
