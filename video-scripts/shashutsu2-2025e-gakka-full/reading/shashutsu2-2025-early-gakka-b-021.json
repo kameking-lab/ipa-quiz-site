@@ -1,0 +1,226 @@
+{
+  "question_id": "shashutsu2-2025-early-gakka-b-021",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B56-%E3%83%97%E3%83%A9%E3%82%B9%E3%83%81%E3%83%83%E3%82%AF%E6%88%90%E5%BD%A2%EF%BC%88%E5%B0%84%E5%87%BA%E6%88%90%E5%BD%A2%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=7",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B56-%E3%83%97%E3%83%A9%E3%82%B9%E3%83%81%E3%83%83%E3%82%AF%E6%88%90%E5%BD%A2%EF%BC%88%E5%B0%84%E5%87%BA%E6%88%90%E5%BD%A2%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "文中の（　）内に当てはまる語句として、適切なものはどれか。",
+    "conditions": [
+      "（　）の成形では、成形収縮率を5/1000と想定して製作した金型が適している。"
+    ],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "PP"
+      },
+      {
+        "label_official": "ロ",
+        "text": "PS"
+      },
+      {
+        "label_official": "ハ",
+        "text": "POM"
+      },
+      {
+        "label_official": "ニ",
+        "text": "PE"
+      }
+    ],
+    "answer_official_label": "ロ"
+  },
+  "ask": {
+    "text": "文中の空欄内に当てはまる語句として、適切なものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問46。成形収縮率。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "文中の空欄内に当てはまる語句として、適切なものはどれか。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "空欄の成形では、成形収縮率を千分の五と想定して製作した金型が適している。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ピーピー。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。ピーエス。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。ピーオーエム。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。ピーイー。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "文中の空欄内に当てはまる語句として、適切なものを一つ選んでください。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ロ]",
+      "say": "正解はロ。ピーエスです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ピーエスは非晶性樹脂で収縮が比較的小さく、この設問では千分の五に対応します。",
+      "transform_codes": [
+        "formula",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。ピーピーは結晶性の樹脂です。冷却中の結晶化で体積が変わり、一般に非晶性のピーエスより成形収縮率が大きくなります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "金型の寸法は、樹脂ごとの成形収縮を見込んで決めます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "PP",
+      "error_span": "PP",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "correct",
+      "judgement_span": "PS",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "POM",
+      "error_span": "POM",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "PE",
+      "error_span": "PE",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "（　）",
+      "meaning": "穴埋めの箇所",
+      "reading": "空欄"
+    },
+    {
+      "literal": "5/1000",
+      "meaning": "分数",
+      "reading": "千分の五"
+    },
+    {
+      "literal": "PP",
+      "meaning": "原文の英字表記",
+      "reading": "ピーピー"
+    },
+    {
+      "literal": "PS",
+      "meaning": "原文の英字表記",
+      "reading": "ピーエス"
+    },
+    {
+      "literal": "POM",
+      "meaning": "原文の英字表記",
+      "reading": "ピーオーエム"
+    },
+    {
+      "literal": "PE",
+      "meaning": "原文の英字表記",
+      "reading": "ピーイー"
+    }
+  ]
+}
