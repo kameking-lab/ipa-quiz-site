@@ -207,7 +207,7 @@
       "id": "reveal-15",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。緑色のカードが3 枚続けて並んだ行があるです。",
+      "say": "正解は4番。緑が三枚続けて並ぶ行があります。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -219,7 +219,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "左右対称で各色が5枚ずつなので、中央列に各色が1枚ずつ入ります。赤一色の行から下に3行進めるので、赤い行は1行目か2行目です。中央が緑の1行目を除くと、赤は2行目です。同じ色を入れる3マスは白になり、1行目の中央を含む3マスが続けて緑になります。",
+      "say": "4番の三枚の緑は、一行目の真ん中に並びます。左右に同じ色を置くので、中央以外は色ごとに二枚ずつ使います。各色五枚のうち奇数枚が中央に必要で、中央の五マスに各色一枚ずつが入ります。赤一色の行から下へ三つ進めるので、赤い行は一行目か二行目です。一行目の中央は緑だから赤は二行目です。次に、一行目と五行目の両端は、三行目の中央と同じ色です。赤は使い切り、緑は一行目の中央にあります。黒にすると三行目の黒二枚を足して七枚です。黄色にすると、黄色の隣に黒が必要になり、黒が少なくとも六枚になります。残る白が両端に入り、中央とその両隣が緑になります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -230,7 +230,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1行目は白緑緑緑白であり、黒はありません。",
+      "say": "1番は、一行目に黒があるとしました。一行目は、白、緑、緑、緑、白の順です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -241,7 +241,7 @@
       "id": "reason-18",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "3行目は緑黒白黒緑であり、黄はありません。",
+      "say": "2番は、三行目に黄色があるとしました。三行目は、緑、黒、白、黒、緑の順です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -252,7 +252,7 @@
       "id": "reason-19",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "4行目は黄黒黄黒黄であり、緑はありません。",
+      "say": "3番は、四行目に緑があるとしました。四行目は、黄色、黒、黄色、黒、黄色です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -263,7 +263,7 @@
       "id": "reason-20",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "白は1行目の両端、3行目の中央、5行目の両端であり、同じ行に3枚連続しません。",
+      "say": "5番は、白が三枚続くとしました。白があるのは一行目と五行目の両端、および三行目の中央です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -274,7 +274,7 @@
       "id": "summary-21",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "左右対称かつ各色が奇数枚なので、中央列の色をまず決めます。",
+      "say": "左右で二枚ずつそろうため、奇数枚の色はすべて中央の列にも現れます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -285,31 +285,31 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "上から1 行目に黒色のカードがある。",
+      "judgement_span": "上から1 行目に黒色",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-17"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "上から3 行目に黄色のカードがある。",
+      "judgement_span": "上から3 行目に黄色",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-18"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "上から4 行目に緑色のカードがある。",
+      "judgement_span": "上から4 行目に緑色",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-19"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "緑色のカードが3 枚続けて並んだ行がある。",
+      "judgement_span": "緑色のカードが3 枚続けて",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-16"
@@ -317,7 +317,7 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "白色のカードが3 枚続けて並んだ行がある。",
+      "judgement_span": "白色のカードが3 枚",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-20"
@@ -342,5 +342,34 @@
       "audio_mode": "overview",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-16",
+      "kind": "steps",
+      "title": "左右対称の色を絞る",
+      "rows": [
+        [
+          "左右の列",
+          "同じ色を2枚ずつ配置"
+        ],
+        [
+          "中央列",
+          "5色を1枚ずつ配置"
+        ],
+        [
+          "赤1色の行",
+          "第2行"
+        ],
+        [
+          "第1行の並び",
+          "白・緑・緑・緑・白"
+        ]
+      ],
+      "caption": "中央列に各色が1枚ずつ入る"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/nyukoku-keibikan/2025/q10.png"
   ]
 }

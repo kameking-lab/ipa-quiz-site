@@ -136,7 +136,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。20です。",
+      "say": "正解は2番。エックスの二乗とワイの二乗の和は、最小で20です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -148,7 +148,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ワイは10からエックスの2倍を引いた値です。これを代入して平方完成すると、エックスから4を引いた値の2乗を5倍し、それに20を足した式になります。2乗の項はゼロ以上です。",
+      "say": "2番の20を求めるには、文字を一つにします。条件は、エックスの二倍とワイを足すと10です。ワイは10からエックスの二倍を引いた値なので、二乗の和に代入します。整理すると、エックスから4を引いて二乗し、5倍したものに20を足す形です。二乗した値はゼロより小さくならないので、エックスが4のとき20が最小です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -159,7 +159,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "エックスが4ならその項はゼロ、ワイは2になり、最小値は20です。",
+      "say": "一つの文字にまとめ、二乗の部分がゼロになる値を探します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -207,6 +207,39 @@
       "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "calc",
+      "title": "2乗の和を最小にする",
+      "rows": [
+        [
+          "yを1つの文字で表す",
+          "y ＝ 10 − 2x"
+        ],
+        [
+          "代入して整理",
+          "x² ＋ (10 − 2x)² ＝ 5(x − 4)² ＋ 20"
+        ],
+        [
+          "最小値",
+          "x ＝ 4、y ＝ 2で20"
+        ]
+      ],
+      "caption": "2乗の項は0以上",
+      "pinned_numbers": [
+        [
+          "与えられた関係",
+          "2x ＋ y ＝ 10"
+        ],
+        [
+          "最小にする式",
+          "x² ＋ y²"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

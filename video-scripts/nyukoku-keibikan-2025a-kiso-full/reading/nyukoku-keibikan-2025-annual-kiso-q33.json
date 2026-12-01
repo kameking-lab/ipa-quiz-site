@@ -128,7 +128,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。全員がパーティーに出席したというわけではなかった、という訳という選択肢です。",
+      "say": "正解は5番。パーティーにメンバー全員が出席したわけではない、という訳です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "not allは、すべてがからというわけではない、という部分否定です。5は全員出席したことを否定しており、英文と訳文が対応します。",
+      "say": "5番は、全員出席、ということを否定します。ノット・オールは、全部ではない、という表現です。出席しなかった人がいることは言えますが、誰も出なかったとは決まりません。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -150,7 +150,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "had already begunは到着時には既に始まっていたという意味で、始まろうとしていたではありません。",
+      "say": "1番は、着いたとき試合が今から始まるという訳でした。オールレディーがあり、到着したときにはすでに始まっていたという意味です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -160,7 +160,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "cannot help doingはからせずにはいられないという表現で、彼を笑わずにはいられない、となります。",
+      "say": "2番は、彼を笑わせられないという訳でした。この言い方は、彼のことを笑わずにはいられないという意味です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,7 +170,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "未来進行形で会議に来る予定を尋ねており、来てもらえないかという依頼の訳とは区別します。",
+      "say": "3番は、明日の会合に来てほしいという訳でした。英文は、来る予定かどうかを尋ねています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,7 +180,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "little timeは時間がほとんどなかったという否定的な意味です。少しはあったならa little timeを使います。",
+      "say": "4番は、少し時間があったという訳でした。リトル・タイムは時間がほとんどないことです。少しはあった場合は、ア・リトル・タイムです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -190,7 +190,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "他の肢は時制、慣用表現、依頼と予定、否定的な数量表現を取り違えています。",
+      "say": "ノット・オールは全体を否定せず、全員ではない、という範囲を表します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -201,39 +201,39 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "When I arrived at the stadium, the game had already begun. 私が競技場に着いた時、試合がちょうど始まろうとしていた。",
-      "error_span": "When I arrived at the stadium, the game had already begun. 私が競技場に着いた時、試合がちょうど始まろうとしていた。",
+      "judgement_span": "had already begun",
+      "error_span": "had already begun",
       "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "I can’t help laughing at him. 私には彼を笑わせることができない。",
-      "error_span": "I can’t help laughing at him. 私には彼を笑わせることができない。",
+      "judgement_span": "can’t help laughing",
+      "error_span": "can’t help laughing",
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "Will you be coming to the meeting tomorrow evening? 明日の夕方、ミーティングに来てもらえませんか。",
-      "error_span": "Will you be coming to the meeting tomorrow evening? 明日の夕方、ミーティングに来てもらえませんか。",
+      "judgement_span": "Will you be coming",
+      "error_span": "Will you be coming",
       "reason_mode": "detailed",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "I had little time to buy a present for him. 彼へのプレゼントを買う時間が少しはあった。",
-      "error_span": "I had little time to buy a present for him. 彼へのプレゼントを買う時間が少しはあった。",
+      "judgement_span": "little time",
+      "error_span": "little time",
       "reason_mode": "detailed",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "Not all of the members attended the party. メンバーの全員がパーティーに出席したというわけではなかった。",
+      "judgement_span": "Not all of the members attended the party.",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
@@ -254,6 +254,37 @@
       "literal": "~",
       "meaning": "原文の区切りまたは記号",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-10",
+        "reason-11",
+        "reason-12",
+        "reason-14"
+      ],
+      "kind": "compare",
+      "title": "和訳で意味が変わりやすい表現",
+      "rows": [
+        [
+          "not all",
+          "全員ではない"
+        ],
+        [
+          "had already begun",
+          "その時点ですでに始まっていた"
+        ],
+        [
+          "cannot help doing",
+          "せずにはいられない"
+        ],
+        [
+          "little time",
+          "時間がほとんどない"
+        ]
+      ],
+      "caption": "否定と時間の向きに注目"
     }
   ]
 }

@@ -161,7 +161,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。3足す2掛けるルート3です。",
+      "say": "正解は5番。高さは、3足す、ルート3の2倍です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -173,7 +173,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "正方形の一辺は12の平方根で、2掛けるルート3です。正方形の上には、その長さを底辺とする正三角形ができます。その高さは辺の長さの半分にルート3を掛けて3です。正方形の高さを足すと、3足す2掛けるルート3です。",
+      "say": "5番の高さは、正方形の高さに、その上の小さな三角形の高さを足したものです。条件は正方形の面積が12で、外側が正三角形です。正方形の辺は、12の平方根で、ルート3の2倍です。正方形の上にできる小さな正三角形も、その辺の長さは同じです。横幅の半分にルート3をかけると高さは3です。両方の高さを足します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -184,7 +184,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "正方形の一辺2平方根3と上部の高さ3を加えた値になっていません。",
+      "say": "1番はルート3を一つだけ足していますが、正方形の高さだけでもルート3の二倍あります。",
       "transform_codes": [
         "oral_syntax",
         "formula",
@@ -196,7 +196,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "上部の三角形の高さは3であり、3スラッシュ2ではありません。",
+      "say": "2番は、上の三角形の高さを二分の三としています。小さい正三角形の高さは3です。",
       "transform_codes": [
         "oral_syntax",
         "formula",
@@ -208,7 +208,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "正方形の一辺は平方根12イコール2平方根3で、2と置くことはできません。",
+      "say": "3番では、正方形の一辺がルート3の二倍という条件を満たす高さになりません。",
       "transform_codes": [
         "oral_syntax",
         "formula",
@@ -220,7 +220,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "上部の高さを2としている点が合わず、正しくは3です。",
+      "say": "4番は、正方形の高さは合うものの、上の小さな三角形の高さを2としています。高さは3です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -231,7 +231,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "全体の高さは、正方形の高さと、その上にある正三角形の高さの和です。",
+      "say": "求める高さを、正方形の高さと上の正三角形の高さに分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -252,7 +252,7 @@
       "verdict": "incorrect",
       "judgement_span": "3/2＋2√3",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-14"
     },
     {
@@ -268,7 +268,7 @@
       "verdict": "incorrect",
       "judgement_span": "2＋2√3",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-16"
     },
     {
@@ -329,5 +329,41 @@
       "audio_mode": "overview",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "正方形と正三角形の高さ",
+      "rows": [
+        [
+          "正方形の辺",
+          "√12 ＝ 2√3"
+        ],
+        [
+          "上の正三角形の高さ",
+          "(2√3 ÷ 2) × √3 ＝ 3"
+        ],
+        [
+          "全体の高さ",
+          "3 ＋ 2√3"
+        ]
+      ],
+      "caption": "上の三角形の底辺は正方形の1辺",
+      "pinned_numbers": [
+        [
+          "正方形の面積",
+          "12"
+        ],
+        [
+          "外側の形",
+          "正三角形"
+        ]
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/nyukoku-keibikan/2025/q18.png"
   ]
 }

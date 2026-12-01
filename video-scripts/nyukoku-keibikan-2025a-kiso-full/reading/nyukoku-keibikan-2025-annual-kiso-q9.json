@@ -147,7 +147,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。12キログラムです。",
+      "say": "正解は4番。最も重い箱と最も軽い箱の差は12キログラムです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -159,7 +159,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "シーとイーで18キログラム、それにディーを加えて27キログラムなので、ディーは9キログラムです。全体の60からエー、シー、イーの33を引くと、ビーとディーが27キログラムなので、ビーは18キログラムです。ビー、ディー、イーは39なのでイーは12、シーは6、エーは15キログラムです。",
+      "say": "4番の12キログラムは、箱ビーと箱シーの差です。条件は、五箱が合計60、シーとイーが18、シーとディーとイーが27キログラムです。差を取ってディーは9です。エーとシーとイーの33を全体から引くと、ビーとディーで27なので、ビーは18です。ビーとディーとイーの39から、イーは12、シーは6です。エーは15なので、最大18と最小6の差は12です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -170,7 +170,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "3キログラムは例えばビー18とエー15の差であり、最大と最小の差ではありません。",
+      "say": "1番の3キログラムは、ビー18とエー15の差です。エーより軽い箱があります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -181,7 +181,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "6キログラムはビー18とイー12などの差であり、最も軽いシー6との差ではありません。",
+      "say": "2番の6キログラムは、ビー18とイー12などの差です。最も軽いシーは6キログラムです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -192,7 +192,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "9キログラムはエー15とシー6の差であり、エーは最も重い箱ではありません。",
+      "say": "3番の9キログラムは、エー15とシー6の差です。エーより重いビーがあります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -203,7 +203,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "15キログラムはエーの重さに等しい数字で、最大と最小の差ではありません。",
+      "say": "5番の15キログラムは、箱エーそのものの重さです。重さを全部出し、最も重いものと軽いものを比べます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -214,7 +214,7 @@
       "id": "summary-16",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "最大の18から最小の6を引いて12キログラムです。",
+      "say": "箱が一つだけ増減した計量結果を引き算してから、最大と最小を選びます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -244,7 +244,7 @@
       "verdict": "incorrect",
       "judgement_span": "9 kg",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-14"
     },
     {
@@ -260,7 +260,7 @@
       "verdict": "incorrect",
       "judgement_span": "15 kg",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-15"
     }
   ],
@@ -308,5 +308,57 @@
       "audio_mode": "full",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "calc",
+      "title": "箱の重さを合計から絞る",
+      "rows": [
+        [
+          "箱D",
+          "27 − 18 ＝ 9 kg"
+        ],
+        [
+          "箱B",
+          "60 − 33 − 9 ＝ 18 kg"
+        ],
+        [
+          "箱E・箱C",
+          "39 − 18 − 9 ＝ 12 kg、18 − 12 ＝ 6 kg"
+        ],
+        [
+          "最大と最小の差",
+          "18 − 6 ＝ 12 kg"
+        ]
+      ],
+      "caption": "最も重い箱と最も軽い箱を選ぶ",
+      "pinned_numbers": [
+        [
+          "全体",
+          "60 kg"
+        ],
+        [
+          "C・E",
+          "18 kg"
+        ],
+        [
+          "C・D・E",
+          "27 kg"
+        ],
+        [
+          "A・C・E",
+          "33 kg"
+        ],
+        [
+          "B・D・E",
+          "39 kg"
+        ]
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/nyukoku-keibikan/2025/q9.png"
   ]
 }

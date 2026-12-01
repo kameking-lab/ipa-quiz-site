@@ -155,7 +155,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。10です。",
+      "say": "正解は1番。三角形の底辺にあるエーとビーを足すと10です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -167,7 +167,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "三辺の和を足すと60です。1から9の総和45との差の15は、二度数えた三つの頂点の和です。上は5、右下は1なので、左下は9です。底辺の和20から、頂点の9と1を引くと、エーとビーの和は10です。",
+      "say": "1番の10は、底辺の両端を除いた二つの数字の和です。条件は、1から9までを一度ずつ使い、各辺の合計が20で、頂点の二つが5と1です。三辺を足すと60ですが、すべての数字は45です。差の15は、二重に数えた三つの頂点の和です。残る頂点は15から5と1を引いて9です。底辺の20から9と1を引いて10です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -178,7 +178,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "三辺の和を足すと、頂点だけが二度ずつ数えられます。",
+      "say": "隣の二辺で同じ頂点を数えるので、三辺の合計から全数字の和を引くと頂点の和になります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -251,5 +251,49 @@
       "audio_mode": "overview",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "二重に数えた頂点を使う",
+      "rows": [
+        [
+          "各辺の和を合計",
+          "20 × 3 ＝ 60"
+        ],
+        [
+          "頂点の和",
+          "60 − 45 ＝ 15"
+        ],
+        [
+          "左下の頂点",
+          "15 − 5 − 1 ＝ 9"
+        ],
+        [
+          "AとBの合計",
+          "20 − 9 − 1 ＝ 10"
+        ]
+      ],
+      "caption": "底辺の両端を求める",
+      "pinned_numbers": [
+        [
+          "使う数字",
+          "1〜9"
+        ],
+        [
+          "各辺の和",
+          "20"
+        ],
+        [
+          "上・右下の頂点",
+          "5・1"
+        ]
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/nyukoku-keibikan/2025/q12.png"
   ]
 }
