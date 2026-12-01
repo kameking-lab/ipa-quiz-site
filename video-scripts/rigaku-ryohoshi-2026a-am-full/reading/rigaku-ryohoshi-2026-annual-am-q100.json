@@ -1,0 +1,282 @@
+{
+  "question_id": "rigaku-ryohoshi-2026-annual-am-q100",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-08a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-08seitou.pdf"
+  },
+  "original": {
+    "prompt": "ベンゾジアゼピン系睡眠薬を定期的に内服している患者が「副作用が心配なので内服をやめたい」と訴えた。\n適切な声かけはどれか。2 つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "「眠れない日だけ飲むようにしてみましょう」"
+      },
+      {
+        "label_official": "2",
+        "text": "「どのような副作用が心配か、教えてください」"
+      },
+      {
+        "label_official": "3",
+        "text": "「薬には副作用がつきものです。我慢してください」"
+      },
+      {
+        "label_official": "4",
+        "text": "「依存性のある薬なので、直ちに中止して様子をみましょう」"
+      },
+      {
+        "label_official": "5",
+        "text": "「主治医に直接相談するのが難しければ、私から主治医にお伝えすることもできます」"
+      }
+    ],
+    "answer_official_label": [
+      "2",
+      "5"
+    ]
+  },
+  "ask": {
+    "text": "睡眠薬の副作用を心配して内服をやめたいと言う患者に、適切な声かけはどれか。2つ選べ。",
+    "direction": "correct",
+    "selection": "all",
+    "selection_count": 2
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問100。睡眠薬の相談。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ベンゾジアゼピン系睡眠薬を定期的に内服している患者が副作用が心配なので内服をやめたいと訴えた。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "適切な声かけはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "2つ選べ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。眠れない日だけ飲むようにしてみましょう。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。どのような副作用が心配か、教えてください。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。薬には副作用がつきものです。我慢してください。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。依存性のある薬なので、直ちに中止して様子をみましょう。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。主治医に直接相談するのが難しければ、私から主治医にお伝えすることもできます。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "睡眠薬の副作用を心配して内服をやめたいと言う患者に、適切な声かけはどれか。2つ選べ。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s11",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は、2番のどのような副作用が心配か、教えてくださいと、5番の主治医に直接相談するのが難しければ、私から主治医にお伝えすることもできます、この二つです。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "理学療法士は処方や中止の判断はできません。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "患者の不安を傾聴して具体的な懸念を把握し、主治医へ相談できるよう支援して多職種で情報共有するのが適切です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "ベンゾジアゼピン系睡眠薬を自己判断で中止したり、勝手に服用方法を変えたりすると、反跳性不眠や離脱症状の危険があります。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。服薬方法の変更は医師の指示によるものです。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s16",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "理学療法士が独断で頓用への変更を勧めることはできません。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s17",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。患者の訴えを軽視して我慢を強いる対応で、傾聴や共感を欠いています。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s18",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "服薬アドヒアランスや信頼関係を損ないます。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s19",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。急な中止は反跳性不眠や離脱症状、不安、振戦、けいれんなど、を起こすおそれがあります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s20",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "中止の判断は理学療法士ではなく主治医が行います。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s21",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "そのため、減量や中止は主治医が計画的に行う必要があります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "「眠れない日だけ飲むようにしてみましょう」",
+      "error_span": "「眠れない日だけ飲むようにしてみましょう」",
+      "reason_mode": "detailed",
+      "covered_by": "s15"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "「どのような副作用が心配か、教えてください」",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "「薬には副作用がつきものです。我慢してください」",
+      "error_span": "「薬には副作用がつきものです。我慢してください」",
+      "reason_mode": "detailed",
+      "covered_by": "s17"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "「依存性のある薬なので、直ちに中止して様子をみましょう」",
+      "error_span": "「依存性のある薬なので、直ちに中止して様子をみましょう」",
+      "reason_mode": "detailed",
+      "covered_by": "s19"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "「主治医に直接相談するのが難しければ、私から主治医にお伝えすることもできます」",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    }
+  ]
+}

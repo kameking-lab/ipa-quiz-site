@@ -1,0 +1,316 @@
+{
+  "question_id": "rigaku-ryohoshi-2026-annual-am-q13",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-08a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-08seitou.pdf"
+  },
+  "original": {
+    "prompt": "64歳の男性。第6頸髄損傷（AIS A）の診断で回復期リハビリテーション病棟に入院して治療が行われている。リハビリテーション治療前の問診で頭痛の訴えがあり、顔面紅潮、発汗を認めた。血圧を測定したところ、220/100 mmHgであった。\nこの状態で適切なのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "頻脈を認める。"
+      },
+      {
+        "label_official": "2",
+        "text": "体位を臥位にする。"
+      },
+      {
+        "label_official": "3",
+        "text": "重篤な合併症は生じない。"
+      },
+      {
+        "label_official": "4",
+        "text": "排尿・排便状況を確認する。"
+      },
+      {
+        "label_official": "5",
+        "text": "腰髄損傷の患者にも生じやすい。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "第6頸髄損傷があり、頭痛、顔面紅潮、発汗、血圧上昇がある状態で適切なのはどれか。一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問13。頸髄損傷時の血圧変化。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "64歳の男性。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "第6頸髄損傷、エー・アイ・エスエー、の診断で回復期リハビリテーション病棟に入院して治療が行われている。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "リハビリテーション治療前の問診で頭痛の訴えがあり、顔面紅潮、発汗を認めた。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "血圧を測定したところ、上が220、下が100ミリメートル水銀柱であった。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "この状態で適切なのはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。頻脈を認める。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。体位を臥位にする。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。重篤な合併症は生じない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。排尿・排便状況を確認する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s11",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。腰髄損傷の患者にも生じやすい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s12",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "第6頸髄損傷があり、頭痛、顔面紅潮、発汗、血圧上昇がある状態で適切なのはどれか。一つ選べ。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s13",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は4番。排尿・排便状況を確認する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "第6頸髄損傷で頭痛、顔面紅潮、発汗、急激な血圧上昇を認めるため、自律神経過反射を疑う。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "損傷レベル以下の侵害刺激、膀胱の過伸展、便秘・宿便、褥瘡、きつい衣類など、が誘因となる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s16",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "したがって、まず排尿・排便状況、導尿カテーテルの閉塞や膀胱充満、便秘、を確認して原因を除去することが適切です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s17",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。自律神経過反射では血圧上昇に対する圧受容器反射により、迷走神経を介して徐脈を示すのが典型です。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s18",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "頻脈ではありません。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s19",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。臥位にすると血圧がさらに上昇し得る。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s20",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "座位や頭部挙上位にして起立性に血圧を下げ、衣類を緩める対応をとる。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s21",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。放置すると脳出血、痙攣、網膜出血、意識障害などの重篤な合併症を生じ得る緊急対応を要する病態です。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s22",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番。損傷レベルが第6胸髄、ティー6、以上で生じやすく、腰髄損傷では通常生じない。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s23",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "第6頸髄損傷で頭痛、顔面紅潮、発汗、急激な血圧上昇を認めるため、自律神経過反射を疑う。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "頻脈を認める。",
+      "error_span": "頻脈を認める。",
+      "reason_mode": "detailed",
+      "covered_by": "s17"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "体位を臥位にする。",
+      "error_span": "体位を臥位にする。",
+      "reason_mode": "detailed",
+      "covered_by": "s19"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "重篤な合併症は生じない。",
+      "error_span": "重篤な合併症は生じない。",
+      "reason_mode": "detailed",
+      "covered_by": "s21"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "排尿・排便状況を確認する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "腰髄損傷の患者にも生じやすい。",
+      "error_span": "腰髄損傷の患者にも生じやすい。",
+      "reason_mode": "detailed",
+      "covered_by": "s22"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "AIS",
+      "meaning": "略号または識別ラベル",
+      "reading": "エー・アイ・エス"
+    },
+    {
+      "literal": "A",
+      "meaning": "略号または識別ラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "220/100 mmHg",
+      "meaning": "収縮期と拡張期の血圧",
+      "reading": "上が220、下が100ミリメートル水銀柱"
+    },
+    {
+      "literal": "T6",
+      "meaning": "脊髄分節または関連部位の番号",
+      "reading": "ティー6"
+    }
+  ]
+}

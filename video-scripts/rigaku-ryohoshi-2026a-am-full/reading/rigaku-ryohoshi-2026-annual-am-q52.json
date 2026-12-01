@@ -1,0 +1,218 @@
+{
+  "question_id": "rigaku-ryohoshi-2026-annual-am-q52",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-08a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-08seitou.pdf"
+  },
+  "original": {
+    "prompt": "白線がある筋はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "僧帽筋"
+      },
+      {
+        "label_official": "2",
+        "text": "上腕二頭筋"
+      },
+      {
+        "label_official": "3",
+        "text": "大胸筋"
+      },
+      {
+        "label_official": "4",
+        "text": "腹直筋"
+      },
+      {
+        "label_official": "5",
+        "text": "半膜様筋"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "白線がある筋はどれか。一つ選べ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問52。体幹の筋。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "白線がある筋はどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。僧帽筋。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。上腕二頭筋。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。大胸筋。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。腹直筋。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。半膜様筋。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "白線がある筋はどれか。一つ選べ。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は4番。腹直筋です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "白線は腹壁の正中にある線維性の帯で、左右の腹直筋の間に位置する。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。僧帽筋は頸部から背部に広がる筋であり、腹壁正中の白線とは位置が異なる。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。上腕二頭筋は上腕前面の筋であり、白線を挟む腹直筋ではありません。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。大胸筋は前胸部の筋であり、腹壁正中の白線の両側にある筋ではありません。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番。半膜様筋は大腿後面の筋であり、腹壁正中の白線とは位置が異なる。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "腹直筋鞘を構成する腱膜が正中で合流してできる。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "僧帽筋",
+      "error_span": "僧帽筋",
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "上腕二頭筋",
+      "error_span": "上腕二頭筋",
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "大胸筋",
+      "error_span": "大胸筋",
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "腹直筋",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "半膜様筋",
+      "error_span": "半膜様筋",
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    }
+  ]
+}

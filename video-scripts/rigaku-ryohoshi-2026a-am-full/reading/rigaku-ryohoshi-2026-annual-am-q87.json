@@ -1,0 +1,242 @@
+{
+  "question_id": "rigaku-ryohoshi-2026-annual-am-q87",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-08a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-08seitou.pdf"
+  },
+  "original": {
+    "prompt": "アスピリンの主作用はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "抗　菌"
+      },
+      {
+        "label_official": "2",
+        "text": "催　眠"
+      },
+      {
+        "label_official": "3",
+        "text": "止　血"
+      },
+      {
+        "label_official": "4",
+        "text": "鎮　咳"
+      },
+      {
+        "label_official": "5",
+        "text": "鎮　痛"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "アスピリンの主作用はどれか。一つ選べ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問87。アスピリンの作用。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アスピリンの主作用はどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。抗菌。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。催眠。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。止血。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。鎮咳。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。鎮痛。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "アスピリンの主作用はどれか。一つ選べ。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は5番。鎮痛です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "アスピリンは、シクロオキシゲナーゼを阻害する非ステロイド性抗炎症薬、エヌセイズ、です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "主作用は鎮痛・解熱・抗炎症で、選択肢の中では鎮痛にあたる。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。抗菌作用はなく、抗菌薬には分類されない。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。催眠作用はなく、睡眠薬には分類されない。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。アスピリンは血小板凝集を抑制するため、止血はむしろ妨げる方向に働く。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。鎮咳薬ではないので誤り。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s16",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "血小板凝集を抑える作用もあり、低用量では抗血小板薬として使われる。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "抗　菌",
+      "error_span": "抗　菌",
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "催　眠",
+      "error_span": "催　眠",
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "止　血",
+      "error_span": "止　血",
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "鎮　咳",
+      "error_span": "鎮　咳",
+      "reason_mode": "brief",
+      "covered_by": "s15"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "鎮　痛",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "NSAIDs",
+      "meaning": "用語の読み",
+      "reading": "エヌセイズ"
+    }
+  ]
+}

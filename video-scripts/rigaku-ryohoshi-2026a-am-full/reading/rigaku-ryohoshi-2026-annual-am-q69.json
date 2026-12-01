@@ -1,0 +1,260 @@
+{
+  "question_id": "rigaku-ryohoshi-2026-annual-am-q69",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-08a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-08seitou.pdf"
+  },
+  "original": {
+    "prompt": "力学で誤っているのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ワットは仕事の単位である。"
+      },
+      {
+        "label_official": "2",
+        "text": "ニュートンは力の単位である。"
+      },
+      {
+        "label_official": "3",
+        "text": "力は質量と加速度との積である。"
+      },
+      {
+        "label_official": "4",
+        "text": "仕事は力と移動距離との積である。"
+      },
+      {
+        "label_official": "5",
+        "text": "仕事率は単位時間当たりの仕事である。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "力学で誤っているのはどれか。一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問69。運動の力学。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "力学で誤っているのはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ワットは仕事の単位である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ニュートンは力の単位である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。力は質量と加速度との積である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。仕事は力と移動距離との積である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。仕事率は単位時間当たりの仕事である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "力学で誤っているのはどれか。一つ選べ。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は1番。ワットは仕事の単位である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "仕事のエス・アイ単位はジュール、ジェー、であり、ワット、ダブリュー、は仕事率、すなわち単位時間当たりの仕事の単位です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。ニュートンは力のエス・アイ単位です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。ニュートンの運動方程式では力イコール質量かける加速度です。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。力が移動方向に一定に作用する場合、仕事イコール力かけるその方向の移動距離です。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番。仕事率は単位時間当たりになされた仕事です。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "仕事はジュール、単位時間当たりの仕事はワットです。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "ワットは仕事の単位である。",
+      "error_span": "ワットは仕事の単位である。",
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ニュートンは力の単位である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "力は質量と加速度との積である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "仕事は力と移動距離との積である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "仕事率は単位時間当たりの仕事である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "仕事のSI単位はジュール（J）であり、ワット（W）は仕事率、すなわち単位時間当たりの仕事の単位です。",
+      "source": "https://www.bipm.org/en/publications/si-brochure"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "SI",
+      "meaning": "略号または識別ラベル",
+      "reading": "エス・アイ"
+    },
+    {
+      "literal": "J",
+      "meaning": "略号または識別ラベル",
+      "reading": "ジェー"
+    },
+    {
+      "literal": "W",
+      "meaning": "略号または識別ラベル",
+      "reading": "ダブリュー"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "かける"
+    },
+    {
+      "literal": "＝",
+      "meaning": "等号",
+      "reading": "イコール"
+    }
+  ]
+}

@@ -1,0 +1,250 @@
+{
+  "question_id": "rigaku-ryohoshi-2026-annual-am-q28",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-08a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-08seitou.pdf"
+  },
+  "original": {
+    "prompt": "3 群以上の連続変数の平均値の差を検定するのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "一元配置分散分析"
+      },
+      {
+        "label_official": "2",
+        "text": "カイ二乗〈χ 2 乗〉検定"
+      },
+      {
+        "label_official": "3",
+        "text": "重回帰分析"
+      },
+      {
+        "label_official": "4",
+        "text": "Log-rank 検定"
+      },
+      {
+        "label_official": "5",
+        "text": "Mann-Whitney のU 検定"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "3群以上の連続変数の平均値の差を検定するのはどれか。一つ選べ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問28。平均値の比較。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "3群以上の連続変数の平均値の差を検定するのはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。一元配置分散分析。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。カイ二乗、カイ2乗、検定。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。重回帰分析。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ログランク検定。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。マン・ホイットニーのユー検定。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "3群以上の連続変数の平均値の差を検定するのはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は1番。一元配置分散分析です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "独立した3群以上の連続量について、群間の平均値の差を調べる代表的な方法は一元配置分散分析です。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。重回帰分析は複数の説明変数と目的変数の関係をモデル化する方法で、設問の基本的な群間平均比較の名称ではありません。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番。マン・ホイットニーのユー検定は通常、独立した2群の順位に基づく比較に用いる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。カイ二乗検定は主にカテゴリーデータの度数や関連を調べる。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。ログランク検定は主に生存時間曲線の群間比較に用いる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "適用には独立性や分布・分散の前提の検討も要る。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "一元配置分散分析",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "カイ二乗〈χ 2 乗〉検定",
+      "error_span": "カイ二乗〈χ 2 乗〉検定",
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "重回帰分析",
+      "error_span": "重回帰分析",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "Log-rank 検定",
+      "error_span": "Log-rank 検定",
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "Mann-Whitney のU 検定",
+      "error_span": "Mann-Whitney のU 検定",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "χ",
+      "meaning": "用語の読み",
+      "reading": "カイ"
+    },
+    {
+      "literal": "Log-rank",
+      "meaning": "用語の読み",
+      "reading": "ログランク"
+    },
+    {
+      "literal": "Mann-Whitney",
+      "meaning": "用語の読み",
+      "reading": "マン・ホイットニー"
+    },
+    {
+      "literal": "U",
+      "meaning": "略号または識別ラベル",
+      "reading": "ユー"
+    }
+  ]
+}

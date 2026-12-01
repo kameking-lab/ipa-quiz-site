@@ -1,0 +1,291 @@
+{
+  "question_id": "rigaku-ryohoshi-2026-annual-am-q40",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-08a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-08seitou.pdf"
+  },
+  "original": {
+    "prompt": "Hoehn&Yahr の重症度分類ステージⅡと判断する症状はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "四肢の拘縮"
+      },
+      {
+        "label_official": "2",
+        "text": "頻回の転倒"
+      },
+      {
+        "label_official": "3",
+        "text": "起立性低血圧"
+      },
+      {
+        "label_official": "4",
+        "text": "両上肢の固縮"
+      },
+      {
+        "label_official": "5",
+        "text": "Romberg 徴候"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "ホーエン・ヤールの重症度分類ステージ2と判断する症状はどれか。一つ選べ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問40。パーキンソン病の重症度。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ホーエン・ヤールの重症度分類ステージ2と判断する症状はどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。四肢の拘縮。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。頻回の転倒。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。起立性低血圧。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。両上肢の固縮。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ロンベルグ徴候。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ホーエン・ヤールの重症度分類ステージ2と判断する症状はどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は4番。両上肢の固縮です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "ホーエン・ヤール分類のステージ2は、両側性の症状がある一方、姿勢・平衡障害を伴わない段階です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。四肢の拘縮はステージ2を定義する所見ではありません。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "この分類では症状の左右性と姿勢・平衡障害、生活上の自立の程度などを用いる。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。ステージ2は姿勢・平衡障害を伴わない段階です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "姿勢反射障害による頻回の転倒があるなら、この段階の特徴と合わず、進行した段階を検討する。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。起立性低血圧は、症状の左右性や姿勢・平衡障害を基準とするステージ2の判定所見ではありません。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s16",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "この所見だけからステージ2とは判断できない。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s17",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番。ロンベルグ徴候はステージ2を定義する所見ではありません。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s18",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "ステージ2は両側性の症状があり、姿勢・平衡障害を伴わない段階です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s19",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "両上肢の固縮は両側性の運動症状に当たるが、実際の分類では姿勢・平衡障害の有無も確認する。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "四肢の拘縮",
+      "error_span": "四肢の拘縮",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "頻回の転倒",
+      "error_span": "頻回の転倒",
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "起立性低血圧",
+      "error_span": "起立性低血圧",
+      "reason_mode": "detailed",
+      "covered_by": "s15"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "両上肢の固縮",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "Romberg 徴候",
+      "error_span": "Romberg 徴候",
+      "reason_mode": "detailed",
+      "covered_by": "s17"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Ⅱ",
+      "meaning": "ローマ数字",
+      "reading": "2"
+    },
+    {
+      "literal": "Hoehn&Yahr",
+      "meaning": "用語の読み",
+      "reading": "ホーエン・ヤール"
+    },
+    {
+      "literal": "Romberg",
+      "meaning": "用語の読み",
+      "reading": "ロンベルグ"
+    }
+  ]
+}
