@@ -1,0 +1,454 @@
+{
+  "question_id": "radio21-riku-tech1-2026-01-engineering-a-q05",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kakomon-ai.jp/exam-library/nichimu/riku-tech1/2026-01/riku-gi-1-kogaku-a.pdf",
+    "answer_url": "https://www.kakomon-ai.jp/exam-library/nichimu/riku-tech1/2026-01/riku-gi-1-kogaku-a-kaito.pdf"
+  },
+  "title": "問5。直交周波数分割多重の復調。",
+  "original": {
+    "prompt": " \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n・\n・\n・\n・\nA－5 次の記述は、図に示す直交周波数分割多重(OFDM)方式の復調プロセスの基本的な原理を述べたものである。    内に入れ\nるべき字句の正しい組合せを下の番号から選べ。ただし、各演算器の出力式の係数は無視するものとし、e は自然対数の底とす\nる。なお、同じ記号の     内には、同じ字句が入るものとする。 \n \n(1) 基本周波数fS〔Hz〕、搬送波周波数fC+n fS〔Hz〕(n = 0,1,2,…N-1)、n 番目の搬送波を変調するための複素データシンボルを\nan+jbn とすると、搬送帯域OFDM 信号S(t)は次式で表される。 \n□(□) = □\n[□□cos{2□(□□+ □□□)□} −□□sin{2□(□□+ □□□)□}]\n□□□\n□□□\n \n(2) 搬送帯域OFDM 信号S(t)に、搬送波の基準となる周波数fC〔Hz〕と同じ周波数の正弦波cos(2πfCt)と-sin(2πfCt)を乗算し、低域\nフィルタ(LPF)で高周波成分を除去することにより、実数軸（I 軸）のベースバンドOFDM 信号SBI(t)と虚数軸（Q 軸）のベース\nバンドOFDM 信号SBQ(t)がそれぞれ抽出される。 \n□□□(□) = □\n{□□cos(2□□□□□) −□□sin(2□□□□□)}                \n□□□\n□□□\n□□□(□) = □\n{□□sin(2□□□□□) + □□cos(2□□□□□)}\n□□□\n□□□\n \n(3) 従って、複素ベースバンドOFDM 信号u(t)は、u(t) = SBI(t)+ jSBQ(t)とすると、①式で表される。ここでdn=an+jbn とし、u(t)を\n1/(N fS) の標本化間隔で１シンボル長(1/fS)にわたって標本化すると、②式のN 個の標本が得られる。 \n□(□) = □□□(□) + □□□□(□) = □\n A \n□□□\n□□□\n・・・①    □□□\n□□□\n□= □\n□□□ B  \n□□□\n□□□\n(□= 0,1,2,⋯□−1)・・・② \n(4) ②式は、複素ベースバンドOFDM 信号u{k/(N fS)}のN 個の標本値がN 個の複素データシンボルdn を   C   した形で得ら\nれることを示しており、u{k/(N fS)}を③式に示す通り   D   することによってシンボルを復調できる。 \n□□= 1\n□□\n□□□\n□□□\n□□ E  \n□□□\n□□□\n(□= 0,1,2,⋯□−1)・・・③ \n \n \n \n \n \n \n \n \n \n \n \nA                         B             C                      D                      E \n1 (an+jbn){sin(2πnfSt)+jcos(2πnfSt)}   j(2πnk)/N      逆離散フーリエ変換     離散フーリエ変換       -j(2πnk)/N  \n2 (an+jbn){sin(2πnfSt)+jcos(2πnfSt)}   -j(2πnk)/N     離散フーリエ変換       逆離散フーリエ変換     j(2πnk)/N  \n3 (an+jbn){cos(2πnfSt)+jsin(2πnfSt)}   j(2πnk)/N      逆離散フーリエ変換     離散フーリエ変換       -j(2πnk)/N  \n4 (an+jbn){cos(2πnfSt)+jsin(2πnfSt)}   -j(2πnk)/N     離散フーリエ変換       逆離散フーリエ変換     j(2πnk)/N \n5 (an+jbn){cos(2πnfSt)+jsin(2πnfSt)}   -j(2πnk)/N     逆離散フーリエ変換     離散フーリエ変換       j(2πnk)/N  \n \nfC\nfC+fS \nfC+2fS \nfC+(N-1)fS\nfC+(N-2)fS\n・・・・\nOFDM 信号\n周波数\nビ\n□\nト\n列\n直\n並\n列\n変\n換\n \n D \n並\n直\n列\n変\n換\n \n判\n定\n \n・\n・\n・\n・\nLPF\n標\n本\n化\nLPF\ncos(2πfCt)\n-sin(2πfCt)\nS(t) \nI 軸\nQ 軸\n",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "A=dn{sin(2πnfSt)+jcos(2πnfSt)}、B=+j2πnk/N、C=逆離散フーリエ変換、D=離散フーリエ変換、E=−j2πnk/N"
+      },
+      {
+        "label_official": "2",
+        "text": "A=dn{sin(2πnfSt)+jcos(2πnfSt)}、B=−j2πnk/N、C=離散フーリエ変換、D=逆離散フーリエ変換、E=+j2πnk/N"
+      },
+      {
+        "label_official": "3",
+        "text": "A=dn{cos(2πnfSt)+jsin(2πnfSt)}、B=+j2πnk/N、C=逆離散フーリエ変換、D=離散フーリエ変換、E=−j2πnk/N"
+      },
+      {
+        "label_official": "4",
+        "text": "A=dn{cos(2πnfSt)+jsin(2πnfSt)}、B=−j2πnk/N、C=離散フーリエ変換、D=逆離散フーリエ変換、E=+j2πnk/N"
+      },
+      {
+        "label_official": "5",
+        "text": "A=dn{cos(2πnfSt)+jsin(2πnfSt)}、B=−j2πnk/N、C=逆離散フーリエ変換、D=離散フーリエ変換、E=+j2πnk/N"
+      }
+    ],
+    "answer_official_label": "3",
+    "question_official_label": "5"
+  },
+  "ask": {
+    "text": "直交周波数分割多重の復調について、空欄の正しい組合せを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "kogaku-a.q5.title1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。直交周波数分割多重の復調。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "kogaku-a.q5.figure_notice1",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "kogaku-a.q5.prompt1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "直交周波数分割多重、オーエフディーエムの復調の原理について、空欄の正しい組合せを選びます。各演算器の出力式の係数は無視し、イーは自然対数の底とします。同じ記号の空欄には同じ字句が入ります。基本周波数をエフエスヘルツとします。小文字エヌ番目の搬送波周波数は、エフシー足す小文字エヌかけるエフエス、単位はヘルツです。小文字エヌは0、1、2から大文字エヌ引く1までです。小文字エヌ番目を変調する複素データシンボルを、エー添え字エヌ足すジェーかけるビー添え字エヌとします。搬送帯域の信号エスかっこティーは、小文字エヌがゼロから大文字エヌ引く1までの次の項の総和です。エー添え字エヌかける、2パイかける、エフシー足す小文字エヌかけるエフエス、かけるティーのコサイン。そこから、ビー添え字エヌかける、同じ角度のサインを引きます。搬送帯域の信号エスかっこティーに、基準周波数エフシーと同じ周波数の正弦波を掛けます。それぞれ、2パイかけるエフシーかけるティーのコサインと、その角度のサインにマイナスを付けた波です。低域フィルタで高周波成分を取り除くと、実数のアイ軸の信号エスビーアイと、虚数のキュー軸の信号エスビーキューが得られます。エスビーアイかっこティーは、エー添え字エヌかける、2パイかける小文字エヌかけるエフエスかけるティーのコサインから、ビー添え字エヌかける、同じ角度のサインを引き、小文字エヌをゼロから大文字エヌ引く1まで足した値です。エスビーキューは、エー添え字エヌかける、同じ角度のサインと、ビー添え字エヌかける、同じ角度のコサインを加え、小文字エヌをゼロから大文字エヌ引く1まで足した値です。複素ベースバンド信号ユーかっこティーは、エスビーアイ足すジェーかけるエスビーキューとします。式1では、空欄エーを小文字エヌが0から大文字エヌ引く1まで足します。ディー添え字エヌをエー添え字エヌ足すジェーかけるビー添え字エヌとします。1を大文字エヌかけるエフエスで割った標本化間隔で、エフエス分の1のシンボル長にわたって標本化すると、大文字エヌ個の標本が得られます。式2で、ユーかっこ、ケーを大文字エヌかけるエフエスで割った値、は、ディー添え字エヌかけるイーの空欄ビー乗を、小文字エヌが0から大文字エヌ引く1まで足した値です。ケーは0、1、2から大文字エヌ引く1までです。式2は、大文字エヌ個の標本が、大文字エヌ個の複素データシンボルを空欄シーした形で得られることを示します。標本を式3のように空欄ディーすることでシンボルを復調できます。式3では、ディー添え字エヌは、ユーかっこ、ケーを大文字エヌかけるエフエスで割った値、に、イーの空欄イー乗を掛け、ケーが0から大文字エヌ引く1まで足し、大文字エヌで割った値です。小文字エヌは0、1、2から大文字エヌ引く1までです。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "kogaku-a.q5.figure_overview1",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "左側は周波数を横軸とした複数の山の図です。右側は入力信号が演算や変調のブロックを経由して出力される流れです。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "kogaku-a.q5.choice1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーはエー添え字小文字エヌ、足すジェーかけるビー添え字小文字エヌ。この複素数に、サインかっこ2パイかける小文字エヌ、かけるエフエス、かけるティーかっこ閉じ、足すジェーかけるコサインかっこ2パイかける小文字エヌ、かけるエフエス、かけるティーかっこ閉じ、の和を掛けた値。ビーはジェーかける2パイ、かける小文字エヌ、かけるケーを、大文字エヌで割る。シーは逆離散フーリエ変換。ディーは離散フーリエ変換。イーはマイナスジェーかける2パイ、かける小文字エヌ、かけるケーを、大文字エヌで割る。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kogaku-a.q5.choice2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エーはエー添え字小文字エヌ、足すジェーかけるビー添え字小文字エヌ。この複素数に、サインかっこ2パイかける小文字エヌ、かけるエフエス、かけるティーかっこ閉じ、足すジェーかけるコサインかっこ2パイかける小文字エヌ、かけるエフエス、かけるティーかっこ閉じ、の和を掛けた値。ビーはマイナスジェーかける2パイ、かける小文字エヌ、かけるケーを、大文字エヌで割る。シーは離散フーリエ変換。ディーは逆離散フーリエ変換。イーはジェーかける2パイ、かける小文字エヌ、かけるケーを、大文字エヌで割る。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kogaku-a.q5.choice3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エーはエー添え字小文字エヌ、足すジェーかけるビー添え字小文字エヌ。この複素数に、コサインかっこ2パイかける小文字エヌ、かけるエフエス、かけるティーかっこ閉じ、足すジェーかけるサインかっこ2パイかける小文字エヌ、かけるエフエス、かけるティーかっこ閉じ、の和を掛けた値。ビーはジェーかける2パイ、かける小文字エヌ、かけるケーを、大文字エヌで割る。シーは逆離散フーリエ変換。ディーは離散フーリエ変換。イーはマイナスジェーかける2パイ、かける小文字エヌ、かけるケーを、大文字エヌで割る。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kogaku-a.q5.choice4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エーはエー添え字小文字エヌ、足すジェーかけるビー添え字小文字エヌ。この複素数に、コサインかっこ2パイかける小文字エヌ、かけるエフエス、かけるティーかっこ閉じ、足すジェーかけるサインかっこ2パイかける小文字エヌ、かけるエフエス、かけるティーかっこ閉じ、の和を掛けた値。ビーはマイナスジェーかける2パイ、かける小文字エヌ、かけるケーを、大文字エヌで割る。シーは離散フーリエ変換。ディーは逆離散フーリエ変換。イーはジェーかける2パイ、かける小文字エヌ、かけるケーを、大文字エヌで割る。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kogaku-a.q5.choice5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。エーはエー添え字小文字エヌ、足すジェーかけるビー添え字小文字エヌ。この複素数に、コサインかっこ2パイかける小文字エヌ、かけるエフエス、かけるティーかっこ閉じ、足すジェーかけるサインかっこ2パイかける小文字エヌ、かけるエフエス、かけるティーかっこ閉じ、の和を掛けた値。ビーはマイナスジェーかける2パイ、かける小文字エヌ、かけるケーを、大文字エヌで割る。シーは逆離散フーリエ変換。ディーは離散フーリエ変換。イーはジェーかける2パイ、かける小文字エヌ、かけるケーを、大文字エヌで割る。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "kogaku-a.q5.ask1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "直交周波数分割多重の復調について、空欄の正しい組合せを1つ選んでください。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "kogaku-a.q5.reveal1",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は、3番、エーはエー添え字小文字エヌ、足すジェーかけるビー添え字小文字エヌ。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kogaku-a.q5.reason1",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、エーはエー添え字小文字エヌ、足すジェーかけるビー添え字小文字エヌという内容でした。復調は、受け取った電波から信号を取り出すことです。アイスラッシュキュー合成はΣdn イーの、ジェー2パイnfエスティー、乗、標本化するとイーの、ジェー2パイnkスラッシュエヌ、乗。標本化値はdnの逆ディー、エフ、ティー、復調ではディー、エフ、ティーとイーの、ジェー2パイnkスラッシュエヌ、乗を用いる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kogaku-a.q5.reason2",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、エーはエー添え字小文字エヌ、足すジェーかけるビー添え字小文字エヌという内容でした。エス、ビー、アイ足すジェーエス、ビー、キューをまとめるとdn、コサイン足すジェー サイン、であり、サイン足すジェー cosではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kogaku-a.q5.reason3",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、エーはエー添え字小文字エヌ、足すジェーかけるビー添え字小文字エヌという内容でした。エーがサイン足すジェー cosとなり、標本化指数の符号も足すが正しい。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kogaku-a.q5.reason4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、エーはエー添え字小文字エヌ、足すジェーかけるビー添え字小文字エヌという内容でした。標本化時の複素指数は足すジェー2パイnkスラッシュエヌ、復調時は引くジェー2パイnkスラッシュエヌ。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kogaku-a.q5.reason5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、エーはエー添え字小文字エヌ、足すジェーかけるビー添え字小文字エヌという内容でした。エーとシーの逆離散フーリエ変換、ディーの離散フーリエ変換は正しいが、標本化の指数ビーは足すジェー2パイnkスラッシュエヌ、復調の指数イーは引くジェー2パイnkスラッシュエヌであり、ビーとイーの符号が逆。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "kogaku-a.q5.summary1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "送信したデータを周波数の成分ごとに取り出すときは、標本を離散フーリエ変換します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "A=dn{sin(2πnfSt)+jcos(2πnfSt)}、B=+j2πnk/N、C=逆離散フーリエ変換、D=離散フーリエ変換、E=−j2πnk/N",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "kogaku-a.q5.reason2"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "A=dn{sin(2πnfSt)+jcos(2πnfSt)}、B=−j2πnk/N、C=離散フーリエ変換、D=逆離散フーリエ変換、E=+j2πnk/N",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "kogaku-a.q5.reason3"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "A=dn{cos(2πnfSt)+jsin(2πnfSt)}、B=+j2πnk/N、C=逆離散フーリエ変換、D=離散フーリエ変換、E=−j2πnk/N",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "kogaku-a.q5.reason1"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "A=dn{cos(2πnfSt)+jsin(2πnfSt)}、B=−j2πnk/N、C=離散フーリエ変換、D=逆離散フーリエ変換、E=+j2πnk/N",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "kogaku-a.q5.reason4"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "A=dn{cos(2πnfSt)+jsin(2πnfSt)}、B=−j2πnk/N、C=逆離散フーリエ変換、D=離散フーリエ変換、E=+j2πnk/N",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "kogaku-a.q5.reason5"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "kogaku-a.q5.reason1",
+        "kogaku-a.q5.reason2",
+        "kogaku-a.q5.reason3",
+        "kogaku-a.q5.reason4"
+      ],
+      "kind": "compare",
+      "title": "直交周波数分割多重の復調",
+      "rows": [
+        [
+          "3番",
+          "I/Q合成はΣdn e^{j2πnfSt}、標本化するとe^{j2πnk/N}"
+        ],
+        [
+          "1番",
+          "SBI+jSBQをまとめるとdn(cos+j sin)であり、sin+j cosではない"
+        ],
+        [
+          "2番",
+          "Aがsin+j cosとなり、標本化指数の符号も+が正しい"
+        ],
+        [
+          "4番",
+          "標本化時の複素指数は+ j2πnk/N、復調時は− j2πnk/N"
+        ]
+      ],
+      "progressive": true,
+      "caption": "答えを判断する手がかり"
+    },
+    {
+      "after_segment": [
+        "kogaku-a.q5.reason5",
+        "kogaku-a.q5.summary1"
+      ],
+      "kind": "compare",
+      "title": "直交周波数分割多重の復調",
+      "rows": [
+        [
+          "5番",
+          "AとCの逆離散フーリエ変換、Dの離散フーリエ変換は正しいが、標本化の指数Bは+j2πnk/N、復調の指数Eは−j2πnk/Nであり、BとEの符号が逆"
+        ]
+      ],
+      "progressive": false,
+      "caption": "答えを判断する手がかり"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "^{j2πnfSt}",
+      "meaning": "指数",
+      "reading": "の、j2πnfSt、乗"
+    },
+    {
+      "literal": "^{j2πnk/N}",
+      "meaning": "指数",
+      "reading": "の、j2πnk/N、乗"
+    },
+    {
+      "literal": "^{-j2πnk/N}",
+      "meaning": "指数",
+      "reading": "の、-j2πnk/N、乗"
+    },
+    {
+      "literal": "I",
+      "meaning": "英字・識別記号",
+      "reading": "アイ"
+    },
+    {
+      "literal": "Q",
+      "meaning": "英字・識別記号",
+      "reading": "キュー"
+    },
+    {
+      "literal": "S",
+      "meaning": "英字・識別記号",
+      "reading": "エス"
+    },
+    {
+      "literal": "N",
+      "meaning": "英字・識別記号",
+      "reading": "エヌ"
+    },
+    {
+      "literal": "DFT",
+      "meaning": "英字・識別記号",
+      "reading": "ディー、エフ、ティー"
+    },
+    {
+      "literal": "/",
+      "meaning": "式・約物・記号の読み",
+      "reading": "スラッシュ"
+    },
+    {
+      "literal": "π",
+      "meaning": "式・約物・記号の読み",
+      "reading": "パイ"
+    },
+    {
+      "literal": "cos",
+      "meaning": "関数",
+      "reading": "コサイン"
+    },
+    {
+      "literal": "sin",
+      "meaning": "関数",
+      "reading": "サイン"
+    },
+    {
+      "literal": "SBI",
+      "meaning": "英字・識別記号",
+      "reading": "エス、ビー、アイ"
+    },
+    {
+      "literal": "SBQ",
+      "meaning": "英字・識別記号",
+      "reading": "エス、ビー、キュー"
+    },
+    {
+      "literal": "+",
+      "meaning": "式・約物・記号の読み",
+      "reading": "足す"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字・識別記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "−",
+      "meaning": "式・約物・記号の読み",
+      "reading": "引く"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字・識別記号",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "英字・識別記号",
+      "reading": "ディー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字・識別記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "E",
+      "meaning": "英字・識別記号",
+      "reading": "イー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "",
+      "imageUrl": "https://www.kakomon-ai.jp/images/questions/riku-tech1/radio21-riku-tech1-2026-01-engineering-a-q05-original.png",
+      "imageUrls": [
+        "https://www.kakomon-ai.jp/images/questions/riku-tech1/radio21-riku-tech1-2026-01-engineering-a-q05-original.png"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/riku-tech1/radio21-riku-tech1-2026-01-engineering-a-q05-original.png"
+  ]
+}
