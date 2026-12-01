@@ -121,7 +121,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。3対4対5です。",
+      "say": "正解はハ。大矩の各辺の比は、三対四対五です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -133,7 +133,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "3の2乗は9、4の2乗は16で、足すと25になります。これは5の2乗です。したがって、辺が3、4、5の比なら、短い二辺の間に直角ができます。",
+      "say": "ハの三、四、五を使うと、短い二辺が作る角が直角になります。短い辺の長さを三と四、長い辺を五とします。三の二乗の九と四の二乗の十六を足すと、二十五です。五の二乗も二十五なので、直角三角形の条件を満たします。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -144,7 +144,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "1足す2イコール3で三角形を作れず、直角を出す比率にはなりません。",
+      "say": "イの一、二、三は、短い辺二本を足しても長い辺と同じです。そのまま一直線になり、三角形ができません。",
       "transform_codes": [
         "oral_syntax",
         "formula",
@@ -156,7 +156,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "2²足す3²イコール13で4²イコール16と等しくありません。",
+      "say": "ロの二、三、四では、二乗の和は十三です。最も長い辺の二乗は十六なので一致しません。",
       "transform_codes": [
         "oral_syntax",
         "formula",
@@ -168,7 +168,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "4²足す5²イコール41で6²イコール36と等しくありません。",
+      "say": "ニの四、五、六では、二乗の和が四十一です。最も長い辺の二乗の三十六とは一致しません。",
       "transform_codes": [
         "oral_syntax",
         "formula",
@@ -180,7 +180,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "大矩の比は、短い二辺の平方の和が長い辺の平方に等しいことを使います。",
+      "say": "二本の短い辺の二乗の和が、長い辺の二乗に等しい比率を選びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,7 +193,7 @@
       "verdict": "incorrect",
       "judgement_span": "1：2：3",
       "error_span": "1：2：3",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "2：3：4",
       "error_span": "2：3：4",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -217,7 +217,7 @@
       "verdict": "incorrect",
       "judgement_span": "4：5：6",
       "error_span": "4：5：6",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
   ],
@@ -231,6 +231,39 @@
       "literal": "=",
       "meaning": "演算子",
       "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "calc",
+      "title": "大矩で直角を出す3辺の比",
+      "rows": [
+        [
+          "短い辺の2乗の和",
+          "3² ＋ 4² ＝ 25"
+        ],
+        [
+          "長い辺の2乗",
+          "5² ＝ 25"
+        ],
+        [
+          "比較",
+          "25 ＝ 25"
+        ]
+      ],
+      "caption": "短い2辺の間が直角",
+      "pinned_numbers": [
+        [
+          "短い辺の比",
+          "3・4"
+        ],
+        [
+          "長い辺の比",
+          "5"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

@@ -124,7 +124,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。特記仕様書です。",
+      "say": "正解はロ。瓦屋根工事を見積もるため、図面と特記仕様書を使います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -135,7 +135,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "積算では図面とともに特記仕様書を確認し、使用材料や工事条件を把握します。",
+      "say": "ロの特記仕様書は、その工事で使う材料や施工の条件をまとめた書類です。図面で屋根の形や数量が分かっても、瓦の種類などが分からないと見積りを出せません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "この列挙の空欄は展開図ではなく、工事の仕様を定める書類です。",
+      "say": "イの展開図は、各面を広げて見せる図です。工事全体で使う材料や施工の条件は、特記仕様書で把握します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "軸組図を、この空欄の特記仕様書と置き換えることはできません。",
+      "say": "ハの軸組図は、柱や梁の組み方を見る図です。瓦の種類や工事条件そのものを指定する資料とは役割が違います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -165,7 +165,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "床の構成を示す図は、瓦屋根工事の積算条件を定める特記仕様書とは異なります。",
+      "say": "ニの床伏図は、床を支える部材の配置を示す図です。ここで必要なのは屋根工事の仕様を指定する書類です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -175,7 +175,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "積算では図面とともに特記仕様書を確認し、使用材料や工事条件を把握します。",
+      "say": "瓦工事の積算では、図面で形や数量を見て、特記仕様書で材料や施工条件を確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -188,7 +188,7 @@
       "verdict": "incorrect",
       "judgement_span": "展開図",
       "error_span": "展開図",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -196,7 +196,7 @@
       "verdict": "correct",
       "judgement_span": "特記仕様書",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -204,7 +204,7 @@
       "verdict": "incorrect",
       "judgement_span": "軸組図",
       "error_span": "軸組図",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
@@ -221,6 +221,24 @@
       "literal": "(\n)",
       "meaning": "穴埋め用の空欄",
       "reading": "空欄"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "工事費を見積もるための資料",
+      "rows": [
+        [
+          "図面",
+          "形・寸法・数量を確かめる"
+        ],
+        [
+          "特記仕様書",
+          "材料や施工条件を確かめる"
+        ]
+      ],
+      "caption": "図面と仕様書で役割が異なる"
     }
   ]
 }

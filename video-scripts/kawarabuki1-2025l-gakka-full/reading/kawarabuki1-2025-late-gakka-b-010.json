@@ -113,7 +113,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。桟瓦の葺き幅寸法は、使用する桟瓦のうち、幅寸法が一番小さいものを基準とするという選択肢です。",
+      "say": "正解はロ。いちばん幅が小さい桟瓦だけを基準にする、という記述が不適切です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,7 +124,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "幅が一番小さい瓦だけを基準にするという割付け方法が不適切です。",
+      "say": "ロは、手元の瓦で最も小さい幅を基準にする話でした。割付けとは、屋根の上で瓦を並べる間隔を計画することです。実際に葺くときに無理なく重なる寸法を確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "横方向の葺き幅と流れ方向の葺き足を用いるという記述は適切です。",
+      "say": "イは、幅方向の葺き幅と、斜面の流れ方向の葺き足を使う話でした。瓦の並べ方には、横と縦の両方の間隔が要ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "さし葺き工法の墨位置と桟側面の組合せは適切です。",
+      "say": "ハは、さし葺きでは桟側面を基準線に合わせるという記述でした。墨は、瓦をそろえるために付ける位置の印です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "かぶせ葺き工法の墨位置と差込み側面の組合せは適切です。",
+      "say": "ニは、かぶせ葺きで差込み側の面を基準線にする話でした。工法が変わると、瓦のどちら側を線に合わせるかも変わります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -164,7 +164,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "幅が一番小さい瓦だけを基準にするという割付け方法が不適切です。",
+      "say": "割付けでは、横の葺き幅と縦の葺き足、工法に応じた基準線を確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -175,34 +175,65 @@
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "瓦の割付けは、瓦の葺き幅寸法及び葺き足寸法を基準として行う。",
+      "judgement_span": "葺き幅寸法及び葺き足寸法",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "ロ",
       "verdict": "correct",
-      "judgement_span": "桟瓦の葺き幅寸法は、使用する桟瓦のうち、幅寸法が一番小さいものを基準とする。",
-      "error_span": "桟瓦の葺き幅寸法は、使用する桟瓦のうち、幅寸法が一番小さいものを基準とする。",
-      "reason_mode": "brief",
+      "judgement_span": "幅寸法が一番小さいものを基準",
+      "error_span": "幅寸法が一番小さいものを基準",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
-      "judgement_span": "さし葺き工法では、桟瓦の桟側面を割付けの墨とする。",
+      "judgement_span": "桟瓦の桟側面を割付けの墨",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
-      "judgement_span": "かぶせ葺き工法では、桟瓦の差込み側面を割付けの墨とする。",
+      "judgement_span": "桟瓦の差込み側面を割付けの墨",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09",
+        "reason-10",
+        "reason-11",
+        "reason-12"
+      ],
+      "kind": "table",
+      "title": "瓦の割付けの基準",
+      "rows": [
+        [
+          "葺き幅",
+          "横方向の寸法"
+        ],
+        [
+          "葺き足",
+          "流れ方向の寸法"
+        ],
+        [
+          "さし葺きの墨",
+          "桟側面"
+        ],
+        [
+          "かぶせ葺きの墨",
+          "差込み側面"
+        ]
+      ],
+      "caption": "寸法と墨の位置を分けて覚える"
     }
   ]
 }

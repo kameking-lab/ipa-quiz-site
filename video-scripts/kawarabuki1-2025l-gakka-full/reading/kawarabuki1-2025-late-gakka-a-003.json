@@ -98,7 +98,7 @@
       "id": "reveal-07",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "正解はばつ。四寸勾配の勾配伸び率は、一点〇五七ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -109,7 +109,7 @@
       "id": "reason-08",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "4寸勾配は水平10に対して高さ4です。屋根面の長さは、10の2乗と4の2乗を足した116の平方根です。それを水平長さ10で割ると約1.077です。",
+      "say": "記述では、四寸勾配で水平長さの一点〇五七倍になるとしました。四寸勾配の条件は、水平に十進む間に高さが四上がることです。十の二乗は100、四の二乗は16です。合計116の平方根が、斜めの長さで約十点七七です。水平の十で割ると、伸び率は約一点〇七七です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -120,7 +120,7 @@
       "id": "summary-09",
       "role": "summary",
       "source_ref": "choices[×]",
-      "say": "伸び率は屋根に沿った斜めの長さを、水平の長さで割った値です。",
+      "say": "勾配伸び率は、斜めの屋根の長さを水平の長さで割った倍率です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -139,8 +139,8 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "屋根の勾配伸び率は、4寸勾配の場合、水平に対して1.057である。",
-      "error_span": "屋根の勾配伸び率は、4寸勾配の場合、水平に対して1.057である。",
+      "judgement_span": "1.057",
+      "error_span": "1.057",
       "reason_mode": "detailed",
       "covered_by": "reason-08"
     }
@@ -180,6 +180,39 @@
       "literal": "×",
       "meaning": "誤りと判断する選択肢",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-08",
+      "kind": "calc",
+      "title": "4寸勾配の勾配伸び率",
+      "rows": [
+        [
+          "長さの2乗",
+          "10² ＋ 4² ＝ 116"
+        ],
+        [
+          "斜面の長さ",
+          "√116 ≈ 10.77"
+        ],
+        [
+          "勾配伸び率",
+          "10.77 ÷ 10 ≈ 1.077"
+        ]
+      ],
+      "caption": "斜面の長さを水平長さで割る",
+      "pinned_numbers": [
+        [
+          "水平距離",
+          "10"
+        ],
+        [
+          "高さ",
+          "4"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

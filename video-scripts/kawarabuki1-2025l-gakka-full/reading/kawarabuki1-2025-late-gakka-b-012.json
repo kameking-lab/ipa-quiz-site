@@ -113,7 +113,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。凍害を考慮する必要がないことです。",
+      "say": "正解はイ。凍害を考慮しなくてよいという条件が不適切です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,7 +124,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "屋外で使用するため、凍害を考慮しなくてよいという条件は不適切です。",
+      "say": "イは、水が凍ることで材料が傷む凍害を考えなくてよいという話でした。南蛮漆喰は屋根に使う材料です。雨がしみ込み、寒い日に凍る条件も考えて選びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "乾燥収縮が少ないことは、納まりを保つために望ましい特性です。",
+      "say": "ロは、乾いたときに縮みにくいという条件でした。縮みが大きいとすき間や割れができやすくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "水を受けても崩れにくいことは、屋根に使用する材料に必要な特性です。",
+      "say": "ハは、ぬれても形を保つという条件でした。雨の当たる場所で使う材料には、重要な性質です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "粘着性や腰の強さによる施工のしやすさは、必要な特性です。",
+      "say": "ニは、材料が付きやすく、塗ったときに形を保ちやすいという条件でした。必要な厚みで施工するのに役立ちます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -164,7 +164,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "屋外で使用するため、凍害を考慮しなくてよいという条件は不適切です。",
+      "say": "屋外で使う南蛮漆喰は、乾燥、雨、凍結、施工のしやすさを考えて選びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -175,34 +175,65 @@
     {
       "choice_label": "イ",
       "verdict": "correct",
-      "judgement_span": "凍害を考慮する必要がないこと。",
-      "error_span": "凍害を考慮する必要がないこと。",
-      "reason_mode": "brief",
+      "judgement_span": "凍害を考慮する必要がない",
+      "error_span": "凍害を考慮する必要がない",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
-      "judgement_span": "乾燥による収縮が少ないこと。",
+      "judgement_span": "乾燥による収縮が少ない",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
-      "judgement_span": "水を含んでも溶け崩れにくいこと。",
+      "judgement_span": "水を含んでも溶け崩れにくい",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
-      "judgement_span": "粘着性、腰の強さがあって施工しやすいこと。",
+      "judgement_span": "粘着性、腰の強さ",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09",
+        "reason-10",
+        "reason-11",
+        "reason-12"
+      ],
+      "kind": "table",
+      "title": "南蛮漆喰に求める性質",
+      "rows": [
+        [
+          "凍結",
+          "凍害を考慮"
+        ],
+        [
+          "乾燥",
+          "収縮が少ない"
+        ],
+        [
+          "雨",
+          "溶け崩れにくい"
+        ],
+        [
+          "施工",
+          "付着しやすく形を保つ"
+        ]
+      ],
+      "caption": "屋外に置く条件を考える"
     }
   ]
 }

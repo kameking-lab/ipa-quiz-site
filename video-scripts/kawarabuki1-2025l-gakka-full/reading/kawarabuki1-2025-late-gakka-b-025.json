@@ -114,7 +114,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。幅は、25センチメートル以上とすることです。",
+      "say": "正解はイ。移動はしごの幅を25センチメートル以上とした記述が不適切です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -126,7 +126,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "移動はしごの幅は30センチメートル以上であり、25センチメートル以上とした点が誤りです。",
+      "say": "イは、はしごの幅を25センチメートル以上とする話でした。移動はしごについて、労働安全衛生関係の規則が求める幅は30センチメートル以上です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -137,7 +137,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "すべり止め等による転位防止は、移動はしごに必要な措置です。",
+      "say": "ロは、すべり止めなどで、はしごがずれないようにする話でした。足元がずれると、上にいる人が落ちる危険があります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "著しい損傷や腐食のない材料を使うという記述は適切です。",
+      "say": "ハは、大きな傷や腐食のない材料を使う話でした。傷んだ材料は、人の重みに耐えられなくなるおそれがあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -157,7 +157,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "丈夫な構造であることは、移動はしごの必要条件です。",
+      "say": "ニは、はしごそのものを丈夫にする条件でした。幅が足りていても、人が乗ったときに壊れない構造が必要です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -167,7 +167,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "移動はしごの幅は30センチメートル以上であり、25センチメートル以上とした点が誤りです。",
+      "say": "移動はしごは、幅30センチメートル以上に加え、ずれにくさと材料や構造の健全さを確認します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -179,33 +179,33 @@
     {
       "choice_label": "イ",
       "verdict": "correct",
-      "judgement_span": "幅は、25cm以上とすること。",
-      "error_span": "幅は、25cm以上とすること。",
-      "reason_mode": "brief",
+      "judgement_span": "25cm以上",
+      "error_span": "25cm以上",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
-      "judgement_span": "すべり止め装置の取付けその他転位を防止するために必要な措置を講ずること。",
+      "judgement_span": "すべり止め装置の取付け",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
-      "judgement_span": "材料は、著しい損傷、腐食等がないものとすること。",
+      "judgement_span": "著しい損傷、腐食等がない",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
-      "judgement_span": "丈夫な構造とすること。",
+      "judgement_span": "丈夫な構造",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
   ],
@@ -220,6 +220,37 @@
     {
       "claim": "移動はしごの幅は30cm以上であり、25cm以上とした点が誤りです",
       "source": "https://laws.e-gov.go.jp/law/347M50002000032"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09",
+        "reason-10",
+        "reason-11",
+        "reason-12"
+      ],
+      "kind": "table",
+      "title": "移動はしごの安全条件",
+      "rows": [
+        [
+          "幅",
+          "30 cm以上"
+        ],
+        [
+          "設置",
+          "すべり止めなどでずれを防止"
+        ],
+        [
+          "材料",
+          "著しい損傷・腐食がない"
+        ],
+        [
+          "構造",
+          "丈夫である"
+        ]
+      ],
+      "caption": "幅と設置条件の両方を確認"
     }
   ]
 }

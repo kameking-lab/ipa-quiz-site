@@ -118,7 +118,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。14ミリメートルです。",
+      "say": "正解はハ。図面上では14ミリメートルです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -130,7 +130,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "実寸700ミリメートルを50分の1にすると、図上寸法は14ミリメートルです。",
+      "say": "ハの14ミリメートルは、実際の軒の出を縮尺で縮めた長さです。条件は、実寸700ミリメートル、縮尺は一対五十です。図上の長さは実寸の五十分の一なので、700を50で割って14ミリメートルです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -141,7 +141,7 @@
       "id": "summary-10",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "実寸700ミリメートルを50分の1にすると、図上寸法は14ミリメートルです。",
+      "say": "図面の寸法欄に書いた実寸から、実際に描かれる長さを出すには、縮尺の分母で割ります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -171,7 +171,7 @@
       "verdict": "correct",
       "judgement_span": "14mm",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
@@ -208,6 +208,35 @@
       "literal": "mm",
       "meaning": "数値の単位",
       "reading": "ミリメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "calc",
+      "title": "軒の出700 mmを図面に描く長さ",
+      "rows": [
+        [
+          "図面での倍率",
+          "1/50"
+        ],
+        [
+          "図面上の長さ",
+          "700 mm ÷ 50 ＝ 14 mm"
+        ]
+      ],
+      "caption": "寸法欄の数字は実物の長さ",
+      "pinned_numbers": [
+        [
+          "軒の出",
+          "700 mm"
+        ],
+        [
+          "縮尺",
+          "1 : 50"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

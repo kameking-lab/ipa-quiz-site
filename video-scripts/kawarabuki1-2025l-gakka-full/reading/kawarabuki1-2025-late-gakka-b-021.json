@@ -113,7 +113,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。庇です。",
+      "say": "正解はイ。庇は、建築基準法の主要構造部に含まれません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,7 +124,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "庇は、この四つの中では主要構造部に含まれないものです。",
+      "say": "イの庇は、窓や出入り口の上から外に出て、雨や日差しをよける部分です。法令では、主要構造部の定義から庇が除かれます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "壁は主要構造部として挙げられる部位です。",
+      "say": "ロの壁は、法令が主要構造部として挙げる部分です。ただし、構造上重要ではない間仕切り壁は除かれます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "屋根は主要構造部に含まれ、庇とは区別されます。",
+      "say": "ハの屋根は、建物の上を覆う主要構造部です。窓の上などに付く庇とは区別されます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "床は主要構造部として挙げられる部位です。",
+      "say": "ニの床も、主要構造部の一覧に入ります。法令の定義では、最下階の床などを除きます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -164,7 +164,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "庇は、この四つの中では主要構造部に含まれないものです。",
+      "say": "主要構造部には壁、屋根、床などが挙げられますが、庇は定義から除かれます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -177,7 +177,7 @@
       "verdict": "correct",
       "judgement_span": "庇",
       "error_span": "庇",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
@@ -185,7 +185,7 @@
       "verdict": "incorrect",
       "judgement_span": "壁",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -193,7 +193,7 @@
       "verdict": "incorrect",
       "judgement_span": "屋根",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -201,8 +201,31 @@
       "verdict": "incorrect",
       "judgement_span": "床",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09",
+        "reason-10",
+        "reason-11",
+        "reason-12"
+      ],
+      "kind": "compare",
+      "title": "主要構造部と庇",
+      "rows": [
+        [
+          "主要構造部の例",
+          "壁・屋根・床"
+        ],
+        [
+          "定義から除く部位の例",
+          "庇"
+        ]
+      ],
+      "caption": "法令の分類で判断"
     }
   ]
 }
