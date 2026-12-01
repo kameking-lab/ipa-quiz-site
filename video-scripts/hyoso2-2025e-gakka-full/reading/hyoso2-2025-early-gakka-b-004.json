@@ -144,7 +144,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。鴨居です。",
+      "say": "正解はニ。襖の上で開口を横切る部材エーは、ニの鴨居です。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "建具の上を通り、開口を横切る横材が鴨居です。建具の下を通る敷居と対になります。",
+      "say": "ニは「鴨居」でした。部材エーは、襖の上端に沿って、開口の上を横に渡ります。鴨居は襖などの上端を受ける横材です。襖を動かすとき、下側は敷居、上側は鴨居が案内します。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -165,7 +165,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。敷居は建具の下部にある横材です。",
+      "say": "イは「小壁」でした。開口の上などにある小さな壁の部分です。エーのように襖の上端に接する横材とは位置が違います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -175,7 +175,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。長押は柱と柱の間を横に渡る部材で、開口の上側で建具を受ける鴨居と役割が異なります。",
+      "say": "ハは「長押」でした。柱の間を横に渡る部材ですが、設問のエーのように襖の上端を案内する部材ではありません。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -186,7 +186,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "引き違いの建具では、上の鴨居と下の敷居が対になります。",
+      "say": "襖の上端を受ける鴨居と、下端を受ける敷居を対で覚えます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -199,15 +199,15 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "小壁",
-      "error_span": "小壁",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "敷居",
-      "error_span": "敷居",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -215,8 +215,8 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "長押",
-      "error_span": "長押",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
@@ -226,6 +226,27 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-10"
+    }
+  ],
+  "imageUrls": [
+    "/questions/hyoso2/2025-early-b04.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "襖の上と下を受ける横材",
+      "rows": [
+        [
+          "上",
+          "鴨居"
+        ],
+        [
+          "下",
+          "敷居"
+        ]
+      ],
+      "caption": "Aは襖のすぐ上を横に渡る"
     }
   ]
 }

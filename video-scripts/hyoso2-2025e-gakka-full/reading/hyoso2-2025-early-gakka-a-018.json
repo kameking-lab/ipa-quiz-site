@@ -80,7 +80,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "正解はまる。屏風の縁を取り付けた後でおぜ張りをする、という記述です。",
       "transform_codes": [
         "label"
       ],
@@ -90,7 +90,7 @@
       "id": "reason-6",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "屏風のおぜ張りは、縁を取り付けた後に行います。",
+      "say": "記述は「おぜ張りは縁を付けてから行う」でした。おぜ張りは、屏風の端を仕上げる工程です。縁の位置が決まってから、その縁に沿って端を納めます。作業の順序を確かめる問題です。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -101,7 +101,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "おぜ張りは、縁の取付けに続く工程です。",
+      "say": "屏風は、先に縁を取り付け、そのあとでおぜ張りをします。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -113,7 +113,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "屏風のおぜ張りは、縁を取り付けてから行う。",
+      "judgement_span": "縁を取り付けてから",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-6"
@@ -121,10 +121,28 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "屏風のおぜ張りは、縁を取り付けてから行う。",
+      "judgement_span": "縁を取り付けてから",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-6"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-6",
+      "kind": "steps",
+      "title": "屏風の縁とおぜ張り",
+      "rows": [
+        [
+          "先の工程",
+          "縁を取り付ける"
+        ],
+        [
+          "後の工程",
+          "おぜ張りで端を仕上げる"
+        ]
+      ],
+      "caption": "先に縁の位置を決める"
     }
   ]
 }

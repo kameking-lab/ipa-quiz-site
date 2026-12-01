@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。骨しばりの後です。",
+      "say": "正解はハ。骨しばりの後に胴張りを行うという順序です。",
       "transform_codes": [
         "label"
       ],
@@ -122,7 +122,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "骨しばりの後に胴張りを行います。下張りの工程同士の前後関係を問う設問です。",
+      "say": "ハは「骨しばりの後」でした。骨しばりでは襖の骨に下張りの紙を固定します。胴張りは、用紙の全面に糊を付けて張る工程です。先に骨に紙を固定し、その下地の上に全面を張ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -132,7 +132,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "胴張りは襖の下張りの工程なので、上張りより前に行います。",
+      "say": "襖の下張りでは、骨しばりで下地を作ってから胴張りに進みます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -145,7 +145,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "蓑張りの後",
-      "error_span": "蓑張りの後",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -153,7 +153,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "袋張り(うけ張り)の後",
-      "error_span": "袋張り(うけ張り)の後",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -169,9 +169,27 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "上張りの後",
-      "error_span": "上張りの後",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "steps",
+      "title": "襖の下張りの順序",
+      "rows": [
+        [
+          "骨しばり",
+          "襖の骨に紙を張る"
+        ],
+        [
+          "胴張り",
+          "紙の全面に糊を付けて張る"
+        ]
+      ],
+      "caption": "先に骨に紙を固定する"
     }
   ]
 }

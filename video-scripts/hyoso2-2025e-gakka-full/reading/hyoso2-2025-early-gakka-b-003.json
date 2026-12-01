@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。80番です。",
+      "say": "正解はイ。80番が、選択肢の中で最も目の粗いサンドペーパーです。",
       "transform_codes": [
         "label"
       ],
@@ -122,7 +122,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "番手の数が小さいほど目が粗く、選択肢中で最小の80番が最も粗くなります。",
+      "say": "イは「80番」でした。サンドペーパーは、小さな粒で表面を削る紙です。番手は粒の粗さを表す番号です。選択肢では番号が小さいほど粒が粗く、80番がいちばん小さい番号です。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -133,7 +133,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "番手の大小が、研磨面の粗さを比べる目安です。",
+      "say": "選択肢の中で番手が最も小さい80番が、いちばん粗く削ります。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -154,7 +154,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "120番",
-      "error_span": "120番",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -162,7 +162,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "150番",
-      "error_span": "150番",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -170,9 +170,27 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "180番",
-      "error_span": "180番",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "table",
+      "title": "サンドペーパーの番手",
+      "rows": [
+        [
+          "粗い側",
+          "80番 → 120番"
+        ],
+        [
+          "細かい側",
+          "150番 → 180番"
+        ]
+      ],
+      "caption": "番手が小さいほど目が粗い"
     }
   ]
 }

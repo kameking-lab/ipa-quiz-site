@@ -80,7 +80,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "正解はまる。にかわは合成樹脂系の接着剤に含まれない、という記述です。",
       "transform_codes": [
         "label"
       ],
@@ -90,7 +90,7 @@
       "id": "reason-6",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "膠は接着剤として使われますが、合成樹脂系接着剤には含まれません。",
+      "say": "記述は「にかわは合成樹脂系に含まれない」でした。にかわは、動物の皮などに含まれるたんぱく質を原料とする接着剤です。合成樹脂系は、人が化学的に作った樹脂を使います。接着剤という用途が同じでも、原料が違います。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -101,7 +101,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "接着剤の系統は、接着できる素材と原料の両方を区別して覚えます。",
+      "say": "にかわは動物由来の接着剤で、合成樹脂系とは原料で区別できます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -113,7 +113,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "膠は、合成樹脂系接着剤には含まれない。",
+      "judgement_span": "合成樹脂系接着剤には含まれない",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-6"
@@ -121,10 +121,28 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "膠は、合成樹脂系接着剤には含まれない。",
+      "judgement_span": "合成樹脂系接着剤には含まれない",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-6"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-6",
+      "kind": "compare",
+      "title": "接着剤の分類",
+      "rows": [
+        [
+          "膠",
+          "動物由来のたんぱく質"
+        ],
+        [
+          "合成樹脂系",
+          "化学的に作られた樹脂"
+        ]
+      ],
+      "caption": "何で作られた接着剤かに注目"
     }
   ]
 }

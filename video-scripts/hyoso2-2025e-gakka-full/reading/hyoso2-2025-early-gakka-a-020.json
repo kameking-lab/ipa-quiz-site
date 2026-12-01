@@ -80,7 +80,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "正解はまる。襖を入れる開口の高さは、敷居の上から鴨居の下まで測る、という記述です。",
       "transform_codes": [
         "label"
       ],
@@ -90,7 +90,7 @@
       "id": "reason-6",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "内法高さは、敷居の天端から鴨居の下端までを測ります。",
+      "say": "記述は「敷居の天端から鴨居の下端までを測る」でした。敷居は襖の下にある横材です。鴨居は襖の上にある横材です。内法高さは襖が入る空間の高さなので、2つの横材の内側同士の間隔を測ります。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -101,7 +101,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "内法高さは、敷居と鴨居の向かい合う面の間の寸法です。",
+      "say": "内法高さは、下の敷居の上面から、上の鴨居の下面までの距離です。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -113,7 +113,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "引違い襖の現場寸法取りで、内法高さを測る場合、敷居天端から鴨居下端までの寸法を測るとよい。",
+      "judgement_span": "敷居天端から鴨居下端",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-6"
@@ -121,10 +121,28 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "引違い襖の現場寸法取りで、内法高さを測る場合、敷居天端から鴨居下端までの寸法を測るとよい。",
+      "judgement_span": "敷居天端から鴨居下端",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-6"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-6",
+      "kind": "table",
+      "title": "引違い襖の内法高さ",
+      "rows": [
+        [
+          "下側の起点",
+          "敷居の天端"
+        ],
+        [
+          "上側の終点",
+          "鴨居の下端"
+        ]
+      ],
+      "caption": "襖が入る空間の内側を測る"
     }
   ]
 }

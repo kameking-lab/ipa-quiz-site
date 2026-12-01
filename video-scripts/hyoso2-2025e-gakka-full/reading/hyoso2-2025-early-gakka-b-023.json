@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。桐箱に入れ、天袋に入れて置くとよいという記述です。",
+      "say": "正解はハ。桐箱に入れて天袋にしまう方法が最も適しています。",
       "transform_codes": [
         "label"
       ],
@@ -122,7 +122,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "桐箱に収めて天袋に置く方法が、この中では最も適切です。容器と置き場所の両方で判断します。",
+      "say": "ハは「桐箱に入れ、天袋に置く」でした。天袋は、部屋の上の方に作った収納です。掛軸は箱に入れて保護し、湿気がこもりにくい場所を選びます。選択肢では、低い地袋に置くより天袋にしまう方法が適しています。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -133,7 +133,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。地袋は低い位置にある収納です。",
+      "say": "イは「桐箱に入っていればどこに置いてもよい」でした。箱の種類に加えて、保管する場所の湿気なども考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。天井裏は屋根と天井の間の空間で、室内に設ける天袋とは別です。",
+      "say": "ニの「天井裏に置く」は、部屋に設けた天袋とは違います。屋根と天井の間の空間を指します。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -154,7 +154,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "掛軸をしまうときは、箱と収納場所の両方を選びます。",
+      "say": "掛軸は桐箱に収め、置き場所も選んで保管します。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -167,15 +167,15 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "桐箱に入れてあれば、どこに置いてもよい。",
-      "error_span": "桐箱に入れてあれば、どこに置いてもよい。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "桐箱に入れ、地袋に入れて置くとよい。",
-      "error_span": "桐箱に入れ、地袋に入れて置くとよい。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -191,9 +191,31 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "桐箱に入れ、天井裏に入れて置くとよい。",
-      "error_span": "桐箱に入れ、天井裏に入れて置くとよい。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "compare",
+      "title": "掛軸の箱をしまう場所",
+      "rows": [
+        [
+          "天袋",
+          "部屋の高い位置にある収納"
+        ],
+        [
+          "地袋",
+          "部屋の低い位置にある収納"
+        ],
+        [
+          "天井裏",
+          "屋根と天井の間の空間"
+        ]
+      ],
+      "caption": "箱に加えて保管環境を考える"
     }
   ]
 }

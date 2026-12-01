@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "正解はまる。建築の平面図で、扉の方式を指定せず出入口を示す記号、という記述です。",
       "transform_codes": [
         "label"
       ],
@@ -122,7 +122,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "壁の間に開口があることを表し、扉の種類や開く向きの指定がない平面表示です。",
+      "say": "記述は「左右の壁が途切れた間の開口が、出入口一般の平面記号」でした。平面図は、建物を上から見たように表す図です。左右の壁の端には開口がありますが、開き戸の動きを示す弧などはありません。出入りする場所だけを読み取れます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -133,7 +133,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "平面表示では、一般の出入口と扉の開閉の表示を区別します。",
+      "say": "出入口一般の記号からは、出入りできる位置が分かります。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -145,7 +145,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "日本産業規格(JIS)の建築製図通則によれば、下図は、出入口一般を表す平面表示記号である。",
+      "judgement_span": "出入口一般を表す平面表示記号",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-8"
@@ -153,10 +153,31 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "日本産業規格(JIS)の建築製図通則によれば、下図は、出入口一般を表す平面表示記号である。",
+      "judgement_span": "出入口一般を表す平面表示記号",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
+    }
+  ],
+  "imageUrls": [
+    "/questions/hyoso2/2025-early-a10.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "compare",
+      "title": "建築製図の出入口表示",
+      "rows": [
+        [
+          "壁が途切れる所",
+          "出入りする開口"
+        ],
+        [
+          "扉の開き方",
+          "この一般表示では指定しない"
+        ]
+      ],
+      "caption": "記号が示す範囲を見分ける"
     }
   ]
 }

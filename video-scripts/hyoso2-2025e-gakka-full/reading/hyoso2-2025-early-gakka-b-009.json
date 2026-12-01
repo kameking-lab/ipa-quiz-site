@@ -115,7 +115,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。ファイです。",
+      "say": "正解はロ。ファイが、直径を表す寸法補助記号です。",
       "transform_codes": [
         "label"
       ],
@@ -125,7 +125,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ファイが直径の寸法補助記号です。円の中心を通り、両端が円周にある寸法を示します。",
+      "say": "ロは「ファイ」でした。直径は、円の中心を通り、円の端から反対側の端まで測った長さです。図面では長さの数字にファイを付けて、円の直径だと示します。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -136,7 +136,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。アールは円の半径を表します。",
+      "say": "イの「アール」は、円の中心から円周までの長さである半径を示します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。ティーは厚さを表します。",
+      "say": "ハの「ティー」は、板などの厚さを示すときに使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -156,7 +156,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。しかくは正方形の辺の寸法を示します。",
+      "say": "ニの「四角の記号」は、正方形の辺の寸法を示すときに使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -166,7 +166,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "円の寸法補助記号には、直径用と半径用があります。",
+      "say": "円の端から端までの直径にはファイを、中心から端までの半径にはアールを使います。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -179,8 +179,8 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "R",
-      "error_span": "R",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
@@ -195,16 +195,16 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "t",
-      "error_span": "t",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "□",
-      "error_span": "□",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     }
   ],
@@ -233,6 +233,32 @@
       "literal": "□",
       "meaning": "数式、単位又は記号",
       "reading": "しかく"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "term_list",
+      "title": "製図で寸法の意味を示す記号",
+      "rows": [
+        [
+          "φ",
+          "直径"
+        ],
+        [
+          "R",
+          "半径"
+        ],
+        [
+          "t",
+          "厚さ"
+        ],
+        [
+          "□",
+          "正方形の辺"
+        ]
+      ],
+      "caption": "中心を通る円の端から端は直径"
     }
   ]
 }

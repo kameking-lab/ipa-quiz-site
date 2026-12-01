@@ -110,7 +110,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。肌裏打です。",
+      "say": "正解はイ。肌裏打に、薄美濃紙を使います。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "薄美濃紙を用いるのは肌裏打です。裏打ちの各工程と使用する紙を対応させます。",
+      "say": "イは「肌裏打」でした。肌裏打は、作品に直接触れる最初の裏打ちです。そこに、薄い美濃紙を使って作品の裏を支えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -130,7 +130,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。上裏打には宇陀紙を使います。",
+      "say": "ハは「上裏打、つまり総裏打」でした。総裏打は裏を最後に仕上げる工程で、宇陀紙が使われます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -140,7 +140,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "掛軸の裏打ちでは、工程ごとに適した紙を選びます。",
+      "say": "作品に最初に触れる肌裏打には薄美濃紙、最後の総裏打には宇陀紙を使います。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -161,7 +161,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "中裏打",
-      "error_span": "中裏打",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -169,17 +169,35 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "上裏打(総裏打)",
-      "error_span": "上裏打(総裏打)",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "増裏打",
-      "error_span": "増裏打",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "compare",
+      "title": "掛軸の裏打ちと紙",
+      "rows": [
+        [
+          "肌裏打",
+          "作品に直接当てる薄美濃紙"
+        ],
+        [
+          "上裏打・総裏打",
+          "最後の仕上げに宇陀紙"
+        ]
+      ],
+      "caption": "工程の位置で使う紙を区別する"
     }
   ]
 }
