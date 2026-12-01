@@ -1,0 +1,151 @@
+{
+  "question_id": "bousui-frp2-2023-early-gakka-a-004",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B70-%E9%98%B2%E6%B0%B4%E6%96%BD%E5%B7%A5%EF%BC%88FRP%E9%98%B2%E6%B0%B4%E5%B7%A5%E4%BA%8B%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B70-%E9%98%B2%E6%B0%B4%E6%96%BD%E5%B7%A5%EF%BC%88FRP%E9%98%B2%E6%B0%B4%E5%B7%A5%E4%BA%8B%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "建築基準法関係法令によれば、屋外階段は、建築物の主要構造部に含まれない。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "○",
+    "official_question_label": "A群 4"
+  },
+  "ask": {
+    "text": "建築基準法関係法令における屋外階段の区分について、記述は正しいですか。まるかばつで答えてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。屋外階段の区分。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築基準法関係法令によれば、屋外階段は、建築物の主要構造部に含まれない。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "正しいなら、まる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "誤りなら、ばつ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築基準法関係法令における屋外階段の区分について、記述は正しいですか。まるかばつで答えてください。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる。記述は正しいです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "問題では、屋外階段は主要構造部に含まれないと述べていました。主要構造部は建築基準法で定められた区分です。原則として階段は区分に入りますが、条文では屋外階段を除いています。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "屋外階段は主要構造部の定義で明示的に除かれています。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "建築基準法関係法令によれば、屋外階段は、建築物の主要構造部に含まれない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "建築基準法関係法令によれば、屋外階段は、建築物の主要構造部に含まれない。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "正誤の選択肢のラベル",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "正誤の選択肢のラベル",
+      "reading": "ばつ"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "建築基準法第2条第5号の主要構造部の除外",
+      "source": "https://laws.e-gov.go.jp/law/325AC0000000201"
+    }
+  ]
+}

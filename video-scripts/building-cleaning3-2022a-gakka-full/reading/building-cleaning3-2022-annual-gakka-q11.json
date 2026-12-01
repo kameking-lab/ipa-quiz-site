@@ -1,0 +1,177 @@
+{
+  "question_id": "building-cleaning3-2022-annual-gakka-q11",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://cdn.j-bma.or.jp/wp-content/uploads/2022/11/3%E7%B4%9A%E5%AD%A6%E7%A7%91%E6%9C%AC%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C%E3%81%A8%E6%AD%A3%E8%A7%A3_HP%E5%85%AC%E9%96%8B%E7%94%A8.pdf",
+    "answer_url": "https://cdn.j-bma.or.jp/wp-content/uploads/2022/11/3%E7%B4%9A%E5%AD%A6%E7%A7%91%E6%9C%AC%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C%E3%81%A8%E6%AD%A3%E8%A7%A3_HP%E5%85%AC%E9%96%8B%E7%94%A8.pdf",
+    "law_reference_date": "2022-04-01"
+  },
+  "original": {
+    "prompt": "病院などの医療関係廃棄物の処理は、一般廃棄物と同じ処理を行う。\nこの記述は正しいか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "正",
+        "text": "正"
+      },
+      {
+        "label_official": "誤",
+        "text": "誤"
+      }
+    ],
+    "answer_official_label": "誤",
+    "official_question_label": "A群 11"
+  },
+  "ask": {
+    "text": "医療関係廃棄物について、記述は正しいですか。正か誤かで答えてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。医療関係廃棄物。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "病院などの医療関係廃棄物の処理は、一般廃棄物と同じ処理を行う。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "この記述は正しいか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[正]",
+      "say": "正しいなら、せい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[誤]",
+      "say": "誤りなら、ご。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "医療関係廃棄物について、記述は正しいですか。正か誤かで答えてください。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[誤]",
+      "say": "正解はご。記述は誤りです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "問題では、医療に関わる廃棄物を一般廃棄物と同じ方法で処理すると述べていました。針や血液が付いた物などは、病原体が付いているおそれがあります。感染性がある場合は普通のごみとは分け、区分に合う容器や方法を使います。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "病原体が付いているおそれのある感染性廃棄物は、容器や保管、処理方法を区分して管理します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "正",
+      "verdict": "incorrect",
+      "judgement_span": "病院などの医療関係廃棄物の処理は、一般廃棄物と同じ処理を行う。\nこの記述は正しいか。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-2"
+      ]
+    },
+    {
+      "choice_label": "誤",
+      "verdict": "correct",
+      "judgement_span": "病院などの医療関係廃棄物の処理は、一般廃棄物と同じ処理を行う。\nこの記述は正しいか。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-2"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "正",
+      "meaning": "正誤の選択肢のラベル",
+      "reading": "せい"
+    },
+    {
+      "literal": "誤",
+      "meaning": "正誤の選択肢のラベル",
+      "reading": "ご"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "感染性廃棄物の管理",
+      "rows": [
+        [
+          "捨てる前",
+          "感染性の有無で区分"
+        ],
+        [
+          "保管",
+          "適した専用容器で保管"
+        ],
+        [
+          "処理",
+          "廃棄物の区分に合う方法で処理"
+        ]
+      ],
+      "after_segment": "reason-2"
+    }
+  ]
+}

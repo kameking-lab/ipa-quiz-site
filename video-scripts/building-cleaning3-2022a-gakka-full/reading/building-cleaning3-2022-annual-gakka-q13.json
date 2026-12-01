@@ -1,0 +1,173 @@
+{
+  "question_id": "building-cleaning3-2022-annual-gakka-q13",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://cdn.j-bma.or.jp/wp-content/uploads/2022/11/3%E7%B4%9A%E5%AD%A6%E7%A7%91%E6%9C%AC%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C%E3%81%A8%E6%AD%A3%E8%A7%A3_HP%E5%85%AC%E9%96%8B%E7%94%A8.pdf",
+    "answer_url": "https://cdn.j-bma.or.jp/wp-content/uploads/2022/11/3%E7%B4%9A%E5%AD%A6%E7%A7%91%E6%9C%AC%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C%E3%81%A8%E6%AD%A3%E8%A7%A3_HP%E5%85%AC%E9%96%8B%E7%94%A8.pdf",
+    "law_reference_date": "2022-04-01"
+  },
+  "original": {
+    "prompt": "建築物内のほこりの予防には、外部からの侵入を防ぐことと、内部での発生を防ぐことの 2 方面がある。\nこの記述は正しいか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "正",
+        "text": "正"
+      },
+      {
+        "label_official": "誤",
+        "text": "誤"
+      }
+    ],
+    "answer_official_label": "正",
+    "official_question_label": "A群 13"
+  },
+  "ask": {
+    "text": "建物内のほこりの予防について、記述は正しいですか。正か誤かで答えてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。建物内のほこりの予防。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築物内のほこりの予防には、外部からの侵入を防ぐことと、内部での発生を防ぐことの2方面がある。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "この記述は正しいか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[正]",
+      "say": "正しいなら、せい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[誤]",
+      "say": "誤りなら、ご。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建物内のほこりの予防について、記述は正しいですか。正か誤かで答えてください。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[正]",
+      "say": "正解はせい。記述は正しいです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "問題では、外から入るほこりと内部から出るほこりの両方を防ぐと述べていました。外からは靴底の土砂が入ります。一方、室内でも布や紙などからほこりが出るので、別々に対策を考えます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "入口で土砂の持込みを減らすとともに、室内で生じる繊維くずなどの発生や飛散も抑えます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "正",
+      "verdict": "correct",
+      "judgement_span": "建築物内のほこりの予防には、外部からの侵入を防ぐことと、内部での発生を防ぐことの 2 方面がある。\nこの記述は正しいか。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "誤",
+      "verdict": "incorrect",
+      "judgement_span": "建築物内のほこりの予防には、外部からの侵入を防ぐことと、内部での発生を防ぐことの 2 方面がある。\nこの記述は正しいか。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "正",
+      "meaning": "正誤の選択肢のラベル",
+      "reading": "せい"
+    },
+    {
+      "literal": "誤",
+      "meaning": "正誤の選択肢のラベル",
+      "reading": "ご"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "ほこりを防ぐ2つの方法",
+      "rows": [
+        [
+          "外からの持込み",
+          "入口で土砂などを捕まえる"
+        ],
+        [
+          "室内での発生",
+          "繊維くずなどをこまめに清掃"
+        ]
+      ],
+      "after_segment": "reason-1"
+    }
+  ]
+}

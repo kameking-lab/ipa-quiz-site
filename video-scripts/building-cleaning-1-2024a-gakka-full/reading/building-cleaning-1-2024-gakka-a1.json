@@ -1,0 +1,166 @@
+{
+  "question_id": "building-cleaning-1-2024-gakka-a1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://cdn.j-bma.or.jp/wp-content/uploads/2025/02/12093025/2024%E5%B9%B4%E5%BA%A61%E7%B4%9A%E5%AD%A6%E7%A7%91%E6%9C%AC%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C%E3%81%A8%E6%AD%A3%E8%A7%A3_%E5%85%AC%E9%96%8B%E7%94%A8.pdf",
+    "answer_url": "https://cdn.j-bma.or.jp/wp-content/uploads/2025/02/12093025/2024%E5%B9%B4%E5%BA%A61%E7%B4%9A%E5%AD%A6%E7%A7%91%E6%9C%AC%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C%E3%81%A8%E6%AD%A3%E8%A7%A3_%E5%85%AC%E9%96%8B%E7%94%A8.pdf#page=7"
+  },
+  "original": {
+    "prompt": "ビルクリーニングは、快適な生活空間を提供し、より質の高い生産活動を生み出すことにも寄 与している。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "正",
+        "text": "正"
+      },
+      {
+        "label_official": "誤",
+        "text": "誤"
+      }
+    ],
+    "answer_official_label": "正",
+    "official_question_label": "A群 問1"
+  },
+  "ask": {
+    "text": "清掃と作業環境について、記述は正しいですか。正か誤かで答えてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。清掃と作業環境。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ビルクリーニングは、快適な生活空間を提供し、より質の高い生産活動を生み出すことにも寄与している。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[正]",
+      "say": "正しいなら、せい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[誤]",
+      "say": "誤りなら、ご。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "清掃と作業環境について、記述は正しいですか。正か誤かで答えてください。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[正]",
+      "say": "正解はせい。記述は正しいです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "問題では、清掃が暮らしや仕事の環境に役立つと述べていました。ごみがなく床が清潔だと、人は安心して建物を使えます。人が活動しやすくなるため、暮らしだけでなく仕事にも役立ちます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "清潔で使いやすい建物なら、そこで暮らす人も働く人も活動しやすくなります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "正",
+      "verdict": "correct",
+      "judgement_span": "ビルクリーニングは、快適な生活空間を提供し、より質の高い生産活動を生み出すことにも寄 与している。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "誤",
+      "verdict": "incorrect",
+      "judgement_span": "ビルクリーニングは、快適な生活空間を提供し、より質の高い生産活動を生み出すことにも寄 与している。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "正",
+      "meaning": "正誤の選択肢のラベル",
+      "reading": "せい"
+    },
+    {
+      "literal": "誤",
+      "meaning": "正誤の選択肢のラベル",
+      "reading": "ご"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "清掃と利用環境",
+      "rows": [
+        [
+          "清掃",
+          "ほこりや汚れを取り除く"
+        ],
+        [
+          "生活空間",
+          "清潔で過ごしやすくなる"
+        ],
+        [
+          "作業環境",
+          "仕事を進めやすくなる"
+        ]
+      ],
+      "after_segment": "reason-1"
+    }
+  ]
+}

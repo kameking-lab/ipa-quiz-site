@@ -1,0 +1,162 @@
+{
+  "question_id": "building-cleaning3-2024-annual-gakka-q24",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://cdn.j-bma.or.jp/wp-content/uploads/2025/02/12093031/2024%E5%B9%B4%E5%BA%A63%E7%B4%9A%E5%AD%A6%E7%A7%91%E6%9C%AC%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C%E3%81%A8%E6%AD%A3%E8%A7%A3_%E5%85%AC%E9%96%8B%E7%94%A8.pdf#page=2",
+    "answer_url": "https://cdn.j-bma.or.jp/wp-content/uploads/2025/02/12093031/2024%E5%B9%B4%E5%BA%A63%E7%B4%9A%E5%AD%A6%E7%A7%91%E6%9C%AC%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C%E3%81%A8%E6%AD%A3%E8%A7%A3_%E5%85%AC%E9%96%8B%E7%94%A8.pdf#page=3"
+  },
+  "original": {
+    "prompt": "トイレ清掃作業で保護手袋をしていれば、作業後の手洗いは必要ない。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "正",
+        "text": "正しい（正）"
+      },
+      {
+        "label_official": "誤",
+        "text": "誤り（誤）"
+      }
+    ],
+    "answer_official_label": "誤",
+    "official_question_label": "A群 24"
+  },
+  "ask": {
+    "text": "清掃後の手洗いについて、記述は正しいですか。正か誤かで答えてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。清掃後の手洗い。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "トイレ清掃作業で保護手袋をしていれば、作業後の手洗いは必要ない。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[正]",
+      "say": "正しいなら、せい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[誤]",
+      "say": "誤りなら、ご。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "清掃後の手洗いについて、記述は正しいですか。正か誤かで答えてください。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[誤]",
+      "say": "正解はご。記述は誤りです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "問題では、保護手袋を使えばトイレ清掃後に手洗いは不要と述べていました。手袋の表面には汚れが付いています。外すときにその汚れが手に移ることがあるので、手袋を使っていても作業後に手を洗います。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "手袋を外すときに汚れが手へ移ることがあるため、外したあとも手を洗います。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "正",
+      "verdict": "incorrect",
+      "judgement_span": "トイレ清掃作業で保護手袋をしていれば、作業後の手洗いは必要ない。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-2"
+      ]
+    },
+    {
+      "choice_label": "誤",
+      "verdict": "correct",
+      "judgement_span": "トイレ清掃作業で保護手袋をしていれば、作業後の手洗いは必要ない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-2"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "正",
+      "meaning": "正誤の選択肢のラベル",
+      "reading": "せい"
+    },
+    {
+      "literal": "誤",
+      "meaning": "正誤の選択肢のラベル",
+      "reading": "ご"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "手袋と手洗いの役割",
+      "rows": [
+        [
+          "作業中",
+          "手袋で汚れに触れるのを防ぐ"
+        ],
+        [
+          "外したあと",
+          "手洗いで手に付いた汚れを落とす"
+        ]
+      ],
+      "after_segment": "reason-2"
+    }
+  ]
+}
